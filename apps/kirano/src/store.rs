@@ -108,8 +108,8 @@ impl std::ops::Deref for Tx<'_> {
 /// server opens the books for every request, and migrating each time took
 /// the write lock (even a no-op `UPDATE` does), so every device's read
 /// queued behind any write in progress — and failed after the busy wait.
-fn migrated_paths() -> &'static std::sync::Mutex<std::collections::HashSet<PathBuf>> {
-    static PATHS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<PathBuf>>> =
+fn migrated_paths() -> &'static crate::locks::Mutex<std::collections::HashSet<PathBuf>> {
+    static PATHS: std::sync::OnceLock<crate::locks::Mutex<std::collections::HashSet<PathBuf>>> =
         std::sync::OnceLock::new();
     PATHS.get_or_init(Default::default)
 }
@@ -10806,12 +10806,12 @@ pub struct CatalogueImport {
 }
 
 /// Optional progress wake for long menu imports (UI sets this from a worker).
-static IMPORT_PROGRESS_NOTIFY: std::sync::Mutex<Option<fn(usize, usize)>> =
-    std::sync::Mutex::new(None);
+static IMPORT_PROGRESS_NOTIFY: crate::locks::Mutex<Option<fn(usize, usize)>> =
+    crate::locks::Mutex::new(None);
 
 /// Optional cancel poll for long imports / shelf photo materialise.
-static IMPORT_CANCEL_CHECK: std::sync::Mutex<Option<fn() -> bool>> =
-    std::sync::Mutex::new(None);
+static IMPORT_CANCEL_CHECK: crate::locks::Mutex<Option<fn() -> bool>> =
+    crate::locks::Mutex::new(None);
 
 /// Wire a progress callback for [`Store::import_catalogue`] /
 /// [`Store::import_menu_template`]. Pass `None` to clear.

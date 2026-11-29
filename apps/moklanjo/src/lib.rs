@@ -28,6 +28,7 @@ pub mod manifest;
 pub mod media;
 pub mod menu_images;
 pub mod lan_ws;
+pub mod locks;
 pub mod net;
 pub mod notify;
 pub mod ops_local;

@@ -16,7 +16,8 @@ use std::io::{Read, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Condvar, Mutex, OnceLock};
+use std::sync::{Arc, Condvar, OnceLock};
+use crate::locks::Mutex;
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
@@ -726,7 +727,7 @@ pub(crate) fn watch_books(db_path: &Path, keep_going: &dyn Fn() -> bool) {
         }
         let watch = books_watch();
         let revs = watch.revs.lock().unwrap();
-        let (_guard, _) = watch.changed.wait_timeout(revs, WATCH_EVERY).unwrap();
+        let (_guard, _) = watch.changed.wait_timeout(revs, WATCH_EVERY).unwrap_or_else(std::sync::PoisonError::into_inner);
     }
 }
 
@@ -745,7 +746,7 @@ fn wait_for_change(db_path: &Path, rev: &str, secs: u64) -> Result<Reply, String
         let Some(left) = deadline.checked_duration_since(Instant::now()) else {
             break;
         };
-        revs = watch.changed.wait_timeout(revs, left).unwrap().0;
+        revs = watch.changed.wait_timeout(revs, left).unwrap_or_else(std::sync::PoisonError::into_inner).0;
     }
     let now = revs.get(db_path).cloned().unwrap_or_default();
     Ok(Reply::json(serde_json::json!({ "rev": now })))
@@ -1015,7 +1016,7 @@ fn build_snapshot(store: &Store) -> Result<SyncSnapshot, String> {
 /// cannot be guessed from the shop Wi‑Fi, nor a 4‑digit PIN from a phone.
 #[derive(Default)]
 pub struct Guard {
-    fails: std::sync::Mutex<std::collections::HashMap<String, (u32, Option<std::time::Instant>)>>,
+    fails: crate::locks::Mutex<std::collections::HashMap<String, (u32, Option<std::time::Instant>)>>,
 }
 
 const GUARD_TRIES: u32 = 5;
@@ -1926,7 +1927,7 @@ pub const HEADER_TIME: &str = "X-Kumkaj-Time";
 /// A device clock this far off the Server's is said on its screen.
 pub const CLOCK_WARN_SECS: i64 = 5 * 60;
 
-static CLOCK_SKEW: std::sync::Mutex<Option<i64>> = std::sync::Mutex::new(None);
+static CLOCK_SKEW: crate::locks::Mutex<Option<i64>> = crate::locks::Mutex::new(None);
 
 /// How far this device's clock is off the Server's (seconds; positive =
 /// this device is ahead), from the last reply that said. `None` before.
@@ -2375,7 +2376,7 @@ fn discover_by_scan() -> Vec<FoundServer> {
 /// Knock on each address (16 at a time, 300 ms each) and ask the ones that
 /// open for `/hello`. Routers that drop broadcasts still let this through.
 fn scan_for_servers(addrs: Vec<SocketAddr>) -> Vec<FoundServer> {
-    let found = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let found = Arc::new(crate::locks::Mutex::new(Vec::new()));
     let workers: Vec<_> = addrs
         .chunks(16)
         .map(|chunk| {

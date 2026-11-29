@@ -29,7 +29,12 @@ impl Widget for ResvList {
                     };
                     let item = list.item(cx, item_id, id!(Item));
                     // "20:30 · Mehta · 4 guests · D3 · 98765"; another day shows its date.
-                    let when = if r.at.starts_with(&today) { r.at[11..].to_string() } else { r.at.clone() };
+                    // `.get`: a booking without a time part (synced or
+                    // imported) must not panic the draw on every frame.
+                    let when = match r.at.get(11..) {
+                        Some(time) if r.at.starts_with(&today) && !time.is_empty() => time.to_string(),
+                        _ => r.at.clone(),
+                    };
                     let mut text = format!("{when} · {}", r.name);
                     if r.guests > 0 {
                         text.push_str(&format!(" · {} {guests_word}", r.guests));

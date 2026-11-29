@@ -26,7 +26,7 @@
 //! as if it fits (owner, 2026-11-17).
 
 use std::collections::HashMap;
-use std::sync::Mutex;
+use crate::locks::Mutex;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::time::Duration;
 

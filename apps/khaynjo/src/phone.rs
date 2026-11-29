@@ -24,7 +24,8 @@ use crate::net::{self, FoundServer, LanError, Link, SyncSnapshot};
 use crate::store::{LanQueued, Store};
 use std::collections::{BTreeSet, HashMap, VecDeque};
 use std::path::PathBuf;
-use std::sync::{Condvar, Mutex, OnceLock};
+use std::sync::{Condvar, OnceLock};
+use crate::locks::Mutex;
 use std::time::{Duration, Instant};
 
 /// What the screen does when a job's answer comes back.
@@ -350,7 +351,7 @@ fn worker(transport: &dyn Transport) {
             let (lock, cvar) = shared();
             let mut sh = lock.lock().unwrap();
             if !sh.wake {
-                sh = cvar.wait_timeout(sh, IDLE).unwrap().0;
+                sh = cvar.wait_timeout(sh, IDLE).unwrap_or_else(std::sync::PoisonError::into_inner).0;
             }
             // Woken on purpose: a write to send, a screen wanting the books,
             // a fresh sign-in.

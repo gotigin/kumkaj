@@ -9,7 +9,8 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Condvar, Mutex, OnceLock};
+use std::sync::{Condvar, OnceLock};
+use crate::locks::Mutex;
 
 use sha2::{Digest, Sha256};
 
@@ -162,7 +163,7 @@ fn worker() {
                     let link = q.link.clone();
                     break (key, dest, link);
                 }
-                q = shared.wake.wait(q).unwrap();
+                q = shared.wake.wait(q).unwrap_or_else(std::sync::PoisonError::into_inner);
             }
         };
         let ok = link

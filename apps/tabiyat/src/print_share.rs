@@ -22,7 +22,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::process::Command;
-use std::sync::{Arc, Mutex, mpsc};
+use std::sync::{Arc, mpsc};
+use crate::locks::Mutex;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -4412,7 +4413,7 @@ pub fn use_books_printers(db_path: &Path) {
     use_device_dir(&printers_dir_for_books(db_path));
 }
 
-static SINK: std::sync::Mutex<Option<PrintSink>> = std::sync::Mutex::new(None);
+static SINK: crate::locks::Mutex<Option<PrintSink>> = crate::locks::Mutex::new(None);
 
 thread_local! {
     // Per thread, so tests running in parallel never see each other's jobs.

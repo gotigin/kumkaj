@@ -12,7 +12,8 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Condvar, Mutex, OnceLock};
+use std::sync::{Condvar, OnceLock};
+use crate::locks::Mutex;
 use std::time::{Duration, Instant, SystemTime};
 
 use crate::net::{self, Link};
@@ -222,7 +223,7 @@ fn worker() {
                 if let Some(job) = q.jobs.pop() {
                     break job;
                 }
-                q = shared.wake.wait(q).unwrap();
+                q = shared.wake.wait(q).unwrap_or_else(std::sync::PoisonError::into_inner);
             }
         };
         let ok = current_link()

@@ -19,7 +19,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::process::Command;
-use std::sync::{Arc, Mutex, OnceLock, mpsc};
+use std::sync::{Arc, mpsc};
+use crate::locks::Mutex;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -1042,7 +1043,7 @@ pub fn use_device_dir(base: &Path) {
     configure(load_device_printers(base));
 }
 
-static SINK: std::sync::Mutex<Option<PrintSink>> = std::sync::Mutex::new(None);
+static SINK: crate::locks::Mutex<Option<PrintSink>> = crate::locks::Mutex::new(None);
 
 thread_local! {
     // Per thread, so tests running in parallel never see each other's jobs.
@@ -1377,6 +1378,9 @@ fn run_step(step: Step) {
 /// problem list while a test runs against simulated devices only, since other
 /// tests read that list — and a test waiting for it is answered.
 fn flight_finished(flight: &Flight, problem: Option<String>) {
+    // Only the test path reads the flight.
+    #[cfg(not(test))]
+    let _ = flight;
     #[cfg(test)]
     {
         let quiet = !flight.dests.is_empty() && flight.dests.iter().all(|d| sim_tests::is_simulated(&d.target));

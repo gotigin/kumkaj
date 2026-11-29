@@ -119,8 +119,8 @@ impl ImportWatch {
 /// server opens the books for every request, and migrating each time took
 /// the write lock (even a no-op `UPDATE` does), so every device's read
 /// queued behind any write in progress — and failed after the busy wait.
-fn migrated_paths() -> &'static std::sync::Mutex<std::collections::HashSet<PathBuf>> {
-    static PATHS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<PathBuf>>> =
+fn migrated_paths() -> &'static crate::locks::Mutex<std::collections::HashSet<PathBuf>> {
+    static PATHS: std::sync::OnceLock<crate::locks::Mutex<std::collections::HashSet<PathBuf>>> =
         std::sync::OnceLock::new();
     PATHS.get_or_init(Default::default)
 }

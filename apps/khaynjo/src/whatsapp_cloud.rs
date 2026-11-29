@@ -156,11 +156,12 @@ fn human_meta_error(body: &str) -> String {
     }
     let t = body.trim();
     if t.is_empty() {
-        "Meta rejected the request".into()
-    } else if t.len() > 240 {
-        format!("{}…", &t[..240])
-    } else {
-        t.to_string()
+        return "Meta rejected the request".into();
+    }
+    // At most 240 characters; a byte cut panicked inside a non-ASCII one.
+    match t.char_indices().nth(240) {
+        Some((end, _)) => format!("{}…", &t[..end]),
+        None => t.to_string(),
     }
 }
 
@@ -616,5 +617,16 @@ mod tests {
     #[test]
     fn digits_strip() {
         assert_eq!(digits_only("+91 98765-43210"), "919876543210");
+    }
+
+    #[test]
+    fn a_long_non_json_error_is_cut_between_characters() {
+        // Byte 240 falls inside "ह" (3 bytes from byte 239).
+        let body = format!("{}ह{}", "x".repeat(239), "y".repeat(40));
+        let msg = human_meta_error(&body);
+        assert!(msg.ends_with("ह…"), "{msg}");
+        assert_eq!(msg.chars().count(), 241);
+        assert_eq!(human_meta_error("  "), "Meta rejected the request");
+        assert_eq!(human_meta_error("short"), "short");
     }
 }
