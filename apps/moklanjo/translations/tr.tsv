@@ -939,3 +939,5 @@ sel_copy	Kopyala
 sel_select_all	Tümünü seç
 sel_copied	Kopyalandı
 nav_loading	Yükleniyor…
+print_head_dots	Yazdırma başlığı genişliği (nokta)
+print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.

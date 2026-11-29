@@ -939,3 +939,5 @@ sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
 nav_loading	Memuat…
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik di sepanjang lebar kepala termal — 384 pada kebanyakan printer 58 mm, 576 pada kebanyakan printer 80 mm, 832 pada beberapa printer 104 mm (lihat manualnya). Hanya untuk ESC/POS. Struk yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris berikutnya. Kosong: dikirim apa adanya.

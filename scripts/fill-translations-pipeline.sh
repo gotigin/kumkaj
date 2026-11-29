@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bulk translation workflow entrypoint (bash only).
 #
-# This does **not** call Python. After scaffolding English stand-ins, fill
+# After scaffolding English stand-ins, fill
 # packs by editing TSVs (or an agent), then run the bash check.
 #
 #   ./scripts/fill-translations-pipeline.sh --app khaynjo

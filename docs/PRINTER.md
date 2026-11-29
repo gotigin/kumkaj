@@ -104,6 +104,15 @@ These were explained in chat many times; they are the requirements.
     Please do not make it concrete to my setup." A new setting or control
     is discussed first (a Save as PDF button was proposed and not
     approved — it is not in the app).
+15. **No test, ever, may make his printer move** (2026-11-28): "sometimes my
+    KOT device continuously keeps on throwing rolls unless it is completely
+    empty. If possible, try to test in a virtual/emulated/simulated way such
+    that we get the accurate results without actually using the real
+    printers for your tests." Every printing test uses a stand-in:
+    § Testing printing without a printer. Nothing is ever sent to a real
+    printer, queue, address or device node to "see if it works". A change
+    that could send *more* paper (a retry, a repeat, a wider picture, a
+    longer feed) needs a test that counts the bytes a head would receive.
 
 ## Printer
 
@@ -276,6 +285,30 @@ Tests: `logo_*` in `print_share.rs`.
 | **OS document** | A picture of the slip (the preview's picture, bundled fonts), printed the standard way: on the printer's **own page exactly as its driver is set** — the app names no paper and makes none up. The slip sits at its real size, at the format's place, on the part of that page the printer's virtual paper covers; a longer slip goes on to the next page (§ Paper and preview). CUPS: one PDF per job, each page the printable area of the queue's own paper (`print_cups_pdf`, `slip_pdf.rs`, `lp_pdf_options`). Windows: the print API itself, pages drawn for the page the printer's device context reports (`print_win::print_pages`). Android: the system print dialog; the pages are laid out for the paper picked there (`printSlipPagesPlaced`, `KumkajSlipLayout.java`). |
 | **ESC/POS** | The slip picture (the same picture as the preview) in standard ESC/POS raster: `ESC @`, `GS v 0` bands, feed, cut (`escpos_job_format`) — at the left of the roll, unless the format's place is centre or right and the printer's virtual paper is wider than the slip (`escpos_job_placed`). The whole job goes to the picked destination in one go: network `host:port` (connect, send, close), USB, Bluetooth, or the picked system queue as one raw job (`lp -o raw`; Windows: a RAW job handed to the spooler, `print_win::print_raw`). |
 
+**ESC/POS head width** (2026-11-28, `NamedPrinter::print_head_dots`,
+`escpos_job_placed`'s `head_dots`). A thermal head prints a fixed number of
+dots across (384 on most 58 mm heads, 576 on most 80 mm, 832 on some
+104 mm); the virtual paper in mm cannot say it, because the app turns mm
+into dots at 7.2 per mm (576 / 80 — right for an 80 mm roll, 418 dots for
+a "58 mm" one whose head has 384). A picture wider than the head is, on some
+devices, wrapped onto the next line and fed — more paper. With a head width
+set, the picture is laid on a line exactly that wide, at the format's place,
+and a wider slip is cut at the head's edge by the preview's own rule
+(Left: the right is cut; Right: the left). With none set (the default, and
+every printer saved before this) the bytes are exactly what they were. It
+is a number of dots, kept as whole bytes (a multiple of 8), 64–2560; a
+value outside that in a hand-edited `printers.json` is ignored, never
+turned into another number. It is never sent to the printer as a setting;
+it only decides the picture's width. **The box is on Settings → Printers**
+(2026-11-28): open a printer and under Virtual paper is *Print head width
+(dots)* — type the dots, or tap a chip: **384** (58 mm), **576** (80 mm),
+**832** (104 mm; the chips are only numbers, nothing to translate). Blank
+clears it (the picture is sent as drawn); a half-typed or out-of-range
+number is ignored until it is valid, as the paper above it. Keys
+`print_head_dots` and `print_head_dots_help` (all 110 packs). Shown for
+every printer, whatever its send method, and used only when the job goes
+as ESC/POS. Server only (a till's boxes are the Server's).
+
 Kitchen-ticket style marks (size, weight, Start / Center / End) are drawn
 in that picture for both the OS document and the ESC/POS raster. Do not
 strip the marks and then left-align the plain text.
@@ -285,6 +318,40 @@ targets is refused with a clear error** — pick ESC/POS, or use a system
 queue that can print a page. The app does not silently
 swap How, and must not silently drop that printer from a multi-printer
 route without a status note.
+
+### The print queue: one thread per device (2026-11-28)
+
+`print_share::queue` hands a job to **one thread per physical device**
+(`device_key` = the parsed target), each printing its own jobs in the order
+they came. Before, one thread printed for every printer: a Bluetooth printer
+out of range or a LAN printer that was off held every other printer up for
+its whole connect / write time (5 s connect, 30 s write), so the kitchen
+waited on the bill printer. Rules that came with it:
+
+- Two saved printers that point at one device are **one** device and share
+  its thread: two connections at once interleave on some printers.
+- A job for several printers is a `Flight`. **First that works** walks the
+  destinations in order — each step runs on its device's thread; the next is
+  queued only after the earlier one *failed*; only a failure of the last
+  one tried is said. **Print on all** gives every destination its own step
+  at once; each failure is named, in the route's order, and the job reports
+  once, after the slowest. The waiting `ConfirmPaper` (a waiter's device) is
+  answered once, when the last step ends.
+- **A failed step is never sent again by the app** (lesson 14). A device that
+  took half a job and then answered nothing would print the slip twice —
+  more paper, not more safety. There is no automatic retry, no cool-down
+  that refuses the next job, no stored "try later" list; the owner prints
+  again. (A cool-down was considered and left out: it would answer "recently
+  unreachable" to a person printing right after plugging the printer in.)
+- A panic while drawing or sending one slip is caught (`run_step`): it is
+  said ("internal error — print it again"), and the device's thread and the
+  next job live on. The flight's lock is poison-safe (`lock_or_recover`).
+- A job for no printer answers at once and is not a failure.
+- Across devices there is no order any more (a bill and a KOT on two
+  printers print when each device is ready) — physically they are two
+  machines.
+
+Tests: `print_share_sim_tests.rs` (§ Testing printing without a printer).
 
 ### Paper and preview (owner's decisions, 2026-11-16 and 2026-11-17)
 
@@ -941,6 +1008,97 @@ Ownership model (non-negotiable):
     110 packs are not all at the same quality; a native reader has not
     checked them.
 
+29. **The printing audit** (2026-11-28; the owner asked whether the printer,
+    bill and KOT implementation follows standard practice on every
+    platform). Kept as it was, on purpose: ESC/POS raster (`GS v 0`) for
+    every script rather than a code page; the OS document through CUPS /
+    the Windows API / Android's print dialog; the virtual paper never sent
+    to a printer; Bill and KOT each on either kind of printer by the
+    owner's choice. Fixed (Khaynjo; Kirano, Tabiyat and Moklanjo where
+    marked):
+    (a) **One thread for every printer** — a dead device held up the rest.
+    Now one thread per device (§ The print queue). Khaynjo, Kirano, Tabiyat.
+    (b) **A network printer given as a name** (`kitchen.local:9100`) was
+    accepted by `parse_target` and then refused by the send ("not a printer
+    address"): the address is resolved now (at most two answers tried).
+    All four apps.
+    (c) **A panic in one slip killed the print thread**, so later jobs
+    vanished with no word on screen. Caught per step. All four apps.
+    (d) **Receipt files piled up for ever** (`receipt-*.txt` / `.pdf`, with
+    customers' names and phone numbers): removed after 14 days, checked at
+    most once an hour (`prune_receipts`). All four apps.
+    (e) **macOS: a USB printer with no matching queue fell back to the
+    computer's default printer** (`lp -o raw` with no `-d`) and dumped raw
+    ESC/POS as pages of garbage on the office printer. It is an error now.
+    All four apps (`print_usb.rs`). The same principle as lesson 14's last
+    item: when the picked printer is not found, that is another printer.
+    (f) **Android 12+ Bluetooth**: the manifest declares
+    `BLUETOOTH_CONNECT` but nothing asked for it at run time, so the list
+    came back empty and writes failed with no reason (the `SecurityException`
+    was caught). `kumkajBluetoothAllowed` in
+    `patches/makepad/MakepadActivity-print.java` asks once, on the UI thread;
+    that call says "not yet", the person allows it, prints again; the
+    error text says so. Compile-checked against `android-34`'s `android.jar`
+    (the snippet and `KumkajSlipLayout`), **not run on a device**.
+    (g) **The head width** (§ How the job is sent): field and engine.
+    Known and left alone: the app's 7.2 dots per mm is right for 80 mm
+    paper (576 dots) and not for other widths — the head width is how a
+    58 mm printer says 384.
+    **The box (done, 2026-11-28):** Settings → Printers, *Print head width
+    (dots)*, ESC/POS; typed or the 384 / 576 / 832 chips; words of all 110
+    packs (Thai, Lao, Khmer, Burmese word-marked). If a printer is none of
+    58 / 80 / 104 mm, its manual says the dots — type them. Printers that
+    take no ESC/POS at all are what OS document is for (any queue with a
+    driver). Also not done: reading a
+    printer's real status (paper out, cover open — a `DLE EOT` query was
+    removed in lesson 14 and stays removed); a Bluetooth / USB test beyond
+    the Android snippet's compile.
+    **How it was proven without a printer:** § Testing printing without a
+    printer. The two Khaynjo tests that failed while this was
+    built are fixed (2026-11-28) and the whole suite passes: the font test
+    found a real gap — the app's `WorldFonts` has had no CJK face since LXGW
+    was dropped for Android start-up (Chinese, Japanese and Korean rows drew
+    as boxes) — now four small `AppCJK-*.otf` cuts (§ docs/FONTS.md), and one
+    Arabic row ended in a Chinese full stop; `rajdhani_photos_match_the_dish`
+    still named photos the pack had since replaced with its own sourced ones.
+
+**All four apps (2026-11-28).** Everything this audit changed in printing now
+lives in Khaynjo, Kirano, Tabiyat **and Moklanjo** (copy-then-diverge: each
+app has its own copy of the code, the tests and the words):
+
+| | Khaynjo | Kirano / Tabiyat | Moklanjo |
+|---|---|---|---|
+| One print thread per device, a stuck printer holds up no other | yes | yes | yes (added 2026-11-28; *first that works* only — Moklanjo has no *print on all*) |
+| Panic in one slip costs that slip, poisoned locks recovered | yes | yes | yes |
+| `host.local:9100` names, receipt files pruned after 14 days | yes | yes | yes |
+| macOS USB never falls back to the default (office) queue; Android 12+ Bluetooth permission asked | yes | yes | yes |
+| Head width (`print_head_dots`: engine, Settings → Printers box with 384 / 576 / 832 chips, 110 packs) | yes | yes (2026-11-28) | yes (2026-11-28) |
+| Slip fonts: every pack script + CJK (`receipt_raster::FONTS`) | yes | yes | yes |
+| Simulated / loopback tests, `scripts/check-tests-never-print.sh` (workspace-wide, all four apps) | full set | queue + head width + ESC/POS invariants | queue + head width + ESC/POS invariants |
+
+What stays different on purpose: Khaynjo keeps *a delivery per printer* and the
+KOT-on-office-printer / bill-on-thermal freedom through it
+(`classify_send`, `PrintDest::delivery`); the others choose by the format's
+`document` flag and have no such field. Those tests are Khaynjo's only.
+
+**Fonts on the slip (2026-11-28).** A bill, a KOT and an OS-document slip are
+a picture drawn by `receipt_raster` from the app's own fonts
+(`receipt_raster::FONTS`, tried in order per letter). Until now that chain
+stopped at Thai, so a slip in Hebrew, Sinhala, Burmese, Khmer, Lao, Tibetan,
+Amharic, Dhivehi, Georgian, Armenian, Meitei, Santali — and every Chinese,
+Japanese and Korean word — printed empty boxes on a real printer (the
+screen was fine: its font family is separate). The chain now holds a face for
+every script the 110 packs use, and four `AppCJK-*.otf` cuts with the
+everyday characters of each CJK language (a menu typed in Chinese, Japanese
+or Korean prints). Rules: a new script for a pack means a new face here
+**and** in `WorldFonts`; `every_language_prints_with_the_receipt_fonts`
+(every pack letter, language name and currency symbol) and
+`every_script_a_bill_can_be_in_prints_real_glyphs_not_empty_boxes` (shaped,
+no `.notdef`) fail if one is missing; `scripts/check-language-parity.sh`
+fails if an app lacks the `AppCJK` files. Source and sizes:
+`docs/FONTS.md`. Android's system print dialog lays pages out with the
+phone's own fonts, not this chain.
+
 ### Working approaches (keep)
 
 - ESC/POS on a named queue → `print_system_raw`: the whole job as one
@@ -948,6 +1106,12 @@ Ownership model (non-negotiable):
   accepting it means it is queued — the app does not watch or cancel it.
   Never route around the queue the owner picked ("What went wrong" 9, 14).
 - Network `host:port` → connect, the whole job, close.
+- One print thread per device; a failed step is said once and never sent
+  again; a panic costs one slip (§ The print queue, lesson 29).
+- A head width, when set, is the width of the ESC/POS picture; unset, the
+  bytes are as drawn (§ How the job is sent).
+- A test of printing uses a loopback device or a `__sim_*` queue and counts
+  bytes (§ Testing printing without a printer).
 - OS document = the same picture as the Settings preview, at its real size
   on the printer's **own page as its driver is set**, at the format's place
   on the part of that page the virtual paper covers, one page per printable
@@ -968,6 +1132,35 @@ Ownership model (non-negotiable):
   and Items (`ItemQty`) last). `layout_slip_editors` is the one place that sets
   every row's flow; `align_slip_previews` moves the side preview after a
   draw, only while the panel is shown.
+
+## Testing printing without a printer (2026-11-28)
+
+Rule 15 and lesson 15: a test never touches a real printer. What to use
+(Khaynjo `src/print_share_sim_tests.rs`; Kirano and Tabiyat have the queue
+subset; Moklanjo has the panic guard and pruning only):
+
+| Stand-in | Proves | How |
+|---|---|---|
+| **Loopback ESC/POS device** (`LoopbackPrinter`) | The bytes a thermal head would receive over the network path, end to end through the real worker, connect, write, close | A `TcpListener` on `127.0.0.1:0`; reads each connection to the end and records it. `decode_escpos` reads the job as a head would: resets, `GS v 0` bands (width, rows), feeds, cuts — and **every other byte is "stray"**, which a real head prints as text or obeys as an unknown command. `every_escpos_job_is_reset_picture_feed_cut_and_nothing_else` asserts one reset, one cut, five feeds, one band width, rows = the picture's height and **zero stray bytes** for bills, KOTs, Gujarati, Hindi, empty, very long, 300 lines, every place and head width. |
+| **Simulated queue** (`sim("name", \|dest, copies\| …)`, a `Named` target `__sim_*`) | Threading, ordering, fallback, failure, panic, retry | `send_to_printer` asks `sim_tests::simulated_device` first (`#[cfg(test)]` only; only `__sim_*` names ever match, so no user's printer can). The closure can block (a stuck device), fail, panic or count calls. |
+| **`dispatch_to_printers`** | The routing the owner chose: Bill on the thermal printer and KOT on the office printer, and the other way round (`bill_and_kot_each_go_to_the_printer_the_owner_chose`) | It is the Os sink's real work, split out; the sink itself is process-wide and stays on Capture in tests. |
+| **Fake `lp` / `lpr` / `xdg-open`** (`scripts/check-tests-never-print.sh`) | Nothing reached CUPS or an opener | Stubs first on `PATH`; the run fails if any was called. It exits on the first failing test, so to get the log check when other tests fail pass `-- --skip name`. |
+
+Rules for new print tests:
+
+- Network: `127.0.0.1` / `localhost` only. A `Flight` whose destinations are
+  all `__sim_*` or loopback is *quiet* in tests: its failures are answered to
+  the test's channel and **not** put on the shared `PROBLEMS` list that
+  other tests read (`take_problems` is process-wide; a test that asserts on
+  it races every other).
+- Never set the process-wide sink to `Os` in a test.
+- Assert the bytes, the counts and the order — never "it printed".
+- Never wait with a bare sleep for a result: read the job's `done` channel
+  (`recv_timeout`).
+- Not simulated (no way here, so say so when it matters): the real CUPS
+  filter chain, the Windows spooler (proven by holding a RAW job and reading
+  it back, lesson 26), Android's print dialog, Bluetooth, USB. They are
+  proven by their own earlier methods in this file, or on a device.
 
 ## Paper for a waiter's device (LAN)
 

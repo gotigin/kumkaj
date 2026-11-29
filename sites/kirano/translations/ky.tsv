@@ -124,6 +124,7 @@ acct_phone	Телефон
 acct_mobile	Мобилдик номер
 acct_send_sms	SMS кодун жөнөтүү
 acct_sms_code	SMS коду
+acct_sms_expired	SMS сеансынын мөөнөтү бүттү — жаңы код сураңыз.
 acct_confirm_code	Кодду ырастоо
 acct_signed_in	Кирди
 acct_signed_in_as	Кирген аккаунт

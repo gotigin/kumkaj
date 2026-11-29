@@ -1464,3 +1464,5 @@ items_tmpl_heading	Szablony pozycji
 items_tmpl_help	Dania, kategorie i zdjęcia do Twojego menu. Ustawienia sklepu i personel pozostają bez zmian.
 public_tmpl_help	Menu startowe, które każdy może pobrać. Internet potrzebny raz.
 private_tmpl_help	Menu klientów zablokowane 12-cyfrowym kodem od Twojego kontaktu w Khaynjo.
+print_head_dots	Szerokość głowicy drukującej (punkty)
+print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.

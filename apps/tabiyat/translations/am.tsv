@@ -920,3 +920,18 @@ sel_copy	ቅዳ
 sel_select_all	ሁሉንም ምረጥ
 sel_copied	ተቀድቷል
 nav_loading	በመጫን ላይ…
+bill_line_logo	አርማ
+bill_logo_picture	ሥዕል
+bill_logo_help	ስፋት እና ቁመት በpx። ባዶ ሥዕሉን ይከተላል፦ አንዱ ባዶ ቅርጹን ይጠብቃል፣ ሁለቱም ባዶ የራሱን መጠን ይጠቀማሉ፤ ሁለቱም ሲሞሉ ሥዕሉ ውስጡ ይገባል፣ ፈጽሞ አይለጠጥም። ሥዕል ከሌለ፦ የሚታይ አርማ ቁመቱን እንደ ባዶ ቦታ ይይዛል፤ ደብቅ ያስወግደዋል።
+bill_logo_choose	ሥዕል ምረጥ
+bill_logo_remove	ሥዕል አስወግድ
+bill_logo_none	ሥዕል የለም
+bill_logo_unreadable	ይህ መተግበሪያ ሊያነበው የሚችል ሥዕል አይደለም
+bill_logo_width	ስፋት (px)
+bill_logo_height	ቁመት (px)
+bill_logo_tones	ግራጫዎች
+bill_logo_tones_help	ጠንካራ፦ እያንዳንዱ ነጥብ ጥቁር ወይም ነጭ፣ ለጥርት ያሉ አርማዎች። ጥላ ያለው፦ ግራጫዎች ጥቃቅን የነጥብ ቅጦች ይሆናሉ፣ ለፎቶዎች እና ለለስላሳ ጥላ።
+bill_logo_solid	ጠንካራ
+bill_logo_shaded	ጥላ ያለው
+print_head_dots	የማተሚያ ራስ ስፋት (ነጥቦች)
+print_head_dots_help	በሙቀት ራሱ ላይ ያሉ ነጥቦች ብዛት — በአብዛኛዎቹ 58 mm ማተሚያዎች 384፣ በአብዛኛዎቹ 80 mm 576፣ በአንዳንድ 104 mm 832 (መመሪያውን ይመልከቱ)። ለ ESC/POS ብቻ። ከዚህ የሰፋ ደረሰኝ በራሱ ጠርዝ ላይ ይቆረጣል እንጂ ወደ ቀጣዩ መስመር አይታጠፍም። ባዶ፦ እንደተሳለ ይላካል።

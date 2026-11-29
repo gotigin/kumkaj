@@ -939,3 +939,5 @@ sel_copy	Nakili
 sel_select_all	Chagua zote
 sel_copied	Imenakiliwa
 nav_loading	Inapakia…
+print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
+print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.

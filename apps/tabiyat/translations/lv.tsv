@@ -920,3 +920,18 @@ sel_copy	Kopēt
 sel_select_all	Atlasīt visu
 sel_copied	Nokopēts
 nav_loading	Ielādē…
+bill_line_logo	Logotips
+bill_logo_picture	Attēls
+bill_logo_help	Platums un augstums px. Tukšais seko attēlam: viens tukšs saglabā formu, abi tukši izmanto tā izmēru; abi norādīti ievieto to iekšā, nekad neizstiepjot. Bez attēla: rādītais logotips patur savu augstumu kā tukšu vietu; Paslēpt to noņem.
+bill_logo_choose	Izvēlēties attēlu
+bill_logo_remove	Noņemt attēlu
+bill_logo_none	Nav attēla
+bill_logo_unreadable	Tas nav attēls, ko lietotne var nolasīt
+bill_logo_width	Platums (px)
+bill_logo_height	Augstums (px)
+bill_logo_tones	Pelēkie toņi
+bill_logo_tones_help	Vienlaidu: katrs punkts melns vai balts, skaidriem logotipiem. Ēnots: pelēkie toņi kļūst par smalku punktu rakstu, fotoattēliem un maigām ēnām.
+bill_logo_solid	Vienlaidu
+bill_logo_shaded	Ēnots
+print_head_dots	Drukas galviņas platums (punkti)
+print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.

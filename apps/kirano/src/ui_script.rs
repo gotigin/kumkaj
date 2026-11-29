@@ -7932,6 +7932,23 @@ h_units_heading := WrapLabel{body: "Units" font_color: #x031303 font_size: 20.}
                                                 printer_paper_w_input := FieldInput{width: Fill empty_text: ""}
                                                 printer_paper_l_input := FieldInput{width: Fill empty_text: ""}
                                             }
+                                            // The thermal head's width in dots (ESC/POS): typed, or one of the
+                                            // three common heads — 58 mm 384, 80 mm 576, 104 mm 832 — as
+                                            // chips that are only numbers (nothing to translate).
+                                            // docs/PRINTER.md § How the job is sent.
+                                            View{width: Fill height: Fit flow: Down spacing: 4
+                                                margin: Inset{left: 0. right: 0. top: 8. bottom: 0.}
+                                                View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
+                                                    h_printer_head := WrapLabel{width: Fit body: "Print head width (dots)" font_color: #x031303 font_size: 12.}
+                                                    printer_head_help := InfoHelp{tip: " "}
+                                                }
+                                                View{width: Fill height: Fit flow: Right{wrap: true} spacing: 8 align: Align{y: 0.5}
+                                                    printer_head_input := FieldInput{width: 120 empty_text: ""}
+                                                    head_dots_384 := ChipBtn{text: "384"}
+                                                    head_dots_576 := ChipBtn{text: "576"}
+                                                    head_dots_832 := ChipBtn{text: "832"}
+                                                }
+                                            }
                                         }
                                     }
                                     printers_after_rows := mod.widgets.PrinterPaperRows{part: "after" visible: false}

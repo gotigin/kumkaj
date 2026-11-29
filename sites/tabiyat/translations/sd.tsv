@@ -121,6 +121,7 @@ acct_phone	فون
 acct_mobile	موبائل نمبر
 acct_send_sms	SMS ڪوڊ موڪليو
 acct_sms_code	SMS ڪوڊ
+acct_sms_expired	ايس ايم ايس سيشن ختم ٿي وئي — نئون ڪوڊ گهرايو.
 acct_confirm_code	ڪوڊ جي تصديق ڪريو
 acct_signed_in	سائن ان ٿيل
 acct_signed_in_as	هن طور سائن ان

@@ -124,6 +124,7 @@ acct_phone	फ़ोन
 acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजऽ
 acct_sms_code	SMS कोड
+acct_sms_expired	एसएमएस सत्र खतम हो गेल — नया कोड मांगू।
 acct_confirm_code	कोड पक्का करऽ
 acct_signed_in	साइन इन हो गेल
 acct_signed_in_as	ई रूप में साइन इन

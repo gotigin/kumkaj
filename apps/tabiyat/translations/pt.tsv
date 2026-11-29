@@ -920,3 +920,18 @@ sel_copy	Copiar
 sel_select_all	Selecionar tudo
 sel_copied	Copiado
 nav_loading	Carregando…
+bill_line_logo	Logotipo
+bill_logo_picture	Imagem
+bill_logo_help	Largura e altura em px. Em branco, segue a imagem: com um campo em branco, mantém a proporção; com os dois em branco, usa o tamanho original; com os dois preenchidos, a imagem cabe dentro, sem esticar. Sem imagem: um Logotipo exibido mantém sua altura como espaço em branco; Ocultar o remove.
+bill_logo_choose	Escolher imagem
+bill_logo_remove	Remover imagem
+bill_logo_none	Sem imagem
+bill_logo_unreadable	Não é uma imagem que o app consiga ler
+bill_logo_width	Largura (px)
+bill_logo_height	Altura (px)
+bill_logo_tones	Tons de cinza
+bill_logo_tones_help	Sólido: cada ponto preto ou branco, para logotipos nítidos. Sombreado: os tons de cinza viram padrões de pontos finos, para fotos e sombras suaves.
+bill_logo_solid	Sólido
+bill_logo_shaded	Sombreado
+print_head_dots	Largura da cabeça de impressão (pontos)
+print_head_dots_help	Pontos ao longo da cabeça térmica: 384 na maioria das impressoras de 58 mm, 576 na maioria das de 80 mm, 832 em algumas de 104 mm (consulte o manual). Apenas para ESC/POS. Um recibo mais largo é cortado na borda da cabeça em vez de passar para a linha seguinte. Vazio: enviado como desenhado.

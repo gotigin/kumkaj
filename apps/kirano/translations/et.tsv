@@ -908,3 +908,18 @@ sel_copy	Kopeeri
 sel_select_all	Vali kõik
 sel_copied	Kopeeritud
 nav_loading	Laadimine…
+bill_line_logo	Logo
+bill_logo_picture	Pilt
+bill_logo_help	Laius ja kõrgus px-ides. Tühi järgib pilti: üks tühi hoiab kuju, mõlemad tühjad kasutavad pildi enda suurust; mõlemad määratud mahutavad selle sisse, ilma venitamata. Pilti pole: näidatud logo hoiab oma kõrgust tühja ruumina; Peida eemaldab selle.
+bill_logo_choose	Vali pilt
+bill_logo_remove	Eemalda pilt
+bill_logo_none	Pilti pole
+bill_logo_unreadable	Pole pilt, mida rakendus lugeda oskab
+bill_logo_width	Laius (px)
+bill_logo_height	Kõrgus (px)
+bill_logo_tones	Hallid toonid
+bill_logo_tones_help	Ühtlane: iga punkt must või valge, teravate logode jaoks. Varjutatud: hallid muutuvad peeneks punktimustriks, fotode ja pehme varjutuse jaoks.
+bill_logo_solid	Ühtlane
+bill_logo_shaded	Varjutatud
+print_head_dots	Prindipea laius (punkti)
+print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.

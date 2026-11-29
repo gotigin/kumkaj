@@ -121,6 +121,7 @@ acct_phone	فون
 acct_mobile	موبائل نمبر
 acct_send_sms	SMS کوڈ سوزِو
 acct_sms_code	SMS کوڈ
+acct_sms_expired	ایس ایم ایس سیشن ٹھپ — نو کوڈ منگو۔
 acct_confirm_code	کوڈ تصدیق کٔرِو
 acct_signed_in	سائن اِن گوو
 acct_signed_in_as	سائن اِن بطور

@@ -174,6 +174,7 @@ acct_phone	تلیفون
 acct_mobile	د موبایل شمېره
 acct_send_sms	SMS کوډ ولېږئ
 acct_sms_code	SMS کوډ
+acct_sms_expired	د SMS ناسته پای ته ورسیده — نوی کوډ وغواړئ.
 acct_confirm_code	کوډ تایید کړئ
 acct_signed_in	ننوتلی
 acct_signed_in_as	ننوتلی حساب

@@ -121,6 +121,7 @@ acct_phone	ទូរស័ព្ទ
 acct_mobile	លេខទូរស័ព្ទ​ចល័ត
 acct_send_sms	ផ្ញើ​លេខ​កូដ SMS
 acct_sms_code	លេខ​កូដ SMS
+acct_sms_expired	សម័យ SMS បាន​ផុតកំណត់ — សូម​ស្នើសុំ​កូដ​ថ្មី។
 acct_confirm_code	បញ្ជាក់​លេខ​កូដ
 acct_signed_in	បាន​ចូល
 acct_signed_in_as	បាន​ចូល​ជា

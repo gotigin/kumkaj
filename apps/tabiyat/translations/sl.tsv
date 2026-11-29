@@ -920,3 +920,18 @@ sel_copy	Kopiraj
 sel_select_all	Izberi vse
 sel_copied	Kopirano
 nav_loading	Nalaganje…
+bill_line_logo	Logotip
+bill_logo_picture	Slika
+bill_logo_help	Širina in višina v px. Prazno sledi sliki: eno prazno ohrani obliko, obe prazni uporabita njeno velikost; obe nastavljeni jo umestita noter, nikoli raztegnjeno. Brez slike: prikazan logotip obdrži svojo višino kot prazen prostor; Skrij ga odstrani.
+bill_logo_choose	Izberi sliko
+bill_logo_remove	Odstrani sliko
+bill_logo_none	Ni slike
+bill_logo_unreadable	To ni slika, ki jo aplikacija zna prebrati
+bill_logo_width	Širina (px)
+bill_logo_height	Višina (px)
+bill_logo_tones	Sivine
+bill_logo_tones_help	Polno: vsaka pika črna ali bela, za ostre logotipe. Senčeno: sivine postanejo fin vzorec pik, za fotografije in mehke sence.
+bill_logo_solid	Polno
+bill_logo_shaded	Senčeno
+print_head_dots	Širina tiskalne glave (pike)
+print_head_dots_help	Pike čez toplotno glavo — 384 pri večini tiskalnikov 58 mm, 576 pri večini 80 mm, 832 pri nekaterih 104 mm (glejte priročnik). Samo za ESC/POS. Širši račun se odreže na robu glave in se ne prelomi v naslednjo vrstico. Prazno: pošlje se, kot je narisan.

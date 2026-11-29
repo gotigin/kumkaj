@@ -148,6 +148,7 @@ acct_phone	Telefon
 acct_mobile	Mobilnummer
 acct_send_sms	Skicka SMS-kod
 acct_sms_code	SMS-kod
+acct_sms_expired	SMS-sessionen har gått ut — begär en ny kod.
 acct_confirm_code	Bekräfta kod
 acct_signed_in	Inloggad
 acct_signed_in_as	Inloggad som

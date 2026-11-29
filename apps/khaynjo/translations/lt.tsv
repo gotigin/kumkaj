@@ -1464,3 +1464,5 @@ items_tmpl_heading	Prekių šablonai
 items_tmpl_help	Patiekalai, kategorijos ir nuotraukos jūsų meniu. Parduotuvės nustatymai ir darbuotojai lieka tokie patys.
 public_tmpl_help	Pradiniai meniu, kuriuos gali atsisiųsti bet kas. Internetas reikalingas kartą.
 private_tmpl_help	Klientų meniu, užrakinti 12 skaitmenų kodu iš jūsų Khaynjo kontakto.
+print_head_dots	Spausdinimo galvutės plotis (taškai)
+print_head_dots_help	Taškai per terminės galvutės plotį — 384 daugumoje 58 mm spausdintuvų, 576 daugumoje 80 mm, 832 kai kuriuose 104 mm (žr. instrukciją). Tik ESC/POS. Platesnis čekis nukerpamas galvutės krašte, o ne perkeliamas į kitą eilutę. Tuščia: siunčiama taip, kaip nupiešta.

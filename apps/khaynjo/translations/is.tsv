@@ -1464,3 +1464,5 @@ items_tmpl_heading	Sniðmát vara
 items_tmpl_help	Réttir, flokkar og myndir fyrir matseðilinn þinn. Verslunarstillingar og starfsfólk haldast óbreytt.
 public_tmpl_help	Upphafsmatseðlar sem hver sem er getur sótt. Þarf internet einu sinni.
 private_tmpl_help	Matseðlar viðskiptavina læstir með 12 stafa kóða frá Khaynjo-tengilið þínum.
+print_head_dots	Breidd prenthauss (punktar)
+print_head_dots_help	Punktar þvert yfir hitahausinn — 384 í flestum 58 mm prenturum, 576 í flestum 80 mm, 832 í sumum 104 mm (sjá handbók). Aðeins fyrir ESC/POS. Breiðari kvittun er skorin við brún haussins í stað þess að brotna yfir á næstu línu. Autt: sent eins og teiknað.

@@ -69,7 +69,7 @@ kumkaj_lock_guard_gate() {
 #   # translate stand-ins in apps/<app>/translations/*.tsv
 #   ./scripts/check-ui-translations.sh --app <app>
 # (or cargo test -p <crate> --lib every_catalogue_language_translates_every_key).
-# Bash only — no Python gate. KUMKAJ_ALLOW_TRANSLATION_GAPS=1 skips the stop
+# Bash only. KUMKAJ_ALLOW_TRANSLATION_GAPS=1 skips the stop
 # while a bulk fill is still running — never for a release package.
 kumkaj_translation_gate() {
   local root checker app

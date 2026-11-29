@@ -1464,3 +1464,5 @@ items_tmpl_heading	Qaababka alaabta
 items_tmpl_help	Cuntooyin, qaybo iyo sawirro loogu talagalay menu-gaaga. Dejinta dukaanka iyo shaqaaluhu sidooda ayay ahaanayaan.
 public_tmpl_help	Menu bilow ah oo qof walba soo dejin karo. Internet ayaa loo baahan yahay hal mar.
 private_tmpl_help	Menu macaamiil oo lagu xiray koodh 12 god ah oo ka yimid xiriirkaaga Khaynjo.
+print_head_dots	Ballaca madaxa daabacaadda (dhibco)
+print_head_dots_help	Dhibcaha ku yaal ballaca madaxa kulaylka — 384 inta badan daabacayaasha 58 mm, 576 kuwa 80 mm inta badan, 832 qaar ka mid ah 104 mm (eeg buuggiisa). ESC/POS oo keliya. Rasiidh ballaca weyn ayaa laga gooyaa gees madaxa, lagumana duubo safka xiga. Madhan: waxaa loo diraa sida loo sawiray.

@@ -939,3 +939,5 @@ sel_copy	Kopjo
 sel_select_all	Përzgjidh të gjitha
 sel_copied	U kopjua
 nav_loading	Po ngarkohet…
+print_head_dots	Gjerësia e kokës së printimit (pika)
+print_head_dots_help	Pika përgjatë kokës termike — 384 në shumicën e printerëve 58 mm, 576 në shumicën e 80 mm, 832 në disa 104 mm (shih manualin). Vetëm për ESC/POS. Një faturë më e gjerë pritet në skajin e kokës dhe nuk kalon në rreshtin tjetër. Bosh: dërgohet siç është vizatuar.

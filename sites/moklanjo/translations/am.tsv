@@ -148,6 +148,7 @@ acct_phone	ስልክ
 acct_mobile	የሞባይል ቁጥር
 acct_send_sms	የSMS ኮድ ላክ
 acct_sms_code	የSMS ኮድ
+acct_sms_expired	የኤስኤምኤስ ክፍለ ጊዜ አብቅቷል — አዲስ ኮድ ይጠይቁ።
 acct_confirm_code	ኮዱን አረጋግጥ
 acct_signed_in	ገብተዋል
 acct_signed_in_as	በዚህ መለያ ገብተዋል፦

@@ -477,6 +477,25 @@ impl App {
                 self.smoke_mark(cx, "107_empty_cart_pay");
                 false
             }
+            8 => {
+                // Settings → Printers with one printer open in the editor: the
+                // shot shows Virtual paper and Print head width. The printer is
+                // on the reserved TEST-NET address (never a real device; nothing
+                // is ever sent to it). Its own step so the runner shoots this
+                // panel before the next one replaces it.
+                self.go_peer(cx, Screen::Settings);
+                {
+                    let mut st = app_state().lock().unwrap();
+                    if st.printer_draft.printers.is_empty() {
+                        let id = st.printer_draft.add_printer("Smoke kitchen", "192.0.2.1:9100");
+                        st.printer_paper_open = Some(id);
+                    }
+                }
+                self.open_settings_panel(cx, Some("printers"));
+                self.sync_chrome(cx);
+                self.smoke_mark(cx, "108_settings_printer_head_width");
+                false
+            }
             _ => true,
         }
     }

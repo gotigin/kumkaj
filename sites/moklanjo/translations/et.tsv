@@ -148,6 +148,7 @@ acct_phone	Telefon
 acct_mobile	Mobiilinumber
 acct_send_sms	Saada SMS-kood
 acct_sms_code	SMS-kood
+acct_sms_expired	SMS-seanss aegus — taotle uus kood.
 acct_confirm_code	Kinnita kood
 acct_signed_in	Sisse logitud
 acct_signed_in_as	Sisse logitud kui

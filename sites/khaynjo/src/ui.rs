@@ -1198,7 +1198,7 @@ script_mod! {
                                             padding: Inset{top: 6.}
                                             Trust{label.body: "Works with no internet"}
                                             Trust{label.body: "Your books stay on your devices"}
-                                            trust_langs := Trust{label.body: "115 languages on screen"}
+                                            trust_langs := Trust{label.body: "115+ languages on screen"}
                                         }
                                     }
                                     // The product's own mechanics as the hero visual.
@@ -1763,7 +1763,7 @@ script_mod! {
                                         width: Fill height: Fit
                                         flow: Right
                                         spacing: 16
-                                        faq_langs := FaqItem{q.body: "Can my staff use their own language?" a.body: "Yes. The screens come in 115 languages, Arabic and Urdu right-to-left, and dish names can carry aliases in another script."}
+                                        faq_langs := FaqItem{q.body: "Can my staff use their own language?" a.body: "Yes. The screens come in 115+ languages, Arabic and Urdu right-to-left, and dish names can carry aliases in another script."}
                                         FaqItem{q.body: "What does it cost?" a.body: "Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud is yearly Steady / Swift / Priority (or a Custom quote); open /shop to buy."}
                                     }
                                 }

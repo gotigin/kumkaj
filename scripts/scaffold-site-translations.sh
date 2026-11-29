@@ -13,7 +13,7 @@
 #
 # Then translate the marked rows for real (docs/DEV.md § Languages) and run
 #   cargo test -p <site>-site     (kumkaj.com: kumkaj-site)
-# Bash + gawk only (no Python).
+# Bash + gawk only 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

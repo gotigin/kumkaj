@@ -121,6 +121,7 @@ acct_phone	Téléphone
 acct_mobile	Numéro de mobile
 acct_send_sms	Envoyer le code SMS
 acct_sms_code	Code SMS
+acct_sms_expired	La session SMS a expiré : demandez un nouveau code.
 acct_confirm_code	Confirmer le code
 acct_signed_in	Connecté
 acct_signed_in_as	Connecté en tant que

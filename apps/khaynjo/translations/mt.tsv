@@ -1464,3 +1464,5 @@ items_tmpl_heading	Mudelli tal-oġġetti
 items_tmpl_help	Platti, kategoriji u ritratti għall-menu tiegħek. Is-settings tal-ħanut u l-persunal jibqgħu kif inhuma.
 public_tmpl_help	Menus tal-bidu li kulħadd jista' jniżżel. Jeħtieġ l-internet darba.
 private_tmpl_help	Menus tal-klijenti msakkra b'kodiċi ta' 12-il ċifra mill-kuntatt Khaynjo tiegħek.
+print_head_dots	Wisa' tar-ras tal-istampar (ponot)
+print_head_dots_help	Ponot tul wisa' tar-ras termiku — 384 fil-biċċa l-kbira tal-istampaturi ta' 58 mm, 576 f'dawk ta' 80 mm, 832 f'xi wħud ta' 104 mm (ara l-manwal). Għal ESC/POS biss. Irċevuta usa' tinqata' fit-tarf tar-ras minflok ma titgħawweġ fil-linja li jmiss. Vojt: jintbagħat kif tpinġa.

@@ -1464,3 +1464,5 @@ items_tmpl_heading	Predloge artiklov
 items_tmpl_help	Jedi, kategorije in fotografije za vaš jedilnik. Nastavitve trgovine in osebje ostanejo nespremenjeni.
 public_tmpl_help	Začetni jedilniki, ki jih lahko prenese vsakdo. Internet je potreben enkrat.
 private_tmpl_help	Jedilniki strank, zaklenjeni z 12-mestno kodo od vašega stika pri Khaynjo.
+print_head_dots	Širina tiskalne glave (pike)
+print_head_dots_help	Pike čez toplotno glavo — 384 pri večini tiskalnikov 58 mm, 576 pri večini 80 mm, 832 pri nekaterih 104 mm (glejte priročnik). Samo za ESC/POS. Širši račun se odreže na robu glave in se ne prelomi v naslednjo vrstico. Prazno: pošlje se, kot je narisan.

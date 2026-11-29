@@ -920,3 +920,18 @@ sel_copy	Kopier
 sel_select_all	Velg alt
 sel_copied	Kopiert
 nav_loading	Laster inn…
+bill_line_logo	Logo
+bill_logo_picture	Bilde
+bill_logo_help	Bredde og høyde i px. Tomt følger bildet: ett tomt beholder formen, begge tomme bruker bildets egen størrelse; begge satt passer det inni, aldri strukket. Ingen bilde: en vist logo beholder høyden sin som tom plass; Skjul fjerner den.
+bill_logo_choose	Velg bilde
+bill_logo_remove	Fjern bilde
+bill_logo_none	Ingen bilde
+bill_logo_unreadable	Ikke et bilde appen kan lese
+bill_logo_width	Bredde (px)
+bill_logo_height	Høyde (px)
+bill_logo_tones	Gråtoner
+bill_logo_tones_help	Heldekkende: hver prikk svart eller hvit, for skarpe logoer. Skyggelagt: grått blir fine prikkmønstre, for bilder og myk skygge.
+bill_logo_solid	Heldekkende
+bill_logo_shaded	Skyggelagt
+print_head_dots	Skrivehodets bredde (punkter)
+print_head_dots_help	Punkter på tvers av termohodet — 384 på de fleste 58 mm-skrivere, 576 på de fleste 80 mm, 832 på noen 104 mm (se håndboken). Kun for ESC/POS. En bredere kvittering kuttes ved hodets kant og brytes ikke over på neste linje. Tom: sendes som tegnet.

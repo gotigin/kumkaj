@@ -124,6 +124,7 @@ acct_phone	Телефон
 acct_mobile	Рақами мобилӣ
 acct_send_sms	Фиристодани рамзи SMS
 acct_sms_code	Рамзи SMS
+acct_sms_expired	Сессияи SMS ба охир расид — рамзи нав дархост кунед.
 acct_confirm_code	Тасдиқи рамз
 acct_signed_in	Ворид шудед
 acct_signed_in_as	Ворид шуда ҳамчун

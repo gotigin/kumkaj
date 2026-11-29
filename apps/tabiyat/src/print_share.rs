@@ -22,7 +22,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::process::Command;
-use std::sync::{Mutex, mpsc};
+use std::sync::{Arc, Mutex, mpsc};
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -2891,6 +2891,17 @@ pub struct NamedPrinter {
     /// content). Formerly `paper_length_mm`.
     #[serde(default, alias = "paper_length_mm", skip_serializing_if = "mm_unset")]
     pub virtual_paper_length_mm: f64,
+    /// The print head's width in dots (ESC/POS devices only): how many dots
+    /// across the device really prints — 384 for most 58 mm heads, 576 for
+    /// most 80 mm heads, 832 for some 104 mm ones. A slip drawn wider is cut
+    /// at the head's edge by the app (`escpos_job_placed`) instead of being
+    /// left to the device, which on some printers wraps the extra dots onto
+    /// the next line and feeds paper. Never sent to the printer as a setting;
+    /// it only decides how wide the picture is. 0 = not set: the picture goes
+    /// out as drawn, and the printer's own head decides (the behaviour before
+    /// 2026-11-28). See [`HEAD_DOTS_MIN`] / [`HEAD_DOTS_MAX`].
+    #[serde(default, skip_serializing_if = "head_unset")]
+    pub print_head_dots: u32,
     /// The paper this printer's driver reports it is set to — its own page,
     /// what an OS document really prints on — as the system last said
     /// (owner, 2026-11-17). Shown read-only as *Reported* beside the virtual
@@ -2916,6 +2927,15 @@ pub struct NamedPrinter {
 fn mm_unset(v: &f64) -> bool {
     !(*v > 0.0)
 }
+
+fn head_unset(v: &u32) -> bool {
+    *v == 0
+}
+
+/// The range a head width may be typed in, dots (a typo guard — the same
+/// idea as [`PAPER_MM_MIN`]): 64 is a narrow label printer, 2560 a 300 dpi A4.
+pub const HEAD_DOTS_MIN: u32 = 64;
+pub const HEAD_DOTS_MAX: u32 = 2560;
 
 fn no_edges(v: &[f64; 4]) -> bool {
     v.iter().all(|m| !(*m > 0.0))
@@ -2971,6 +2991,15 @@ impl NamedPrinter {
         self.reported_name = name;
         self.reported_edges_mm = edges;
         changed
+    }
+
+    /// The head width to cut the ESC/POS picture at: the stored dots, whole
+    /// bytes (a multiple of 8), or `None` when not set or outside
+    /// [`HEAD_DOTS_MIN`]..=[`HEAD_DOTS_MAX`] (a hand-edited file with
+    /// nonsense is ignored, never turned into a different number).
+    pub fn head_dots(&self) -> Option<usize> {
+        let d = self.print_head_dots;
+        (HEAD_DOTS_MIN..=HEAD_DOTS_MAX).contains(&d).then(|| (d & !7) as usize)
     }
 
     /// A system print queue (or the system default) — the only printers
@@ -3136,6 +3165,8 @@ fn device_printers_from_value(value: serde_json::Value) -> DevicePrinters {
             #[serde(default, alias = "paper_length_mm")]
             virtual_paper_length_mm: f64,
             #[serde(default)]
+            print_head_dots: u32,
+            #[serde(default)]
             reported_width_mm: f64,
             #[serde(default)]
             reported_length_mm: f64,
@@ -3176,6 +3207,7 @@ fn device_printers_from_value(value: serde_json::Value) -> DevicePrinters {
                     target: r.target,
                     virtual_paper_width_mm: r.virtual_paper_width_mm,
                     virtual_paper_length_mm: r.virtual_paper_length_mm,
+                    print_head_dots: r.print_head_dots,
                     reported_width_mm: r.reported_width_mm,
                     reported_length_mm: r.reported_length_mm,
                     reported_name: r.reported_name,
@@ -3679,6 +3711,7 @@ impl DevicePrinters {
                     target: parse_target(&p.target),
                     format: place_default.clone(),
                     virtual_paper: p.virtual_paper(),
+                    head_dots: p.head_dots(),
                 })
             })
             .collect()
@@ -3696,6 +3729,23 @@ impl DevicePrinters {
             Some(p) => {
                 p.virtual_paper_width_mm = round_mm(width_mm);
                 p.virtual_paper_length_mm = round_mm(length_mm);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Set (or, with 0, clear) a printer's head width in dots. Returns false
+    /// — nothing changed — for an unknown printer or a number outside
+    /// [`HEAD_DOTS_MIN`]..=[`HEAD_DOTS_MAX`]. A width is kept as typed except
+    /// that it is a whole number of bytes (8 dots), as ESC/POS rasters are.
+    pub fn set_printer_head_dots(&mut self, printer_id: &str, dots: u32) -> bool {
+        if dots != 0 && !(HEAD_DOTS_MIN..=HEAD_DOTS_MAX).contains(&dots) {
+            return false;
+        }
+        match self.printers.iter_mut().find(|p| p.id == printer_id.trim()) {
+            Some(p) => {
+                p.print_head_dots = dots & !7;
                 true
             }
             None => false,
@@ -3971,6 +4021,7 @@ impl DevicePrinters {
             target: tgt,
             virtual_paper_width_mm: 0.0,
             virtual_paper_length_mm: 0.0,
+            print_head_dots: 0,
             reported_width_mm: 0.0,
             reported_length_mm: 0.0,
             reported_name: String::new(),
@@ -4011,6 +4062,9 @@ impl DevicePrinters {
                 // The kept row takes a paper only the duplicate had: a paper
                 // once set is never lost (docs/PRINTER.md § Paper and preview).
                 if let Some(k) = kept.iter_mut().find(|k| &k.id == keep) {
+                    if k.print_head_dots == 0 {
+                        k.print_head_dots = p.print_head_dots;
+                    }
                     if k.virtual_paper().is_none() && p.virtual_paper().is_some() {
                         k.virtual_paper_width_mm = p.virtual_paper_width_mm;
                         k.virtual_paper_length_mm = p.virtual_paper_length_mm;
@@ -4177,6 +4231,9 @@ pub struct PrintDest {
     /// place is measured and how wide an ESC/POS roll is. Never sent to the
     /// printer.
     pub virtual_paper: Option<crate::os_paper::PaperMm>,
+    /// The printer's head width in dots (ESC/POS only; see
+    /// `NamedPrinter::print_head_dots`). `None`: the picture is sent as drawn.
+    pub head_dots: Option<usize>,
 }
 
 /// Whether this format may use OS / Android document print.
@@ -4407,10 +4464,58 @@ fn receipt_dir(app_files: Option<&Path>) -> PathBuf {
     }
 }
 
+/// Receipt files (`receipt-*.txt`, and the `.pdf` of an OS-document job)
+/// older than this are removed. Every bill and kitchen slip writes one, with
+/// customer names and phone numbers in it: they used to pile up for ever.
+const RECEIPT_KEEP: Duration = Duration::from_secs(14 * 24 * 60 * 60);
+
+/// Remove receipt files past [`RECEIPT_KEEP`], at most once an hour per run
+/// (a directory listing is not free on a busy till). Best effort: a file
+/// that cannot be removed is left, and nothing here can fail a print.
+fn prune_receipts(dir: &Path) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static LAST_RUN: AtomicU64 = AtomicU64::new(0);
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let last = LAST_RUN.load(Ordering::Relaxed);
+    if now.saturating_sub(last) < 3600 || LAST_RUN.compare_exchange(last, now, Ordering::Relaxed, Ordering::Relaxed).is_err() {
+        return;
+    }
+    remove_old_receipts(dir, RECEIPT_KEEP);
+}
+
+fn remove_old_receipts(dir: &Path, keep: Duration) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let ours = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| n.starts_with("receipt-") && (n.ends_with(".txt") || n.ends_with(".pdf")));
+        if !ours {
+            continue;
+        }
+        let old = entry
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_some_and(|age| age > keep);
+        if old {
+            let _ = fs::remove_file(&path);
+        }
+    }
+}
+
 /// Write receipt text next to the shop's data and return the file.
 pub fn write_receipt(text: &str, app_files: Option<&Path>) -> Result<PathBuf, String> {
     let dir = receipt_dir(app_files);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    prune_receipts(&dir);
     // Unique per job: two station KOTs sent in the same second must not
     // overwrite each other's file.
     let path = dir.join(format!(
@@ -4451,6 +4556,7 @@ pub fn print_one_printer(
         target: parse_target(&p.target),
         format,
         virtual_paper: p.virtual_paper(),
+        head_dots: p.head_dots(),
     };
     let opened = match sink() {
         PrintSink::Os => {
@@ -4699,87 +4805,247 @@ pub fn take_problems() -> Vec<String> {
     std::mem::take(&mut *PROBLEMS.lock().unwrap())
 }
 
-/// One thread prints, in the order the jobs came.
-/// Returns Err when the worker cannot be started or has stopped — callers
+/// One printing thread **per physical device**, each in the order its jobs
+/// came (owner brief 2026-11-28, after an audit). One thread for every
+/// printer made a dead or stalled device (a Bluetooth printer out of range,
+/// a LAN printer off the network) hold up every other printer for its whole
+/// connect / write time — the kitchen waited on the bill printer. A device's
+/// own jobs still print in order, and two jobs for the same device never
+/// share a connection: the key is the *device* (`device_key`), so two saved
+/// printers pointing at one address share a thread.
+///
+/// A job for several printers is one [`Flight`]: **First that works** walks
+/// the destinations in order (each step runs on its device's thread, the next
+/// is queued only after the earlier one failed); **Print on all** gives every
+/// destination its own step at once. The job's failures are noted — and the
+/// waiting [`ConfirmPaper`] answered — once, when the last step is done.
+///
+/// A step that fails is never sent again by the app (lesson 14: no retries —
+/// a device that took half a job and answered nothing would print the slip
+/// twice, which on a roll printer is more paper, not safety).
+///
+/// Returns Err when a worker cannot be started or has stopped — callers
 /// must not show "printed" / "test page sent" in that case.
 fn queue(job: Job) -> Result<(), String> {
-    static TX: Mutex<Option<mpsc::Sender<Job>>> = Mutex::new(None);
-
-    fn ensure_worker(slot: &mut Option<mpsc::Sender<Job>>) -> Result<(), String> {
-        if slot.is_some() {
-            return Ok(());
-        }
-        let (tx, rx) = mpsc::channel::<Job>();
-        std::thread::Builder::new()
-            .name("print".into())
-            .spawn(move || {
-                for job in rx {
-                    // One send with N identical slips in one payload — do not
-                    // open N TCP/`lp` sessions (that made copy 2/3 feel delayed).
-                    let copies = job.copies.max(1);
-                    let mut failed: Vec<String> = Vec::new();
-                    match job.mode {
-                        RoutePrintMode::First => {
-                            let mut last_err: Option<(String, String)> = None;
-                            for dest in &job.dests {
-                                match send_to_printer(dest, &job.path, &job.text, copies) {
-                                    Ok(()) => {
-                                        last_err = None;
-                                        break;
-                                    }
-                                    Err(e) => last_err = Some((describe(&dest.target), e)),
-                                }
-                            }
-                            if let Some((who, e)) = last_err {
-                                failed.push(format!("{who} did not print: {e}"));
-                            }
-                        }
-                        RoutePrintMode::All => {
-                            // Every printer on the place gets the slip; each
-                            // one that did not take it is named.
-                            for dest in &job.dests {
-                                if let Err(e) = send_to_printer(dest, &job.path, &job.text, copies) {
-                                    failed.push(format!(
-                                        "{} did not print: {e}",
-                                        describe(&dest.target)
-                                    ));
-                                }
-                            }
-                        }
-                    }
-                    for problem in &failed {
-                        note_problem(problem.clone());
-                    }
-                    if let Some(done) = job.done {
-                        // Nobody waiting any more (timed out) is fine.
-                        let _ = done.send(failed);
-                    }
+    let flight = Arc::new(Flight::new(job));
+    if flight.dests.is_empty() {
+        // Nothing to print on: nothing failed.
+        flight.step_done_empty();
+        return Ok(());
+    }
+    match flight.mode {
+        RoutePrintMode::First => start_step(&flight, 0),
+        RoutePrintMode::All => {
+            let n = flight.dests.len();
+            let mut refused: Vec<(usize, String)> = Vec::new();
+            for idx in 0..n {
+                if let Err(e) = start_step(&flight, idx) {
+                    refused.push((idx, e));
                 }
-            })
-            .map_err(|e| format!("print worker failed to start ({e})"))?;
-        *slot = Some(tx);
-        Ok(())
-    }
-
-    let mut slot = TX.lock().unwrap();
-    ensure_worker(&mut slot)?;
-    let tx = slot
-        .as_ref()
-        .ok_or_else(|| "print worker not ready — try again".to_string())?;
-    match tx.send(job) {
-        Ok(()) => Ok(()),
-        Err(mpsc::SendError(job)) => {
-            // Worker died (panic / exit). Start a fresh one and retry once.
-            *slot = None;
-            ensure_worker(&mut slot)?;
-            let tx = slot
-                .as_ref()
-                .ok_or_else(|| "print worker not ready — try again".to_string())?;
-            tx.send(job).map_err(|_| {
-                "print worker stopped — restart the app, then try again".into()
-            })
+            }
+            if refused.len() == n {
+                // Nothing was started: the caller says it, once.
+                return Err(refused.swap_remove(0).1);
+            }
+            for (idx, e) in refused {
+                flight.step_done(idx, Err(e));
+            }
+            Ok(())
         }
     }
+}
+
+/// One key per device: the parsed target, so `printer.local:9100` and the
+/// same text typed twice are one device, as are two saved printers that
+/// point at it.
+fn device_key(target: &PrinterTarget) -> String {
+    format!("{target:?}")
+}
+
+/// One job on its way to one or more printers.
+struct Flight {
+    dests: Vec<PrintDest>,
+    mode: RoutePrintMode,
+    path: PathBuf,
+    text: String,
+    copies: u32,
+    /// Tests only: every destination is a simulated or loopback device, so
+    /// its failures are answered to the test and not put on the shared
+    /// problem list that other tests read.
+    quiet: bool,
+    state: Mutex<FlightState>,
+}
+
+struct FlightState {
+    /// (destination index, what to say) for every step that failed.
+    failed: Vec<(usize, String)>,
+    /// Steps not finished yet (First: 1 until a step succeeds or the last fails).
+    pending: usize,
+    done: Option<mpsc::Sender<Vec<String>>>,
+}
+
+impl Flight {
+    fn new(job: Job) -> Self {
+        let pending = match job.mode {
+            RoutePrintMode::First => 1,
+            RoutePrintMode::All => job.dests.len(),
+        };
+        let quiet = cfg!(test)
+            && !job.dests.is_empty()
+            && job.dests.iter().all(|d| match &d.target {
+                PrinterTarget::Named(n) => n.starts_with("__sim_"),
+                PrinterTarget::Network(a) => a.starts_with("127.0.0.1:") || a.starts_with("localhost:"),
+                _ => false,
+            });
+        Flight {
+            quiet,
+            dests: job.dests,
+            mode: job.mode,
+            path: job.path,
+            text: job.text,
+            copies: job.copies.max(1),
+            state: Mutex::new(FlightState { failed: Vec::new(), pending, done: job.done }),
+        }
+    }
+
+    /// The failures to say and the confirm to answer, taken out of the state
+    /// so they are said once and outside its lock.
+    fn take_outcome(&self, state: &mut FlightState) -> Outcome {
+        let quiet = self.quiet;
+        let mut failed = std::mem::take(&mut state.failed);
+        failed.sort_by_key(|(idx, _)| *idx);
+        Outcome { msgs: failed.into_iter().map(|(_, m)| m).collect(), done: state.done.take(), quiet }
+    }
+
+    fn step_done_empty(&self) {
+        let outcome = self.take_outcome(&mut lock_or_recover(&self.state));
+        outcome.say();
+    }
+
+    /// A step ended. Decides whether the job is over or the next destination
+    /// is tried (First that works).
+    fn step_done(self: &Arc<Self>, idx: usize, result: Result<(), String>) {
+        let said = |idx: usize, e: String| {
+            (idx, format!("{} did not print: {e}", describe(&self.dests[idx].target)))
+        };
+        let outcome = match (self.mode, result) {
+            (RoutePrintMode::First, Ok(())) => {
+                let mut st = lock_or_recover(&self.state);
+                st.failed.clear();
+                self.take_outcome(&mut st)
+            }
+            (RoutePrintMode::First, Err(e)) => {
+                // Only the last destination's failure is said: an earlier one
+                // that a later printer made good is not a problem.
+                let failure = if idx + 1 < self.dests.len() {
+                    match start_step(self, idx + 1) {
+                        Ok(()) => return,
+                        Err(e2) => said(idx + 1, e2),
+                    }
+                } else {
+                    said(idx, e)
+                };
+                let mut st = lock_or_recover(&self.state);
+                st.failed = vec![failure];
+                self.take_outcome(&mut st)
+            }
+            (RoutePrintMode::All, result) => {
+                let mut st = lock_or_recover(&self.state);
+                if let Err(e) = result {
+                    st.failed.push(said(idx, e));
+                }
+                st.pending = st.pending.saturating_sub(1);
+                if st.pending > 0 {
+                    return;
+                }
+                self.take_outcome(&mut st)
+            }
+        };
+        outcome.say();
+    }
+}
+
+struct Outcome {
+    msgs: Vec<String>,
+    done: Option<mpsc::Sender<Vec<String>>>,
+    quiet: bool,
+}
+
+impl Outcome {
+    fn say(self) {
+        if !self.quiet {
+            for problem in &self.msgs {
+                note_problem(problem.clone());
+            }
+        }
+        if let Some(done) = self.done {
+            // Nobody waiting any more (timed out) is fine.
+            let _ = done.send(self.msgs);
+        }
+    }
+}
+
+/// A lock that a panicking thread poisoned is still a lock: the print queue
+/// must not stop for good because one job panicked somewhere.
+fn lock_or_recover<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+/// One destination of one job, waiting on its device's thread.
+struct Step {
+    flight: Arc<Flight>,
+    idx: usize,
+}
+
+static DEVICE_WORKERS: Mutex<Option<std::collections::HashMap<String, mpsc::Sender<Step>>>> = Mutex::new(None);
+
+/// Hand a step to its device's thread, starting the thread on first use (or
+/// afresh if it has stopped).
+fn start_step(flight: &Arc<Flight>, idx: usize) -> Result<(), String> {
+    let key = device_key(&flight.dests[idx].target);
+    let mut step = Step { flight: Arc::clone(flight), idx };
+    let mut all = lock_or_recover(&DEVICE_WORKERS);
+    let map = all.get_or_insert_with(Default::default);
+    for _ in 0..2 {
+        if !map.contains_key(&key) {
+            let (tx, rx) = mpsc::channel::<Step>();
+            std::thread::Builder::new()
+                .name("print".into())
+                .spawn(move || {
+                    for step in rx {
+                        // `run_step` guards the send itself; this guards the
+                        // bookkeeping after it, so the thread never dies.
+                        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_step(step)));
+                    }
+                })
+                .map_err(|e| format!("print worker failed to start ({e})"))?;
+            map.insert(key.clone(), tx);
+        }
+        match map[&key].send(step) {
+            Ok(()) => return Ok(()),
+            // The thread is gone: forget it and start a fresh one.
+            Err(mpsc::SendError(back)) => {
+                map.remove(&key);
+                step = back;
+            }
+        }
+    }
+    Err("print worker stopped — restart the app, then try again".into())
+}
+
+/// Send one step. A panic while drawing or sending one slip (a font, a
+/// driver call) must cost that slip only: without this the thread died, the
+/// slip vanished with no word on screen, and every later job to that device
+/// found a stopped worker.
+fn run_step(step: Step) {
+    let Step { flight, idx } = step;
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // One send with N identical slips in one payload — do not open N
+        // TCP / `lp` sessions (that made copy 2 / 3 feel delayed).
+        send_to_printer(&flight.dests[idx], &flight.path, &flight.text, flight.copies)
+    }))
+    .unwrap_or_else(|_| Err("a slip could not be drawn or sent (internal error) — print it again".into()));
+    flight.step_done(idx, result);
 }
 
 /// How a person names the printer.
@@ -4796,11 +5062,17 @@ pub fn describe(target: &PrinterTarget) -> String {
 
 fn send_to_printer(dest: &PrintDest, path: &Path, text: &str, copies: u32) -> Result<(), String> {
     let copies = copies.max(1);
+    // Tests only: a simulated device answers for a `__sim_*` queue name
+    // (print_share_sim_tests.rs). Nothing else ever matches.
+    #[cfg(test)]
+    if let Some(sim) = sim_tests::simulated_device(&dest.target) {
+        return sim(dest, copies);
+    }
     let (format, target) = (&dest.format, &dest.target);
     // Delivery is the format's own flag. Bill text and kitchen text use the
     // same sender; neither one is tied to a page printer or a thermal head.
     let as_page = format.document;
-    let thermal = || replicate_escpos_copies(&escpos_job_placed(format, text, dest.virtual_paper), copies);
+    let thermal = || replicate_escpos_copies(&escpos_job_placed(format, text, dest.virtual_paper, dest.head_dots), copies);
     match target {
         PrinterTarget::Network(addr) => print_network_bytes(addr, &thermal()),
         PrinterTarget::Bluetooth(mac) => crate::print_bt::write_bytes(mac, &thermal()),
@@ -5090,9 +5362,34 @@ pub fn print_network_mode(addr: &str, mode: PrinterMode, text: &str) -> Result<(
 /// whole job, close — the standard way. No retries, status probing or
 /// draining layered on top (2026-11-15).
 fn print_network_bytes(addr: &str, bytes: &[u8]) -> Result<(), String> {
-    let sock: std::net::SocketAddr = addr.parse().map_err(|_| format!("{addr} is not a printer address"))?;
-    let mut stream = std::net::TcpStream::connect_timeout(&sock, Duration::from_secs(5))
-        .map_err(|e| format!("cannot reach it ({e}) — is it on and on this network?"))?;
+    use std::net::ToSocketAddrs;
+    // `parse_target` accepts `host:port` for a name as well as an IP, so the
+    // address is resolved here (a name like `kitchen.local:9100` used to be
+    // refused as "not a printer address"). At most two answers are tried so
+    // a dead name cannot hold the print worker for long.
+    let socks: Vec<std::net::SocketAddr> = addr
+        .to_socket_addrs()
+        .map_err(|_| format!("{addr} is not a printer address"))?
+        .take(2)
+        .collect();
+    if socks.is_empty() {
+        return Err(format!("{addr} is not a printer address"));
+    }
+    let mut last = None;
+    let mut stream = None;
+    for sock in &socks {
+        match std::net::TcpStream::connect_timeout(sock, Duration::from_secs(5)) {
+            Ok(s) => {
+                stream = Some(s);
+                break;
+            }
+            Err(e) => last = Some(e),
+        }
+    }
+    let mut stream = stream.ok_or_else(|| {
+        let why = last.map(|e| e.to_string()).unwrap_or_default();
+        format!("cannot reach it ({why}) — is it on and on this network?")
+    })?;
     let _ = stream.set_write_timeout(Some(Duration::from_secs(30)));
     stream.write_all(bytes).map_err(|e| e.to_string())?;
     stream.flush().map_err(|e| e.to_string())?;
@@ -5351,14 +5648,31 @@ fn escpos_drawn(format: &PrintFormat, text: &str) -> ((Vec<u8>, usize), usize) {
 /// only across counts — `os_paper::place_in`). A slip at the left — where
 /// every slip sat before places existed, and still does unless the owner
 /// picks another — is sent byte for byte as before.
-pub fn escpos_job_placed(format: &PrintFormat, text: &str, roll: Option<crate::os_paper::PaperMm>) -> Vec<u8> {
+///
+/// `head_dots`: the printer's head width when the owner set it. It replaces
+/// the roll's width as the line the slip is laid on, and a slip drawn wider
+/// is cut at the head's edge here, by the same rule as the preview's cut
+/// (left: the right is cut) — never left to the device. `None` changes
+/// nothing: the picture goes out at its own width.
+pub fn escpos_job_placed(
+    format: &PrintFormat,
+    text: &str,
+    roll: Option<crate::os_paper::PaperMm>,
+    head_dots: Option<usize>,
+) -> Vec<u8> {
     let (drawn, width) = escpos_drawn(format, text);
-    let Some(roll) = roll else {
-        return crate::receipt_raster::escpos_from_drawn(drawn, width);
+    let head = head_dots.map(|h| h & !7).filter(|h| *h >= 8);
+    let roll_dots = match (head, roll) {
+        (Some(h), _) => h,
+        (None, Some(roll)) => {
+            (roll.width_mm as f32 * crate::receipt_raster::DOTS_PER_MM).round().max(8.0) as usize
+        }
+        (None, None) => return crate::receipt_raster::escpos_from_drawn(drawn, width),
     };
-    let roll_dots = (roll.width_mm as f32 * crate::receipt_raster::DOTS_PER_MM).round().max(8.0) as usize;
     let (x, _) = crate::os_paper::place_in(format.place, width as u32, 0, roll_dots as u32, 0, false);
-    if x == 0 {
+    // At the left and (with a head set) no wider than it: as drawn. Without a
+    // head a wider slip still goes out whole, as before.
+    if x == 0 && (head.is_none() || width <= roll_dots) {
         return crate::receipt_raster::escpos_from_drawn(drawn, width);
     }
     let placed = crate::receipt_raster::place_drawn(drawn, width, roll_dots, x);
@@ -6247,7 +6561,7 @@ mod tests {
             place: Default::default(),
         };
         let job = |addr: String| Job {
-            dests: vec![PrintDest { target: PrinterTarget::Network(addr), format: kot.clone(), virtual_paper: None }],
+            dests: vec![PrintDest { target: PrinterTarget::Network(addr), format: kot.clone(), virtual_paper: None, head_dots: None }],
             mode: RoutePrintMode::First,
             path: PathBuf::new(),
             text: "KOT 1\n1 x Chaas".into(),
@@ -6383,6 +6697,7 @@ mod tests {
             target: "CounterPrinter".into(),
             virtual_paper_width_mm: 0.0,
             virtual_paper_length_mm: 0.0,
+            print_head_dots: 0,
             reported_width_mm: 0.0,
             reported_length_mm: 0.0,
             reported_name: String::new(),
@@ -7274,11 +7589,11 @@ mod paper_tests {
         let text = "Tea\nCoffee\n";
         let roll = Some(crate::os_paper::PaperMm { width_mm: 80.0, length_mm: 0.0 });
         let plain = escpos_job_format(&f, text);
-        assert_eq!(escpos_job_placed(&f, text, roll), plain, "top-start: unchanged");
+        assert_eq!(escpos_job_placed(&f, text, roll, None), plain, "top-start: unchanged");
         f.place = crate::os_paper::Place::new(2, 1);
-        assert_eq!(escpos_job_placed(&f, text, None), plain, "roll not known: unchanged");
+        assert_eq!(escpos_job_placed(&f, text, None, None), plain, "roll not known: unchanged");
         let (w0, rows0) = gs_v0_rows(&plain);
-        let (w1, rows1) = gs_v0_rows(&escpos_job_placed(&f, text, roll));
+        let (w1, rows1) = gs_v0_rows(&escpos_job_placed(&f, text, roll, None));
         assert_eq!(w1, 576 / 8, "the 80 mm roll's width");
         let shift = (576 - w0 * 8) / 2;
         let dot = |rows: &[u8], w: usize, y: usize, d: usize| rows[y * w + d / 8] & (0x80 >> (d % 8)) != 0;
@@ -7307,3 +7622,9 @@ mod paper_tests {
         }
     }
 }
+
+/// Simulated printers: loopback ESC/POS devices and hooks for slow, failing
+/// or panicking devices. Nothing here touches a real printer.
+#[cfg(test)]
+#[path = "print_share_sim_tests.rs"]
+mod sim_tests;

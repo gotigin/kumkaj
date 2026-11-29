@@ -12,9 +12,38 @@
         return manager == null ? null : manager.getAdapter();
     }
 
+    // Android 12 (API 31) and later: BLUETOOTH_CONNECT is a runtime permission.
+    // The manifest declares it, but until the person allows it every call
+    // below throws SecurityException (caught, so it looked like an empty
+    // list / a failed write with no reason). Ask once, on the UI thread, and
+    // say "not yet" for this call: the person allows it, then prints again.
+    private boolean kumkajBluetoothAllowed() {
+        if (android.os.Build.VERSION.SDK_INT < 31) {
+            return true;
+        }
+        final String perm = "android.permission.BLUETOOTH_CONNECT";
+        if (checkSelfPermission(perm) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            return true;
+        }
+        Log.w(LOG_TAG, "Bluetooth printing: asking for BLUETOOTH_CONNECT");
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    requestPermissions(new String[] {perm}, 7311);
+                } catch (Throwable e) {
+                    Log.e(LOG_TAG, "requestPermissions failed", e);
+                }
+            }
+        });
+        return false;
+    }
 
     public String[] listBluetoothPrinters() {
         try {
+            if (!kumkajBluetoothAllowed()) {
+                return new String[0];
+            }
             BluetoothAdapter adapter = kumkajBluetoothAdapter();
             if (adapter == null) {
                 return new String[0];
@@ -47,6 +76,9 @@
         }
         BluetoothSocket socket = null;
         try {
+            if (!kumkajBluetoothAllowed()) {
+                return false;
+            }
             BluetoothAdapter adapter = kumkajBluetoothAdapter();
             if (adapter == null) {
                 return false;

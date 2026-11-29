@@ -920,3 +920,18 @@ sel_copy	Kopyahin
 sel_select_all	Piliin lahat
 sel_copied	Nakopya na
 nav_loading	Naglo-load…
+bill_line_logo	Logo
+bill_logo_picture	Larawan
+bill_logo_help	Lapad at taas sa px. Ang blangko ay sumusunod sa larawan: isang blangko ay nananatili ang hugis, parehong blangko ay gagamit ng sariling laki; kapag parehong nakatakda, ipinapasok ito sa loob, hindi kailanman binabanat. Walang larawan: ang ipinapakitang logo ay nagtatabi ng taas nito bilang bakanteng espasyo; inaalis ito ng Itago.
+bill_logo_choose	Pumili ng larawan
+bill_logo_remove	Alisin ang larawan
+bill_logo_none	Walang larawan
+bill_logo_unreadable	Hindi ito larawang mababasa ng app
+bill_logo_width	Lapad (px)
+bill_logo_height	Taas (px)
+bill_logo_tones	Mga kulay-abo
+bill_logo_tones_help	Buo: bawat tuldok ay itim o puti, para sa malilinaw na logo. May lilim: nagiging pinong disenyo ng tuldok ang kulay-abo, para sa mga larawan at malambot na lilim.
+bill_logo_solid	Buo
+bill_logo_shaded	May lilim
+print_head_dots	Lapad ng print head (tuldok)
+print_head_dots_help	Mga tuldok sa lapad ng thermal head — 384 sa karamihan ng 58 mm na printer, 576 sa karamihan ng 80 mm, 832 sa ilang 104 mm (tingnan ang manual). Para lang sa ESC/POS. Ang mas malapad na resibo ay pinuputol sa gilid ng head sa halip na ibalot sa susunod na linya. Blangko: ipapadala ayon sa guhit.

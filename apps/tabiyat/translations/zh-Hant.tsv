@@ -921,3 +921,18 @@ sel_copy	複製
 sel_select_all	全選
 sel_copied	已複製
 nav_loading	載入中…
+bill_line_logo	標誌
+bill_logo_picture	圖片
+bill_logo_help	寬度和高度以 px 計。留空就跟隨圖片：留空一項保持比例，兩項都留空用圖片原尺寸；兩項都填就放進框內，絕不拉伸。沒有圖片：顯示中的標誌保留其高度作為空白；隱藏則移除。
+bill_logo_choose	選擇圖片
+bill_logo_remove	移除圖片
+bill_logo_none	沒有圖片
+bill_logo_unreadable	這不是本應用程式能讀取的圖片
+bill_logo_width	寬度 (px)
+bill_logo_height	高度 (px)
+bill_logo_tones	灰階
+bill_logo_tones_help	實心：每個點非黑即白，適合清晰的標誌。網點：灰色變成細密的點狀紋理，適合照片和柔和陰影。
+bill_logo_solid	實心
+bill_logo_shaded	網點
+print_head_dots	打印頭寬度（點）
+print_head_dots_help	熱敏打印頭橫向的點數：多數 58 mm 打印機為 384，多數 80 mm 為 576，部分 104 mm 為 832（請參閱說明書）。僅用於 ESC/POS。比此更寬的單據會在打印頭邊緣被裁掉，而不會折到下一行。留空：按繪製的原樣發送。

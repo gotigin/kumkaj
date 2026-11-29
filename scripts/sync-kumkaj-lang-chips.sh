@@ -1,53 +1,47 @@
 #!/usr/bin/env bash
 # Regenerate kumkaj.com §06 WordChips from apps/khaynjo LANGUAGES.
 # Run after changing the catalogue. check-language-parity.sh enforces app equality.
+# Bash + awk + sed only.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-python3 - "$ROOT" <<'PY'
-import re, sys
-from pathlib import Path
-root = Path(sys.argv[1])
-locale = (root / "apps/khaynjo/src/locale.rs").read_text()
-start = locale.find("pub const LANGUAGES")
-end = locale.find("\n];", start)
-chunk = locale[start:end]
-rows = re.findall(
-    r'code:\s*"([^"]+)"\s*,\s*name_en:\s*"([^"]*)"\s*,\s*native_name:\s*"([^"]*)"',
-    chunk,
-)
-if len(rows) < 100:
-    raise SystemExit(f"expected ~115 languages, got {len(rows)}")
+LOCALE="$ROOT/apps/khaynjo/src/locale.rs"
+UI="$ROOT/sites/kumkaj/src/ui.rs"
+INDENT='                                '
 
-def esc(s: str) -> str:
-    return s.replace("\\", "\\\\").replace('"', '\\"')
+# "code<TAB>native name" for every LANGUAGES row.
+rows="$(awk '/^pub const LANGUAGES/ { on = 1 } on && /^\];/ { exit } on' "$LOCALE" \
+  | sed -n 's/.*code: *"\([^"]*\)" *, *name_en: *"[^"]*" *, *native_name: *"\([^"]*\)".*/\1\t\2/p')"
+count="$(printf '%s\n' "$rows" | grep -c .)"
+if [[ "$count" -lt 100 ]]; then
+  echo "expected ~115 languages, got $count" >&2
+  exit 1
+fi
 
-food = {
-    "en": "Food ready",
-    "hi": "खाना तैयार",
-    "gu": "જમવાનું તૈયાર",
-    "ta": "உணவு தயார்",
-    "bn": "খাবার তৈরি",
-    "ur": "کھانا تیار",
-}
-lines = []
-for code, _name_en, native in rows:
-    word = food.get(code, native)
-    lines.append(
-        f'                                WordChip{{lang.body: "{esc(native)}" word.body: "{esc(word)}"}}'
-    )
-block = "\n".join(lines)
-ui = root / "sites/kumkaj/src/ui.rs"
-text = ui.read_text()
-begin, endm = "// BEGIN CATALOGUE_LANG_CHIPS", "// END CATALOGUE_LANG_CHIPS"
-if begin not in text or endm not in text:
-    raise SystemExit("markers missing in sites/kumkaj/src/ui.rs — run once by hand")
-text = re.sub(
-    re.escape(begin) + r".*?" + re.escape(endm),
-    begin + "\n" + block + "\n                                " + endm,
-    text,
-    count=1,
-    flags=re.S,
+declare -A FOOD=(
+  [en]="Food ready"
+  [hi]="खाना तैयार"
+  [gu]="જમવાનું તૈયાર"
+  [ta]="உணவு தயார்"
+  [bn]="খাবার তৈরি"
+  [ur]="کھانا تیار"
 )
-ui.write_text(text)
-print(f"synced {len(rows)} WordChips into sites/kumkaj/src/ui.rs")
-PY
+esc() { local s="${1//\\/\\\\}"; printf '%s' "${s//\"/\\\"}"; }
+
+BLOCK="$(mktemp)"
+trap 'rm -f "$BLOCK" "$BLOCK.new"' EXIT
+while IFS=$'\t' read -r code native; do
+  word="${FOOD[$code]:-$native}"
+  printf '%sWordChip{lang.body: "%s" word.body: "%s"}\n' "$INDENT" "$(esc "$native")" "$(esc "$word")"
+done <<< "$rows" > "$BLOCK"
+
+if ! grep -qF '// BEGIN CATALOGUE_LANG_CHIPS' "$UI" || ! grep -qF '// END CATALOGUE_LANG_CHIPS' "$UI"; then
+  echo "markers missing in sites/kumkaj/src/ui.rs — run once by hand" >&2
+  exit 1
+fi
+awk -v block="$BLOCK" '
+  /\/\/ BEGIN CATALOGUE_LANG_CHIPS/ { print; while ((getline line < block) > 0) print line; skip = 1; next }
+  /\/\/ END CATALOGUE_LANG_CHIPS/ { skip = 0 }
+  !skip { print }
+' "$UI" > "$BLOCK.new"
+mv -f "$BLOCK.new" "$UI"
+echo "synced $count WordChips into sites/kumkaj/src/ui.rs"

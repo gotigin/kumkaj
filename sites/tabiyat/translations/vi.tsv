@@ -121,6 +121,7 @@ acct_phone	Điện thoại
 acct_mobile	Số di động
 acct_send_sms	Gửi mã SMS
 acct_sms_code	Mã SMS
+acct_sms_expired	Phiên SMS đã hết hạn — hãy yêu cầu mã mới.
 acct_confirm_code	Xác nhận mã
 acct_signed_in	Đã đăng nhập
 acct_signed_in_as	Đăng nhập với tên

@@ -6,7 +6,7 @@ script_mod! {
     // Multi-script UI fonts: Makepad falls through FontFamily members when a
     // glyph is missing. Cover Indian scheduled scripts + famous world scripts.
     // `icons` (Font Awesome) supplies ✕ ⌫ ✓ etc. that Noto Sans lacks.
-    // CJK (zh/ja/ko) comes from Makepad's LXGW WenKai.
+    // CJK (zh / zh-Hant / ja / ko): the AppCJK-*.otf cuts below (docs/FONTS.md).
     let WorldFonts = FontFamily{
         latin := FontMember{res: crate_resource("self:resources/fonts/NotoSans-Regular.ttf") asc: -0.1 desc: 0.0}
         devanagari := FontMember{res: crate_resource("self:resources/fonts/NotoSansDevanagari-Regular.ttf") asc: 0.0 desc: 0.0}
@@ -32,6 +32,17 @@ script_mod! {
         armenian := FontMember{res: crate_resource("self:resources/fonts/NotoSansArmenian-Regular.ttf") asc: 0.0 desc: 0.0}
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
+        // CJK: four cuts of Noto Sans CJK (~7.4 MB together; the 19 MB LXGW
+        // below stays out), one per language: the packs' words and the
+        // everyday characters of each (GB 2312 / Big5 / JIS / KS X 1001
+        // level 1) — so a dish name the owner types in Chinese, Japanese or
+        // Korean draws too. Order = which face a Han character shared by two
+        // of them is drawn from (SC first). Rebuild with
+        // `scripts/site-cjk-font.sh apps/khaynjo` (docs/FONTS.md).
+        cjk_sc := FontMember{res: crate_resource("self:resources/fonts/AppCJK-SC.otf") asc: 0.0 desc: 0.0}
+        cjk_tc := FontMember{res: crate_resource("self:resources/fonts/AppCJK-TC.otf") asc: 0.0 desc: 0.0}
+        cjk_jp := FontMember{res: crate_resource("self:resources/fonts/AppCJK-JP.otf") asc: 0.0 desc: 0.0}
+        cjk_kr := FontMember{res: crate_resource("self:resources/fonts/AppCJK-KR.otf") asc: 0.0 desc: 0.0}
         // Icons only here. Do NOT attach LXGW (~19 MB) or NotoColorEmoji
         // (~11 MB): Makepad loads every FontFamily member on first use, and
         // those two alone left Android (Mali-T830 / AGS2) on a black
@@ -66,6 +77,15 @@ script_mod! {
         armenian := FontMember{res: crate_resource("self:resources/fonts/NotoSansArmenian-Regular.ttf") asc: 0.0 desc: 0.0}
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
+        // CJK: four small cuts of Noto Sans CJK (~1.4 MB together), one per
+        // language pack — NOT the 19 MB LXGW below. Order = which face a
+        // Han character shared by two packs is drawn from (SC first).
+        // Rebuild with `scripts/site-cjk-font.sh apps/khaynjo` after a
+        // zh / zh-Hant / ja / ko row changes (docs/FONTS.md).
+        cjk_sc := FontMember{res: crate_resource("self:resources/fonts/AppCJK-SC.otf") asc: 0.0 desc: 0.0}
+        cjk_tc := FontMember{res: crate_resource("self:resources/fonts/AppCJK-TC.otf") asc: 0.0 desc: 0.0}
+        cjk_jp := FontMember{res: crate_resource("self:resources/fonts/AppCJK-JP.otf") asc: 0.0 desc: 0.0}
+        cjk_kr := FontMember{res: crate_resource("self:resources/fonts/AppCJK-KR.otf") asc: 0.0 desc: 0.0}
         // Same rule as WorldFonts: no LXGW / emoji in the family used by
         // every Label on first paint (Android black-screen / first-run).
         icons := FontMember{res: crate_resource("self:resources/fonts/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
@@ -10487,6 +10507,23 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                             View{width: Fill height: Fit flow: Right spacing: 8
                                                 printer_paper_w_input := FieldInput{width: Fill empty_text: ""}
                                                 printer_paper_l_input := FieldInput{width: Fill empty_text: ""}
+                                            }
+                                        }
+                                        // The thermal head's width in dots (ESC/POS): typed, or one of the
+                                        // three common heads — 58 mm 384, 80 mm 576, 104 mm 832 — as
+                                        // chips that are only numbers (nothing to translate).
+                                        // docs/PRINTER.md § How the job is sent.
+                                        View{width: Fill height: Fit flow: Down spacing: 4
+                                            margin: Inset{left: 0. right: 0. top: 8. bottom: 0.}
+                                            View{width: Fill height: Fit flow: Right spacing: 0 align: Align{y: 0.5}
+                                                h_printer_head := WrapLabel{width: Fit body: "Print head width (dots)" font_color: #x6B4A3F font_size: 12.}
+                                                printer_head_help := InfoHelp{tip: " "}
+                                            }
+                                            View{width: Fill height: Fit flow: Right{wrap: true} spacing: 8 align: Align{y: 0.5}
+                                                printer_head_input := FieldInput{width: 120 empty_text: ""}
+                                                head_dots_384 := ChipBtn{text: "384"}
+                                                head_dots_576 := ChipBtn{text: "576"}
+                                                head_dots_832 := ChipBtn{text: "832"}
                                             }
                                         }
                                     }

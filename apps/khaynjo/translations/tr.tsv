@@ -1464,3 +1464,5 @@ items_tmpl_heading	Ürün şablonları
 items_tmpl_help	Menünüz için yemekler, kategoriler ve fotoğraflar. Mağaza ayarları ve personel olduğu gibi kalır.
 public_tmpl_help	Herkesin indirebileceği başlangıç menüleri. Bir kez internet gerekir.
 private_tmpl_help	Khaynjo bağlantınızdan gelen 12 haneli kodla korunan müşteri menüleri.
+print_head_dots	Yazdırma başlığı genişliği (nokta)
+print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.

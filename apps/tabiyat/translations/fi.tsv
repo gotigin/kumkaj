@@ -920,3 +920,18 @@ sel_copy	Kopioi
 sel_select_all	Valitse kaikki
 sel_copied	Kopioitu
 nav_loading	Ladataan…
+bill_line_logo	Logo
+bill_logo_picture	Kuva
+bill_logo_help	Leveys ja korkeus px:nä. Tyhjä seuraa kuvaa: yksi tyhjä säilyttää muodon, molemmat tyhjät käyttävät kuvan omaa kokoa; molemmat asetettuina kuva sovitetaan sisään, ei koskaan venytettynä. Ei kuvaa: näytetty logo pitää korkeutensa tyhjänä tilana; Piilota poistaa sen.
+bill_logo_choose	Valitse kuva
+bill_logo_remove	Poista kuva
+bill_logo_none	Ei kuvaa
+bill_logo_unreadable	Ei kuva, jota sovellus osaa lukea
+bill_logo_width	Leveys (px)
+bill_logo_height	Korkeus (px)
+bill_logo_tones	Harmaasävyt
+bill_logo_tones_help	Tasainen: jokainen piste musta tai valkoinen, teräville logoille. Varjostettu: harmaasävyistä tulee hienoja pistekuvioita, valokuville ja pehmeille varjoille.
+bill_logo_solid	Tasainen
+bill_logo_shaded	Varjostettu
+print_head_dots	Tulostuspään leveys (pistettä)
+print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.

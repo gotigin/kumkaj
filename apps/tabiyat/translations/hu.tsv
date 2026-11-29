@@ -920,3 +920,18 @@ sel_copy	Másolás
 sel_select_all	Az összes kijelölése
 sel_copied	Másolva
 nav_loading	Betöltés…
+bill_line_logo	Logó
+bill_logo_picture	Kép
+bill_logo_help	Szélesség és magasság px-ben. Az üres a képet követi: az egyik üres megtartja az alakot, mindkettő üres a kép saját méretét használja; mindkettő megadva belül illeszti, soha nem nyújtja. Nincs kép: a látható logó megtartja magasságát üres helyként; az Elrejtés eltávolítja.
+bill_logo_choose	Kép kiválasztása
+bill_logo_remove	Kép eltávolítása
+bill_logo_none	Nincs kép
+bill_logo_unreadable	Nem olyan kép, amelyet az alkalmazás olvasni tud
+bill_logo_width	Szélesség (px)
+bill_logo_height	Magasság (px)
+bill_logo_tones	Szürkék
+bill_logo_tones_help	Tömör: minden pont fekete vagy fehér, éles logókhoz. Árnyalt: a szürkék finom pontmintává válnak, fotókhoz és lágy árnyékoláshoz.
+bill_logo_solid	Tömör
+bill_logo_shaded	Árnyalt
+print_head_dots	Nyomtatófej szélessége (pont)
+print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.

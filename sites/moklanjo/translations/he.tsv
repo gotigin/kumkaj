@@ -148,6 +148,7 @@ acct_phone	טלפון
 acct_mobile	מספר נייד
 acct_send_sms	שליחת קוד SMS
 acct_sms_code	קוד SMS
+acct_sms_expired	פג תוקף ההפעלה של ה-SMS — בקשו קוד חדש.
 acct_confirm_code	אישור הקוד
 acct_signed_in	מחובר
 acct_signed_in_as	מחובר בתור

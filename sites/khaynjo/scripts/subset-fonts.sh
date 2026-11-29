@@ -18,9 +18,8 @@
 #
 #   ./sites/khaynjo/scripts/subset-fonts.sh <staged public dir>
 #
-# Needs pyftsubset (fonttools). Without it the fonts stay whole: the site
-# works the same and a first visit is heavier. Text a visitor types in a
-# script the site's own copy does not use shows empty boxes — add a sample
+# Needs cargo: the cutting is tools/font-tools, built on first use.
+# Text a visitor types in a script the site's own copy does not use shows empty boxes — add a sample
 # of it to the sources if that ever matters.
 # Used by preview-web.sh and deploy-firebase.sh.
 set -euo pipefail
@@ -42,10 +41,9 @@ if [[ ! -d "$FONT_DIR" ]]; then
   echo "error: no fonts at $FONT_DIR" >&2
   exit 1
 fi
-if ! command -v pyftsubset >/dev/null 2>&1; then
-  echo "note: pyftsubset (fonttools) is not installed — fonts stay whole"
-  exit 0
-fi
+WS="$(cd "$SITE/../.." && pwd)"
+cargo build -q --release --manifest-path "$WS/Cargo.toml" -p font-tools
+FONT_TOOLS="$WS/target/release/font-tools"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -74,9 +72,9 @@ if [[ -z "$FA_RANGES" ]]; then
 fi
 
 # Pin Baloo 2 to the instance ui.rs asks for (FontMember weight: 720.0).
-if [[ -f "$FONT_DIR/Baloo2-Variable.ttf" ]] && command -v fonttools >/dev/null 2>&1; then
+if [[ -f "$FONT_DIR/Baloo2-Variable.ttf" ]]; then
   before_pin="$(stat -c %s "$FONT_DIR/Baloo2-Variable.ttf")"
-  if fonttools varLib.instancer "$FONT_DIR/Baloo2-Variable.ttf" \
+  if "$FONT_TOOLS" instance "$FONT_DIR/Baloo2-Variable.ttf" \
       wght=720 \
       -o "$WORK/Baloo2-Variable.ttf" > "$WORK/pin.txt" 2>&1; then
     cp "$WORK/Baloo2-Variable.ttf" "$FONT_DIR/Baloo2-Variable.ttf"
@@ -99,11 +97,11 @@ for font in "$FONT_DIR"/*.ttf "$FONT_DIR"/*.otf "$OUT"/makepad_widgets/resources
     fa-solid*) ranges="$ranges,$FA_RANGES" ;;  # PUA icons from `\u{…}` in sources
     *) ranges="$ranges,$LATIN_MORE" ;;
   esac
-  if ! pyftsubset "$font" --output-file="$WORK/$name" \
+  if ! "$FONT_TOOLS" subset "$font" --output-file="$WORK/$name" \
       --text-file="$WORK/chars.txt" --unicodes="$ranges" \
       --layout-features='*' --notdef-outline --no-hinting --obfuscate-names \
       > "$WORK/log.txt" 2>&1; then
-    echo "error: pyftsubset failed on $name" >&2
+    echo "error: font-tools subset failed on $name" >&2
     cat "$WORK/log.txt" >&2
     exit 1
   fi

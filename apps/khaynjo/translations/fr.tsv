@@ -1464,3 +1464,5 @@ items_tmpl_heading	Modèles d'articles
 items_tmpl_help	Plats, catégories et photos pour votre menu. Les réglages de la boutique et le personnel restent inchangés.
 public_tmpl_help	Menus de départ que tout le monde peut télécharger. Internet requis une fois.
 private_tmpl_help	Menus clients protégés par un code à 12 chiffres de votre contact Khaynjo.
+print_head_dots	Largeur de la tête d'impression (points)
+print_head_dots_help	Points sur la largeur de la tête thermique : 384 sur la plupart des imprimantes de 58 mm, 576 sur la plupart de celles de 80 mm, 832 sur certaines de 104 mm (voir son manuel). Uniquement pour ESC/POS. Un ticket plus large est coupé au bord de la tête au lieu de passer à la ligne suivante. Vide : envoyé tel que dessiné.

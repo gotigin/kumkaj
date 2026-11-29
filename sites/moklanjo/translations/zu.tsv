@@ -148,6 +148,7 @@ acct_phone	Ifoni
 acct_mobile	Inombolo yeselula
 acct_send_sms	Thumela ikhodi ye-SMS
 acct_sms_code	Ikhodi ye-SMS
+acct_sms_expired	Iseshini ye-SMS iphelile — cela ikhodi entsha.
 acct_confirm_code	Qinisekisa ikhodi
 acct_signed_in	Ungenile
 acct_signed_in_as	Ungene njengo

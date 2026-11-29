@@ -1464,3 +1464,5 @@ items_tmpl_heading	Modèl atik
 items_tmpl_help	Plat, kategori ak foto pou meni ou. Paramèt boutik la ak anplwaye yo rete jan yo ye a.
 public_tmpl_help	Meni pou kòmanse ke nenpòt moun ka telechaje. Bezwen entènèt yon fwa.
 private_tmpl_help	Meni kliyan ki fèmen ak yon kòd 12 chif ki soti nan kontak Khaynjo ou.
+print_head_dots	Lajè tèt enprimant lan (pwen)
+print_head_dots_help	Pwen sou lajè tèt tèmik la — 384 sou pifò enprimant 58 mm, 576 sou pifò 80 mm, 832 sou kèk 104 mm (gade manyèl li). Pou ESC/POS sèlman. Yon resi ki pi laj koupe nan bò tèt la, li pa vire sou liy ki vin apre a. Vid: voye jan li dessine a.

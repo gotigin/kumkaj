@@ -1464,3 +1464,5 @@ items_tmpl_heading	Iitemplate zezinto
 items_tmpl_help	Izitya, iindidi neefoto zemenyu yakho. Iisetingi zevenkile nabasebenzi bahlala benjalo.
 public_tmpl_help	Iimenyu zokuqala nabani na anokuzikhuphela. Kufuneka i-intanethi kanye.
 private_tmpl_help	Iimenyu zabathengi ezitshixwe ngekhowudi yamanani ali-12 evela kumnxibelelanisi wakho weKhaynjo.
+print_head_dots	Ububanzi beshiti lokushicilela (amachaphaza)
+print_head_dots_help	Amachaphaza ngaphesheya kwentloko yobushushu — 384 kwiprinta ezininzi ze-58 mm, 576 kwezininzi ze-80 mm, 832 kwezinye ze-104 mm (jonga incwadi yayo). Yeye-ESC/POS kuphela. Isilipi esibanzi ngakumbi sinqunyulwa emphethweni wentloko, asivingcelwa kumgca olandelayo. Ayinanto: ithunyelwa njengoko yayilwe.

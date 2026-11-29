@@ -124,6 +124,7 @@ acct_phone	Τηλέφωνο
 acct_mobile	Αριθμός κινητού
 acct_send_sms	Αποστολή κωδικού SMS
 acct_sms_code	Κωδικός SMS
+acct_sms_expired	Η συνεδρία SMS έληξε — ζητήστε νέο κωδικό.
 acct_confirm_code	Επιβεβαίωση κωδικού
 acct_signed_in	Συνδεθήκατε
 acct_signed_in_as	Σύνδεση ως

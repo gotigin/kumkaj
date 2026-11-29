@@ -12,7 +12,7 @@
 #   sites/khaynjo/src/world_shelf.rs                           generated table
 # Countries without a photo keep their names and show an honest "photo
 # coming" card (research SKIPS.md). Re-run after the pack changes.
-# bash + jq + ImageMagick (no Python).
+# bash + jq + ImageMagick 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"

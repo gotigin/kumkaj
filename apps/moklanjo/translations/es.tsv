@@ -939,3 +939,5 @@ sel_copy	Copiar
 sel_select_all	Seleccionar todo
 sel_copied	Copiado
 nav_loading	Cargando…
+print_head_dots	Ancho del cabezal de impresión (puntos)
+print_head_dots_help	Puntos a lo ancho del cabezal térmico: 384 en la mayoría de las impresoras de 58 mm, 576 en la mayoría de las de 80 mm, 832 en algunas de 104 mm (consulte su manual). Solo para ESC/POS. Un recibo más ancho se corta en el borde del cabezal en lugar de pasar a la línea siguiente. En blanco: se envía tal como se dibuja.

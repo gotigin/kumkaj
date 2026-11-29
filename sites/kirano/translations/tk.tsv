@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Mobil belgi
 acct_send_sms	SMS koduny iber
 acct_sms_code	SMS kody
+acct_sms_expired	SMS sessiýasynyň möhleti gutardy — täze kod soraň.
 acct_confirm_code	Kody tassykla
 acct_signed_in	Girildi
 acct_signed_in_as	Giren akkaunt

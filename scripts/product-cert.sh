@@ -8,7 +8,7 @@
 #   ./scripts/product-cert.sh --tier=store    # full + cross-compile + store asserts
 #
 # Exit 0 only when every selected tier passes. Reports under local/product-cert/.
-# Bash only — see .cursor/rules/no-python-scripts.mdc.
+# Bash only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -148,6 +148,7 @@ acct_phone	Ekwentị
 acct_mobile	Nọmba ekwentị
 acct_send_sms	Ziga koodu SMS
 acct_sms_code	Koodu SMS
+acct_sms_expired	Oge SMS agwụla — rịọ koodu ọhụrụ.
 acct_confirm_code	Kwado koodu
 acct_signed_in	Ị banyela
 acct_signed_in_as	Ị banyere dịka

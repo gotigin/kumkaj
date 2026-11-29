@@ -121,6 +121,7 @@ acct_phone	Telefonoa
 acct_mobile	Mugikorreko zenbakia
 acct_send_sms	Bidali SMS kodea
 acct_sms_code	SMS kodea
+acct_sms_expired	SMS saioa iraungi da — eskatu kode berri bat.
 acct_confirm_code	Berretsi kodea
 acct_signed_in	Saioa hasita
 acct_signed_in_as	Saioa hasita honela:

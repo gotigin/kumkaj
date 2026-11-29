@@ -920,3 +920,18 @@ sel_copy	Copiar
 sel_select_all	Seleccionar todo
 sel_copied	Copiado
 nav_loading	Cargando…
+bill_line_logo	Logotipo
+bill_logo_picture	Imaxe
+bill_logo_help	Largura e altura en px. O baleiro segue a imaxe: un baleiro conserva a forma, os dous baleiros usan o seu tamaño; os dous fixados encaixana dentro, nunca estirada. Sen imaxe: un logotipo visible garda a súa altura como espazo en branco; Ocultar quítao.
+bill_logo_choose	Escoller imaxe
+bill_logo_remove	Quitar a imaxe
+bill_logo_none	Sen imaxe
+bill_logo_unreadable	Non é unha imaxe que a app poida ler
+bill_logo_width	Largura (px)
+bill_logo_height	Altura (px)
+bill_logo_tones	Grises
+bill_logo_tones_help	Sólido: cada punto negro ou branco, para logotipos nítidos. Sombreado: os grises vólvense tramas de puntos finos, para fotos e sombras suaves.
+bill_logo_solid	Sólido
+bill_logo_shaded	Sombreado
+print_head_dots	Ancho do cabezal de impresión (puntos)
+print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.

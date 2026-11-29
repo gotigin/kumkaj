@@ -920,3 +920,18 @@ sel_copy	Kopírovať
 sel_select_all	Vybrať všetko
 sel_copied	Skopírované
 nav_loading	Načítava sa…
+bill_line_logo	Logo
+bill_logo_picture	Obrázok
+bill_logo_help	Šírka a výška v px. Prázdne sa riadi obrázkom: jedno prázdne zachová tvar, obe prázdne použijú jeho veľkosť; obe zadané ho vložia dovnútra, nikdy roztiahnutý. Bez obrázka: zobrazené logo ponechá svoju výšku ako prázdne miesto; Skryť ho odstráni.
+bill_logo_choose	Vybrať obrázok
+bill_logo_remove	Odstrániť obrázok
+bill_logo_none	Žiadny obrázok
+bill_logo_unreadable	Nie je to obrázok, ktorý aplikácia vie prečítať
+bill_logo_width	Šírka (px)
+bill_logo_height	Výška (px)
+bill_logo_tones	Sivé tóny
+bill_logo_tones_help	Plné: každá bodka čierna alebo biela, pre ostré logá. Tieňované: sivé tóny sa zmenia na jemný vzor bodiek, pre fotky a jemné tiene.
+bill_logo_solid	Plné
+bill_logo_shaded	Tieňované
+print_head_dots	Šírka tlačovej hlavy (body)
+print_head_dots_help	Body naprieč termálnou hlavou — 384 pri väčšine tlačiarní 58 mm, 576 pri väčšine 80 mm, 832 pri niektorých 104 mm (pozri návod). Len pre ESC/POS. Širší blok sa odreže na okraji hlavy a nezalomí sa na ďalší riadok. Prázdne: odošle sa tak, ako je nakreslený.

@@ -121,6 +121,7 @@ acct_phone	Telefon
 acct_mobile	Număr de mobil
 acct_send_sms	Trimite codul prin SMS
 acct_sms_code	Cod SMS
+acct_sms_expired	Sesiunea SMS a expirat — solicită un cod nou.
 acct_confirm_code	Confirmă codul
 acct_signed_in	Autentificat
 acct_signed_in_as	Autentificat ca

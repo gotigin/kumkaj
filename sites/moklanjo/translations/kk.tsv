@@ -148,6 +148,7 @@ acct_phone	Телефон
 acct_mobile	Ұялы телефон нөмірі
 acct_send_sms	SMS кодын жіберу
 acct_sms_code	SMS коды
+acct_sms_expired	SMS сеансының мерзімі аяқталды — жаңа код сұраңыз.
 acct_confirm_code	Кодты растау
 acct_signed_in	Кірді
 acct_signed_in_as	Кірген аккаунт

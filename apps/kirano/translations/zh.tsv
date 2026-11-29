@@ -908,3 +908,18 @@ sel_copy	复制
 sel_select_all	全选
 sel_copied	已复制
 nav_loading	加载中…
+bill_line_logo	标志
+bill_logo_picture	图片
+bill_logo_help	宽度和高度以 px 计。留空则跟随图片：留空一项保持比例，两项都留空用图片原尺寸；两项都填则放入框内，绝不拉伸。没有图片：显示中的标志保留其高度作为空白；隐藏则移除。
+bill_logo_choose	选择图片
+bill_logo_remove	移除图片
+bill_logo_none	没有图片
+bill_logo_unreadable	这不是本应用能读取的图片
+bill_logo_width	宽度 (px)
+bill_logo_height	高度 (px)
+bill_logo_tones	灰度
+bill_logo_tones_help	实心：每个点非黑即白，适合清晰的标志。网点：灰色变成细密的点状纹理，适合照片和柔和阴影。
+bill_logo_solid	实心
+bill_logo_shaded	网点
+print_head_dots	打印头宽度（点）
+print_head_dots_help	热敏打印头横向的点数：多数 58 mm 打印机为 384，多数 80 mm 为 576，部分 104 mm 为 832（请参阅说明书）。仅用于 ESC/POS。比此更宽的小票会在打印头边缘被裁掉，而不会折到下一行。留空：按绘制的原样发送。

@@ -121,6 +121,7 @@ acct_phone	ഫോൺ
 acct_mobile	മൊബൈൽ നമ്പർ
 acct_send_sms	SMS കോഡ് അയയ്ക്കൂ
 acct_sms_code	SMS കോഡ്
+acct_sms_expired	SMS സെഷൻ കാലഹരണപ്പെട്ടു — പുതിയ കോഡ് അഭ്യർത്ഥിക്കുക.
 acct_confirm_code	കോഡ് സ്ഥിരീകരിക്കൂ
 acct_signed_in	സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു
 acct_signed_in_as	സൈൻ ഇൻ ചെയ്ത അക്കൗണ്ട്

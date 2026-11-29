@@ -344,8 +344,8 @@ change):
   families. Doing either returns empty boxes (tofu).
 - **Fonts are cut to the site's own characters when the tree is staged** —
   `sites/<site>/scripts/subset-fonts.sh`, called by `preview-web.sh` and
-  `deploy-firebase.sh` (needs `pyftsubset` from fonttools; without it the
-  fonts stay whole and the site works the same). It rewrites the staged
+  `deploy-firebase.sh` (builds `tools/font-tools` on first use; it cuts the
+  fonts with the shaping tables kept). It rewrites the staged
   copies only — `resources/fonts/` stays whole for the native build — to
   every character found in `src/*.rs` plus plain Latin, keeps the shaping
   tables for what stays, and replaces the font names with placeholders
@@ -354,7 +354,7 @@ change):
   (NewCMMath ~1.2 MB, NotoColorEmoji, JetBrains Mono, unused Plex italics,
   widget icon SVGs, duplicate `fa-solid` when the site ships its own) — those
   were copied by cargo-makepad but never declared by the sites.
-  Variable display faces are pinned to the `ui.rs` weight before subset
+  Variable display faces are pinned to the `ui.rs` weight (`font-tools instance`) before subset
   (kumkaj Fraunces `wght=620`, khaynjo Baloo 2 `wght=720`; moklanjo Anek).
 - **Versioned and cached:** deploy gives the wasm and its loader
   `?v=<build id>`, and `firebase.json` now serves `*.wasm` `immutable`, so a

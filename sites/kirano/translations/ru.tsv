@@ -124,6 +124,7 @@ acct_phone	Телефон
 acct_mobile	Номер мобильного
 acct_send_sms	Отправить SMS-код
 acct_sms_code	SMS-код
+acct_sms_expired	Сеанс SMS истёк — запросите новый код.
 acct_confirm_code	Подтвердить код
 acct_signed_in	Вход выполнен
 acct_signed_in_as	Вы вошли как

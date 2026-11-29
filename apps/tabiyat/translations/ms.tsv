@@ -920,3 +920,18 @@ sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
 nav_loading	Memuatkan…
+bill_line_logo	Logo
+bill_logo_picture	Gambar
+bill_logo_help	Lebar dan tinggi dalam px. Kosong mengikut gambar: satu kosong mengekalkan bentuknya, kedua-duanya kosong guna saiz sendiri; kedua-duanya diisi muatkannya di dalam, tidak sekali-kali diregangkan. Tiada gambar: logo yang ditunjukkan menyimpan tingginya sebagai ruang kosong; Sembunyi membuangnya.
+bill_logo_choose	Pilih gambar
+bill_logo_remove	Buang gambar
+bill_logo_none	Tiada gambar
+bill_logo_unreadable	Bukan gambar yang boleh dibaca oleh aplikasi ini
+bill_logo_width	Lebar (px)
+bill_logo_height	Tinggi (px)
+bill_logo_tones	Kelabu
+bill_logo_tones_help	Padu: setiap titik hitam atau putih, untuk logo yang tajam. Berbayang: kelabu menjadi corak titik halus, untuk foto dan bayang lembut.
+bill_logo_solid	Padu
+bill_logo_shaded	Berbayang
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.

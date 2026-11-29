@@ -1464,3 +1464,5 @@ items_tmpl_heading	Mba'e techaukaha
 items_tmpl_help	Tembi'u, mba'e jehaipy ha ta'anga ne menu-pe guarã. Tenda ñemboheko ha mba'apoharakuéra opyta ojeguáicha.
 public_tmpl_help	Menu ñepyrũrã oimeraẽva ikatúva omboguejy. Oikotevẽ internet peteĩ jey.
 private_tmpl_help	Cliente menu oñeñongatúva 12 papapy código rehe ne Khaynjo kuatiápe guive.
+print_head_dots	Impresión akã pe (punto)
+print_head_dots_help	Punto akã térmico pe — 384 hetave 58 mm impresora-pe, 576 hetave 80 mm-pe, 832 ambue 104 mm-pe (ehecha manual). ESC/POS rehegua añoite. Papel pe ipe'aguive oñekorta akã rembe'ýpe, ndojeruréi hendápe pe línea oúva rehe. Nandi: ojeheja ojejapo haguáicha.

@@ -11,7 +11,7 @@
 # Sites: every pack has every locale.rs EN key (no "@@EN@@ " stand-in, none
 # empty, {placeholders} kept) — the same rules as `cargo test -p <site>-site`.
 #
-# Bash + gawk only — do not reintroduce Python for this gate.
+# Bash + gawk only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

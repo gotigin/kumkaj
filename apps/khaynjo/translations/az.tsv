@@ -1464,3 +1464,5 @@ items_tmpl_heading	Məhsul şablonları
 items_tmpl_help	Menyunuz üçün yeməklər, kateqoriyalar və şəkillər. Mağaza ayarları və işçilər olduğu kimi qalır.
 public_tmpl_help	Hər kəsin endirə biləcəyi başlanğıc menyular. Bir dəfə internet lazımdır.
 private_tmpl_help	Khaynjo əlaqənizdən gələn 12 rəqəmli kodla qorunan müştəri menyuları.
+print_head_dots	Çap başlığının eni (nöqtə)
+print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.

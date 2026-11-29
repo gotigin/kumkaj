@@ -908,3 +908,18 @@ sel_copy	Copia
 sel_select_all	Seleziona tutto
 sel_copied	Copiato
 nav_loading	Caricamento…
+bill_line_logo	Logo
+bill_logo_picture	Immagine
+bill_logo_help	Larghezza e altezza in px. Vuoto segue l'immagine: uno vuoto ne mantiene la forma, entrambi vuoti usano la sua dimensione; entrambi impostati la adattano all'interno, mai deformata. Senza immagine: un logo visibile conserva la sua altezza come spazio vuoto; Nascondi lo rimuove.
+bill_logo_choose	Scegli immagine
+bill_logo_remove	Rimuovi immagine
+bill_logo_none	Nessuna immagine
+bill_logo_unreadable	Non è un'immagine che l'app sa leggere
+bill_logo_width	Larghezza (px)
+bill_logo_height	Altezza (px)
+bill_logo_tones	Grigi
+bill_logo_tones_help	Pieno: ogni punto nero o bianco, per loghi netti. Sfumato: i grigi diventano trame di punti fini, per foto e ombreggiature morbide.
+bill_logo_solid	Pieno
+bill_logo_shaded	Sfumato
+print_head_dots	Larghezza della testina di stampa (punti)
+print_head_dots_help	Punti sulla larghezza della testina termica: 384 sulla maggior parte delle stampanti da 58 mm, 576 su quelle da 80 mm, 832 su alcune da 104 mm (vedi il manuale). Solo per ESC/POS. Uno scontrino più largo viene tagliato al bordo della testina invece di andare a capo sulla riga successiva. Vuoto: inviato come disegnato.

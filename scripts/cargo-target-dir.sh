@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Print Cargo target_directory for the current workspace (no Python).
+# Print Cargo target_directory for the current workspace 
 # Usage: source this file, or: ./scripts/cargo-target-dir.sh
 cargo_target_dir() {
   if command -v jq >/dev/null 2>&1; then

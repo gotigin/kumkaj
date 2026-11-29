@@ -845,6 +845,54 @@ impl App {
                 Err(e) => self.set_status(cx, e),
             }
         }
+        // Its head width in dots (ESC/POS): typed, or tapped as one of the
+        // three common heads. Blank clears it; a half-typed or out-of-range
+        // number is left alone (as the paper above). docs/PRINTER.md.
+        {
+            let chip = [(ids!(head_dots_384), 384u32), (ids!(head_dots_576), 576), (ids!(head_dots_832), 832)]
+                .into_iter()
+                .find(|(id, _)| self.ui.button(cx, *id).clicked(actions))
+                .map(|(_, dots)| dots);
+            let typed = self.ui.text_input(cx, ids!(printer_head_input)).changed(actions).is_some();
+            let dots = match chip {
+                Some(d) => Some(d),
+                None if typed => {
+                    let t = self.ui.text_input(cx, ids!(printer_head_input)).text();
+                    let t = t.trim();
+                    if t.is_empty() { Some(0) } else { t.parse::<u32>().ok() }
+                }
+                None => None,
+            };
+            if let Some(dots) = dots {
+                let saved = {
+                    let mut st = app_state().lock().unwrap();
+                    match st.printer_paper_open.clone() {
+                        Some(id)
+                            if st.device_role != DeviceRole::Client
+                                && st.printer_draft.set_printer_head_dots(&id, dots) =>
+                        {
+                            match st.data_base.clone() {
+                                Some(base) => print_share::save_device_printers(&base, &st.printer_draft)
+                                    .map(|()| true),
+                                None => Err("Storage not ready".to_string()),
+                            }
+                        }
+                        _ => Ok(false),
+                    }
+                };
+                match saved {
+                    Ok(true) => {
+                        if chip.is_some() {
+                            // A tap shows its number at once (never under typing).
+                            self.ui.text_input(cx, ids!(printer_head_input)).set_text(cx, &dots.to_string());
+                        }
+                        self.paint_printer_rows(cx);
+                    }
+                    Ok(false) => {}
+                    Err(e) => self.set_status(cx, e),
+                }
+            }
+        }
         if self.ui.button(cx, ids!(job_format_test)).clicked(actions) {
             self.print_focused_job_sample(cx);
         }

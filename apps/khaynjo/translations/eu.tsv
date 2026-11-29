@@ -1464,3 +1464,5 @@ items_tmpl_heading	Elementu txantiloiak
 items_tmpl_help	Platerak, kategoriak eta argazkiak zure menurako. Dendaren ezarpenak eta langileak dauden bezala geratzen dira.
 public_tmpl_help	Edonork deskarga ditzakeen hasierako menuak. Behin internet behar da.
 private_tmpl_help	Zure Khaynjo kontaktuaren 12 digituko kode batekin babestutako bezero-menuak.
+print_head_dots	Inprimatze-buruaren zabalera (puntuak)
+print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.

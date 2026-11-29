@@ -908,3 +908,18 @@ sel_copy	Kopírovat
 sel_select_all	Vybrat vše
 sel_copied	Zkopírováno
 nav_loading	Načítání…
+bill_line_logo	Logo
+bill_logo_picture	Obrázek
+bill_logo_help	Šířka a výška v px. Prázdné se řídí obrázkem: jedno prázdné zachová tvar, obě prázdná použijí jeho velikost; obě zadaná jej vloží dovnitř, nikdy roztažený. Bez obrázku: zobrazené logo ponechá svou výšku jako prázdné místo; Skrýt jej odstraní.
+bill_logo_choose	Vybrat obrázek
+bill_logo_remove	Odebrat obrázek
+bill_logo_none	Žádný obrázek
+bill_logo_unreadable	Není to obrázek, který aplikace umí přečíst
+bill_logo_width	Šířka (px)
+bill_logo_height	Výška (px)
+bill_logo_tones	Šedé tóny
+bill_logo_tones_help	Plné: každá tečka černá nebo bílá, pro ostrá loga. Stínované: šedé tóny se změní v jemný vzor teček, pro fotky a jemné stíny.
+bill_logo_solid	Plné
+bill_logo_shaded	Stínované
+print_head_dots	Šířka tiskové hlavy (body)
+print_head_dots_help	Počet bodů napříč termální hlavou — 384 u většiny tiskáren 58 mm, 576 u většiny 80 mm, 832 u některých 104 mm (viz návod). Jen pro ESC/POS. Širší účtenka se odřízne na okraji hlavy a nezalomí se na další řádek. Prázdné: odešle se tak, jak je nakreslena.

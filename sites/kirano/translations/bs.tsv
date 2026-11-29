@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Broj mobitela
 acct_send_sms	Pošalji SMS kod
 acct_sms_code	SMS kod
+acct_sms_expired	SMS sesija je istekla — zatražite novi kôd.
 acct_confirm_code	Potvrdi kod
 acct_signed_in	Prijavljeni ste
 acct_signed_in_as	Prijavljeni račun

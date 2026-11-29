@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Cep telefonu numarası
 acct_send_sms	SMS kodu gönder
 acct_sms_code	SMS kodu
+acct_sms_expired	SMS oturumunun süresi doldu — yeni kod isteyin.
 acct_confirm_code	Kodu onayla
 acct_signed_in	Giriş yapıldı
 acct_signed_in_as	Giriş yapan

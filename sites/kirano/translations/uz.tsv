@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Mobil raqam
 acct_send_sms	SMS kodni yuborish
 acct_sms_code	SMS kod
+acct_sms_expired	SMS seansi muddati tugadi — yangi kod so'rang.
 acct_confirm_code	Kodni tasdiqlash
 acct_signed_in	Kirildi
 acct_signed_in_as	Kirgan hisob

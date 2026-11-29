@@ -939,3 +939,5 @@ sel_copy	Kopi
 sel_select_all	Jied baroh
 sel_copied	La kopi
 nav_loading	Dang load…
+print_head_dots	Ka jingshai ka print head (dot)
+print_head_dots_help	Ki dot ha ka jingshai ka thermal head — 384 ha ki bun ki printer 58 mm, 576 ha ki bun ki 80 mm, 832 ha ki lai ki 104 mm (kynmaw ia ka manual). Ha ESC/POS bad. Ka slip ba jait shai ka la pait ha ka shyntur ka head, em ka pynsngew ha ka line ba kiew. Suda: la pynkhreh kum ba la pynshai.

@@ -939,3 +939,5 @@ sel_copy	복사
 sel_select_all	모두 선택
 sel_copied	복사됨
 nav_loading	불러오는 중…
+print_head_dots	프린트 헤드 너비(도트)
+print_head_dots_help	열전사 헤드의 가로 도트 수 — 대부분의 58mm 프린터는 384, 대부분의 80mm는 576, 일부 104mm는 832입니다(설명서 참조). ESC/POS 전용입니다. 이보다 넓은 영수증은 다음 줄로 넘어가지 않고 헤드 가장자리에서 잘립니다. 비움: 그린 그대로 보냅니다.

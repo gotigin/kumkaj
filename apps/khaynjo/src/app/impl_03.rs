@@ -699,7 +699,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
     /// owner sets (the rows after it continue below); tapping it again
     /// closes it. docs/PRINTER.md § Paper and preview.
     fn paint_printer_rows(&mut self, cx: &mut Cx) {
-        let (host, count, open_at, w, l, reported, texts) = {
+        let (host, count, open_at, w, l, head_dots, reported, texts) = {
             let st = app_state().lock().unwrap();
             let printers = &st.printer_draft.printers;
             ask_drivers(printers);
@@ -713,6 +713,13 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 .filter(|p| !p.is_roll())
                 .map(|p| os_paper::mm_text(p.length_mm))
                 .unwrap_or_default();
+            // The head width as stored (a hand-edited nonsense value shows
+            // too, so the owner can see and replace it).
+            let head = open_at
+                .map(|i| printers[i].print_head_dots)
+                .filter(|d| *d != 0)
+                .map(|d| d.to_string())
+                .unwrap_or_default();
             // What the printer's driver reports, read-only: its width and
             // length, or "N/A" when nothing reported them.
             let reported = match open_at.and_then(|i| printers[i].reported_paper()) {
@@ -725,8 +732,11 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 open_at,
                 w,
                 l,
+                head,
                 reported,
                 [
+                    st.t("print_head_dots"),
+                    st.t("print_head_dots_help"),
                     st.t("paper_heading"),
                     st.t("printer_paper_help"),
                     st.t("virtual_width_mm"),
@@ -746,14 +756,19 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         let open = host && open_at.is_some();
         self.ui.view(cx, ids!(printer_paper_editor)).set_visible(cx, open);
         if open {
-            let [head, help, w_label, l_label, reported_w_label, reported_l_label] = texts;
+            let [head_label, head_help, heading, help, w_label, l_label, reported_w_label, reported_l_label] = texts;
             let [reported_w, reported_l] = reported;
             self.ui
                 .widget(cx, ids!(printer_paper_help))
                 .as_info_help()
                 .set_tip(&plain_display_text(&help));
+            self.ui
+                .widget(cx, ids!(printer_head_help))
+                .as_info_help()
+                .set_tip(&plain_display_text(&head_help));
             for (id, text) in [
-                (ids!(h_printer_paper), &head),
+                (ids!(h_printer_head), &head_label),
+                (ids!(h_printer_paper), &heading),
                 (ids!(h_printer_paper_w), &w_label),
                 (ids!(h_printer_paper_l), &l_label),
                 (ids!(h_printer_reported_w), &reported_w_label),
@@ -763,7 +778,11 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             ] {
                 self.ui.widget(cx, id).set_text(cx, &plain_display_text(text));
             }
-            for (id, v) in [(ids!(printer_paper_w_input), &w), (ids!(printer_paper_l_input), &l)] {
+            for (id, v) in [
+                (ids!(printer_paper_w_input), &w),
+                (ids!(printer_paper_l_input), &l),
+                (ids!(printer_head_input), &head_dots),
+            ] {
                 let input = self.ui.text_input(cx, id);
                 // Never under the owner's typing.
                 if !cx.has_key_focus(input.area()) && input.text() != *v {

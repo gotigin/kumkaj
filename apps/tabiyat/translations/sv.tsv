@@ -920,3 +920,18 @@ sel_copy	Kopiera
 sel_select_all	Markera allt
 sel_copied	Kopierat
 nav_loading	Läser in…
+bill_line_logo	Logotyp
+bill_logo_picture	Bild
+bill_logo_help	Bredd och höjd i px. Tomt följer bilden: en tom behåller formen, båda tomma använder bildens egen storlek; båda angivna passar in den, aldrig utdragen. Ingen bild: en visad logotyp behåller sin höjd som tomt utrymme; Dölj tar bort den.
+bill_logo_choose	Välj bild
+bill_logo_remove	Ta bort bild
+bill_logo_none	Ingen bild
+bill_logo_unreadable	Inte en bild som appen kan läsa
+bill_logo_width	Bredd (px)
+bill_logo_height	Höjd (px)
+bill_logo_tones	Gråtoner
+bill_logo_tones_help	Heltäckande: varje punkt svart eller vit, för skarpa logotyper. Skuggad: grått blir fina punktmönster, för foton och mjuk skuggning.
+bill_logo_solid	Heltäckande
+bill_logo_shaded	Skuggad
+print_head_dots	Skrivhuvudets bredd (punkter)
+print_head_dots_help	Punkter över termohuvudet — 384 på de flesta 58 mm-skrivare, 576 på de flesta 80 mm, 832 på vissa 104 mm (se manualen). Endast för ESC/POS. Ett bredare kvitto klipps vid huvudets kant och radbryts inte till nästa rad. Tomt: skickas som ritat.

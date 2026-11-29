@@ -920,3 +920,18 @@ sel_copy	Kopera
 sel_select_all	Hitamo byose
 sel_copied	Byakoporowe
 nav_loading	Biriguma gufunguka…
+bill_line_logo	Ikirango
+bill_logo_picture	Ifoto
+bill_logo_help	Ubugari n'uburebure muri px. Ubusa bukurikiza ifoto: kimwe kirimo ubusa kigumana imiterere, byombi birimo ubusa bikoresha ingano yayo; byombi byashyizweho biyishyira imbere, ntibikayirambure. Nta foto: ikirango kigaragara kibika uburebure bwacyo nk'umwanya urimo ubusa; Hisha ikivanaho.
+bill_logo_choose	Hitamo ifoto
+bill_logo_remove	Kuraho ifoto
+bill_logo_none	Nta foto
+bill_logo_unreadable	Si ifoto porogaramu ishobora gusoma
+bill_logo_width	Ubugari (px)
+bill_logo_height	Uburebure (px)
+bill_logo_tones	Ibara ry'ivu
+bill_logo_tones_help	Rikomeye: buri kadomo ni umukara cyangwa umweru, ku birango bisobanutse. Rifite igicucu: ibara ry'ivu rihinduka uduce tw'udomo duto, ku mafoto n'igicucu cyoroshye.
+bill_logo_solid	Rikomeye
+bill_logo_shaded	Rifite igicucu
+print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
+print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.

@@ -1464,3 +1464,5 @@ items_tmpl_heading	Šabloni stavki
 items_tmpl_help	Jela, kategorije i fotografije za vaš meni. Postavke radnje i osoblje ostaju kakvi jesu.
 public_tmpl_help	Početni meniji koje svako može preuzeti. Internet je potreban jednom.
 private_tmpl_help	Klijentski meniji zaključani 12-cifrenim kodom od vašeg Khaynjo kontakta.
+print_head_dots	Širina glave štampanja (tačke)
+print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.

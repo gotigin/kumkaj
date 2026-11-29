@@ -124,6 +124,7 @@ acct_phone	Ffôn
 acct_mobile	Rhif ffôn symudol
 acct_send_sms	Anfon cod SMS
 acct_sms_code	Cod SMS
+acct_sms_expired	Mae sesiwn SMS wedi dod i ben — gofynnwch am god newydd.
 acct_confirm_code	Cadarnhau’r cod
 acct_signed_in	Wedi mewngofnodi
 acct_signed_in_as	Wedi mewngofnodi fel

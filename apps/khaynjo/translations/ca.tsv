@@ -1464,3 +1464,5 @@ items_tmpl_heading	Plantilles d'articles
 items_tmpl_help	Plats, categories i fotos per al teu menú. La configuració de la botiga i el personal es mantenen igual.
 public_tmpl_help	Menús inicials que tothom pot baixar. Cal internet una vegada.
 private_tmpl_help	Menús de client protegits amb un codi de 12 dígits del teu contacte de Khaynjo.
+print_head_dots	Amplada del capçal d'impressió (punts)
+print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.

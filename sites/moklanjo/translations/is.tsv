@@ -148,6 +148,7 @@ acct_phone	Sími
 acct_mobile	Farsímanúmer
 acct_send_sms	Senda SMS-kóða
 acct_sms_code	SMS-kóði
+acct_sms_expired	SMS-lotan rann út — biddu um nýjan kóða.
 acct_confirm_code	Staðfesta kóða
 acct_signed_in	Innskráð
 acct_signed_in_as	Innskráð sem

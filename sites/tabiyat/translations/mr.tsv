@@ -121,6 +121,7 @@ acct_phone	फोन
 acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड पाठवा
 acct_sms_code	SMS कोड
+acct_sms_expired	एसएमएस सत्र संपले — नवीन कोड मागवा.
 acct_confirm_code	कोडची खात्री करा
 acct_signed_in	साइन इन आहे
 acct_signed_in_as	साइन इन केलेले खाते

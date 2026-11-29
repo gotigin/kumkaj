@@ -939,3 +939,5 @@ sel_copy	Göçür
 sel_select_all	Hemmesini saýla
 sel_copied	Göçürildi
 nav_loading	Ýüklenýär…
+print_head_dots	Çap kellesiniň ini (nokat)
+print_head_dots_help	Termo kellesiniň ini boýunça nokatlar — 58 mm printerleriň köpüsinde 384, 80 mm-iň köpüsinde 576, käbir 104 mm-de 832 (gollanmasyna serediň). Diňe ESC/POS üçin. Has giň çek kellesiniň gyrasynda kesilýär, indiki setire geçirilmeýär. Boş: çekilişi ýaly iberilýär.

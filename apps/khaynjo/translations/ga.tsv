@@ -1464,3 +1464,5 @@ items_tmpl_heading	Teimpléid earraí
 items_tmpl_help	Miasa, catagóirí agus grianghraif do do bhiachlár. Fanann socruithe an tsiopa agus an fhoireann mar atá.
 public_tmpl_help	Biachláir tosaigh is féidir le duine ar bith a íoslódáil. Teastaíonn an t-idirlíon uair amháin.
 private_tmpl_help	Biachláir cliant faoi ghlas le cód 12 dhigit ó do theagmhálaí Khaynjo.
+print_head_dots	Leithead an chinn priontála (poncanna)
+print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.

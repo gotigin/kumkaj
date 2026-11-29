@@ -939,3 +939,5 @@ sel_copy	Kopera
 sel_select_all	Hitamo byose
 sel_copied	Byakoporowe
 nav_loading	Biriguma gufunguka…
+print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
+print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.

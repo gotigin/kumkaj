@@ -83,6 +83,12 @@ CORE_FONTS=(
   NotoSansMeeteiMayek-Regular.ttf
   NotoSansOlChiki-Regular.ttf
   fa-solid-900.ttf
+  # What a bill / KOT prints Chinese, Japanese and Korean with (receipt_raster.rs
+  # include_bytes!); cut by scripts/site-cjk-font.sh apps/<app>.
+  AppCJK-SC.otf
+  AppCJK-TC.otf
+  AppCJK-JP.otf
+  AppCJK-KR.otf
 )
 
 for app in "${APPS[@]}"; do

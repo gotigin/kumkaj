@@ -19,7 +19,7 @@ Compat: [`DATA_COMPAT.md`](DATA_COMPAT.md). Release index: [`RELEASE_1_0_0.md`](
 - Partner Center account; app reserved; Identity Name + **Publisher CN** copied from **Product Identity** (must match the MSIX and the signing cert)
 - Store association / signing `.pfx` from Partner Center
 - Workspace able to cross-build Windows (see root [`docs/DEV.md`](../../../docs/DEV.md) § Windows) — MSIX pack runs from Linux; **signing** is usually on Windows with `signtool`
-- Python 3 + Pillow on the pack host (Store logos from `resources/icon_512.png`)
+- ImageMagick (`magick`) on the pack host (Store logos from `resources/icon_512.png`)
 
 ## Build the MSIX
 
@@ -85,6 +85,6 @@ Uninstall keeps books by default; wipe is an explicit checkbox dialog.
 ## Related
 
 - Scripts: [`../scripts/msix.sh`](../scripts/msix.sh), [`../scripts/msi.sh`](../scripts/msi.sh)
-- Shared packer: [`../../../scripts/build-msix.sh`](../../../scripts/build-msix.sh), [`../../../scripts/msix/pack_msix.py`](../../../scripts/msix/pack_msix.py)
+- Shared packer: [`../../../scripts/build-msix.sh`](../../../scripts/build-msix.sh), [`../../../scripts/msix/pack_msix.sh`](../../../scripts/msix/pack_msix.sh)
 - Play Store: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md)
 - AUR: [`PUBLISH_AUR.md`](PUBLISH_AUR.md)

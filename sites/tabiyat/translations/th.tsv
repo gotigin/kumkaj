@@ -121,6 +121,7 @@ acct_phone	โทรศัพท์
 acct_mobile	เบอร์​มือ​ถือ
 acct_send_sms	ส่ง​รหัส SMS
 acct_sms_code	รหัส SMS
+acct_sms_expired	เซสชัน SMS หมด​อายุ​แล้ว — ขอ​รหัส​ใหม่
 acct_confirm_code	ยืนยัน​รหัส
 acct_signed_in	เข้า​สู่​ระบบ​แล้ว
 acct_signed_in_as	เข้า​สู่​ระบบ​ใน​ชื่อ

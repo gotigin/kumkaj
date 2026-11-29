@@ -939,3 +939,5 @@ sel_copy	Kopiera
 sel_select_all	Markera allt
 sel_copied	Kopierat
 nav_loading	Läser in…
+print_head_dots	Skrivhuvudets bredd (punkter)
+print_head_dots_help	Punkter över termohuvudet — 384 på de flesta 58 mm-skrivare, 576 på de flesta 80 mm, 832 på vissa 104 mm (se manualen). Endast för ESC/POS. Ett bredare kvitto klipps vid huvudets kant och radbryts inte till nästa rad. Tomt: skickas som ritat.

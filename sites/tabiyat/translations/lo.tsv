@@ -121,6 +121,7 @@ acct_phone	ໂທລະສັບ
 acct_mobile	ເບີ​ມື​ຖື
 acct_send_sms	ສົ່ງ​ລະຫັດ SMS
 acct_sms_code	ລະຫັດ SMS
+acct_sms_expired	ເຊດ​ຊັນ SMS ໝົດ​ອາຍຸ​ແລ້ວ — ຂໍ​ລະຫັດ​ໃໝ່.
 acct_confirm_code	ຢືນຢັນ​ລະຫັດ
 acct_signed_in	ເຂົ້າສູ່​ລະບົບ​ແລ້ວ
 acct_signed_in_as	ເຂົ້າສູ່​ລະບົບ​ໃນນາມ

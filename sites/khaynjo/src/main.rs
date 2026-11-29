@@ -2432,7 +2432,8 @@ mod tests {
         }
     }
 
-    /// "115 languages" is the app's own catalogue size.
+    /// "115+ languages" is the app's own catalogue size (the product floor
+    /// says "115+": docs/WEBSITES.md § Language catalogue).
     #[test]
     fn language_count_matches_the_app() {
         let locale = std::fs::read_to_string(workspace("apps/khaynjo/src/locale.rs")).unwrap();
@@ -2443,7 +2444,10 @@ mod tests {
             .unwrap();
         let n = block.matches("LanguageInfo {").count();
         let ui = include_str!("ui.rs");
-        assert!(ui.contains(&format!("{n} languages")), "site says {n} languages");
+        assert!(
+            ui.contains(&format!("{n}+ languages")) || ui.contains(&format!("{n} languages")),
+            "site says {n} languages"
+        );
     }
 
     #[test]

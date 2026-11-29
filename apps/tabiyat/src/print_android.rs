@@ -15,7 +15,7 @@ pub fn write_bluetooth(mac: &str, bytes: &[u8]) -> Result<(), String> {
             Ok(())
         } else {
             Err(format!(
-                "Bluetooth write failed for {mac} — pair the printer and allow Bluetooth"
+                "Bluetooth write failed for {mac} — pair the printer, and if Android asks to allow \"Nearby devices\", allow it and print again"
             ))
         }
     }

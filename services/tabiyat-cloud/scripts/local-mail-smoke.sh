@@ -59,10 +59,10 @@ AUTH=(-H "Authorization: Bearer dev:${UID_SMOKE}:${TO}" -H 'Content-Type: applic
 
 curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me" >/dev/null
 CID=$(curl -sf "${AUTH[@]}" -d '{"plan_id":"steady","provider":"mock"}' \
-  "http://127.0.0.1:${PORT}/v1/billing/checkout" | python3 -c 'import sys,json; print(json.load(sys.stdin)["checkout_id"])')
+  "http://127.0.0.1:${PORT}/v1/billing/checkout" | jq -r .checkout_id)
 DONE=$(curl -sf "${AUTH[@]}" -d "{\"checkout_id\":\"${CID}\"}" \
   "http://127.0.0.1:${PORT}/v1/billing/sandbox/complete")
-echo "$DONE" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d.get("ok") or d.get("plan_id")=="steady" or d.get("plan_id"); print("activated", d)'
+echo "$DONE" | jq -e '.ok or .plan_id=="steady" or .plan_id' >/dev/null && echo "activated $DONE"
 
 echo "--- mail log lines ---"
 grep -E 'plan confirmation|SES|MAIL_|sent plan' /tmp/tabiyat-cloud-mail-smoke.log || true

@@ -11,7 +11,7 @@
 # With --standin-english, missing rows get the English source temporarily;
 # replace those with real translations, then:
 #   ./scripts/check-ui-translations.sh --app <app>
-# Bash only — do not reintroduce Python for this.
+# Bash only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

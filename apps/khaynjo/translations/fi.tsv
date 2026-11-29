@@ -1464,3 +1464,5 @@ items_tmpl_heading	Tuotemallit
 items_tmpl_help	Ruoat, kategoriat ja kuvat ruokalistallesi. Myymälän asetukset ja henkilökunta pysyvät ennallaan.
 public_tmpl_help	Aloitusruokalistat, jotka kuka tahansa voi ladata. Internet tarvitaan kerran.
 private_tmpl_help	Asiakasruokalistat, jotka avataan Khaynjo-yhteyshenkilösi 12-numeroisella koodilla.
+print_head_dots	Tulostuspään leveys (pistettä)
+print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.

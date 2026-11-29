@@ -1464,3 +1464,5 @@ items_tmpl_heading	Izifanekiso zezinto
 items_tmpl_help	Izitsha, izigaba nezithombe zemenyu yakho. Izilungiselelo zesitolo nabasebenzi kuhlala kunjalo.
 public_tmpl_help	Amamenyu okuqala noma ubani angawalanda. Kudingeka i-inthanethi kanye.
 private_tmpl_help	Amamenyu amakhasimende akhiyiwe ngekhodi yezinombolo ezi-12 evela kuxhumana naye wakho we-Khaynjo.
+print_head_dots	Ububanzi bekhanda lokuphrinta (amachashazi)
+print_head_dots_help	Amachashazi phezu kwekhanda lokushisa — 384 kuma-phrinta amaningi e-58 mm, 576 kwamaningi e-80 mm, 832 kwamanye e-104 mm (bheka incwadi yawo). Ye-ESC/POS kuphela. Isilipi esibanzi kakhulu sinqunywa onqenqemeni lekhanda, asigoqwa emgqeni olandelayo. Akunalutho: sithunyelwa njengoba sidwetshiwe.

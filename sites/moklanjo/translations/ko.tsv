@@ -148,6 +148,7 @@ acct_phone	전화
 acct_mobile	휴대폰 번호
 acct_send_sms	SMS 코드 보내기
 acct_sms_code	SMS 코드
+acct_sms_expired	SMS 세션이 만료되었습니다. 새 코드를 요청하세요.
 acct_confirm_code	코드 확인
 acct_signed_in	로그인됨
 acct_signed_in_as	로그인 계정

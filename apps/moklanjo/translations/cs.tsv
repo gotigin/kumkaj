@@ -939,3 +939,5 @@ sel_copy	Kopírovat
 sel_select_all	Vybrat vše
 sel_copied	Zkopírováno
 nav_loading	Načítání…
+print_head_dots	Šířka tiskové hlavy (body)
+print_head_dots_help	Počet bodů napříč termální hlavou — 384 u většiny tiskáren 58 mm, 576 u většiny 80 mm, 832 u některých 104 mm (viz návod). Jen pro ESC/POS. Širší účtenka se odřízne na okraji hlavy a nezalomí se na další řádek. Prázdné: odešle se tak, jak je nakreslena.

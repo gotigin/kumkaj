@@ -121,6 +121,7 @@ acct_phone	Телефон
 acct_mobile	Број мобилног
 acct_send_sms	Пошаљи SMS код
 acct_sms_code	SMS код
+acct_sms_expired	SMS сесија је истекла — затражите нови код.
 acct_confirm_code	Потврди код
 acct_signed_in	Пријављени сте
 acct_signed_in_as	Пријављени налог

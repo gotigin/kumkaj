@@ -920,3 +920,18 @@ sel_copy	Kopiëren
 sel_select_all	Alles selecteren
 sel_copied	Gekopieerd
 nav_loading	Laden…
+bill_line_logo	Logo
+bill_logo_picture	Afbeelding
+bill_logo_help	Breedte en hoogte in px. Leeg volgt de afbeelding: één leeg behoudt de vorm, beide leeg gebruiken de eigen grootte; beide ingesteld passen hem erin, nooit uitgerekt. Geen afbeelding: een getoond logo houdt zijn hoogte als lege ruimte; Verbergen haalt het weg.
+bill_logo_choose	Afbeelding kiezen
+bill_logo_remove	Afbeelding verwijderen
+bill_logo_none	Geen afbeelding
+bill_logo_unreadable	Geen afbeelding die de app kan lezen
+bill_logo_width	Breedte (px)
+bill_logo_height	Hoogte (px)
+bill_logo_tones	Grijstinten
+bill_logo_tones_help	Vol: elke punt zwart of wit, voor scherpe logo's. Gearceerd: grijs wordt een fijn puntpatroon, voor foto's en zachte schaduw.
+bill_logo_solid	Vol
+bill_logo_shaded	Gearceerd
+print_head_dots	Breedte van de printkop (punten)
+print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.

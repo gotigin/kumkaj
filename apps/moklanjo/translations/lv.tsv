@@ -939,3 +939,5 @@ sel_copy	Kopēt
 sel_select_all	Atlasīt visu
 sel_copied	Nokopēts
 nav_loading	Ielādē…
+print_head_dots	Drukas galviņas platums (punkti)
+print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.

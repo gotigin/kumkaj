@@ -939,3 +939,5 @@ sel_copy	Kopier
 sel_select_all	Velg alt
 sel_copied	Kopiert
 nav_loading	Laster inn…
+print_head_dots	Skrivehodets bredde (punkter)
+print_head_dots_help	Punkter på tvers av termohodet — 384 på de fleste 58 mm-skrivere, 576 på de fleste 80 mm, 832 på noen 104 mm (se håndboken). Kun for ESC/POS. En bredere kvittering kuttes ved hodets kant og brytes ikke over på neste linje. Tom: sendes som tegnet.

@@ -939,3 +939,5 @@ sel_copy	Sao chép
 sel_select_all	Chọn tất cả
 sel_copied	Đã sao chép
 nav_loading	Đang tải…
+print_head_dots	Độ rộng đầu in (điểm)
+print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.

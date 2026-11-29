@@ -1464,3 +1464,5 @@ items_tmpl_heading	Ndebiri ihe
 items_tmpl_help	Nri, ụdị na foto maka menu gị. Ntọala ụlọ ahịa na ndị ọrụ na-anọgide otú ha dị.
 public_tmpl_help	Menu mmalite onye ọ bụla nwere ike ibudata. Achọrọ ịntanetị otu ugboro.
 private_tmpl_help	Menu ndị ahịa ejiri koodu ọnụọgụ 12 sitere n'aka onye kọntaktị Khaynjo gị kpọchie.
+print_head_dots	Obosara isi mbipụta (ntụpọ)
+print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.

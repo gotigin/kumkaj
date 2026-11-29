@@ -148,6 +148,7 @@ acct_phone	Telefon
 acct_mobile	Mobil nömrə
 acct_send_sms	SMS kodu göndər
 acct_sms_code	SMS kodu
+acct_sms_expired	SMS sessiyasının vaxtı bitdi — yeni kod istəyin.
 acct_confirm_code	Kodu təsdiqlə
 acct_signed_in	Daxil olunub
 acct_signed_in_as	Daxil olan

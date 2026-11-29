@@ -1464,3 +1464,5 @@ items_tmpl_heading	Itemsjablone
 items_tmpl_help	Geregte, kategorieë en foto's vir jou spyskaart. Winkelinstellings en personeel bly soos hulle is.
 public_tmpl_help	Beginspyskaarte wat enigiemand kan aflaai. Benodig een keer internet.
 private_tmpl_help	Kliëntspyskaarte agter 'n 12-syferkode van jou Khaynjo-kontak.
+print_head_dots	Drukkop-breedte (kolletjies)
+print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.

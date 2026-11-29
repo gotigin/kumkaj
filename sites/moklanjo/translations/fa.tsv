@@ -148,6 +148,7 @@ acct_phone	تلفن
 acct_mobile	شماره موبایل
 acct_send_sms	ارسال کد پیامکی
 acct_sms_code	کد پیامکی
+acct_sms_expired	نشست پیامک منقضی شد — کد جدید درخواست کنید.
 acct_confirm_code	تأیید کد
 acct_signed_in	وارد شده
 acct_signed_in_as	وارد شده با نام

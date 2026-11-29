@@ -920,3 +920,18 @@ sel_copy	Cóipeáil
 sel_select_all	Roghnaigh gach rud
 sel_copied	Cóipeáilte
 nav_loading	Á lódáil…
+bill_line_logo	Lógó
+bill_logo_picture	Pictiúr
+bill_logo_help	Leithead agus airde i px. Leanann bán an pictiúr: coimeádann ceann bán an cruth, úsáideann an dá cheann bána a mhéid féin; nuair a shocraítear an dá cheann cuirtear isteach é, gan síneadh riamh. Gan pictiúr: coimeádann lógó taispeánta a airde mar spás bán; baineann Folaigh é.
+bill_logo_choose	Roghnaigh pictiúr
+bill_logo_remove	Bain an pictiúr
+bill_logo_none	Gan pictiúr
+bill_logo_unreadable	Ní pictiúr é ar féidir leis an aip a léamh
+bill_logo_width	Leithead (px)
+bill_logo_height	Airde (px)
+bill_logo_tones	Liathanna
+bill_logo_tones_help	Soladach: gach ponc dubh nó bán, do lógónna glana. Scáthaithe: éiríonn na liathanna ina bpatrúin poncanna míne, do ghrianghraif agus scáthú bog.
+bill_logo_solid	Soladach
+bill_logo_shaded	Scáthaithe
+print_head_dots	Leithead an chinn priontála (poncanna)
+print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.

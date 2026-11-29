@@ -121,6 +121,7 @@ acct_phone	Simu
 acct_mobile	Nambari ya simu ya mkononi
 acct_send_sms	Tuma msimbo wa SMS
 acct_sms_code	Msimbo wa SMS
+acct_sms_expired	Kipindi cha SMS kimeisha — omba msimbo mpya.
 acct_confirm_code	Thibitisha msimbo
 acct_signed_in	Umeingia
 acct_signed_in_as	Umeingia kama

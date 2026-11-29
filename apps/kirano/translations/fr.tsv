@@ -908,3 +908,18 @@ sel_copy	Copier
 sel_select_all	Tout sélectionner
 sel_copied	Copié
 nav_loading	Chargement…
+bill_line_logo	Logo
+bill_logo_picture	Image
+bill_logo_help	Largeur et hauteur en px. Vide suit l'image : un vide garde sa forme, les deux vides prennent sa taille propre ; les deux fixés l'ajustent à l'intérieur, jamais étirée. Sans image : un logo affiché garde sa hauteur en espace vide ; Masquer le retire.
+bill_logo_choose	Choisir une image
+bill_logo_remove	Retirer l'image
+bill_logo_none	Aucune image
+bill_logo_unreadable	Ce n'est pas une image que l'app sait lire
+bill_logo_width	Largeur (px)
+bill_logo_height	Hauteur (px)
+bill_logo_tones	Gris
+bill_logo_tones_help	Plein : chaque point noir ou blanc, pour des logos nets. Tramé : les gris deviennent de fins motifs de points, pour les photos et les ombres douces.
+bill_logo_solid	Plein
+bill_logo_shaded	Tramé
+print_head_dots	Largeur de la tête d'impression (points)
+print_head_dots_help	Points sur la largeur de la tête thermique : 384 sur la plupart des imprimantes de 58 mm, 576 sur la plupart de celles de 80 mm, 832 sur certaines de 104 mm (voir son manuel). Uniquement pour ESC/POS. Un ticket plus large est coupé au bord de la tête au lieu de passer à la ligne suivante. Vide : envoyé tel que dessiné.

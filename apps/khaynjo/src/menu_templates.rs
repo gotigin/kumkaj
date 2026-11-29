@@ -418,8 +418,9 @@ mod tests {
             "chicken-karaage",
             "popcorn-chicken",
             "shrimp-scampi",
-            // Shows prawns, not chicken tikka masala.
-            "chicken-tikka-masala",
+            // chicken-tikka-masala.webp was once banned as prawns; it was
+            // looked at again (assets/items/SOURCES.md, L10): a curry with
+            // chicken pieces, so Chicken Tikka Masala may use it.
         ];
         let mut by_alias = std::collections::HashMap::new();
         for cat in &tmpl.categories {
@@ -443,9 +444,10 @@ mod tests {
             ("Chicken Tandoori", "shelf:indian-mains/tandoori-chicken.webp"),
             ("Chicken Lollipop", "shelf:indo-chinese/chicken-lollipop.webp"),
             ("Chicken 65", "shelf:indo-chinese/chicken-65.webp"),
-            // Raan is the leg, chaap is chops.
+            // Raan is the leg, chaap is chops — each with a photo of its own
+            // (the chaap one is Mughlai mutton chop kababs, in SOURCES.md).
             ("Mutton Raan Roasted", "images/mutton-raan.webp"),
-            ("Mutton Chaap Roasted", "shelf:continental/lamb-chops.webp"),
+            ("Mutton Chaap Roasted", "images/mutton-chaap.webp"),
             ("Mutton Bhuna Masala", "shelf:indian-mains/kosha-mangsho.webp"),
             ("Mutton Keema Fry", "shelf:indian-mains/keema-matar.webp"),
             ("Mutton Bheja Fry", "images/mutton-bheja-fry.webp"),
@@ -463,18 +465,17 @@ mod tests {
         for (alias, image) in expect {
             assert_eq!(by_alias.get(alias).map(String::as_str), Some(image), "{alias}");
         }
-        // No honest photo found yet: the tile shows initials.
-        for alias in [
-            "Inda Schezwan 5 Number",
-            "Inda Tawa Tikka 5 Number",
-            "Fry Rice Gravy",
-            "Inda Gravy Rice",
+        // Photos of their own, each looked at against its dish and named in
+        // images/SOURCES.md: egg curry, an omelette, fried rice with chilli
+        // gravy, egg curry with roti and rice. A row with no honest photo
+        // would show initials instead (""), never a wrong picture.
+        for (alias, image) in [
+            ("Inda Schezwan 5 Number", "images/egg-schezwan.webp"),
+            ("Inda Tawa Tikka 5 Number", "images/egg-tawa-tikka.webp"),
+            ("Fry Rice Gravy", "images/fry-rice-gravy.webp"),
+            ("Inda Gravy Rice", "images/egg-gravy-rice.webp"),
         ] {
-            assert_eq!(
-                by_alias.get(alias).map(String::as_str),
-                Some(""),
-                "{alias} should have no photo rather than a wrong one"
-            );
+            assert_eq!(by_alias.get(alias).map(String::as_str), Some(image), "{alias}");
         }
     }
 

@@ -148,6 +148,7 @@ acct_phone	Waya
 acct_mobile	Lambar waya
 acct_send_sms	Aika lambar SMS
 acct_sms_code	Lambar SMS
+acct_sms_expired	Zaman SMS ya ƙare — nemi sabon lamba.
 acct_confirm_code	Tabbatar da lamba
 acct_signed_in	An shiga
 acct_signed_in_as	An shiga a matsayin

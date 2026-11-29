@@ -148,6 +148,7 @@ acct_phone	Tālrunis
 acct_mobile	Mobilā tālruņa numurs
 acct_send_sms	Nosūtīt SMS kodu
 acct_sms_code	SMS kods
+acct_sms_expired	SMS sesija ir beigusies — pieprasiet jaunu kodu.
 acct_confirm_code	Apstiprināt kodu
 acct_signed_in	Pieteicies
 acct_signed_in_as	Pieteicies kā

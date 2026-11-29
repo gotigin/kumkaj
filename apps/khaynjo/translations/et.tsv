@@ -1464,3 +1464,5 @@ items_tmpl_heading	Kaubamallid
 items_tmpl_help	Toidud, kategooriad ja fotod teie menüü jaoks. Poe seaded ja töötajad jäävad samaks.
 public_tmpl_help	Algmenüüd, mida igaüks saab alla laadida. Internetti on vaja üks kord.
 private_tmpl_help	Kliendimenüüd, mis on lukustatud teie Khaynjo kontakti 12-kohalise koodiga.
+print_head_dots	Prindipea laius (punkti)
+print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.

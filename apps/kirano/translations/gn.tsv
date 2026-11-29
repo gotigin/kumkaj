@@ -908,3 +908,18 @@ sel_copy	Ekopia
 sel_select_all	Eiporavo opavave
 sel_copied	Okopiáma
 nav_loading	Henyhẽhína…
+bill_line_logo	Logo
+bill_logo_picture	Ta'anga
+bill_logo_help	Pe'a ha yvatekue px‑pe. Nandi ohasa ta'anga rehe: peteĩ nandi oñongatu iñemohenda, mokõive nandi oipuru itamaño; mokõive oñemoĩramo oike ipype, ndojepysói araka'eve. Ta'anga'ỹre: logo ojehechaukáva oñongatu iyvatekue tenda nandi ramo; Mokañy oipe'a.
+bill_logo_choose	Eiporavo ta'anga
+bill_logo_remove	Embogue ta'anga
+bill_logo_none	Ndaipóri ta'anga
+bill_logo_unreadable	Ndaha'éi ta'anga ko app ikatúva omoñe'ẽ
+bill_logo_width	Pe'a (px)
+bill_logo_height	Yvatekue (px)
+bill_logo_tones	Hovyũ‑morotĩ
+bill_logo_tones_help	Hatã: opa kyta hũ térã morotĩ, logo hesakãvape g̃uarã. Kuarahy'ãme: hovyũ‑morotĩ oiko kyta michĩ ra'angáramo, ta'anga ha kuarahy'ã sua'ípe g̃uarã.
+bill_logo_solid	Hatã
+bill_logo_shaded	Kuarahy'ãme
+print_head_dots	Impresión akã pe (punto)
+print_head_dots_help	Punto akã térmico pe — 384 hetave 58 mm impresora-pe, 576 hetave 80 mm-pe, 832 ambue 104 mm-pe (ehecha manual). ESC/POS rehegua añoite. Papel pe ipe'aguive oñekorta akã rembe'ýpe, ndojeruréi hendápe pe línea oúva rehe. Nandi: ojeheja ojejapo haguáicha.

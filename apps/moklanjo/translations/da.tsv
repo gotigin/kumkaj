@@ -939,3 +939,5 @@ sel_copy	Kopiér
 sel_select_all	Vælg alt
 sel_copied	Kopieret
 nav_loading	Indlæser…
+print_head_dots	Printhovedets bredde (prikker)
+print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.

@@ -38,7 +38,7 @@ cp -f "$FIREBASE_SRC" "$OUT_DIR/js/firebase-init.js"
 
 # Viewport: keep device-width; shell CSS owns min-width + overflow-x.
 # Drop auto_reload.js — it polls /$watch, which only cargo-makepad's
-# hot-reload server implements (python http.server / Firebase 404 forever).
+# hot-reload server implements (a plain static server / Firebase 404 forever).
 # firebase-init.js keeps the Login chip in sync with Auth on the home wasm page.
 TMP="$INDEX.tmp"
 awk -v css="$CSS_REL" -v guard="$GUARD_REL" -v firebase="$FIREBASE_REL" '

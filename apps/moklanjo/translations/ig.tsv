@@ -939,3 +939,5 @@ sel_copy	Detuo
 sel_select_all	Họrọ ihe niile
 sel_copied	E detuola
 nav_loading	Na-ebugo…
+print_head_dots	Obosara isi mbipụta (ntụpọ)
+print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.

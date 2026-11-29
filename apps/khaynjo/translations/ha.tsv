@@ -1464,3 +1464,5 @@ items_tmpl_heading	Samfuran kayayyaki
 items_tmpl_help	Abinci, rukunai da hotuna don menu ɗinku. Saitunan shago da ma'aikata suna nan yadda suke.
 public_tmpl_help	Menu na farawa da kowa zai iya saukewa. Ana buƙatar intanet sau ɗaya.
 private_tmpl_help	Menu na abokan ciniki da aka kulle da lamba mai lambobi 12 daga wakilin Khaynjo ɗinku.
+print_head_dots	Faɗin kan bugawa (digo)
+print_head_dots_help	Digo a faɗin kan zafi — 384 a yawancin firintocin 58 mm, 576 a yawancin 80 mm, 832 a wasu 104 mm (duba littafin jagorarsa). Don ESC/POS kawai. Takardar da ta fi faɗi ana yanke ta a gefen kan, ba a nannaɗe ta zuwa layi na gaba ba. Fanko: ana aika yadda aka zana.

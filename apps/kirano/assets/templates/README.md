@@ -12,11 +12,8 @@ Same shape as Khaynjo's dish shelf, for a neighbourhood grocery.
 - A new shop stays empty until the owner imports it (Items → Import
   complete template, or Import this menu).
 
-Rebuild:
+Edit the committed `template.json` and the WebPs under `assets/items/` directly.
+Re-encode a new photo with `cwebp`/`magick` (bash), one WebP per item.
 
-```bash
-python3 apps/kirano/scripts/build-shelf.py
-```
 
-Attribution for each fetched photo is `neighbourhood/SOURCES.jsonl`
-(Commons file page). Re-run skips a WebP that is already valid.
+Attribution for each fetched photo is `neighbourhood/SOURCES.jsonl` (Commons file page).

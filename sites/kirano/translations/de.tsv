@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Handynummer
 acct_send_sms	SMS-Code senden
 acct_sms_code	SMS-Code
+acct_sms_expired	Die SMS-Sitzung ist abgelaufen – fordere einen neuen Code an.
 acct_confirm_code	Code bestätigen
 acct_signed_in	Angemeldet
 acct_signed_in_as	Angemeldet als

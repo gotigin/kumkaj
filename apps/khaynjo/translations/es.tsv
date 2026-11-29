@@ -1464,3 +1464,5 @@ items_tmpl_heading	Plantillas de artículos
 items_tmpl_help	Platos, categorías y fotos para tu menú. La configuración de la tienda y el personal se mantienen igual.
 public_tmpl_help	Menús iniciales que cualquiera puede descargar. Se necesita internet una vez.
 private_tmpl_help	Menús de cliente protegidos con un código de 12 dígitos de tu contacto de Khaynjo.
+print_head_dots	Ancho del cabezal de impresión (puntos)
+print_head_dots_help	Puntos a lo ancho del cabezal térmico: 384 en la mayoría de las impresoras de 58 mm, 576 en la mayoría de las de 80 mm, 832 en algunas de 104 mm (consulte su manual). Solo para ESC/POS. Un recibo más ancho se corta en el borde del cabezal en lugar de pasar a la línea siguiente. En blanco: se envía tal como se dibuja.

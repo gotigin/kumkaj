@@ -920,3 +920,18 @@ sel_copy	Nakili
 sel_select_all	Chagua zote
 sel_copied	Imenakiliwa
 nav_loading	Inapakia…
+bill_line_logo	Nembo
+bill_logo_picture	Picha
+bill_logo_help	Upana na urefu kwa px. Tupu hufuata picha: moja tupu huhifadhi umbo, zote mbili tupu hutumia ukubwa wake; zote mbili zikiwekwa huitosheleza ndani, kamwe haivutwi. Hakuna picha: nembo inayoonyeshwa huhifadhi urefu wake kama nafasi tupu; Ficha huiondoa.
+bill_logo_choose	Chagua picha
+bill_logo_remove	Ondoa picha
+bill_logo_none	Hakuna picha
+bill_logo_unreadable	Si picha ambayo programu inaweza kusoma
+bill_logo_width	Upana (px)
+bill_logo_height	Urefu (px)
+bill_logo_tones	Rangi za kijivu
+bill_logo_tones_help	Thabiti: kila nukta nyeusi au nyeupe, kwa nembo zilizo wazi. Yenye kivuli: kijivu huwa michoro ya nukta ndogo, kwa picha na kivuli laini.
+bill_logo_solid	Thabiti
+bill_logo_shaded	Yenye kivuli
+print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
+print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.

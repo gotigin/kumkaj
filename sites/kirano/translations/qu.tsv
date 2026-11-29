@@ -124,6 +124,7 @@ acct_phone	Teléfono
 acct_mobile	Celular yupay
 acct_send_sms	SMS unanchata kachay
 acct_sms_code	SMS unancha
+acct_sms_expired	SMS tiyay tukukurqa — musuq código mañakuy.
 acct_confirm_code	Unanchata takyachiy
 acct_signed_in	Yaykusqaña
 acct_signed_in_as	Kay cuentawan yaykusqa

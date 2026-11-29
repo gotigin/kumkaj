@@ -1464,3 +1464,5 @@ items_tmpl_heading	Templat item
 items_tmpl_help	Hidangan, kategori dan foto untuk menu anda. Tetapan kedai dan kakitangan kekal seperti biasa.
 public_tmpl_help	Menu permulaan yang boleh dimuat turun oleh sesiapa. Perlu internet sekali.
 private_tmpl_help	Menu pelanggan yang dikunci dengan kod 12 digit daripada kenalan Khaynjo anda.
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.

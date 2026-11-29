@@ -8,7 +8,7 @@
 #   ./scripts/check-app-site-glossary.sh hi ur zu  # only these codes
 #
 # Exact English labels only (shop buttons / short chrome). Help sentences are
-# not compared. Bash + gawk only — no Python.
+# not compared. Bash + gawk only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

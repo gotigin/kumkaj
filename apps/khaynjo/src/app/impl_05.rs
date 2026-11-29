@@ -463,6 +463,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
             ids!(payable_amount_input),
             ids!(payable_bill_input),
             ids!(printer_assign_input),
+            ids!(printer_head_input),
             ids!(printer_place_input),
             ids!(printer_paper_l_input),
             ids!(printer_paper_w_input),

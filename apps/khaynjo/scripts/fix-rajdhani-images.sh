@@ -22,7 +22,7 @@
 #
 # After a menu edit: add the new rows here, run this script, then
 #   ./apps/khaynjo/scripts/publish-catalogue.sh --public-rajdhani
-# bash + jq only (.cursor/rules/no-python-scripts.mdc).
+# bash + jq only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"

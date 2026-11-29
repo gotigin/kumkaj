@@ -1464,3 +1464,5 @@ items_tmpl_heading	Modelos de artigos
 items_tmpl_help	Pratos, categorías e fotos para o teu menú. A configuración da tenda e o persoal quedan igual.
 public_tmpl_help	Menús iniciais que calquera pode descargar. Precisa internet unha vez.
 private_tmpl_help	Menús de cliente protexidos cun código de 12 díxitos do teu contacto de Khaynjo.
+print_head_dots	Ancho do cabezal de impresión (puntos)
+print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.

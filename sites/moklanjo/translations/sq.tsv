@@ -148,6 +148,7 @@ acct_phone	Telefoni
 acct_mobile	Numri i celularit
 acct_send_sms	Dërgo kodin SMS
 acct_sms_code	Kodi SMS
+acct_sms_expired	Sesioni SMS ka skaduar — kërkoni një kod të ri.
 acct_confirm_code	Konfirmo kodin
 acct_signed_in	Hyrja u krye
 acct_signed_in_as	Hyrje si

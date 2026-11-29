@@ -920,3 +920,18 @@ sel_copy	Copy rawh
 sel_select_all	A zavaia thlang rawh
 sel_copied	Copy a ni ta
 nav_loading	Load mek mek a ni…
+bill_line_logo	Logo
+bill_logo_picture	Thlalak
+bill_logo_help	Zau zawng leh sang zawng px-ah. Ruak chuan thlalak a zui: pakhat a ruak chuan a hmel a vawng, pahnih a ruak chuan a size ngei a hmang; pahnih a dah chuan a chhungah a dah lut a, a pawt thui ngai lo. Thlalak a awm loh chuan: logo lan chuan a sang zawng hmun ruak angin a vawng; Thup chuan a paih.
+bill_logo_choose	Thlalak thlang rawh
+bill_logo_remove	Thlalak paih rawh
+bill_logo_none	Thlalak a awm lo
+bill_logo_unreadable	App hian a chhiar theih thlalak a ni lo
+bill_logo_width	Zau zawng (px)
+bill_logo_height	Sang zawng (px)
+bill_logo_tones	Dum-var
+bill_logo_tones_help	Khal: dot tin dum emaw var emaw, logo chiang tak atan. Hlim nei: dum-var chu dot te tak te ruangam a ni, thlalak leh hlim nem atan.
+bill_logo_solid	Khal
+bill_logo_shaded	Hlim nei
+print_head_dots	Print head zauvah (dot)
+print_head_dots_help	Thermal head zauvah dot zat — 58 mm printer tam zawkah 384, 80 mm tam zawkah 576, 104 mm thenkhat ah 832 (a manual en rawh). ESC/POS atan chauh. Slip zau zawk chu head ri-ah tan a ni a, line dang lamah hen a ni lo. Ruak: an thawn angin a tir.

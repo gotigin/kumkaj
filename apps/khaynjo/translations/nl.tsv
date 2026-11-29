@@ -1464,3 +1464,5 @@ items_tmpl_heading	Artikelsjablonen
 items_tmpl_help	Gerechten, categorieën en foto's voor je menu. Winkelinstellingen en personeel blijven zoals ze zijn.
 public_tmpl_help	Startmenu's die iedereen kan downloaden. Eenmaal internet nodig.
 private_tmpl_help	Klantmenu's afgeschermd met een 12-cijferige code van je Khaynjo-contactpersoon.
+print_head_dots	Breedte van de printkop (punten)
+print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.

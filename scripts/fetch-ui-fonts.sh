@@ -5,7 +5,7 @@
 #   ./scripts/fetch-ui-fonts.sh apps/khaynjo    # one app
 #   ./scripts/fetch-ui-fonts.sh sites/khaynjo   # one Makepad site
 #   ./scripts/fetch-ui-fonts.sh                 # every app under apps/
-# Uses curl + jq (no Python).
+# Uses curl + jq 
 #
 # fa-solid-900.ttf is required on every desktop package (Windows MSI /
 # Linux) and on product sites that paint FA icon chips (shelf play/pause):

@@ -124,6 +124,7 @@ acct_phone	फोन
 acct_mobile	मबाइल नम्बर
 acct_send_sms	SMS कड दैथाय हो
 acct_sms_code	SMS कड
+acct_sms_expired	एसएमएस सेसन खुंनाय जादों — गोदान कोड बिनाय।
 acct_confirm_code	कड थार खालाम
 acct_signed_in	साइन इन जाबाय
 acct_signed_in_as	बे बादियै साइन इन

@@ -920,3 +920,18 @@ sel_copy	Kopiuj
 sel_select_all	Zaznacz wszystko
 sel_copied	Skopiowano
 nav_loading	Wczytywanie…
+bill_line_logo	Logo
+bill_logo_picture	Obraz
+bill_logo_help	Szerokość i wysokość w px. Puste podąża za obrazem: jedno puste zachowuje kształt, oba puste używają jego rozmiaru; oba podane mieszczą go w środku, nigdy rozciągniętego. Bez obrazu: pokazane logo zachowuje swoją wysokość jako puste miejsce; Ukryj je usuwa.
+bill_logo_choose	Wybierz obraz
+bill_logo_remove	Usuń obraz
+bill_logo_none	Brak obrazu
+bill_logo_unreadable	To nie jest obraz, który aplikacja umie odczytać
+bill_logo_width	Szerokość (px)
+bill_logo_height	Wysokość (px)
+bill_logo_tones	Szarości
+bill_logo_tones_help	Pełne: każda kropka czarna lub biała, dla ostrych logo. Cieniowane: szarości stają się drobnym wzorem kropek, dla zdjęć i miękkich cieni.
+bill_logo_solid	Pełne
+bill_logo_shaded	Cieniowane
+print_head_dots	Szerokość głowicy drukującej (punkty)
+print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.

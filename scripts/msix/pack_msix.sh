@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stage a Windows payload + AppxManifest/Assets, pack with Microsoft makemsix
-# (valid BlockMap for Partner Center). Bash + ImageMagick — no Python.
+# (valid BlockMap for Partner Center). Bash + ImageMagick.
 #
 # Usage (normally via scripts/build-msix.sh):
 #   pack_msix.sh --payload DIR --out FILE.msix --layout DIR \
@@ -114,7 +114,7 @@ rsync -a \
   --exclude='*.wixpdb' \
   "$PAYLOAD"/ "$STAGE"/
 
-# makemsix regenerates these — drop any leftovers from old Python packs
+# makemsix regenerates these — drop any leftovers from earlier packs
 rm -f "$STAGE/AppxBlockMap.xml" "$STAGE/[Content_Types].xml" "$STAGE/_Content_Types.xml"
 
 # --- Store logos (ImageMagick) ---

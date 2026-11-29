@@ -148,6 +148,7 @@ acct_phone	Telèfon
 acct_mobile	Número de mòbil
 acct_send_sms	Envia el codi per SMS
 acct_sms_code	Codi SMS
+acct_sms_expired	La sessió d'SMS ha caducat: demaneu un codi nou.
 acct_confirm_code	Confirma el codi
 acct_signed_in	Sessió iniciada
 acct_signed_in_as	Sessió iniciada com a

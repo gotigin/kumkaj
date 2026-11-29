@@ -1464,3 +1464,5 @@ items_tmpl_heading	Preču veidnes
 items_tmpl_help	Ēdieni, kategorijas un fotoattēli jūsu ēdienkartei. Veikala iestatījumi un darbinieki paliek nemainīgi.
 public_tmpl_help	Sākuma ēdienkartes, ko var lejupielādēt ikviens. Internets vajadzīgs vienreiz.
 private_tmpl_help	Klientu ēdienkartes, kas aizslēgtas ar 12 ciparu kodu no jūsu Khaynjo kontakta.
+print_head_dots	Drukas galviņas platums (punkti)
+print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.

@@ -6,8 +6,8 @@
 //! or character the shipped fonts cannot draw.
 //!
 //! **New UI string:** add it to `en()`, then
-//! `python3 scripts/scaffold-ui-translations.py --app moklanjo --standin-english`
-//! and `python3 scripts/fill-ui-translations.py --app moklanjo --redo-english`
+//! `./scripts/scaffold-ui-translations.sh --app moklanjo --standin-english`
+//! then write the real translations into the new rows and run `./scripts/check-ui-translations.sh --app moklanjo`
 //! (see `docs/DEV.md` § Languages). Never ship a label only in English.
 
 use serde::{Deserialize, Serialize};
@@ -1155,6 +1155,8 @@ fn en(key: &str) -> String {
         "virtual_length_mm" => "Virtual length (mm)",
         "reported_width_mm" => "Reported width (mm)",
         "reported_length_mm" => "Reported length (mm)",
+        "print_head_dots" => "Print head width (dots)",
+        "print_head_dots_help" => "Dots across the thermal head — 384 on most 58 mm printers, 576 on most 80 mm, 832 on some 104 mm (see its manual). ESC/POS only. A wider slip is cut at the head's edge, not wrapped onto the next line. Blank: sent as drawn.",
         "reported_paper" => "Reported: {paper}",
         "virtual_paper" => "Virtual: {paper}",
         "printer_paper_help" => "Reported is the paper this printer's driver is set to; the app only reads it, and N/A means there is no driver to ask. Virtual is the paper you say is really in the printer, in mm; a blank length is a roll. The printer prints on its own paper; the virtual paper tells the app how much of it is real paper, for the preview, the page length and the place of the slip. Find printers fills a blank virtual paper and never changes one you set.",
@@ -1875,6 +1877,89 @@ mod tests {
             }
         }
         assert!(missing.is_empty(), "characters no shipped font draws: {missing:?}");
+    }
+
+    /// The picker draws every language by its own name, and money draws its
+    /// symbol, in whatever language the app is set to — so those strings need
+    /// a glyph in the WorldFonts chain too, not only the packs' words (a
+    /// language whose own name is boxes cannot be chosen by the person who
+    /// speaks it).
+    #[test]
+    fn every_language_name_and_currency_symbol_draws_with_the_shipped_fonts() {
+        let script = include_str!("ui_script.rs");
+        let start = script.find("let WorldFonts = FontFamily{").expect("WorldFonts in ui_script.rs");
+        let end = start + script[start..].find("\n    }").expect("end of WorldFonts");
+        let data: Vec<Vec<u8>> = script[start..end]
+            .lines()
+            .filter_map(|line| line.split_once("crate_resource(\"self:")?.1.split_once('"').map(|(f, _)| f))
+            .map(|f| std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(f)).unwrap())
+            .collect();
+        let faces: Vec<_> = data
+            .iter()
+            .map(|d| rustybuzz::ttf_parser::Face::parse(d, 0).unwrap())
+            .collect();
+        let mut missing = Vec::new();
+        let mut check = |what: String, text: &str| {
+            for c in text.chars() {
+                if c.is_whitespace()
+                    || c.is_control()
+                    || matches!(c, '\u{200b}'..='\u{200f}' | '\u{2060}' | '\u{fe00}'..='\u{fe0f}')
+                {
+                    continue;
+                }
+                if !faces.iter().any(|f| f.glyph_index(c).is_some()) {
+                    missing.push(format!("{what}: {c:?} U+{:04X}", c as u32));
+                }
+            }
+        };
+        for l in LANGUAGES {
+            check(format!("language {} native name", l.code), l.native_name);
+            check(format!("language {} English name", l.code), l.name_en);
+            check(format!("language {} region", l.code), l.region);
+        }
+        for c in CURRENCIES {
+            check(format!("currency {} symbol", c.code), c.symbol);
+            check(format!("currency {} name", c.code), c.name_en);
+        }
+        assert!(missing.is_empty(), "{} glyphs no shipped font draws:\n{}", missing.len(), missing.join("\n"));
+    }
+
+    /// A bill or KOT prints in the language the app is set to, so every
+    /// letter of every pack — and every language's own name and money symbol
+    /// on a slip — must have a glyph in the receipt raster's font chain
+    /// (`receipt_raster::FONTS`), or it prints as an empty box. Only the
+    /// screen's icon characters are exempt: a slip never carries those.
+    #[test]
+    fn every_language_prints_with_the_receipt_fonts() {
+        let faces = crate::receipt_raster::faces();
+        assert!(faces.len() > 20, "the receipt chain has only {} faces", faces.len());
+        let mut missing = std::collections::BTreeMap::<String, std::collections::BTreeSet<char>>::new();
+        let mut check = |who: String, text: &str| {
+            for c in text.chars() {
+                if c.is_whitespace()
+                    || c.is_control()
+                    || matches!(c, '\u{200b}'..='\u{200f}' | '\u{2060}' | '\u{fe00}'..='\u{fe0f}')
+                {
+                    continue;
+                }
+                if !faces.iter().any(|f| f.glyph_index(c).is_some()) {
+                    missing.entry(who.clone()).or_default().insert(c);
+                }
+            }
+        };
+        for code in needed_tables() {
+            let Some((_, table)) = loaded_table(code) else { continue };
+            for value in table.values() {
+                check(code.to_string(), value);
+            }
+        }
+        for l in LANGUAGES {
+            check(format!("{} name", l.code), l.native_name);
+        }
+        for c in CURRENCIES {
+            check(format!("currency {}", c.code), c.symbol);
+        }
+        assert!(missing.is_empty(), "characters the receipt fonts cannot print: {missing:?}");
     }
 
     /// An entity-template overlay would show its English in every language;

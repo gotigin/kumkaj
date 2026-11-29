@@ -18,9 +18,8 @@
 #
 #   ./sites/moklanjo/scripts/subset-fonts.sh <staged public dir>
 #
-# Needs pyftsubset (fonttools). Without it the fonts stay whole: the site
-# works the same and a first visit is heavier. Text a visitor types in a
-# script the site's own copy does not use shows empty boxes — add a sample
+# Needs cargo: the cutting is tools/font-tools, built on first use.
+# Text a visitor types in a script the site's own copy does not use shows empty boxes — add a sample
 # of it to the sources if that ever matters.
 # Used by preview-web.sh and deploy-firebase.sh.
 set -euo pipefail
@@ -45,10 +44,9 @@ if [[ ! -d "$FONT_DIR" ]]; then
   echo "error: no fonts at $FONT_DIR" >&2
   exit 1
 fi
-if ! command -v pyftsubset >/dev/null 2>&1; then
-  echo "note: pyftsubset (fonttools) is not installed — fonts stay whole"
-  exit 0
-fi
+WS="$(cd "$SITE/../.." && pwd)"
+cargo build -q --release --manifest-path "$WS/Cargo.toml" -p font-tools
+FONT_TOOLS="$WS/target/release/font-tools"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -62,27 +60,16 @@ if [[ "$(LC_ALL=C.UTF-8 wc -m < "$WORK/chars.txt")" -lt 60 ]]; then
 fi
 
 # Pin AnekLatin's variable axes to the drawn weight range and default width
-# before the glyph subset (fontTools.varLib.instancer).
+# before the glyph subset (font-tools instance).
 pin_anek_latin() {
   local src="$1" dest="$2"
-  python3 - "$src" "$dest" "$ANEK_WGHT_MIN" "$ANEK_WGHT_MAX" <<'PY'
-import sys
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
-
-src, dest, wmin, wmax = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
-font = TTFont(src)
-if "fvar" not in font:
-    font.save(dest)
-    raise SystemExit(0)
-# Return value is the pinned face (do not assume in-place mutation).
-pinned = instantiateVariableFont(
-    font, {"wght": (wmin, wmax), "wdth": 100}, overlap=True
-)
-pinned.save(dest)
-axes = [(a.axisTag, a.minValue, a.maxValue) for a in pinned["fvar"].axes] if "fvar" in pinned else []
-print(f"pinned AnekLatin axes={axes}", file=sys.stderr)
-PY
+  # A static face needs no pin.
+  if [[ "$(fc-query --format='%{variable}\n' "$src" | head -1)" != True ]]; then
+    cp -f "$src" "$dest"
+    return 0
+  fi
+  "$FONT_TOOLS" instance "$src" "wght=${ANEK_WGHT_MIN}:${ANEK_WGHT_MAX}" wdth=100 -o "$dest"
+  echo "pinned AnekLatin wght=${ANEK_WGHT_MIN}:${ANEK_WGHT_MAX} wdth=100" >&2
 }
 
 before=0
@@ -105,11 +92,11 @@ for font in "$FONT_DIR"/*.ttf "$FONT_DIR"/*.otf "$OUT"/makepad_widgets/resources
     fi
     src_for_subset="$WORK/anek-pinned.ttf"
   fi
-  if ! pyftsubset "$src_for_subset" --output-file="$WORK/$name" \
+  if ! "$FONT_TOOLS" subset "$src_for_subset" --output-file="$WORK/$name" \
       --text-file="$WORK/chars.txt" --unicodes="$ranges" \
       --layout-features='*' --notdef-outline --no-hinting --obfuscate-names \
       > "$WORK/log.txt" 2>&1; then
-    echo "error: pyftsubset failed on $name" >&2
+    echo "error: font-tools subset failed on $name" >&2
     cat "$WORK/log.txt" >&2
     exit 1
   fi

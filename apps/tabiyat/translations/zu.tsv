@@ -920,3 +920,18 @@ sel_copy	Kopisha
 sel_select_all	Khetha konke
 sel_copied	Kukopishiwe
 nav_loading	Iyalayisha…
+bill_line_logo	Ilogo
+bill_logo_picture	Isithombe
+bill_logo_help	Ububanzi nobude ku-px. Okungenalutho kulandela isithombe: esisodwa esingenalutho sigcina ukwakheka, kokubili okungenalutho kusebenzisa usayizi waso; kokubili okubekiwe kusifaka ngaphakathi, kungasinwebi. Asikho isithombe: ilogo eboniswayo igcina ubude bayo njengendawo engenalutho; Fihla iyayisusa.
+bill_logo_choose	Khetha isithombe
+bill_logo_remove	Susa isithombe
+bill_logo_none	Asikho isithombe
+bill_logo_unreadable	Akusona isithombe i-app engasifunda
+bill_logo_width	Ububanzi (px)
+bill_logo_height	Ubude (px)
+bill_logo_tones	Ompunga
+bill_logo_tones_help	Okuqinile: ichashazi ngalinye limnyama noma limhlophe, kumalogo acacile. Okunesithunzi: ompunga uba iphethini yamachashazi amancane, ezithombeni nesithunzi esithambile.
+bill_logo_solid	Okuqinile
+bill_logo_shaded	Okunesithunzi
+print_head_dots	Ububanzi bekhanda lokuphrinta (amachashazi)
+print_head_dots_help	Amachashazi phezu kwekhanda lokushisa — 384 kuma-phrinta amaningi e-58 mm, 576 kwamaningi e-80 mm, 832 kwamanye e-104 mm (bheka incwadi yawo). Ye-ESC/POS kuphela. Isilipi esibanzi kakhulu sinqunywa onqenqemeni lekhanda, asigoqwa emgqeni olandelayo. Akunalutho: sithunyelwa njengoba sidwetshiwe.

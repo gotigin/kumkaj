@@ -920,3 +920,18 @@ sel_copy	Kopye
 sel_select_all	Chwazi tout
 sel_copied	Kopye fèt
 nav_loading	Chajman…
+bill_line_logo	Logo
+bill_logo_picture	Imaj
+bill_logo_help	Lajè ak wotè an px. Vid swiv imaj la: youn vid kenbe fòm li, tou de vid itilize pwòp gwosè li; tou de mete fè l antre anndan, jamè etire. Pa gen imaj: yon logo ki parèt kenbe wotè li kòm espas vid; Kache retire l.
+bill_logo_choose	Chwazi yon imaj
+bill_logo_remove	Retire imaj la
+bill_logo_none	Pa gen imaj
+bill_logo_unreadable	Se pa yon imaj aplikasyon an ka li
+bill_logo_width	Lajè (px)
+bill_logo_height	Wotè (px)
+bill_logo_tones	Gri
+bill_logo_tones_help	Solid: chak pwen nwa oswa blan, pou logo klè. Lonbraj: gri yo tounen ti modèl pwen fen, pou foto ak lonbraj dous.
+bill_logo_solid	Solid
+bill_logo_shaded	Lonbraj
+print_head_dots	Lajè tèt enprimant lan (pwen)
+print_head_dots_help	Pwen sou lajè tèt tèmik la — 384 sou pifò enprimant 58 mm, 576 sou pifò 80 mm, 832 sou kèk 104 mm (gade manyèl li). Pou ESC/POS sèlman. Yon resi ki pi laj koupe nan bò tèt la, li pa vire sou liy ki vin apre a. Vid: voye jan li dessine a.

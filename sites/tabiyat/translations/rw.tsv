@@ -121,6 +121,7 @@ acct_phone	Telefone
 acct_mobile	Nimero ya telefone igendanwa
 acct_send_sms	Ohereza kode ya SMS
 acct_sms_code	Kode ya SMS
+acct_sms_expired	Igihe cya SMS cyarangiye — saba kode nshya.
 acct_confirm_code	Emeza kode
 acct_signed_in	Winjiye
 acct_signed_in_as	Winjiye nka

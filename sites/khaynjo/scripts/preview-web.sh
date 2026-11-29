@@ -165,5 +165,5 @@ fi
 
 echo "3/3 Serve $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    Open that URL in a private window if an old tab still looks cached."
-cd "$OUT"
-exec python3 -m http.server "$PORT" --bind 127.0.0.1
+# (the server below takes the directory itself)
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 127.0.0.1 --port "$PORT"

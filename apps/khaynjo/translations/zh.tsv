@@ -1464,3 +1464,5 @@ items_tmpl_heading	品项模板
 items_tmpl_help	菜单用的菜品、分类和照片。店铺设置和员工保持不变。
 public_tmpl_help	任何人都能下载的入门菜单。需要联网一次。
 private_tmpl_help	由您的 Khaynjo 联系人提供 12 位代码保护的客户菜单。
+print_head_dots	打印头宽度（点）
+print_head_dots_help	热敏打印头横向的点数：多数 58 mm 打印机为 384，多数 80 mm 为 576，部分 104 mm 为 832（请参阅说明书）。仅用于 ESC/POS。比此更宽的小票会在打印头边缘被裁掉，而不会折到下一行。留空：按绘制的原样发送。

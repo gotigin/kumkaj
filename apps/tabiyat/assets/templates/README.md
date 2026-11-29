@@ -11,10 +11,8 @@ Same shape as Khaynjo's dish shelf, for a chemist counter.
   turns those on. This list is not a drug database and not medical advice.
 - A new shop stays empty until the owner imports it.
 
-Rebuild:
+Edit the committed `template.json` and the WebPs under `assets/items/` directly.
+Re-encode a new photo with `cwebp`/`magick` (bash), one WebP per item.
 
-```bash
-python3 apps/tabiyat/scripts/build-shelf.py
-```
 
 Attribution: `chemist-counter/SOURCES.jsonl`.

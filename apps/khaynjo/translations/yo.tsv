@@ -1464,3 +1464,5 @@ items_tmpl_heading	Àwọn àdàkọ ohun kan
 items_tmpl_help	Oúnjẹ, ẹ̀ka àti àwòrán fún mẹ́nù rẹ. Ètò ṣọ́ọ̀bù àti òṣìṣẹ́ máa wà bí wọ́n ṣe wà.
 public_tmpl_help	Mẹ́nù ìbẹ̀rẹ̀ tí ẹnikẹ́ni lè gbà sílẹ̀. Ó nílò íńtánẹ́ẹ̀tì lẹ́ẹ̀kan.
 private_tmpl_help	Mẹ́nù oníbàárà tí a tì pa pẹ̀lú kóòdù oní-nọ́ńbà 12 láti ọ̀dọ̀ alábàáṣepọ̀ Khaynjo rẹ.
+print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
+print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.

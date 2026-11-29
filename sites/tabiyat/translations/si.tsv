@@ -121,6 +121,7 @@ acct_phone	දුරකථනය
 acct_mobile	ජංගම අංකය
 acct_send_sms	SMS කේතය යවන්න
 acct_sms_code	SMS කේතය
+acct_sms_expired	SMS සැසිය කල් ඉකුත් විය — නව කේතයක් ඉල්ලන්න.
 acct_confirm_code	කේතය තහවුරු කරන්න
 acct_signed_in	පිවිසී ඇත
 acct_signed_in_as	පිවිසී ඇත්තේ

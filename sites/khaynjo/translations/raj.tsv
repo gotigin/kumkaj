@@ -174,6 +174,7 @@ acct_phone	फोन
 acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजो
 acct_sms_code	SMS कोड
+acct_sms_expired	एसएमएस सत्र खतम हो ग्यो — नयो कोड मंगावो।
 acct_confirm_code	कोड पक्को करो
 acct_signed_in	साइन इन हुयो
 acct_signed_in_as	साइन इन करियोड़ो खातो

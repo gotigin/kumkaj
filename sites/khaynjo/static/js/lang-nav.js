@@ -256,7 +256,36 @@
     ev.stopPropagation();
   }
 
+  /**
+   * The picker shows every language by its own name, and the account / shop
+   * pages are written in the chosen language, with the browser's fonts. Three
+   * scripts are missing from many phones and older desktops — Ol Chiki
+   * (Santali), Meetei Mayek (Manipuri) and Thaana (Dhivehi) — so a small
+   * face for each (15-27 KB, /fonts/, from sites/_shared/chrome/fonts) is
+   * offered last in the font stack: `local()` first, so a device that has the
+   * Noto face never downloads it, and `unicode-range`, so a page without the
+   * script never asks for it. Everything else the system draws.
+   */
+  function ensureScriptFonts() {
+    if (document.getElementById("gotigin-script-fonts")) return;
+    var face = function (file, local, range) {
+      return '@font-face{font-family:"Gotigin Scripts";font-display:swap;' +
+        'src:local("' + local + '"),url("/fonts/' + file + '") format("truetype");' +
+        "unicode-range:" + range + ";}";
+    };
+    var style = document.createElement("style");
+    style.id = "gotigin-script-fonts";
+    style.textContent =
+      face("NotoSansOlChiki-Regular.ttf", "Noto Sans Ol Chiki", "U+1C50-1C7F") +
+      face("NotoSansMeeteiMayek-Regular.ttf", "Noto Sans Meetei Mayek", "U+AAE0-AAFF,U+ABC0-ABFF") +
+      face("NotoSansThaana-Regular.ttf", "Noto Sans Thaana", "U+0780-07BF") +
+      ".site-lang-chrome,.site-lang-pop,.shop-main,.account-main{" +
+      'font-family:system-ui,sans-serif,"Gotigin Scripts";}';
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   function paint(root) {
+    ensureScriptFonts();
     root.textContent = "";
     root.className = "site-lang-chrome";
     var code = current();
@@ -491,6 +520,8 @@
 
   function start() {
     window.__SITE_LANG__ = { current: current, apply: apply, isRtl: isRtl, langs: LANGS };
+    // Before the first translated paint, also on pages with no picker.
+    ensureScriptFonts();
     apply(current());
     window.__SITE_OPEN_LANG__ = openPicker;
     onHash();

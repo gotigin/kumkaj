@@ -939,3 +939,5 @@ sel_copy	Kopiëren
 sel_select_all	Alles selecteren
 sel_copied	Gekopieerd
 nav_loading	Laden…
+print_head_dots	Breedte van de printkop (punten)
+print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.

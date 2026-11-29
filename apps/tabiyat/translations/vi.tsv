@@ -920,3 +920,18 @@ sel_copy	Sao chép
 sel_select_all	Chọn tất cả
 sel_copied	Đã sao chép
 nav_loading	Đang tải…
+bill_line_logo	Logo
+bill_logo_picture	Hình
+bill_logo_help	Rộng và cao tính bằng px. Để trống thì theo hình: trống một ô giữ nguyên dáng, trống cả hai dùng cỡ gốc của hình; điền cả hai thì đặt vừa bên trong, không bao giờ kéo giãn. Không có hình: logo đang hiện giữ chiều cao của nó làm khoảng trống; Ẩn sẽ bỏ nó.
+bill_logo_choose	Chọn hình
+bill_logo_remove	Bỏ hình
+bill_logo_none	Không có hình
+bill_logo_unreadable	Không phải hình mà ứng dụng đọc được
+bill_logo_width	Rộng (px)
+bill_logo_height	Cao (px)
+bill_logo_tones	Sắc xám
+bill_logo_tones_help	Đặc: mỗi chấm đen hoặc trắng, cho logo sắc nét. Bóng: sắc xám thành hoa văn chấm nhỏ, cho ảnh chụp và bóng mềm.
+bill_logo_solid	Đặc
+bill_logo_shaded	Bóng
+print_head_dots	Độ rộng đầu in (điểm)
+print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.

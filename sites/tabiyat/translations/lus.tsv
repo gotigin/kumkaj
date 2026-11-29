@@ -121,6 +121,7 @@ acct_phone	Fon
 acct_mobile	Fon number
 acct_send_sms	SMS code thawn rawh
 acct_sms_code	SMS-a code
+acct_sms_expired	SMS session a tawp tawh — code thar dil rawh.
 acct_confirm_code	Code finfiah rawh
 acct_signed_in	I lut tawh
 acct_signed_in_as	Lut tawh

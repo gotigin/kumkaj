@@ -1464,3 +1464,5 @@ items_tmpl_heading	Šablóny položiek
 items_tmpl_help	Jedlá, kategórie a fotky pre vaše menu. Nastavenia obchodu a personál zostávajú bez zmeny.
 public_tmpl_help	Štartovacie menu, ktoré si môže stiahnuť ktokoľvek. Internet je potrebný raz.
 private_tmpl_help	Klientske menu chránené 12-miestnym kódom od vášho kontaktu Khaynjo.
+print_head_dots	Šírka tlačovej hlavy (body)
+print_head_dots_help	Body naprieč termálnou hlavou — 384 pri väčšine tlačiarní 58 mm, 576 pri väčšine 80 mm, 832 pri niektorých 104 mm (pozri návod). Len pre ESC/POS. Širší blok sa odreže na okraji hlavy a nezalomí sa na ďalší riadok. Prázdne: odošle sa tak, ako je nakreslený.

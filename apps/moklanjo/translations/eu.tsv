@@ -939,3 +939,5 @@ sel_copy	Kopiatu
 sel_select_all	Hautatu guztiak
 sel_copied	Kopiatuta
 nav_loading	Kargatzen…
+print_head_dots	Inprimatze-buruaren zabalera (puntuak)
+print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.

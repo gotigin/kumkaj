@@ -920,3 +920,18 @@ sel_copy	Copiay
 sel_select_all	Llapanta akllay
 sel_copied	Copiasqañam
 nav_loading	Cargachkan…
+bill_line_logo	Logo
+bill_logo_picture	Siq'i
+bill_logo_help	Kinra sayaypas px nisqapi. Ch'usaq siq'ita qatin: huk ch'usaq kaqtin rikchayninta waqaychan, iskaynin ch'usaq kaqtin kikin sayayninta llamk'achin; iskaynin churasqa kaqtin ukhunman yaykuchin, manam hayk'appas chutaykunchu. Mana siq'iyuq: rikuchisqa logo sayayninta ch'usaq kitita hina waqaychan; Pakay qichun.
+bill_logo_choose	Siq'ita akllay
+bill_logo_remove	Siq'ita qichuy
+bill_logo_none	Mana siq'ichu
+bill_logo_unreadable	Manam app ñawinchayta atinan siq'ichu
+bill_logo_width	Kinra (px)
+bill_logo_height	Sayay (px)
+bill_logo_tones	Uqi llimpikuna
+bill_logo_tones_help	Sinchi: sapa t'iqa yana utaq yuraq, sut'i logokunapaq. Llanthuyuq: uqi llimpikuna ñañu t'iqakunaman tukun, siq'ikunapaq llamp'u llanthupaqpas.
+bill_logo_solid	Sinchi
+bill_logo_shaded	Llanthuyuq
+print_head_dots	Printana umaq anchuynin (ñit'ikuna)
+print_head_dots_help	Ñit'ikuna thermal uma anchuypi — achka 58 mm impresorakunapi 384, achka 80 mm-pi 576, wakin 104 mm-pi 832 (manualta qhaway). ESC/POS-llapaq. Aswan anchu qillqa umap k'uchunpi ñitisqa kan, qatiq siqipi mana tinkuchisqachu. Ch'usaq: imayna siq'isqa chhaynata kachasqa.

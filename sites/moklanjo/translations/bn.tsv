@@ -148,6 +148,7 @@ acct_phone	ফোন
 acct_mobile	মোবাইল নম্বর
 acct_send_sms	SMS কোড পাঠান
 acct_sms_code	SMS কোড
+acct_sms_expired	এসএমএস সেশনের মেয়াদ শেষ — নতুন কোড চান।
 acct_confirm_code	কোড নিশ্চিত করুন
 acct_signed_in	সাইন ইন করা আছে
 acct_signed_in_as	যে অ্যাকাউন্টে সাইন ইন

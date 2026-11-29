@@ -10,7 +10,7 @@
 #   ./apps/khaynjo/scripts/msix.sh dev    # → dist/KhaynjoDev-<ver>.msix
 #
 # Packs with Microsoft makemsix on Linux (valid AppxBlockMap for Partner Center).
-# Bash + ImageMagick — no Python packer.
+# Bash + ImageMagick.
 #
 # Publisher CN must match Partner Center. Override:
 #   KUMKAJ_MSIX_PUBLISHER='CN=…' KUMKAJ_MSIX_PUBLISHER_DISPLAY='…'
@@ -71,7 +71,7 @@ if [[ ! -f "$PKG/$EXE" ]]; then
   exit 1
 fi
 
-# Cargo package version (no Python)
+# Cargo package version 
 VER="$(
   grep -E '^version[[:space:]]*=' "$KUMKAJ_APP_DIR/Cargo.toml" | head -1 \
     | sed -E 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/'

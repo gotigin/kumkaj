@@ -124,6 +124,7 @@ acct_phone	Telepon
 acct_mobile	Nomor ponsel
 acct_send_sms	Kirim kode SMS
 acct_sms_code	Kode SMS
+acct_sms_expired	Sesi SMS telah berakhir — minta kode baru.
 acct_confirm_code	Konfirmasi kode
 acct_signed_in	Sudah masuk
 acct_signed_in_as	Masuk sebagai

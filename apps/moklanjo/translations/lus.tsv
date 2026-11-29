@@ -939,3 +939,5 @@ sel_copy	Copy rawh
 sel_select_all	A zavaia thlang rawh
 sel_copied	Copy a ni ta
 nav_loading	Load mek mek a ni…
+print_head_dots	Print head zauvah (dot)
+print_head_dots_help	Thermal head zauvah dot zat — 58 mm printer tam zawkah 384, 80 mm tam zawkah 576, 104 mm thenkhat ah 832 (a manual en rawh). ESC/POS atan chauh. Slip zau zawk chu head ri-ah tan a ni a, line dang lamah hen a ni lo. Ruak: an thawn angin a tir.

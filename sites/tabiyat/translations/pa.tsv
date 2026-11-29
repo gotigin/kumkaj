@@ -121,6 +121,7 @@ acct_phone	ਫ਼ੋਨ
 acct_mobile	ਮੋਬਾਈਲ ਨੰਬਰ
 acct_send_sms	SMS ਕੋਡ ਭੇਜੋ
 acct_sms_code	SMS ਕੋਡ
+acct_sms_expired	SMS ਸੈਸ਼ਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ — ਨਵਾਂ ਕੋਡ ਮੰਗੋ।
 acct_confirm_code	ਕੋਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
 acct_signed_in	ਸਾਈਨ ਇਨ ਹੈ
 acct_signed_in_as	ਸਾਈਨ ਇਨ ਕੀਤਾ ਖਾਤਾ

@@ -1464,3 +1464,5 @@ items_tmpl_heading	Mahsulot shablonlari
 items_tmpl_help	Menyungiz uchun taomlar, toifalar va rasmlar. Do'kon sozlamalari va xodimlar o'z holicha qoladi.
 public_tmpl_help	Har kim yuklab olishi mumkin bo'lgan boshlang'ich menyular. Internet bir marta kerak.
 private_tmpl_help	Khaynjo kontaktingizdan kelgan 12 xonali kod bilan himoyalangan mijoz menyulari.
+print_head_dots	Chop etish kallagining kengligi (nuqta)
+print_head_dots_help	Termokallak bo'ylab nuqtalar soni — 58 mm printerlarning ko'pida 384, 80 mm ning ko'pida 576, ba'zi 104 mm da 832 (qo'llanmaga qarang). Faqat ESC/POS uchun. Kengroq chek kallak chetida kesiladi, keyingi qatorga o'tmaydi. Bo'sh: chizilganidek yuboriladi.

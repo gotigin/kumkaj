@@ -174,6 +174,7 @@ acct_phone	ꯐꯣꯟ
 acct_mobile	ꯃꯣꯕꯥꯏꯜ ꯅꯝꯕꯔ
 acct_send_sms	SMS ꯀꯣꯗ ꯊꯥꯔꯛꯄꯤꯌꯨ
 acct_sms_code	SMS ꯀꯣꯗ
+acct_sms_expired	ꯑꯦꯁꯑꯦꯝꯑꯦꯁ ꯁꯦꯁꯟ ꯂꯣꯏꯈ꯭ꯔꯦ — ꯀꯣꯗ ꯑꯅꯧꯕꯥ ꯍꯥꯌꯖꯧ꯫
 acct_confirm_code	ꯀꯣꯗ ꯁꯣꯏꯗꯅꯥ ꯇꯧꯕꯤꯌꯨ
 acct_signed_in	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ
 acct_signed_in_as	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯕ ꯑꯦꯀꯥꯎꯟꯠ

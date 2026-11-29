@@ -1464,3 +1464,5 @@ items_tmpl_heading	Modelos de itens
 items_tmpl_help	Pratos, categorias e fotos para o seu cardápio. As configurações da loja e a equipe continuam como estão.
 public_tmpl_help	Cardápios iniciais que qualquer pessoa pode baixar. Precisa de internet uma vez.
 private_tmpl_help	Um cardápio feito para esta loja.
+print_head_dots	Largura da cabeça de impressão (pontos)
+print_head_dots_help	Pontos ao longo da cabeça térmica: 384 na maioria das impressoras de 58 mm, 576 na maioria das de 80 mm, 832 em algumas de 104 mm (consulte o manual). Apenas para ESC/POS. Um recibo mais largo é cortado na borda da cabeça em vez de passar para a linha seguinte. Vazio: enviado como desenhado.

@@ -1464,3 +1464,5 @@ items_tmpl_heading	Templedi eitemau
 items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
 public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
 private_tmpl_help	Bwydlenni cleientiaid wedi'u cloi â chod 12 digid gan eich cyswllt Khaynjo.
+print_head_dots	Lled y pen argraffu (dotiau)
+print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.

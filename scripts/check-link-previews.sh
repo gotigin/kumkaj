@@ -102,22 +102,7 @@ image_dims() {
   elif command -v identify >/dev/null 2>&1; then
     identify -format '%wx%h' "$tmp" 2>/dev/null || echo "identify-fail"
   else
-    # JPEG SOF0 rough fallback
-    python3 - "$tmp" <<'PY' 2>/dev/null || echo "no-identify"
-import struct,sys
-p=sys.argv[1]
-d=open(p,'rb').read()
-i=2
-while i<len(d)-8:
-  if d[i]!=0xFF: break
-  m=d[i+1]
-  if m in (0xC0,0xC1,0xC2):
-    h,w=struct.unpack('>HH', d[i+5:i+9]); print(f'{w}x{h}'); break
-  if m in (0xD8,0xD9): i+=2; continue
-  ln=struct.unpack('>H', d[i+2:i+4])[0]; i+=2+ln
-else:
-  print('unknown')
-PY
+    echo "no-identify"
   fi
   rm -f "$tmp"
 }

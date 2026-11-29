@@ -29,6 +29,8 @@ members = [
     "tools/moklanjo-dev",
     "tools/moklanjo-android-dev",
     "tools/moklanjo-windows-dev",
+    "tools/serve-dir",
+    "tools/font-tools",
 ]
 default-members = [
     "apps/moklanjo",

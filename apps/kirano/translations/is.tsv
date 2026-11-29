@@ -908,3 +908,18 @@ sel_copy	Afrita
 sel_select_all	Velja allt
 sel_copied	Afritað
 nav_loading	Hleður…
+bill_line_logo	Merki
+bill_logo_picture	Mynd
+bill_logo_help	Breidd og hæð í px. Autt fylgir myndinni: eitt autt heldur löguninni, bæði auð nota eigin stærð myndarinnar; bæði stillt koma henni fyrir inni í, aldrei teygð. Engin mynd: sýnt merki heldur hæð sinni sem auðu rými; Fela fjarlægir það.
+bill_logo_choose	Velja mynd
+bill_logo_remove	Fjarlægja mynd
+bill_logo_none	Engin mynd
+bill_logo_unreadable	Ekki mynd sem forritið getur lesið
+bill_logo_width	Breidd (px)
+bill_logo_height	Hæð (px)
+bill_logo_tones	Gráir tónar
+bill_logo_tones_help	Heilt: hver punktur svartur eða hvítur, fyrir skýr merki. Skyggt: gráir tónar verða fínt punktamynstur, fyrir ljósmyndir og mjúka skyggingu.
+bill_logo_solid	Heilt
+bill_logo_shaded	Skyggt
+print_head_dots	Breidd prenthauss (punktar)
+print_head_dots_help	Punktar þvert yfir hitahausinn — 384 í flestum 58 mm prenturum, 576 í flestum 80 mm, 832 í sumum 104 mm (sjá handbók). Aðeins fyrir ESC/POS. Breiðari kvittun er skorin við brún haussins í stað þess að brotna yfir á næstu línu. Autt: sent eins og teiknað.

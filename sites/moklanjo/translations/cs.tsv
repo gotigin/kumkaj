@@ -148,6 +148,7 @@ acct_phone	Telefon
 acct_mobile	Číslo mobilu
 acct_send_sms	Poslat kód SMS
 acct_sms_code	Kód z SMS
+acct_sms_expired	Relace SMS vypršela — vyžádejte si nový kód.
 acct_confirm_code	Potvrdit kód
 acct_signed_in	Přihlášeno
 acct_signed_in_as	Přihlášený účet

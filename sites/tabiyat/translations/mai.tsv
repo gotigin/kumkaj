@@ -121,6 +121,7 @@ acct_phone	फोन
 acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड पठाउ
 acct_sms_code	SMS कोड
+acct_sms_expired	एसएमएस सत्र समाप्त भ’ गेल — नव कोड मंगाउ।
 acct_confirm_code	कोड पक्का करू
 acct_signed_in	साइन इन भेल
 acct_signed_in_as	एहि रूप मे साइन इन

@@ -920,3 +920,18 @@ sel_copy	Kopjo
 sel_select_all	Përzgjidh të gjitha
 sel_copied	U kopjua
 nav_loading	Po ngarkohet…
+bill_line_logo	Logo
+bill_logo_picture	Figurë
+bill_logo_help	Gjerësia dhe lartësia në px. Bosh ndjek figurën: njëra bosh ruan formën, të dyja bosh përdorin madhësinë e saj; të dyja të vendosura e fusin brenda, kurrë të tendosur. Pa figurë: një logo e shfaqur e mban lartësinë si hapësirë bosh; Fshih e heq.
+bill_logo_choose	Zgjidh figurë
+bill_logo_remove	Hiq figurën
+bill_logo_none	Pa figurë
+bill_logo_unreadable	Nuk është figurë që aplikacioni e lexon
+bill_logo_width	Gjerësia (px)
+bill_logo_height	Lartësia (px)
+bill_logo_tones	Gri
+bill_logo_tones_help	I plotë: çdo pikë e zezë ose e bardhë, për logo të qarta. Me hije: grit bëhen motive pikash të imta, për foto dhe hije të buta.
+bill_logo_solid	I plotë
+bill_logo_shaded	Me hije
+print_head_dots	Gjerësia e kokës së printimit (pika)
+print_head_dots_help	Pika përgjatë kokës termike — 384 në shumicën e printerëve 58 mm, 576 në shumicën e 80 mm, 832 në disa 104 mm (shih manualin). Vetëm për ESC/POS. Një faturë më e gjerë pritet në skajin e kokës dhe nuk kalon në rreshtin tjetër. Bosh: dërgohet siç është vizatuar.

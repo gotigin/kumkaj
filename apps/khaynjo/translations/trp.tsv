@@ -1464,3 +1464,5 @@ items_tmpl_heading	Item template rog
 items_tmpl_help	Nini menu bai chakhwi, category tei photo rog. Dokan ni setting tei staff rog jesa tongo osa tongnai.
 public_tmpl_help	Sabo bo download khlainai pha phaiwi menu rog. Kaisa internet nangnai.
 private_tmpl_help	Nini Khaynjo contact ni bisingo mani 12 digit code bai rakha khlaiwi customer menu rog.
+print_head_dots	প্রিন্ট হেডর বাগা (ডট)
+print_head_dots_help	থার্মাল হেডর আড়াআড়ি ডটর সংখ্যা — বেশিরভাগ 58 mm প্রিন্টারে 384, বেশিরভাগ 80 mm এ 576, কিছু 104 mm এ 832 (ম্যানুয়াল চাওয়া)। ESC/POS অর বদলে খালি। অর চাইতে বাগা রসিদ হেডর কিনারায় কাটা অয়, পরের লাইনে মুড়া অয় না। ফাঁকা: আঁকা লাখান পাঠানো অয়।

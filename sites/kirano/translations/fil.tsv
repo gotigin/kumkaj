@@ -124,6 +124,7 @@ acct_phone	Telepono
 acct_mobile	Numero ng mobile
 acct_send_sms	Ipadala ang SMS code
 acct_sms_code	Code sa SMS
+acct_sms_expired	Nag-expire na ang SMS session — humingi ng bagong code.
 acct_confirm_code	Kumpirmahin ang code
 acct_signed_in	Naka-sign in
 acct_signed_in_as	Naka-sign in bilang

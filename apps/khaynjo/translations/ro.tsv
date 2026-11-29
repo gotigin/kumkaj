@@ -1464,3 +1464,5 @@ items_tmpl_heading	Șabloane de articole
 items_tmpl_help	Preparate, categorii și fotografii pentru meniul tău. Setările magazinului și personalul rămân la fel.
 public_tmpl_help	Meniuri de început pe care le poate descărca oricine. Necesită internet o dată.
 private_tmpl_help	Meniuri de client protejate cu un cod de 12 cifre de la contactul tău Khaynjo.
+print_head_dots	Lățimea capului de imprimare (puncte)
+print_head_dots_help	Puncte pe lățimea capului termic — 384 la majoritatea imprimantelor de 58 mm, 576 la majoritatea celor de 80 mm, 832 la unele de 104 mm (vezi manualul). Doar pentru ESC/POS. O bonă mai lată este tăiată la marginea capului în loc să treacă pe rândul următor. Gol: se trimite așa cum a fost desenată.

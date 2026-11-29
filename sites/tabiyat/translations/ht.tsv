@@ -121,6 +121,7 @@ acct_phone	Telefòn
 acct_mobile	Nimewo selilè
 acct_send_sms	Voye kòd SMS
 acct_sms_code	Kòd SMS
+acct_sms_expired	Sesyon SMS la fini — mande yon nouvo kòd.
 acct_confirm_code	Konfime kòd la
 acct_signed_in	Ou konekte
 acct_signed_in_as	Konekte kòm

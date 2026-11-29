@@ -124,6 +124,7 @@ acct_phone	ტელეფონი
 acct_mobile	მობილურის ნომერი
 acct_send_sms	SMS კოდის გაგზავნა
 acct_sms_code	SMS კოდი
+acct_sms_expired	SMS სესიას ვადა გაუვიდა — მოითხოვეთ ახალი კოდი.
 acct_confirm_code	კოდის დადასტურება
 acct_signed_in	შესული ხართ
 acct_signed_in_as	შესული ხართ როგორც

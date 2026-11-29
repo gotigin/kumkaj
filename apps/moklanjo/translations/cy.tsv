@@ -939,3 +939,5 @@ sel_copy	Copïo
 sel_select_all	Dewis y cyfan
 sel_copied	Wedi copïo
 nav_loading	Yn llwytho…
+print_head_dots	Lled y pen argraffu (dotiau)
+print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.

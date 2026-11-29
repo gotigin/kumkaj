@@ -124,6 +124,7 @@ acct_phone	Telefone
 acct_mobile	Número de celular
 acct_send_sms	Enviar código SMS
 acct_sms_code	Código SMS
+acct_sms_expired	A sessão de SMS expirou — peça um novo código.
 acct_confirm_code	Confirmar código
 acct_signed_in	Conectado
 acct_signed_in_as	Conectado como

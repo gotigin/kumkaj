@@ -908,3 +908,18 @@ sel_copy	Kwafi
 sel_select_all	Zaɓi duka
 sel_copied	An kwafa
 nav_loading	Ana lodawa…
+bill_line_logo	Tambari
+bill_logo_picture	Hoto
+bill_logo_help	Faɗi da tsawo a px. Fanko yana bin hoton: ɗaya fanko yana riƙe siffarsa, duka biyu fanko suna amfani da girmansa; idan an saita duka biyu, yana shiga ciki, ba a taɓa miƙe shi ba. Babu hoto: tambarin da aka nuna yana riƙe tsawonsa a matsayin fili; Ɓoye yana cire shi.
+bill_logo_choose	Zaɓi hoto
+bill_logo_remove	Cire hoto
+bill_logo_none	Babu hoto
+bill_logo_unreadable	Ba hoto ne da manhajar za ta iya karantawa ba
+bill_logo_width	Faɗi (px)
+bill_logo_height	Tsawo (px)
+bill_logo_tones	Launin toka
+bill_logo_tones_help	Ƙaƙƙarfa: kowane ɗigo baƙi ko fari, don tambari mai haske. Mai inuwa: launin toka ya zama siraran ɗigo-ɗigo, don hotuna da inuwa mai laushi.
+bill_logo_solid	Ƙaƙƙarfa
+bill_logo_shaded	Mai inuwa
+print_head_dots	Faɗin kan bugawa (digo)
+print_head_dots_help	Digo a faɗin kan zafi — 384 a yawancin firintocin 58 mm, 576 a yawancin 80 mm, 832 a wasu 104 mm (duba littafin jagorarsa). Don ESC/POS kawai. Takardar da ta fi faɗi ana yanke ta a gefen kan, ba a nannaɗe ta zuwa layi na gaba ba. Fanko: ana aika yadda aka zana.

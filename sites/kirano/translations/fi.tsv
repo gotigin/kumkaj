@@ -124,6 +124,7 @@ acct_phone	Puhelin
 acct_mobile	Matkapuhelinnumero
 acct_send_sms	Lähetä tekstiviestikoodi
 acct_sms_code	Tekstiviestikoodi
+acct_sms_expired	Tekstiviestiistunto on vanhentunut — pyydä uusi koodi.
 acct_confirm_code	Vahvista koodi
 acct_signed_in	Kirjautunut
 acct_signed_in_as	Kirjautuneena

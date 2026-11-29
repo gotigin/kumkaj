@@ -1464,3 +1464,5 @@ items_tmpl_heading	Inyandikorugero z'ibintu
 items_tmpl_help	Amafunguro, ibyiciro n'amafoto bya menu yawe. Igenamiterere ry'iduka n'abakozi bigumaho uko biri.
 public_tmpl_help	Menu zo gutangiriraho umuntu wese ashobora gukuramo. Bisaba interineti rimwe.
 private_tmpl_help	Menu yakorewe iri duka.
+print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
+print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.

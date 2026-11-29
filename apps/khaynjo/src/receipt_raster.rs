@@ -286,8 +286,10 @@ fn metrics(style: SlipStyle) -> RasterMetrics {
 
 
 /// Fonts tried in order for each letter: Latin/Cyrillic/Greek first, then
-/// the scripts the app's languages are written in.
-const FONTS: [&[u8]; 12] = [
+/// every script the app's 110 language packs are written in — a bill or KOT
+/// in any of them prints its words, never an empty box
+/// (`every_language_prints_with_the_receipt_fonts`, locale.rs).
+const FONTS: &[&[u8]] = &[
     include_bytes!("../resources/fonts/NotoSans-Regular.ttf"),
     include_bytes!("../resources/fonts/NotoSansDevanagari-Regular.ttf"),
     include_bytes!("../resources/fonts/NotoSansGujarati-Regular.ttf"),
@@ -300,9 +302,29 @@ const FONTS: [&[u8]; 12] = [
     include_bytes!("../resources/fonts/NotoSansOriya-Regular.ttf"),
     include_bytes!("../resources/fonts/NotoSansArabic-Regular.ttf"),
     include_bytes!("../resources/fonts/NotoSansThai-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansHebrew-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansSinhala-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansMyanmar-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansKhmer-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansLao-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansTibetan-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansEthiopic-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansThaana-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansGeorgian-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansArmenian-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansMeeteiMayek-Regular.ttf"),
+    include_bytes!("../resources/fonts/NotoSansOlChiki-Regular.ttf"),
+    // Chinese, Japanese, Korean: the everyday characters of each (and the
+    // language packs' own words) — scripts/site-cjk-font.sh apps/<app>. The
+    // screen does not load these (AppCJK, not AppCJK): they are only here.
+    // Order is which face a Han character two of them share is drawn from.
+    include_bytes!("../resources/fonts/AppCJK-SC.otf"),
+    include_bytes!("../resources/fonts/AppCJK-TC.otf"),
+    include_bytes!("../resources/fonts/AppCJK-JP.otf"),
+    include_bytes!("../resources/fonts/AppCJK-KR.otf"),
 ];
 
-fn faces() -> Vec<Face<'static>> {
+pub(crate) fn faces() -> Vec<Face<'static>> {
     FONTS.iter().filter_map(|f| Face::from_slice(f, 0)).collect()
 }
 
@@ -1392,8 +1414,9 @@ fn layout(faces: &[Face], line: &str, m: &RasterMetrics) -> (Vec<Placed>, f32) {
     };
     let mut placed = Vec::new();
     let mut pen = 0.0f32;
+    let han = han_face_for(faces, &line);
     for (range, rtl) in runs {
-        let mut pieces = font_runs(faces, &line[range]);
+        let mut pieces = font_runs(faces, &line[range], han);
         if rtl {
             pieces.reverse();
         }
@@ -1422,16 +1445,48 @@ fn layout(faces: &[Face], line: &str, m: &RasterMetrics) -> (Vec<Placed>, f32) {
     (placed, pen)
 }
 
+/// The four CJK faces are the last four of `FONTS`: Simplified, Traditional,
+/// Japanese, Korean (AppCJK-*.otf). A Han character the languages share is
+/// one code point drawn with a different shape in each, so the face that
+/// draws a line's Han characters follows the line: kana → Japanese, Hangul →
+/// Korean, a character only Traditional has → Traditional, else Simplified
+/// (the first face with the glyph, as before). `None` when the line has no
+/// Han character or the chain carries no CJK faces.
+fn han_face_for(faces: &[Face], line: &str) -> Option<usize> {
+    let n = faces.len();
+    if n < 4 || !line.chars().any(is_han) {
+        return None;
+    }
+    let (tc, jp, kr) = (n - 3, n - 2, n - 1);
+    if line.chars().any(|c| matches!(c, '\u{3040}'..='\u{30FF}')) {
+        return Some(jp);
+    }
+    if line.chars().any(|c| matches!(c, '\u{1100}'..='\u{11FF}' | '\u{3130}'..='\u{318F}' | '\u{AC00}'..='\u{D7AF}')) {
+        return Some(kr);
+    }
+    let sc = n - 4;
+    if line.chars().any(|c| is_han(c) && faces[sc].glyph_index(c).is_none() && faces[tc].glyph_index(c).is_some()) {
+        return Some(tc);
+    }
+    None
+}
+
+fn is_han(c: char) -> bool {
+    matches!(c, '\u{3400}'..='\u{4DBF}' | '\u{4E00}'..='\u{9FFF}' | '\u{F900}'..='\u{FAFF}')
+}
+
 /// `text` cut into pieces each drawn by one font (logical order). Spaces
-/// and joiners stay with the piece they are in.
-fn font_runs<'s>(faces: &[Face], text: &'s str) -> Vec<(usize, &'s str)> {
+/// and joiners stay with the piece they are in. `han`: the face the line's
+/// Han characters take when it has them ([`han_face_for`]).
+fn font_runs<'s>(faces: &[Face], text: &'s str, han: Option<usize>) -> Vec<(usize, &'s str)> {
     let mut runs = Vec::new();
     let mut start = 0;
     let mut current: Option<usize> = None;
     for (i, c) in text.char_indices() {
         let neutral = c.is_whitespace() || matches!(c, '\u{200c}' | '\u{200d}');
-        let face = current
-            .filter(|&f| neutral || faces[f].glyph_index(c).is_some())
+        let face = han
+            .filter(|&h| is_han(c) && faces[h].glyph_index(c).is_some())
+            .or_else(|| current.filter(|&f| neutral || faces[f].glyph_index(c).is_some()))
             .or_else(|| faces.iter().position(|f| f.glyph_index(c).is_some()))
             .unwrap_or(0);
         match current {
@@ -1581,8 +1636,8 @@ mod tests {
 
     #[test]
     fn every_language_the_app_speaks_can_be_printed() {
-        // A dish name or label in each script the shipped languages use,
-        // except Chinese/Japanese/Korean (system printer only).
+        // A dish name or label in each script the shipped languages use —
+        // Chinese, Japanese and Korean too (AppCJK-*.otf, 2026-11-28).
         for sample in [
             "Paneer Tikka x 2 — ₹480",
             "दाल मखनी",
@@ -1600,6 +1655,12 @@ mod tests {
             "Борщ",
             "Phở bò",
             "Çay · Ağustos",
+            "宫保鸡丁 炒饭",
+            "宮保雞丁 炒飯",
+            "かつ丼 ラーメン",
+            "김치찌개 비빔밥",
+            "שווארמה",
+            "ጥብስ",
         ] {
             assert!(missing_letters(sample).is_empty(), "{sample}: {:?}", missing_letters(sample));
             let (rows, height) = draw(sample);
@@ -1608,7 +1669,8 @@ mod tests {
             assert_eq!(height % line, 0, "{sample}: whole lines");
             assert!(ink(&rows) > 150, "{sample} left ink on the paper");
         }
-        assert_eq!(missing_letters("炒饭"), vec!['炒', '饭']);
+        // What no font here holds is still reported, not drawn as a guess.
+        assert_eq!(missing_letters("炒\u{13000}饭"), vec!['\u{13000}']);
     }
 
     #[test]
@@ -1672,10 +1734,65 @@ mod tests {
         let m = metrics(SlipStyle::Kot);
         let (placed, width) = layout(&faces, "شاورما 2", &m);
         assert!(width > 0.0);
-        let arabic = FONTS.len() - 2;
+        let arabic = faces.iter().position(|f| f.glyph_index('ش').is_some()).unwrap();
         assert_eq!(placed.first().map(|g| g.face), Some(0), "the digit, in the Latin font, comes first");
         assert!(placed.first().is_some_and(|g| g.x < 1.0));
         assert_eq!(placed.last().map(|g| g.face), Some(arabic));
+    }
+
+    #[test]
+    fn every_script_a_bill_can_be_in_prints_real_glyphs_not_empty_boxes() {
+        let faces = faces();
+        let m = metrics(SlipStyle::Standard);
+        for (script, line) in [
+            ("Hebrew", "סך הכל 2 × שווארמה"),
+            ("Sinhala", "මුළු එකතුව"),
+            ("Burmese", "စုစုပေါင်း"),
+            ("Khmer", "សរុប"),
+            ("Lao", "ລວມທັງໝົດ"),
+            ("Tibetan", "བསྡོམས་པ།"),
+            ("Amharic", "ጠቅላላ"),
+            ("Dhivehi", "ޖުމްލަ"),
+            ("Georgian", "ჯამი"),
+            ("Armenian", "Ընդամենը"),
+            ("Meetei", "ꯀꯨꯝꯄꯥꯛ"),
+            ("Santali", "ᱡᱷᱚᱛᱚ"),
+            ("Chinese", "合计 宫保鸡丁"),
+            ("Traditional", "合計 宮保雞丁"),
+            ("Japanese", "合計 かつ丼 ラーメン"),
+            ("Korean", "합계 김치찌개"),
+        ] {
+            let (placed, width) = layout(&faces, line, &m);
+            assert!(width > 0.0, "{script}: nothing laid out");
+            assert!(!placed.is_empty(), "{script}: no glyphs");
+            assert!(
+                placed.iter().all(|g| g.glyph != 0),
+                "{script}: {line:?} has an empty-box glyph (.notdef)"
+            );
+        }
+    }
+
+    /// A Han character shared by Chinese, Japanese and Korean is one code
+    /// point with a different shape in each: a line takes the CJK face of its
+    /// own language (kana → Japanese, Hangul → Korean, a Traditional-only
+    /// character → Traditional), not always the first face that has it.
+    #[test]
+    fn a_han_character_is_drawn_in_the_face_of_its_lines_language() {
+        let faces = faces();
+        let n = faces.len();
+        let (sc, tc, jp, kr) = (n - 4, n - 3, n - 2, n - 1);
+        assert_eq!(han_face_for(&faces, "Tea 2"), None);
+        assert_eq!(han_face_for(&faces, "宫保鸡丁"), None, "Simplified: the first face, as before");
+        assert_eq!(han_face_for(&faces, "宮保雞丁"), Some(tc));
+        assert_eq!(han_face_for(&faces, "直 かつ丼"), Some(jp));
+        assert_eq!(han_face_for(&faces, "김치 直"), Some(kr));
+        let m = metrics(SlipStyle::Standard);
+        let used = |line: &str| -> std::collections::BTreeSet<usize> {
+            layout(&faces, line, &m).0.iter().map(|g| g.face).collect()
+        };
+        assert!(used("直 かつ丼").contains(&jp) && !used("直 かつ丼").contains(&sc), "{:?}", used("直 かつ丼"));
+        assert!(used("直 炒饭").contains(&sc), "{:?}", used("直 炒饭"));
+        assert!(used("宮保雞丁 直").contains(&tc));
     }
 
     /// Opt-in: draw a sample ticket to look at (`KUMKAJ_RASTER_OUT=x.pbm`).
@@ -1683,7 +1800,7 @@ mod tests {
     #[ignore]
     fn draw_a_sample_ticket_to_look_at() {
         let Some(out) = std::env::var_os("KUMKAJ_RASTER_OUT") else { return };
-        let ticket = "KOT — KITCHEN ORDER\nKOT No: 12\nTable: D3 · By: Ramesh\n--------------------------------\n2 x ખીચડી કઢી\n1 x दाल मखनी (कम तीखा)\n3 x சாம்பார் சாதம்\n1 x চিকেন বিরিয়ানি\n2 x چکن بریانی\n1 x Paneer Tikka — ₹240\n--------------------------------";
+        let ticket = "KOT — KITCHEN ORDER\nKOT No: 12\nTable: D3 · By: Ramesh\n--------------------------------\n2 x ખીચડી કઢી\n1 x दाल मखनी (कम तीखा)\n3 x சாம்பார் சாதம்\n1 x চিকেন বিরিয়ানি\n2 x چکن بریانی\n1 x שווארמה עוף\n2 x 宫保鸡丁 炒饭\n1 x 宮保雞丁\n3 x かつ丼 ラーメン\n1 x 김치찌개 비빔밥\n1 x ගෝවා සම්බෝල\n1 x ပုတ်ပြုတ်\n1 x Paneer Tikka — ₹240\n--------------------------------";
         let (rows, height) = draw(ticket);
         let mut pbm = format!("P4\n{PAPER_DOTS} {height}\n").into_bytes();
         pbm.extend_from_slice(&rows);

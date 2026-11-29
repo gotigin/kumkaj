@@ -939,3 +939,5 @@ sel_copy	複製
 sel_select_all	全選
 sel_copied	已複製
 nav_loading	載入中…
+print_head_dots	打印頭寬度（點）
+print_head_dots_help	熱敏打印頭橫向的點數：多數 58 mm 打印機為 384，多數 80 mm 為 576，部分 104 mm 為 832（請參閱說明書）。僅用於 ESC/POS。比此更寬的單據會在打印頭邊緣被裁掉，而不會折到下一行。留空：按繪製的原樣發送。

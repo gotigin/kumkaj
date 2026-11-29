@@ -28,7 +28,7 @@ fi
 echo "Using Makepad 2 source: $SRC"
 rm -rf "$VENDOR"
 mkdir -p "$ROOT/vendor"
-# Copy Makepad tree without build/docs/examples noise (bash + rsync, no Python).
+# Copy Makepad tree without build/docs/examples noise (bash + rsync).
 rsync -a \
   --exclude '.git/' \
   --exclude 'target/' \

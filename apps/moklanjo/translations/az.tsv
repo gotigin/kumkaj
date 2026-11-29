@@ -939,3 +939,5 @@ sel_copy	Köçür
 sel_select_all	Hamısını seç
 sel_copied	Köçürüldü
 nav_loading	Yüklənir…
+print_head_dots	Çap başlığının eni (nöqtə)
+print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.

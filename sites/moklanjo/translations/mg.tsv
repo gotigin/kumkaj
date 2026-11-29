@@ -148,6 +148,7 @@ acct_phone	Finday
 acct_mobile	Laharan’ny finday
 acct_send_sms	Alefaso ny kaody SMS
 acct_sms_code	Kaody SMS
+acct_sms_expired	Tapitra ny session SMS — angataho kaody vaovao.
 acct_confirm_code	Hamafiso ny kaody
 acct_signed_in	Tafiditra
 acct_signed_in_as	Tafiditra amin’ny anarana

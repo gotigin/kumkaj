@@ -148,6 +148,7 @@ acct_phone	ફોન
 acct_mobile	મોબાઇલ નંબર
 acct_send_sms	SMS કોડ મોકલો
 acct_sms_code	SMS કોડ
+acct_sms_expired	SMS સત્રની મુદત પૂરી થઈ — નવો કોડ માંગો.
 acct_confirm_code	કોડની પુષ્ટિ કરો
 acct_signed_in	સાઇન ઇન છે
 acct_signed_in_as	સાઇન ઇન થયેલું ખાતું

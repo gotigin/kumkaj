@@ -72,32 +72,40 @@ req plans_no_auth 401 "http://127.0.0.1:${PORT}/v1/plans"
 req me_bad_token 401 -H 'Authorization: Bearer not-a-jwt' "http://127.0.0.1:${PORT}/v1/me"
 
 ME=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me")
-echo "$ME" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["product_code"]=="moklanjo"; assert d["username"]; assert d["account_id"]; print("OK   me_ensure", d["username"], d["account_id"][:8]+"...")'
+echo "$ME" | jq -e '.product_code=="moklanjo" and (.username|length>0) and (.account_id|length>0)' >/dev/null || { echo "FAIL me_ensure: $ME" >&2; exit 1; }
+echo "OK   me_ensure $(jq -r .username <<<"$ME") $(jq -r '.account_id[:8]' <<<"$ME")..."
 
 ME2=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me")
-AID1=$(echo "$ME" | python3 -c 'import sys,json; print(json.load(sys.stdin)["account_id"])')
-AID2=$(echo "$ME2" | python3 -c 'import sys,json; print(json.load(sys.stdin)["account_id"])')
+AID1=$(echo "$ME" | jq -r .account_id)
+AID2=$(echo "$ME2" | jq -r .account_id)
 [[ "$AID1" == "$AID2" ]]
 echo "OK   me_idempotent ${AID1:0:8}..."
 
 PLANS=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/plans")
-echo "$PLANS" | python3 -c 'import sys,json; p=json.load(sys.stdin); ids=[x["plan_id"] for x in p]; assert ids==["free","steady","swift","priority","custom"], ids; assert any(x["plan_id"]=="steady" and x["checkout_ready"] for x in p); print("OK   plans", ids)'
+echo "$PLANS" | jq -e '([.[].plan_id]==["free","steady","swift","priority","custom"]) and any(.[]; .plan_id=="steady" and .checkout_ready)' >/dev/null || { echo "FAIL plans: $PLANS" >&2; exit 1; }
+echo "OK   plans $(jq -c '[.[].plan_id]' <<<"$PLANS")"
 
 SUB=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me/subscription")
-echo "$SUB" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["plan_id"]=="free"; assert d["status"]=="active"; print("OK   subscription", d["plan_id"], d["title"])'
+echo "$SUB" | jq -e '.plan_id=="free" and .status=="active"' >/dev/null || { echo "FAIL subscription: $SUB" >&2; exit 1; }
+echo "OK   subscription $(jq -r '.plan_id + " " + .title' <<<"$SUB")"
 
 CFG=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/billing/config")
-echo "$CFG" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["enabled"] is True; assert d["mode"]=="sandbox"; assert "mock" in d["providers"]; print("OK   billing_config", d["default_provider"], d["providers"])'
+echo "$CFG" | jq -e '.enabled==true and .mode=="sandbox" and (.providers|index("mock")!=null)' >/dev/null || { echo "FAIL billing_config: $CFG" >&2; exit 1; }
+echo "OK   billing_config $(jq -r .default_provider <<<"$CFG") $(jq -c .providers <<<"$CFG")"
 
 CO=$(curl -sf "${AUTH[@]}" -d '{"plan_id":"steady","provider":"mock"}' "http://127.0.0.1:${PORT}/v1/billing/checkout")
-echo "$CO" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["provider"]=="mock"; assert d["plan_id"]=="steady"; assert d["checkout_id"]; open("/tmp/moklanjo-checkout-id","w").write(d["checkout_id"]); print("OK   checkout_mock", d["checkout_id"][:8]+"...")'
+echo "$CO" | jq -e '.provider=="mock" and .plan_id=="steady" and (.checkout_id|length>0)' >/dev/null || { echo "FAIL checkout_mock: $CO" >&2; exit 1; }
+jq -r .checkout_id <<<"$CO" > /tmp/moklanjo-checkout-id
+echo "OK   checkout_mock $(jq -r '.checkout_id[:8]' <<<"$CO")..."
 CID=$(cat /tmp/moklanjo-checkout-id)
 
 DONE=$(curl -sf "${AUTH[@]}" -d "{\"checkout_id\":\"${CID}\"}" "http://127.0.0.1:${PORT}/v1/billing/sandbox/complete")
-echo "$DONE" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["ok"] is True; assert d["plan_id"]=="steady"; assert d["ends_at"]; print("OK   sandbox_complete", d["plan_id"], "ends", d["ends_at"][:10])'
+echo "$DONE" | jq -e '.ok==true and .plan_id=="steady" and (.ends_at|length>0)' >/dev/null || { echo "FAIL sandbox_complete: $DONE" >&2; exit 1; }
+echo "OK   sandbox_complete $(jq -r '.plan_id' <<<"$DONE") ends $(jq -r '.ends_at[:10]' <<<"$DONE")"
 
 SUB2=$(curl -sf "${AUTH[@]}" "http://127.0.0.1:${PORT}/v1/me/subscription")
-echo "$SUB2" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["plan_id"]=="steady"; assert d["includes_live_cloud"] is True; print("OK   subscription_paid", d["plan_id"], d["title"])'
+echo "$SUB2" | jq -e '.plan_id=="steady" and .includes_live_cloud==true' >/dev/null || { echo "FAIL subscription_paid: $SUB2" >&2; exit 1; }
+echo "OK   subscription_paid $(jq -r '.plan_id + " " + .title' <<<"$SUB2")"
 
 # Idempotent complete
 req sandbox_complete_replay 200 "${AUTH[@]}" -d "{\"checkout_id\":\"${CID}\"}" "http://127.0.0.1:${PORT}/v1/billing/sandbox/complete"

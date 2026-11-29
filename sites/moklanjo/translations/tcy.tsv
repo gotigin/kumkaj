@@ -148,6 +148,7 @@ acct_phone	ಫೋನ್
 acct_mobile	ಮೊಬೈಲ್ ನಂಬರ್
 acct_send_sms	SMS ಕೋಡ್ ಕಡಪುಡ್ಲೆ
 acct_sms_code	SMS ಕೋಡ್
+acct_sms_expired	ಎಸ್ಸೆಮ್ಮೆಸ್ ಸೆಶನ್ ಮುಗಿತ್ ಪೋಯಿ — ಪೊಸ ಕೋಡ್ ಕೇಳ್ಲೆ.
 acct_confirm_code	ಕೋಡ್ ಖಚಿತ ಮಲ್ಪುಲೆ
 acct_signed_in	ಸೈನ್ ಇನ್ ಆಂಡ್
 acct_signed_in_as	ಸೈನ್ ಇನ್ ಆಯಿನ ಖಾತೆ

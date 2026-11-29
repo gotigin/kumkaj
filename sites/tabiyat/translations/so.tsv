@@ -121,6 +121,7 @@ acct_phone	Taleefan
 acct_mobile	Lambarka mobilka
 acct_send_sms	Dir koodhka SMS
 acct_sms_code	Koodhka SMS
+acct_sms_expired	Fadhiga SMS wuu dhacay — codso koodh cusub.
 acct_confirm_code	Xaqiiji koodhka
 acct_signed_in	Waad gashay
 acct_signed_in_as	Waxaad ku soo gashay

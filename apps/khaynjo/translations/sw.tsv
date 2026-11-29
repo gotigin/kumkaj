@@ -1464,3 +1464,5 @@ items_tmpl_heading	Violezo vya bidhaa
 items_tmpl_help	Vyakula, kategoria na picha za menyu yako. Mipangilio ya duka na wafanyakazi hubaki kama ilivyo.
 public_tmpl_help	Menyu za kuanzia ambazo yeyote anaweza kupakua. Inahitaji intaneti mara moja.
 private_tmpl_help	Menyu za wateja zilizofungwa kwa msimbo wa tarakimu 12 kutoka kwa mwakilishi wako wa Khaynjo.
+print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
+print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.

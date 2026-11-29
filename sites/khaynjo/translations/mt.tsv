@@ -174,6 +174,7 @@ acct_phone	Telefon
 acct_mobile	Numru tal-mowbajl
 acct_send_sms	Ibgħat kodiċi SMS
 acct_sms_code	Kodiċi SMS
+acct_sms_expired	Is-sessjoni tal-SMS skadiet — itlob kodiċi ġdid.
 acct_confirm_code	Ikkonferma l-kodiċi
 acct_signed_in	Dħalt
 acct_signed_in_as	Dħalt bħala

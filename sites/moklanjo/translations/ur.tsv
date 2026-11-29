@@ -148,6 +148,7 @@ acct_phone	فون
 acct_mobile	موبائل نمبر
 acct_send_sms	SMS کوڈ بھیجیں
 acct_sms_code	SMS کوڈ
+acct_sms_expired	ایس ایم ایس سیشن کی میعاد ختم ہو گئی — نیا کوڈ طلب کریں۔
 acct_confirm_code	کوڈ کی تصدیق کریں
 acct_signed_in	سائن ان ہیں
 acct_signed_in_as	سائن ان اکاؤنٹ

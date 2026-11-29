@@ -32,5 +32,5 @@ rsync -a "$SITE/static/css/" "$PKG/css/" 2>/dev/null || true
 echo "Serving $PKG at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    Hard-refresh if an old tab still looks cached."
 echo "    Edit → re-run this script (no live wasm hot-reload on this path)."
-cd "$PKG"
-exec python3 -m http.server "$PORT" --bind 127.0.0.1
+# (the server below takes the directory itself)
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 127.0.0.1 --port "$PORT"

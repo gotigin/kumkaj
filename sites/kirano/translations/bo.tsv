@@ -124,6 +124,7 @@ acct_phone	ཁ་པར།
 acct_mobile	ལག་ཁ་པར་ཨང་གྲངས།
 acct_send_sms	SMS ཨང་རྟགས་བསྐུར་རོགས།
 acct_sms_code	SMS ཨང་རྟགས།
+acct_sms_expired	SMS ཚོགས་འདུའི་དུས་ཚོད་ཐིམ་སོང་། — ཨང་རྟགས་གསར་པ་ཞུ།
 acct_confirm_code	ཨང་རྟགས་གཏན་འཁེལ་བྱེད་རོགས།
 acct_signed_in	ནང་འཛུལ་ཟིན།
 acct_signed_in_as	འདི་ལྟར་ནང་འཛུལ།

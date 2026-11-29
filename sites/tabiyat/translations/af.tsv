@@ -121,6 +121,7 @@ acct_phone	Telefoon
 acct_mobile	Selfoonnommer
 acct_send_sms	Stuur SMS-kode
 acct_sms_code	SMS-kode
+acct_sms_expired	SMS-sessie het verval — vra 'n nuwe kode aan.
 acct_confirm_code	Bevestig kode
 acct_signed_in	Aangemeld
 acct_signed_in_as	Aangemeld as

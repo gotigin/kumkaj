@@ -124,6 +124,7 @@ acct_phone	ဖုန်း
 acct_mobile	မိုဘိုင်းဖုန်း​နံပါတ်
 acct_send_sms	SMS ကုဒ် ပို့​ပါ
 acct_sms_code	SMS ကုဒ်
+acct_sms_expired	SMS စက်​ရှင် သက်တမ်း​ကုန်​သွား​ပါ​ပြီ — ကုဒ်​အသစ် တောင်း​ပါ။
 acct_confirm_code	ကုဒ်​ကို အတည်ပြု​ပါ
 acct_signed_in	ဝင်​ရောက်​ပြီး
 acct_signed_in_as	ဝင်​ရောက်​ထား​သည့် အ​ကော​င့်

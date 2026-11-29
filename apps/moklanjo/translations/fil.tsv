@@ -939,3 +939,5 @@ sel_copy	Kopyahin
 sel_select_all	Piliin lahat
 sel_copied	Nakopya na
 nav_loading	Naglo-load…
+print_head_dots	Lapad ng print head (tuldok)
+print_head_dots_help	Mga tuldok sa lapad ng thermal head — 384 sa karamihan ng 58 mm na printer, 576 sa karamihan ng 80 mm, 832 sa ilang 104 mm (tingnan ang manual). Para lang sa ESC/POS. Ang mas malapad na resibo ay pinuputol sa gilid ng head sa halip na ibalot sa susunod na linya. Blangko: ipapadala ayon sa guhit.

@@ -174,6 +174,7 @@ acct_phone	Telefon
 acct_mobile	Mobilna številka
 acct_send_sms	Pošlji kodo SMS
 acct_sms_code	Koda SMS
+acct_sms_expired	Seja SMS je potekla — zahtevajte novo kodo.
 acct_confirm_code	Potrdi kodo
 acct_signed_in	Prijavljeni ste
 acct_signed_in_as	Prijavljeni račun

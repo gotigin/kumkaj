@@ -908,3 +908,18 @@ sel_copy	Kopieer
 sel_select_all	Kies alles
 sel_copied	Gekopieer
 nav_loading	Laai tans…
+bill_line_logo	Logo
+bill_logo_picture	Prent
+bill_logo_help	Breedte en hoogte in px. Leeg volg die prent: een leeg behou sy vorm, albei leeg gebruik sy eie grootte; albei gestel pas dit binne-in, nooit gerek nie. Geen prent: 'n gewysde logo hou sy hoogte as leë spasie; Versteek verwyder dit.
+bill_logo_choose	Kies prent
+bill_logo_remove	Verwyder prent
+bill_logo_none	Geen prent
+bill_logo_unreadable	Nie 'n prent wat hierdie toep kan lees nie
+bill_logo_width	Breedte (px)
+bill_logo_height	Hoogte (px)
+bill_logo_tones	Grys
+bill_logo_tones_help	Solied: elke kol swart of wit, vir skerp logo's. Geskakeer: grys word fyn kolpatrone, vir foto's en sagte skakering.
+bill_logo_solid	Solied
+bill_logo_shaded	Geskakeer
+print_head_dots	Drukkop-breedte (kolletjies)
+print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.

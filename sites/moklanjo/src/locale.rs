@@ -169,6 +169,7 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_mobile", "Mobile number"),
     ("acct_send_sms", "Send SMS code"),
     ("acct_sms_code", "SMS code"),
+    ("acct_sms_expired", "SMS session expired — request a new code."),
     ("acct_confirm_code", "Confirm code"),
     ("acct_signed_in", "Signed in"),
     ("acct_signed_in_as", "Signed in as"),

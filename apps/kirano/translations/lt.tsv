@@ -908,3 +908,18 @@ sel_copy	Kopijuoti
 sel_select_all	Pažymėti viską
 sel_copied	Nukopijuota
 nav_loading	Įkeliama…
+bill_line_logo	Logotipas
+bill_logo_picture	Paveikslėlis
+bill_logo_help	Plotis ir aukštis px. Tuščias seka paveikslėlį: vienas tuščias išlaiko formą, abu tušti naudoja jo dydį; abu nustatyti įtalpina jį viduje, niekada neištempia. Be paveikslėlio: rodomas logotipas palieka savo aukštį kaip tuščią vietą; Slėpti jį pašalina.
+bill_logo_choose	Pasirinkti paveikslėlį
+bill_logo_remove	Pašalinti paveikslėlį
+bill_logo_none	Paveikslėlio nėra
+bill_logo_unreadable	Tai ne paveikslėlis, kurį programa gali perskaityti
+bill_logo_width	Plotis (px)
+bill_logo_height	Aukštis (px)
+bill_logo_tones	Pilki tonai
+bill_logo_tones_help	Vientisas: kiekvienas taškas juodas arba baltas, ryškiems logotipams. Šešėliuotas: pilka tampa smulkių taškų raštu, nuotraukoms ir švelniems šešėliams.
+bill_logo_solid	Vientisas
+bill_logo_shaded	Šešėliuotas
+print_head_dots	Spausdinimo galvutės plotis (taškai)
+print_head_dots_help	Taškai per terminės galvutės plotį — 384 daugumoje 58 mm spausdintuvų, 576 daugumoje 80 mm, 832 kai kuriuose 104 mm (žr. instrukciją). Tik ESC/POS. Platesnis čekis nukerpamas galvutės krašte, o ne perkeliamas į kitą eilutę. Tuščia: siunčiama taip, kaip nupiešta.

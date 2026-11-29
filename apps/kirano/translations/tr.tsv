@@ -908,3 +908,18 @@ sel_copy	Kopyala
 sel_select_all	Tümünü seç
 sel_copied	Kopyalandı
 nav_loading	Yükleniyor…
+bill_line_logo	Logo
+bill_logo_picture	Resim
+bill_logo_help	Genişlik ve yükseklik px cinsinden. Boş olan resmi izler: biri boşsa biçimi korunur, ikisi de boşsa kendi boyutu kullanılır; ikisi de verilirse içine sığdırılır, asla gerilmez. Resim yok: gösterilen logo yüksekliğini boş alan olarak tutar; Gizle onu kaldırır.
+bill_logo_choose	Resim seç
+bill_logo_remove	Resmi kaldır
+bill_logo_none	Resim yok
+bill_logo_unreadable	Uygulamanın okuyabildiği bir resim değil
+bill_logo_width	Genişlik (px)
+bill_logo_height	Yükseklik (px)
+bill_logo_tones	Griler
+bill_logo_tones_help	Düz: her nokta siyah ya da beyaz, net logolar için. Gölgeli: griler ince nokta desenine dönüşür, fotoğraflar ve yumuşak gölgeler için.
+bill_logo_solid	Düz
+bill_logo_shaded	Gölgeli
+print_head_dots	Yazdırma başlığı genişliği (nokta)
+print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.

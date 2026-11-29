@@ -920,3 +920,18 @@ sel_copy	Kopieren
 sel_select_all	Alles auswählen
 sel_copied	Kopiert
 nav_loading	Wird geladen…
+bill_line_logo	Logo
+bill_logo_picture	Bild
+bill_logo_help	Breite und Höhe in px. Leer folgt dem Bild: eines leer behält seine Form, beide leer nutzen seine eigene Größe; beide gesetzt passen es hinein, nie verzerrt. Kein Bild: ein angezeigtes Logo behält seine Höhe als Leerraum; Ausblenden entfernt es.
+bill_logo_choose	Bild wählen
+bill_logo_remove	Bild entfernen
+bill_logo_none	Kein Bild
+bill_logo_unreadable	Kein Bild, das die App lesen kann
+bill_logo_width	Breite (px)
+bill_logo_height	Höhe (px)
+bill_logo_tones	Grautöne
+bill_logo_tones_help	Voll: jeder Punkt schwarz oder weiß, für klare Logos. Schattiert: Grautöne werden zu feinen Punktmustern, für Fotos und weiche Schatten.
+bill_logo_solid	Voll
+bill_logo_shaded	Schattiert
+print_head_dots	Breite des Druckkopfs (Punkte)
+print_head_dots_help	Punkte quer über den Thermokopf – 384 bei den meisten 58-mm-Druckern, 576 bei den meisten 80-mm-Druckern, 832 bei manchen 104-mm-Druckern (siehe Handbuch). Nur für ESC/POS. Ein breiterer Beleg wird am Kopfrand abgeschnitten statt in die nächste Zeile umgebrochen. Leer: wird wie gezeichnet gesendet.

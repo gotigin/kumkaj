@@ -121,6 +121,7 @@ acct_phone	दूरभाषः
 acct_mobile	चलदूरभाष-सङ्ख्या
 acct_send_sms	SMS सङ्केतं प्रेषयन्तु
 acct_sms_code	SMS सङ्केतः
+acct_sms_expired	एसएमएस सत्रं समाप्तम् — नूतनं सङ्केतं याचत।
 acct_confirm_code	सङ्केतं पुष्टीकुर्वन्तु
 acct_signed_in	प्रविष्टम्
 acct_signed_in_as	एतेन रूपेण प्रविष्टम्

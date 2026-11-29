@@ -1464,3 +1464,5 @@ items_tmpl_heading	Modely entana
 items_tmpl_help	Sakafo, sokajy ary sary ho an'ny menu-nao. Mijanona toy ny teo ny fikirakirana fivarotana sy ny mpiasa.
 public_tmpl_help	Menu fanombohana azon'ny rehetra alaina. Mila internet indray mandeha.
 private_tmpl_help	Menu mpanjifa voahidy amin'ny kaody 12 isa avy amin'ny mpifandray Khaynjo anao.
+print_head_dots	Sakan'ny lohan'ny mpanonta (teboka)
+print_head_dots_help	Teboka manerana ny lohan'ny hafanana — 384 amin'ny ankamaroan'ny mpanonta 58 mm, 576 amin'ny 80 mm, 832 amin'ny 104 mm sasany (jereo ny boky torolalana). ESC/POS ihany. Ny taratasy mivelatra kokoa dia tapahina eo amin'ny sisin'ny loha fa tsy atsofoka amin'ny andalana manaraka. Banga: alefa araka ny nosoratana.

@@ -124,6 +124,7 @@ acct_phone	Telefoon
 acct_mobile	Mobiel nummer
 acct_send_sms	Sms-code versturen
 acct_sms_code	Sms-code
+acct_sms_expired	De sms-sessie is verlopen — vraag een nieuwe code aan.
 acct_confirm_code	Code bevestigen
 acct_signed_in	Ingelogd
 acct_signed_in_as	Ingelogd als

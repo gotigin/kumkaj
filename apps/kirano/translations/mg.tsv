@@ -908,3 +908,18 @@ sel_copy	Adikao
 sel_select_all	Fidio daholo
 sel_copied	Voadika
 nav_loading	Mampiditra…
+bill_line_logo	Logo
+bill_logo_picture	Sary
+bill_logo_help	Sakany sy haavony amin'ny px. Ny banga dia manaraka ny sary: iray banga mitazona ny endriny, samy banga mampiasa ny habeny manokana; samy voafaritra dia ampidirina ao anatiny, tsy hitarina mihitsy. Tsy misy sary: ny logo aseho dia mitazona ny haavony ho toerana banga; Afeno no manala azy.
+bill_logo_choose	Misafidiana sary
+bill_logo_remove	Esory ny sary
+bill_logo_none	Tsy misy sary
+bill_logo_unreadable	Tsy sary azon'ny fampiharana vakiana
+bill_logo_width	Sakany (px)
+bill_logo_height	Haavony (px)
+bill_logo_tones	Volon-davenona
+bill_logo_tones_help	Mafy: teboka tsirairay mainty na fotsy, ho an'ny logo mazava. Misy aloka: ny volon-davenona lasa lamina teboka madinika, ho an'ny sary sy aloka malefaka.
+bill_logo_solid	Mafy
+bill_logo_shaded	Misy aloka
+print_head_dots	Sakan'ny lohan'ny mpanonta (teboka)
+print_head_dots_help	Teboka manerana ny lohan'ny hafanana — 384 amin'ny ankamaroan'ny mpanonta 58 mm, 576 amin'ny 80 mm, 832 amin'ny 104 mm sasany (jereo ny boky torolalana). ESC/POS ihany. Ny taratasy mivelatra kokoa dia tapahina eo amin'ny sisin'ny loha fa tsy atsofoka amin'ny andalana manaraka. Banga: alefa araka ny nosoratana.

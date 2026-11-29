@@ -1464,3 +1464,5 @@ items_tmpl_heading	Vareskabeloner
 items_tmpl_help	Retter, kategorier og billeder til dit menukort. Butiksindstillinger og personale forbliver som de er.
 public_tmpl_help	Startmenuer som alle kan hente. Kræver internet én gang.
 private_tmpl_help	Kundemenuer låst med en 12-cifret kode fra din Khaynjo-kontakt.
+print_head_dots	Printhovedets bredde (prikker)
+print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.

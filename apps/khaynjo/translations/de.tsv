@@ -1464,3 +1464,5 @@ items_tmpl_heading	Artikelvorlagen
 items_tmpl_help	Gerichte, Kategorien und Fotos für Ihre Speisekarte. Shop-Einstellungen und Personal bleiben unverändert.
 public_tmpl_help	Startmenüs, die jeder herunterladen kann. Einmal Internet nötig.
 private_tmpl_help	Kundenmenüs, geschützt durch einen 12-stelligen Code von Ihrem Khaynjo-Kontakt.
+print_head_dots	Breite des Druckkopfs (Punkte)
+print_head_dots_help	Punkte quer über den Thermokopf – 384 bei den meisten 58-mm-Druckern, 576 bei den meisten 80-mm-Druckern, 832 bei manchen 104-mm-Druckern (siehe Handbuch). Nur für ESC/POS. Ein breiterer Beleg wird am Kopfrand abgeschnitten statt in die nächste Zeile umgebrochen. Leer: wird wie gezeichnet gesendet.

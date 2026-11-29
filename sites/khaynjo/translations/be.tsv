@@ -174,6 +174,7 @@ acct_phone	Тэлефон
 acct_mobile	Нумар мабільнага
 acct_send_sms	Адправіць SMS-код
 acct_sms_code	SMS-код
+acct_sms_expired	Сеанс SMS скончыўся — запытайце новы код.
 acct_confirm_code	Пацвердзіць код
 acct_signed_in	Уваход выкананы
 acct_signed_in_as	Вы ўвайшлі як

@@ -6,6 +6,8 @@
 # - sites/_shared/i18n/languages.rs ← the LANGUAGES table of apps/khaynjo/src/locale.rs
 #   (the sites' 115-language catalogue = the apps'; check-language-parity.sh compares)
 # - sites/<site>/static/js/{lang-nav,site-i18n}.js ← sites/_shared/chrome/
+# - sites/<site>/static/fonts/*.ttf ← sites/_shared/chrome/fonts/ (the Ol Chiki, Meetei
+#   Mayek and Thaana faces lang-nav.js offers last in the font stack)
 # Run after changing the catalogue or either script. Bash + awk only.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -31,5 +33,7 @@ for site in "${SITES[@]}"; do
   mkdir -p "$js"
   cp -f "$ROOT/sites/_shared/chrome/lang-nav.js" "$js/lang-nav.js"
   cp -f "$ROOT/sites/_shared/chrome/site-i18n.js" "$js/site-i18n.js"
+  mkdir -p "$ROOT/sites/$site/static/fonts"
+  cp -f "$ROOT/sites/_shared/chrome/fonts/"*.ttf "$ROOT/sites/$site/static/fonts/"
 done
 echo "languages.rs: $n languages; lang-nav.js + site-i18n.js → ${SITES[*]}"

@@ -939,3 +939,5 @@ sel_copy	Kopiuj
 sel_select_all	Zaznacz wszystko
 sel_copied	Skopiowano
 nav_loading	Wczytywanie…
+print_head_dots	Szerokość głowicy drukującej (punkty)
+print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.

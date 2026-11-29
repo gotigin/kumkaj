@@ -939,3 +939,5 @@ sel_copy	Daakọ
 sel_select_all	Yan gbogbo rẹ̀
 sel_copied	A ti daakọ
 nav_loading	Ń gbé e wọlé…
+print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
+print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.

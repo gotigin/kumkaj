@@ -939,3 +939,5 @@ sel_copy	Kopiraj
 sel_select_all	Odaberi sve
 sel_copied	Kopirano
 nav_loading	Učitavanje…
+print_head_dots	Širina glave štampanja (tačke)
+print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.

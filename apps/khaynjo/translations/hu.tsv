@@ -1464,3 +1464,5 @@ items_tmpl_heading	Tételsablonok
 items_tmpl_help	Ételek, kategóriák és fotók az étlapjához. Az üzlet beállításai és a személyzet változatlanok maradnak.
 public_tmpl_help	Kezdő étlapok, amelyeket bárki letölthet. Egyszer kell hozzá internet.
 private_tmpl_help	Ügyfél-étlapok, amelyeket a Khaynjo-kapcsolattartójától kapott 12 jegyű kód nyit meg.
+print_head_dots	Nyomtatófej szélessége (pont)
+print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.

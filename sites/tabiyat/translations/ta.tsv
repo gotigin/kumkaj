@@ -121,6 +121,7 @@ acct_phone	தொலைபேசி
 acct_mobile	கைபேசி எண்
 acct_send_sms	SMS குறியீட்டை அனுப்பு
 acct_sms_code	SMS குறியீடு
+acct_sms_expired	SMS அமர்வு காலாவதியானது — புதிய குறியீட்டைக் கோரவும்.
 acct_confirm_code	குறியீட்டை உறுதிசெய்
 acct_signed_in	உள்நுழைந்துள்ளீர்கள்
 acct_signed_in_as	உள்நுழைந்த கணக்கு

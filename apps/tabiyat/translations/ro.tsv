@@ -920,3 +920,18 @@ sel_copy	Copiază
 sel_select_all	Selectează tot
 sel_copied	Copiat
 nav_loading	Se încarcă…
+bill_line_logo	Siglă
+bill_logo_picture	Imagine
+bill_logo_help	Lățime și înălțime în px. Golul urmează imaginea: unul gol păstrează forma, ambele goale folosesc mărimea ei; ambele setate o încadrează înăuntru, niciodată întinsă. Fără imagine: o siglă afișată își păstrează înălțimea ca spațiu gol; Ascunde o elimină.
+bill_logo_choose	Alege imaginea
+bill_logo_remove	Elimină imaginea
+bill_logo_none	Nicio imagine
+bill_logo_unreadable	Nu este o imagine pe care aplicația o poate citi
+bill_logo_width	Lățime (px)
+bill_logo_height	Înălțime (px)
+bill_logo_tones	Nuanțe de gri
+bill_logo_tones_help	Plin: fiecare punct negru sau alb, pentru sigle clare. Umbrit: griurile devin modele fine de puncte, pentru fotografii și umbre moi.
+bill_logo_solid	Plin
+bill_logo_shaded	Umbrit
+print_head_dots	Lățimea capului de imprimare (puncte)
+print_head_dots_help	Puncte pe lățimea capului termic — 384 la majoritatea imprimantelor de 58 mm, 576 la majoritatea celor de 80 mm, 832 la unele de 104 mm (vezi manualul). Doar pentru ESC/POS. O bonă mai lată este tăiată la marginea capului în loc să treacă pe rândul următor. Gol: se trimite așa cum a fost desenată.

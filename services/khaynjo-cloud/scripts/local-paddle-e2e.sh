@@ -79,12 +79,7 @@ ngrok http "$PORT_API" --log=stdout >/tmp/ngrok-khaynjo.log 2>&1 &
 echo $! > /tmp/ngrok-khaynjo.pid
 API_TUN=""
 for _ in $(seq 1 40); do
-  API_TUN=$(curl -sS http://127.0.0.1:4040/api/tunnels 2>/dev/null | python3 -c 'import sys,json
-d=json.load(sys.stdin)
-for t in d.get("tunnels",[]):
-  u=t.get("public_url","")
-  if u.startswith("https:"):
-    print(u); break' 2>/dev/null || true)
+  API_TUN=$(curl -sS http://127.0.0.1:4040/api/tunnels 2>/dev/null | jq -r '[.tunnels[]? | select(.public_url | startswith("https:"))][0].public_url // empty' 2>/dev/null || true)
   [[ -n "$API_TUN" ]] && break
   sleep 0.25
 done
@@ -96,7 +91,7 @@ PATCH=$(curl -sS -X PATCH \
   -d "{\"destination\":\"${API_TUN}/v1/billing/webhooks/paddle\"}" \
   "https://sandbox-api.paddle.com/notification-settings/${PADDLE_NTF_LOCAL_ID}")
 echo "$PATCH" > /tmp/paddle_ntf_local_patch.json
-NEW_SECRET=$(python3 -c 'import json; print((json.load(open("/tmp/paddle_ntf_local_patch.json")).get("data") or {}).get("endpoint_secret_key") or "")')
+NEW_SECRET=$(jq -r '.data.endpoint_secret_key // empty' /tmp/paddle_ntf_local_patch.json)
 if [[ -n "$NEW_SECRET" ]]; then
   sed -i "s|^PADDLE_WEBHOOK_SECRET=.*|PADDLE_WEBHOOK_SECRET=${NEW_SECRET}|" .env.development
   export PADDLE_WEBHOOK_SECRET="$NEW_SECRET"
@@ -125,24 +120,18 @@ fi
 rsync -a "$WS/sites/khaynjo/static/js/" "$SITE_PUBLIC/js/"
 rsync -a "$WS/sites/khaynjo/static/account/" "$SITE_PUBLIC/account/"
 rsync -a "$WS/sites/khaynjo/static/shop/" "$SITE_PUBLIC/shop/"
-python3 - <<PY
-from pathlib import Path
-import re
-p = Path("$SITE_PUBLIC/account/index.html")
-t = re.sub(r"\s*<script>\s*window\.__KUMKAJ_CLOUD_API__[\s\S]*?</script>\s*", "\n", p.read_text())
-inj = '''  <script>
-    window.__KUMKAJ_CLOUD_API__ = "http://127.0.0.1:${PORT_API}";
-    window.__KUMKAJ_AUTH_EMULATOR__ = "http://${AUTH_EMU_HOST}:${AUTH_EMU_PORT}";
-  </script>
-'''
-t = t.replace(
-  '<script src="/js/account.js" defer></script>',
-  inj + '  <script src="/js/account.js" defer></script>',
-)
-p.write_text(t)
-PY
-pkill -f "http.server ${PORT_SITE}" 2>/dev/null || true
-python3 -m http.server "$PORT_SITE" --bind 127.0.0.1 --directory "$SITE_PUBLIC" >/tmp/khaynjo-site-8012.log 2>&1 &
+INJECT="  <script>\n    window.__KUMKAJ_CLOUD_API__ = \"http://127.0.0.1:${PORT_API}\";\n    window.__KUMKAJ_AUTH_EMULATOR__ = \"http://${AUTH_EMU_HOST}:${AUTH_EMU_PORT}\";\n  </script>"
+ACCOUNT_HTML="$SITE_PUBLIC/account/index.html"
+# Drop any earlier injected block, then add the current one before account.js.
+awk -v inj="$INJECT" '
+  /^[[:space:]]*<script>[[:space:]]*$/ { buf = $0; hold = 1; next }
+  hold { buf = buf "\n" $0; if ($0 ~ /<\/script>/) { if (buf !~ /__KUMKAJ_CLOUD_API__/) print buf; hold = 0; buf = "" } next }
+  /<script src="\/js\/account.js" defer><\/script>/ { gsub(/\\n/, "\n", inj); print inj }
+  { print }
+' "$ACCOUNT_HTML" > "$ACCOUNT_HTML.new" && mv -f "$ACCOUNT_HTML.new" "$ACCOUNT_HTML"
+pkill -f "serve-dir .*--port ${PORT_SITE}" 2>/dev/null || true
+(cd "$WS" && cargo build -q -p serve-dir)
+"$WS/target/debug/serve-dir" "$SITE_PUBLIC" --bind 127.0.0.1 --port "$PORT_SITE" >/tmp/khaynjo-site-8012.log 2>&1 &
 echo $! > /tmp/khaynjo-site-8012.pid
 
 echo "== HTTPS return URL (Paddle requires https default_url) =="

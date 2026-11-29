@@ -121,6 +121,7 @@ acct_phone	電話
 acct_mobile	携帯電話番号
 acct_send_sms	SMS コードを送信
 acct_sms_code	SMS コード
+acct_sms_expired	SMS セッションの有効期限が切れました。新しいコードを請求してください。
 acct_confirm_code	コードを確認
 acct_signed_in	ログイン済み
 acct_signed_in_as	ログイン中のアカウント

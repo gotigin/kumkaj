@@ -124,6 +124,7 @@ acct_phone	Telefon
 acct_mobile	Nombor telefon bimbit
 acct_send_sms	Hantar kod SMS
 acct_sms_code	Kod SMS
+acct_sms_expired	Sesi SMS telah tamat — minta kod baharu.
 acct_confirm_code	Sahkan kod
 acct_signed_in	Telah log masuk
 acct_signed_in_as	Log masuk sebagai

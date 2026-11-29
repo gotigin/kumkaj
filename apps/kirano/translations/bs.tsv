@@ -908,3 +908,18 @@ sel_copy	Kopiraj
 sel_select_all	Odaberi sve
 sel_copied	Kopirano
 nav_loading	Učitavanje…
+bill_line_logo	Logo
+bill_logo_picture	Slika
+bill_logo_help	Širina i visina u px. Prazno prati sliku: jedno prazno čuva oblik, oba prazna koriste njenu veličinu; oba zadana — slika se smješta unutra, nikad razvučena. Bez slike: prikazani logo čuva svoju visinu kao prazan prostor; Sakrij ga uklanja.
+bill_logo_choose	Odaberi sliku
+bill_logo_remove	Ukloni sliku
+bill_logo_none	Nema slike
+bill_logo_unreadable	Nije slika koju aplikacija može pročitati
+bill_logo_width	Širina (px)
+bill_logo_height	Visina (px)
+bill_logo_tones	Sive nijanse
+bill_logo_tones_help	Puno: svaka tačka crna ili bijela, za oštre logotipe. Sjenčano: sivo postaje fini uzorak tačaka, za fotografije i meke sjene.
+bill_logo_solid	Puno
+bill_logo_shaded	Sjenčano
+print_head_dots	Širina glave štampanja (tačke)
+print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.

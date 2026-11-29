@@ -908,3 +908,18 @@ sel_copy	Daakọ
 sel_select_all	Yan gbogbo rẹ̀
 sel_copied	A ti daakọ
 nav_loading	Ń gbé e wọlé…
+bill_line_logo	Àmì
+bill_logo_picture	Àwòrán
+bill_logo_help	Ìbú àti gíga ní px. Òfo ń tẹ̀lé àwòrán: ọ̀kan òfo ń pa ìrísí rẹ̀ mọ́, méjèèjì òfo ń lo ìwọ̀n tirẹ̀; tí a bá ṣètò méjèèjì, ó ń wọ inú rẹ̀, a kì í fà á gùn. Kò sí àwòrán: àmì tí a fihàn ń pa gíga rẹ̀ mọ́ bí àyè òfo; Fipamọ́ ń yọ ọ́ kúrò.
+bill_logo_choose	Yan àwòrán
+bill_logo_remove	Yọ àwòrán kúrò
+bill_logo_none	Kò sí àwòrán
+bill_logo_unreadable	Kì í ṣe àwòrán tí áàpù yìí lè kà
+bill_logo_width	Ìbú (px)
+bill_logo_height	Gíga (px)
+bill_logo_tones	Àwọ̀ eérú
+bill_logo_tones_help	Líle: àmì kọ̀ọ̀kan dúdú tàbí funfun, fún àmì tó mọ́. Ẹlẹ́ji: àwọ̀ eérú di àpẹẹrẹ àmì kéékèèké, fún fọ́tò àti ìji rírọ̀.
+bill_logo_solid	Líle
+bill_logo_shaded	Ẹlẹ́ji
+print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
+print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.

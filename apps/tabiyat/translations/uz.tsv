@@ -920,3 +920,18 @@ sel_copy	Nusxalash
 sel_select_all	Hammasini tanlash
 sel_copied	Nusxalandi
 nav_loading	Yuklanmoqda…
+bill_line_logo	Logotip
+bill_logo_picture	Rasm
+bill_logo_help	Kenglik va balandlik px’da. Boʻsh rasmga ergashadi: bittasi boʻsh boʻlsa shakli saqlanadi, ikkalasi boʻsh boʻlsa oʻz oʻlchami; ikkalasi berilsa ichiga sigʻdiriladi, hech qachon choʻzilmaydi. Rasm yoʻq: koʻrsatilgan logotip balandligini boʻsh joy sifatida saqlaydi; Yashirish uni olib tashlaydi.
+bill_logo_choose	Rasm tanlash
+bill_logo_remove	Rasmni olib tashlash
+bill_logo_none	Rasm yoʻq
+bill_logo_unreadable	Bu ilova oʻqiy oladigan rasm emas
+bill_logo_width	Kenglik (px)
+bill_logo_height	Balandlik (px)
+bill_logo_tones	Kulrang tuslar
+bill_logo_tones_help	Yaxlit: har bir nuqta qora yoki oq, aniq logotiplar uchun. Soyali: kulrang mayda nuqtali naqshga aylanadi, suratlar va yumshoq soya uchun.
+bill_logo_solid	Yaxlit
+bill_logo_shaded	Soyali
+print_head_dots	Chop etish kallagining kengligi (nuqta)
+print_head_dots_help	Termokallak bo'ylab nuqtalar soni — 58 mm printerlarning ko'pida 384, 80 mm ning ko'pida 576, ba'zi 104 mm da 832 (qo'llanmaga qarang). Faqat ESC/POS uchun. Kengroq chek kallak chetida kesiladi, keyingi qatorga o'tmaydi. Bo'sh: chizilganidek yuboriladi.

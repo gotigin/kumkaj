@@ -19,7 +19,7 @@
 # starter folders are not DeviceSetup chips.
 #
 # Every pack/items listing carries size + sha256 so devices resume file by file.
-# bash + jq only (no Python — .cursor/rules/no-python-scripts.mdc).
+# bash + jq only 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"

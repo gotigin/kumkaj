@@ -920,3 +920,18 @@ sel_copy	Koobi
 sel_select_all	Dooro dhammaan
 sel_copied	Waa la koobiyeeyay
 nav_loading	Waa la soo shubayaa…
+bill_line_logo	Astaan
+bill_logo_picture	Sawir
+bill_logo_help	Ballaca iyo dhererka px. Bannaanku wuxuu raacaa sawirka: mid bannaan wuxuu ilaaliyaa qaabka, labaduba bannaan waxay isticmaalaan cabbirkiisa; labaduba la dejiyo waxay gudaha ku rideen, marna lama kala jiido. Sawir ma jiro: astaanta la muujiyay waxay haysaa dhererkeeda meel bannaan ahaan; Qari ayaa ka saara.
+bill_logo_choose	Dooro sawir
+bill_logo_remove	Ka saar sawirka
+bill_logo_none	Sawir ma jiro
+bill_logo_unreadable	Ma aha sawir uu app-ku akhrin karo
+bill_logo_width	Ballac (px)
+bill_logo_height	Dherer (px)
+bill_logo_tones	Midabada cawlan
+bill_logo_tones_help	Adag: dhibic kasta waa madow ama caddaan, astaamo cad awgood. Hadh leh: cawlku wuxuu noqdaa naqshad dhibco yaryar, sawirro iyo hadh jilicsan awgood.
+bill_logo_solid	Adag
+bill_logo_shaded	Hadh leh
+print_head_dots	Ballaca madaxa daabacaadda (dhibco)
+print_head_dots_help	Dhibcaha ku yaal ballaca madaxa kulaylka — 384 inta badan daabacayaasha 58 mm, 576 kuwa 80 mm inta badan, 832 qaar ka mid ah 104 mm (eeg buuggiisa). ESC/POS oo keliya. Rasiidh ballaca weyn ayaa laga gooyaa gees madaxa, lagumana duubo safka xiga. Madhan: waxaa loo diraa sida loo sawiray.

@@ -939,3 +939,5 @@ sel_copy	Afrita
 sel_select_all	Velja allt
 sel_copied	Afritað
 nav_loading	Hleður…
+print_head_dots	Breidd prenthauss (punktar)
+print_head_dots_help	Punktar þvert yfir hitahausinn — 384 í flestum 58 mm prenturum, 576 í flestum 80 mm, 832 í sumum 104 mm (sjá handbók). Aðeins fyrir ESC/POS. Breiðari kvittun er skorin við brún haussins í stað þess að brotna yfir á næstu línu. Autt: sent eins og teiknað.

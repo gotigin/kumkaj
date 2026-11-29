@@ -908,3 +908,18 @@ sel_copy	Ikkopja
 sel_select_all	Agħżel kollox
 sel_copied	Ikkupjat
 nav_loading	Qed jitgħabba…
+bill_line_logo	Logo
+bill_logo_picture	Stampa
+bill_logo_help	Wisa' u għoli f'px. Il-vojt isegwi l-istampa: wieħed vojt iżomm is-sura, it-tnejn vojta jużaw id-daqs tagħha; it-tnejn issettjati jdaħħluha ġewwa, qatt mġebbda. L-ebda stampa: logo muri jżomm l-għoli tiegħu bħala spazju vojt; Aħbi jneħħih.
+bill_logo_choose	Agħżel stampa
+bill_logo_remove	Neħħi l-istampa
+bill_logo_none	L-ebda stampa
+bill_logo_unreadable	Mhix stampa li l-app tista' taqra
+bill_logo_width	Wisa' (px)
+bill_logo_height	Għoli (px)
+bill_logo_tones	Griżi
+bill_logo_tones_help	Sod: kull tikka sewda jew bajda, għal logos ċari. Bid-dell: il-griżi jsiru disinji ta' tikek fini, għal ritratti u dell artab.
+bill_logo_solid	Sod
+bill_logo_shaded	Bid-dell
+print_head_dots	Wisa' tar-ras tal-istampar (ponot)
+print_head_dots_help	Ponot tul wisa' tar-ras termiku — 384 fil-biċċa l-kbira tal-istampaturi ta' 58 mm, 576 f'dawk ta' 80 mm, 832 f'xi wħud ta' 104 mm (ara l-manwal). Għal ESC/POS biss. Irċevuta usa' tinqata' fit-tarf tar-ras minflok ma titgħawweġ fil-linja li jmiss. Vojt: jintbagħat kif tpinġa.

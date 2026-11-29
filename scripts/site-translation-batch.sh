@@ -28,7 +28,7 @@
 # es-MX / yue / gom). Quality rules: docs/DEV.md § Languages (→ Websites).
 # Afterwards: ./scripts/check-ui-translations.sh --site all, cargo test per
 # site, ./scripts/site-cjk-font.sh <site> when zh / zh-Hant / ja / ko changed.
-# Bash + gawk only (no Python).
+# Bash + gawk only 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

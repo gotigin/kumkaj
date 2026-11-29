@@ -920,3 +920,18 @@ sel_copy	Kopisha
 sel_select_all	Khetha konke
 sel_copied	Ikopishiwe
 nav_loading	Iyalayisha…
+bill_line_logo	Ilogo
+bill_logo_picture	Umfanekiso
+bill_logo_help	Ububanzi nokuphakama kwi-px. Okungenanto kulandela umfanekiso: enye ingenanto igcina imilo, zombini zingenanto zisebenzisa ubungakanani bawo; zombini zibekiwe ziwufaka ngaphakathi, zingawolulisi. Akukho mfanekiso: ilogo eboniswayo igcina ukuphakama kwayo njengendawo engenanto; Fihla iyayisusa.
+bill_logo_choose	Khetha umfanekiso
+bill_logo_remove	Susa umfanekiso
+bill_logo_none	Akukho mfanekiso
+bill_logo_unreadable	Asingomfanekiso onokufundwa yi-app
+bill_logo_width	Ububanzi (px)
+bill_logo_height	Ukuphakama (px)
+bill_logo_tones	Ingwevu
+bill_logo_tones_help	Eqinileyo: ichaphaza ngalinye limnyama okanye limhlophe, kwiilogo ezicacileyo. Enomthunzi: ingwevu iba yipateni yamachaphaza amancinci, kwiifoto nomthunzi othambileyo.
+bill_logo_solid	Eqinileyo
+bill_logo_shaded	Enomthunzi
+print_head_dots	Ububanzi beshiti lokushicilela (amachaphaza)
+print_head_dots_help	Amachaphaza ngaphesheya kwentloko yobushushu — 384 kwiprinta ezininzi ze-58 mm, 576 kwezininzi ze-80 mm, 832 kwezinye ze-104 mm (jonga incwadi yayo). Yeye-ESC/POS kuphela. Isilipi esibanzi ngakumbi sinqunyulwa emphethweni wentloko, asivingcelwa kumgca olandelayo. Ayinanto: ithunyelwa njengoko yayilwe.

@@ -920,3 +920,18 @@ sel_copy	Kopiatu
 sel_select_all	Hautatu guztiak
 sel_copied	Kopiatuta
 nav_loading	Kargatzen…
+bill_line_logo	Logotipoa
+bill_logo_picture	Irudia
+bill_logo_help	Zabalera eta altuera px-tan. Hutsik dagoenak irudiari jarraitzen dio: bat hutsik bada forma gordetzen du, biak hutsik bere tamaina erabiltzen dute; biak ezarrita barruan sartzen da, inoiz luzatu gabe. Irudirik ez: erakutsitako logotipoak bere altuera hutsune gisa gordetzen du; Ezkutatu-k kentzen du.
+bill_logo_choose	Aukeratu irudia
+bill_logo_remove	Kendu irudia
+bill_logo_none	Irudirik ez
+bill_logo_unreadable	Ez da aplikazioak irakur dezakeen irudia
+bill_logo_width	Zabalera (px)
+bill_logo_height	Altuera (px)
+bill_logo_tones	Grisak
+bill_logo_tones_help	Trinkoa: puntu bakoitza beltza edo zuria, logotipo garbietarako. Itzalduna: grisak puntu-eredu finak bihurtzen dira, argazki eta itzal leunetarako.
+bill_logo_solid	Trinkoa
+bill_logo_shaded	Itzalduna
+print_head_dots	Inprimatze-buruaren zabalera (puntuak)
+print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.

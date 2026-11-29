@@ -12,7 +12,7 @@ Compat: [`DATA_COMPAT.md`](DATA_COMPAT.md).
 ```bash
 sudo pacman -S --needed base-devel rustup git clang mold \
   libx11 libxcursor libxi libxrandr libglvnd \
-  python python-pillow zstd
+  zstd jq
 rustup default stable   # if not already
 ```
 

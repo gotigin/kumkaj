@@ -148,6 +148,7 @@ acct_phone	Telefon
 acct_mobile	Mobilszám
 acct_send_sms	SMS-kód küldése
 acct_sms_code	SMS-kód
+acct_sms_expired	Az SMS-munkamenet lejárt — kérjen új kódot.
 acct_confirm_code	Kód megerősítése
 acct_signed_in	Bejelentkezve
 acct_signed_in_as	Bejelentkezve mint

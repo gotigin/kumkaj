@@ -1464,3 +1464,5 @@ items_tmpl_heading	Mẫu món
 items_tmpl_help	Món ăn, danh mục và ảnh cho thực đơn của bạn. Cài đặt cửa hàng và nhân viên vẫn giữ nguyên.
 public_tmpl_help	Thực đơn khởi đầu mà ai cũng tải được. Cần internet một lần.
 private_tmpl_help	Thực đơn khách hàng được khóa bằng mã 12 chữ số từ người liên hệ Khaynjo của bạn.
+print_head_dots	Độ rộng đầu in (điểm)
+print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.

@@ -920,3 +920,18 @@ sel_copy	Detuo
 sel_select_all	Họrọ ihe niile
 sel_copied	E detuola
 nav_loading	Na-ebugo…
+bill_line_logo	Akara
+bill_logo_picture	Foto
+bill_logo_help	Obosara na ogologo na px. Ihe tọgbọ chakoo na-eso foto ahụ: otu tọgbọ chakoo na-edobe ọdịdị ya, ha abụọ tọgbọ chakoo na-eji nha nke ya; ma etinye ha abụọ, ọ na-abanye n'ime, anaghị agbatị ya. Enweghị foto: akara a na-egosi na-edobe ogologo ya dị ka oghere efu; Zoo na-ewepụ ya.
+bill_logo_choose	Họrọ foto
+bill_logo_remove	Wepụ foto
+bill_logo_none	Enweghị foto
+bill_logo_unreadable	Ọ bụghị foto ngwa a nwere ike ịgụ
+bill_logo_width	Obosara (px)
+bill_logo_height	Ogologo (px)
+bill_logo_tones	Ntụ ntụ
+bill_logo_tones_help	Siri ike: ntụpọ ọ bụla ojii ma ọ bụ ọcha, maka akara doro anya. Nwere ndò: ntụ ntụ na-aghọ ụkpụrụ ntụpọ dị nro, maka foto na ndò dị nro.
+bill_logo_solid	Siri ike
+bill_logo_shaded	Nwere ndò
+print_head_dots	Obosara isi mbipụta (ntụpọ)
+print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.

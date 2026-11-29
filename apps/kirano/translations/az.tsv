@@ -908,3 +908,18 @@ sel_copy	Köçür
 sel_select_all	Hamısını seç
 sel_copied	Köçürüldü
 nav_loading	Yüklənir…
+bill_line_logo	Loqo
+bill_logo_picture	Şəkil
+bill_logo_help	En və hündürlük px ilə. Boş qalan şəklə uyğunlaşır: biri boşdursa forması qorunur, ikisi də boşdursa öz ölçüsü işlənir; ikisi də verilsə içinə sığdırılır, heç vaxt dartılmır. Şəkil yoxdursa: göstərilən loqo hündürlüyünü boş yer kimi saxlayır; Gizlət onu silir.
+bill_logo_choose	Şəkil seç
+bill_logo_remove	Şəkli sil
+bill_logo_none	Şəkil yoxdur
+bill_logo_unreadable	Bu tətbiqin oxuya bildiyi şəkil deyil
+bill_logo_width	En (px)
+bill_logo_height	Hündürlük (px)
+bill_logo_tones	Boz tonlar
+bill_logo_tones_help	Bərk: hər nöqtə qara və ya ağ, aydın loqolar üçün. Kölgəli: boz tonlar incə nöqtə naxışlarına çevrilir, foto və yumşaq kölgə üçün.
+bill_logo_solid	Bərk
+bill_logo_shaded	Kölgəli
+print_head_dots	Çap başlığının eni (nöqtə)
+print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.

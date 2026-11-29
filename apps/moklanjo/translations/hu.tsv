@@ -939,3 +939,5 @@ sel_copy	Másolás
 sel_select_all	Az összes kijelölése
 sel_copied	Másolva
 nav_loading	Betöltés…
+print_head_dots	Nyomtatófej szélessége (pont)
+print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.

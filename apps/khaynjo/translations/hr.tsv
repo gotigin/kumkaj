@@ -1464,3 +1464,5 @@ items_tmpl_heading	Predlošci stavki
 items_tmpl_help	Jela, kategorije i fotografije za vaš jelovnik. Postavke trgovine i osoblje ostaju nepromijenjeni.
 public_tmpl_help	Početni jelovnici koje svatko može preuzeti. Internet je potreban jednom.
 private_tmpl_help	Klijentski jelovnici zaključani 12-znamenkastim kodom od vašeg Khaynjo kontakta.
+print_head_dots	Širina glave za ispis (točke)
+print_head_dots_help	Točke preko termalne glave — 384 na većini pisača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun reže se na rubu glave i ne prelama se u sljedeći redak. Prazno: šalje se kako je nacrtan.

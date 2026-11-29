@@ -121,6 +121,7 @@ acct_phone	Telefonas
 acct_mobile	Mobiliojo telefono numeris
 acct_send_sms	Siųsti SMS kodą
 acct_sms_code	SMS kodas
+acct_sms_expired	SMS seansas baigėsi — paprašykite naujo kodo.
 acct_confirm_code	Patvirtinti kodą
 acct_signed_in	Prisijungta
 acct_signed_in_as	Prisijungta kaip

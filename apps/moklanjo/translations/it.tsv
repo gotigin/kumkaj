@@ -939,3 +939,5 @@ sel_copy	Copia
 sel_select_all	Seleziona tutto
 sel_copied	Copiato
 nav_loading	Caricamento…
+print_head_dots	Larghezza della testina di stampa (punti)
+print_head_dots_help	Punti sulla larghezza della testina termica: 384 sulla maggior parte delle stampanti da 58 mm, 576 su quelle da 80 mm, 832 su alcune da 104 mm (vedi il manuale). Solo per ESC/POS. Uno scontrino più largo viene tagliato al bordo della testina invece di andare a capo sulla riga successiva. Vuoto: inviato come disegnato.

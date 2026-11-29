@@ -1464,3 +1464,5 @@ items_tmpl_heading	Artikelmallar
 items_tmpl_help	Rätter, kategorier och bilder till din meny. Butiksinställningar och personal förblir som de är.
 public_tmpl_help	Startmenyer som vem som helst kan ladda ner. Kräver internet en gång.
 private_tmpl_help	Kundmenyer låsta med en 12-siffrig kod från din Khaynjo-kontakt.
+print_head_dots	Skrivhuvudets bredd (punkter)
+print_head_dots_help	Punkter över termohuvudet — 384 på de flesta 58 mm-skrivare, 576 på de flesta 80 mm, 832 på vissa 104 mm (se manualen). Endast för ESC/POS. Ett bredare kvitto klipps vid huvudets kant och radbryts inte till nästa rad. Tomt: skickas som ritat.

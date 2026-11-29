@@ -31,7 +31,7 @@ cp -f "$GUARD_SRC" "$OUT_DIR/js/mobile-viewport-guard.js"
 
 # Viewport: keep device-width; shell CSS owns min-width + overflow-x.
 # Drop auto_reload.js — it polls /$watch, which only cargo-makepad's
-# hot-reload server implements (python http.server / Firebase 404 forever).
+# hot-reload server implements (a plain static server / Firebase 404 forever).
 TMP="$INDEX.tmp"
 awk -v css="$CSS_REL" -v guard="$GUARD_REL" '
   /<html(>|[[:space:]])/ { print "    <html lang=\"en\">"; next }

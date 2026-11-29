@@ -124,6 +124,7 @@ acct_phone	Fón
 acct_mobile	Uimhir fóin póca
 acct_send_sms	Seol cód SMS
 acct_sms_code	Cód SMS
+acct_sms_expired	Tá seisiún SMS imithe in éag — iarr cód nua.
 acct_confirm_code	Deimhnigh an cód
 acct_signed_in	Logáilte isteach
 acct_signed_in_as	Logáilte isteach mar

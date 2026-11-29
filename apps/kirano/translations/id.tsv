@@ -908,3 +908,18 @@ sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
 nav_loading	Memuat…
+bill_line_logo	Logo
+bill_logo_picture	Gambar
+bill_logo_help	Lebar dan tinggi dalam px. Kosong mengikuti gambar: satu kosong menjaga bentuknya, keduanya kosong memakai ukurannya sendiri; keduanya diisi memasukkannya ke dalam, tidak pernah ditarik. Tanpa gambar: logo yang ditampilkan menyimpan tingginya sebagai ruang kosong; Sembunyikan menghapusnya.
+bill_logo_choose	Pilih gambar
+bill_logo_remove	Hapus gambar
+bill_logo_none	Tidak ada gambar
+bill_logo_unreadable	Bukan gambar yang bisa dibaca aplikasi ini
+bill_logo_width	Lebar (px)
+bill_logo_height	Tinggi (px)
+bill_logo_tones	Abu-abu
+bill_logo_tones_help	Padat: setiap titik hitam atau putih, untuk logo yang tajam. Berbayang: abu-abu menjadi pola titik halus, untuk foto dan bayangan lembut.
+bill_logo_solid	Padat
+bill_logo_shaded	Berbayang
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik di sepanjang lebar kepala termal — 384 pada kebanyakan printer 58 mm, 576 pada kebanyakan printer 80 mm, 832 pada beberapa printer 104 mm (lihat manualnya). Hanya untuk ESC/POS. Struk yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris berikutnya. Kosong: dikirim apa adanya.

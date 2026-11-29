@@ -920,3 +920,18 @@ sel_copy	Copïo
 sel_select_all	Dewis y cyfan
 sel_copied	Wedi copïo
 nav_loading	Yn llwytho…
+bill_line_logo	Logo
+bill_logo_picture	Llun
+bill_logo_help	Lled ac uchder mewn px. Mae gwag yn dilyn y llun: un gwag yn cadw'i siâp, y ddau'n wag yn defnyddio'i faint ei hun; y ddau wedi'u gosod yn ei ffitio y tu mewn, byth wedi'i ymestyn. Dim llun: mae logo a ddangosir yn cadw'i uchder fel lle gwag; mae Cuddio yn ei dynnu.
+bill_logo_choose	Dewis llun
+bill_logo_remove	Tynnu'r llun
+bill_logo_none	Dim llun
+bill_logo_unreadable	Nid llun y gall yr ap ei ddarllen
+bill_logo_width	Lled (px)
+bill_logo_height	Uchder (px)
+bill_logo_tones	Llwydion
+bill_logo_tones_help	Solet: pob dot yn ddu neu'n wyn, ar gyfer logos clir. Wedi'i liwio: llwydion yn troi'n batrymau dotiau mân, ar gyfer lluniau a chysgod meddal.
+bill_logo_solid	Solet
+bill_logo_shaded	Wedi'i liwio
+print_head_dots	Lled y pen argraffu (dotiau)
+print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.

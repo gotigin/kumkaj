@@ -71,6 +71,7 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         }
         let top_level = [
             ids!(printer_paper_l_input),
+            ids!(printer_head_input),
             ids!(printer_paper_w_input),
             ids!(cart_total_input),
             ids!(customer_name_input),

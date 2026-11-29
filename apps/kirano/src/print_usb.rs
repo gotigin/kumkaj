@@ -376,15 +376,21 @@ fn write_macos(id: &UsbId, bytes: &[u8]) -> Result<(), String> {
             })
             .and_then(|l| l.split_whitespace().nth(2).map(|s| s.trim_end_matches(':').to_string()))
     });
+    // The picked printer has no queue: say so. With no `-d` the job went to
+    // the computer's default printer — another printer, which printed the
+    // ESC/POS bytes as pages of characters (docs/PRINTER.md lessons 9, 14).
+    let Some(queue) = queue else {
+        return Err(format!(
+            "USB {:04x}:{:04x} has no CUPS queue — add the printer in System Settings → Printers, or use host:9100",
+            id.vid, id.pid
+        ));
+    };
     let dir = std::env::temp_dir().join("kumkaj-usb-raw");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let path = dir.join(format!("{}.bin", uuid::Uuid::new_v4()));
     std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
     let mut cmd = Command::new("lp");
-    cmd.args(["-o", "raw"]);
-    if let Some(q) = queue.as_deref() {
-        cmd.args(["-d", q]);
-    }
+    cmd.args(["-o", "raw", "-d", &queue]);
     cmd.arg("--").arg(&path);
     let result = match cmd.output() {
         Ok(out) if out.status.success() => Ok(()),

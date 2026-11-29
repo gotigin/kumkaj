@@ -939,3 +939,5 @@ sel_copy	Salin
 sel_select_all	Pilih semua
 sel_copied	Disalin
 nav_loading	Memuatkan…
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.

@@ -124,6 +124,7 @@ acct_phone	電話
 acct_mobile	手機號碼
 acct_send_sms	傳送簡訊驗證碼
 acct_sms_code	簡訊驗證碼
+acct_sms_expired	簡訊工作階段已過期，請重新索取驗證碼。
 acct_confirm_code	確認驗證碼
 acct_signed_in	已登入
 acct_signed_in_as	目前登入的帳戶

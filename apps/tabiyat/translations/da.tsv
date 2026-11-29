@@ -920,3 +920,18 @@ sel_copy	Kopiér
 sel_select_all	Vælg alt
 sel_copied	Kopieret
 nav_loading	Indlæser…
+bill_line_logo	Logo
+bill_logo_picture	Billede
+bill_logo_help	Bredde og højde i px. Tomt følger billedet: ét tomt bevarer formen, begge tomme bruger dets egen størrelse; begge angivet passer det ind, aldrig strakt. Intet billede: et vist logo beholder sin højde som tom plads; Skjul fjerner det.
+bill_logo_choose	Vælg billede
+bill_logo_remove	Fjern billede
+bill_logo_none	Intet billede
+bill_logo_unreadable	Ikke et billede, appen kan læse
+bill_logo_width	Bredde (px)
+bill_logo_height	Højde (px)
+bill_logo_tones	Gråtoner
+bill_logo_tones_help	Fast: hver prik sort eller hvid, til skarpe logoer. Skraveret: gråtoner bliver til fine prikmønstre, til fotos og blød skygge.
+bill_logo_solid	Fast
+bill_logo_shaded	Skraveret
+print_head_dots	Printhovedets bredde (prikker)
+print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
