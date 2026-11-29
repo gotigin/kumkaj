@@ -63,8 +63,10 @@ fi
 # before the glyph subset (font-tools instance).
 pin_anek_latin() {
   local src="$1" dest="$2"
-  # A static face needs no pin.
-  if [[ "$(fc-query --format='%{variable}\n' "$src" | head -1)" != True ]]; then
+  # A static face needs no pin. fc-query lists a variable font's named
+  # instances (variable=False) before the variable face itself, so look for
+  # any True line, not the first one.
+  if ! fc-query --format='%{variable}\n' "$src" | grep -qx True; then
     cp -f "$src" "$dest"
     return 0
   fi

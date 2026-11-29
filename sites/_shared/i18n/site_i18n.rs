@@ -126,6 +126,41 @@ pub fn rtl_marks(text: &str) -> String {
     out
 }
 
+/// Markdown copy with its soft line breaks written as spaces, so each
+/// paragraph reaches the text flow as one run.
+///
+/// Markdown draws a soft break (a single `\n` inside a paragraph) as a space
+/// between two text runs. A right-aligned (RTL) text flow aligns each run on
+/// its own, so the second run lands on top of the first (seen 2026-11-29:
+/// kumkaj.com's Arabic hero heading). One run per paragraph wraps and aligns
+/// as a whole. Blank lines, block markers (`+ `, `# `, `> `, `1. `) and hard
+/// breaks (two trailing spaces or `\`) keep their line.
+pub fn join_soft_breaks(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut prev: Option<&str> = None;
+    for line in text.split('\n') {
+        if let Some(p) = prev {
+            let soft = !p.trim().is_empty()
+                && !line.trim().is_empty()
+                && !p.ends_with("  ")
+                && !p.ends_with('\\')
+                && block_marker_len(line) == 0
+                && !line.trim_start().starts_with(['`', '|', '~']);
+            if soft {
+                out.truncate(out.trim_end().len());
+                out.push(' ');
+                out.push_str(line.trim_start());
+                prev = Some(line);
+                continue;
+            }
+            out.push('\n');
+        }
+        out.push_str(line);
+        prev = Some(line);
+    }
+    out
+}
+
 /// Bytes of `line` taken by Markdown block markers (`# `, `> `, `- `, `+ `,
 /// `* `, `1. `, `1) `) with their indentation, nested ones included; 0 when
 /// the line starts with none.
@@ -575,7 +610,11 @@ impl SiteLang {
                 .as_ref()
                 .and_then(|p| p.get(key).cloned())
                 .unwrap_or_else(|| english.to_string());
-            let want = if rtl { rtl_marks(&want) } else { want };
+            let want = match (rtl, w.borrow::<Markdown>().is_some()) {
+                (true, true) => rtl_marks(&join_soft_breaks(&want)),
+                (true, false) => rtl_marks(&want),
+                (false, _) => want,
+            };
             if w.text() != want {
                 w.set_text(cx, &want);
             }
@@ -951,6 +990,22 @@ mod rtl_mark_tests {
         assert_eq!(rtl_marks("-5 °C"), format!("{R}-5 °C"));
         assert_eq!(rtl_marks("*نیا* مینو"), format!("{R}*نیا* مینو"));
         assert_eq!(rtl_marks("1,240 ₹"), format!("{R}1,240 ₹"));
+    }
+
+    #[test]
+    fn markdown_soft_breaks_become_one_run() {
+        // The kumkaj.com hero heading: one paragraph, one run, one mark.
+        assert_eq!(
+            rtl_marks(&join_soft_breaks("انقطع الإنترنت.\nوالكاونتر لم يتوقف.")),
+            format!("{R}انقطع الإنترنت. والكاونتر لم يتوقف.")
+        );
+        // Paragraph breaks, block markers and hard breaks keep their line.
+        assert_eq!(join_soft_breaks("ایک\n\nدو"), "ایک\n\nدو");
+        assert_eq!(join_soft_breaks("ایک\n+ دو\n+ تین"), "ایک\n+ دو\n+ تین");
+        assert_eq!(join_soft_breaks("ایک  \nدو"), "ایک  \nدو");
+        assert_eq!(join_soft_breaks("ایک\\\nدو"), "ایک\\\nدو");
+        assert_eq!(join_soft_breaks("ایک\nدو\nتین"), "ایک دو تین");
+        assert_eq!(join_soft_breaks(""), "");
     }
 }
 
