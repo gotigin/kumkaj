@@ -62,6 +62,7 @@ book_a_parcel_or_take	Priimti siuntinį arba užsakymą
 save_the_bill_or_docket	Išsaugoti sąskaitą ar važtaraštį
 day_book_totals	Dienos knygos sumos
 find_an_old_sale	Rasti seną pardavimą
+working	Veikia
 the_internet_is_on_and	Internetas įjungtas — o kasa juo nesinaudoja.
 things_that_leave_the_shop	Tai, kas išeina iš parduotuvės, pavyzdžiui, kvitas per WhatsApp, vis tiek gali pasiekti adresatą tik internetu.
 n_05_price	05 · KAINA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KAS TAI KURIA
 made_under_gotigin	Sukurta Gotigin vardu.
 trademark	PREKĖS ŽENKLAS
 memon_for_find_it_pronounced	Memonų kalba „surask“ · tariama go-tee-geen
+gotigin_slogan	Kur technologija susitinka su atradimu.
 company	ĮMONĖ
+director	Direktorius
 brand	BRENDAS
 concrete_business_operating_system_apps	Konkrečios verslo operacinių sistemų programėlės
 products	PRODUKTAI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restorano debesis svetainei khaynjo.com
 shop_kirano_blurb	Maisto prekių kasos debesis svetainei kirano.shop
 shop_tabiyat_blurb	Vaistinės kasos debesis svetainei tabiyat.shop
 shop_open_shop	Atidaryti parduotuvę
+lang_search_placeholder	Ieškokite tarp {n} kalbų…
+lang_search_label	Kalbų paieška
+lang_no_match	Neatitinka jokia kalba

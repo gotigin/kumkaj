@@ -149,6 +149,7 @@ acct_mobile	Lambarka mobilka
 acct_send_sms	Dir koodhka SMS
 acct_sms_code	Koodhka SMS
 acct_sms_expired	Fadhiga SMS wuu dhacay — codso koodh cusub.
+acct_auth_timeout	Lama gaari karin adeegyada soo galitaanka. Hubi xiriirka internetkaaga, kadibna cusboonaysii bogga.
 acct_confirm_code	Xaqiiji koodhka
 acct_signed_in	Waad gashay
 acct_signed_in_as	Waxaad ku soo gashay
@@ -158,7 +159,7 @@ acct_cloud_username	Magaca isticmaalaha daruurta
 acct_plan	Qorshe
 acct_resend_verify	Dib u dir iimaylka xaqiijinta
 acct_sign_out	Ka bax
-acct_cloud_sandbox	Kumkaj Cloud (deegaan tijaabo ah)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Furaha sirta ee hadda
 acct_email_for_password	Iimayl loogu talagalay galitaanka furaha sirta
 acct_new_password	Furaha sirta cusub
@@ -177,7 +178,7 @@ shop_cart	Dambiil
 shop_cart_empty_hint	Dambiishaadu way madhan tahay. Ku dar Steady, Swift ama Priority.
 shop_checkout	Bixi lacagta
 shop_clear	Nadiifi
-shop_checkout_hint	Lacag-bixintu marka hore waxay kugu gelinaysaa Akoonka, kadibna waxay bilaabaysaa bixinta (tijaabo ku-dayasho ah ama Paddle marka furayaasha la dejiyo).
+shop_checkout_hint	Lacag-bixintu marka hore waxay kugu gelinaysaa Akoonka, kadibna waxay bilaabaysaa bixinta.
 acct_billing_hint	Qorshayaal sannadle ah — canshuurta waxaa ku daraya albaabka lacag-bixinta. Isticmaalka maxalliga ahi wuxuu ahaanayaa bilaash weligiis. Qorshaha gaarka ahi waa qiimayn (wuxuu ka hoosayn karaa Steady ama ka sarayn karaa Priority).
 shop_cloud_plans	Qorshayaasha daruurta
 acct_federated	Galitaan la isku xiray
@@ -205,7 +206,6 @@ acct_pw_hint_add	Ku dar furaha sirta si aad sidoo kale ugu soo gasho iimayl (wax
 acct_pw_change	Beddel furaha sirta
 acct_pw_add	Ku dar furaha sirta
 acct_billing_off	Biil-bixinta weli lagama shidin API-ga daruurta.
-acct_billing_no_provider	Ma jiro bixiye lacag-bixin dhab ah oo laga shiday API-ga daruurta (ku-dayashadu waa maxalli oo kaliya).
 price_quote	Qiimayn
 price_per_year	₹{amount}/sannadkii canshuur la’aan
 acct_pay_received	Lacagta waa la helay — qorshahaaga ayaa la cusboonaysiinayaa…
@@ -253,3 +253,19 @@ plan_swift_blurb	Daruur toos ah · 25 GB · xawaare dhexdhexaad ah
 plan_priority_blurb	Daruur toos ah · 50 GB · xawaaraha caadiga ah ee ugu sarreeya
 plan_custom_title	Gaar ah
 plan_custom_blurb	Kooto iyo xawaare la isku raacay. Qiimayntu waxay ka hoosayn kartaa Steady ama ka sarayn kartaa Priority.
+boot_aria	Moklanjo waa la soo rarayaa
+boot_line_desk	Diiwaangeli. Calaamadee. U dhiib. Raadraac. Xisaabi.
+boot_line_offline	Hal miis xamuul, internet ha jiro ama yuusan jirin
+boot_line_books	Dhinacyada, buugaagta, lacag-bixin marka la helo, calaamadaha iyo raadraaca
+boot_loading	Waa la soo rarayaa…
+boot_loading_percent	Waa la soo rarayaa {percent}%
+boot_starting	Waa la bilaabayaa…
+boot_slow	Xiriir gaabis ah wuxuu qaadan karaa waqti yar oo dheeraad ah.
+boot_failed_network	Boggan lama soo rari karin. Hubi xiriirka internetkaaga.
+boot_failed_status	Boggan lama soo rari karin ({status}).
+boot_failed_start	Boggan ma bilaabmi karin.
+boot_no_webgl	Boggan wuxuu u baahan yahay WebGL, oo daalacahan uu damiyay.
+boot_reload	Dib u soo rar
+lang_search_placeholder	Ka raadi {n} luqadood…
+lang_search_label	Raadi luqadaha
+lang_no_match	Ma jiro wax u dhigma

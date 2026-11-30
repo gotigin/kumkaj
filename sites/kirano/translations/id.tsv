@@ -125,6 +125,7 @@ acct_mobile	Nomor ponsel
 acct_send_sms	Kirim kode SMS
 acct_sms_code	Kode SMS
 acct_sms_expired	Sesi SMS telah berakhir — minta kode baru.
+acct_auth_timeout	Tidak dapat menghubungi layanan masuk. Periksa koneksi internet Anda lalu muat ulang halaman.
 acct_confirm_code	Konfirmasi kode
 acct_signed_in	Sudah masuk
 acct_signed_in_as	Masuk sebagai
@@ -134,7 +135,7 @@ acct_cloud_username	Nama pengguna cloud
 acct_plan	Paket
 acct_resend_verify	Kirim ulang email verifikasi
 acct_sign_out	Keluar
-acct_cloud_sandbox	Kumkaj Cloud (lingkungan uji)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Kata sandi saat ini
 acct_email_for_password	Email untuk masuk dengan kata sandi
 acct_new_password	Kata sandi baru
@@ -153,7 +154,7 @@ shop_cart	Keranjang
 shop_cart_empty_hint	Keranjang Anda kosong. Tambahkan Steady, Swift, atau Priority.
 shop_checkout	Bayar
 shop_clear	Kosongkan
-shop_checkout_hint	Pembayaran akan memasukkan Anda ke Akun, lalu memulai pembayaran (simulasi sandbox, atau Paddle bila kunci sudah diatur).
+shop_checkout_hint	Pembayaran akan memasukkan Anda ke Akun, lalu memulai pembayaran.
 acct_billing_hint	Paket tahunan — pajak ditambahkan saat checkout oleh gateway. Pemakaian lokal tetap gratis selamanya. Khusus berupa penawaran harga (bisa di bawah Steady atau di atas Priority).
 shop_cloud_plans	Paket cloud
 acct_federated	Masuk terfederasi
@@ -181,7 +182,6 @@ acct_pw_hint_add	Tambahkan kata sandi agar Anda juga bisa masuk dengan email (be
 acct_pw_change	Ubah kata sandi
 acct_pw_add	Tambah kata sandi
 acct_billing_off	Penagihan belum diaktifkan di API cloud.
-acct_billing_no_provider	Belum ada penyedia penagihan sungguhan yang aktif di API cloud (simulasi hanya lokal).
 price_quote	Penawaran harga
 price_per_year	₹{amount}/thn belum termasuk pajak
 acct_pay_received	Pembayaran diterima — memperbarui paket Anda…
@@ -229,3 +229,7 @@ plan_swift_blurb	Cloud langsung · 25 GB · bandwidth menengah
 plan_priority_blurb	Cloud langsung · 50 GB · bandwidth standar tertinggi
 plan_custom_title	Khusus
 plan_custom_blurb	Kuota & bandwidth sesuai kesepakatan. Penawaran bisa di bawah Steady atau di atas Priority.
+boot_reload	Muat ulang
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tidak ada yang cocok

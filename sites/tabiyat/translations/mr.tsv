@@ -122,6 +122,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड पाठवा
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र संपले — नवीन कोड मागवा.
+acct_auth_timeout	साइन-इन सेवांशी संपर्क होऊ शकला नाही. तुमचे इंटरनेट तपासा आणि पेज रिफ्रेश करा.
 acct_confirm_code	कोडची खात्री करा
 acct_signed_in	साइन इन आहे
 acct_signed_in_as	साइन इन केलेले खाते
@@ -131,7 +132,6 @@ acct_cloud_username	क्लाउड वापरकर्तानाव
 acct_plan	प्लॅन
 acct_resend_verify	पडताळणी ईमेल पुन्हा पाठवा
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सँडबॉक्स)
 acct_current_password	सध्याचा पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इनसाठी ईमेल
 acct_new_password	नवीन पासवर्ड
@@ -150,7 +150,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तुमचे कार्ट रिकामे आहे. Steady, Swift किंवा Priority जोडा.
 shop_checkout	चेकआउट
 shop_clear	साफ करा
-shop_checkout_hint	चेकआउट तुम्हाला खात्यावर साइन इन करायला लावते, मग पेमेंट सुरू करते (सँडबॉक्स मॉक, किंवा की सेट असल्यास Paddle).
+shop_checkout_hint	चेकआउट तुम्हाला खात्यावर साइन इन करायला लावते, मग पेमेंट सुरू करते.
 acct_billing_hint	वार्षिक प्लॅन — कर चेकआउटवेळी गेटवे जोडतो. लोकल वापर कायम मोफत. कस्टमसाठी कोटेशन (Steady पेक्षा कमी किंवा Priority पेक्षा जास्त असू शकते).
 shop_cloud_plans	क्लाउड प्लॅन
 acct_federated	फेडरेटेड साइन-इन
@@ -178,7 +178,6 @@ acct_pw_hint_add	पासवर्ड जोडा म्हणजे ईमे
 acct_pw_change	पासवर्ड बदला
 acct_pw_add	पासवर्ड जोडा
 acct_billing_off	क्लाउड API वर बिलिंग अजून सुरू नाही.
-acct_billing_no_provider	क्लाउड API वर कोणताही खरा बिलिंग प्रोव्हायडर सुरू नाही (फक्त मॉक, तोही लोकल).
 price_quote	कोटेशन
 price_per_year	₹{amount}/वर्ष, कर वगळून
 acct_pay_received	पेमेंट मिळाले — तुमचा प्लॅन ताजा होत आहे…
@@ -226,3 +225,13 @@ plan_swift_blurb	लाइव्ह क्लाउड · 25 GB · मध्य�
 plan_priority_blurb	लाइव्ह क्लाउड · 50 GB · सर्वोच्च मानक बँडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	ठरलेला कोटा आणि बँडविड्थ. कोटेशन Steady पेक्षा कमी किंवा Priority पेक्षा जास्त असू शकते.
+boot_loading	लोड होत आहे…
+boot_starting	सुरू होत आहे…
+boot_reload	रीलोड करा
+boot_slow	धीम्या कनेक्शनवर थोडा जास्त वेळ लागू शकतो.
+boot_load_failed	हे पेज लोड होऊ शकले नाही. तुमचे कनेक्शन तपासा.
+boot_start_failed	हे पेज सुरू होऊ शकले नाही.
+boot_no_webgl	या पेजला WebGL आवश्यक आहे, पण या ब्राउझरमध्ये ते बंद केले आहे.
+lang_search_placeholder	{n} भाषांमध्ये शोधा…
+lang_search_label	भाषा शोधा
+lang_no_match	काहीही जुळत नाही

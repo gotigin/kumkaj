@@ -122,6 +122,7 @@ acct_mobile	Celular yupay
 acct_send_sms	SMS unanchata kachay
 acct_sms_code	SMS unancha
 acct_sms_expired	SMS tiyay tukukurqa — musuq código mañakuy.
+acct_auth_timeout	Yaykuna yanapakuykunaman mana chayayta atikurqanchu. Internet t’inkiyniykita qhaway, chaymanta kay p’anqata musuqyachiy.
 acct_confirm_code	Unanchata takyachiy
 acct_signed_in	Yaykusqaña
 acct_signed_in_as	Kay cuentawan yaykusqa
@@ -131,7 +132,6 @@ acct_cloud_username	Phuyupi llamk’achiqpa sutin
 acct_plan	Plan
 acct_resend_verify	Takyachina correota yapamanta kachay
 acct_sign_out	Lluqsiy
-acct_cloud_sandbox	Kumkaj Cloud (malliy)
 acct_current_password	Kunan yaykuna rimay
 acct_email_for_password	Yaykuna rimaywan yaykunapaq correo
 acct_new_password	Musuq yaykuna rimay
@@ -150,7 +150,7 @@ shop_cart	Rantina wayaqa
 shop_cart_empty_hint	Rantina wayaqayki ch’usaqmi. Steady, Swift utaq Priority-ta yapay.
 shop_checkout	Pagay
 shop_clear	Pichay
-shop_checkout_hint	Pagayqa Cuenta nisqapi yaykuchisunki, chaymanta pagayta qallarin (malliy yanqa ruway utaq Paddle kichanakuna churasqa kaqtin).
+shop_checkout_hint	Pagayqa Cuenta nisqapi yaykuchisunki, chaymanta pagayta qallarin.
 acct_billing_hint	Sapa wata plankuna — pagana punkuqa pagay pachapi impuestota yapan. Llamk’anaykipi llamk’achiyqa wiñaypaq qasillam qhipan. Sapaq ruwasqaqa chanin yuyaymi (Steady-manta urapi utaq Priority-manta hanaqpi kanman).
 shop_cloud_plans	Phuyu plankuna
 acct_federated	Huk cuentawan yaykuy
@@ -178,7 +178,6 @@ acct_pw_hint_add	Yaykuna rimayta yapay correowanpas yaykunaykipaq (yanapan huk y
 acct_pw_change	Yaykuna rimayta t’ikray
 acct_pw_add	Yaykuna rimayta yapay
 acct_billing_off	Pagayqa manaraq phuyu API-pi kicharisqachu.
-acct_billing_no_provider	Manan chiqap pagay yanapaqqa phuyu API-pi kicharisqachu (yanqa ruwayllam llamk’anaykipi kan).
 price_quote	Chanin yuyay
 price_per_year	₹{amount}/wata mana impuestoyuq
 acct_pay_received	Pagayqa chaskisqañam — planniyki musuqyachikushan…
@@ -226,3 +225,13 @@ plan_swift_blurb	Kawsaq phuyu · 25 GB · chawpi apachiy utqay
 plan_priority_blurb	Kawsaq phuyu · 50 GB · aswan hatun apachiy utqay
 plan_custom_title	Sapaq ruwasqa
 plan_custom_blurb	Rimanakusqa hunt’ay apachiy utqaypas. Chanin yuyayqa Steady-manta urapi utaq Priority-manta hanaqpi kanman.
+boot_loading	Apamushan…
+boot_starting	Qallarishan…
+boot_reload	Musuqyachiy
+boot_slow	Allillamanta puriq t’inkiywanqa, as aswan unaymi kanman.
+boot_load_failed	Kay p’anqata mana apamuyta atikurqanchu. Internet t’inkiyniykita qhaway.
+boot_start_failed	Kay p’anqa mana qallariyta atirqanchu.
+boot_no_webgl	Kay p’anqaqa WebGL-ta munan, kay llika wamp’unachiqtaq chayta wichq’arqan.
+lang_search_placeholder	{n} simikunapi maskay…
+lang_search_label	Simikunata maskay
+lang_no_match	Manan imapas tupanchu

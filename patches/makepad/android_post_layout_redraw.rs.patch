@@ -1,7 +1,6 @@
 --- a/platform/src/os/linux/android/android.rs
 +++ b/platform/src/os/linux/android/android.rs
-@@ -374,8 +374,15 @@
-                         // Force a full redraw on the first frame after the surface
+@@ -376,6 +376,13 @@
                          // becomes (or becomes again) drawable.
                          if self.os.needs_first_draw {
                              self.os.needs_first_draw = false;
@@ -9,15 +8,13 @@
 +                            // this one (body size 0→real). Extra redraws avoid a
 +                            // stuck clear-color present on API 26.
 +                            self.os.post_layout_redraws_left = 8;
-                             self.redraw_all();
++                            self.redraw_all();
 +                        } else if self.os.post_layout_redraws_left > 0 {
 +                            self.os.post_layout_redraws_left -= 1;
-+                            self.redraw_all();
+                             self.redraw_all();
                          }
                          self.handle_drawing();
-                     } else {
-@@ -3382,7 +3390,8 @@
-             location_updates_wanted: false,
+@@ -3407,6 +3414,7 @@
              start_time: Instant::now(),
              first_after_resize: true,
              needs_first_draw: true,
@@ -25,7 +22,7 @@
              hide_surface_cover_after_first_present: false,
              refresh_surface_snapshot_after_first_present: true,
              frame_time: 0,
-@@ -3498,6 +3507,9 @@
+@@ -3531,6 +3539,9 @@
      /// can start up showing a black screen if the initial redraw request was
      /// consumed before the surface was available.
      pub needs_first_draw: bool,

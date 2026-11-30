@@ -122,6 +122,7 @@ acct_mobile	মোবাইল নম্বর
 acct_send_sms	SMS কোড রোহোরদি
 acct_sms_code	SMS কোড
 acct_sms_expired	এসএমএস সেশন শেষ অ'ল — নতুন কোড চাওয়া।
+acct_auth_timeout	সাইন-ইন সেবা বাই যোগাযোগ খাইনাই মানয়া। নৗনি ইন্টারনেট নাইউই পাতা কৗতাল খাইদি।
 acct_confirm_code	কোড পাকা খাইদি
 acct_signed_in	সাইন ইন অংখা
 acct_signed_in_as	অ বাহাই সাইন ইন
@@ -131,7 +132,6 @@ acct_cloud_username	ক্লাউড ইউজারনেম
 acct_plan	প্ল্যান
 acct_resend_verify	যাচাই ইমেইল ফিন রোহোরদি
 acct_sign_out	সাইন আউট
-acct_cloud_sandbox	Kumkaj Cloud (স্যান্ডবক্স)
 acct_current_password	তাবুক নি পাসওয়ার্ড
 acct_email_for_password	পাসওয়ার্ড সাইন-ইন নি বাগৱি ইমেইল
 acct_new_password	কৗতাল পাসওয়ার্ড
@@ -150,7 +150,7 @@ shop_cart	কার্ট
 shop_cart_empty_hint	নৗনি কার্ট কুপলাইসা। Steady, Swift বা Priority যোগ খাইদি।
 shop_checkout	চেকআউট
 shop_clear	মুসুকদি
-shop_checkout_hint	চেকআউট নৗনো খাতাও সাইন ইন খলাইও, উলো রাং রৗমানি চেংও (স্যান্ডবক্স মক, বা কি সেট তংখে Paddle)।
+shop_checkout_hint	চেকআউট নৗনো খাতাও সাইন ইন খলাইও, উলো রাং রৗমানি চেংও।
 acct_billing_hint	বছর বছর নি প্ল্যান — চেকআউটও গেটওয়ে ট্যাক্স যোগ খাইও। লোকাল মানমানি জত সময় দাম কৗরৗই তংও। কাস্টম কাইসা কোটেশন (Steady নি কম বা Priority নি বেশি অংনাই মানও)।
 shop_cloud_plans	ক্লাউড প্ল্যান রোক
 acct_federated	ফেডারেটেড সাইন-ইন
@@ -178,7 +178,6 @@ acct_pw_hint_add	ইমেইল বাই বো সাইন ইন খাই�
 acct_pw_change	পাসওয়ার্ড বদল খাইদি
 acct_pw_add	পাসওয়ার্ড যোগ খাইদি
 acct_billing_off	ক্লাউড API ও বিলিং তাবুক সিম চালু অংয়াখা।
-acct_billing_no_provider	ক্লাউড API ও সত্যি বিলিং প্রোভাইডার চালু অংয়াখা (মক লোকাল সে)।
 price_quote	কোটেশন
 price_per_year	₹{amount}/বছর, ট্যাক্স যোগ অংয়াউই
 acct_pay_received	রাং মানখা — নৗনি প্ল্যান কৗতাল অংতংও…
@@ -226,3 +225,13 @@ plan_swift_blurb	লাইভ ক্লাউড · 25 GB · তাল নি �
 plan_priority_blurb	লাইভ ক্লাউড · 50 GB · জত নি বেশি মান নি ব্যান্ডউইথ
 plan_custom_title	কাস্টম
 plan_custom_blurb	রাজি অংমানি কোটা আর ব্যান্ডউইথ। কোটেশন Steady নি কম বা Priority নি বেশি অংনাই মানও।
+boot_loading	লোড অংতংও…
+boot_starting	চেংতংও…
+boot_reload	ফিন লোড খাইদি
+boot_slow	কানেকশন ধীরে তংখে কিসা বেশি সময় নাংনাই মানও।
+boot_load_failed	অ পাতা লোড খাইনাই মানয়াখা। কানেকশন নাইদি।
+boot_start_failed	অ পাতা চেংনাই মানয়াখা।
+boot_no_webgl	অ পাতা নি বাগৱি WebGL নাংও, অ ব্রাউজারও বো বন্ধ খাইজাক।
+lang_search_placeholder	{n} কক নাইসিদি…
+lang_search_label	কক নাইসিদি
+lang_no_match	কক মানয়াখা

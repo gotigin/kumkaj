@@ -122,6 +122,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजौ
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खतम होइ गवा — नवा कोड मांगौ।
+acct_auth_timeout	साइन-इन सेवा से संपर्क नाहीं होइ पावा। आपन इंटरनेट संपर्क जांचौ अउर पन्ना ताजा करौ।
 acct_confirm_code	कोड पक्का करौ
 acct_signed_in	साइन इन होइ गवा
 acct_signed_in_as	यहि रूप मा साइन इन
@@ -131,7 +132,6 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुस्टि ईमेल फिर से भेजौ
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
 acct_current_password	अबहीं कै पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन खातिर ईमेल
 acct_new_password	नवा पासवर्ड
@@ -150,7 +150,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तोहार कार्ट खाली है। Steady, Swift या Priority जोड़ौ।
 shop_checkout	चेकआउट
 shop_clear	मिटावौ
-shop_checkout_hint	चेकआउट तोहका खाता मा साइन इन करावत है, फिर भुगतान सुरू करत है (सैंडबॉक्स मॉक, या कुंजी सेट होय तौ Paddle)।
+shop_checkout_hint	चेकआउट तोहका खाता मा साइन इन करावत है, फिर भुगतान सुरू करत है।
 acct_billing_hint	सालाना प्लान — चेकआउट पै गेटवे टैक्स जोड़त है। लोकल इस्तेमाल हमेसा मुफ्त रहत है। कस्टम एक कोटेसन है (Steady से कम या Priority से जादा होइ सकत है)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	बाहरी खाता से साइन-इन
@@ -178,7 +178,6 @@ acct_pw_hint_add	एक पासवर्ड जोड़ौ ताकि ई�
 acct_pw_change	पासवर्ड बदलौ
 acct_pw_add	पासवर्ड जोड़ौ
 acct_billing_off	क्लाउड API पै बिलिंग अबहीं चालू नाहीं है।
-acct_billing_no_provider	क्लाउड API पै कउनो असली बिलिंग प्रोवाइडर चालू नाहीं है (मॉक बस लोकल है)।
 price_quote	कोटेसन
 price_per_year	₹{amount}/साल, टैक्स छोड़ि के
 acct_pay_received	भुगतान मिलि गवा — तोहार प्लान ताजा होत है…
@@ -226,3 +225,13 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · बीच कै �
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सबसे ऊँच मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा अउर बैंडविड्थ। कोटेसन Steady से कम या Priority से जादा होइ सकत है।
+boot_loading	लोड होत है…
+boot_starting	सुरू होत है…
+boot_reload	फिर से लोड करौ
+boot_slow	धीमा संपर्क पै तनिक अउर समय लगि सकत है।
+boot_load_failed	ई पन्ना लोड नाहीं होइ पावा। संपर्क जांचौ।
+boot_start_failed	ई पन्ना सुरू नाहीं होइ पावा।
+boot_no_webgl	यहि पन्ना का WebGL चाही, जउन यहि ब्राउजर मा बंद है।
+lang_search_placeholder	{n} भासा मा खोजौ…
+lang_search_label	भासा खोजौ
+lang_no_match	कुछ नाहीं मिला

@@ -62,6 +62,7 @@ book_a_parcel_or_take	یو پارسل بک کړئ یا فرمایش واخلئ
 save_the_bill_or_docket	بل یا سند خوندي کړئ
 day_book_totals	د ورځې کتاب ټولګې
 find_an_old_sale	یو زوړ پلور ومومئ
+working	کار کوي
 the_internet_is_on_and	انټرنېټ روښانه دی — خو کاونټر یې نه کاروي.
 things_that_leave_the_shop	هغه شیان چې له هټۍ وځي، لکه د WhatsApp رسید، د رسېدو لپاره لا هم انټرنېټ ته اړتیا لري.
 n_05_price	05 · بیه
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · څوک یې جوړوي
 made_under_gotigin	د Gotigin لاندې جوړ شوی.
 trademark	سوداګریزه نښه
 memon_for_find_it_pronounced	په Memon ژبه “ومومه” · تلفظ go-tee-geen
+gotigin_slogan	چیرې چې ټکنالوژي له موندنې سره یوځای کېږي.
 company	شرکت
+director	مدیر
 brand	برانډ
 concrete_business_operating_system_apps	د سوداګرۍ د عملیاتي سیسټم ریښتیني اپونه
 products	محصولات
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	د khaynjo.com لپاره د رستورانت کلاوډ
 shop_kirano_blurb	د kirano.shop لپاره د سودا کاونټر کلاوډ
 shop_tabiyat_blurb	د tabiyat.shop لپاره د درملتون کاونټر کلاوډ
 shop_open_shop	پلورنځی پرانیزئ
+lang_search_placeholder	په {n} ژبو کې ولټوئ…
+lang_search_label	ژبې ولټوئ
+lang_no_match	هېڅ ژبه سمون نه خوري

@@ -149,6 +149,7 @@ acct_mobile	चलदूरभाष-सङ्ख्या
 acct_send_sms	SMS सङ्केतं प्रेषयन्तु
 acct_sms_code	SMS सङ्केतः
 acct_sms_expired	एसएमएस सत्रं समाप्तम् — नूतनं सङ्केतं याचत।
+acct_auth_timeout	प्रवेश-सेवाभिः सह सम्पर्कः न अभवत्। अन्तर्जाल-सम्पर्कं परीक्ष्य पृष्ठं नवीकुर्वन्तु।
 acct_confirm_code	सङ्केतं पुष्टीकुर्वन्तु
 acct_signed_in	प्रविष्टम्
 acct_signed_in_as	एतेन रूपेण प्रविष्टम्
@@ -158,7 +159,7 @@ acct_cloud_username	मेघ-उपयोक्तृनाम
 acct_plan	योजना
 acct_resend_verify	सत्यापन-ईपत्रं पुनः प्रेषयन्तु
 acct_sign_out	निर्गमनम्
-acct_cloud_sandbox	Kumkaj Cloud (परीक्षणक्षेत्रम्)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	वर्तमानः गुप्तशब्दः
 acct_email_for_password	गुप्तशब्द-प्रवेशाय ईपत्रम्
 acct_new_password	नूतनः गुप्तशब्दः
@@ -177,7 +178,7 @@ shop_cart	कार्ट्
 shop_cart_empty_hint	भवतः कार्ट् रिक्तम्। Steady, Swift, Priority वा योजयन्तु।
 shop_checkout	चेकआउट्
 shop_clear	मार्जयन्तु
-shop_checkout_hint	चेकआउट् भवन्तं खातायां प्रवेशयति, ततः भुगतानम् आरभते (परीक्षणक्षेत्रस्य अनुकरणम्, अथवा कुञ्चिकाः सज्जाः चेत् Paddle)।
+shop_checkout_hint	चेकआउट् भवन्तं खातायां प्रवेशयति, ततः भुगतानम् आरभते।
 acct_billing_hint	वार्षिकाः योजनाः — चेकआउट् समये द्वारमार्गः करं योजयति। स्थानीयः उपयोगः सर्वदा निःशुल्कः। अनुकूलितं मूल्योद्धरणम् (Steady तः न्यूनं Priority तः अधिकं वा भवितुम् अर्हति)।
 shop_cloud_plans	मेघ-योजनाः
 acct_federated	संघीय-प्रवेशः
@@ -205,7 +206,6 @@ acct_pw_hint_add	गुप्तशब्दं योजयन्तु ये�
 acct_pw_change	गुप्तशब्दं परिवर्तयन्तु
 acct_pw_add	गुप्तशब्दं योजयन्तु
 acct_billing_off	मेघ-API मध्ये देयकव्यवस्था अद्यापि सक्रिया नास्ति।
-acct_billing_no_provider	मेघ-API मध्ये कोऽपि वास्तविकः देयकप्रदाता सक्रियः नास्ति (अनुकरणं केवलं स्थानीयम्)।
 price_quote	मूल्योद्धरणम्
 price_per_year	₹{amount}/वर्षम्, करं विना
 acct_pay_received	भुगतानं प्राप्तम् — भवतः योजना नवीक्रियते…
@@ -253,3 +253,19 @@ plan_swift_blurb	सजीवः मेघः · 25 GB · मध्यम-बै
 plan_priority_blurb	सजीवः मेघः · 50 GB · उच्चतम-मानक-बैण्ड्विड्थ्
 plan_custom_title	अनुकूलितम्
 plan_custom_blurb	सम्मतः कोटा बैण्ड्विड्थ् च। मूल्योद्धरणं Steady तः न्यूनं Priority तः अधिकं वा भवितुम् अर्हति।
+boot_aria	Moklanjo आरोप्यते
+boot_line_desk	पञ्जीकुर्वन्तु। नामपत्रं योजयन्तु। समर्पयन्तु। अनुसरन्तु। लेखां समापयन्तु।
+boot_line_offline	एकमेव कूरियर्-काउण्टर्, अन्तर्जालेन सह वा विना वा
+boot_line_books	पार्टी, लेखाः, COD, नामपत्राणि, अनुसरणं च
+boot_loading	आरोप्यते…
+boot_loading_percent	आरोप्यते {percent}%
+boot_starting	आरभ्यते…
+boot_slow	मन्दे सम्पर्के किञ्चित् अधिकः कालः अपेक्ष्येत।
+boot_failed_network	इदं पृष्ठम् आरोपयितुं न अशक्यत। सम्पर्कं परीक्षन्ताम्।
+boot_failed_status	इदं पृष्ठम् आरोपयितुं न अशक्यत ({status})।
+boot_failed_start	इदं पृष्ठम् आरब्धुं न अशक्यत।
+boot_no_webgl	अस्य पृष्ठस्य कृते WebGL आवश्यकम्, किन्तु अस्मिन् ब्राउजरे तत् निष्क्रियीकृतम् अस्ति।
+boot_reload	पुनः आरोपयन्तु
+lang_search_placeholder	{n} भाषासु अन्विष्यन्तु…
+lang_search_label	भाषाः अन्विष्यन्तु
+lang_no_match	किमपि अनुरूपं नास्ति

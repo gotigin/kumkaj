@@ -62,6 +62,7 @@ book_a_parcel_or_take	پارسل بُڪ ڪريو يا آرڊر وٺو
 save_the_bill_or_docket	بل يا ڊاڪيٽ محفوظ ڪريو
 day_book_totals	روزنامچي جو جوڙ
 find_an_old_sale	پراڻو وڪرو ڳوليو
+working	ڪم ڪري رهيو آهي
 the_internet_is_on_and	انٽرنيٽ آن آهي — ۽ ڪائونٽر ان کي استعمال نٿو ڪري.
 things_that_leave_the_shop	اهي شيون جيڪي دڪان کان ٻاهر وڃن ٿيون، جهڙوڪ WhatsApp رسيد، انهن کي پهچڻ لاءِ اڃا انٽرنيٽ گهرجي.
 n_05_price	05 · اگهه
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ڪير ٺاهي ٿو
 made_under_gotigin	Gotigin تحت ٺهيل.
 trademark	ٽريڊ مارڪ
 memon_for_find_it_pronounced	ميمڻ ٻولي ۾ “ڳوليو” · تلفظ گو-ٽي-گين
+gotigin_slogan	جتي ٽيڪنالاجي دريافت سان ملي ٿي.
 company	ڪمپني
+director	ڊائريڪٽر
 brand	برانڊ
 concrete_business_operating_system_apps	حقيقي ڪم جون بزنس آپريٽنگ سسٽم ايپون
 products	پراڊڪٽس
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com لاءِ ريسٽورنٽ ڪلائوڊ
 shop_kirano_blurb	kirano.shop لاءِ ڪرياني ڪائونٽر ڪلائوڊ
 shop_tabiyat_blurb	tabiyat.shop لاءِ فارميسي ڪائونٽر ڪلائوڊ
 shop_open_shop	دڪان کوليو
+lang_search_placeholder	{n} ٻولين ۾ ڳوليو…
+lang_search_label	ٻوليون ڳوليو
+lang_no_match	ڪا ٻولي نه ملي

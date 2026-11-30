@@ -62,6 +62,7 @@ book_a_parcel_or_take	택배 접수 또는 주문 받기
 save_the_bill_or_docket	계산서 또는 운송장 저장
 day_book_totals	일계장 합계
 find_an_old_sale	지난 판매 찾기
+working	작동 중
 the_internet_is_on_and	인터넷은 켜져 있지만 — 카운터는 쓰지 않습니다.
 things_that_leave_the_shop	WhatsApp 영수증처럼 매장 밖으로 나가는 것은 도착하려면 여전히 인터넷이 필요합니다.
 n_05_price	05 · 요금
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · 만드는 곳
 made_under_gotigin	Gotigin에서 만듭니다.
 trademark	상표
 memon_for_find_it_pronounced	Memon어로 “찾아라” · 발음 go-tee-geen
+gotigin_slogan	기술이 발견과 만나는 곳.
 company	회사
+director	이사
 brand	브랜드
 concrete_business_operating_system_apps	실무형 비즈니스 운영 시스템 앱
 products	제품
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com용 식당 클라우드
 shop_kirano_blurb	kirano.shop용 식료품점 카운터 클라우드
 shop_tabiyat_blurb	tabiyat.shop용 약국 카운터 클라우드
 shop_open_shop	상점 열기
+lang_search_placeholder	언어 {n}개 검색…
+lang_search_label	언어 검색
+lang_no_match	일치하는 항목 없음

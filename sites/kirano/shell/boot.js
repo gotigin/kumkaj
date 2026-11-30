@@ -28,16 +28,55 @@
     arc.style.strokeDashoffset = String(RING * (1 - p));
     mark.setAttribute('aria-valuenow', String(Math.round(p * 100)));
   }
-  var saying = 'Loading…';
+  var nativeFetch = window.fetch;
+
+  // 0. The visitor's language. This screen shows before lang-nav.js runs, so
+  // it reads the same choice (`#l=` in the link, else the one the picker
+  // stored) and the pack the page is about to load anyway
+  // (/i18n/<code>.tsv, keys from src/locale.rs). Words the packs do not
+  // carry are left out for other languages rather than shown in English:
+  // the status shows only the percentage, and a failure says the packs'
+  // general "Something went wrong."
+  var lang = 'en';
+  try {
+    var picked = /(?:^#|&)l=([^&]+)/.exec(location.hash || '');
+    lang = picked ? decodeURIComponent(picked[1]) : localStorage.getItem('gotigin.site.lang') || 'en';
+  } catch (e) {}
+  lang = String(lang).trim();
+  var english = !/^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lang) || /^en$/i.test(lang);
+  var words = {}; // key → text, once the pack is here
+  function t(key, en) {
+    return (!english && words[key]) || en;
+  }
+  // Same table rule as site_i18n::table_language; pack files are lower case
+  // apart from zh-Hant.
+  var TABLES = { 'pt-br': 'pt', 'es-mx': 'es', yue: 'zh-Hant', gom: 'kok', 'zh-hant': 'zh-Hant' };
+  var table = TABLES[lang.toLowerCase()] || lang.toLowerCase();
+  var rtl = /^(ar|ur|fa|he|dv|ps|sd|ks|yi|ckb|ug)$/.test(table.split('-')[0]);
+
+  var state = 'loading'; // loading | progress | starting | failed
+  var percent = 0;
+  var problem = '';
   var slow = false;
-  function say(text) {
-    saying = text;
-    var shown = slow ? text + ' A slow connection can take a little longer.' : text;
-    if (status.textContent !== shown) status.textContent = shown;
+  function render() {
+    var text;
+    if (state === 'failed') {
+      text = t('acct_err_generic', problem);
+    } else if (english) {
+      text = state === 'progress' ? 'Loading ' + percent + '%' : state === 'starting' ? 'Starting…' : 'Loading…';
+      if (slow) text += ' A slow connection can take a little longer.';
+    } else {
+      text = state === 'progress' ? percent + '%' : '';
+    }
+    if (status.textContent !== text) status.textContent = text;
+  }
+  function say(next, pct) {
+    state = next;
+    if (pct !== undefined) percent = pct;
+    render();
   }
 
   // 1. Count the wasm bytes as they arrive.
-  var nativeFetch = window.fetch;
   if (nativeFetch && window.ReadableStream && window.Response && total > 0) {
     window.fetch = function (input) {
       var url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -62,7 +101,7 @@
                   window.fetch = nativeFetch;
                   if (!finished && !failed) {
                     setProgress(DOWNLOAD_SHARE);
-                    say('Starting…');
+                    say('starting');
                   }
                   return;
                 }
@@ -70,7 +109,7 @@
                 if (!finished && !failed) {
                   var part = Math.min(1, got / total);
                   setProgress(part * DOWNLOAD_SHARE);
-                  say('Loading ' + Math.round(part * 100) + '%');
+                  say('progress', Math.round(part * 100));
                 }
                 controller.enqueue(step.value);
               });
@@ -92,8 +131,10 @@
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lineAt = 0;
   var lineTimer = 0;
+  var waiting = false; // for the visitor's words (below): keep the line empty
   if (lines.length > 1 && !still) {
     lineTimer = window.setInterval(function () {
+      if (waiting) return;
       tag.classList.add('boot-tag--out');
       window.setTimeout(function () {
         lineAt = (lineAt + 1) % lines.length;
@@ -107,7 +148,7 @@
   var slowTimer = window.setTimeout(function () {
     if (finished || failed) return;
     slow = true;
-    say(saying);
+    render();
   }, 15000);
   function fail(text) {
     if (finished || failed) return;
@@ -117,11 +158,70 @@
     boot.classList.add('boot--failed');
     boot.setAttribute('aria-busy', 'false');
     slow = false;
-    say(text);
+    problem = text;
+    say('failed');
     help.hidden = false;
   }
   var reload = document.getElementById('boot-reload');
   if (reload) reload.addEventListener('click', function () { location.reload(); });
+
+  // The visitor's words, once the pack is here (see 0.). The second line
+  // is the four chapters the page walks through, in their own names.
+  function showWords() {
+    boot.setAttribute('lang', lang);
+    boot.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    var chapters = ['chapter_counter_sell', 'chapter_khata', 'chapter_buy_stock', 'chapter_day_book']
+      .map(function (key) { return words[key]; });
+    var mine = [
+      words.busy_counter_no_internet_still,
+      chapters.every(Boolean) ? chapters.join(' · ') : '',
+      words.free_forever_on_your_devices
+    ].filter(Boolean);
+    if (mine.length) lines = mine;
+    tag.textContent = lines[lineAt % lines.length] || '';
+    var links = help.getElementsByTagName('a');
+    for (var i = 0; i < links.length; i++) {
+      var key = (links[i].getAttribute('href') || '').replace(/^\//, '');
+      links[i].textContent = t(key, links[i].textContent);
+    }
+    if (reload) reload.textContent = t('boot_reload', reload.textContent);
+    render();
+  }
+  if (!english && nativeFetch) {
+    // Neutral until the words arrive (a pack is a small file, and the page
+    // loads it next anyway: the second request is served from the cache).
+    tag.textContent = '';
+    waiting = true;
+    mark.setAttribute('aria-label', 'Kirano');
+    render();
+    nativeFetch('/i18n/' + encodeURIComponent(table) + '.tsv', { cache: 'default' })
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .then(function (text) {
+        // An HTML fallback page is not a pack; stand-in rows stay English.
+        if (/^\s*</.test(text)) text = '';
+        text.split('\n').forEach(function (row) {
+          var tab = row.indexOf('\t');
+          if (tab < 1 || row.charAt(0) === '#') return;
+          var value = row.slice(tab + 1).replace(/\r$/, '');
+          if (value.indexOf('@@EN@@ ') === 0) return;
+          words[row.slice(0, tab).trim()] = value.replace(/\\(n|t|\\)/g, function (_, c) {
+            return c === 'n' ? '\n' : c === 't' ? '\t' : '\\';
+          });
+        });
+      })
+      .catch(function () {})
+      .then(function () { waiting = false; })
+      .then(function () {
+        // No pack (offline, unknown code): the page stays English, so does this.
+        if (!words.busy_counter_no_internet_still) {
+          english = true;
+          tag.textContent = lines[lineAt % lines.length] || '';
+          render();
+          return;
+        }
+        if (!finished) showWords();
+      });
+  }
   // Only a failure of the page's own start-up counts: the Makepad module
   // script is inline, so its errors carry this page's address. Errors from
   // other scripts (analytics, a blocked request) do not stop the canvas.

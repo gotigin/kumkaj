@@ -62,6 +62,7 @@ book_a_parcel_or_take	Podajte zásielku alebo prijmite objednávku
 save_the_bill_or_docket	Uložte účet alebo prepravný list
 day_book_totals	Súčty dennej knihy
 find_an_old_sale	Nájdite starý predaj
+working	Funguje
 the_internet_is_on_and	Internet je zapnutý — a pult ho nepoužíva.
 things_that_leave_the_shop	Čo odchádza z obchodu, napríklad bloček cez WhatsApp, stále potrebuje na doručenie internet.
 n_05_price	05 · CENA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KTO TO ROBÍ
 made_under_gotigin	Vytvorené pod Gotigin.
 trademark	OCHRANNÁ ZNÁMKA
 memon_for_find_it_pronounced	V jazyku memon „nájdi to“ · vyslovuje sa go-tee-geen
+gotigin_slogan	Tam, kde sa technológia stretáva s objavom.
 company	SPOLOČNOSŤ
+director	Konateľ
 brand	ZNAČKA
 concrete_business_operating_system_apps	Konkrétne aplikácie — operačné systémy pre firmy
 products	PRODUKTY
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud reštaurácie pre khaynjo.com
 shop_kirano_blurb	Cloud pokladne potravín pre kirano.shop
 shop_tabiyat_blurb	Cloud pokladne lekárne pre tabiyat.shop
 shop_open_shop	Otvoriť obchod
+lang_search_placeholder	Hľadajte medzi {n} jazykmi…
+lang_search_label	Hľadanie jazykov
+lang_no_match	Nezodpovedá žiadny jazyk

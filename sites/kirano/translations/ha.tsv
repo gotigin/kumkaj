@@ -125,6 +125,7 @@ acct_mobile	Lambar waya
 acct_send_sms	Aika lambar SMS
 acct_sms_code	Lambar SMS
 acct_sms_expired	Zaman SMS ya ƙare — nemi sabon lamba.
+acct_auth_timeout	Ba a iya kaiwa ga ayyukan shiga ba. Ku duba haɗin intanet ɗinku, sannan ku sabunta shafin.
 acct_confirm_code	Tabbatar da lamba
 acct_signed_in	An shiga
 acct_signed_in_as	An shiga a matsayin
@@ -134,7 +135,7 @@ acct_cloud_username	Sunan mai amfani na gajimare
 acct_plan	Tsari
 acct_resend_verify	Sake aika imel na tabbatarwa
 acct_sign_out	Fita
-acct_cloud_sandbox	Kumkaj Cloud (gwaji)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Kalmar sirri ta yanzu
 acct_email_for_password	Imel don shiga da kalmar sirri
 acct_new_password	Sabuwar kalmar sirri
@@ -153,7 +154,7 @@ shop_cart	Kwando
 shop_cart_empty_hint	Kwandonku babu komai. Ƙara Steady, Swift ko Priority.
 shop_checkout	Biya
 shop_clear	Share
-shop_checkout_hint	Biya yana shigar da ku a Asusu, sannan ya fara biyan kuɗi (kwaikwayon gwaji ko Paddle idan an saita makullai).
+shop_checkout_hint	Biya yana shigar da ku a Asusu, sannan ya fara biyan kuɗi.
 acct_billing_hint	Tsare-tsaren shekara — ƙofar biya tana ƙara haraji wajen biya. Amfani na gida yana zama kyauta har abada. Na musamman ƙiyasin farashi ne (zai iya zama ƙasa da Steady ko sama da Priority).
 shop_cloud_plans	Tsare-tsaren gajimare
 acct_federated	Shiga ta wani asusu
@@ -181,7 +182,6 @@ acct_pw_hint_add	Ƙara kalmar sirri domin ku iya shiga da imel ma (yana da amfan
 acct_pw_change	Canza kalmar sirri
 acct_pw_add	Ƙara kalmar sirri
 acct_billing_off	Ba a kunna biyan kuɗi a API na gajimare ba tukuna.
-acct_billing_no_provider	Ba a kunna ainihin mai karɓar biyan kuɗi a API na gajimare ba (kwaikwayo kawai na gida ne).
 price_quote	Ƙiyasin farashi
 price_per_year	₹{amount}/shekara ba haraji
 acct_pay_received	An karɓi biya — ana sabunta tsarinku…
@@ -229,3 +229,7 @@ plan_swift_blurb	Gajimare kai tsaye · 25 GB · matsakaicin saurin watsawa
 plan_priority_blurb	Gajimare kai tsaye · 50 GB · mafi girman saurin watsawa na yau da kullum
 plan_custom_title	Na musamman
 plan_custom_blurb	Adadi da saurin watsawa da aka amince. Ƙiyasin farashi zai iya zama ƙasa da Steady ko sama da Priority.
+boot_reload	Sake lodawa
+lang_search_placeholder	Bincika harsuna {n}…
+lang_search_label	Bincika harsuna
+lang_no_match	Babu wanda ya dace

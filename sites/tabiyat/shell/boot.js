@@ -28,12 +28,86 @@
     arc.style.strokeDashoffset = String(RING * (1 - p));
     mark.setAttribute('aria-valuenow', String(Math.round(p * 100)));
   }
-  var saying = 'Loading…';
+  // 0. Words in the visitor's language. The screen shows before lang-nav.js
+  // and the wasm run, so it reads the same choice they do (`#l=` in the URL,
+  // else the stored pick, else the browser's language) and loads the same
+  // /i18n pack — the browser then has it ready for the page. English until
+  // the pack is in, or if it fails.
+  var words = {};
+  function T(key, english) {
+    return words[key] || english;
+  }
+  // What the status line says: a function, so it can be said again in the
+  // visitor's language once the pack is in.
+  var saying = function () { return T("boot_loading", "Loading…"); };
   var slow = false;
   function say(text) {
     saying = text;
-    var shown = slow ? text + ' A slow connection can take a little longer.' : text;
+    var now = typeof text === 'function' ? text() : text;
+    var shown = slow ? now + ' ' + T("boot_slow", "A slow connection can take a little longer.") : now;
     if (status.textContent !== shown) status.textContent = shown;
+  }
+  var lines = (tag.getAttribute('data-lines') || '').split('|').filter(Boolean);
+  var lineKeys = (tag.getAttribute('data-keys') || '').split('|');
+  var lineAt = 0;
+  function line(i) {
+    return T(lineKeys[i] || '', lines[i]);
+  }
+  function paintWords() {
+    tag.textContent = line(lineAt);
+    mark.setAttribute('aria-label', 'Tabiyat · ' + T("boot_loading", "Loading…"));
+    var keyed = boot.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < keyed.length; i++) {
+      var el = keyed[i];
+      if (!el.hasAttribute('data-i18n-en')) el.setAttribute('data-i18n-en', el.textContent);
+      el.textContent = T(el.getAttribute('data-i18n'), el.getAttribute('data-i18n-en'));
+    }
+    say(saying);
+  }
+  function wantedLang() {
+    var m = /(?:^|[#&])l=([A-Za-z]{2,3}(?:-[A-Za-z]{2,4})?)(?:&|$)/.exec(location.hash || '');
+    if (m) return m[1];
+    try {
+      var stored = localStorage.getItem('gotigin.site.lang');
+      if (stored && /^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$/.test(stored)) return stored;
+    } catch (e) {}
+    // The browser's first language, as lang-nav.js reads it (zh-TW → zh-Hant,
+    // hi-IN → hi). A language with no pack just keeps this screen in English.
+    try {
+      var asked = String((navigator.languages && navigator.languages[0]) || navigator.language || '')
+        .replace(/_/g, '-').toLowerCase().split('-');
+      if (asked[0] === 'zh' && /^(hant|tw|hk|mo)$/.test(asked[asked.length - 1] || '')) return 'zh-Hant';
+      if (asked[0] === 'pt' && asked[1] === 'br') return 'pt-BR';
+      if (asked[0] === 'es' && asked[1] === 'mx') return 'es-MX';
+      if (/^[a-z]{2,3}$/.test(asked[0])) return asked[0];
+    } catch (e) {}
+    return '';
+  }
+  // Packs other languages read (sites/_shared/i18n/site_i18n.rs table_language).
+  var TABLE = { 'pt-BR': 'pt', 'es-MX': 'es', yue: 'zh-Hant', gom: 'kok' };
+  var RTL = /^(ar|ur|fa|he|dv|ps|sd|ks|yi|ckb|ug)(-|$)/;
+  var lang = wantedLang();
+  if (lang && lang !== 'en' && window.fetch) {
+    boot.setAttribute('lang', lang);
+    if (RTL.test(lang)) boot.setAttribute('dir', 'rtl');
+    try {
+      window.fetch('/i18n/' + encodeURIComponent(TABLE[lang] || lang) + '.tsv')
+        .then(function (res) { return res.ok ? res.text() : ''; })
+        .then(function (text) {
+          if (/^\s*</.test(text)) return; // an HTML fallback page, not a pack
+          text.split('\n').forEach(function (row) {
+            var tab = row.indexOf('\t');
+            if (tab < 1 || row.charAt(0) === '#') return;
+            var value = row.slice(tab + 1).replace(/\r$/, '');
+            if (value.indexOf('@@EN@@ ') === 0) return; // untranslated stand-in
+            words[row.slice(0, tab)] = value.replace(/\\(n|t|\\)/g, function (_, c) {
+              return c === 'n' ? '\n' : c === 't' ? '\t' : '\\';
+            });
+          });
+          if (!finished) paintWords();
+        })
+        .catch(function () {});
+    } catch (e) {}
   }
 
   // 1. Count the wasm bytes as they arrive.
@@ -44,12 +118,13 @@
       var pending = nativeFetch.apply(this, arguments);
       if (!/\.wasm(\?|$)/.test(url)) return pending;
       pending.catch(function () {
-        fail('This page could not be loaded. Check the connection.');
+        fail(function () { return T("boot_load_failed", "This page could not be loaded. Check the connection."); });
       });
       return pending.then(function (res) {
         try {
           if (!res.ok) {
-            fail('This page could not be loaded (' + res.status + ').');
+            var code = res.status;
+            fail(function () { return T("boot_load_failed", "This page could not be loaded. Check the connection.") + ' (' + code + ')'; });
             return res;
           }
           if (!res.body) return res;
@@ -62,7 +137,7 @@
                   window.fetch = nativeFetch;
                   if (!finished && !failed) {
                     setProgress(DOWNLOAD_SHARE);
-                    say('Starting…');
+                    say(function () { return T("boot_starting", "Starting…"); });
                   }
                   return;
                 }
@@ -70,7 +145,8 @@
                 if (!finished && !failed) {
                   var part = Math.min(1, got / total);
                   setProgress(part * DOWNLOAD_SHARE);
-                  say('Loading ' + Math.round(part * 100) + '%');
+                  var pct = Math.round(part * 100);
+                  say(function () { return T("boot_loading", "Loading…") + ' ' + pct + '%'; });
                 }
                 controller.enqueue(step.value);
               });
@@ -88,16 +164,14 @@
   }
 
   // 2. A second line that changes, so a long wait is not a still picture.
-  var lines = (tag.getAttribute('data-lines') || '').split('|').filter(Boolean);
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lineAt = 0;
   var lineTimer = 0;
   if (lines.length > 1 && !still) {
     lineTimer = window.setInterval(function () {
       tag.classList.add('boot-tag--out');
       window.setTimeout(function () {
         lineAt = (lineAt + 1) % lines.length;
-        tag.textContent = lines[lineAt];
+        tag.textContent = line(lineAt);
         tag.classList.remove('boot-tag--out');
       }, 320);
     }, 2800);
@@ -128,13 +202,13 @@
   window.addEventListener('error', function (event) {
     var from = (event && event.filename) || '';
     if (from && from.split('#')[0].split('?')[0] === location.href.split('#')[0].split('?')[0]) {
-      fail('This page could not start.');
+      fail(function () { return T("boot_start_failed", "This page could not start."); });
     }
   });
   try {
     var probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
-      fail('This page needs WebGL, which this browser has switched off.');
+      fail(function () { return T("boot_no_webgl", "This page needs WebGL, which this browser has switched off."); });
     }
   } catch (e) {}
 

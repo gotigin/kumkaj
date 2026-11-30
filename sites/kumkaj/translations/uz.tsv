@@ -62,6 +62,7 @@ book_a_parcel_or_take	Posilka qabul qiling yoki buyurtma oling
 save_the_bill_or_docket	Hisob yoki yuk xatini saqlang
 day_book_totals	Kunlik daftar jamlari
 find_an_old_sale	Eski savdoni toping
+working	Ishlamoqda
 the_internet_is_on_and	Internet yoqilgan — kassa esa undan foydalanmayapti.
 things_that_leave_the_shop	Doʻkondan chiqadigan narsalarga, masalan, WhatsApp kvitansiyasiga, yetib borish uchun baribir internet kerak.
 n_05_price	05 · NARX
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KIM YARATADI
 made_under_gotigin	Gotigin ostida yaratilgan.
 trademark	SAVDO BELGISI
 memon_for_find_it_pronounced	Memon tilida «uni top» · talaffuzi go-tee-geen
+gotigin_slogan	Texnologiya kashfiyot bilan uchrashadigan joy.
 company	KOMPANIYA
+director	Direktor
 brand	BREND
 concrete_business_operating_system_apps	Aniq biznes operatsion tizimi ilovalari
 products	MAHSULOTLAR
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com uchun restoran buluti
 shop_kirano_blurb	kirano.shop uchun oziq-ovqat kassasi buluti
 shop_tabiyat_blurb	tabiyat.shop uchun dorixona kassasi buluti
 shop_open_shop	Doʻkonni ochish
+lang_search_placeholder	{n} til orasidan qidirish…
+lang_search_label	Tillarni qidirish
+lang_no_match	Mos natija yoʻq

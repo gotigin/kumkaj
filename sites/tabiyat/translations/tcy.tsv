@@ -6,7 +6,7 @@ free_on_android_windows_and	Android, Windows ಬೊಕ್ಕ Linux ಡ್ ಉಚ
 the_pharmacy_counter	ಫಾರ್ಮಸಿದ ಕೌಂಟರ್
 pharmacy_counter	ಫಾರ್ಮಸಿ ಕೌಂಟರ್
 tabiyat_the_pharmacy_counter	TABIYAT · ಫಾರ್ಮಸಿದ ಕೌಂಟರ್
-pharmacy_counter_offline_your_books	ಫಾರ್ಮಸಿ ಕೌಂಟರ್. ಆಫ್ಲೈನ್. ಇರೆನ ಲೆಕ್ಕ ಪುಸ್ತಕೊಲು.
+pharmacy_counter_offline_your_books	ಫಾರ್ಮಸಿ ಕೌಂಟರ್. ಆಫ್‌ಲೈನ್. ಇರೆನ ಲೆಕ್ಕ ಪುಸ್ತಕೊಲು.
 medicines_barcode_and_salt_search	ಮರ್ದ್‌ಲು, ಬಾರ್‌ಕೋಡ್ ಬೊಕ್ಕ ಸಾಲ್ಟ್‌ಡ್ ನಾಡುನವು, ಇರೆನ ಸ್ವಂತ ಲೆಕ್ಕೊಗು ಬ್ಯಾಚ್ ಬೊಕ್ಕ ಎಕ್ಸ್‌ಪೈರಿ — ಇರೆನ ಡಿವೈಸ್‌ಡ್. ಮಾಲಕೆರೆನ ಗುರುತುಲು ಮಾತ್ರ; ಡ್ರಗ್ಸ್ ಆ್ಯಕ್ಟ್ ಪಾಲನೆದ ಸುಳ್ಳು ಹೇಳಿಕೆ ಏಪಲಾ ಇಜ್ಜಿ.
 tap_the_bill_to_walk	ಕೌಂಟರ್‌ದ ಒಂಜಿ ಮಾರಾಟ ತೂಯೆರೆ ಬಿಲ್‌ಡ್ ಟ್ಯಾಪ್ ಮಲ್ಪುಲೆ
 cash_memo	ಕ್ಯಾಶ್ ಮೆಮೊ
@@ -93,7 +93,7 @@ chapter_barcode_salt	ಬಾರ್‌ಕೋಡ್ ಬೊಕ್ಕ ಸಾಲ್ಟ
 chapter_batch_expiry	ಬ್ಯಾಚ್ ಬೊಕ್ಕ ಎಕ್ಸ್‌ಪೈರಿ
 chapter_khata	ಖಾತೆ
 chapter_extra_till	ಜಾಸ್ತಿ ಬಿಲ್ಲಿಂಗ್ ಕೌಂಟರ್
-chapter_offline	ಆಫ್ಲೈನ್
+chapter_offline	ಆಫ್‌ಲೈನ್
 chapter_start	ಸುರು ಮಲ್ಪುಲೆ
 bill_selling	ಮಾರಾಟ ನಡತೊಂದುಂಡು
 bill_settle	ಪಾವತಿ
@@ -122,6 +122,7 @@ acct_mobile	ಮೊಬೈಲ್ ನಂಬರ್
 acct_send_sms	SMS ಕೋಡ್ ಕಡಪುಡ್ಲೆ
 acct_sms_code	SMS ಕೋಡ್
 acct_sms_expired	ಎಸ್ಸೆಮ್ಮೆಸ್ ಸೆಶನ್ ಮುಗಿತ್ ಪೋಯಿ — ಪೊಸ ಕೋಡ್ ಕೇಳ್ಲೆ.
+acct_auth_timeout	ಸೈನ್-ಇನ್ ಸೇವೆಲೆನ ಸಂಪರ್ಕ ತಿಕ್ಕಿಜಿ. ಇರೆನ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ, ಬುಕ್ಕ ಪುಟೊನು ಪೊಸ ಮಲ್ಪುಲೆ.
 acct_confirm_code	ಕೋಡ್ ಖಚಿತ ಮಲ್ಪುಲೆ
 acct_signed_in	ಸೈನ್ ಇನ್ ಆಂಡ್
 acct_signed_in_as	ಸೈನ್ ಇನ್ ಆಯಿನ ಖಾತೆ
@@ -131,7 +132,6 @@ acct_cloud_username	ಕ್ಲೌಡ್ ಯೂಸರ್‌ನೇಮ್
 acct_plan	ಪ್ಲಾನ್
 acct_resend_verify	ಪರಿಶೀಲನೆ ಇಮೇಲ್ ಕುಡ ಕಡಪುಡ್ಲೆ
 acct_sign_out	ಸೈನ್ ಔಟ್
-acct_cloud_sandbox	Kumkaj Cloud (ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್)
 acct_current_password	ಇತ್ತೆದ ಗುಪ್ತಪದ
 acct_email_for_password	ಗುಪ್ತಪದ ಸೈನ್-ಇನ್‌ಗ್ ಇಮೇಲ್
 acct_new_password	ಪೊಸ ಗುಪ್ತಪದ
@@ -150,7 +150,7 @@ shop_cart	ಕಾರ್ಟ್
 shop_cart_empty_hint	ಇರೆನ ಕಾರ್ಟ್ ಖಾಲಿ ಉಂಡು. Steady, Swift ಅತ್ತಂಡ Priority ಸೇರಾಲೆ.
 shop_checkout	ಚೆಕ್‌ಔಟ್
 shop_clear	ಮಾಜಾಲೆ
-shop_checkout_hint	ಚೆಕ್‌ಔಟ್ ಇರೆನ್ ಖಾತೆಡ್ ಸೈನ್ ಇನ್ ಮಲ್ಪಾಪುಂಡು, ಬುಕ್ಕ ಪಾವತಿ ಸುರು ಮಲ್ಪುಂಡು (ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಮಾಕ್, ಅತ್ತಂಡ ಕೀ ಸೆಟ್ ಆದಿತ್ತ್ಂಡ Paddle).
+shop_checkout_hint	ಚೆಕ್‌ಔಟ್ ಇರೆನ್ ಖಾತೆಡ್ ಸೈನ್ ಇನ್ ಮಲ್ಪಾಪುಂಡು, ಬುಕ್ಕ ಪಾವತಿ ಸುರು ಮಲ್ಪುಂಡು.
 acct_billing_hint	ವರ್ಷೊದ ಪ್ಲಾನ್‌ಲು — ಚೆಕ್‌ಔಟ್‌ಡ್ ಗೇಟ್‌ವೇ ತೆರಿಗೆ ಸೇರಾಪುಂಡು. ಲೋಕಲ್ ಬಳಕೆ ಏಪಲಾ ಉಚಿತ. ಕಸ್ಟಮ್ ಒಂಜಿ ಕೋಟೇಶನ್ (Steady ಡ್ದ್ ಕಮ್ಮಿ ಅತ್ತಂಡ Priority ಡ್ದ್ ಜಾಸ್ತಿ ಆವೊಲಿ).
 shop_cloud_plans	ಕ್ಲೌಡ್ ಪ್ಲಾನ್‌ಲು
 acct_federated	ಫೆಡರೇಟೆಡ್ ಸೈನ್-ಇನ್
@@ -178,7 +178,6 @@ acct_pw_hint_add	ಇಮೇಲ್‌ಡ್ಲಾ ಸೈನ್ ಇನ್ ಮಲ್
 acct_pw_change	ಗುಪ್ತಪದ ಬದಲ್ ಮಲ್ಪುಲೆ
 acct_pw_add	ಗುಪ್ತಪದ ಸೇರಾಲೆ
 acct_billing_off	ಕ್ಲೌಡ್ API ಡ್ ಬಿಲ್ಲಿಂಗ್ ಇಂಚಿಪ್ಪ ಸಕ್ರಿಯ ಆತಿಜಿ.
-acct_billing_no_provider	ಕ್ಲೌಡ್ API ಡ್ ಒವ್ವೇ ನಿಜವಾಯಿನ ಬಿಲ್ಲಿಂಗ್ ಪ್ರೊವೈಡರ್ ಸಕ್ರಿಯ ಇಜ್ಜಿ (ಮಾಕ್ ಲೋಕಲ್ ಮಾತ್ರ).
 price_quote	ಕೋಟೇಶನ್
 price_per_year	₹{amount}/ವರ್ಷ, ತೆರಿಗೆ ಬುಡ್ದು
 acct_pay_received	ಪಾವತಿ ತಿಕ್ಕ್ಂಡ್ — ಇರೆನ ಪ್ಲಾನ್ ಪೊಸ ಆವೊಂದುಂಡು…
@@ -226,3 +225,13 @@ plan_swift_blurb	ಲೈವ್ ಕ್ಲೌಡ್ · 25 GB · ನಡುತ ಬ್
 plan_priority_blurb	ಲೈವ್ ಕ್ಲೌಡ್ · 50 GB · ಮಾತೆರೆಡ್ದ್ ಜಾಸ್ತಿ ಪ್ರಮಾಣಿತ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್
 plan_custom_title	ಕಸ್ಟಮ್
 plan_custom_blurb	ಒಪ್ಪಿನ ಕೋಟಾ ಬೊಕ್ಕ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್. ಕೋಟೇಶನ್ Steady ಡ್ದ್ ಕಮ್ಮಿ ಅತ್ತಂಡ Priority ಡ್ದ್ ಜಾಸ್ತಿ ಆವೊಲಿ.
+boot_loading	ಲೋಡ್ ಆವೊಂದುಂಡು…
+boot_starting	ಸುರು ಆವೊಂದುಂಡು…
+boot_reload	ಕುಡ ಲೋಡ್ ಮಲ್ಪುಲೆ
+boot_slow	ಸಂಪರ್ಕ ನಿಧಾನ ಉಂಡಂಡ ಒಂತೆ ಜಾಸ್ತಿ ಸಮಯ ಬೋಡಾವೊಲಿ.
+boot_load_failed	ಈ ಪುಟೊನು ಲೋಡ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ. ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ.
+boot_start_failed	ಈ ಪುಟೊನು ಸುರು ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+boot_no_webgl	ಈ ಪುಟೊಗು WebGL ಬೋಡು, ಆಂಡ ಈ ಬ್ರೌಸರ್‌ಡ್ ಅವು ಆಫ್ ಉಂಡು.
+lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…
+lang_search_label	ಬಾಸೆಲೆನ್ ನಾಡ್ಲೆ
+lang_no_match	ಒವ್ವೇ ಬಾಸೆ ಸರಿ ಆಪುಜಿ

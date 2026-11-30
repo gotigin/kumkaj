@@ -62,6 +62,7 @@ book_a_parcel_or_take	मोनसे पार्सेल बुक खाल�
 save_the_bill_or_docket	बिल एबा डकेट थिना दोन
 day_book_totals	साननि बहीनि गासै
 find_an_old_sale	गोजाम फाननाय नागिर
+working	सलायगासिनो
 the_internet_is_on_and	इन्टारनेट अन दं — आरो काउन्टारआ बेखौ बाहाया।
 things_that_leave_the_shop	दोकाननिफ्राय ओंखारनाय मुवाफोरा, जेरै WhatsApp रसिद, सौहैनो दासिमबो इन्टारनेट नांगौ।
 n_05_price	05 · बेसेन
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · सोर बानायो
 made_under_gotigin	Gotigin नि सिङाव बानायनाय।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन रावआव “नागिर” · बुंनाय गो-टी-गिन
+gotigin_slogan	जायगायाव टेक्नोलजि आरो खोज फोनांजाब.
 company	कम्पानि
+director	निर्देशक
 brand	ब्रेन्ड
 concrete_business_operating_system_apps	थार खामानिनि बिजनेस अपारेटिं सिस्टेम एप्पफोर
 products	प्रडाक्टफोर
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com नि थाखाय रेस्टुरे�
 shop_kirano_blurb	kirano.shop नि थाखाय किराना काउन्टार क्लाउड
 shop_tabiyat_blurb	tabiyat.shop नि थाखाय फार्मेसि काउन्टार क्लाउड
 shop_open_shop	दोकान खेव
+lang_search_placeholder	{n} रावआव नागिर…
+lang_search_label	राव नागिर
+lang_no_match	जेबो मिलायाखै

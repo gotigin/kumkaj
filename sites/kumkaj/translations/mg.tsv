@@ -62,6 +62,7 @@ book_a_parcel_or_take	Soraty fonosana na raiso baiko
 save_the_bill_or_docket	Tehirizo ny faktiora na ny taratasy fandefasana
 day_book_totals	Fitambaran’ny bokin’ny andro
 find_an_old_sale	Tadiavo varotra taloha
+working	Miasa
 the_internet_is_on_and	Mandeha ny internet — ary tsy mampiasa azy ny kaontera.
 things_that_leave_the_shop	Ireo zavatra mivoaka ny fivarotana, toy ny rosia WhatsApp, dia mbola mila internet vao tonga.
 n_05_price	05 · VIDINY
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · IZA NO MANAO AZY
 made_under_gotigin	Natao teo ambany Gotigin.
 trademark	MARIKA VOASORATRA
 memon_for_find_it_pronounced	Amin’ny teny memon hoe «tadiavo» · tononina hoe go-tee-geen
+gotigin_slogan	Izay ihaonan'ny teknolojia sy ny fahitana.
 company	ORINASA
+director	Tale
 brand	MARIKA
 concrete_business_operating_system_apps	Fampiharana mivaingana ho rafitra fiasan’ny orinasa
 products	VOKATRA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Rahona ho an’ny trano fisakafoanana ao amin’ny khaynjo.co
 shop_kirano_blurb	Rahona ho an’ny kaonteran’ny fivarotana sakafo ao amin’ny kirano.shop
 shop_tabiyat_blurb	Rahona ho an’ny kaonteran’ny fivarotam-panafody ao amin’ny tabiyat.shop
 shop_open_shop	Sokafy ny fivarotana
+lang_search_placeholder	Karohy amin’ny fiteny {n}…
+lang_search_label	Karohy fiteny
+lang_no_match	Tsy misy mifanaraka

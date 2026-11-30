@@ -143,6 +143,7 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_send_sms", "Send SMS code"),
     ("acct_sms_code", "SMS code"),
     ("acct_sms_expired", "SMS session expired — request a new code."),
+    ("acct_auth_timeout", "Could not reach sign-in services. Check your connection and refresh."),
     ("acct_confirm_code", "Confirm code"),
     ("acct_signed_in", "Signed in"),
     ("acct_signed_in_as", "Signed in as"),
@@ -152,7 +153,6 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_plan", "Plan"),
     ("acct_resend_verify", "Resend verification email"),
     ("acct_sign_out", "Sign out"),
-    ("acct_cloud_sandbox", "Kumkaj Cloud (sandbox)"),
     ("acct_current_password", "Current password"),
     ("acct_email_for_password", "Email for password sign-in"),
     ("acct_new_password", "New password"),
@@ -171,7 +171,7 @@ pub const EN: &[(&str, &str)] = &[
     ("shop_cart_empty_hint", "Your cart is empty. Add Steady, Swift, or Priority."),
     ("shop_checkout", "Checkout"),
     ("shop_clear", "Clear"),
-    ("shop_checkout_hint", "Checkout signs you in on Account, then starts payment (sandbox mock or Paddle when keys are set)."),
+    ("shop_checkout_hint", "Checkout signs you in on Account, then starts payment."),
     ("acct_billing_hint", "Yearly plans — tax added at checkout by the gateway. Local use stays free forever. Custom is a quote (may be below Steady or above Priority)."),
     ("shop_cloud_plans", "Cloud plans"),
     ("acct_federated", "Federated sign-in"),
@@ -199,7 +199,6 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_pw_change", "Change password"),
     ("acct_pw_add", "Add password"),
     ("acct_billing_off", "Billing is not enabled on the cloud API yet."),
-    ("acct_billing_no_provider", "No real billing provider is enabled on the cloud API (mock-only is local)."),
     ("price_quote", "Quote"),
     ("price_per_year", "₹{amount}/yr ex-tax"),
     ("acct_pay_received", "Payment received — refreshing your plan…"),
@@ -247,6 +246,17 @@ pub const EN: &[(&str, &str)] = &[
     ("plan_priority_blurb", "Live cloud · 50 GB · highest standard bandwidth"),
     ("plan_custom_title", "Custom"),
     ("plan_custom_blurb", "Agreed quota & bandwidth. Quote may be below Steady or above Priority."),
+    // Start-up screen (shell/boot.{html,js}), shown before the page loads.
+    ("boot_loading", "Loading…"),
+    ("boot_starting", "Starting…"),
+    ("boot_reload", "Reload"),
+    ("boot_slow", "A slow connection can take a little longer."),
+    ("boot_load_failed", "This page could not be loaded. Check the connection."),
+    ("boot_start_failed", "This page could not start."),
+    ("boot_no_webgl", "This page needs WebGL, which this browser has switched off."),
+    ("lang_search_placeholder", "Search {n} languages…"),
+    ("lang_search_label", "Search languages"),
+    ("lang_no_match", "No match"),
 ];
 
 /// `ui.rs` text that is not site copy: template defaults the page replaces,
@@ -345,7 +355,12 @@ mod tests {
     /// HTML pages (`data-i18n`) and scripts (`T("key", "English")`).
     #[test]
     fn html_and_script_copy_match_en() {
-        checks::html_and_script_copy_match_en(DIR, &["static/account/index.html", "static/shop/index.html"], &["client/shop-app.js", "client/account-app.js"], &en);
+        checks::html_and_script_copy_match_en(
+            DIR,
+            &["static/account/index.html", "static/shop/index.html", "shell/boot.html"],
+            &["client/shop-app.js", "client/account-app.js", "shell/boot.js"],
+            &en,
+        );
         // shop-app.js builds these keys from the catalogue ids.
         for id in ["free", "steady", "swift", "priority", "custom"] {
             assert!(!en(&format!("plan_{id}_blurb")).is_empty(), "plan_{id}_blurb missing");

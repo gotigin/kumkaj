@@ -62,6 +62,7 @@ book_a_parcel_or_take	Diiwaangeli baakad ama qaado dalab
 save_the_bill_or_docket	Kaydi biilka ama warqadda dirista
 day_book_totals	Wadarta buugga maalinta
 find_an_old_sale	Hel iib hore
+working	Wuu shaqeynayaa
 the_internet_is_on_and	Internetku waa shidan yahay — miiska iibkuna ma isticmaalayo.
 things_that_leave_the_shop	Waxyaabaha dukaanka ka baxa, sida rasiid WhatsApp, weli waxay u baahan yihiin internet si ay u gaaraan.
 n_05_price	05 · QIIMAHA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · CIDDA SAMEYSA
 made_under_gotigin	Waxaa lagu sameeyay Gotigin hoostiisa.
 trademark	SUMADDA GANACSIGA
 memon_for_find_it_pronounced	Af-Memon ahaan waa “hel” · loogu dhawaaqo go-tee-geen
+gotigin_slogan	Meesha tignoolajiyadu ay la kulanto daahfurka.
 company	SHIRKADDA
+director	Agaasime
 brand	MAGACA GANACSIGA
 concrete_business_operating_system_apps	App-yada nidaamyada hawlgalka ganacsiga ee la taaban karo
 products	ALAABOOYINKA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Daruurta makhaayadda ee khaynjo.com
 shop_kirano_blurb	Daruurta miiska dukaanka raashinka ee kirano.shop
 shop_tabiyat_blurb	Daruurta miiska farmashiyaha ee tabiyat.shop
 shop_open_shop	Fur dukaanka
+lang_search_placeholder	Ka raadi {n} luqadood…
+lang_search_label	Raadi luqadaha
+lang_no_match	Ma jiro wax u dhigma

@@ -62,6 +62,7 @@ book_a_parcel_or_take	پارسل بک کریں یا آرڈر لیں
 save_the_bill_or_docket	بل یا ڈاکٹ محفوظ کریں
 day_book_totals	روز بک کا میزان
 find_an_old_sale	پرانی فروخت ڈھونڈیں
+working	کام کر رہا ہے
 the_internet_is_on_and	انٹرنیٹ چالو ہے — اور کاؤنٹر اسے استعمال نہیں کر رہا۔
 things_that_leave_the_shop	جو چیزیں دکان سے باہر جاتی ہیں، جیسے WhatsApp رسید، انہیں پہنچنے کے لیے اب بھی انٹرنیٹ چاہیے۔
 n_05_price	05 · قیمت
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · اسے کون بناتا ہے
 made_under_gotigin	Gotigin کے تحت بنا۔
 trademark	ٹریڈ مارک
 memon_for_find_it_pronounced	میمن زبان میں “اسے ڈھونڈو” · تلفظ گو-ٹی-گین
+gotigin_slogan	جہاں ٹیکنالوجی دریافت سے ملتی ہے۔
 company	کمپنی
+director	ڈائریکٹر
 brand	برانڈ
 concrete_business_operating_system_apps	ٹھوس بزنس آپریٹنگ سسٹم ایپس
 products	پروڈکٹس
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com کے لیے ریسٹورنٹ کلاؤڈ
 shop_kirano_blurb	kirano.shop کے لیے کریانہ کاؤنٹر کلاؤڈ
 shop_tabiyat_blurb	tabiyat.shop کے لیے فارمیسی کاؤنٹر کلاؤڈ
 shop_open_shop	شاپ کھولیں
+lang_search_placeholder	{n} زبانوں میں تلاش کریں…
+lang_search_label	زبانیں تلاش کریں
+lang_no_match	کوئی زبان نہیں ملی

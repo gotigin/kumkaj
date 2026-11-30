@@ -125,6 +125,7 @@ acct_mobile	موبائل نمبر
 acct_send_sms	SMS کوڈ سوزِو
 acct_sms_code	SMS کوڈ
 acct_sms_expired	ایس ایم ایس سیشن ٹھپ — نو کوڈ منگو۔
+acct_auth_timeout	سائن اِن خدمات سٟتؠ رابطہٕ ہیوٚک نہٕ سپدِتھ۔ پنُن انٹرنیٹ وُچھِو تہٕ صفحہٕ تازٕ کٔرِو۔
 acct_confirm_code	کوڈ تصدیق کٔرِو
 acct_signed_in	سائن اِن گوو
 acct_signed_in_as	سائن اِن بطور
@@ -134,7 +135,7 @@ acct_cloud_username	کلاؤڈ یوزر نیم
 acct_plan	پلان
 acct_resend_verify	تصدیقی ای میل دوبارٕ سوزِو
 acct_sign_out	سائن آؤٹ
-acct_cloud_sandbox	Kumkaj Cloud (سینڈ باکس)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	موجودٕ پاس ورڈ
 acct_email_for_password	پاس ورڈ سائن اِن خٲطرٕ ای میل
 acct_new_password	نوٚو پاس ورڈ
@@ -153,7 +154,7 @@ shop_cart	کارٹ
 shop_cart_empty_hint	تُہُند کارٹ چھُ خٲلی۔ Steady، Swift یا Priority شٲمِل کٔرِو۔
 shop_checkout	چیک آؤٹ
 shop_clear	صاف کٔرِو
-shop_checkout_hint	چیک آؤٹ چھُ تۄہہِ اکاؤنٹس منٛز سائن اِن کران، پتہٕ ادائیگی شروع کران (سینڈ باکس موک، یا کیز سیٹ آسنہٕ پیٹھ Paddle)۔
+shop_checkout_hint	چیک آؤٹ چھُ تۄہہِ اکاؤنٹس منٛز سائن اِن کران، پتہٕ ادائیگی شروع کران۔
 acct_billing_hint	سالانہ پلان — چیک آؤٹس پیٹھ چھُ گیٹ وے ٹیکس شٲمِل کران۔ مُقٲمی استعمال چھُ ہمیشہ مُفت روزان۔ کسٹم چھُ اکھ کوٹیشن (Steady کھوتہٕ کم یا Priority کھوتہٕ زیادٕ ہیٚکہِ آسِتھ)۔
 shop_cloud_plans	کلاؤڈ پلان
 acct_federated	فیڈریٹڈ سائن اِن
@@ -181,7 +182,6 @@ acct_pw_hint_add	اکھ پاس ورڈ شٲمِل کٔرِو تاکہ ای میل
 acct_pw_change	پاس ورڈ بدلٲوِو
 acct_pw_add	پاس ورڈ شٲمِل کٔرِو
 acct_billing_off	کلاؤڈ API پیٹھ چھُنہٕ بِلنگ وۄنہِ تام فعال۔
-acct_billing_no_provider	کلاؤڈ API پیٹھ چھُنہٕ کانٛہہ اصلی بِلنگ پرووائیڈر فعال (موک چھُ صِرف مُقٲمی)۔
 price_quote	کوٹیشن
 price_per_year	₹{amount}/سال، ٹیکس ورٲے
 acct_pay_received	ادائیگی مِلیہِ — تُہُند پلان چھُ تازٕ گژھان…
@@ -229,3 +229,7 @@ plan_swift_blurb	لائیو کلاؤڈ · 25 GB · درمیانہٕ بینڈ و�
 plan_priority_blurb	لائیو کلاؤڈ · 50 GB · سارِوٕے کھوتہٕ زیادٕ معیاری بینڈ وِڈتھ
 plan_custom_title	کسٹم
 plan_custom_blurb	طے شُدہ کوٹا تہٕ بینڈ وِڈتھ۔ کوٹیشن ہیٚکہِ Steady کھوتہٕ کم یا Priority کھوتہٕ زیادٕ آسِتھ۔
+boot_reload	دوبارٕ لوڈ کٔرِو
+lang_search_placeholder	{n} زبانن منٛز ژھارِو…
+lang_search_label	زبانہٕ ژھارِو
+lang_no_match	کانٛہہ زبان چھےنہٕ میلان

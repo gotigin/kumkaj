@@ -125,6 +125,7 @@ acct_mobile	Mobilnummer
 acct_send_sms	Send SMS-kode
 acct_sms_code	SMS-kode
 acct_sms_expired	SMS-økten har utløpt — be om en ny kode.
+acct_auth_timeout	Kunne ikke nå innloggingstjenestene. Sjekk tilkoblingen din og last inn siden på nytt.
 acct_confirm_code	Bekreft kode
 acct_signed_in	Logget inn
 acct_signed_in_as	Logget inn som
@@ -134,7 +135,7 @@ acct_cloud_username	Brukernavn i skyen
 acct_plan	Abonnement
 acct_resend_verify	Send bekreftelses-e-posten på nytt
 acct_sign_out	Logg ut
-acct_cloud_sandbox	Kumkaj Cloud (testmiljø)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Nåværende passord
 acct_email_for_password	E-post for innlogging med passord
 acct_new_password	Nytt passord
@@ -153,7 +154,7 @@ shop_cart	Handlekurv
 shop_cart_empty_hint	Handlekurven er tom. Legg til Steady, Swift eller Priority.
 shop_checkout	Til kassen
 shop_clear	Tøm
-shop_checkout_hint	Kassen logger deg først inn på kontoen og starter så betalingen (testsimulering eller Paddle når nøklene er satt).
+shop_checkout_hint	Kassen logger deg først inn på kontoen og starter så betalingen.
 acct_billing_hint	Årlige abonnementer — avgiften legges til av betalingstjenesten i kassen. Lokal bruk forblir gratis for alltid. Tilpasset er et tilbud (kan ligge under Steady eller over Priority).
 shop_cloud_plans	Skyabonnementer
 acct_federated	Føderert innlogging
@@ -181,7 +182,6 @@ acct_pw_hint_add	Legg til et passord så du også kan logge inn med e-post (nytt
 acct_pw_change	Bytt passord
 acct_pw_add	Legg til passord
 acct_billing_off	Fakturering er ikke slått på i sky-API-et ennå.
-acct_billing_no_provider	Ingen ekte betalingsleverandør er slått på i sky-API-et (bare lokal simulering).
 price_quote	Tilbud
 price_per_year	₹{amount}/år eks. avgift
 acct_pay_received	Betaling mottatt — abonnementet ditt oppdateres…
@@ -229,3 +229,7 @@ plan_swift_blurb	Live-sky · 25 GB · middels båndbredde
 plan_priority_blurb	Live-sky · 50 GB · høyeste standardbåndbredde
 plan_custom_title	Tilpasset
 plan_custom_blurb	Avtalt kvote og båndbredde. Tilbudet kan ligge under Steady eller over Priority.
+boot_reload	Last inn på nytt
+lang_search_placeholder	Søk blant {n} språk…
+lang_search_label	Søk etter språk
+lang_no_match	Ingen språk passer

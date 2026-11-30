@@ -125,6 +125,7 @@ acct_mobile	휴대폰 번호
 acct_send_sms	SMS 코드 보내기
 acct_sms_code	SMS 코드
 acct_sms_expired	SMS 세션이 만료되었습니다. 새 코드를 요청하세요.
+acct_auth_timeout	로그인 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 페이지를 새로 고치세요.
 acct_confirm_code	코드 확인
 acct_signed_in	로그인됨
 acct_signed_in_as	로그인 계정
@@ -134,7 +135,7 @@ acct_cloud_username	클라우드 사용자 이름
 acct_plan	요금제
 acct_resend_verify	인증 메일 다시 보내기
 acct_sign_out	로그아웃
-acct_cloud_sandbox	Kumkaj Cloud (샌드박스)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	현재 비밀번호
 acct_email_for_password	비밀번호 로그인용 이메일
 acct_new_password	새 비밀번호
@@ -153,7 +154,7 @@ shop_cart	장바구니
 shop_cart_empty_hint	장바구니가 비어 있습니다. Steady, Swift 또는 Priority를 추가하세요.
 shop_checkout	결제
 shop_clear	비우기
-shop_checkout_hint	결제를 누르면 먼저 계정에 로그인한 다음 결제를 시작합니다 (샌드박스 모의 결제, 또는 키가 설정되면 Paddle).
+shop_checkout_hint	결제를 누르면 먼저 계정에 로그인한 다음 결제를 시작합니다.
 acct_billing_hint	연간 요금제 — 세금은 결제 시 결제 대행사가 부과합니다. 로컬 사용은 평생 무료입니다. 맞춤형은 견적입니다 (Steady보다 낮을 수도, Priority보다 높을 수도 있습니다).
 shop_cloud_plans	클라우드 요금제
 acct_federated	통합 로그인
@@ -181,7 +182,6 @@ acct_pw_hint_add	비밀번호를 추가하면 이메일로도 로그인할 수 �
 acct_pw_change	비밀번호 변경
 acct_pw_add	비밀번호 추가
 acct_billing_off	클라우드 API에서 아직 결제가 활성화되지 않았습니다.
-acct_billing_no_provider	클라우드 API에 실제 결제 서비스가 활성화되어 있지 않습니다 (모의 결제는 로컬 전용).
 price_quote	견적
 price_per_year	₹{amount}/연 (세금 별도)
 acct_pay_received	결제가 확인되었습니다 — 요금제를 새로 고치는 중…
@@ -229,3 +229,7 @@ plan_swift_blurb	라이브 클라우드 · 25 GB · 중간 대역폭
 plan_priority_blurb	라이브 클라우드 · 50 GB · 최고 표준 대역폭
 plan_custom_title	맞춤형
 plan_custom_blurb	합의한 용량과 대역폭. 견적은 Steady보다 낮을 수도, Priority보다 높을 수도 있습니다.
+boot_reload	새로고침
+lang_search_placeholder	언어 {n}개 검색…
+lang_search_label	언어 검색
+lang_no_match	일치하는 항목 없음

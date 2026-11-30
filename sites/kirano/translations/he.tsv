@@ -125,6 +125,7 @@ acct_mobile	מספר נייד
 acct_send_sms	שליחת קוד SMS
 acct_sms_code	קוד SMS
 acct_sms_expired	פג תוקף ההפעלה של ה-SMS — בקשו קוד חדש.
+acct_auth_timeout	לא ניתן להתחבר לשירותי הכניסה. בדקו את החיבור לאינטרנט ורעננו את הדף.
 acct_confirm_code	אישור הקוד
 acct_signed_in	מחובר
 acct_signed_in_as	מחובר בתור
@@ -134,7 +135,7 @@ acct_cloud_username	שם משתמש בענן
 acct_plan	מסלול
 acct_resend_verify	שליחה חוזרת של אימייל אימות
 acct_sign_out	יציאה
-acct_cloud_sandbox	Kumkaj Cloud (סביבת ניסוי)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	סיסמה נוכחית
 acct_email_for_password	אימייל לכניסה עם סיסמה
 acct_new_password	סיסמה חדשה
@@ -153,7 +154,7 @@ shop_cart	עגלה
 shop_cart_empty_hint	העגלה שלכם ריקה. הוסיפו Steady, Swift או Priority.
 shop_checkout	לקופה
 shop_clear	ניקוי
-shop_checkout_hint	המעבר לקופה מכניס אתכם לחשבון ואז מתחיל את התשלום (הדמיה בסביבת ניסוי, או Paddle כשהמפתחות מוגדרים).
+shop_checkout_hint	המעבר לקופה מכניס אתכם לחשבון ואז מתחיל את התשלום.
 acct_billing_hint	מסלולים שנתיים — שער התשלום מוסיף את המס בקופה. שימוש מקומי נשאר חינם לתמיד. מותאם אישית הוא הצעת מחיר (ייתכן שמתחת ל-Steady או מעל Priority).
 shop_cloud_plans	מסלולי ענן
 acct_federated	כניסה מאוחדת
@@ -181,7 +182,6 @@ acct_pw_hint_add	הוסיפו סיסמה כדי שתוכלו להיכנס גם �
 acct_pw_change	שינוי סיסמה
 acct_pw_add	הוספת סיסמה
 acct_billing_off	החיוב עדיין לא הופעל ב-API של הענן.
-acct_billing_no_provider	לא הופעל ספק חיוב אמיתי ב-API של הענן (הדמיה קיימת רק מקומית).
 price_quote	הצעת מחיר
 price_per_year	₹{amount}/שנה לפני מס
 acct_pay_received	התשלום התקבל — המסלול שלכם מתעדכן…
@@ -229,3 +229,7 @@ plan_swift_blurb	ענן חי · 25 GB · רוחב פס בינוני
 plan_priority_blurb	ענן חי · 50 GB · רוחב הפס הסטנדרטי הגבוה ביותר
 plan_custom_title	מותאם אישית
 plan_custom_blurb	מכסה ורוחב פס מוסכמים. הצעת המחיר עשויה להיות מתחת ל-Steady או מעל Priority.
+boot_reload	טעינה מחדש
+lang_search_placeholder	חפשו בין {n} שפות…
+lang_search_label	חיפוש שפות
+lang_no_match	אין התאמה

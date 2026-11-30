@@ -37,9 +37,29 @@ const ACCOUNT_HREF =
 
 const CART_KEY = `kumkaj.cloud.cart.${PRODUCT}`;
 
+// The cart lives in localStorage. A browser that refuses site storage
+// (Safari private mode, "block all site data", some in-app webviews) throws
+// on access: the cart is then kept in memory for this page, so Add to cart,
+// Remove and Clear cart still work (a reload starts it empty).
+let memoryCart = null;
+let storageWarned = false;
+
+function storageRefused(err) {
+  if (storageWarned) return;
+  storageWarned = true;
+  console.warn("shop: site storage unavailable, the cart is kept for this page only:", err?.name || err);
+}
+
 function loadCart() {
+  if (memoryCart) return memoryCart.slice();
+  let raw = null;
   try {
-    const raw = localStorage.getItem(CART_KEY);
+    raw = localStorage.getItem(CART_KEY);
+  } catch (err) {
+    storageRefused(err);
+    return [];
+  }
+  try {
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch {
@@ -48,7 +68,13 @@ function loadCart() {
 }
 
 function saveCart(ids) {
-  localStorage.setItem(CART_KEY, JSON.stringify(ids));
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(ids));
+    memoryCart = null;
+  } catch (err) {
+    storageRefused(err);
+    memoryCart = ids.slice();
+  }
 }
 
 function showMsg(el, text, kind) {

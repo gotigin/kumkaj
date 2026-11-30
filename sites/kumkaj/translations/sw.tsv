@@ -62,6 +62,7 @@ book_a_parcel_or_take	Sajili kifurushi au pokea agizo
 save_the_bill_or_docket	Hifadhi bili au hati ya usafirishaji
 day_book_totals	Jumla za kitabu cha siku
 find_an_old_sale	Tafuta mauzo ya zamani
+working	Inafanya kazi
 the_internet_is_on_and	Intaneti imewashwa — na kaunta haiitumii.
 things_that_leave_the_shop	Vitu vinavyotoka dukani, kama risiti ya WhatsApp, bado vinahitaji intaneti kufika.
 n_05_price	05 · BEI
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · NANI ANAITENGENEZA
 made_under_gotigin	Imetengenezwa chini ya Gotigin.
 trademark	ALAMA YA BIASHARA
 memon_for_find_it_pronounced	Kwa Kimemon “litafute” · hutamkwa go-tee-geen
+gotigin_slogan	Pale teknolojia inapokutana na ugunduzi.
 company	KAMPUNI
+director	Mkurugenzi
 brand	CHAPA
 concrete_business_operating_system_apps	Programu halisi za mifumo ya uendeshaji wa biashara
 products	BIDHAA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Wingu la mgahawa kwa khaynjo.com
 shop_kirano_blurb	Wingu la kaunta ya duka la vyakula kwa kirano.shop
 shop_tabiyat_blurb	Wingu la kaunta ya duka la dawa kwa tabiyat.shop
 shop_open_shop	Fungua duka
+lang_search_placeholder	Tafuta kati ya lugha {n}…
+lang_search_label	Tafuta lugha
+lang_no_match	Hakuna kinacholingana

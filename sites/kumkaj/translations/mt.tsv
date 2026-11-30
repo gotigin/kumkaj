@@ -62,6 +62,7 @@ book_a_parcel_or_take	Irreġistra pakkett jew ħu ordni
 save_the_bill_or_docket	Issejvja l-kont jew in-nota tal-kunsinna
 day_book_totals	Totali tal-ktieb tal-ġurnata
 find_an_old_sale	Sib bejgħ antik
+working	Jaħdem
 the_internet_is_on_and	L-internet mixgħul — u l-kawnter mhux qed jużah.
 things_that_leave_the_shop	Affarijiet li joħorġu mill-ħanut, bħal riċevuta fuq WhatsApp, xorta jeħtieġu l-internet biex jaslu.
 n_05_price	05 · PREZZ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · MIN JAGĦMLU
 made_under_gotigin	Magħmul taħt Gotigin.
 trademark	MARKA REĠISTRATA
 memon_for_find_it_pronounced	Bil-Memon tfisser “sibha” · tinqara go-tee-geen
+gotigin_slogan	Fejn it-teknoloġija tiltaqa' mal-iskoperta.
 company	KUMPANIJA
+director	Direttur
 brand	MARKA
 concrete_business_operating_system_apps	Apps konkreti ta’ sistemi operattivi għan-negozju
 products	PRODOTTI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud tar-ristorant għal khaynjo.com
 shop_kirano_blurb	Cloud tal-kaxxa tal-merċa għal kirano.shop
 shop_tabiyat_blurb	Cloud tal-kawnter tal-ispiżerija għal tabiyat.shop
 shop_open_shop	Iftaħ il-ħanut
+lang_search_placeholder	Fittex fost {n}-il lingwa…
+lang_search_label	Fittex il-lingwi
+lang_no_match	Xejn ma jaqbel

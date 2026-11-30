@@ -175,6 +175,7 @@ acct_mobile	ମୋବାଇଲ ନମ୍ବର
 acct_send_sms	SMS କୋଡ ପଠାନ୍ତୁ
 acct_sms_code	SMS କୋଡ
 acct_sms_expired	SMS ସେସନ୍ ସମାପ୍ତ ହେଲା — ନୂଆ କୋଡ୍ ମାଗନ୍ତୁ।
+acct_auth_timeout	ସାଇନ-ଇନ ସେବା ସହିତ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୃଷ୍ଠାଟି ରିଫ୍ରେସ କରନ୍ତୁ।
 acct_confirm_code	କୋଡ ନିଶ୍ଚିତ କରନ୍ତୁ
 acct_signed_in	ସାଇନ ଇନ ହୋଇଛି
 acct_signed_in_as	ସାଇନ ଇନ ଥିବା ଆକାଉଣ୍ଟ
@@ -184,7 +185,6 @@ acct_cloud_username	କ୍ଲାଉଡ ୟୁଜରନେମ
 acct_plan	ପ୍ଲାନ
 acct_resend_verify	ଯାଞ୍ଚ ଇମେଲ ପୁଣି ପଠାନ୍ତୁ
 acct_sign_out	ସାଇନ ଆଉଟ
-acct_cloud_sandbox	Kumkaj Cloud (ସ୍ୟାଣ୍ଡବକ୍ସ)
 acct_current_password	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ
 acct_email_for_password	ପାସୱାର୍ଡ ସାଇନ-ଇନ ପାଇଁ ଇମେଲ
 acct_new_password	ନୂଆ ପାସୱାର୍ଡ
@@ -203,7 +203,7 @@ shop_cart	କାର୍ଟ
 shop_cart_empty_hint	ଆପଣଙ୍କ କାର୍ଟ ଖାଲି। Steady, Swift ବା Priority ଯୋଡ଼ନ୍ତୁ।
 shop_checkout	ଚେକଆଉଟ
 shop_clear	ସଫା କରନ୍ତୁ
-shop_checkout_hint	ଚେକଆଉଟ ଆପଣଙ୍କୁ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରାଏ, ତା’ପରେ ଦେୟ ଆରମ୍ଭ କରେ (ସ୍ୟାଣ୍ଡବକ୍ସ ମକ୍, କିମ୍ବା କି ସେଟ୍ ଥିଲେ Paddle)।
+shop_checkout_hint	ଚେକଆଉଟ ଆପଣଙ୍କୁ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରାଏ, ତା’ପରେ ଦେୟ ଆରମ୍ଭ କରେ।
 acct_billing_hint	ବାର୍ଷିକ ପ୍ଲାନ — ଚେକଆଉଟରେ ଗେଟୱେ ଟିକସ ଯୋଡ଼େ। ଲୋକାଲ ବ୍ୟବହାର ସବୁଦିନ ପାଇଁ ମାଗଣା। କଷ୍ଟମ ପାଇଁ କୋଟେସନ (Steady ଠାରୁ କମ୍ ବା Priority ଠାରୁ ଅଧିକ ହୋଇପାରେ)।
 shop_cloud_plans	କ୍ଲାଉଡ ପ୍ଲାନ
 acct_federated	ଫେଡେରେଟେଡ ସାଇନ-ଇନ
@@ -231,7 +231,6 @@ acct_pw_hint_add	ପାସୱାର୍ଡ ଯୋଡ଼ନ୍ତୁ, ଯେପର
 acct_pw_change	ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
 acct_pw_add	ପାସୱାର୍ଡ ଯୋଡ଼ନ୍ତୁ
 acct_billing_off	କ୍ଲାଉଡ API ରେ ବିଲିଂ ଏଯାଏଁ ଚାଲୁ ହୋଇନାହିଁ।
-acct_billing_no_provider	କ୍ଲାଉଡ API ରେ କୌଣସି ପ୍ରକୃତ ବିଲିଂ ପ୍ରଦାନକାରୀ ଚାଲୁ ନାହିଁ (କେବଳ ମକ୍, ତାହା ବି ଲୋକାଲ)।
 price_quote	କୋଟେସନ
 price_per_year	₹{amount}/ବର୍ଷ, ଟିକସ ବ୍ୟତୀତ
 acct_pay_received	ଦେୟ ମିଳିଲା — ଆପଣଙ୍କ ପ୍ଲାନ ନବୀକରଣ ହେଉଛି…
@@ -279,3 +278,6 @@ plan_swift_blurb	ଲାଇଭ କ୍ଲାଉଡ · 25 GB · ମଧ୍ୟମ ବ
 plan_priority_blurb	ଲାଇଭ କ୍ଲାଉଡ · 50 GB · ସର୍ବାଧିକ ମାନକ ବ୍ୟାଣ୍ଡୱିଡ୍ଥ
 plan_custom_title	କଷ୍ଟମ
 plan_custom_blurb	ସହମତ କୋଟା ଓ ବ୍ୟାଣ୍ଡୱିଡ୍ଥ। କୋଟେସନ Steady ଠାରୁ କମ୍ ବା Priority ଠାରୁ ଅଧିକ ହୋଇପାରେ।
+lang_search_placeholder	{n} ଭାଷାରେ ଖୋଜନ୍ତୁ…
+lang_search_label	ଭାଷା ଖୋଜନ୍ତୁ
+lang_no_match	କିଛି ମେଳ ଖାଉନାହିଁ

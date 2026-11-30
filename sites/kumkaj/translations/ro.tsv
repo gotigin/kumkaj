@@ -62,6 +62,7 @@ book_a_parcel_or_take	Înregistrează un colet sau preia o comandă
 save_the_bill_or_docket	Salvează nota sau fișa de expediere
 day_book_totals	Totalurile jurnalului zilei
 find_an_old_sale	Găsește o vânzare veche
+working	Funcționează
 the_internet_is_on_and	Internetul e pornit — iar tejgheaua nu-l folosește.
 things_that_leave_the_shop	Ce pleacă din magazin, cum ar fi o chitanță pe WhatsApp, are totuși nevoie de internet ca să ajungă.
 n_05_price	05 · PREȚ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · CINE O FACE
 made_under_gotigin	Realizat sub Gotigin.
 trademark	MARCĂ ÎNREGISTRATĂ
 memon_for_find_it_pronounced	În memoni înseamnă „găsește-l” · se pronunță go-tee-geen
+gotigin_slogan	Acolo unde tehnologia întâlnește descoperirea.
 company	COMPANIE
+director	Director
 brand	MARCĂ
 concrete_business_operating_system_apps	Aplicații concrete — sisteme de operare pentru afaceri
 products	PRODUSE
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud pentru restaurant, pe khaynjo.com
 shop_kirano_blurb	Cloud pentru magazinul alimentar, pe kirano.shop
 shop_tabiyat_blurb	Cloud pentru farmacie, pe tabiyat.shop
 shop_open_shop	Deschide magazinul
+lang_search_placeholder	Caută printre {n} limbi…
+lang_search_label	Căutare limbi
+lang_no_match	Nicio limbă nu se potrivește

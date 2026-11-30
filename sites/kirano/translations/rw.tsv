@@ -125,6 +125,7 @@ acct_mobile	Nimero ya telefone igendanwa
 acct_send_sms	Ohereza kode ya SMS
 acct_sms_code	Kode ya SMS
 acct_sms_expired	Igihe cya SMS cyarangiye — saba kode nshya.
+acct_auth_timeout	Ntibyashobotse kugera kuri serivisi zo kwinjira. Reba ko interineti yawe ikora, hanyuma uvugurure urupapuro.
 acct_confirm_code	Emeza kode
 acct_signed_in	Winjiye
 acct_signed_in_as	Winjiye nka
@@ -134,7 +135,7 @@ acct_cloud_username	Izina ukoresha ku gicu
 acct_plan	Ifatabuguzi
 acct_resend_verify	Ongera wohereze imeri yo kwemeza
 acct_sign_out	Sohoka
-acct_cloud_sandbox	Kumkaj Cloud (igerageza)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Ijambo ry’ibanga ririho
 acct_email_for_password	Imeri yo kwinjira ukoresheje ijambo ry’ibanga
 acct_new_password	Ijambo ry’ibanga rishya
@@ -153,7 +154,7 @@ shop_cart	Igitebo
 shop_cart_empty_hint	Igitebo cyawe kirimo ubusa. Ongeramo Steady, Swift cyangwa Priority.
 shop_checkout	Ishyura
 shop_clear	Siba
-shop_checkout_hint	Kwishyura bikwinjiza muri Konti, hanyuma bigatangira kwishyura (igerageza ryigana cyangwa Paddle iyo imfunguzo zashyizweho).
+shop_checkout_hint	Kwishyura bikwinjiza muri Konti, hanyuma bigatangira kwishyura.
 acct_billing_hint	Amafatabuguzi ya buri mwaka — irembo ryo kwishyura ryongeraho umusoro mu gihe cyo kwishyura. Gukoresha ku gikoresho cyawe biguma ku buntu iteka ryose. Iyihariye ni igereranyagiciro (ishobora kuba munsi ya Steady cyangwa hejuru ya Priority).
 shop_cloud_plans	Amafatabuguzi y’igicu
 acct_federated	Kwinjira ukoresheje indi konti
@@ -181,7 +182,6 @@ acct_pw_hint_add	Ongeraho ijambo ry’ibanga kugira ngo ushobore no kwinjira uko
 acct_pw_change	Hindura ijambo ry’ibanga
 acct_pw_add	Ongeraho ijambo ry’ibanga
 acct_billing_off	Kwishyura ntikurafungurwa kuri API y’igicu.
-acct_billing_no_provider	Nta utanga serivisi yo kwishyura nyayo wafunguwe kuri API y’igicu (igerageza ryigana riri ku gikoresho cyawe gusa).
 price_quote	Igereranyagiciro
 price_per_year	₹{amount}/umwaka hatarimo umusoro
 acct_pay_received	Ubwishyu bwakiriwe — ifatabuguzi ryawe ririmo kuvugururwa…
@@ -229,3 +229,7 @@ plan_swift_blurb	Igicu gikora · 25 GB · umuvuduko wo kohereza uringaniye
 plan_priority_blurb	Igicu gikora · 50 GB · umuvuduko wo kohereza wo hejuru cyane
 plan_custom_title	Iyihariye
 plan_custom_blurb	Ingano n’umuvuduko wo kohereza byumvikanyweho. Igereranyagiciro rishobora kuba munsi ya Steady cyangwa hejuru ya Priority.
+boot_reload	Vugurura
+lang_search_placeholder	Shakisha mu ndimi {n}…
+lang_search_label	Shakisha indimi
+lang_no_match	Nta bihuye

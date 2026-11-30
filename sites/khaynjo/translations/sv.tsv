@@ -175,6 +175,7 @@ acct_mobile	Mobilnummer
 acct_send_sms	Skicka SMS-kod
 acct_sms_code	SMS-kod
 acct_sms_expired	SMS-sessionen har gått ut — begär en ny kod.
+acct_auth_timeout	Det gick inte att nå inloggningstjänsterna. Kontrollera din anslutning och uppdatera sidan.
 acct_confirm_code	Bekräfta kod
 acct_signed_in	Inloggad
 acct_signed_in_as	Inloggad som
@@ -184,7 +185,6 @@ acct_cloud_username	Användarnamn i molnet
 acct_plan	Abonnemang
 acct_resend_verify	Skicka verifieringsmejlet igen
 acct_sign_out	Logga ut
-acct_cloud_sandbox	Kumkaj Cloud (testmiljö)
 acct_current_password	Nuvarande lösenord
 acct_email_for_password	E-post för inloggning med lösenord
 acct_new_password	Nytt lösenord
@@ -203,7 +203,7 @@ shop_cart	Varukorg
 shop_cart_empty_hint	Din varukorg är tom. Lägg till Steady, Swift eller Priority.
 shop_checkout	Till kassan
 shop_clear	Töm
-shop_checkout_hint	Kassan loggar först in dig på kontot och startar sedan betalningen (testsimulering eller Paddle när nycklarna är inställda).
+shop_checkout_hint	Kassan loggar först in dig på kontot och startar sedan betalningen.
 acct_billing_hint	Årliga abonnemang — skatten läggs till av betaltjänsten i kassan. Lokal användning förblir gratis för alltid. Anpassat är en offert (kan ligga under Steady eller över Priority).
 shop_cloud_plans	Molnabonnemang
 acct_federated	Federerad inloggning
@@ -231,7 +231,6 @@ acct_pw_hint_add	Lägg till ett lösenord så att du även kan logga in med e-po
 acct_pw_change	Byt lösenord
 acct_pw_add	Lägg till lösenord
 acct_billing_off	Fakturering är inte aktiverad i moln-API:et än.
-acct_billing_no_provider	Ingen riktig betalningsleverantör är aktiverad i moln-API:et (endast lokal simulering).
 price_quote	Offert
 price_per_year	₹{amount}/år exkl. skatt
 acct_pay_received	Betalningen mottagen — ditt abonnemang uppdateras…
@@ -279,3 +278,6 @@ plan_swift_blurb	Live-moln · 25 GB · medelhög bandbredd
 plan_priority_blurb	Live-moln · 50 GB · högsta standardbandbredd
 plan_custom_title	Anpassat
 plan_custom_blurb	Avtalad kvot och bandbredd. Offerten kan ligga under Steady eller över Priority.
+lang_search_placeholder	Sök bland {n} språk…
+lang_search_label	Sök språk
+lang_no_match	Inget språk matchar

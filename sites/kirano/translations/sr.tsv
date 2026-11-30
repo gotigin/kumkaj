@@ -125,6 +125,7 @@ acct_mobile	Број мобилног
 acct_send_sms	Пошаљи SMS код
 acct_sms_code	SMS код
 acct_sms_expired	SMS сесија је истекла — затражите нови код.
+acct_auth_timeout	Није могуће повезати се са услугама за пријаву. Проверите везу и освежите страницу.
 acct_confirm_code	Потврди код
 acct_signed_in	Пријављени сте
 acct_signed_in_as	Пријављени налог
@@ -134,7 +135,7 @@ acct_cloud_username	Корисничко име у облаку
 acct_plan	Пакет
 acct_resend_verify	Поново пошаљи е-поруку за потврду
 acct_sign_out	Одјави се
-acct_cloud_sandbox	Kumkaj Cloud (тестно окружење)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Тренутна лозинка
 acct_email_for_password	Е-пошта за пријаву лозинком
 acct_new_password	Нова лозинка
@@ -153,7 +154,7 @@ shop_cart	Корпа
 shop_cart_empty_hint	Корпа је празна. Додајте Steady, Swift или Priority.
 shop_checkout	На касу
 shop_clear	Испразни
-shop_checkout_hint	Каса вас прво пријави на налог, а затим покреће плаћање (тестна симулација или Paddle кад су кључеви подешени).
+shop_checkout_hint	Каса вас прво пријави на налог, а затим покреће плаћање.
 acct_billing_hint	Годишњи пакети — порез додаје платни пролаз при плаћању. Локална употреба остаје заувек бесплатна. По мери је понуда (може бити испод Steady-ја или изнад Priority-ја).
 shop_cloud_plans	Пакети у облаку
 acct_federated	Федерисана пријава
@@ -181,7 +182,6 @@ acct_pw_hint_add	Додајте лозинку да бисте могли да �
 acct_pw_change	Промени лозинку
 acct_pw_add	Додај лозинку
 acct_billing_off	Наплата још није укључена у API-ју облака.
-acct_billing_no_provider	У API-ју облака није укључен ниједан стварни пружалац плаћања (симулација је само локална).
 price_quote	Понуда
 price_per_year	₹{amount}/год. без пореза
 acct_pay_received	Плаћање примљено — освежавамо ваш пакет…
@@ -229,3 +229,7 @@ plan_swift_blurb	Активни облак · 25 GB · средња пропус
 plan_priority_blurb	Активни облак · 50 GB · највиша стандардна пропусност
 plan_custom_title	По мери
 plan_custom_blurb	Договорена квота и пропусност. Понуда може бити испод Steady-ја или изнад Priority-ја.
+boot_reload	Поново учитај
+lang_search_placeholder	Претражите {n} језика…
+lang_search_label	Претрага језика
+lang_no_match	Нема подударања

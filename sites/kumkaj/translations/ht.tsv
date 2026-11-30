@@ -62,6 +62,7 @@ book_a_parcel_or_take	Anrejistre yon pasèl oswa pran yon kòmand
 save_the_bill_or_docket	Anrejistre kont lan oswa fich ekspedisyon an
 day_book_totals	Total liv jounen an
 find_an_old_sale	Jwenn yon ansyen vant
+working	Ap mache
 the_internet_is_on_and	Entènèt la limen — epi kontwa a pa sèvi avè l.
 things_that_leave_the_shop	Bagay ki soti nan boutik la, tankou yon resi sou WhatsApp, toujou bezwen entènèt pou yo rive.
 n_05_price	05 · PRI
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KIYÈS KI FÈ L
 made_under_gotigin	Fèt anba Gotigin.
 trademark	MAK DEPOZE
 memon_for_find_it_pronounced	An memon sa vle di «jwenn li» · yo pwononse l go-tee-geen
+gotigin_slogan	Kote teknoloji rankontre dekouvèt.
 company	KONPAYI
+director	Direktè
 brand	MAK
 concrete_business_operating_system_apps	Aplikasyon konkrè sistèm operasyon pou biznis
 products	PWODWI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Nyaj restoran pou khaynjo.com
 shop_kirano_blurb	Nyaj kontwa boutik manje pou kirano.shop
 shop_tabiyat_blurb	Nyaj kontwa famasi pou tabiyat.shop
 shop_open_shop	Louvri magazen
+lang_search_placeholder	Chèche nan {n} lang…
+lang_search_label	Chèche lang
+lang_no_match	Pa gen anyen ki koresponn

@@ -175,6 +175,7 @@ acct_mobile	Číslo mobilu
 acct_send_sms	Poslať kód SMS
 acct_sms_code	Kód z SMS
 acct_sms_expired	Relácia SMS vypršala — vyžiadajte si nový kód.
+acct_auth_timeout	Nepodarilo sa spojiť so službami prihlásenia. Skontrolujte pripojenie a obnovte stránku.
 acct_confirm_code	Potvrdiť kód
 acct_signed_in	Prihlásené
 acct_signed_in_as	Prihlásený účet
@@ -184,7 +185,6 @@ acct_cloud_username	Používateľské meno v cloude
 acct_plan	Tarifa
 acct_resend_verify	Znova poslať overovací e-mail
 acct_sign_out	Odhlásiť sa
-acct_cloud_sandbox	Kumkaj Cloud (testovacie prostredie)
 acct_current_password	Súčasné heslo
 acct_email_for_password	E-mail na prihlásenie heslom
 acct_new_password	Nové heslo
@@ -203,7 +203,7 @@ shop_cart	Košík
 shop_cart_empty_hint	Košík je prázdny. Pridajte Steady, Swift alebo Priority.
 shop_checkout	K pokladni
 shop_clear	Vyprázdniť
-shop_checkout_hint	Pokladňa vás najprv prihlási do účtu a potom spustí platbu (testovacia simulácia, alebo Paddle, keď sú nastavené kľúče).
+shop_checkout_hint	Pokladňa vás najprv prihlási do účtu a potom spustí platbu.
 acct_billing_hint	Ročné tarify — daň pripočíta platobná brána pri platbe. Miestne používanie zostáva navždy zadarmo. Na mieru je ponuka (môže byť pod Steady aj nad Priority).
 shop_cloud_plans	Cloudové tarify
 acct_federated	Federované prihlásenie
@@ -231,7 +231,6 @@ acct_pw_hint_add	Pridajte heslo, aby ste sa mohli prihlasovať aj e-mailom (hod�
 acct_pw_change	Zmeniť heslo
 acct_pw_add	Pridať heslo
 acct_billing_off	Účtovanie v cloudovom API zatiaľ nie je zapnuté.
-acct_billing_no_provider	V cloudovom API nie je zapnutý žiadny skutočný poskytovateľ platieb (simulácia len lokálne).
 price_quote	Ponuka
 price_per_year	₹{amount}/rok bez dane
 acct_pay_received	Platba prijatá — obnovujeme vašu tarifu…
@@ -279,3 +278,6 @@ plan_swift_blurb	Živý cloud · 25 GB · stredná priepustnosť
 plan_priority_blurb	Živý cloud · 50 GB · najvyššia štandardná priepustnosť
 plan_custom_title	Na mieru
 plan_custom_blurb	Dohodnutá kvóta a priepustnosť. Ponuka môže byť pod Steady aj nad Priority.
+lang_search_placeholder	Hľadajte medzi {n} jazykmi…
+lang_search_label	Hľadanie jazykov
+lang_no_match	Nezodpovedá žiadny jazyk

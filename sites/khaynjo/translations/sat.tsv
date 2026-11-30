@@ -175,6 +175,7 @@ acct_mobile	ᱢᱚᱵᱟᱭᱤᱞ ᱱᱚᱢᱵᱚᱨ
 acct_send_sms	SMS ᱠᱳᱰ ᱠᱩᱞ ᱢᱮ
 acct_sms_code	SMS ᱠᱳᱰ
 acct_sms_expired	ᱮᱥᱮᱢᱮᱥ ᱥᱮᱥᱚᱱ ᱥᱮᱛᱮ ᱦᱩᱭ ᱮᱱᱟ — ᱱᱟᱣᱟ ᱠᱳᱰ ᱠᱷᱚᱡᱟᱢ ᱢᱮ᱾
+acct_auth_timeout	ᱥᱟᱭᱤᱱ ᱤᱱ ᱥᱮᱣᱟ ᱠᱚ ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱡᱚᱲᱟᱣ ᱧᱮᱞ ᱠᱟᱛᱮ ᱥᱟᱦᱴᱟ ᱫᱚᱦᱲᱟ ᱡᱷᱤᱡᱽ ᱢᱮ᱾
 acct_confirm_code	ᱠᱳᱰ ᱯᱚᱠᱟ ᱢᱮ
 acct_signed_in	ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱱᱟ
 acct_signed_in_as	ᱱᱚᱣᱟ ᱞᱮᱠᱟ ᱥᱟᱭᱤᱱ ᱤᱱ
@@ -184,7 +185,6 @@ acct_cloud_username	ᱠᱞᱟᱣᱩᱰ ᱭᱩᱡᱟᱨᱱᱮᱢ
 acct_plan	ᱯᱞᱟᱱ
 acct_resend_verify	ᱥᱟᱹᱵᱤᱛ ᱤᱢᱮᱞ ᱫᱚᱦᱲᱟ ᱠᱩᱞ ᱢᱮ
 acct_sign_out	ᱥᱟᱭᱤᱱ ᱟᱣᱴ
-acct_cloud_sandbox	Kumkaj Cloud (ᱥᱮᱱᱰᱵᱚᱠᱥ)
 acct_current_password	ᱱᱤᱛᱚᱜᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ
 acct_email_for_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱥᱟᱭᱤᱱ ᱤᱱ ᱞᱟᱹᱜᱤᱫ ᱤᱢᱮᱞ
 acct_new_password	ᱱᱟᱶᱟ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ
@@ -203,7 +203,7 @@ shop_cart	ᱠᱟᱨᱴ
 shop_cart_empty_hint	ᱟᱢᱟᱜ ᱠᱟᱨᱴ ᱠᱷᱟᱹᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ Steady, Swift ᱥᱮ Priority ᱥᱮᱞᱮᱫ ᱢᱮ᱾
 shop_checkout	ᱪᱮᱠᱟᱣᱴ
 shop_clear	ᱥᱟᱯᱷᱟ ᱢᱮ
-shop_checkout_hint	ᱪᱮᱠᱟᱣᱴ ᱟᱢ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱫᱟᱢᱟ, ᱛᱟᱭᱚᱢ ᱛᱮ ᱴᱟᱠᱟ ᱮᱢ ᱮᱦᱚᱵᱟ (ᱥᱮᱱᱰᱵᱚᱠᱥ ᱢᱚᱠ, ᱥᱮ ᱠᱤ ᱥᱮᱴ ᱛᱟᱦᱮᱸ ᱠᱷᱟᱱ Paddle)᱾
+shop_checkout_hint	ᱪᱮᱠᱟᱣᱴ ᱟᱢ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱫᱟᱢᱟ, ᱛᱟᱭᱚᱢ ᱛᱮ ᱴᱟᱠᱟ ᱮᱢ ᱮᱦᱚᱵᱟ᱾
 acct_billing_hint	ᱥᱮᱨᱢᱟ ᱥᱮᱨᱢᱟ ᱯᱞᱟᱱ — ᱪᱮᱠᱟᱣᱴ ᱨᱮ ᱜᱮᱴᱣᱮ ᱴᱮᱠᱥ ᱥᱮᱞᱮᱫᱟ᱾ ᱞᱚᱠᱟᱞ ᱵᱮᱵᱷᱟᱨ ᱡᱚᱛᱚ ᱚᱠᱛᱚ ᱜᱚᱱᱚᱝ ᱵᱮᱜᱚᱨ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱠᱟᱥᱴᱚᱢ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱠᱳᱴᱮᱥᱚᱱ (Steady ᱠᱷᱚᱱ ᱠᱚᱢ ᱥᱮ Priority ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ)᱾
 shop_cloud_plans	ᱠᱞᱟᱣᱩᱰ ᱯᱞᱟᱱ ᱠᱚ
 acct_federated	ᱯᱷᱮᱰᱟᱨᱮᱴᱮᱰ ᱥᱟᱭᱤᱱ ᱤᱱ
@@ -231,7 +231,6 @@ acct_pw_hint_add	ᱤᱢᱮᱞ ᱛᱮ ᱦᱚᱸ ᱥᱟᱭᱤᱱ ᱤᱱ ᱫᱟᱲ�
 acct_pw_change	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱢᱮ
 acct_pw_add	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱥᱮᱞᱮᱫ ᱢᱮ
 acct_billing_off	ᱠᱞᱟᱣᱩᱰ API ᱨᱮ ᱵᱤᱞᱤᱝ ᱱᱤᱛᱚᱜ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱮᱦᱚᱵ ᱟᱠᱟᱱᱟ᱾
-acct_billing_no_provider	ᱠᱞᱟᱣᱩᱰ API ᱨᱮ ᱡᱟᱦᱟᱱ ᱥᱟᱹᱨᱤ ᱵᱤᱞᱤᱝ ᱯᱨᱚᱵᱷᱟᱭᱤᱰᱟᱨ ᱵᱟᱝ ᱮᱦᱚᱵ ᱟᱠᱟᱱᱟ (ᱢᱚᱠ ᱫᱚ ᱞᱚᱠᱟᱞ ᱜᱮ)᱾
 price_quote	ᱠᱳᱴᱮᱥᱚᱱ
 price_per_year	₹{amount}/ᱥᱮᱨᱢᱟ, ᱴᱮᱠᱥ ᱵᱮᱜᱚᱨ
 acct_pay_received	ᱴᱟᱠᱟ ᱧᱟᱢ ᱮᱱᱟ — ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱱᱟᱶᱟ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…
@@ -279,3 +278,6 @@ plan_swift_blurb	ᱞᱟᱭᱤᱵᱷ ᱠᱞᱟᱣᱩᱰ · 25 GB · ᱛᱟᱞᱟ 
 plan_priority_blurb	ᱞᱟᱭᱤᱵᱷ ᱠᱞᱟᱣᱩᱰ · 50 GB · ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱥᱴᱮᱱᱰᱟᱨᱰ ᱵᱮᱱᱰᱣᱤᱰᱛᱷ
 plan_custom_title	ᱠᱟᱥᱴᱚᱢ
 plan_custom_blurb	ᱢᱟᱱᱟᱣ ᱟᱠᱟᱱ ᱠᱳᱴᱟ ᱟᱨ ᱵᱮᱱᱰᱣᱤᱰᱛᱷ᱾ ᱠᱳᱴᱮᱥᱚᱱ Steady ᱠᱷᱚᱱ ᱠᱚᱢ ᱥᱮ Priority ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+lang_search_placeholder	{n} ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ…
+lang_search_label	ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ
+lang_no_match	ᱡᱟᱦᱟᱱ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣᱮᱱᱟ

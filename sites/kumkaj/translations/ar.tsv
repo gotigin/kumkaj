@@ -62,6 +62,7 @@ book_a_parcel_or_take	احجز طردًا أو خذ طلبًا
 save_the_bill_or_docket	احفظ الفاتورة أو البوليصة
 day_book_totals	مجاميع دفتر اليوم
 find_an_old_sale	ابحث عن عملية بيع قديمة
+working	يعمل
 the_internet_is_on_and	الإنترنت يعمل — والكاونتر لا يستخدمه.
 things_that_leave_the_shop	ما يخرج من المتجر، مثل إيصال WhatsApp، ما زال يحتاج إلى الإنترنت ليصل.
 n_05_price	05 · السعر
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · من يصنعه
 made_under_gotigin	صُنع تحت مظلة Gotigin.
 trademark	العلامة التجارية
 memon_for_find_it_pronounced	بلغة Memon تعني «اعثر عليه» · تُنطق go-tee-geen
+gotigin_slogan	حيث تلتقي التقنية بالاكتشاف.
 company	الشركة
+director	مدير
 brand	العلامة
 concrete_business_operating_system_apps	تطبيقات أنظمة تشغيل عملية للأعمال
 products	المنتجات
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	سحابة المطعم لموقع khaynjo.com
 shop_kirano_blurb	سحابة كاونتر البقالة لموقع kirano.shop
 shop_tabiyat_blurb	سحابة كاونتر الصيدلية لموقع tabiyat.shop
 shop_open_shop	افتح المتجر
+lang_search_placeholder	ابحث في {n} لغة…
+lang_search_label	البحث في اللغات
+lang_no_match	لا يوجد تطابق

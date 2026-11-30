@@ -125,6 +125,7 @@ acct_mobile	ເບີ​ມື​ຖື
 acct_send_sms	ສົ່ງ​ລະຫັດ SMS
 acct_sms_code	ລະຫັດ SMS
 acct_sms_expired	ເຊດ​ຊັນ SMS ໝົດ​ອາຍຸ​ແລ້ວ — ຂໍ​ລະຫັດ​ໃໝ່.
+acct_auth_timeout	ບໍ່​ສາມາດ​ເຊື່ອມ​ຕໍ່​ກັບ​ບໍລິການ​ເຂົ້າສູ່​ລະບົບ​ໄດ້ ກະລຸນາ​ກວດສອບ​ການເຊື່ອມ​ຕໍ່​ອິນ​ເຕີ​ເນັດ ແລ້ວ​ໂຫຼດໜ້າ​ນີ້​ໃໝ່
 acct_confirm_code	ຢືນຢັນ​ລະຫັດ
 acct_signed_in	ເຂົ້າສູ່​ລະບົບ​ແລ້ວ
 acct_signed_in_as	ເຂົ້າສູ່​ລະບົບ​ໃນນາມ
@@ -134,7 +135,7 @@ acct_cloud_username	ຊື່​ຜູ້​ໃຊ້ຄລາວ
 acct_plan	ແພັກ​ເກດ
 acct_resend_verify	ສົ່ງ​ອີ​ເມວ​ຢືນຢັນ​ອີກ​ຄັ້ງ
 acct_sign_out	ອອກຈາກ​ລະບົບ
-acct_cloud_sandbox	Kumkaj Cloud (ສະພາບ​ແວດລ້ອມ​ທົດສອບ)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ລະຫັດ​ຜ່ານ​ປັດຈຸບັນ
 acct_email_for_password	ອີ​ເມວ​ສຳລັບ​ເຂົ້າສູ່​ລະບົບ​ດ້ວຍ​ລະຫັດ​ຜ່ານ
 acct_new_password	ລະຫັດ​ຜ່ານ​ໃໝ່
@@ -153,7 +154,7 @@ shop_cart	ກະຕ່າ
 shop_cart_empty_hint	ກະຕ່າ​ຂອງ​ທ່ານ​ຫວ່າງ​ຢູ່ ເພີ່ມ Steady, Swift ຫຼື Priority
 shop_checkout	ຊຳລະ​ເງິນ
 shop_clear	ລ້າງ
-shop_checkout_hint	ການ​ຊຳລະ​ເງິນ​ຈະ​ພາ​ທ່ານ​ເຂົ້າສູ່​ລະບົບ​ໃນ​ໜ້າ​ບັນຊີ​ກ່ອນ ແລ້ວ​ຈຶ່ງ​ເລີ່ມ​ຈ່າຍເງິນ (ຈຳລອງ​ໃນ​ສະພາບ​ແວດລ້ອມ​ທົດສອບ ຫຼື Paddle ເມື່ອ​ຕັ້ງ​ຄ່າ​ຄີ​ແລ້ວ)
+shop_checkout_hint	ການ​ຊຳລະ​ເງິນ​ຈະ​ພາ​ທ່ານ​ເຂົ້າສູ່​ລະບົບ​ໃນ​ໜ້າ​ບັນຊີ​ກ່ອນ ແລ້ວ​ຈຶ່ງ​ເລີ່ມ​ຈ່າຍເງິນ
 acct_billing_hint	ແພັກ​ເກດ​ລາຍ​ປີ — ລະບົບ​ຊຳລະ​ເງິນ​ຈະ​ຄິດ​ພາສີ​ຕອນ​ຈ່າຍເງິນ ການ​ໃຊ້ງານ​ເທິງ​ເຄື່ອງ​ຟຣີ​ຕະຫຼອດໄປ ແບບ​ກຳນົດ​ເອງ​ຕ້ອງ​ຂໍ​ໃບສະເໜີ​ລາຄາ (ອາດ​ຕ່ຳ​ກວ່າ Steady ຫຼື ສູງ​ກວ່າ Priority)
 shop_cloud_plans	ແພັກ​ເກດຄລາວ
 acct_federated	ການເຂົ້າ​ສູ່​ລະບົບ​ຜ່ານ​ຜູ້​ໃຫ້​ບໍລິການ​ພາຍນອກ
@@ -181,7 +182,6 @@ acct_pw_hint_add	ເພີ່ມ​ລະຫັດ​ຜ່ານ​ເພື່
 acct_pw_change	ປ່ຽນ​ລະຫັດ​ຜ່ານ
 acct_pw_add	ເພີ່ມ​ລະຫັດ​ຜ່ານ
 acct_billing_off	ຍັງ​ບໍ່ໄດ້​ເປີດ​ການເກັບ​ເງິນ​ເທິງ API ຄລາວ
-acct_billing_no_provider	ຍັງ​ບໍ່ມີ​ຜູ້​ໃຫ້​ບໍລິການ​ເກັບ​ເງິນ​ແທ້​ເປີດ​ໃຊ້​ເທິງ API ຄລາວ (ມີ​ແຕ່​ລະບົບ​ຈຳລອງ​ເທິງ​ເຄື່ອງ)
 price_quote	ໃບສະເໜີ​ລາຄາ
 price_per_year	₹{amount}/ປີ ບໍ່​ລວມ​ພາສີ
 acct_pay_received	ໄດ້ຮັບ​ເງິນ​ແລ້ວ — ກຳລັງ​ອັບ​ເດດ​ແພັກ​ເກດ​ຂອງ​ທ່ານ…
@@ -229,3 +229,7 @@ plan_swift_blurb	ຄລາວ​ແບບ​ສົດ · 25 GB · ແບນ​�
 plan_priority_blurb	ຄລາວ​ແບບ​ສົດ · 50 GB · ແບນ​ວິດ​ມາດຕະຖານ​ສູງສຸດ
 plan_custom_title	ກຳນົດ​ເອງ
 plan_custom_blurb	ໂຄ​ຕາ ແລະ ແບນ​ວິດ​ຕາມ​ທີ່​ຕົກລົງ​ກັນ ໃບສະເໜີ​ລາຄາ​ອາດ​ຕ່ຳ​ກວ່າ Steady ຫຼື ສູງ​ກວ່າ Priority
+boot_reload	ໂຫຼດຄືນ​ໃໝ່
+lang_search_placeholder	ຄົ້ນຫາ​ຈາກ {n} ພາສາ…
+lang_search_label	ຄົ້ນຫາ​ພາສາ
+lang_no_match	ບໍ່ມີ​ພາສາ​ທີ່​ກົງກັນ

@@ -105,8 +105,8 @@ Loads [`apps/moklanjo/env/development.env`](../apps/moklanjo/env/development.env
 - Makepad **2 / `main` only** — never Makepad 1 docs/examples/APIs
 - Local Makepad 2 tree: `vendor/makepad`
   - First time / after clean: `./scripts/setup-makepad.sh`
-  - Path-dep from each app (`apps/moklanjo`, `apps/khaynjo`). The script rebuilds the tree from the pinned upstream commit (`MAKEPAD_REV`) and applies every patch in `patches/makepad/` in the order its `PATCHES` list gives; any patch that fails stops the script
-  - After patches, `scripts/fix-makepad-rust-deprecations.sh` migrates deprecated `std::u64::MAX` / `core::usize::MAX` / `Atomic::fetch_update` → associated `MAX`/`MIN` and `try_update` (real API updates, not `allow(deprecated)`). Android scripts also run it on `MAKEPAD_ROOT` (`vendor/makepad-full`, used only for `cargo-makepad`) so device builds stay clean
+  - Path-dep from each app (`apps/moklanjo`, `apps/khaynjo`). The script rebuilds the tree from the pinned upstream commit (`MAKEPAD_REV`) and applies every patch in `patches/makepad/` in the order its `PATCHES` list gives; any patch that fails stops the script. Patches apply with `--fuzz=0` (2026-11-30, as in Wadhu): a hunk whose context no longer matches fails instead of landing somewhere else. Six that needed fuzz (`android_api26_render_loop`, `android_post_layout_redraw`, `android_load_asset_pub`, `drag_scroll_touch_only`, `mouse_cursor_state`, `scroll_axis_lock`) were regenerated from real before/after trees then; the tree they build is byte for byte the one fuzz built
+  - After patches, `scripts/fix-makepad-rust-deprecations.sh` migrates deprecated `std::u64::MAX` / `core::usize::MAX` / `Atomic::fetch_update` → associated `MAX`/`MIN` and `try_update` (real API updates, not `allow(deprecated)`); the setup passes it `vendor/makepad` only. Android scripts also run it on `MAKEPAD_ROOT` (`vendor/makepad-full`, used only for `cargo-makepad`) so device builds stay clean
   - `vendor/makepad` is gitignored: **an edit there is lost on the next setup unless it is also a patch in `patches/makepad/` listed in `PATCHES`**. After changing a vendor file, regenerate its patch, then rerun the setup in a scratch copy and diff it against `vendor/makepad`. (2026-11-09: desktop touch / Wayland SSD / tooltip / button hand-edits that had lived only in vendor are now patches — `wayland_wl_touch`, `win32_touch_mouse_filter`, `callout_tooltip_wrap_cap`, … — so a fresh setup matches the live tree for `platform/` + `widgets/`.)
   - Nested Settings lists claim wheel events so the page does not scroll with the list
   - Page `ScrollYView` keyboard: ↑/↓ step, PgUp → top, PgDn → bottom (`App::handle_scroll_key`). Skipped while a TextInput has key focus.
@@ -908,11 +908,20 @@ stop — never for a Store / AUR release. Aliases `pt-BR`→`pt`,
 
 ### Line breaking and direction (Makepad text, apps and sites)
 
-- `line_break_uax14` — rows wrap at Unicode line break opportunities (UAX #14, the vendored `unicode-linebreak` crate) instead of UAX #29 word boundaries. Punctuation of every script stays with its word (`،` `۔` `।` `。` `、` `»` …; before, only ASCII marks did), a no-break space (U+00A0 / U+202F) really holds, a hyphen or a Tibetan tsheg is a break, and **U+200B (zero-width space) is a break** — the word marker Thai, Lao, Khmer and Burmese copy needs, since UAX #14 has no word dictionary. Tailorings: no row starts with a dash that follows a space (`word —`), « mot » / “quote” keep their spaces and words (UAX #14 15.1 LB15a/b), `₹ 240` / `50 %` stay together, Korean keeps its words whole, and text in those four scripts **without** any U+200B still breaks between grapheme clusters, as before. A space that does not fit still hangs past the row end (it is its own segment).
+- `line_break_uax14` — rows wrap at Unicode line break opportunities (UAX #14, the vendored `unicode-linebreak` crate) instead of UAX #29 word boundaries. Punctuation of every script stays with its word (`،` `۔` `।` `。` `、` `»` …; before, only ASCII marks did), a no-break space (U+00A0 / U+202F) really holds, a hyphen or a Tibetan tsheg is a break, and **U+200B (zero-width space) is a break** — the word marker Thai, Lao, Khmer and Burmese copy needs, since UAX #14 has no word dictionary. Tailorings: no row starts with a dash that follows a space (`word —`), « mot » / “quote” keep their spaces and words (UAX #14 15.1 LB15a/b), `₹ 240` / `50 %` stay together, and Korean keeps its words whole. A space that does not fit still hangs past the row end (it is its own segment).
+- `line_break_complex_runs_whole` (2026-11-29) — a run of Thai, Lao, Khmer or Burmese **without** U+200B stays whole between its spaces and zero-width spaces, like any word (UAX #14 alone allowed a break between any two grapheme clusters there, so `0.5 kg แรก` wrapped as `แร` / `ก`). A run wider than a whole row still breaks between grapheme clusters: `layout_by_word` falls back to `layout_by_grapheme` for a segment an empty row cannot hold. Marked copy (below) still breaks at each U+200B.
 - `rtl_paragraph_direction` — a paragraph (text up to a `\n`) that **starts with U+200F RIGHT-TO-LEFT MARK** (or U+061C) is laid out right to left on every row: Latin words and numbers keep their place in the sentence, punctuation stays at the end it belongs to, and the trailing space of a wrapped row hangs on the left. Everything else keeps the left-to-right base (opt-in, so an Arabic customer name in an English list is not reordered). The websites mark their RTL copy this way (`site_i18n::rtl_marks`); the apps do not yet — prefixing each RTL-language string with U+200F in `locale::t` would give them the same order.
+- `rtl_row_hanging_space` (2026-11-29) — in a right-to-left paragraph each later piece of a row goes on the row's **left** (`append_text`), and a Latin-only piece keeps its right-to-left levels (the shaper's `is_pure_ltr` shortcut is taken only for a left-to-right base). The space `layout_by_word` appends on its own at the end of a full row used to land on the right, so a right-aligned row started a space short of the margin and lost its first glyphs at the left edge; now the space hangs on the left, where the row ends.
+- `row_hanging_space_align` (2026-11-30, Wadhu's patch made direction-aware) — a **wrapped** row's trailing hanging spaces are left out of its alignment: the glyphs at its right end in a left-to-right paragraph, at its left end in a right-to-left one (where the two patches above put them). Right-aligned rows end exactly at their edge, centred rows are exactly centred, in both directions, also when the space did not fit and hangs past the wrap width; the space hangs outside the edge the row ends at. Left-aligned left-to-right text is unchanged. A right-to-left row with left alignment (no app or site uses it) now starts flush at the left edge too, its space hanging past it. The last row of a paragraph keeps its trailing spaces counted, so a caret after a typed space stays in view.
 - Word marks: `node scripts/mark-words.mjs <th|lo|km|my> <pack.tsv>…` puts U+200B between words (ICU's dictionary word segmenter, as browsers use; never next to spaces, punctuation, numbers, placeholders, a Khmer coeng or a lone consonant). App and site packs for th / lo / km / my carry them; `check-ui-translations.sh` (apps and `--site`) and the site tests fail on a run of more than 24 letters of those scripts without a mark. Re-run the script after writing new copy in those languages.
 
-Both patches are last in `PATCHES` (2026-11-24); `vendor/makepad/draw/src/text/layouter.rs` has their tests.
+Glyphs and the web runtime, from the same site pass (2026-11-29):
+
+- `web_to_wasm_block_skip` — a JS→wasm buffer holding two or more messages (hiding or showing the tab sends two lifecycle messages together — Pause + Background on hide — and so does an external link that opens a new tab) is read block by block from each block's stored **absolute** end; it was read as a length, so the second block decoded from garbage and the site panicked (`to_wasm.rs:181`, "len is 5 but the index is 5"). A corrupt end stops reading that buffer. Same fix as upstream Makepad 12d223737.
+- `sdf_hairline_glyph_no_box` — the SDF of a glyph with no fully covered pixel (the thin `。` ring of a CJK face at device pixel ratio 1.5) is a real distance field instead of a uniformly half-covered grey box (`libs/sdfer`, with a test).
+- `text_atlas_pressure` — CJK text at device pixel ratio 3 and above (zh-Hant, yue) no longer turns to garbage: wasm without threads (the sites' `--no-threads` build has no MSDF worker) rasterizes outlines as SDF only; an MSDF upgrade that finds the atlas full is declined instead of resetting it; a frame whose glyphs overflow an atlas that was just reset shrinks the glyph raster resolution (×0.75, floor 0.25) instead of resetting forever.
+
+These are the last text patches in `PATCHES`, in this order: `line_break_uax14`, `rtl_paragraph_direction`, (`widget_tree_lookup_exact`), `web_to_wasm_block_skip`, `sdf_hairline_glyph_no_box`, `text_atlas_pressure`, `rtl_row_hanging_space`, `line_break_complex_runs_whole`, `row_hanging_space_align`. Wadhu (wadhu.com, and gotigin.com through its vendor symlink) applies the **same files byte for byte in the same order**; change one in both workspaces. `vendor/makepad/draw/src/text/layouter.rs` holds the layout tests (`cargo test -p makepad-draw --lib text::layouter`), among them left-to-right and right-to-left wrapped rows at right, centre and left alignment.
 
 ### Websites (khaynjo, moklanjo, kirano, tabiyat, kumkaj.com)
 
@@ -992,6 +1001,26 @@ languages × 5 sites, no `@@EN@@` row left); `cargo test -p <site>-site` and
   English; mock-up receipts / tickets and product names are `UI_SKIP`. The
   account / shop pages' script messages (status, errors, prices) are keys
   like the rest.
+- **No local paths in the wasm:** `preview-web.sh` and `deploy-firebase.sh`
+  pass `-Z trim-paths --config 'profile.release.trim-paths="object"'` after
+  `build` (cargo-makepad sets `RUSTFLAGS` itself; arguments after `build`
+  reach cargo unchanged). Panic locations and `file!()` then read
+  `/rustc/<hash>/library/…`, `/cargo/registry/<id>/<crate>-<version>/…` or
+  a workspace-relative path instead of `$HOME/.rustup`, `$HOME/.cargo` and
+  this checkout. Check: `grep -aoE '/home/[a-z0-9_]+/[^/]*/'
+  sites/<site>/public/*.wasm | sort | uniq -c` — nothing (2026-11-30). The
+  last four strings (site crate, makepad-platform, -draw, -widgets) were
+  Makepad's `script_mod!` storing `env!("CARGO_MANIFEST_DIR")`, which no
+  compiler flag remaps; patch `web_manifest_dir_no_host_path` (last in
+  `PATCHES`, the same file in Wadhu) keeps that value on native only — the
+  apps read `self:` resources from that folder — and gives a wasm32 build
+  `/makepad/<dir in the Makepad tree>`, `/workspace/<dir in the workspace>`
+  (`/workspace/sites/<site>`) or `/crate/<package>`. The web loader only
+  matches resource paths against these to build `/<crate>/<path>` URLs, so
+  every URL is what it was; the `crate_resource_unmapped` console line no
+  longer prints `abs_path`. The setting is part of the release profile, so
+  changing it recompiles everything once (std included). `run-web.sh`
+  (debug) does not trim.
 
 **Writing site packs** (the conventions of the 2026-11-24 fill — keep them
 when you add copy)

@@ -175,6 +175,7 @@ acct_mobile	Мобилдик номер
 acct_send_sms	SMS кодун жөнөтүү
 acct_sms_code	SMS коду
 acct_sms_expired	SMS сеансынын мөөнөтү бүттү — жаңы код сураңыз.
+acct_auth_timeout	Кирүү кызматтарына туташуу мүмкүн болбоду. Интернет байланышын текшерип, баракты жаңылаңыз.
 acct_confirm_code	Кодду ырастоо
 acct_signed_in	Кирди
 acct_signed_in_as	Кирген аккаунт
@@ -184,7 +185,6 @@ acct_cloud_username	Булуттагы колдонуучу аты
 acct_plan	Тариф
 acct_resend_verify	Ырастоо катын кайра жөнөтүү
 acct_sign_out	Чыгуу
-acct_cloud_sandbox	Kumkaj Cloud (сыноо чөйрөсү)
 acct_current_password	Учурдагы сырсөз
 acct_email_for_password	Сырсөз менен кирүү үчүн почта
 acct_new_password	Жаңы сырсөз
@@ -203,7 +203,7 @@ shop_cart	Себет
 shop_cart_empty_hint	Себетиңиз бош. Steady, Swift же Priority кошуңуз.
 shop_checkout	Төлөө
 shop_clear	Тазалоо
-shop_checkout_hint	Төлөө адегенде сизди Аккаунтка киргизет, андан кийин төлөмдү баштайт (сыноо чөйрөсүндөгү окшоштуруу же ачкычтар орнотулса Paddle).
+shop_checkout_hint	Төлөө адегенде сизди Аккаунтка киргизет, андан кийин төлөмдү баштайт.
 acct_billing_hint	Жылдык тарифтер — салыкты төлөөдө төлөм шлюзу кошот. Жергиликтүү колдонуу түбөлүк акысыз. Жеке тариф — баа сунушу (Steady'ден төмөн же Priority'ден жогору болушу мүмкүн).
 shop_cloud_plans	Булут тарифтери
 acct_federated	Бириккен кирүү
@@ -231,7 +231,6 @@ acct_pw_hint_add	Электрондук почта менен да кире ал
 acct_pw_change	Сырсөздү өзгөртүү
 acct_pw_add	Сырсөз кошуу
 acct_billing_off	Булут API'синде төлөм системасы азырынча күйгүзүлгөн эмес.
-acct_billing_no_provider	Булут API'синде чыныгы төлөм провайдери күйгүзүлгөн эмес (окшоштуруу жергиликтүү гана).
 price_quote	Баа сунушу
 price_per_year	₹{amount}/жыл, салыксыз
 acct_pay_received	Төлөм алынды — тарифиңиз жаңыланууда…
@@ -279,3 +278,6 @@ plan_swift_blurb	Түз булут · 25 GB · орточо өткөрүү жө�
 plan_priority_blurb	Түз булут · 50 GB · эң жогорку стандарттык өткөрүү жөндөмү
 plan_custom_title	Жеке
 plan_custom_blurb	Макулдашылган квота жана өткөрүү жөндөмү. Сунуш Steady'ден төмөн же Priority'ден жогору болушу мүмкүн.
+lang_search_placeholder	{n} тилден издөө…
+lang_search_label	Тилдерди издөө
+lang_no_match	Туура келген натыйжа жок

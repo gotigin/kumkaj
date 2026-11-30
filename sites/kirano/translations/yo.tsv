@@ -125,6 +125,7 @@ acct_mobile	Nọ́ńbà fóònù
 acct_send_sms	Fi kóòdù SMS ránṣẹ́
 acct_sms_code	Kóòdù SMS
 acct_sms_expired	Àkókò SMS ti parí — béèrè fún kódù tuntun.
+acct_auth_timeout	A kò lè kàn sí àwọn iṣẹ́ ìwọlé. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín, kí ẹ sì sọ ojú-ìwé yìí dọ̀tun.
 acct_confirm_code	Jẹ́rìí kóòdù
 acct_signed_in	Ẹ ti wọlé
 acct_signed_in_as	Ẹ wọlé gẹ́gẹ́ bí
@@ -134,7 +135,7 @@ acct_cloud_username	Orúkọ olùmúlò ìkùukùu
 acct_plan	Ètò
 acct_resend_verify	Tún fi ímeèlì ìjẹ́rìísí ránṣẹ́
 acct_sign_out	Jáde
-acct_cloud_sandbox	Kumkaj Cloud (ìdánwò)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́
 acct_email_for_password	Ímeèlì fún ìwọlé pẹ̀lú ọ̀rọ̀ ìgbaniwọlé
 acct_new_password	Ọ̀rọ̀ ìgbaniwọlé tuntun
@@ -153,7 +154,7 @@ shop_cart	Agbọ̀n
 shop_cart_empty_hint	Agbọ̀n yín ṣófo. Fi Steady, Swift tàbí Priority kún un.
 shop_checkout	Sanwó
 shop_clear	Pa rẹ́
-shop_checkout_hint	Ìsanwó ń mú yín wọlé ní Àkáǹtì, lẹ́yìn náà ó bẹ̀rẹ̀ ìsanwó (àfarawé ìdánwò tàbí Paddle nígbà tí a bá ṣètò kọ́kọ́rọ́).
+shop_checkout_hint	Ìsanwó ń mú yín wọlé ní Àkáǹtì, lẹ́yìn náà ó bẹ̀rẹ̀ ìsanwó.
 acct_billing_hint	Àwọn ètò ọdọọdún — ẹnu-ọ̀nà ìsanwó ń fi owó orí kún un nígbà ìsanwó. Lílò lórí ẹ̀rọ yín wà ní ọ̀fẹ́ títí láé. Àdáni jẹ́ ìdíyelé (ó lè kéré sí Steady tàbí ju Priority lọ).
 shop_cloud_plans	Àwọn ètò ìkùukùu
 acct_federated	Ìwọlé pẹ̀lú àkáǹtì mìíràn
@@ -181,7 +182,6 @@ acct_pw_hint_add	Ẹ fi ọ̀rọ̀ ìgbaniwọlé kún un kí ẹ lè wọlé p
 acct_pw_change	Yí ọ̀rọ̀ ìgbaniwọlé padà
 acct_pw_add	Fi ọ̀rọ̀ ìgbaniwọlé kún un
 acct_billing_off	A kò tí ì mú ìsanwó ṣiṣẹ́ lórí API ìkùukùu.
-acct_billing_no_provider	A kò mú olùpèsè ìsanwó gidi kankan ṣiṣẹ́ lórí API ìkùukùu (àfarawé nìkan ló wà lórí ẹ̀rọ yín).
 price_quote	Ìdíyelé
 price_per_year	₹{amount}/ọdún láìsí owó orí
 acct_pay_received	A ti gba owó — à ń ṣe àtúnṣe ètò yín…
@@ -229,3 +229,7 @@ plan_swift_blurb	Ìkùukùu alààyè · 25 GB · ìyára gbígbé dátà àár�
 plan_priority_blurb	Ìkùukùu alààyè · 50 GB · ìyára gbígbé dátà tí ó ga jùlọ
 plan_custom_title	Àdáni
 plan_custom_blurb	Ìpín àti ìyára gbígbé dátà tí a jọ fohùn ṣọ̀kan lé. Ìdíyelé lè kéré sí Steady tàbí ju Priority lọ.
+boot_reload	Sọ dọ̀tun
+lang_search_placeholder	Ṣàwárí èdè {n}…
+lang_search_label	Ṣàwárí èdè
+lang_no_match	Kò sí èyí tó bá a mu

@@ -149,6 +149,7 @@ acct_mobile	Numri i celularit
 acct_send_sms	Dërgo kodin SMS
 acct_sms_code	Kodi SMS
 acct_sms_expired	Sesioni SMS ka skaduar — kërkoni një kod të ri.
+acct_auth_timeout	Nuk u arrit lidhja me shërbimet e hyrjes. Kontrollo lidhjen me internetin dhe rifresko faqen.
 acct_confirm_code	Konfirmo kodin
 acct_signed_in	Hyrja u krye
 acct_signed_in_as	Hyrje si
@@ -158,7 +159,7 @@ acct_cloud_username	Emri i përdoruesit në cloud
 acct_plan	Plani
 acct_resend_verify	Ridërgo email-in e verifikimit
 acct_sign_out	Dil
-acct_cloud_sandbox	Kumkaj Cloud (mjedis testimi)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Fjalëkalimi aktual
 acct_email_for_password	Email për hyrje me fjalëkalim
 acct_new_password	Fjalëkalimi i ri
@@ -177,7 +178,7 @@ shop_cart	Shporta
 shop_cart_empty_hint	Shporta jote është bosh. Shto Steady, Swift ose Priority.
 shop_checkout	Paguaj
 shop_clear	Pastro
-shop_checkout_hint	Pagesa fillimisht të identifikon te Llogaria, pastaj nis pagesën (simulim në mjedisin e testimit ose Paddle kur çelësat janë vendosur).
+shop_checkout_hint	Pagesa fillimisht të identifikon te Llogaria, pastaj nis pagesën.
 acct_billing_hint	Plane vjetore — taksat i shton portali i pagesave në pagesë. Përdorimi lokal mbetet falas përgjithmonë. Plani i personalizuar bëhet me ofertë (mund të jetë nën Steady ose mbi Priority).
 shop_cloud_plans	Planet cloud
 acct_federated	Hyrje e federuar
@@ -205,7 +206,6 @@ acct_pw_hint_add	Shto një fjalëkalim që të mund të hysh edhe me email (e do
 acct_pw_change	Ndrysho fjalëkalimin
 acct_pw_add	Shto fjalëkalim
 acct_billing_off	Faturimi nuk është aktivizuar ende në API-në cloud.
-acct_billing_no_provider	Asnjë ofrues i vërtetë pagesash nuk është aktivizuar në API-në cloud (simulimi është vetëm lokal).
 price_quote	Ofertë
 price_per_year	₹{amount}/vit pa taksa
 acct_pay_received	Pagesa u mor — po rifreskojmë planin tënd…
@@ -253,3 +253,19 @@ plan_swift_blurb	Cloud aktiv · 25 GB · gjerësi brezi mesatare
 plan_priority_blurb	Cloud aktiv · 50 GB · gjerësia më e lartë standarde e brezit
 plan_custom_title	I personalizuar
 plan_custom_blurb	Kuota dhe gjerësi brezi të rëna dakord. Oferta mund të jetë nën Steady ose mbi Priority.
+boot_aria	Po ngarkohet Moklanjo
+boot_line_desk	Regjistro. Etiketo. Dorëzo. Gjurmo. Shlyej.
+boot_line_offline	Një banak korrieri, me ose pa internet
+boot_line_books	Palët, librat, pagesa në dorëzim, etiketat dhe gjurmimi
+boot_loading	Po ngarkohet…
+boot_loading_percent	Po ngarkohet {percent}%
+boot_starting	Po niset…
+boot_slow	Me një lidhje të ngadaltë mund të zgjasë pak më shumë.
+boot_failed_network	Kjo faqe nuk mund të ngarkohej. Kontrollo lidhjen.
+boot_failed_status	Kjo faqe nuk mund të ngarkohej ({status}).
+boot_failed_start	Kjo faqe nuk mund të nisej.
+boot_no_webgl	Kjo faqe ka nevojë për WebGL, i cili është i çaktivizuar në këtë shfletues.
+boot_reload	Ringarko
+lang_search_placeholder	Kërko në {n} gjuhë…
+lang_search_label	Kërkimi i gjuhëve
+lang_no_match	Asnjë gjuhë nuk përputhet

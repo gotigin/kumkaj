@@ -62,6 +62,7 @@ book_a_parcel_or_take	Debanye ngwugwu ma ọ bụ nara ọda
 save_the_bill_or_docket	Chekwaa ụgwọ ma ọ bụ akwụkwọ ngwugwu
 day_book_totals	Ngụkọta akwụkwọ ụbọchị
 find_an_old_sale	Chọta ire ochie
+working	Na-arụ ọrụ
 the_internet_is_on_and	Ịntanetị dị — kaụnta anaghịkwa eji ya.
 things_that_leave_the_shop	Ihe ndị na-apụ n’ụlọ ahịa, dịka rịsịt WhatsApp, ka chọrọ ịntanetị iji ruo.
 n_05_price	05 · ỌNỤAHỊA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ONYE NA-EME YA
 made_under_gotigin	E mere ya n’okpuru Gotigin.
 trademark	AKARA AZỤMAAHỊA
 memon_for_find_it_pronounced	Okwu Memon pụtara “chọta ya” · a na-akpọ ya go-tee-geen
+gotigin_slogan	Ebe teknụzụ na nchọpụta na-ezute.
 company	ỤLỌ ỌRỤ
+director	Onye isi
 brand	AHA NGWAAHỊA
 concrete_business_operating_system_apps	Ngwa usoro njikwa azụmaahịa dị adị
 products	NGWAAHỊA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Igwe ojii ụlọ nri maka khaynjo.com
 shop_kirano_blurb	Igwe ojii kaụnta ụlọ ahịa nri maka kirano.shop
 shop_tabiyat_blurb	Igwe ojii kaụnta ụlọ ahịa ọgwụ maka tabiyat.shop
 shop_open_shop	Mepee ụlọ ahịa
+lang_search_placeholder	Chọọ n’ime asụsụ {n}…
+lang_search_label	Chọọ asụsụ
+lang_no_match	Ọ dịghị ihe dabara

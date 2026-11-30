@@ -125,6 +125,7 @@ acct_mobile	Matkapuhelinnumero
 acct_send_sms	Lähetä tekstiviestikoodi
 acct_sms_code	Tekstiviestikoodi
 acct_sms_expired	Tekstiviestiistunto on vanhentunut — pyydä uusi koodi.
+acct_auth_timeout	Kirjautumispalveluihin ei saatu yhteyttä. Tarkista nettiyhteys ja päivitä sivu.
 acct_confirm_code	Vahvista koodi
 acct_signed_in	Kirjautunut
 acct_signed_in_as	Kirjautuneena
@@ -134,7 +135,7 @@ acct_cloud_username	Pilvikäyttäjätunnus
 acct_plan	Palvelupaketti
 acct_resend_verify	Lähetä vahvistusviesti uudelleen
 acct_sign_out	Kirjaudu ulos
-acct_cloud_sandbox	Kumkaj Cloud (testiympäristö)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Nykyinen salasana
 acct_email_for_password	Sähköposti salasanakirjautumista varten
 acct_new_password	Uusi salasana
@@ -153,7 +154,7 @@ shop_cart	Ostoskori
 shop_cart_empty_hint	Ostoskorisi on tyhjä. Lisää Steady, Swift tai Priority.
 shop_checkout	Kassalle
 shop_clear	Tyhjennä
-shop_checkout_hint	Kassalla sinut kirjataan ensin sisään Tili-sivulla, minkä jälkeen maksu alkaa (testiympäristön simulaatio tai Paddle, kun avaimet on asetettu).
+shop_checkout_hint	Kassalla sinut kirjataan ensin sisään Tili-sivulla, minkä jälkeen maksu alkaa.
 acct_billing_hint	Vuosipaketit — maksunvälittäjä lisää verot maksun yhteydessä. Paikallinen käyttö pysyy ilmaisena ikuisesti. Räätälöity paketti tarjouksen mukaan (voi olla alle Steadyn tai yli Priorityn).
 shop_cloud_plans	Pilvipaketit
 acct_federated	Federoitu kirjautuminen
@@ -181,7 +182,6 @@ acct_pw_hint_add	Lisää salasana, niin voit kirjautua myös sähköpostilla (hy
 acct_pw_change	Vaihda salasana
 acct_pw_add	Lisää salasana
 acct_billing_off	Laskutusta ei ole vielä otettu käyttöön pilvirajapinnassa.
-acct_billing_no_provider	Pilvirajapinnassa ei ole käytössä oikeaa maksupalvelua (simulaatio toimii vain paikallisesti).
 price_quote	Tarjous
 price_per_year	₹{amount}/vuosi ilman veroja
 acct_pay_received	Maksu vastaanotettu — päivitetään pakettiasi…
@@ -229,3 +229,7 @@ plan_swift_blurb	Aktiivinen pilvi · 25 Gt · keskitason kaistanleveys
 plan_priority_blurb	Aktiivinen pilvi · 50 Gt · suurin vakiokaistanleveys
 plan_custom_title	Räätälöity
 plan_custom_blurb	Sovittu kiintiö ja kaistanleveys. Tarjous voi olla alle Steadyn tai yli Priorityn.
+boot_reload	Lataa uudelleen
+lang_search_placeholder	Hae {n} kielestä…
+lang_search_label	Kielihaku
+lang_no_match	Mikään kieli ei vastaa hakua

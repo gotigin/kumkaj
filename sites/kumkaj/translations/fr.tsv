@@ -62,6 +62,7 @@ book_a_parcel_or_take	Enregistrer un colis ou prendre une commande
 save_the_bill_or_docket	Enregistrer l'addition ou le bordereau
 day_book_totals	Totaux du livre du jour
 find_an_old_sale	Retrouver une ancienne vente
+working	Fonctionne
 the_internet_is_on_and	Internet est activé — et le comptoir ne s'en sert pas.
 things_that_leave_the_shop	Ce qui sort de la boutique, comme un reçu WhatsApp, a toujours besoin d'internet pour arriver.
 n_05_price	05 · PRIX
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · QUI LE FAIT
 made_under_gotigin	Conçu sous Gotigin.
 trademark	MARQUE DÉPOSÉE
 memon_for_find_it_pronounced	« Trouve-le » en memon · se prononce go-tee-geen
+gotigin_slogan	Là où la technologie rencontre la découverte.
 company	SOCIÉTÉ
+director	Directeur
 brand	MARQUE
 concrete_business_operating_system_apps	Applications concrètes de système d'exploitation pour entreprises
 products	PRODUITS
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud de restaurant pour khaynjo.com
 shop_kirano_blurb	Cloud de la caisse d'épicerie pour kirano.shop
 shop_tabiyat_blurb	Cloud de la caisse de pharmacie pour tabiyat.shop
 shop_open_shop	Ouvrir la boutique
+lang_search_placeholder	Rechercher parmi {n} langues…
+lang_search_label	Rechercher une langue
+lang_no_match	Aucune langue ne correspond

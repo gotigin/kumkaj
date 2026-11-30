@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms — Kirano</title>
   <meta name="description" content="Terms of use for kirano.shop." />
-  <link rel="canonical" href="https://kirano.shop/terms/" />
+  <link rel="canonical" href="https://kirano.shop/terms" />
   <meta name="theme-color" content="#FDF7EA" />
   <meta name="robots" content="max-image-preview:large" />
   <meta property="og:site_name" content="Kirano" />
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Terms — Kirano" />
   <meta property="og:description" content="Terms of use for kirano.shop." />
-  <meta property="og:url" content="https://kirano.shop/terms/" />
+  <meta property="og:url" content="https://kirano.shop/terms" />
   <meta property="og:image" content="https://kirano.shop/media/link-preview.jpg?v=8cdd15aea9" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -27,6 +27,9 @@
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/media/apple-touch-icon.png" />
   <style>
+    /* The legal-nav / legal-foot rules below are shared with /privacy and
+       /cancellation, which name their colours with these. */
+    :root { --link: #CD380E; --muted: #1C460E; }
     body { font-family: "IBM Plex Sans", system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #031303; background: #FDF7EA; }
     a { color: #CD380E; }
     .muted { color: #1C460E; }
@@ -36,10 +39,10 @@
     .identity .label { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4A3F; font-weight: 600; }
     .identity .value { display: block; font-weight: 600; margin-top: 0.1rem; }
     .identity .note { display: block; color: #6B4A3F; font-size: 0.92rem; margin-top: 0.15rem; }
-    .legal-foot { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.2rem; color: #6B4A3F; font-size: 0.85rem; }
-    .legal-foot-company { color: #260B08; font-weight: 600; }
-    .legal-foot a { color: inherit; text-decoration: none; }
-    .legal-foot a:hover { text-decoration: underline; }
+    .legal-brand { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.2rem; color: #6B4A3F; font-size: 0.85rem; }
+    .legal-brand-company { color: #260B08; font-weight: 600; }
+    .legal-brand a { color: inherit; text-decoration: none; }
+    .legal-brand a:hover { text-decoration: underline; }
   
     .legal-nav { margin-top: 2rem; font-size: 0.9rem; }
     .legal-nav a { color: var(--link); }
@@ -74,14 +77,14 @@
   
   <p>The app licence is stated in its package (<code>MIT OR Apache-2.0</code> in the workspace crate unless noted). Tax rates and GST filing are your accountant's domain — the app does arithmetic and wording only.</p>
   <p>Contact: <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
-  <p class="legal-foot">
-    <span class="legal-foot-company">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</span>
+  <p class="legal-brand">
+    <span class="legal-brand-company">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</span>
     <span><a href="https://gotigin.com/">Gotigin</a> · <a href="https://kumkaj.com/">Kumkaj</a> · <a href="https://kirano.shop/">Kirano</a></span>
   </p>
 
   <hr />
   <p class="legal-nav"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p>
-  <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312 · <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
+  <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312&nbsp;·</span> <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
 
 </body>
 </html>

@@ -175,6 +175,7 @@ acct_mobile	የሞባይል ቁጥር
 acct_send_sms	የSMS ኮድ ላክ
 acct_sms_code	የSMS ኮድ
 acct_sms_expired	የኤስኤምኤስ ክፍለ ጊዜ አብቅቷል — አዲስ ኮድ ይጠይቁ።
+acct_auth_timeout	ወደ መግቢያ አገልግሎቶች መድረስ አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና ገጹን ያድሱ።
 acct_confirm_code	ኮዱን አረጋግጥ
 acct_signed_in	ገብተዋል
 acct_signed_in_as	በዚህ መለያ ገብተዋል፦
@@ -184,7 +185,6 @@ acct_cloud_username	የደመና ተጠቃሚ ስም
 acct_plan	ዕቅድ
 acct_resend_verify	የማረጋገጫ ኢሜይሉን እንደገና ላክ
 acct_sign_out	ውጣ
-acct_cloud_sandbox	Kumkaj Cloud (ሙከራ)
 acct_current_password	የአሁኑ የይለፍ ቃል
 acct_email_for_password	በይለፍ ቃል ለመግባት ኢሜይል
 acct_new_password	አዲስ የይለፍ ቃል
@@ -203,7 +203,7 @@ shop_cart	ጋሪ
 shop_cart_empty_hint	ጋሪዎ ባዶ ነው። Steady፣ Swift ወይም Priority ያክሉ።
 shop_checkout	ክፍያ
 shop_clear	አጽዳ
-shop_checkout_hint	ክፍያ በመለያ ውስጥ ያስገባዎታል፣ ከዚያም ክፍያውን ይጀምራል (የሙከራ ማስመሰያ ወይም ቁልፎች ሲዘጋጁ Paddle)።
+shop_checkout_hint	ክፍያ በመለያ ውስጥ ያስገባዎታል፣ ከዚያም ክፍያውን ይጀምራል።
 acct_billing_hint	ዓመታዊ ዕቅዶች — ግብር በክፍያ ጊዜ በክፍያ መግቢያው ይታከላል። በመሣሪያዎ ላይ መጠቀም ለዘላለም ነፃ ሆኖ ይቆያል። ብጁ ዕቅድ የዋጋ ግምት ነው (ከSteady በታች ወይም ከPriority በላይ ሊሆን ይችላል)።
 shop_cloud_plans	የደመና ዕቅዶች
 acct_federated	በሌላ መለያ መግባት
@@ -231,7 +231,6 @@ acct_pw_hint_add	በኢሜይልም መግባት እንዲችሉ የይለፍ �
 acct_pw_change	የይለፍ ቃል ቀይር
 acct_pw_add	የይለፍ ቃል አክል
 acct_billing_off	ክፍያ በደመና API ላይ ገና አልነቃም።
-acct_billing_no_provider	በደመና API ላይ የነቃ እውነተኛ የክፍያ አቅራቢ የለም (ማስመሰያው በመሣሪያዎ ላይ ብቻ ነው)።
 price_quote	የዋጋ ግምት
 price_per_year	₹{amount}/በዓመት ግብርን ሳይጨምር
 acct_pay_received	ክፍያ ተቀብለናል — ዕቅድዎ እየታደሰ ነው…
@@ -279,3 +278,6 @@ plan_swift_blurb	ቀጥታ ደመና · 25 GB · መካከለኛ የመተላለ
 plan_priority_blurb	ቀጥታ ደመና · 50 GB · ከፍተኛው መደበኛ የመተላለፊያ ፍጥነት
 plan_custom_title	ብጁ
 plan_custom_blurb	የተስማሙበት ኮታ እና የመተላለፊያ ፍጥነት። የዋጋ ግምቱ ከSteady በታች ወይም ከPriority በላይ ሊሆን ይችላል።
+lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…
+lang_search_label	ቋንቋዎችን ይፈልጉ
+lang_no_match	የሚዛመድ የለም

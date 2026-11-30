@@ -62,6 +62,7 @@ book_a_parcel_or_take	এটা পাৰ্চেল বুক কৰক বা
 save_the_bill_or_docket	বিল বা ডকেট সংৰক্ষণ কৰক
 day_book_totals	দিন বহীৰ মুঠ
 find_an_old_sale	পুৰণি বিক্ৰী বিচাৰক
+working	চলি আছে
 the_internet_is_on_and	ইণ্টাৰনেট চলি আছে — আৰু কাউণ্টাৰে তাক ব্যৱহাৰ কৰা নাই।
 things_that_leave_the_shop	দোকানৰ বাহিৰলৈ যোৱা বস্তু, যেনে WhatsApp ৰচিদ, পৌঁছিবলৈ তথাপি ইণ্টাৰনেট লাগে।
 n_05_price	05 · দাম
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · কোনে বনায়
 made_under_gotigin	Gotigin-ৰ অধীনত নিৰ্মিত।
 trademark	ট্ৰেডমাৰ্ক
 memon_for_find_it_pronounced	মেমন ভাষাত “বিচাৰি লোৱা” · উচ্চাৰণ গো-টী-গীন
+gotigin_slogan	য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়.
 company	কোম্পানী
+director	পৰিচালক
 brand	ব্ৰেণ্ড
 concrete_business_operating_system_apps	বাস্তৱ কামৰ ব্যৱসায় অপাৰেটিং চিষ্টেম এপ
 products	প্ৰডাক্ট
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-ৰ বাবে ৰেষ্টুৰেণ্�
 shop_kirano_blurb	kirano.shop-ৰ বাবে কিৰানা কাউণ্টাৰ ক্লাউড
 shop_tabiyat_blurb	tabiyat.shop-ৰ বাবে ফাৰ্মেচী কাউণ্টাৰ ক্লাউড
 shop_open_shop	দোকান খোলক
+lang_search_placeholder	{n}টা ভাষাত বিচাৰক…
+lang_search_label	ভাষা বিচাৰক
+lang_no_match	একো নিমিলিল

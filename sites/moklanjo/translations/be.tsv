@@ -149,6 +149,7 @@ acct_mobile	Нумар мабільнага
 acct_send_sms	Адправіць SMS-код
 acct_sms_code	SMS-код
 acct_sms_expired	Сеанс SMS скончыўся — запытайце новы код.
+acct_auth_timeout	Не ўдалося звязацца са службамі ўваходу. Праверце злучэнне і абнавіце старонку.
 acct_confirm_code	Пацвердзіць код
 acct_signed_in	Уваход выкананы
 acct_signed_in_as	Вы ўвайшлі як
@@ -158,7 +159,7 @@ acct_cloud_username	Імя карыстальніка ў воблаку
 acct_plan	Тарыф
 acct_resend_verify	Адправіць ліст пацвярджэння яшчэ раз
 acct_sign_out	Выйсці
-acct_cloud_sandbox	Kumkaj Cloud (пясочніца)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Бягучы пароль
 acct_email_for_password	Пошта для ўваходу па паролі
 acct_new_password	Новы пароль
@@ -177,7 +178,7 @@ shop_cart	Кошык
 shop_cart_empty_hint	Кошык пусты. Дадайце Steady, Swift або Priority.
 shop_checkout	Аформіць
 shop_clear	Ачысціць
-shop_checkout_hint	Афармленне спачатку выконвае ўваход ва ўліковы запіс, потым запускае аплату (імітацыя ў пясочніцы або Paddle, калі ключы зададзены).
+shop_checkout_hint	Афармленне спачатку выконвае ўваход ва ўліковы запіс, потым запускае аплату.
 acct_billing_hint	Гадавыя тарыфы — падатак дадае плацежны шлюз пры аплаце. Лакальнае выкарыстанне застаецца бясплатным назаўсёды. Індывідуальны тарыф — па запыце (можа быць ніжэй за Steady або вышэй за Priority).
 shop_cloud_plans	Воблачныя тарыфы
 acct_federated	Федэратыўны ўваход
@@ -205,7 +206,6 @@ acct_pw_hint_add	Дадайце пароль, каб уваходзіць і п�
 acct_pw_change	Змяніць пароль
 acct_pw_add	Дадаць пароль
 acct_billing_off	Аплата ў воблачным API пакуль не ўключана.
-acct_billing_no_provider	У воблачным API не ўключаны ні адзін сапраўдны плацежны сэрвіс (імітацыя працуе толькі лакальна).
 price_quote	Прапанова
 price_per_year	₹{amount}/год без падаткаў
 acct_pay_received	Аплата атрымана — абнаўляем ваш тарыф…
@@ -253,3 +253,19 @@ plan_swift_blurb	Жывое воблака · 25 ГБ · сярэдняя пра
 plan_priority_blurb	Жывое воблака · 50 ГБ · найвышэйшая стандартная прапускная здольнасць
 plan_custom_title	Індывідуальны
 plan_custom_blurb	Узгоднены аб’ём і прапускная здольнасць. Прапанова можа быць ніжэй за Steady або вышэй за Priority.
+boot_aria	Загрузка Moklanjo
+boot_line_desk	Прыміце. Пазначце. Перадайце. Адсачыце. Разлічыцеся.
+boot_line_offline	Адна кур’ерская стойка — з інтэрнэтам ці без
+boot_line_books	Бакі, кнігі, накладзены плацёж, этыкеткі і адсочванне
+boot_loading	Загрузка…
+boot_loading_percent	Загрузка {percent} %
+boot_starting	Запуск…
+boot_slow	Пры павольным злучэнні загрузка можа заняць крыху больш часу.
+boot_failed_network	Не ўдалося загрузіць старонку. Праверце злучэнне.
+boot_failed_status	Не ўдалося загрузіць старонку ({status}).
+boot_failed_start	Не ўдалося запусціць старонку.
+boot_no_webgl	Гэтай старонцы патрэбны WebGL, але ў гэтым браўзеры ён адключаны.
+boot_reload	Перазагрузіць
+lang_search_placeholder	Пошук сярод {n} моў…
+lang_search_label	Пошук мовы
+lang_no_match	Няма супадзенняў

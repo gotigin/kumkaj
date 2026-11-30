@@ -30,6 +30,10 @@
   <script src="/js/site-i18n.js" defer></script>
 </head>
 <body>
+  <header class="topbar site-page-chrome" style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;min-height:44px;padding:0.5rem 0.75rem 0;">
+    <!-- lang-nav.js mounts the language button here; auth-nav.js, where the page loads it, the signed-in avatar beside it. -->
+    <span id="site-lang-chrome"></span>
+  </header>
   <main class="shop-main">
     <p class="shop-back"><a href="/">← Kumkaj</a> · <a href="/shop" data-i18n="cloud_shop">Cloud shop</a></p>
     <h1 data-i18n="account">Account</h1>
@@ -59,7 +63,7 @@
     <p class="legal-nav"><a href="/privacy" data-i18n="privacy">Privacy</a> · <a href="/terms" data-i18n="terms">Terms</a> · <a href="/cancellation" data-i18n="cancellation">Cancellation</a></p>
     <p class="legal-foot">
       <span class="legal-foot-company">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</span>
-      <span class="legal-foot-meta">CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312</span>
+      <span class="legal-foot-meta">CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312</span></span>
       <span>Gotigin · Kumkaj · kumkaj.com</span>
     </p>
   </main>

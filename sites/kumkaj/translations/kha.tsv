@@ -62,6 +62,7 @@ book_a_parcel_or_take	Thoh ia ka parsel lane shim ia ka jingbthah
 save_the_bill_or_docket	Pynsah ia ka bill lane u docket
 day_book_totals	Ki baroh jong ka kot sngi
 find_an_old_sale	Wad ia ka jingdie ba tymmen
+working	Dang trei
 the_internet_is_on_and	Ka internet ka don — bad ka kaunta kam pyndonkam ia ka.
 things_that_leave_the_shop	Ki tiar kiba mih na ka dukan, kum ka rasid WhatsApp, ki dang donkam ia ka internet ban poi.
 n_05_price	05 · KA DOR
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · UNO U SHNA
 made_under_gotigin	La shna hapoh Gotigin.
 trademark	KA DAK KHAII
 memon_for_find_it_pronounced	Ka ktien Memon na ka bynta “wad ia ka” · la ong go-tee-geen
+gotigin_slogan	Haba ka teknologi i iakynduh bad ka jingshem.
 company	KA KOMPANI
+director	U director
 brand	KA KYRTENG
 concrete_business_operating_system_apps	Ki app jong ka system kam khaii ba shisha
 products	KI TIAR
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ka cloud jaka bam na ka bynta khaynjo.com
 shop_kirano_blurb	Ka cloud kaunta kirana na ka bynta kirano.shop
 shop_tabiyat_blurb	Ka cloud kaunta dukan dawai na ka bynta tabiyat.shop
 shop_open_shop	Plie ia ka dukan
+lang_search_placeholder	Wad ha {n} ki ktien…
+lang_search_label	Wad ia ki ktien
+lang_no_match	Ym don ba iadei

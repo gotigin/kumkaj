@@ -175,6 +175,7 @@ acct_mobile	Pumbyry popegua papapy
 acct_send_sms	Emondo SMS papapy
 acct_sms_code	SMS papapy
 acct_sms_expired	SMS jehecha opa — eju'i peteĩ código pyahu.
+acct_auth_timeout	Ndaikatúi ojehupyty jeike mba’epytyvõ. Ehecha nde ñanduti ñembojoaju ha embopyahu ko kuatiarogue.
 acct_confirm_code	Emoneĩ papapy
 acct_signed_in	Reike
 acct_signed_in_as	Reikéma ko kuénta rupive
@@ -184,7 +185,6 @@ acct_cloud_username	Arai jeporuhára réra
 acct_plan	Ñembohape
 acct_resend_verify	Emondo jey ñandutiveve ñemoneĩrã
 acct_sign_out	Esẽ
-acct_cloud_sandbox	Kumkaj Cloud (ñeha’ã)
 acct_current_password	Ñe’ẽñemi ko’ág̃agua
 acct_email_for_password	Ñandutiveve jeike ñe’ẽñemi rupi g̃uarã
 acct_new_password	Ñe’ẽñemi pyahu
@@ -203,7 +203,7 @@ shop_cart	Jogua ryru
 shop_cart_empty_hint	Nde jogua ryru nandi. Embojoapy Steady, Swift térã Priority.
 shop_checkout	Ehepyme’ẽ
 shop_clear	Emopotĩ
-shop_checkout_hint	Jehepyme’ẽ nemoinge Kuénta-pe, upéi oñepyrũ jehepyme’ẽ (ñeha’ã jejapo térã Paddle oñemoĩ rire ñe’ẽñemi).
+shop_checkout_hint	Jehepyme’ẽ nemoinge Kuénta-pe, upéi oñepyrũ jehepyme’ẽ.
 acct_billing_hint	Ary ñembohape — jehepyme’ẽ rokẽ ombojoapy impuesto jehepyme’ẽ jave. Jeporu nde rembiporúpe opyta reiete opa ára peve. Ñemohenda ha’eñoguáva ha’e hepy ñemombe’u (ikatu michĩve Steady-gui térã tuichave Priority-gui).
 shop_cloud_plans	Arai ñembohape
 acct_federated	Jeike ambue kuénta rupive
@@ -231,7 +231,6 @@ acct_pw_hint_add	Embojoapy ñe’ẽñemi ikatu hag̃uáicha reike avei ñanduti
 acct_pw_change	Emoambue ñe’ẽñemi
 acct_pw_add	Embojoapy ñe’ẽñemi
 acct_billing_off	Jehepyme’ẽ noñemyendýi gueteri arai API-pe.
-acct_billing_no_provider	Ndaipóri jehepyme’ẽ me’ẽhára añetegua oñemyendýva arai API-pe (jejapo añoite oĩ nde rembiporúpe).
 price_quote	Hepy ñemombe’u
 price_per_year	₹{amount}/ary impuesto’ỹre
 acct_pay_received	Jehepyme’ẽ oñemog̃uahẽma — oñembopyahu nde ñembohape…
@@ -279,3 +278,6 @@ plan_swift_blurb	Arai oikovéva · 25 GB · mondo pya’ekue mbytegua
 plan_priority_blurb	Arai oikovéva · 50 GB · mondo pya’ekue yvatevéva
 plan_custom_title	Ha’eñoguáva
 plan_custom_blurb	Mba’e retakue ha mondo pya’ekue oñemoneĩva. Hepy ñemombe’u ikatu michĩve Steady-gui térã tuichave Priority-gui.
+lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…
+lang_search_label	Eheka ñe’ẽ
+lang_no_match	Ndaipóri ojojoguáva

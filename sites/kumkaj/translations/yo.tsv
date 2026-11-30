@@ -62,6 +62,7 @@ book_a_parcel_or_take	Forúkọ ẹrù sílẹ̀ tàbí gba ìbéèrè oúnjẹ
 save_the_bill_or_docket	Fi ìwé-owó tàbí ìwé ẹrù pamọ́
 day_book_totals	Àpapọ̀ ìwé àkọọ́lẹ̀ ọjọ́
 find_an_old_sale	Wá títà àtijọ́ kan
+working	Ó ń ṣiṣẹ́
 the_internet_is_on_and	Íntánẹ́ẹ̀tì wà — kántà kò sì lò ó.
 things_that_leave_the_shop	Àwọn nǹkan tí ń jáde kúrò ní ṣọ́ọ̀bù, bíi rìsíìtì WhatsApp, ṣì nílò íntánẹ́ẹ̀tì láti dé ibẹ̀.
 n_05_price	05 · IYE OWÓ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ẸNI TÍ Ó ṢE É
 made_under_gotigin	A ṣe é lábẹ́ Gotigin.
 trademark	ÀMÌ-ÌDÁNIMỌ̀ ÒWÒ
 memon_for_find_it_pronounced	Ọ̀rọ̀ Memon fún “wá a rí” · a ń pè é ní go-tee-geen
+gotigin_slogan	Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí.
 company	ILÉ-IṢẸ́
+director	Olùdarí
 brand	ORÚKỌ ỌJÀ
 concrete_business_operating_system_apps	Àwọn áàpù ètò ìṣàkóso òwò gidi
 products	ÀWỌN ỌJÀ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ìkùukùu ilé oúnjẹ fún khaynjo.com
 shop_kirano_blurb	Ìkùukùu kántà ọjà oúnjẹ fún kirano.shop
 shop_tabiyat_blurb	Ìkùukùu kántà ilé oògùn fún tabiyat.shop
 shop_open_shop	Ṣí ṣọ́ọ̀bù
+lang_search_placeholder	Ṣàwárí èdè {n}…
+lang_search_label	Ṣàwárí èdè
+lang_no_match	Kò sí èyí tó bá a mu

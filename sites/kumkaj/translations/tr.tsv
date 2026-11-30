@@ -62,6 +62,7 @@ book_a_parcel_or_take	Koli kabul edin ya da sipariş alın
 save_the_bill_or_docket	Hesabı ya da gönderi belgesini kaydedin
 day_book_totals	Gün defteri toplamları
 find_an_old_sale	Eski bir satışı bulun
+working	Çalışıyor
 the_internet_is_on_and	İnternet açık — ve tezgâh onu kullanmıyor.
 things_that_leave_the_shop	WhatsApp makbuzu gibi dükkândan çıkan şeylerin ulaşması için yine de internet gerekir.
 n_05_price	05 · FİYAT
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KİM YAPIYOR
 made_under_gotigin	Gotigin çatısı altında yapıldı.
 trademark	TİCARİ MARKA
 memon_for_find_it_pronounced	Memon dilinde “bul onu” · okunuşu go-tee-geen
+gotigin_slogan	Teknolojinin keşifle buluştuğu yer.
 company	ŞİRKET
+director	Yönetici
 brand	MARKA
 concrete_business_operating_system_apps	Somut iş işletim sistemi uygulamaları
 products	ÜRÜNLER
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com için restoran bulutu
 shop_kirano_blurb	kirano.shop için bakkal tezgâhı bulutu
 shop_tabiyat_blurb	tabiyat.shop için eczane tezgâhı bulutu
 shop_open_shop	Mağazayı aç
+lang_search_placeholder	{n} dilde arayın…
+lang_search_label	Dil arayın
+lang_no_match	Eşleşme yok

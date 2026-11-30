@@ -62,6 +62,7 @@ book_a_parcel_or_take	Võta vastu pakk või tellimus
 save_the_bill_or_docket	Salvesta arve või saateleht
 day_book_totals	Päevaraamatu summad
 find_an_old_sale	Leia vana müük
+working	Töötab
 the_internet_is_on_and	Internet on sees — ja lett ei kasuta seda.
 things_that_leave_the_shop	Asjad, mis poest lahkuvad, näiteks WhatsAppi tšekk, vajavad kohale jõudmiseks siiski internetti.
 n_05_price	05 · HIND
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KES SEDA TEEB
 made_under_gotigin	Valmistatud Gotigini all.
 trademark	KAUBAMÄRK
 memon_for_find_it_pronounced	Memoni keeles „leia see“ · hääldus go-tee-geen
+gotigin_slogan	Kus tehnoloogia kohtub avastusega.
 company	ETTEVÕTE
+director	Direktor
 brand	BRÄND
 concrete_business_operating_system_apps	Konkreetsed rakendused — operatsioonisüsteemid ettevõtetele
 products	TOOTED
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restorani pilv saidile khaynjo.com
 shop_kirano_blurb	Toidupoe kassa pilv saidile kirano.shop
 shop_tabiyat_blurb	Apteegi leti pilv saidile tabiyat.shop
 shop_open_shop	Ava pood
+lang_search_placeholder	Otsi {n} keele seast…
+lang_search_label	Keelte otsing
+lang_no_match	Ükski keel ei vasta

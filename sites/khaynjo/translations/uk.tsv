@@ -175,6 +175,7 @@ acct_mobile	Номер мобільного
 acct_send_sms	Надіслати SMS-код
 acct_sms_code	SMS-код
 acct_sms_expired	Сеанс SMS закінчився — запросіть новий код.
+acct_auth_timeout	Не вдалося зв’язатися зі службами входу. Перевірте підключення й оновіть сторінку.
 acct_confirm_code	Підтвердити код
 acct_signed_in	Вхід виконано
 acct_signed_in_as	Ви ввійшли як
@@ -184,7 +185,6 @@ acct_cloud_username	Ім’я користувача в хмарі
 acct_plan	Тариф
 acct_resend_verify	Надіслати лист підтвердження ще раз
 acct_sign_out	Вийти
-acct_cloud_sandbox	Kumkaj Cloud (пісочниця)
 acct_current_password	Поточний пароль
 acct_email_for_password	Пошта для входу за паролем
 acct_new_password	Новий пароль
@@ -203,7 +203,7 @@ shop_cart	Кошик
 shop_cart_empty_hint	Кошик порожній. Додайте Steady, Swift або Priority.
 shop_checkout	Оформити
 shop_clear	Очистити
-shop_checkout_hint	Оформлення спершу виконує вхід до облікового запису, потім запускає оплату (імітація в пісочниці або Paddle, якщо ключі задано).
+shop_checkout_hint	Оформлення спершу виконує вхід до облікового запису, потім запускає оплату.
 acct_billing_hint	Річні тарифи — податок додає платіжний шлюз під час оплати. Локальне використання залишається безкоштовним назавжди. Індивідуальний тариф — за запитом (може бути нижчим за Steady або вищим за Priority).
 shop_cloud_plans	Хмарні тарифи
 acct_federated	Федеративний вхід
@@ -231,7 +231,6 @@ acct_pw_hint_add	Додайте пароль, щоб входити й пошт�
 acct_pw_change	Змінити пароль
 acct_pw_add	Додати пароль
 acct_billing_off	Оплату в хмарному API ще не ввімкнено.
-acct_billing_no_provider	У хмарному API не ввімкнено жодного справжнього платіжного провайдера (імітація — лише локально).
 price_quote	Пропозиція
 price_per_year	₹{amount}/рік без податків
 acct_pay_received	Платіж отримано — оновлюємо ваш тариф…
@@ -279,3 +278,6 @@ plan_swift_blurb	Жива хмара · 25 ГБ · середня пропуск
 plan_priority_blurb	Жива хмара · 50 ГБ · найвища стандартна пропускна здатність
 plan_custom_title	Індивідуальний
 plan_custom_blurb	Узгоджені квота й пропускна здатність. Пропозиція може бути нижчою за Steady або вищою за Priority.
+lang_search_placeholder	Пошук серед {n} мов…
+lang_search_label	Пошук мови
+lang_no_match	Немає збігів

@@ -125,6 +125,7 @@ acct_mobile	Nombor telefon bimbit
 acct_send_sms	Hantar kod SMS
 acct_sms_code	Kod SMS
 acct_sms_expired	Sesi SMS telah tamat — minta kod baharu.
+acct_auth_timeout	Tidak dapat menghubungi perkhidmatan log masuk. Semak sambungan Internet anda dan muat semula halaman.
 acct_confirm_code	Sahkan kod
 acct_signed_in	Telah log masuk
 acct_signed_in_as	Log masuk sebagai
@@ -134,7 +135,7 @@ acct_cloud_username	Nama pengguna awan
 acct_plan	Pelan
 acct_resend_verify	Hantar semula e-mel pengesahan
 acct_sign_out	Log keluar
-acct_cloud_sandbox	Kumkaj Cloud (persekitaran ujian)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Kata laluan semasa
 acct_email_for_password	E-mel untuk log masuk dengan kata laluan
 acct_new_password	Kata laluan baharu
@@ -153,7 +154,7 @@ shop_cart	Troli
 shop_cart_empty_hint	Troli anda kosong. Tambah Steady, Swift atau Priority.
 shop_checkout	Pembayaran
 shop_clear	Kosongkan
-shop_checkout_hint	Pembayaran akan melog masuk anda di Akaun, kemudian memulakan bayaran (simulasi persekitaran ujian, atau Paddle apabila kunci ditetapkan).
+shop_checkout_hint	Pembayaran akan melog masuk anda di Akaun, kemudian memulakan bayaran.
 acct_billing_hint	Pelan tahunan — cukai ditambah semasa pembayaran oleh get laluan. Penggunaan setempat kekal percuma selamanya. Tersuai ialah sebut harga (mungkin lebih rendah daripada Steady atau lebih tinggi daripada Priority).
 shop_cloud_plans	Pelan awan
 acct_federated	Log masuk bersekutu
@@ -181,7 +182,6 @@ acct_pw_hint_add	Tambah kata laluan supaya anda juga boleh log masuk dengan e-me
 acct_pw_change	Tukar kata laluan
 acct_pw_add	Tambah kata laluan
 acct_billing_off	Pengebilan belum didayakan pada API awan.
-acct_billing_no_provider	Tiada penyedia pengebilan sebenar didayakan pada API awan (simulasi hanya setempat).
 price_quote	Sebut harga
 price_per_year	₹{amount}/thn tidak termasuk cukai
 acct_pay_received	Bayaran diterima — menyegarkan pelan anda…
@@ -229,3 +229,7 @@ plan_swift_blurb	Awan langsung · 25 GB · lebar jalur sederhana
 plan_priority_blurb	Awan langsung · 50 GB · lebar jalur standard tertinggi
 plan_custom_title	Tersuai
 plan_custom_blurb	Kuota & lebar jalur yang dipersetujui. Sebut harga mungkin lebih rendah daripada Steady atau lebih tinggi daripada Priority.
+boot_reload	Muat semula
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tiada yang sepadan

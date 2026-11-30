@@ -175,6 +175,7 @@ acct_mobile	موبائل نمبر
 acct_send_sms	SMS ڪوڊ موڪليو
 acct_sms_code	SMS ڪوڊ
 acct_sms_expired	ايس ايم ايس سيشن ختم ٿي وئي — نئون ڪوڊ گهرايو.
+acct_auth_timeout	سائن ان جي خدمتن سان رابطو نه ٿي سگهيو. پنهنجو انٽرنيٽ جانچيو ۽ صفحو تازو ڪريو.
 acct_confirm_code	ڪوڊ جي تصديق ڪريو
 acct_signed_in	سائن ان ٿيل
 acct_signed_in_as	هن طور سائن ان
@@ -184,7 +185,6 @@ acct_cloud_username	ڪلائوڊ يوزر نيم
 acct_plan	پلان
 acct_resend_verify	تصديقي اي ميل ٻيهر موڪليو
 acct_sign_out	سائن آئوٽ
-acct_cloud_sandbox	Kumkaj Cloud (سينڊ باڪس)
 acct_current_password	موجوده پاسورڊ
 acct_email_for_password	پاسورڊ سائن ان لاءِ اي ميل
 acct_new_password	نئون پاسورڊ
@@ -203,7 +203,7 @@ shop_cart	ڪارٽ
 shop_cart_empty_hint	توهان جو ڪارٽ خالي آهي. Steady، Swift يا Priority شامل ڪريو.
 shop_checkout	چيڪ آئوٽ
 shop_clear	صاف ڪريو
-shop_checkout_hint	چيڪ آئوٽ توهان کي کاتي ۾ سائن ان ڪرائي ٿو، پوءِ ادائگي شروع ڪري ٿو (سينڊ باڪس موڪ، يا ڪيز سيٽ هجڻ تي Paddle).
+shop_checkout_hint	چيڪ آئوٽ توهان کي کاتي ۾ سائن ان ڪرائي ٿو، پوءِ ادائگي شروع ڪري ٿو.
 acct_billing_hint	سالياني پلان — چيڪ آئوٽ تي گيٽ وي ٽيڪس شامل ڪري ٿو. مقامي استعمال هميشه مفت رهي ٿو. ڪسٽم هڪ ڪوٽيشن آهي (Steady کان گهٽ يا Priority کان وڌيڪ ٿي سگهي ٿي).
 shop_cloud_plans	ڪلائوڊ پلان
 acct_federated	فيڊريٽڊ سائن ان
@@ -231,7 +231,6 @@ acct_pw_hint_add	پاسورڊ شامل ڪريو ته جيئن اي ميل سان
 acct_pw_change	پاسورڊ بدلايو
 acct_pw_add	پاسورڊ شامل ڪريو
 acct_billing_off	ڪلائوڊ API تي بلنگ اڃا فعال ناهي.
-acct_billing_no_provider	ڪلائوڊ API تي ڪو حقيقي بلنگ فراهم ڪندڙ فعال ناهي (موڪ صرف مقامي آهي).
 price_quote	ڪوٽيشن
 price_per_year	₹{amount}/سال، ٽيڪس کان سواءِ
 acct_pay_received	ادائگي ملي وئي — توهان جو پلان تازو ٿي رهيو آهي…
@@ -279,3 +278,6 @@ plan_swift_blurb	لائيو ڪلائوڊ · 25 GB · وچولي بينڊوڊٿ
 plan_priority_blurb	لائيو ڪلائوڊ · 50 GB · سڀ کان وڌيڪ معياري بينڊوڊٿ
 plan_custom_title	ڪسٽم
 plan_custom_blurb	طئي ٿيل ڪوٽا ۽ بينڊوڊٿ. ڪوٽيشن Steady کان گهٽ يا Priority کان وڌيڪ ٿي سگهي ٿي.
+lang_search_placeholder	{n} ٻولين ۾ ڳوليو…
+lang_search_label	ٻوليون ڳوليو
+lang_no_match	ڪا ٻولي نه ملي

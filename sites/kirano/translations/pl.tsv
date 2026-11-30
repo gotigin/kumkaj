@@ -125,6 +125,7 @@ acct_mobile	Numer komórkowy
 acct_send_sms	Wyślij kod SMS
 acct_sms_code	Kod SMS
 acct_sms_expired	Sesja SMS wygasła — poproś o nowy kod.
+acct_auth_timeout	Nie udało się połączyć z usługami logowania. Sprawdź połączenie z internetem i odśwież stronę.
 acct_confirm_code	Potwierdź kod
 acct_signed_in	Zalogowano
 acct_signed_in_as	Zalogowano jako
@@ -134,7 +135,7 @@ acct_cloud_username	Nazwa użytkownika w chmurze
 acct_plan	Pakiet
 acct_resend_verify	Wyślij ponownie e-mail weryfikacyjny
 acct_sign_out	Wyloguj się
-acct_cloud_sandbox	Kumkaj Cloud (piaskownica)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Obecne hasło
 acct_email_for_password	E-mail do logowania hasłem
 acct_new_password	Nowe hasło
@@ -153,7 +154,7 @@ shop_cart	Koszyk
 shop_cart_empty_hint	Twój koszyk jest pusty. Dodaj Steady, Swift lub Priority.
 shop_checkout	Do kasy
 shop_clear	Wyczyść
-shop_checkout_hint	Przejście do kasy najpierw loguje cię na Konto, potem uruchamia płatność (symulacja w piaskownicy lub Paddle, gdy klucze są ustawione).
+shop_checkout_hint	Przejście do kasy najpierw loguje cię na Konto, potem uruchamia płatność.
 acct_billing_hint	Roczne pakiety — podatek dolicza bramka płatnicza przy płatności. Użytek lokalny zostaje za darmo na zawsze. Pakiet indywidualny to wycena (może być poniżej Steady lub powyżej Priority).
 shop_cloud_plans	Pakiety chmurowe
 acct_federated	Logowanie federacyjne
@@ -181,7 +182,6 @@ acct_pw_hint_add	Dodaj hasło, aby logować się także e-mailem (przydatne, gdy
 acct_pw_change	Zmień hasło
 acct_pw_add	Dodaj hasło
 acct_billing_off	Rozliczenia w API chmury nie są jeszcze włączone.
-acct_billing_no_provider	W API chmury nie włączono żadnego prawdziwego dostawcy płatności (symulacja tylko lokalnie).
 price_quote	Wycena
 price_per_year	₹{amount}/rok netto
 acct_pay_received	Płatność otrzymana — odświeżamy twój pakiet…
@@ -229,3 +229,7 @@ plan_swift_blurb	Chmura na żywo · 25 GB · średnia przepustowość
 plan_priority_blurb	Chmura na żywo · 50 GB · najwyższa standardowa przepustowość
 plan_custom_title	Indywidualny
 plan_custom_blurb	Uzgodniony limit i przepustowość. Wycena może być poniżej Steady lub powyżej Priority.
+boot_reload	Załaduj ponownie
+lang_search_placeholder	Szukaj wśród {n} języków…
+lang_search_label	Wyszukiwanie języków
+lang_no_match	Żaden język nie pasuje

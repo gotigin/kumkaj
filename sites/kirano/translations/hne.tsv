@@ -125,6 +125,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजव
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खतम हो गे — नवा कोड मांगव।
+acct_auth_timeout	साइन-इन सेवा ले संपर्क नइ हो सकिस। अपन इंटरनेट जांचव अउ पन्ना ला ताजा करव।
 acct_confirm_code	कोड पक्का करव
 acct_signed_in	साइन इन होगे
 acct_signed_in_as	ए रूप म साइन इन
@@ -134,7 +135,7 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुस्टि ईमेल फेर ले भेजव
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	अभी के पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन बर ईमेल
 acct_new_password	नवा पासवर्ड
@@ -153,7 +154,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तुंहर कार्ट खाली हे। Steady, Swift या Priority जोड़व।
 shop_checkout	चेकआउट
 shop_clear	मिटावव
-shop_checkout_hint	चेकआउट तुमन ला खाता म साइन इन कराथे, फेर भुगतान सुरू करथे (सैंडबॉक्स मॉक, या कुंजी सेट रहे म Paddle)।
+shop_checkout_hint	चेकआउट तुमन ला खाता म साइन इन कराथे, फेर भुगतान सुरू करथे।
 acct_billing_hint	सालाना प्लान — चेकआउट म गेटवे टैक्स जोड़थे। लोकल इस्तेमाल हमेशा मुफत रहिथे। कस्टम एक कोटेसन हे (Steady ले कम या Priority ले जादा हो सकथे)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -181,7 +182,6 @@ acct_pw_hint_add	एक पासवर्ड जोड़व ताकि ई�
 acct_pw_change	पासवर्ड बदलव
 acct_pw_add	पासवर्ड जोड़व
 acct_billing_off	क्लाउड API म बिलिंग अभी चालू नइ हे।
-acct_billing_no_provider	क्लाउड API म कोनो असली बिलिंग प्रोवाइडर चालू नइ हे (मॉक सिरिफ लोकल हे)।
 price_quote	कोटेसन
 price_per_year	₹{amount}/साल, टैक्स छोड़ के
 acct_pay_received	भुगतान मिलगे — तुंहर प्लान ताजा होवत हे…
@@ -229,3 +229,7 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · बीच के �
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सबले ऊँच मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा अउ बैंडविड्थ। कोटेसन Steady ले कम या Priority ले जादा हो सकथे।
+boot_reload	फेर ले लोड करव
+lang_search_placeholder	{n} भाषा म खोजव…
+lang_search_label	भाषा खोजव
+lang_no_match	कुछु नइ मिलिस

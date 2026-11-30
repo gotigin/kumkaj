@@ -149,6 +149,7 @@ acct_mobile	Broj mobitela
 acct_send_sms	Pošalji SMS kod
 acct_sms_code	SMS kod
 acct_sms_expired	SMS sesija je istekla — zatražite novi kôd.
+acct_auth_timeout	Nije moguće povezati se s uslugama za prijavu. Provjerite vezu i osvježite stranicu.
 acct_confirm_code	Potvrdi kod
 acct_signed_in	Prijavljeni ste
 acct_signed_in_as	Prijavljeni račun
@@ -158,7 +159,7 @@ acct_cloud_username	Korisničko ime u oblaku
 acct_plan	Paket
 acct_resend_verify	Ponovno pošalji e-poruku za potvrdu
 acct_sign_out	Odjava
-acct_cloud_sandbox	Kumkaj Cloud (testno okruženje)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Trenutačna lozinka
 acct_email_for_password	E-pošta za prijavu lozinkom
 acct_new_password	Nova lozinka
@@ -177,7 +178,7 @@ shop_cart	Košarica
 shop_cart_empty_hint	Košarica je prazna. Dodajte Steady, Swift ili Priority.
 shop_checkout	Na blagajnu
 shop_clear	Isprazni
-shop_checkout_hint	Blagajna vas najprije prijavi na račun, a zatim pokreće plaćanje (testna simulacija ili Paddle kad su ključevi postavljeni).
+shop_checkout_hint	Blagajna vas najprije prijavi na račun, a zatim pokreće plaćanje.
 acct_billing_hint	Godišnji paketi — porez dodaje platni pristupnik pri plaćanju. Lokalna upotreba ostaje zauvijek besplatna. Po mjeri je ponuda (može biti ispod Steadyja ili iznad Priorityja).
 shop_cloud_plans	Paketi u oblaku
 acct_federated	Federirana prijava
@@ -205,7 +206,6 @@ acct_pw_hint_add	Dodajte lozinku kako biste se mogli prijaviti i e-poštom (kori
 acct_pw_change	Promijeni lozinku
 acct_pw_add	Dodaj lozinku
 acct_billing_off	Naplata još nije uključena u API-ju oblaka.
-acct_billing_no_provider	U API-ju oblaka nije uključen nijedan stvarni pružatelj plaćanja (simulacija je samo lokalna).
 price_quote	Ponuda
 price_per_year	₹{amount}/god. bez poreza
 acct_pay_received	Plaćanje primljeno — osvježavamo vaš paket…
@@ -253,3 +253,19 @@ plan_swift_blurb	Aktivni oblak · 25 GB · srednja propusnost
 plan_priority_blurb	Aktivni oblak · 50 GB · najviša standardna propusnost
 plan_custom_title	Po mjeri
 plan_custom_blurb	Dogovorena kvota i propusnost. Ponuda može biti ispod Steadyja ili iznad Priorityja.
+boot_aria	Učitava se Moklanjo
+boot_line_desk	Zaprimite. Označite. Predajte. Pratite. Obračunajte.
+boot_line_offline	Jedan kurirski šalter, s internetom ili bez njega
+boot_line_books	Stranke, knjige, pouzeće, naljepnice i praćenje
+boot_loading	Učitavanje…
+boot_loading_percent	Učitavanje {percent} %
+boot_starting	Pokretanje…
+boot_slow	Ako je veza spora, učitavanje može potrajati malo dulje.
+boot_failed_network	Stranica se nije mogla učitati. Provjerite vezu.
+boot_failed_status	Stranica se nije mogla učitati ({status}).
+boot_failed_start	Stranica se nije mogla pokrenuti.
+boot_no_webgl	Ovoj stranici potreban je WebGL, koji je isključen u ovom pregledniku.
+boot_reload	Ponovno učitaj
+lang_search_placeholder	Pretražite {n} jezika…
+lang_search_label	Pretraga jezika
+lang_no_match	Nijedan jezik ne odgovara

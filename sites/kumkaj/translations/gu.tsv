@@ -62,6 +62,7 @@ book_a_parcel_or_take	પાર્સલ બુક કરો કે ઑર્ડ
 save_the_bill_or_docket	બિલ કે ડૉકેટ સાચવો
 day_book_totals	રોજમેળનો સરવાળો
 find_an_old_sale	જૂનું વેચાણ શોધો
+working	કામ કરે છે
 the_internet_is_on_and	ઇન્ટરનેટ ચાલુ છે — અને કાઉન્ટર તે વાપરતું નથી.
 things_that_leave_the_shop	દુકાનની બહાર જતી વસ્તુઓને, જેમ કે WhatsApp રસીદ, પહોંચવા હજી ઇન્ટરનેટ જોઈએ.
 n_05_price	05 · ભાવ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · આ કોણ બનાવે છે
 made_under_gotigin	Gotigin હેઠળ બનેલું.
 trademark	ટ્રેડમાર્ક
 memon_for_find_it_pronounced	મેમણ ભાષામાં “શોધી કાઢ” · ઉચ્ચાર ગો-ટી-ગીન
+gotigin_slogan	જ્યાં ટેક્નોલોજી શોધને મળે છે.
 company	કંપની
+director	ડિરેક્ટર
 brand	બ્રાન્ડ
 concrete_business_operating_system_apps	નક્કર બિઝનેસ ઑપરેટિંગ સિસ્ટમ ઍપ્સ
 products	પ્રોડક્ટ્સ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com માટે રેસ્ટોરન્ટ ક�
 shop_kirano_blurb	kirano.shop માટે કરિયાણા કાઉન્ટર ક્લાઉડ
 shop_tabiyat_blurb	tabiyat.shop માટે ફાર્મસી કાઉન્ટર ક્લાઉડ
 shop_open_shop	શૉપ ખોલો
+lang_search_placeholder	{n} ભાષાઓમાં શોધો…
+lang_search_label	ભાષાઓ શોધો
+lang_no_match	કંઈ મળતું નથી

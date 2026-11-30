@@ -62,6 +62,7 @@ book_a_parcel_or_take	পার্সেল বুক করুন বা অর
 save_the_bill_or_docket	বিল বা ডকেট সেভ করুন
 day_book_totals	দিনের খাতার মোট
 find_an_old_sale	পুরোনো বিক্রি খুঁজুন
+working	কাজ করছে
 the_internet_is_on_and	ইন্টারনেট চালু — আর কাউন্টার সেটা ব্যবহার করছে না।
 things_that_leave_the_shop	যা দোকানের বাইরে যায়, যেমন WhatsApp রসিদ, পৌঁছাতে এখনো ইন্টারনেট লাগে।
 n_05_price	05 · দাম
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · কে বানায়
 made_under_gotigin	Gotigin-এর অধীনে তৈরি।
 trademark	ট্রেডমার্ক
 memon_for_find_it_pronounced	মেমন ভাষায় “খুঁজে নাও” · উচ্চারণ গো-টি-গিন
+gotigin_slogan	যেখানে প্রযুক্তি আবিষ্কারের সঙ্গে মেলে।
 company	কোম্পানি
+director	পরিচালক
 brand	ব্র্যান্ড
 concrete_business_operating_system_apps	বাস্তব কাজের বিজনেস অপারেটিং সিস্টেম অ্যাপ
 products	প্রোডাক্ট
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-এর জন্য রেস্তোরাঁ �
 shop_kirano_blurb	kirano.shop-এর জন্য মুদির কাউন্টারের ক্লাউড
 shop_tabiyat_blurb	tabiyat.shop-এর জন্য ফার্মেসির কাউন্টারের ক্লাউড
 shop_open_shop	শপ খুলুন
+lang_search_placeholder	{n}টি ভাষায় খুঁজুন…
+lang_search_label	ভাষা খুঁজুন
+lang_no_match	কিছু মেলেনি

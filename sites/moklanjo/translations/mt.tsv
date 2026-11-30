@@ -149,6 +149,7 @@ acct_mobile	Numru tal-mowbajl
 acct_send_sms	Ibgħat kodiċi SMS
 acct_sms_code	Kodiċi SMS
 acct_sms_expired	Is-sessjoni tal-SMS skadiet — itlob kodiċi ġdid.
+acct_auth_timeout	Ma setgħux jintlaħqu s-servizzi tad-dħul. Iċċekkja l-konnessjoni tal-internet tiegħek u aġġorna l-paġna.
 acct_confirm_code	Ikkonferma l-kodiċi
 acct_signed_in	Dħalt
 acct_signed_in_as	Dħalt bħala
@@ -158,7 +159,7 @@ acct_cloud_username	Isem tal-utent fil-cloud
 acct_plan	Pjan
 acct_resend_verify	Erġa’ ibgħat l-imejl tal-verifika
 acct_sign_out	Oħroġ
-acct_cloud_sandbox	Kumkaj Cloud (ambjent tal-provi)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Kelma tal-passaġġ attwali
 acct_email_for_password	Imejl għad-dħul bil-kelma tal-passaġġ
 acct_new_password	Kelma tal-passaġġ ġdida
@@ -177,7 +178,7 @@ shop_cart	Karrettun
 shop_cart_empty_hint	Il-karrettun tiegħek huwa vojt. Żid Steady, Swift jew Priority.
 shop_checkout	Ħallas
 shop_clear	Battal
-shop_checkout_hint	Il-ħlas l-ewwel jdaħħlek fil-Kont, imbagħad jibda l-pagament (simulazzjoni fl-ambjent tal-provi jew Paddle meta ċ-ċwievet ikunu ssettjati).
+shop_checkout_hint	Il-ħlas l-ewwel jdaħħlek fil-Kont, imbagħad jibda l-pagament.
 acct_billing_hint	Pjanijiet annwali — it-taxxa jżidha l-gateway mal-ħlas. L-użu lokali jibqa’ b’xejn għal dejjem. Il-pjan personalizzat huwa b’kwotazzjoni (jista’ jkun inqas minn Steady jew aktar minn Priority).
 shop_cloud_plans	Pjanijiet tal-cloud
 acct_federated	Dħul federat
@@ -205,7 +206,6 @@ acct_pw_hint_add	Żid kelma tal-passaġġ biex tkun tista’ tidħol ukoll bl-im
 acct_pw_change	Biddel il-kelma tal-passaġġ
 acct_pw_add	Żid kelma tal-passaġġ
 acct_billing_off	Il-ħlas għadu mhux attivat fuq l-API tal-cloud.
-acct_billing_no_provider	L-ebda fornitur reali tal-ħlas mhu attivat fuq l-API tal-cloud (is-simulazzjoni hija lokali biss).
 price_quote	Kwotazzjoni
 price_per_year	₹{amount}/sena mingħajr taxxa
 acct_pay_received	Il-ħlas wasal — qed naġġornaw il-pjan tiegħek…
@@ -253,3 +253,19 @@ plan_swift_blurb	Cloud attiv · 25 GB · wisa’ tal-banda medju
 plan_priority_blurb	Cloud attiv · 50 GB · l-ogħla wisa’ tal-banda standard
 plan_custom_title	Personalizzat
 plan_custom_blurb	Kwota u wisa’ tal-banda miftiehma. Il-kwotazzjoni tista’ tkun inqas minn Steady jew aktar minn Priority.
+boot_aria	Qed jitgħabba Moklanjo
+boot_line_desk	Irreġistra. Immarka. Ikkonsenja. Itraċċa. Saldja.
+boot_line_offline	Kawnter wieħed tal-kurjer, bl-internet jew mingħajru
+boot_line_books	Partijiet, kotba, ħlas mal-kunsinna, tikketti u traċċar
+boot_loading	Qed jitgħabba…
+boot_loading_percent	Qed jitgħabba {percent}%
+boot_starting	Qed jibda…
+boot_slow	B’konnessjoni bil-mod, it-tagħbija tista’ ddum ftit aktar.
+boot_failed_network	Din il-paġna ma setgħetx titgħabba. Iċċekkja l-konnessjoni.
+boot_failed_status	Din il-paġna ma setgħetx titgħabba ({status}).
+boot_failed_start	Din il-paġna ma setgħetx tibda.
+boot_no_webgl	Din il-paġna teħtieġ WebGL, li huwa mitfi f’dan il-browser.
+boot_reload	Erġa’ għabbi
+lang_search_placeholder	Fittex fost {n}-il lingwa…
+lang_search_label	Fittex il-lingwi
+lang_no_match	Xejn ma jaqbel

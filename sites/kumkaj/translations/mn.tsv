@@ -62,6 +62,7 @@ book_a_parcel_or_take	Илгээмж хүлээн авах эсвэл захиа
 save_the_bill_or_docket	Тооцоо эсвэл баримтыг хадгалах
 day_book_totals	Өдрийн дэвтрийн нийлбэр
 find_an_old_sale	Хуучин борлуулалтыг олох
+working	Ажиллаж байна
 the_internet_is_on_and	Интернэт асаалттай — гэхдээ касс түүнийг ашиглахгүй байна.
 things_that_leave_the_shop	Дэлгүүрээс гарах зүйлс, жишээлбэл WhatsApp баримт, хүрэхийн тулд интернэт шаардлагатай хэвээр.
 n_05_price	05 · ҮНЭ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ХЭН ХИЙДЭГ
 made_under_gotigin	Gotigin-ийн дор бүтээсэн.
 trademark	БАРААНЫ ТЭМДЭГ
 memon_for_find_it_pronounced	Memon хэлээр «үүнийг ол» · дуудлага go-tee-geen
+gotigin_slogan	Технологи нээлтийг угтах газар.
 company	КОМПАНИ
+director	Захирал
 brand	БРЭНД
 concrete_business_operating_system_apps	Бизнесийн тодорхой үйлдлийн системийн аппууд
 products	БҮТЭЭГДЭХҮҮН
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-д зориулсан рестораны үүл
 shop_kirano_blurb	kirano.shop-д зориулсан хүнсний кассын үүл
 shop_tabiyat_blurb	tabiyat.shop-д зориулсан эмийн сангийн кассын үүл
 shop_open_shop	Дэлгүүр нээх
+lang_search_placeholder	{n} хэлнээс хайх…
+lang_search_label	Хэл хайх
+lang_no_match	Тохирох зүйл алга

@@ -175,6 +175,7 @@ acct_mobile	Ұялы телефон нөмірі
 acct_send_sms	SMS кодын жіберу
 acct_sms_code	SMS коды
 acct_sms_expired	SMS сеансының мерзімі аяқталды — жаңа код сұраңыз.
+acct_auth_timeout	Кіру қызметтеріне қосылу мүмкін болмады. Интернет байланысын тексеріп, бетті жаңартыңыз.
 acct_confirm_code	Кодты растау
 acct_signed_in	Кірді
 acct_signed_in_as	Кірген аккаунт
@@ -184,7 +185,6 @@ acct_cloud_username	Бұлттағы пайдаланушы аты
 acct_plan	Тариф
 acct_resend_verify	Растау хатын қайта жіберу
 acct_sign_out	Шығу
-acct_cloud_sandbox	Kumkaj Cloud (сынақ ортасы)
 acct_current_password	Ағымдағы құпиясөз
 acct_email_for_password	Құпиясөзбен кіруге арналған пошта
 acct_new_password	Жаңа құпиясөз
@@ -203,7 +203,7 @@ shop_cart	Себет
 shop_cart_empty_hint	Себетіңіз бос. Steady, Swift немесе Priority қосыңыз.
 shop_checkout	Төлеу
 shop_clear	Тазалау
-shop_checkout_hint	Төлеу алдымен сізді Аккаунтқа кіргізеді, содан кейін төлемді бастайды (сынақ ортасындағы имитация немесе кілттер бапталса Paddle).
+shop_checkout_hint	Төлеу алдымен сізді Аккаунтқа кіргізеді, содан кейін төлемді бастайды.
 acct_billing_hint	Жылдық тарифтер — салықты төлем кезінде төлем шлюзі қосады. Жергілікті пайдалану мәңгі тегін. Жеке тариф — баға ұсынысы (Steady-ден төмен немесе Priority-ден жоғары болуы мүмкін).
 shop_cloud_plans	Бұлт тарифтері
 acct_federated	Біріктірілген кіру
@@ -231,7 +231,6 @@ acct_pw_hint_add	Электрондық поштамен де кіре алу ү
 acct_pw_change	Құпиясөзді өзгерту
 acct_pw_add	Құпиясөз қосу
 acct_billing_off	Бұлт API-да төлем жүйесі әлі қосылмаған.
-acct_billing_no_provider	Бұлт API-да нақты төлем провайдері қосылмаған (имитация тек жергілікті).
 price_quote	Баға ұсынысы
 price_per_year	₹{amount}/жыл, салықсыз
 acct_pay_received	Төлем алынды — тарифіңіз жаңартылуда…
@@ -279,3 +278,6 @@ plan_swift_blurb	Тікелей бұлт · 25 GB · орташа өткізу �
 plan_priority_blurb	Тікелей бұлт · 50 GB · ең жоғары стандартты өткізу жолағы
 plan_custom_title	Жеке
 plan_custom_blurb	Келісілген квота мен өткізу жолағы. Ұсыныс Steady-ден төмен немесе Priority-ден жоғары болуы мүмкін.
+lang_search_placeholder	{n} тілден іздеу…
+lang_search_label	Тілдерді іздеу
+lang_no_match	Сәйкес нәтиже жоқ

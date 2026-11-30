@@ -62,6 +62,7 @@ book_a_parcel_or_take	Posylka kabul ediň ýa-da sargyt alyň
 save_the_bill_or_docket	Hasaby ýa-da ýük resminamasyny saklaň
 day_book_totals	Gündelik kitabyň jemleri
 find_an_old_sale	Köne satyşy tapyň
+working	Işleýär
 the_internet_is_on_and	Internet açyk — ýöne kassa ony ulanmaýar.
 things_that_leave_the_shop	Dükandan çykýan zatlar, meselem WhatsApp çeki, barmak üçin henizem internete mätäç.
 n_05_price	05 · BAHA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KIM DÖREDÝÄR
 made_under_gotigin	Gotigin astynda döredildi.
 trademark	SÖWDA BELGISI
 memon_for_find_it_pronounced	Memon dilinde «ony tap» · aýdylyşy go-tee-geen
+gotigin_slogan	Tehnologiýa açyş bilen duşýan ýer.
 company	KOMPANIÝA
+director	Direktor
 brand	BREND
 concrete_business_operating_system_apps	Anyk biznes operasion ulgamynyň programmalary
 products	ÖNÜMLER
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com üçin restoran buludy
 shop_kirano_blurb	kirano.shop üçin azyk kassasynyň buludy
 shop_tabiyat_blurb	tabiyat.shop üçin dermanhana kassasynyň buludy
 shop_open_shop	Dükany açmak
+lang_search_placeholder	{n} dilden gözläň…
+lang_search_label	Dil gözlegi
+lang_no_match	Laýyk gelýän netije ýok

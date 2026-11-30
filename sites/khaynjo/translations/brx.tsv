@@ -175,6 +175,7 @@ acct_mobile	मबाइल नम्बर
 acct_send_sms	SMS कड दैथाय हो
 acct_sms_code	SMS कड
 acct_sms_expired	एसएमएस सेसन खुंनाय जादों — गोदान कोड बिनाय।
+acct_auth_timeout	साइन इन सेवाफोरजों सोमोन्दो दाजाबनो हायाखै। नोंनि इन्टारनेट सोमोन्दोखौ नायफिन आरो बिलाइखौ गोदान खालाम।
 acct_confirm_code	कड थार खालाम
 acct_signed_in	साइन इन जाबाय
 acct_signed_in_as	बे बादियै साइन इन
@@ -184,7 +185,6 @@ acct_cloud_username	क्लाउड युजारनेम
 acct_plan	प्लान
 acct_resend_verify	थार खालामनाय ईमेल फिन दैथाय हो
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (स्यान्डबक्स)
 acct_current_password	दानि पासवार्ड
 acct_email_for_password	पासवार्ड साइन इननि थाखाय ईमेल
 acct_new_password	गोदान पासवार्ड
@@ -203,7 +203,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	नोंनि कार्टआ लांदां। Steady, Swift एबा Priority दाजाब।
 shop_checkout	चेकआउट
 shop_clear	बोखार
-shop_checkout_hint	चेकआउटआ नोंखौ एकाउन्टआव साइन इन खालामहोयो, अब्ला रां होनाय जागायो (स्यान्डबक्स मक, एबा की सेट दंब्ला Paddle)।
+shop_checkout_hint	चेकआउटआ नोंखौ एकाउन्टआव साइन इन खालामहोयो, अब्ला रां होनाय जागायो।
 acct_billing_hint	बोसोर फ्रोमनि प्लान — चेकआउटआव गेटवेआ ट्याक्स दाजाबो। लोकाल बाहायनाया गासै समाव बेसेन गैयै थायो। कास्टमआ मोनसे कोटेसन (Steady निख्राय खम एबा Priority निख्राय बांसिन जानो हायो)।
 shop_cloud_plans	क्लाउड प्लानफोर
 acct_federated	फेडारेटेड साइन इन
@@ -231,7 +231,6 @@ acct_pw_hint_add	ईमेलजोंबो साइन इन खालाम
 acct_pw_change	पासवार्ड सोलाय
 acct_pw_add	पासवार्ड दाजाब
 acct_billing_off	क्लाउड API आव बिलिं दासिम जागायाखै।
-acct_billing_no_provider	क्लाउड API आव जेबो थार बिलिं प्रभाइडार जागायाखै (मकआ लोकालल')।
 price_quote	कोटेसन
 price_per_year	₹{amount}/बोसोर, ट्याक्स गैयै
 acct_pay_received	रां मोनबाय — नोंनि प्लानखौ गोदान खालामगासिनो…
@@ -279,3 +278,6 @@ plan_swift_blurb	लाइभ क्लाउड · 25 GB · गेजेरन�
 plan_priority_blurb	लाइभ क्लाउड · 50 GB · गासैनिख्राय गोजौ स्टेन्डार्ड ब्यान्डविड्थ
 plan_custom_title	कास्टम
 plan_custom_blurb	राजि जानाय कोटा आरो ब्यान्डविड्थ। कोटेसनआ Steady निख्राय खम एबा Priority निख्राय बांसिन जानो हायो।
+lang_search_placeholder	{n} रावआव नागिर…
+lang_search_label	राव नागिर
+lang_no_match	जेबो मिलायाखै

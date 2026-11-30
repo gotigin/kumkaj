@@ -175,6 +175,7 @@ acct_mobile	Гар утасны дугаар
 acct_send_sms	SMS код илгээх
 acct_sms_code	SMS код
 acct_sms_expired	SMS сешн дууссан — шинэ код хүснэ үү.
+acct_auth_timeout	Нэвтрэх үйлчилгээнд холбогдож чадсангүй. Интернэт холболтоо шалгаад хуудсаа дахин ачаална уу.
 acct_confirm_code	Код баталгаажуулах
 acct_signed_in	Нэвтэрсэн
 acct_signed_in_as	Нэвтэрсэн бүртгэл
@@ -184,7 +185,6 @@ acct_cloud_username	Үүлэн дэх хэрэглэгчийн нэр
 acct_plan	Багц
 acct_resend_verify	Баталгаажуулах и-мэйлийг дахин илгээх
 acct_sign_out	Гарах
-acct_cloud_sandbox	Kumkaj Cloud (туршилтын орчин)
 acct_current_password	Одоогийн нууц үг
 acct_email_for_password	Нууц үгээр нэвтрэх и-мэйл
 acct_new_password	Шинэ нууц үг
@@ -203,7 +203,7 @@ shop_cart	Сагс
 shop_cart_empty_hint	Таны сагс хоосон байна. Steady, Swift эсвэл Priority нэмээрэй.
 shop_checkout	Төлбөр төлөх
 shop_clear	Цэвэрлэх
-shop_checkout_hint	Төлбөр төлөх нь эхлээд таныг Бүртгэлд нэвтрүүлж, дараа нь төлбөрийг эхлүүлнэ (туршилтын орчны дуураймал эсвэл түлхүүр тохируулсан бол Paddle).
+shop_checkout_hint	Төлбөр төлөх нь эхлээд таныг Бүртгэлд нэвтрүүлж, дараа нь төлбөрийг эхлүүлнэ.
 acct_billing_hint	Жилийн багцууд — татварыг төлбөрийн шлюз төлбөр төлөхөд нэмнэ. Дотоод хэрэглээ үүрд үнэгүй хэвээр. Тусгай багц бол үнийн санал (Steady-ээс доогуур эсвэл Priority-оос дээгүүр байж болно).
 shop_cloud_plans	Үүлэн багцууд
 acct_federated	Нэгдсэн нэвтрэлт
@@ -231,7 +231,6 @@ acct_pw_hint_add	И-мэйлээр бас нэвтрэх боломжтой бо
 acct_pw_change	Нууц үг солих
 acct_pw_add	Нууц үг нэмэх
 acct_billing_off	Үүлэн API дээр төлбөрийн систем одоогоор идэвхжээгүй.
-acct_billing_no_provider	Үүлэн API дээр жинхэнэ төлбөрийн үйлчилгээ үзүүлэгч идэвхжээгүй (дуураймал нь зөвхөн дотоодод).
 price_quote	Үнийн санал
 price_per_year	₹{amount}/жил, татваргүй
 acct_pay_received	Төлбөр хүлээн авлаа — таны багцыг шинэчилж байна…
@@ -279,3 +278,6 @@ plan_swift_blurb	Шууд үүл · 25 GB · дунд зурвасын өргө�
 plan_priority_blurb	Шууд үүл · 50 GB · стандартын хамгийн өндөр зурвасын өргөн
 plan_custom_title	Тусгай
 plan_custom_blurb	Тохиролцсон квот ба зурвасын өргөн. Санал Steady-ээс доогуур эсвэл Priority-оос дээгүүр байж болно.
+lang_search_placeholder	{n} хэлнээс хайх…
+lang_search_label	Хэл хайх
+lang_no_match	Тохирох зүйл алга

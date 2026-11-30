@@ -62,6 +62,7 @@ book_a_parcel_or_take	לקלוט חבילה או לקחת הזמנה
 save_the_bill_or_docket	לשמור את החשבון או את תעודת המשלוח
 day_book_totals	סכומי ספר היום
 find_an_old_sale	למצוא מכירה ישנה
+working	עובד
 the_internet_is_on_and	האינטרנט פועל — והדלפק לא משתמש בו.
 things_that_leave_the_shop	דברים שיוצאים מהחנות, כמו קבלה ב-WhatsApp, עדיין צריכים אינטרנט כדי להגיע.
 n_05_price	05 · מחיר
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · מי מייצר
 made_under_gotigin	נוצר תחת Gotigin.
 trademark	סימן מסחרי
 memon_for_find_it_pronounced	במֶמון: “מצא את זה” · נהגה go-tee-geen
+gotigin_slogan	המקום שבו הטכנולוגיה פוגשת את הגילוי.
 company	חברה
+director	דירקטור
 brand	מותג
 concrete_business_operating_system_apps	אפליקציות מעשיות של מערכות הפעלה לעסקים
 products	מוצרים
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	ענן מסעדה ל-khaynjo.com
 shop_kirano_blurb	ענן דלפק מכולת ל-kirano.shop
 shop_tabiyat_blurb	ענן דלפק בית מרקחת ל-tabiyat.shop
 shop_open_shop	פתיחת החנות
+lang_search_placeholder	חפשו בין {n} שפות…
+lang_search_label	חיפוש שפות
+lang_no_match	אין התאמה

@@ -122,6 +122,7 @@ acct_mobile	Мобилен номер
 acct_send_sms	Изпрати SMS код
 acct_sms_code	SMS код
 acct_sms_expired	Сесията за SMS изтече — поискайте нов код.
+acct_auth_timeout	Не успяхме да се свържем с услугите за вход. Проверете връзката си и презаредете страницата.
 acct_confirm_code	Потвърди кода
 acct_signed_in	Влезли сте
 acct_signed_in_as	Влезли сте като
@@ -131,7 +132,6 @@ acct_cloud_username	Потребителско име в облака
 acct_plan	План
 acct_resend_verify	Изпрати отново имейла за потвърждение
 acct_sign_out	Изход
-acct_cloud_sandbox	Kumkaj Cloud (тестова среда)
 acct_current_password	Текуща парола
 acct_email_for_password	Имейл за вход с парола
 acct_new_password	Нова парола
@@ -150,7 +150,7 @@ shop_cart	Количка
 shop_cart_empty_hint	Количката е празна. Добавете Steady, Swift или Priority.
 shop_checkout	Плащане
 shop_clear	Изчисти
-shop_checkout_hint	Плащането първо ви вписва в Профил, после стартира плащането (симулация в тестова среда или Paddle, когато ключовете са зададени).
+shop_checkout_hint	Плащането първо ви вписва в Профил, после стартира плащането.
 acct_billing_hint	Годишни планове — данъкът се добавя от платежния шлюз при плащане. Локалното ползване остава безплатно завинаги. Индивидуалният план е оферта (може да е под Steady или над Priority).
 shop_cloud_plans	Облачни планове
 acct_federated	Федеративен вход
@@ -178,7 +178,6 @@ acct_pw_hint_add	Добавете парола, за да влизате и с �
 acct_pw_change	Смени паролата
 acct_pw_add	Добави парола
 acct_billing_off	Плащанията още не са включени в облачния API.
-acct_billing_no_provider	В облачния API не е включен реален доставчик на плащания (симулацията е само локална).
 price_quote	Оферта
 price_per_year	₹{amount}/год. без данъци
 acct_pay_received	Плащането е получено — обновяваме плана ви…
@@ -226,3 +225,13 @@ plan_swift_blurb	Активен облак · 25 GB · средна пропус
 plan_priority_blurb	Активен облак · 50 GB · най-високата стандартна пропускателна способност
 plan_custom_title	Индивидуален
 plan_custom_blurb	Договорени квота и пропускателна способност. Офертата може да е под Steady или над Priority.
+boot_loading	Зареждане…
+boot_starting	Стартиране…
+boot_reload	Презареди
+boot_slow	При бавна връзка зареждането може да отнеме малко повече време.
+boot_load_failed	Страницата не можа да се зареди. Проверете връзката си.
+boot_start_failed	Страницата не можа да стартира.
+boot_no_webgl	Тази страница изисква WebGL, но той е изключен в този браузър.
+lang_search_placeholder	Търсене сред {n} езика…
+lang_search_label	Търсене на език
+lang_no_match	Няма съвпадения

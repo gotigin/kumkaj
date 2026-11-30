@@ -32,10 +32,15 @@ cp -f "$GUARD_SRC" "$OUT_DIR/js/mobile-viewport-guard.js"
 # Viewport: keep device-width; shell CSS owns min-width + overflow-x.
 # Drop auto_reload.js — it polls /$watch, which only cargo-makepad's
 # hot-reload server implements (a plain static server / Firebase 404 forever).
+# For the same reason the browser-issue reporter keeps its hook
+# (window.makepad_report_browser_issue, which web.js calls) but no longer
+# sends to /$report_error: every page error added a 404 request, and the
+# error itself is already in the console.
 TMP="$INDEX.tmp"
 awk -v css="$CSS_REL" -v guard="$GUARD_REL" '
   /<html(>|[[:space:]])/ { print "    <html lang=\"en\">"; next }
   /auto_reload\.js/ { next }
+  /fetch\(.\/\$report_error/ { next }
   /name="viewport"/ {
     print "        <meta name='\''viewport'\'' content='\''width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'\'' />"
     next

@@ -125,6 +125,7 @@ acct_mobile	Mobiliojo telefono numeris
 acct_send_sms	Siųsti SMS kodą
 acct_sms_code	SMS kodas
 acct_sms_expired	SMS seansas baigėsi — paprašykite naujo kodo.
+acct_auth_timeout	Nepavyko susisiekti su prisijungimo paslaugomis. Patikrinkite interneto ryšį ir atnaujinkite puslapį.
 acct_confirm_code	Patvirtinti kodą
 acct_signed_in	Prisijungta
 acct_signed_in_as	Prisijungta kaip
@@ -134,7 +135,7 @@ acct_cloud_username	Debesies naudotojo vardas
 acct_plan	Planas
 acct_resend_verify	Iš naujo siųsti patvirtinimo laišką
 acct_sign_out	Atsijungti
-acct_cloud_sandbox	Kumkaj Cloud (bandomoji aplinka)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Dabartinis slaptažodis
 acct_email_for_password	El. paštas prisijungimui slaptažodžiu
 acct_new_password	Naujas slaptažodis
@@ -153,7 +154,7 @@ shop_cart	Krepšelis
 shop_cart_empty_hint	Jūsų krepšelis tuščias. Pridėkite Steady, Swift arba Priority.
 shop_checkout	Apmokėti
 shop_clear	Išvalyti
-shop_checkout_hint	Apmokant pirmiausia prisijungiate skiltyje Paskyra, tada prasideda mokėjimas (bandomosios aplinkos imitacija arba Paddle, kai nustatyti raktai).
+shop_checkout_hint	Apmokant pirmiausia prisijungiate skiltyje Paskyra, tada prasideda mokėjimas.
 acct_billing_hint	Metiniai planai — mokesčius prideda mokėjimų tarpininkas apmokant. Vietinis naudojimas lieka nemokamas visam laikui. Individualus planas — pagal pasiūlymą (gali būti mažiau nei Steady ar daugiau nei Priority).
 shop_cloud_plans	Debesies planai
 acct_federated	Federacinis prisijungimas
@@ -181,7 +182,6 @@ acct_pw_hint_add	Pridėkite slaptažodį, kad galėtumėte prisijungti ir el. pa
 acct_pw_change	Keisti slaptažodį
 acct_pw_add	Pridėti slaptažodį
 acct_billing_off	Atsiskaitymai debesies API dar neįjungti.
-acct_billing_no_provider	Debesies API neįjungtas joks tikras mokėjimų teikėjas (imitacija veikia tik vietoje).
 price_quote	Pasiūlymas
 price_per_year	₹{amount}/metus be mokesčių
 acct_pay_received	Mokėjimas gautas — atnaujiname jūsų planą…
@@ -229,3 +229,7 @@ plan_swift_blurb	Aktyvus debesis · 25 GB · vidutinis pralaidumas
 plan_priority_blurb	Aktyvus debesis · 50 GB · didžiausias standartinis pralaidumas
 plan_custom_title	Individualus
 plan_custom_blurb	Sutarta kvota ir pralaidumas. Pasiūlymas gali būti mažesnis nei Steady ar didesnis nei Priority.
+boot_reload	Įkelti iš naujo
+lang_search_placeholder	Ieškokite tarp {n} kalbų…
+lang_search_label	Kalbų paieška
+lang_no_match	Neatitinka jokia kalba

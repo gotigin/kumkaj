@@ -122,6 +122,7 @@ acct_mobile	Рақами мобилӣ
 acct_send_sms	Фиристодани рамзи SMS
 acct_sms_code	Рамзи SMS
 acct_sms_expired	Сессияи SMS ба охир расид — рамзи нав дархост кунед.
+acct_auth_timeout	Ба хадамоти воридшавӣ пайваст шудан нашуд. Пайвасти интернетро санҷед ва саҳифаро нав кунед.
 acct_confirm_code	Тасдиқи рамз
 acct_signed_in	Ворид шудед
 acct_signed_in_as	Ворид шуда ҳамчун
@@ -131,7 +132,6 @@ acct_cloud_username	Номи корбар дар абр
 acct_plan	Тариф
 acct_resend_verify	Номаи тасдиқро бори дигар фиристед
 acct_sign_out	Баромадан
-acct_cloud_sandbox	Kumkaj Cloud (муҳити озмоишӣ)
 acct_current_password	Пароли ҷорӣ
 acct_email_for_password	Почта барои воридшавӣ бо парол
 acct_new_password	Пароли нав
@@ -150,7 +150,7 @@ shop_cart	Сабад
 shop_cart_empty_hint	Сабади шумо холӣ аст. Steady, Swift ё Priority илова кунед.
 shop_checkout	Пардохт
 shop_clear	Тоза кардан
-shop_checkout_hint	Пардохт аввал шуморо ба Аккаунт ворид мекунад, баъд пардохтро оғоз мекунад (тақлиди муҳити озмоишӣ ё Paddle, агар калидҳо танзим шуда бошанд).
+shop_checkout_hint	Пардохт аввал шуморо ба Аккаунт ворид мекунад, баъд пардохтро оғоз мекунад.
 acct_billing_hint	Тарифҳои солона — андозро шлюзи пардохт ҳангоми пардохт илова мекунад. Истифодаи маҳаллӣ ҳамеша ройгон мемонад. Тарифи фардӣ — пешниҳоди нарх (метавонад аз Steady пасттар ё аз Priority баландтар бошад).
 shop_cloud_plans	Тарифҳои абрӣ
 acct_federated	Воридшавии муттаҳид
@@ -178,7 +178,6 @@ acct_pw_hint_add	Парол илова кунед, то бо почтаи эле
 acct_pw_change	Иваз кардани парол
 acct_pw_add	Илова кардани парол
 acct_billing_off	Системаи пардохт дар API-и абрӣ ҳоло фаъол нашудааст.
-acct_billing_no_provider	Дар API-и абрӣ ягон провайдери воқеии пардохт фаъол нест (тақлид танҳо маҳаллӣ аст).
 price_quote	Пешниҳоди нарх
 price_per_year	₹{amount}/сол бе андоз
 acct_pay_received	Пардохт гирифта шуд — тарифи шумо нав мешавад…
@@ -226,3 +225,13 @@ plan_swift_blurb	Абри фаъол · 25 GB · суръати интиқоли
 plan_priority_blurb	Абри фаъол · 50 GB · баландтарин суръати стандартии интиқол
 plan_custom_title	Фардӣ
 plan_custom_blurb	Квота ва суръати интиқоли мувофиқашуда. Пешниҳод метавонад аз Steady пасттар ё аз Priority баландтар бошад.
+boot_loading	Бор карда мешавад…
+boot_starting	Оғоз мешавад…
+boot_reload	Аз нав бор кардан
+boot_slow	Бо пайвасти суст ин метавонад каме бештар вақт гирад.
+boot_load_failed	Ин саҳифаро бор кардан нашуд. Пайвастро санҷед.
+boot_start_failed	Ин саҳифаро оғоз кардан нашуд.
+boot_no_webgl	Ин саҳифа ба WebGL ниёз дорад, аммо он дар ин браузер хомӯш карда шудааст.
+lang_search_placeholder	Ҷустуҷӯ дар {n} забон…
+lang_search_label	Ҷустуҷӯи забонҳо
+lang_no_match	Натиҷаи мувофиқ нест

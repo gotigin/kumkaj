@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करौ या ऑर्ड
 save_the_bill_or_docket	बिल या डॉकेट सहेजौ
 day_book_totals	रोज कै बही कै जोड़
 find_an_old_sale	पुरान बिक्री खोजौ
+working	चलत है
 the_internet_is_on_and	इंटरनेट चालू है — अउर काउंटर ओकर इस्तेमाल नाहीं करत।
 things_that_leave_the_shop	जउन चीज दुकान से बाहर जात है, जइसे WhatsApp रसीद, ओका पहुँचै खातिर अबहिनौ इंटरनेट चाही।
 n_05_price	05 · दाम
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · के बनावत है
 made_under_gotigin	Gotigin के तहत बना।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भासा मा “खोजौ” · उच्चारन गो-टी-गीन
+gotigin_slogan	जहाँ तकनीक खोज से मिले अहै.
 company	कंपनी
+director	निदेशक
 brand	ब्रांड
 concrete_business_operating_system_apps	असली काम कै बिजनेस ऑपरेटिंग सिस्टम ऐप
 products	प्रोडक्ट
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com खातिर रेस्टोरेंट �
 shop_kirano_blurb	kirano.shop खातिर किराना काउंटर क्लाउड
 shop_tabiyat_blurb	tabiyat.shop खातिर फार्मेसी काउंटर क्लाउड
 shop_open_shop	दुकान खोलौ
+lang_search_placeholder	{n} भासा मा खोजौ…
+lang_search_label	भासा खोजौ
+lang_no_match	कुछ नाहीं मिला

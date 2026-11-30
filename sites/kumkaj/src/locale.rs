@@ -83,6 +83,8 @@ pub const EN: &[(&str, &str)] = &[
     ("save_the_bill_or_docket", "Save the bill or docket"),
     ("day_book_totals", "Day book totals"),
     ("find_an_old_sale", "Find an old sale"),
+    // State of each row of the section-04 demo: the job still works with the internet cut.
+    ("working", "Working"),
     ("the_internet_is_on_and", "The internet is on — and the counter isn't using it."),
     ("things_that_leave_the_shop", "Things that leave the shop, like a WhatsApp receipt, still need the internet to arrive."),
     ("n_05_price", "05 · PRICE"),
@@ -101,7 +103,11 @@ pub const EN: &[(&str, &str)] = &[
     ("made_under_gotigin", "Made under Gotigin."),
     ("trademark", "TRADEMARK"),
     ("memon_for_find_it_pronounced", "Memon for “find it” · pronounced go-tee-geen"),
+    // The Gotigin trademark's slogan (gotigin.com `slogan`, same words in every pack).
+    ("gotigin_slogan", "Where Technology Meets Discovery."),
     ("company", "COMPANY"),
+    // Job title before the director's email in section 07 (main.rs paint_company).
+    ("director", "Director"),
     ("brand", "BRAND"),
     ("concrete_business_operating_system_apps", "Concrete business operating system apps"),
     ("products", "PRODUCTS"),
@@ -140,6 +146,9 @@ pub const EN: &[(&str, &str)] = &[
     ("shop_kirano_blurb", "Kirana counter cloud for kirano.shop"),
     ("shop_tabiyat_blurb", "Pharmacy counter cloud for tabiyat.shop"),
     ("shop_open_shop", "Open shop"),
+    ("lang_search_placeholder", "Search {n} languages…"),
+    ("lang_search_label", "Search languages"),
+    ("lang_no_match", "No match"),
 ];
 
 /// `ui.rs` text that is not site copy: template defaults the page replaces,
@@ -147,7 +156,6 @@ pub const EN: &[(&str, &str)] = &[
 #[cfg_attr(not(test), allow(dead_code))]
 pub const UI_SKIP: &[&str] = &[
     "Row",
-    "Working",
     "—",
     "Bullet",
     "Language",
@@ -160,7 +168,6 @@ pub const UI_SKIP: &[&str] = &[
     "Tabiyat",
     "Kumkaj Cloud",
     "Gotigin",
-    "Where Technology Meets Discovery",
     "GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED",
     "support@gotigin.com",
     "Director · mearaj@gmail.com",

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Erregistratu pakete bat edo hartu eskaera bat
 save_the_bill_or_docket	Gorde kontua edo bidalketa-agiria
 day_book_totals	Eguneko liburuaren guztizkoak
 find_an_old_sale	Aurkitu salmenta zahar bat
+working	Badabil
 the_internet_is_on_and	Interneta aktibo dago — eta kutxatilak ez du erabiltzen.
 things_that_leave_the_shop	Dendatik ateratzen denak, WhatsAppeko ordainagiri batek esaterako, internet behar du oraindik iristeko.
 n_05_price	05 · PREZIOA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · NORK EGITEN DU
 made_under_gotigin	Gotiginen babesean egina.
 trademark	MARKA ERREGISTRATUA
 memon_for_find_it_pronounced	Memoneraz «aurkitu» esan nahi du · go-tee-geen ahoskatzen da
+gotigin_slogan	Teknologia aurkikuntzarekin elkartzen den tokia.
 company	ENPRESA
+director	Zuzendaria
 brand	MARKA
 concrete_business_operating_system_apps	Enpresetarako sistema eragileen aplikazio zehatzak
 products	PRODUKTUAK
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Jatetxearen hodeia khaynjo.com webgunerako
 shop_kirano_blurb	Elikadura-dendako kutxaren hodeia kirano.shop webgunerako
 shop_tabiyat_blurb	Farmaziako mostradorearen hodeia tabiyat.shop webgunerako
 shop_open_shop	Ireki denda
+lang_search_placeholder	Bilatu {n} hizkuntzen artean…
+lang_search_label	Bilatu hizkuntzak
+lang_no_match	Ez dago bat datorrenik

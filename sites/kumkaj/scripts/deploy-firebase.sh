@@ -81,8 +81,13 @@ fi
 echo "2/4 Build Makepad wasm (kumkaj-site, release, --no-threads)"
 (
   cd "$ROOT"
+  # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+  # /cargo/registry/<id>/<crate>-<version>/… or a workspace-relative path,
+  # never $HOME/.rustup or $HOME/.cargo (cargo-makepad sets RUSTFLAGS itself;
+  # arguments after `build` reach cargo as they are).
   cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
-    wasm --no-threads --strip --brotli build -p kumkaj-site --release
+    wasm --no-threads --strip --brotli build -p kumkaj-site --release \
+    -Z trim-paths --config 'profile.release.trim-paths="object"'
 )
 
 if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/kumkaj-site.wasm" ]]; then
@@ -197,7 +202,7 @@ echo "Presented /cancellation from $CANCELLATION_MD"
 
 
 # Cache-bust og/twitter image on secondary shells (same sha10 as home).
-for secondary in privacy terms cancellation account; do
+for secondary in privacy terms cancellation account shop; do
   f="$OUT/$secondary/index.html"
   [[ -f "$f" ]] || continue
   sed -i -E "s#(https://kumkaj\.com/media/link-preview\.jpg)(\?v=[0-9a-f]+)?\"#\1?v=$PREVIEW_V\"#g" "$f"
@@ -218,6 +223,15 @@ if [[ ! -f "$OUT/terms/index.html" ]]; then
 fi
 
 BUILD_ID="$(date -u +%Y%m%d%H%M%S)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo local)"
+# /shop and /account load the same chrome scripts and styles as the home page
+# (lang-nav.js, site-i18n.js, shop.css). Version them with the build id like
+# the home page does, so a returning visitor never runs a cached script
+# against new HTML (firebase.json keeps /js and /css for 5 minutes).
+for secondary in shop account; do
+  f="$OUT/$secondary/index.html"
+  [[ -f "$f" ]] || continue
+  sed -i -E 's#((src|href)="/(js|css)/[A-Za-z0-9._-]+\.(js|css))"#\1?v='"$BUILD_ID"'"#g' "$f"
+done
 INDEX="$OUT/index.html"
 TMP="$OUT/index.html.tmp"
 # Title, description and link-preview tags live in shell/head.html (one copy
@@ -227,7 +241,7 @@ TMP="$OUT/index.html.tmp"
 HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIEW_URL|g" "$SITE/shell/head.html")"
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
-        <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
+        <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
 # Optional Analytics bundle if the owner added client/firebase-init.js later.
 if [[ -f "$OUT/js/firebase-init.js" ]]; then

@@ -62,6 +62,7 @@ book_a_parcel_or_take	ပါဆယ် လက်ခံ​ပါ သို့မ�
 save_the_bill_or_docket	ဘေ​လ် သို့မဟုတ် ဘောက်ချာ​ကို သိမ်း​ပါ
 day_book_totals	နေ့စဉ်​စာရင်း စုစုပေါင်း​များ
 find_an_old_sale	ယခင် အ​ရောင်း​ကို ရှာ​ပါ
+working	အလုပ်​လုပ်​နေသည်
 the_internet_is_on_and	အင်​တာ​နက် ဖွင့်​ထားသည် — သို့သော် ကောင်တာ​က မ​သုံး​ပါ။
 things_that_leave_the_shop	WhatsApp ပြေစာ​ကဲ့သို့ ဆိုင်​မှ ထွက်​သွား​သော အရာ​များ ရောက်​ရန် အင်​တာ​နက် လို​သေး​သည်။
 n_05_price	05 · ဈေးနှုန်း
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · မည်သူ ပြုလုပ်​သနည်း
 made_under_gotigin	Gotigin အောက်​တွင် ပြုလုပ်​ထားသည်။
 trademark	ကုန်​အမှတ်​တံဆိပ်
 memon_for_find_it_pronounced	Memon ဘာသာ​ဖြင့် “ရှာ​ပါ” · အသံထွက် go-tee-geen
+gotigin_slogan	နည်း​ပညာရှာ​ဖွေ​မှု​နှင့်​တွေ့ဆုံ​ရာ.
 company	ကုမ္ပဏီ
+director	ဒါရိုက်တာ
 brand	အမှတ်​တံဆိပ်
 concrete_business_operating_system_apps	တ​က​ယ့် လုပ်ငန်း​သုံး စနစ် အ​က်​ပ်​များ
 products	ထုတ်ကုန်​များ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com အတွက် စားသောက်ဆို
 shop_kirano_blurb	kirano.shop အတွက် ကုန်​စုံ ကောင်တာ Cloud
 shop_tabiyat_blurb	tabiyat.shop အတွက် ဆေးဆိုင် ကောင်တာ Cloud
 shop_open_shop	ဆိုင် ဖွင့်​ရန်
+lang_search_placeholder	ဘာသာစကား {n} မျိုး​ထဲ​မှ ရှာ​ပါ…
+lang_search_label	ဘာသာစကား ရှာ​ပါ
+lang_no_match	ကိုက်​ညီ​သော ဘာသာစကား မ​ရှိ​ပါ

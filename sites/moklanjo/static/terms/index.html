@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms — Moklanjo</title>
   <meta name="description" content="Terms of use for moklanjo.com." />
-  <link rel="canonical" href="https://moklanjo.com/terms/" />
+  <link rel="canonical" href="https://moklanjo.com/terms" />
   <meta name="theme-color" content="#D6E0EC" />
   <meta name="robots" content="max-image-preview:large" />
   <meta property="og:site_name" content="Moklanjo" />
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Terms — Moklanjo" />
   <meta property="og:description" content="Terms of use for moklanjo.com." />
-  <meta property="og:url" content="https://moklanjo.com/terms/" />
+  <meta property="og:url" content="https://moklanjo.com/terms" />
   <meta property="og:image" content="https://moklanjo.com/media/link-preview.jpg?v=50ac4f24be" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -44,6 +44,10 @@
     .legal-nav { margin-top: 2rem; font-size: 0.9rem; }
     .legal-nav a { color: var(--link); }
     .legal-foot { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+    /* The bottom line is running text like on /privacy, not the stacked
+       identity block above: as a flex column, the no-wrap Udyam span and
+       the " · " between it and the mail link stood on lines of their own. */
+    .legal-nav + .legal-foot { display: block; margin-top: 0.75rem; font-size: 0.85rem; color: #3A4554; }
 
   </style>
 </head>
@@ -81,7 +85,7 @@
 
   <hr />
   <p class="legal-nav"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p>
-  <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312 · <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
+  <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312&nbsp;·</span> <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
 
 </body>
 </html>

@@ -175,6 +175,7 @@ acct_mobile	Cep telefonu numarası
 acct_send_sms	SMS kodu gönder
 acct_sms_code	SMS kodu
 acct_sms_expired	SMS oturumunun süresi doldu — yeni kod isteyin.
+acct_auth_timeout	Giriş hizmetlerine ulaşılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.
 acct_confirm_code	Kodu onayla
 acct_signed_in	Giriş yapıldı
 acct_signed_in_as	Giriş yapan
@@ -184,7 +185,6 @@ acct_cloud_username	Bulut kullanıcı adı
 acct_plan	Paket
 acct_resend_verify	Doğrulama e-postasını yeniden gönder
 acct_sign_out	Çıkış yap
-acct_cloud_sandbox	Kumkaj Cloud (deneme ortamı)
 acct_current_password	Mevcut parola
 acct_email_for_password	Parolayla giriş için e-posta
 acct_new_password	Yeni parola
@@ -203,7 +203,7 @@ shop_cart	Sepet
 shop_cart_empty_hint	Sepetiniz boş. Steady, Swift ya da Priority ekleyin.
 shop_checkout	Ödeme
 shop_clear	Temizle
-shop_checkout_hint	Ödeme önce sizi Hesap'ta oturum açtırır, sonra ödemeyi başlatır (deneme ortamı simülasyonu ya da anahtarlar ayarlıysa Paddle).
+shop_checkout_hint	Ödeme önce sizi Hesap'ta oturum açtırır, sonra ödemeyi başlatır.
 acct_billing_hint	Yıllık paketler — vergi ödemede ödeme altyapısı tarafından eklenir. Yerel kullanım sonsuza dek ücretsizdir. Özel paket bir fiyat teklifidir (Steady'nin altında ya da Priority'nin üstünde olabilir).
 shop_cloud_plans	Bulut paketleri
 acct_federated	Birleşik giriş
@@ -231,7 +231,6 @@ acct_pw_hint_add	E-postayla da giriş yapabilmek için bir parola ekleyin (bir s
 acct_pw_change	Parolayı değiştir
 acct_pw_add	Parola ekle
 acct_billing_off	Bulut API'sinde faturalandırma henüz etkin değil.
-acct_billing_no_provider	Bulut API'sinde gerçek bir faturalandırma sağlayıcısı etkin değil (simülasyon yalnızca yerelde).
 price_quote	Teklif
 price_per_year	₹{amount}/yıl, vergi hariç
 acct_pay_received	Ödeme alındı — paketiniz yenileniyor…
@@ -279,3 +278,6 @@ plan_swift_blurb	Canlı bulut · 25 GB · orta bant genişliği
 plan_priority_blurb	Canlı bulut · 50 GB · en yüksek standart bant genişliği
 plan_custom_title	Özel
 plan_custom_blurb	Üzerinde anlaşılan kota ve bant genişliği. Teklif Steady'nin altında ya da Priority'nin üstünde olabilir.
+lang_search_placeholder	{n} dilde arayın…
+lang_search_label	Dil arayın
+lang_no_match	Eşleşme yok

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Zaprimite pošiljku ili primite narudžbu
 save_the_bill_or_docket	Spremite račun ili tovarni list
 day_book_totals	Zbrojevi dnevnika
 find_an_old_sale	Pronađite staru prodaju
+working	Radi
 the_internet_is_on_and	Internet je uključen — a pult ga ne koristi.
 things_that_leave_the_shop	Ono što napušta trgovinu, poput računa preko WhatsAppa, i dalje treba internet da stigne.
 n_05_price	05 · CIJENA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · TKO TO RADI
 made_under_gotigin	Izrađeno pod markom Gotigin.
 trademark	ZAŠTITNI ZNAK
 memon_for_find_it_pronounced	Na jeziku memon „pronađi to“ · izgovara se go-tee-geen
+gotigin_slogan	Gdje se tehnologija susreće s otkrićem.
 company	TVRTKA
+director	Direktor
 brand	MARKA
 concrete_business_operating_system_apps	Konkretne aplikacije — operacijski sustavi za poslovanje
 products	PROIZVODI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Oblak restorana za khaynjo.com
 shop_kirano_blurb	Oblak blagajne mješovite robe za kirano.shop
 shop_tabiyat_blurb	Oblak ljekarničke blagajne za tabiyat.shop
 shop_open_shop	Otvori trgovinu
+lang_search_placeholder	Pretražite {n} jezika…
+lang_search_label	Pretraga jezika
+lang_no_match	Nijedan jezik ne odgovara

@@ -175,6 +175,7 @@ acct_mobile	Mobilnummer
 acct_send_sms	Send SMS-kode
 acct_sms_code	SMS-kode
 acct_sms_expired	SMS-sessionen er udløbet — anmod om en ny kode.
+acct_auth_timeout	Kunne ikke kontakte login-tjenesterne. Tjek din internetforbindelse, og genindlæs siden.
 acct_confirm_code	Bekræft kode
 acct_signed_in	Logget ind
 acct_signed_in_as	Logget ind som
@@ -184,7 +185,6 @@ acct_cloud_username	Brugernavn i skyen
 acct_plan	Abonnement
 acct_resend_verify	Send bekræftelsesmail igen
 acct_sign_out	Log ud
-acct_cloud_sandbox	Kumkaj Cloud (testmiljø)
 acct_current_password	Nuværende adgangskode
 acct_email_for_password	E-mail til login med adgangskode
 acct_new_password	Ny adgangskode
@@ -203,7 +203,7 @@ shop_cart	Kurv
 shop_cart_empty_hint	Din kurv er tom. Tilføj Steady, Swift eller Priority.
 shop_checkout	Til kassen
 shop_clear	Ryd
-shop_checkout_hint	Kassen logger dig først ind på din konto og starter derefter betalingen (testsimulering eller Paddle, når nøglerne er sat).
+shop_checkout_hint	Kassen logger dig først ind på din konto og starter derefter betalingen.
 acct_billing_hint	Årlige abonnementer — skatten lægges til af betalingstjenesten ved betaling. Lokal brug forbliver gratis for altid. Tilpasset er et tilbud (kan ligge under Steady eller over Priority).
 shop_cloud_plans	Cloudabonnementer
 acct_federated	Fødereret login
@@ -231,7 +231,6 @@ acct_pw_hint_add	Tilføj en adgangskode, så du også kan logge ind med e-mail (
 acct_pw_change	Skift adgangskode
 acct_pw_add	Tilføj adgangskode
 acct_billing_off	Fakturering er ikke slået til i cloud-API'et endnu.
-acct_billing_no_provider	Ingen rigtig betalingsudbyder er slået til i cloud-API'et (kun lokal simulering).
 price_quote	Tilbud
 price_per_year	₹{amount}/år ekskl. skat
 acct_pay_received	Betaling modtaget — dit abonnement opdateres…
@@ -279,3 +278,6 @@ plan_swift_blurb	Live-cloud · 25 GB · mellem båndbredde
 plan_priority_blurb	Live-cloud · 50 GB · højeste standardbåndbredde
 plan_custom_title	Tilpasset
 plan_custom_blurb	Aftalt kvote og båndbredde. Tilbuddet kan ligge under Steady eller over Priority.
+lang_search_placeholder	Søg i {n} sprog…
+lang_search_label	Søg efter sprog
+lang_no_match	Ingen match

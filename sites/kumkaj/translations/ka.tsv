@@ -62,6 +62,7 @@ book_a_parcel_or_take	ამანათის რეგისტრაცია
 save_the_bill_or_docket	ანგარიშის ან ზედნადების შენახვა
 day_book_totals	დღის წიგნის ჯამები
 find_an_old_sale	ძველი გაყიდვის პოვნა
+working	მუშაობს
 the_internet_is_on_and	ინტერნეტი ჩართულია — და დახლი მას არ იყენებს.
 things_that_leave_the_shop	რაც მაღაზიიდან გადის, მაგალითად WhatsApp-ის ქვითარი, მისასვლელად მაინც ინტერნეტს საჭიროებს.
 n_05_price	05 · ფასი
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ვინ ქმნის
 made_under_gotigin	შექმნილია Gotigin-ის ქვეშ.
 trademark	სავაჭრო ნიშანი
 memon_for_find_it_pronounced	მემონურად „იპოვე“ · გამოითქმის go-tee-geen
+gotigin_slogan	სადაც ტექნოლოგია აღმოჩენას ხვდება.
 company	კომპანია
+director	დირექტორი
 brand	ბრენდი
 concrete_business_operating_system_apps	კონკრეტული ბიზნესის ოპერაციული სისტემების აპები
 products	პროდუქტები
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	რესტორნის ღრუბელი khaynjo.com
 shop_kirano_blurb	სასურსათო დახლის ღრუბელი kirano.shop-ისთვის
 shop_tabiyat_blurb	აფთიაქის დახლის ღრუბელი tabiyat.shop-ისთვის
 shop_open_shop	მაღაზიის გახსნა
+lang_search_placeholder	ძიება {n} ენაში…
+lang_search_label	ენების ძიება
+lang_no_match	შესაბამისი ვერ მოიძებნა

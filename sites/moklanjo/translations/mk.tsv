@@ -149,6 +149,7 @@ acct_mobile	Мобилен број
 acct_send_sms	Испрати SMS-код
 acct_sms_code	SMS-код
 acct_sms_expired	Сесијата за SMS истече — побарајте нов код.
+acct_auth_timeout	Не успеавме да се поврземе со услугите за најава. Проверете ја врската и освежете ја страницата.
 acct_confirm_code	Потврди код
 acct_signed_in	Најавени сте
 acct_signed_in_as	Најавени како
@@ -158,7 +159,7 @@ acct_cloud_username	Корисничко име во облакот
 acct_plan	Пакет
 acct_resend_verify	Повторно испрати е-порака за потврда
 acct_sign_out	Одјава
-acct_cloud_sandbox	Kumkaj Cloud (тестна околина)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Тековна лозинка
 acct_email_for_password	Е-пошта за најава со лозинка
 acct_new_password	Нова лозинка
@@ -177,7 +178,7 @@ shop_cart	Кошничка
 shop_cart_empty_hint	Кошничката е празна. Додајте Steady, Swift или Priority.
 shop_checkout	Плаќање
 shop_clear	Испразни
-shop_checkout_hint	Плаќањето прво ве најавува во Профил, а потоа го започнува плаќањето (симулација во тестна околина или Paddle кога се поставени клучевите).
+shop_checkout_hint	Плаќањето прво ве најавува во Профил, а потоа го започнува плаќањето.
 acct_billing_hint	Годишни пакети — данокот го додава платниот портал при плаќање. Локалната употреба останува бесплатна засекогаш. Прилагодениот пакет е понуда (може да биде под Steady или над Priority).
 shop_cloud_plans	Пакети во облак
 acct_federated	Федерирана најава
@@ -205,7 +206,6 @@ acct_pw_hint_add	Додајте лозинка за да можете да се 
 acct_pw_change	Смени лозинка
 acct_pw_add	Додај лозинка
 acct_billing_off	Наплатата уште не е вклучена во облачниот API.
-acct_billing_no_provider	Во облачниот API не е вклучен ниеден вистински давател на плаќања (симулацијата е само локална).
 price_quote	Понуда
 price_per_year	₹{amount}/год. без данок
 acct_pay_received	Плаќањето е примено — го освежуваме вашиот пакет…
@@ -253,3 +253,19 @@ plan_swift_blurb	Активен облак · 25 GB · средна пропус
 plan_priority_blurb	Активен облак · 50 GB · највисока стандардна пропусност
 plan_custom_title	Прилагоден
 plan_custom_blurb	Договорена квота и пропусност. Понудата може да биде под Steady или над Priority.
+boot_aria	Вчитување на Moklanjo
+boot_line_desk	Примете. Означете. Предајте. Следете. Пресметајте.
+boot_line_offline	Еден курирски шалтер, со интернет или без него
+boot_line_books	Страни, книги, плаќање при достава, налепници и следење
+boot_loading	Вчитување…
+boot_loading_percent	Вчитување {percent} %
+boot_starting	Стартување…
+boot_slow	При бавна врска вчитувањето може да трае малку подолго.
+boot_failed_network	Страницата не можеше да се вчита. Проверете ја врската.
+boot_failed_status	Страницата не можеше да се вчита ({status}).
+boot_failed_start	Страницата не можеше да се стартува.
+boot_no_webgl	Оваа страница бара WebGL, кој е исклучен во овој прелистувач.
+boot_reload	Вчитај повторно
+lang_search_placeholder	Пребарувајте меѓу {n} јазици…
+lang_search_label	Пребарување на јазици
+lang_no_match	Нема совпаѓања

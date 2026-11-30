@@ -183,6 +183,17 @@ function setBusy(busy) {
   });
 }
 
+/** Firebase could not reach its servers, or the browser is offline: the
+ * visitor's connection, not their input. A script the SDK loads itself
+ * (reCAPTCHA, Google's API loader) that fails to load comes back as
+ * auth/internal-error carrying the script's error event as customData. */
+function isNetworkError(err) {
+  const code = err?.code || "";
+  if (code === "auth/network-request-failed" || code === "auth/timeout") return true;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+  return code === "auth/internal-error" && typeof Event !== "undefined" && err?.customData instanceof Event;
+}
+
 function friendlyError(err) {
   const code = err?.code || "";
   const map = {
@@ -204,8 +215,24 @@ function friendlyError(err) {
     "auth/provider-already-linked": T("acct_err_already_linked", "That method is already linked to this account."),
     "auth/account-exists-with-different-credential":
       T("acct_err_exists_other_method", "An account already exists with this email using a different sign-in method. Sign in with that method first, then link this one from your account page."),
+    // Other codes Firebase uses for the same visitor mistakes.
+    "auth/missing-password": T("acct_err_weak_password", "Use a password with at least 6 characters."),
+    "auth/missing-phone-number": T("acct_err_phone_format", "Use a full phone number with country code (e.g. +91…)."),
+    "auth/missing-verification-code": T("acct_err_sms_code", "That SMS code is wrong or expired."),
+    "auth/code-expired": T("acct_err_sms_code", "That SMS code is wrong or expired."),
+    "auth/quota-exceeded": T("acct_err_too_many", "Too many attempts. Try again later."),
+    // The page's own failures (no Firebase code of their own).
+    "app/enter-current-pw": T("acct_enter_current_pw", "Enter your current password."),
+    "app/relogin-retry": T("acct_relogin_retry", "Sign out and sign in again, then retry."),
   };
-  return map[code] || err?.message || T("acct_err_generic", "Something went wrong.");
+  if (map[code]) return map[code];
+  // Anything else: the SDK's own text ("Firebase: Error (auth/…).") is
+  // English developer detail. The console keeps it for support; the
+  // visitor reads a sentence in their language.
+  console.warn("account auth error:", code || "(no code)", err?.message || err);
+  return isNetworkError(err)
+    ? T("acct_auth_timeout", "Could not reach sign-in services. Check your connection and refresh.")
+    : T("acct_err_generic", "Something went wrong.");
 }
 
 function providerIds(user) {
@@ -322,13 +349,16 @@ async function maybeAutoCheckout(user) {
       providers.find((p) => p !== "mock") ||
       null;
     if (!provider) {
-      showError(T("acct_billing_no_provider", "No real billing provider is enabled on the cloud API (mock-only is local)."));
+      // Only the local mock is configured: to a customer, billing is off.
+      showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
     await startCheckout(user, plan, provider);
   } catch (err) {
+    // The raw error is for developers (console); the customer reads it in
+    // their language.
     console.warn("auto checkout:", err?.message || err);
-    showError(err?.message || T("acct_checkout_failed", "Checkout failed"));
+    showError(T("acct_checkout_failed", "Checkout failed"));
     setBusy(false);
   }
 }
@@ -388,13 +418,15 @@ async function openPaddleOverlay(user, transactionId, billingCfg) {
           name === "checkout.payment.rejected"
         ) {
           window.__kumkajCheckoutFailed = true;
-          const detail =
-            ev?.error?.detail ||
-            ev?.data?.error?.detail ||
-            ev?.data?.message ||
-            T("acct_pay_declined", "Payment was declined or failed");
+          // Paddle's own detail is English gateway text: console only.
+          console.warn("paddle checkout:", name, ev?.error?.detail || ev?.data?.error?.detail || ev?.data?.message || "");
           showOk("");
-          showError(T("acct_pay_failed_detail", "{detail}. Your plan was not changed.").replace("{detail}", detail));
+          showError(
+            T("acct_pay_failed_detail", "{detail}. Your plan was not changed.").replace(
+              "{detail}",
+              T("acct_pay_declined", "Payment was declined or failed")
+            )
+          );
           setBusy(false);
         }
         if (name === "checkout.closed") {
@@ -447,7 +479,11 @@ async function startCheckout(user, planId, provider) {
       });
       const doneBody = await done.json().catch(() => ({}));
       if (!done.ok) throw new Error(doneBody.error || `Complete HTTP ${done.status}`);
-      showOk(`Sandbox: activated ${doneBody.plan_id} until ${String(doneBody.ends_at || "").slice(0, 10)}`);
+      showOk(
+        T("acct_plan_until", "{plan} · until {date}")
+          .replace("{plan}", String(doneBody.plan_id || planId))
+          .replace("{date}", String(doneBody.ends_at || "").slice(0, 10))
+      );
       await syncCloudAccount(user);
       return;
     }
@@ -463,11 +499,31 @@ async function startCheckout(user, planId, provider) {
     }
     throw new Error("Checkout did not return a usable payment session");
   } catch (err) {
-    showError(err?.message || T("acct_checkout_failed", "Checkout failed"));
+    console.warn("checkout:", err?.message || err);
+    showError(T("acct_checkout_failed", "Checkout failed"));
   } finally {
     setBusy(false);
   }
 }
+/** Served from this machine (preview-web.sh / run-web.sh), not moklanjo.com. */
+function isLocalPreview() {
+  const host = window.location.hostname;
+  return host === "127.0.0.1" || host === "localhost";
+}
+
+/** One hint line in the plans card (text, never HTML). */
+function planListHint(text) {
+  const p = document.createElement("p");
+  p.className = "auth-hint";
+  p.textContent = text;
+  els.planList.replaceChildren(p);
+}
+
+/** Gateway id from the cloud API → the name a customer knows. */
+function providerName(id) {
+  return { paddle: "Paddle", stripe: "Stripe", razorpay: "Razorpay" }[id] || id;
+}
+
 async function paintBillingPlans(user, idToken) {
   if (!els.cardCloudPlans || !els.planList) return;
   try {
@@ -490,7 +546,9 @@ async function paintBillingPlans(user, idToken) {
       return;
     }
     els.cardCloudPlans.hidden = false;
-    if (els.billingStatus) {
+    // Billing mode / providers is developer detail: shown on a local
+    // preview only, never to customers.
+    if (els.billingStatus && isLocalPreview()) {
       els.billingStatus.textContent = `Billing mode: ${cfg.mode} · providers: ${(cfg.providers || []).join(", ") || "none"} · default: ${cfg.default_provider || "—"}`;
     }
     const sellable = (plans || []).filter(
@@ -498,8 +556,12 @@ async function paintBillingPlans(user, idToken) {
     );
     els.planList.innerHTML = "";
     if (!sellable.length) {
-      els.planList.innerHTML =
-        "<p class=\"auth-hint\">No self-serve plans are checkout-ready yet. For Paddle, set paddle_price_id on the plans table (see BILLING_SANDBOX.md).</p>";
+      planListHint(
+        T(
+          "shop_prices_unpublished",
+          "Self-serve prices are not published for this product yet. Request a Custom quote or check back later."
+        )
+      );
       return;
     }
     const providers = cfg.providers || [];
@@ -508,8 +570,7 @@ async function paintBillingPlans(user, idToken) {
       providers.find((p) => p !== "mock") ||
       null;
     if (!provider) {
-      els.planList.innerHTML =
-        "<p class=\"auth-hint\">No payable provider is enabled (Paddle). Mock activate is local-only.</p>";
+      planListHint(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
     for (const plan of sellable) {
@@ -520,7 +581,7 @@ async function paintBillingPlans(user, idToken) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn btn-primary";
-      btn.textContent = provider === "mock" ? `Sandbox activate ${plan.title}` : T("acct_pay_with", "Pay with {provider}").replace("{provider}", provider);
+      btn.textContent = provider === "mock" ? `Sandbox activate ${plan.title}` : T("acct_pay_with", "Pay with {provider}").replace("{provider}", providerName(provider));
       btn.addEventListener("click", () => void startCheckout(user, plan.plan_id, provider));
       row.appendChild(meta);
       row.appendChild(btn);
@@ -789,7 +850,7 @@ async function reauthForSensitive(user) {
   const ids = providerIds(user);
   if (ids.includes("password")) {
     const current = els.currentPassword?.value || "";
-    if (!current) throw { message: T("acct_enter_current_pw", "Enter your current password.") };
+    if (!current) throw { code: "app/enter-current-pw" };
     const cred = EmailAuthProvider.credential(user.email, current);
     await reauthenticateWithCredential(user, cred);
     return;
@@ -807,7 +868,7 @@ async function reauthForSensitive(user) {
     await reauthenticateWithPopup(user, githubProvider());
     return;
   }
-  throw { message: T("acct_relogin_retry", "Sign out and sign in again, then retry.") };
+  throw { code: "app/relogin-retry" };
 }
 
 async function handlePasswordSave(e) {

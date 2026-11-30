@@ -175,6 +175,7 @@ acct_mobile	Mobiel nummer
 acct_send_sms	Sms-code versturen
 acct_sms_code	Sms-code
 acct_sms_expired	De sms-sessie is verlopen — vraag een nieuwe code aan.
+acct_auth_timeout	De inlogdiensten zijn niet bereikbaar. Controleer je verbinding en vernieuw de pagina.
 acct_confirm_code	Code bevestigen
 acct_signed_in	Ingelogd
 acct_signed_in_as	Ingelogd als
@@ -184,7 +185,6 @@ acct_cloud_username	Cloudgebruikersnaam
 acct_plan	Abonnement
 acct_resend_verify	Verificatiemail opnieuw versturen
 acct_sign_out	Uitloggen
-acct_cloud_sandbox	Kumkaj Cloud (testomgeving)
 acct_current_password	Huidig wachtwoord
 acct_email_for_password	E-mail voor inloggen met wachtwoord
 acct_new_password	Nieuw wachtwoord
@@ -203,7 +203,7 @@ shop_cart	Winkelwagen
 shop_cart_empty_hint	Je winkelwagen is leeg. Voeg Steady, Swift of Priority toe.
 shop_checkout	Afrekenen
 shop_clear	Leegmaken
-shop_checkout_hint	Afrekenen logt je eerst in bij je account en start dan de betaling (testsimulatie of Paddle als de sleutels zijn ingesteld).
+shop_checkout_hint	Afrekenen logt je eerst in bij je account en start dan de betaling.
 acct_billing_hint	Jaarlijkse abonnementen — de betaalprovider voegt de belasting toe bij het afrekenen. Lokaal gebruik blijft voor altijd gratis. Op maat is een offerte (kan onder Steady of boven Priority liggen).
 shop_cloud_plans	Cloudabonnementen
 acct_federated	Gefedereerd inloggen
@@ -231,7 +231,6 @@ acct_pw_hint_add	Voeg een wachtwoord toe zodat je ook met e-mail kunt inloggen (
 acct_pw_change	Wachtwoord wijzigen
 acct_pw_add	Wachtwoord toevoegen
 acct_billing_off	Facturatie is nog niet ingeschakeld op de cloud-API.
-acct_billing_no_provider	Er is geen echte betaalprovider ingeschakeld op de cloud-API (alleen lokale simulatie).
 price_quote	Offerte
 price_per_year	₹{amount}/jaar excl. belasting
 acct_pay_received	Betaling ontvangen — je abonnement wordt bijgewerkt…
@@ -279,3 +278,6 @@ plan_swift_blurb	Live cloud · 25 GB · gemiddelde bandbreedte
 plan_priority_blurb	Live cloud · 50 GB · hoogste standaardbandbreedte
 plan_custom_title	Op maat
 plan_custom_blurb	Afgesproken quotum en bandbreedte. De offerte kan onder Steady of boven Priority liggen.
+lang_search_placeholder	Zoek in {n} talen…
+lang_search_label	Talen zoeken
+lang_no_match	Geen passende taal

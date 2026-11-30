@@ -175,6 +175,7 @@ acct_mobile	เบอร์​มือ​ถือ
 acct_send_sms	ส่ง​รหัส SMS
 acct_sms_code	รหัส SMS
 acct_sms_expired	เซสชัน SMS หมด​อายุ​แล้ว — ขอ​รหัส​ใหม่
+acct_auth_timeout	ไม่​สามารถ​เชื่อม​ต่อ​กับ​บริการ​เข้า​สู่​ระบบ​ได้ โปรด​ตรวจ​สอบ​การ​เชื่อม​ต่อ​อินเทอร์เน็ต​แล้ว​โหลด​หน้า​นี้​ใหม่
 acct_confirm_code	ยืนยัน​รหัส
 acct_signed_in	เข้า​สู่​ระบบ​แล้ว
 acct_signed_in_as	เข้า​สู่​ระบบ​ใน​ชื่อ
@@ -184,7 +185,6 @@ acct_cloud_username	ชื่อ​ผู้​ใช้​คลา​วด์
 acct_plan	แพ็ก​เกจ
 acct_resend_verify	ส่ง​อีเมล​ยืนยัน​อีก​ครั้ง
 acct_sign_out	ออก​จาก​ระบบ
-acct_cloud_sandbox	Kumkaj Cloud (แซนด์บ็​อกซ์)
 acct_current_password	รหัส​ผ่าน​ปัจจุบัน
 acct_email_for_password	อีเมล​สำหรับ​เข้า​สู่​ระบบ​ด้วย​รหัส​ผ่าน
 acct_new_password	รหัส​ผ่าน​ใหม่
@@ -203,7 +203,7 @@ shop_cart	ตะกร้า
 shop_cart_empty_hint	ตะกร้า​ของ​คุณ​ว่าง​อยู่ เพิ่ม Steady, Swift หรือ Priority
 shop_checkout	ชำระ​เงิน
 shop_clear	ล้าง
-shop_checkout_hint	การ​ชำระ​เงิน​จะ​พา​คุณ​เข้า​สู่​ระบบ​ใน​หน้า​บัญชี​ก่อน แล้ว​จึง​เริ่ม​จ่าย​เงิน (จำลอง​ใน​แซนด์บ็​อกซ์ หรือ Paddle เมื่อ​ตั้ง​ค่า​คีย์​แล้ว)
+shop_checkout_hint	การ​ชำระ​เงิน​จะ​พา​คุณ​เข้า​สู่​ระบบ​ใน​หน้า​บัญชี​ก่อน แล้ว​จึง​เริ่ม​จ่าย​เงิน
 acct_billing_hint	แพ็ก​เก​จราย​ปี — เกตเวย์​คิด​ภาษี​ตอน​ชำระ​เงิน การ​ใช้​งาน​บน​เครื่อง​ฟรี​ตลอด​ไป แบบ​กำหนด​เอง​ต้อง​ขอ​ใบ​เสนอ​ราคา (อาจ​ต่ำ​กว่า Steady หรือ​สูง​กว่า Priority)
 shop_cloud_plans	แพ็ก​เกจ​คลา​วด์
 acct_federated	การ​เข้า​สู่​ระบบ​แบบ​รวม​ศูนย์
@@ -231,7 +231,6 @@ acct_pw_hint_add	เพิ่ม​รหัส​ผ่าน​เพื่อ
 acct_pw_change	เปลี่ยน​รหัส​ผ่าน
 acct_pw_add	เพิ่ม​รหัส​ผ่าน
 acct_billing_off	ยัง​ไม่​ได้​เปิด​การ​เรียก​เก็บ​เงิน​บน API คลา​วด์
-acct_billing_no_provider	ยัง​ไม่มี​ผู้​ให้​บริการ​เรียก​เก็บ​เงิน​จริง​เปิด​ใช้บน API คลา​วด์ (มี​แค่​ระบบ​จำลอง​บน​เครื่อง)
 price_quote	ใบ​เสนอ​ราคา
 price_per_year	₹{amount}/ปี ไม่​รวม​ภาษี
 acct_pay_received	ได้​รับ​เงิน​แล้ว — กำลัง​อัปเดต​แพ็ก​เกจ​ของ​คุณ…
@@ -279,3 +278,6 @@ plan_swift_blurb	คลา​วด์​แบบ​เรี​ยล​ไท
 plan_priority_blurb	คลา​วด์​แบบ​เรี​ยล​ไทม์ · 50 GB · แบน​ด์​วิด​ท์​มาตรฐาน​สูงสุด
 plan_custom_title	กำหนด​เอง
 plan_custom_blurb	โควตา​และ​แบน​ด์​วิด​ท์​ตาม​ที่​ตกลง​กัน ใบ​เสนอ​ราคา​อาจ​ต่ำ​กว่า Steady หรือ​สูง​กว่า Priority
+lang_search_placeholder	ค้นหา​จาก {n} ภาษา…
+lang_search_label	ค้นหา​ภาษา
+lang_no_match	ไม่มี​ภาษา​ที่​ตรง​กัน

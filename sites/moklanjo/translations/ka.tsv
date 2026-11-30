@@ -149,6 +149,7 @@ acct_mobile	მობილურის ნომერი
 acct_send_sms	SMS კოდის გაგზავნა
 acct_sms_code	SMS კოდი
 acct_sms_expired	SMS სესიას ვადა გაუვიდა — მოითხოვეთ ახალი კოდი.
+acct_auth_timeout	შესვლის სერვისებთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და განაახლეთ გვერდი.
 acct_confirm_code	კოდის დადასტურება
 acct_signed_in	შესული ხართ
 acct_signed_in_as	შესული ხართ როგორც
@@ -158,7 +159,7 @@ acct_cloud_username	ღრუბლის მომხმარებლის �
 acct_plan	გეგმა
 acct_resend_verify	დადასტურების წერილის ხელახლა გაგზავნა
 acct_sign_out	გასვლა
-acct_cloud_sandbox	Kumkaj Cloud (სატესტო)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	მიმდინარე პაროლი
 acct_email_for_password	ელფოსტა პაროლით შესასვლელად
 acct_new_password	ახალი პაროლი
@@ -177,7 +178,7 @@ shop_cart	კალათა
 shop_cart_empty_hint	კალათა ცარიელია. დაამატეთ Steady, Swift ან Priority.
 shop_checkout	გადახდა
 shop_clear	გასუფთავება
-shop_checkout_hint	გადახდა ჯერ „ანგარიშში“ შეგიყვანთ, შემდეგ დაიწყებს გადახდას (სატესტო იმიტაცია ან Paddle, როცა გასაღებები დაყენებულია).
+shop_checkout_hint	გადახდა ჯერ „ანგარიშში“ შეგიყვანთ, შემდეგ დაიწყებს გადახდას.
 acct_billing_hint	წლიური გეგმები — გადასახადს გადახდისას საგადახდო სისტემა ამატებს. ლოკალური გამოყენება სამუდამოდ უფასო რჩება. ინდივიდუალური გეგმა ფასის შეთავაზებაა (შეიძლება Steady-ზე ნაკლები ან Priority-ზე მეტი იყოს).
 shop_cloud_plans	ღრუბლოვანი გეგმები
 acct_federated	შესვლა სხვა ანგარიშით
@@ -205,7 +206,6 @@ acct_pw_hint_add	დაამატეთ პაროლი, რომ ელ�
 acct_pw_change	პაროლის შეცვლა
 acct_pw_add	პაროლის დამატება
 acct_billing_off	ღრუბლის API-ზე გადახდები ჯერ ჩართული არ არის.
-acct_billing_no_provider	ღრუბლის API-ზე რეალური საგადახდო პროვაიდერი ჩართული არ არის (იმიტაცია მხოლოდ ლოკალურად მუშაობს).
 price_quote	ფასის შეთავაზება
 price_per_year	₹{amount}/წელი გადასახადის გარეშე
 acct_pay_received	გადახდა მიღებულია — თქვენი გეგმა ახლდება…
@@ -253,3 +253,19 @@ plan_swift_blurb	ცოცხალი ღრუბელი · 25 GB · სა�
 plan_priority_blurb	ცოცხალი ღრუბელი · 50 GB · უმაღლესი სტანდარტული გამტარუნარიანობა
 plan_custom_title	ინდივიდუალური
 plan_custom_blurb	შეთანხმებული კვოტა და გამტარუნარიანობა. შეთავაზება შეიძლება Steady-ზე ნაკლები ან Priority-ზე მეტი იყოს.
+boot_aria	Moklanjo იტვირთება
+boot_line_desk	დაარეგისტრირეთ. დაბეჭდეთ ეტიკეტი. გადაეცით. თვალყური ადევნეთ. ანგარიში გაასწორეთ.
+boot_line_offline	ერთი საკურიერო დახლი, ინტერნეტით ან მის გარეშე
+boot_line_books	მხარეები, აღრიცხვა, COD, ეტიკეტები და თვალყური
+boot_loading	იტვირთება…
+boot_loading_percent	იტვირთება {percent}%
+boot_starting	ეშვება…
+boot_slow	ნელი კავშირის დროს შეიძლება ცოტა მეტი დრო დასჭირდეს.
+boot_failed_network	ამ გვერდის ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი.
+boot_failed_status	ამ გვერდის ჩატვირთვა ვერ მოხერხდა ({status}).
+boot_failed_start	ამ გვერდის გაშვება ვერ მოხერხდა.
+boot_no_webgl	ამ გვერდს სჭირდება WebGL, რომელიც ამ ბრაუზერში გამორთულია.
+boot_reload	გადატვირთვა
+lang_search_placeholder	ძიება {n} ენაში…
+lang_search_label	ენების ძიება
+lang_no_match	შესაბამისი ვერ მოიძებნა

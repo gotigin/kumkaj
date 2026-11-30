@@ -1,13 +1,23 @@
 /**
  * Auth chrome for HTML topnav only.
  * Login is a real <a data-nav="login"> nav item. This script only swaps it
- * for avatar + click-to-open Logout menu when signed in.
+ * for avatar + click-to-open Account / Sign out menu when signed in.
+ * Its words are the site's keys `account` and `acct_sign_out` (site-i18n.js
+ * paints them in the visitor's language; English without it).
  */
 (function () {
   "use strict";
 
   var ACCOUNT =
     (typeof window !== "undefined" && window.__SITE_ACCOUNT_HREF__) || "/account";
+
+  /** Site copy in the shown language (site-i18n.js), else the English. */
+  function tr(key, english) {
+    try {
+      if (typeof window.siteT === "function") return window.siteT(key, english);
+    } catch (_) {}
+    return english;
+  }
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -58,7 +68,7 @@
   function identity(user) {
     if (!user) return null;
     if (user.photoURL) {
-      return { kind: "photo", url: user.photoURL, label: user.displayName || user.email || "Account" };
+      return { kind: "photo", url: user.photoURL, label: user.displayName || user.email || tr("account", "Account") };
     }
     var fromName = initialsFromName(user.displayName);
     if (fromName) return { kind: "text", text: fromName, label: user.displayName };
@@ -66,7 +76,24 @@
     if (email.length >= 1) return { kind: "text", text: email.slice(0, 2).toUpperCase(), label: email };
     var phone = (user.phoneNumber || "").replace(/\D/g, "");
     if (phone.length >= 2) return { kind: "text", text: phone.slice(-2), label: user.phoneNumber };
-    return { kind: "text", text: "Anonymous", label: "Anonymous" };
+    // No name, email or phone (an anonymous session): a person icon, not
+    // an English word in the bar.
+    return { kind: "anon", label: tr("account", "Account") };
+  }
+
+  /** A person outline (16 px, currentColor) for a session with no name. */
+  function personIcon() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", "M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z");
+    svg.appendChild(path);
+    return svg;
   }
 
   function ensureHost() {
@@ -115,12 +142,20 @@
       who.appendChild(
         el("img", { src: id.url, alt: "", width: "28", height: "28", referrerpolicy: "no-referrer" })
       );
+    } else if (id.kind === "anon") {
+      who = el("button", {
+        type: "button",
+        className: "site-auth-avatar site-auth-avatar--text site-auth-avatar--anon",
+        title: id.label,
+        "aria-label": id.label,
+        "aria-haspopup": "menu",
+        "aria-expanded": "false",
+      });
+      who.appendChild(personIcon());
     } else {
       who = el("button", {
         type: "button",
-        className:
-          "site-auth-avatar site-auth-avatar--text" +
-          (id.text === "Anonymous" ? " site-auth-avatar--anon" : ""),
+        className: "site-auth-avatar site-auth-avatar--text",
         title: id.label,
         text: id.text,
         "aria-haspopup": "menu",
@@ -138,7 +173,7 @@
         className: "site-auth-menu-item",
         href: ACCOUNT,
         role: "menuitem",
-        text: "Account",
+        text: tr("account", "Account"),
       })
     );
     menu.appendChild(
@@ -146,7 +181,7 @@
         type: "button",
         className: "site-auth-menu-item site-auth-logout",
         role: "menuitem",
-        text: "Logout",
+        text: tr("acct_sign_out", "Sign out"),
         onClick: function () {
           menu.hidden = true;
           who.setAttribute("aria-expanded", "false");
@@ -181,6 +216,13 @@
   function bind(auth) {
     try {
       paint(auth.currentUser || null, auth);
+      // The menu's words follow a language change (site-i18n.js has then
+      // repainted the page from the new pack).
+      window.addEventListener("site:i18n", function () {
+        try {
+          paint(auth.currentUser || null, auth);
+        } catch (_) {}
+      });
       if (typeof auth.onAuthStateChanged === "function") {
         auth.onAuthStateChanged(
           function (user) {

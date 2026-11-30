@@ -62,6 +62,7 @@ book_a_parcel_or_take	Pieņemt sūtījumu vai pasūtījumu
 save_the_bill_or_docket	Saglabāt rēķinu vai pavadzīmi
 day_book_totals	Dienas grāmatas kopsummas
 find_an_old_sale	Atrast vecu pārdošanu
+working	Darbojas
 the_internet_is_on_and	Internets ir ieslēgts — bet lete to neizmanto.
 things_that_leave_the_shop	Tam, kas atstāj veikalu, piemēram, čekam WhatsApp, lai nonāktu pie saņēmēja, joprojām vajag internetu.
 n_05_price	05 · CENA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KAS TO VEIDO
 made_under_gotigin	Radīts Gotigin paspārnē.
 trademark	PREČU ZĪME
 memon_for_find_it_pronounced	Memonu valodā „atrodi to“ · izruna go-tee-geen
+gotigin_slogan	Kur tehnoloģija satiek atklājumu.
 company	UZŅĒMUMS
+director	Direktors
 brand	ZĪMOLS
 concrete_business_operating_system_apps	Konkrētas uzņēmumu operētājsistēmu lietotnes
 products	PRODUKTI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restorāna mākonis vietnei khaynjo.com
 shop_kirano_blurb	Pārtikas veikala kases mākonis vietnei kirano.shop
 shop_tabiyat_blurb	Aptiekas letes mākonis vietnei tabiyat.shop
 shop_open_shop	Atvērt veikalu
+lang_search_placeholder	Meklējiet starp {n} valodām…
+lang_search_label	Valodu meklēšana
+lang_no_match	Neatbilst neviena valoda

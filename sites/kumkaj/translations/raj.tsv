@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करो या ऑर्ड
 save_the_bill_or_docket	बिल या डॉकेट सेव करो
 day_book_totals	दिन री बही रो जोड़
 find_an_old_sale	जूनी बिक्री खोजो
+working	चाल रियो छै
 the_internet_is_on_and	इंटरनेट चालू छै — अर काउंटर उणनै कोनी बरत रियो।
 things_that_leave_the_shop	जकी चीजां दुकान सूं बारै जावै, जियां WhatsApp रसीद, वांनै पूगण रै वास्तै अबार भी इंटरनेट चाईजै।
 n_05_price	05 · कीमत
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · कुण बणावै छै
 made_under_gotigin	Gotigin रै तहत बण्यो।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भाषा में “खोजो” · उच्चारण गो-टी-गीन
+gotigin_slogan	जठै तकनीक खोज सूं मिले है.
 company	कंपनी
+director	निदेशक
 brand	ब्रांड
 concrete_business_operating_system_apps	असली काम रा बिजनेस ऑपरेटिंग सिस्टम ऐप
 products	प्रोडक्ट
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com रै वास्तै रेस्टोर�
 shop_kirano_blurb	kirano.shop रै वास्तै किराणा काउंटर क्लाउड
 shop_tabiyat_blurb	tabiyat.shop रै वास्तै फार्मेसी काउंटर क्लाउड
 shop_open_shop	दुकान खोलो
+lang_search_placeholder	{n} भाषावां में खोजो…
+lang_search_label	भाषावां खोजो
+lang_no_match	कीं कोनी मिल्यो

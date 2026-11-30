@@ -62,6 +62,7 @@ book_a_parcel_or_take	እሽግ ይመዝግቡ ወይም ትዕዛዝ ይቀበ
 save_the_bill_or_docket	ሂሳቡን ወይም የእሽግ ሰነዱን ያስቀምጡ
 day_book_totals	የቀን መዝገብ ድምሮች
 find_an_old_sale	የቆየ ሽያጭ ያግኙ
+working	ይሰራል
 the_internet_is_on_and	ኢንተርኔቱ በርቷል — ካውንተሩ ግን አይጠቀምበትም።
 things_that_leave_the_shop	ከሱቁ የሚወጡ ነገሮች፣ እንደ WhatsApp ደረሰኝ፣ ለመድረስ አሁንም ኢንተርኔት ያስፈልጋቸዋል።
 n_05_price	05 · ዋጋ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ማን ይሰራዋል
 made_under_gotigin	በGotigin ስር የተሰራ።
 trademark	የንግድ ምልክት
 memon_for_find_it_pronounced	በሜሞን ቋንቋ «ፈልገው ያግኙት» ማለት ነው · አጠራሩ go-tee-geen
+gotigin_slogan	ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ።
 company	ኩባንያ
+director	ዳይሬክተር
 brand	የንግድ ስም
 concrete_business_operating_system_apps	ተጨባጭ የንግድ ሥራ ማስኬጃ ሥርዓት መተግበሪያዎች
 products	ምርቶች
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	ለkhaynjo.com የምግብ ቤት ደመና
 shop_kirano_blurb	ለkirano.shop የሸቀጣሸቀጥ ካውንተር ደመና
 shop_tabiyat_blurb	ለtabiyat.shop የፋርማሲ ካውንተር ደመና
 shop_open_shop	ሱቅ ክፈት
+lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…
+lang_search_label	ቋንቋዎችን ይፈልጉ
+lang_no_match	የሚዛመድ የለም

@@ -125,6 +125,7 @@ acct_mobile	د موبایل شمېره
 acct_send_sms	SMS کوډ ولېږئ
 acct_sms_code	SMS کوډ
 acct_sms_expired	د SMS ناسته پای ته ورسیده — نوی کوډ وغواړئ.
+acct_auth_timeout	د ننوتلو خدمتونو ته لاسرسی ونه شو. خپل انټرنېټ وګورئ او پاڼه تازه کړئ.
 acct_confirm_code	کوډ تایید کړئ
 acct_signed_in	ننوتلی
 acct_signed_in_as	ننوتلی حساب
@@ -134,7 +135,7 @@ acct_cloud_username	د کلاوډ کارن نوم
 acct_plan	پلان
 acct_resend_verify	د تایید برېښنالیک بیا ولېږئ
 acct_sign_out	وتل
-acct_cloud_sandbox	Kumkaj Cloud (د ازموینې چاپیریال)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	اوسنی رمز
 acct_email_for_password	د رمز سره د ننوتلو برېښنالیک
 acct_new_password	نوی رمز
@@ -153,7 +154,7 @@ shop_cart	ټوکرۍ
 shop_cart_empty_hint	ستاسو ټوکرۍ خالي ده. Steady، Swift یا Priority ورزیات کړئ.
 shop_checkout	پیسې ورکول
 shop_clear	پاکول
-shop_checkout_hint	پیسې ورکول لومړی تاسو په حساب کې ننباسي، بیا ورکړه پیلوي (د ازموینې نمونه، یا Paddle کله چې کیلي برابرې وي).
+shop_checkout_hint	پیسې ورکول لومړی تاسو په حساب کې ننباسي، بیا ورکړه پیلوي.
 acct_billing_hint	کلني پلانونه — مالیه د پیسو ورکولو پر مهال د دروازې له خوا ورزیاتېږي. سیمه ییزه کارونه تل لپاره وړیا پاتې کېږي. ځانګړی پلان یوه بیه ټاکنه ده (کېدای شي له Steady ټیټه یا له Priority لوړه وي).
 shop_cloud_plans	کلاوډ پلانونه
 acct_federated	فدرالي ننوتل
@@ -181,7 +182,6 @@ acct_pw_hint_add	یو رمز ورزیات کړئ ترڅو په برېښنالی�
 acct_pw_change	رمز بدلول
 acct_pw_add	رمز ورزیاتول
 acct_billing_off	په کلاوډ API کې بلینګ لا فعال شوی نه دی.
-acct_billing_no_provider	په کلاوډ API کې هېڅ ریښتینی بلینګ چمتو کوونکی فعال نه دی (یوازې نمونه سیمه ییزه ده).
 price_quote	بیه ټاکنه
 price_per_year	₹{amount}/کال له مالیې پرته
 acct_pay_received	ورکړه ترلاسه شوه — ستاسو پلان تازه کېږي…
@@ -229,3 +229,7 @@ plan_swift_blurb	ژوندی کلاوډ · 25 GB · منځنی بینډوېډ
 plan_priority_blurb	ژوندی کلاوډ · 50 GB · تر ټولو لوړ معیاري بینډوېډ
 plan_custom_title	ځانګړی
 plan_custom_blurb	موافقه شوې سهمیه او بینډوېډ. بیه ټاکنه کېدای شي له Steady ټیټه یا له Priority لوړه وي.
+boot_reload	بیا بار کړئ
+lang_search_placeholder	په {n} ژبو کې ولټوئ…
+lang_search_label	ژبې ولټوئ
+lang_no_match	هېڅ ژبه سمون نه خوري

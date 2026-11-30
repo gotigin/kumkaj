@@ -62,6 +62,7 @@ book_a_parcel_or_take	荷物の受付、または注文の受付
 save_the_bill_or_docket	伝票または送り状の保存
 day_book_totals	日次帳簿の合計
 find_an_old_sale	過去の販売を探す
+working	動作中
 the_internet_is_on_and	インターネットはオン——でもカウンターは使っていません。
 things_that_leave_the_shop	WhatsApp のレシートのように店の外へ送るものは、届けるのにインターネットが必要です。
 n_05_price	05 · 料金
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · 作り手
 made_under_gotigin	Gotigin のもとで制作。
 trademark	商標
 memon_for_find_it_pronounced	Memon 語で「見つけて」 · 読み方 go-tee-geen
+gotigin_slogan	技術が発見と出会う場所。
 company	会社
+director	取締役
 brand	ブランド
 concrete_business_operating_system_apps	実務に根ざした業務システムアプリ
 products	製品
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com の飲食店用クラウド
 shop_kirano_blurb	kirano.shop の食料品店カウンター用クラウド
 shop_tabiyat_blurb	tabiyat.shop の薬局カウンター用クラウド
 shop_open_shop	ショップを開く
+lang_search_placeholder	{n} 言語を検索…
+lang_search_label	言語を検索
+lang_no_match	該当なし

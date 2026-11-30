@@ -62,6 +62,7 @@ book_a_parcel_or_take	Bağlama qəbul edin və ya sifariş götürün
 save_the_bill_or_docket	Hesabı və ya qaiməni saxlayın
 day_book_totals	Günün kitabının yekunları
 find_an_old_sale	Köhnə satışı tapın
+working	İşləyir
 the_internet_is_on_and	İnternet açıqdır — kassa isə ondan istifadə etmir.
 things_that_leave_the_shop	Mağazadan çıxan şeylərin, məsələn WhatsApp qəbzinin, çatması üçün yenə internet lazımdır.
 n_05_price	05 · QİYMƏT
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KİM HAZIRLAYIR
 made_under_gotigin	Gotigin altında hazırlanıb.
 trademark	ƏMTƏƏ NİŞANI
 memon_for_find_it_pronounced	Memon dilində «tap onu» · tələffüzü go-tee-geen
+gotigin_slogan	Texnologiyanın kəşflə qovuşduğu yer.
 company	ŞİRKƏT
+director	Direktor
 brand	BREND
 concrete_business_operating_system_apps	Konkret biznes əməliyyat sistemi tətbiqləri
 products	MƏHSULLAR
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com üçün restoran buludu
 shop_kirano_blurb	kirano.shop üçün ərzaq kassası buludu
 shop_tabiyat_blurb	tabiyat.shop üçün aptek kassası buludu
 shop_open_shop	Mağazanı aç
+lang_search_placeholder	{n} dildə axtarın…
+lang_search_label	Dil axtarın
+lang_no_match	Uyğun dil yoxdur

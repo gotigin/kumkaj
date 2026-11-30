@@ -62,6 +62,7 @@ book_a_parcel_or_take	பார்சலைப் பதிவுசெய் �
 save_the_bill_or_docket	பில் அல்லது டாக்கெட்டைச் சேமி
 day_book_totals	நாள் புத்தக மொத்தங்கள்
 find_an_old_sale	பழைய விற்பனையைக் கண்டுபிடி
+working	இயங்குகிறது
 the_internet_is_on_and	இணையம் இயக்கத்தில் உள்ளது — ஆனால் கவுண்டர் அதைப் பயன்படுத்தவில்லை.
 things_that_leave_the_shop	கடையை விட்டு வெளியே செல்பவை, எடுத்துக்காட்டாக WhatsApp ரசீது, சென்றடைய இன்னும் இணையம் தேவை.
 n_05_price	05 · விலை
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · இதை யார் உருவாக்குகி
 made_under_gotigin	Gotigin-இன் கீழ் உருவாக்கப்பட்டது.
 trademark	வர்த்தக முத்திரை
 memon_for_find_it_pronounced	மேமன் மொழியில் “கண்டுபிடி” · உச்சரிப்பு கோ-டீ-கீன்
+gotigin_slogan	தொழில்நுட்பம் கண்டுபிடிப்பைச் சந்திக்கும் இடம்.
 company	நிறுவனம்
+director	இயக்குநர்
 brand	பிராண்ட்
 concrete_business_operating_system_apps	உண்மையான வணிக இயக்க முறைமை ஆப்புகள்
 products	தயாரிப்புகள்
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-க்கான உணவக கிளவுட�
 shop_kirano_blurb	kirano.shop-க்கான மளிகைக் கவுண்டர் கிளவுட்
 shop_tabiyat_blurb	tabiyat.shop-க்கான மருந்தகக் கவுண்டர் கிளவுட்
 shop_open_shop	கடையைத் திற
+lang_search_placeholder	{n} மொழிகளில் தேடுங்கள்…
+lang_search_label	மொழிகளைத் தேடுங்கள்
+lang_no_match	எதுவும் பொருந்தவில்லை

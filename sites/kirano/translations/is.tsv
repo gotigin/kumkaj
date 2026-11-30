@@ -125,6 +125,7 @@ acct_mobile	Farsímanúmer
 acct_send_sms	Senda SMS-kóða
 acct_sms_code	SMS-kóði
 acct_sms_expired	SMS-lotan rann út — biddu um nýjan kóða.
+acct_auth_timeout	Ekki náðist samband við innskráningarþjónustuna. Athugaðu nettenginguna og endurhladdu síðuna.
 acct_confirm_code	Staðfesta kóða
 acct_signed_in	Innskráð
 acct_signed_in_as	Innskráð sem
@@ -134,7 +135,7 @@ acct_cloud_username	Notandanafn í skýinu
 acct_plan	Áskrift
 acct_resend_verify	Senda staðfestingarpóst aftur
 acct_sign_out	Skrá út
-acct_cloud_sandbox	Kumkaj Cloud (prófunarumhverfi)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Núverandi lykilorð
 acct_email_for_password	Netfang fyrir innskráningu með lykilorði
 acct_new_password	Nýtt lykilorð
@@ -153,7 +154,7 @@ shop_cart	Karfa
 shop_cart_empty_hint	Karfan þín er tóm. Bættu við Steady, Swift eða Priority.
 shop_checkout	Ganga frá kaupum
 shop_clear	Hreinsa
-shop_checkout_hint	Við frágang kaupa skráirðu þig fyrst inn á Aðgangur og svo hefst greiðslan (hermun í prófunarumhverfi eða Paddle þegar lyklar eru stilltir).
+shop_checkout_hint	Við frágang kaupa skráirðu þig fyrst inn á aðgangssíðunni þinni og svo hefst greiðslan.
 acct_billing_hint	Árlegar áskriftir — greiðslugáttin bætir skattinum við við greiðslu. Staðbundin notkun er ókeypis að eilífu. Sérsniðin áskrift er eftir tilboði (getur verið undir Steady eða yfir Priority).
 shop_cloud_plans	Skýjaáskriftir
 acct_federated	Sambandsinnskráning
@@ -181,7 +182,6 @@ acct_pw_hint_add	Bættu við lykilorði svo þú getir líka skráð þig inn me
 acct_pw_change	Breyta lykilorði
 acct_pw_add	Bæta við lykilorði
 acct_billing_off	Greiðslur eru ekki enn virkar í skýja-API-inu.
-acct_billing_no_provider	Engin raunveruleg greiðsluþjónusta er virk í skýja-API-inu (hermun er aðeins staðbundin).
 price_quote	Tilboð
 price_per_year	₹{amount}/ár án skatta
 acct_pay_received	Greiðsla móttekin — uppfærum áskriftina þína…
@@ -229,3 +229,7 @@ plan_swift_blurb	Virkt ský · 25 GB · miðlungs bandbreidd
 plan_priority_blurb	Virkt ský · 50 GB · mesta staðlaða bandbreidd
 plan_custom_title	Sérsniðið
 plan_custom_blurb	Umsaminn kvóti og bandbreidd. Tilboðið getur verið undir Steady eða yfir Priority.
+boot_reload	Endurhlaða
+lang_search_placeholder	Leita í {n} tungumálum…
+lang_search_label	Leita að tungumáli
+lang_no_match	Ekkert passar

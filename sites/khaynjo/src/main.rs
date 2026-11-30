@@ -21,6 +21,7 @@
 pub use makepad_widgets;
 
 use makepad_widgets::*;
+use std::collections::{HashMap, HashSet};
 
 mod floor;
 use floor::Visit;
@@ -60,7 +61,7 @@ const WHATSAPP_MESSAGE: &str = "Khaynjo demo — restaurant type, tables, city";
 
 /// Same-host legal pages (deploy-firebase.sh stages them next to the wasm).
 const PRIVACY_PATH: &str = "/privacy";
-const TERMS_PATH: &str = "/terms/";
+const TERMS_PATH: &str = "/terms";
 const CANCELLATION_PATH: &str = "/cancellation";
 const PHOTO_CREDITS_PATH: &str = "/photo-credits";
 const SHOP_PATH: &str = "/shop";
@@ -170,11 +171,10 @@ const MIN_WIDTH: f64 = 320.0;
 /// Do **not** list shelf PagerBtns here — under ~520 px that turns each
 /// chip into its own row (phone 2026-11-20). `shelf_bar` is one ScrollX
 /// strip of Fit chips (play/pause icons + speed number).
-const ROWS: [(&[LiveId], f64); 22] = [
+/// The two CTA rows are not here: they go side by side when both buttons
+/// fit their own column in the language shown (`CTA_ROWS`, `fit_cta_row`).
+const ROWS: [(&[LiveId], f64); 20] = [
     (ids!(hero_row), 900.0),
-    // Both labels ("Get it on Google Play" + "WhatsApp for a demo") need
-    // about 480 px plus slack; 420 left them overlapping on a narrow phone.
-    (ids!(hero_cta), 560.0),
     (ids!(visit_key), 760.0),
     (ids!(key_r0), 0.0),
     (ids!(step_order), 820.0),
@@ -193,10 +193,22 @@ const ROWS: [(&[LiveId], f64); 22] = [
     (ids!(faq_r0), 720.0),
     (ids!(faq_r1), 720.0),
     (ids!(faq_r2), 720.0),
-    (ids!(close_cta), 560.0),
     // Footer brand+links stack in ui.rs (flow Down). Links stay one row until phone.
     (ids!(footer_links), 720.0),
 ];
+/// Download + WhatsApp rows (hero, closing band). A fixed width rule (560 px of
+/// content column) kept the hero pair side by side in its ~600 px column
+/// beside the floor card, where Arabic, Greek, Malayalam … ran the WhatsApp
+/// button off the column (and at 1024 px only a sliver of it showed).
+const CTA_ROWS: [&[LiveId]; 2] = [ids!(hero_cta), ids!(close_cta)];
+/// Room a CTA button takes beyond its text: PrimaryBtn's 22 + 22 px padding
+/// and 2 + 2 px label margin (SecondaryBtn is 4 px less — this errs on stacking).
+const CTA_CHROME: f64 = 48.0;
+/// CtaRow / close_cta spacing between the two buttons.
+const CTA_GAP: f64 = 12.0;
+/// Room a floor-tile status word keeps spare on its line (fit_copy): the flow
+/// wraps a word a few px before the width `text_width` measures for it.
+const TILE_WORD_SLACK: f64 = 6.0;
 /// Fixed-width props: (path, desk width, the min width of their row).
 /// When the row stacks, the prop goes full width.
 const PROPS: [(&[LiveId], f64, f64); 6] = [
@@ -524,6 +536,15 @@ impl Tier {
 /// Script derive wants plain field type names (not inline generics / arrays).
 type PhotoBytes = std::collections::HashMap<String, std::rc::Rc<Vec<u8>>>;
 type PendingSection = Option<&'static str>;
+
+/// How long a deep link (`#menus`, `#l=ps&4`) or a language switch keeps
+/// its section under the top bar while the page still changes beneath it: the
+/// bands deferred past first paint, the script faces and the language pack
+/// arrive after the first draws and reflow every section above it. The old
+/// hold let go once the target had kept still for three frames (frames in
+/// which nothing new had been drawn yet), and the link opened sections short.
+/// The visitor's own scroll, touch, click or key ends the hold sooner.
+const HOLD_SECTION_S: f64 = 10.0;
 type PhotoPending = Vec<(LiveId, String)>;
 type ShelfHits = Vec<&'static WorldDish>;
 type ShelfSlotTags = [Option<&'static str>; 10];
@@ -538,26 +559,27 @@ pub struct App {
     ui: WidgetRef,
     #[rust]
     laid_out: Option<(Tier, i64, i64)>,
+    /// Desk-tier font size of every Label / Markdown under `page`, by widget
+    /// (not by position: `mirror_page` reverses rows for right-to-left).
     #[rust]
-    desk_font: Vec<f32>,
+    desk_font: HashMap<WidgetUid, f32>,
     #[rust]
     tables: Option<[Visit; 6]>,
+    /// Tile height `layout_floor` set for the width (before `fit_copy` grows
+    /// the tiles for a wrapped status word).
+    #[rust]
+    floor_tile_h: f64,
     /// Floor tiles are under 150 px wide: minutes and bill on two lines.
     #[rust]
     floor_narrow: bool,
-    /// Section to scroll to once the page has a layout (hash / preview).
+    /// Section held under the top bar (hash / preview / language switch,
+    /// `hold_section`) and until when (`Cx::time_now`).
     #[rust]
     pending_section: PendingSection,
-    /// Frames left to re-apply the deep-link scroll while layout settles
-    /// (a resize right after startup moves every section).
     #[rust]
-    pending_frames: u8,
-    /// Last target y and how many frames it held still.
-    #[rust]
-    pending_last_y: f64,
-    #[rust]
-    pending_stable: u8,
-    /// Native-only: apply shelf search once the menus section has settled.
+    pending_until: f64,
+    /// Shelf search to type once the held section is in place: native
+    /// previews only (`SITE_SHELF_QUERY`); always None on the web.
     #[rust]
     pending_shelf_query: Option<String>,
     /// Topbar Login chip label from Firebase session (`khaynjo.auth.chip` in localStorage).
@@ -642,6 +664,18 @@ pub struct App {
     /// CTA note currently shown under the buttons (repainted on a language change).
     #[rust]
     cta_note_key: Option<String>,
+    /// The hero pill shows its wrapping twin (`hero_pill_wrap`): the pill's
+    /// words do not fit the column on one line even at the smallest fit size.
+    #[rust]
+    pill_wraps: bool,
+    /// Per view under `page`: its own `align.x` and whether its children
+    /// are drawn in reverse order now (`mirror_page`); per `untranslated`
+    /// Markdown its own `paragraph_align_x`.
+    #[rust]
+    mirrored: HashMap<WidgetUid, (f64, bool)>,
+    /// Page copy the language walker leaves alone (`note_untranslated`).
+    #[rust]
+    untranslated: HashSet<WidgetUid>,
 }
 
 /// Font files that draw a script's copy (crate-relative) — the `Ui*`
@@ -747,7 +781,7 @@ impl App {
                 .join(format!("{table}.tsv"));
             match std::fs::read_to_string(&path) {
                 Ok(text) => {
-                    self.lang.insert_pack(&table, &text);
+                    self.lang.insert_pack(&table, &page_pack_text(text));
                     self.apply_lang(cx);
                 }
                 Err(err) => log!("khaynjo-site: {}: {err}", path.display()),
@@ -777,6 +811,10 @@ impl App {
                 NetworkResponse::HttpError { request_id, .. } => (*request_id, None),
                 _ => continue,
             };
+            let body = body.map(|b| match String::from_utf8(b) {
+                Ok(text) => page_pack_text(text).into_bytes(),
+                Err(err) => err.into_bytes(),
+            });
             if self.lang.take_response(request_id, body.as_deref()) {
                 self.apply_lang(cx);
             }
@@ -789,6 +827,10 @@ impl App {
         if lang.is_empty() || !self.lang.has_pack(&lang) {
             return;
         }
+        // The new words reflow the page: hold the deep link still on its way,
+        // else the section the visitor is on (positions are the old draw's).
+        let held = self.pending_section.or_else(|| self.section_in_view(cx));
+        self.hold_section(held);
         let font = site_i18n::script_family(cx, &self.ui, site_i18n::script_group(&lang));
         let rtl = site_i18n::is_rtl(&lang);
         let skip = std::collections::HashSet::new();
@@ -806,7 +848,15 @@ impl App {
                 let w = tile.widget(cx, part);
                 self.lang.style_widget(&w, font.as_ref(), rtl);
             }
+            // The wider inner padding at the reading start, like the table
+            // name and words (`mirror_page` aligns them right for RTL).
+            if let Some(mut body) = tile.view(cx, ids!(body)).borrow_mut() {
+                let (start, end) = if rtl { (8.0, 12.0) } else { (12.0, 8.0) };
+                body.layout.padding.left = start;
+                body.layout.padding.right = end;
+            }
         }
+        self.mirror_page(cx);
         self.paint_floor(cx);
         self.paint_shelf_note(cx);
         if let Some(key) = self.cta_note_key.clone() {
@@ -872,26 +922,79 @@ impl App {
 }
 
 impl App {
-    /// Scroll the page so `section` sits under the top bar.
-    fn scroll_to(&mut self, cx: &mut Cx, section: &str) -> f64 {
-        let Some(&(id, path)) = SECTIONS.iter().find(|(id, _)| *id == section) else {
-            return 0.0;
-        };
-        let page = self.ui.view(cx, ids!(page));
-        let page_rect = page.area().rect(cx);
-        let target = self.ui.widget(cx, path).area().rect(cx);
+    /// Scroll offset that puts `section` under the top bar, from the last
+    /// draw (None before the page has a layout or while the section is hidden).
+    fn section_y(&self, cx: &mut Cx, section: &str) -> Option<f64> {
+        let (_, path) = SECTIONS.iter().find(|(id, _)| *id == section)?;
+        if self.ui.view(cx, ids!(page)).area().rect(cx).size.y <= 0.0 {
+            return None;
+        }
+        let target = self.ui.widget(cx, path).area();
+        if !target.is_valid(cx) {
+            return None; // hidden, or not drawn yet
+        }
+        let target = target.rect(cx);
         // Offset from the first band: both rects come from the same draw, so
         // the answer does not depend on where the page is scrolled now.
         let top = self.ui.widget(cx, ids!(hero)).area().rect(cx);
-        if page_rect.size.y <= 0.0 {
-            self.pending_section = Some(id);
-            return 0.0;
-        }
-        let y = (target.pos.y - top.pos.y).max(0.0);
-        page.set_scroll_pos(cx, dvec2(0.0, y));
+        Some((target.pos.y - top.pos.y).max(0.0))
+    }
+
+    /// Scroll the page so `section` sits under the top bar.
+    fn scroll_to(&mut self, cx: &mut Cx, section: &'static str) {
+        let Some(y) = self.section_y(cx, section) else {
+            self.hold_section(Some(section));
+            return;
+        };
+        self.ui.view(cx, ids!(page)).set_scroll_pos(cx, dvec2(0.0, y));
         self.paint_nav_active(cx);
         self.ui.redraw(cx);
-        y
+    }
+
+    /// Keep `section` under the top bar for `HOLD_SECTION_S` (`follow_section`).
+    fn hold_section(&mut self, section: PendingSection) {
+        self.pending_section = section;
+        self.pending_until = Cx::time_now() + HOLD_SECTION_S;
+    }
+
+    /// The section at the top of the page now: the last one scrolled to or
+    /// past (the last one when the page is at its end).
+    fn section_in_view(&self, cx: &mut Cx) -> Option<&'static str> {
+        let page = self.ui.view(cx, ids!(page));
+        let scroll = page.get_scroll_pos().y;
+        let end = (page.get_scroll_view_total().y - page.get_scroll_view_visible().y).max(0.0);
+        SECTIONS
+            .iter()
+            .map(|(id, _)| *id)
+            .filter(|id| self.section_y(cx, id).is_some_and(|y| y.min(end) <= scroll + 0.5))
+            .last()
+    }
+
+    /// After each draw, put the held section back under the top bar if the
+    /// page moved it; true once it is in place (or nothing is held).
+    /// Scrolls on the next frame: a redraw asked for while drawing is dropped.
+    fn follow_section(&mut self, cx: &mut Cx, event: &Event) -> bool {
+        let Some(section) = self.pending_section else {
+            return true;
+        };
+        if Cx::time_now() > self.pending_until {
+            self.pending_section = None;
+            return true;
+        }
+        let Some(y) = self.section_y(cx, section) else {
+            let _ = cx.new_next_frame(); // no layout yet
+            return false;
+        };
+        let page = self.ui.view(cx, ids!(page));
+        let end = (page.get_scroll_view_total().y - page.get_scroll_view_visible().y).max(0.0);
+        if (y.min(end) - page.get_scroll_pos().y).abs() < 0.5 {
+            return true;
+        }
+        if matches!(event, Event::NextFrame(_)) {
+            self.scroll_to(cx, section);
+        }
+        let _ = cx.new_next_frame();
+        false
     }
 
     /// Paint each floor tile from its visit: one colour layer, the app's word,
@@ -1013,6 +1116,8 @@ impl App {
         // so it is one text line taller.
         let narrow = tile_w < 150.0;
         let tile_h = if narrow { 126.0 } else { 108.0 };
+        // fit_copy grows the tiles past this when a status word wraps.
+        self.floor_tile_h = tile_h;
         for (path, _) in TABLES {
             if let Some(mut view) = self.ui.view(cx, path).borrow_mut() {
                 view.walk.width = Size::Fixed(tile_w);
@@ -1138,6 +1243,11 @@ impl App {
     /// screen) and the floor-tile words (Khmer "Bill printed" was cut at the
     /// tile edge). Runs on draws while `fit_frames` lasts: widths are known
     /// after a draw and script faces arrive a few frames late.
+    ///
+    /// Shrinking stops at `site_i18n::FIT_MIN_SCALE`. A pill or tile word still
+    /// wider than its place at that size wraps between its words instead
+    /// (Malagasy pill at 390 px; Polish, Greek, Tamil "Bill printed" at 1280),
+    /// and a CTA pair that does not fit its column side by side stacks.
     fn fit_copy(&mut self, cx: &mut Cx) {
         if self.fit_frames == 0 {
             return;
@@ -1150,32 +1260,167 @@ impl App {
         } else {
             site_i18n::Fit::Words
         };
+        let min_scale = f64::from(site_i18n::FIT_MIN_SCALE);
         let page = self.ui.widget(cx, ids!(page));
         changed |= site_i18n::fit_headlines(cx, &page, fit, &mut sizes);
         let col_w = self.ui.view(cx, ids!(hero_copy)).area().rect(cx).size.x;
         if col_w > 1.0 {
             // Pill padding 12 + 12 and its 1 px border.
+            let avail = col_w - 26.0;
             let pill = self.ui.widget(cx, ids!(hero_pill.label));
-            changed |= site_i18n::fit_markdown(cx, &pill, col_w - 26.0, site_i18n::Fit::Line, &mut sizes);
+            let wraps = markdown_line_width(cx, &pill, &sizes) * min_scale > avail;
+            if wraps != self.pill_wraps {
+                self.pill_wraps = wraps;
+                self.ui.widget(cx, ids!(hero_pill)).set_visible(cx, !wraps);
+                self.ui.widget(cx, ids!(hero_pill_wrap)).set_visible(cx, wraps);
+                changed = true;
+            }
+            if wraps {
+                let twin = self.ui.widget(cx, ids!(hero_pill_wrap.label));
+                changed |= site_i18n::fit_markdown(cx, &twin, avail, fit, &mut sizes);
+            } else {
+                changed |= site_i18n::fit_markdown(cx, &pill, avail, site_i18n::Fit::Line, &mut sizes);
+            }
         }
-        let ctas = self.ui.widget(cx, ids!(hero_cta));
-        changed |= site_i18n::fit_buttons_in(cx, &ctas, &mut sizes);
+        let mut reflowed = false;
+        for path in CTA_ROWS {
+            let row = self.ui.widget(cx, path);
+            let row_w = row.area().rect(cx).size.x;
+            if row_w > 1.0 {
+                reflowed |= self.fit_cta_row(cx, path, row_w, &sizes);
+            }
+            changed |= site_i18n::fit_buttons_in(cx, &row, &mut sizes);
+        }
+        if reflowed {
+            // A stacked pair reads top to bottom; a pair side by side from the right.
+            self.mirror_page(cx);
+            changed = true;
+        }
         // Floor tiles: each tile's own width less its 12 + 8 px inner padding.
+        // The status word wraps (Fill), and the flow breaks a line a little
+        // before the measured width: it keeps `TILE_WORD_SLACK` px spare, or a
+        // word fitted to the exact width broke onto a second, shrunk line.
+        let mut tile_need_h: f64 = 0.0;
         for (path, _) in TABLES {
             let tile = self.ui.widget(cx, path);
-            let tile_w = tile.area().rect(cx).size.x;
-            if tile_w < 1.0 {
+            let rect = tile.area().rect(cx);
+            // Hidden (T3 / T6 on phones): its last rect is stale.
+            if rect.size.x < 1.0 || !tile.visible() {
                 continue;
             }
-            for part in [ids!(word), ids!(meta)] {
-                let line = tile.widget(cx, part);
-                changed |= site_i18n::fit_markdown(cx, &line, tile_w - 20.0, site_i18n::Fit::Line, &mut sizes);
+            let avail = rect.size.x - 20.0;
+            let word = tile.widget(cx, ids!(word));
+            let word_avail = avail - TILE_WORD_SLACK;
+            let word_fit = if markdown_line_width(cx, &word, &sizes) * min_scale > word_avail {
+                fit
+            } else {
+                site_i18n::Fit::Line
+            };
+            changed |= site_i18n::fit_markdown(cx, &word, word_avail, word_fit, &mut sizes);
+            let meta = tile.widget(cx, ids!(meta));
+            changed |= site_i18n::fit_markdown(cx, &meta, avail, site_i18n::Fit::Line, &mut sizes);
+            // Height the drawn words take, with the tile's 8 px bottom padding.
+            for part in [&word, &meta] {
+                let r = part.area().rect(cx);
+                tile_need_h = tile_need_h.max(r.pos.y + r.size.y + 8.0 - rect.pos.y);
+            }
+        }
+        // A wrapped status word makes every tile one line taller (rows stay even).
+        if tile_need_h > 0.0 && self.floor_tile_h > 0.0 {
+            let tile_h = self.floor_tile_h.max(tile_need_h.ceil());
+            for (path, _) in TABLES {
+                if let Some(mut view) = self.ui.view(cx, path).borrow_mut()
+                    && !matches!(view.walk.height, Size::Fixed(h) if (h - tile_h).abs() < 0.5)
+                {
+                    view.walk.height = Size::Fixed(tile_h);
+                    changed = true;
+                }
             }
         }
         self.fit_sizes = sizes;
         if changed {
             self.ui.redraw(cx);
         }
+    }
+
+    /// One CTA row (`CTA_ROWS`): Download and WhatsApp side by side when both
+    /// fit `avail` px at the size the page asked for, else stacked (each is
+    /// then fitted to the column by `fit_buttons_in`). True when it changed.
+    fn fit_cta_row(&mut self, cx: &mut Cx, path: &[LiveId], avail: f64, sizes: &FitSizes) -> bool {
+        let row = self.ui.widget(cx, path);
+        let need = cta_button_width(cx, &row.widget(cx, ids!(download)), sizes)
+            + CTA_GAP
+            + cta_button_width(cx, &row.widget(cx, ids!(whatsapp)), sizes);
+        let side_by_side = need <= avail;
+        let row = self.ui.view(cx, path);
+        let Some(mut view) = row.borrow_mut() else {
+            return false;
+        };
+        if matches!(view.layout.flow, Flow::Right { .. }) == side_by_side {
+            return false;
+        }
+        view.layout.flow = if side_by_side { Flow::right() } else { Flow::Down };
+        true
+    }
+
+    /// Mirror the page for a right-to-left language, as `dir="rtl"` does on
+    /// the HTML pages: a one-line row (`Flow::Right`) draws its children in
+    /// reverse order and every view aligns what it holds to the right. The
+    /// language walker only right-aligns text (`site_i18n` § Right to left):
+    /// the hero pill and buttons stayed at the left edge of a right-aligned
+    /// column, the floor card stayed right of the hero copy and the check
+    /// dots left of their claims. Runs after a language change and whenever
+    /// rows change flow: a stacked row keeps its order (it reads top to
+    /// bottom). Left alone: the top bar (it keeps its order, like the HTML
+    /// pages' bars), the parade's play controls (media controls are not
+    /// mirrored) and the parade itself (its cards are placed by a left
+    /// margin, `place_shelf_slot`, which a right alignment would undo).
+    /// Copy with no translation (the ₹0 price, the company line) aligns with
+    /// the translated copy around it.
+    fn mirror_page(&mut self, cx: &mut Cx) {
+        let rtl = site_i18n::is_rtl(self.lang.code());
+        if !rtl && self.mirrored.is_empty() {
+            return; // never mirrored: nothing to put back
+        }
+        let keep = [
+            self.ui.widget(cx, ids!(shelf_bar)).widget_uid(),
+            self.ui.widget(cx, ids!(shelf_parade)).widget_uid(),
+        ];
+        let page = self.ui.widget(cx, ids!(page));
+        let mut mirror = Mirror {
+            rtl,
+            keep: &keep,
+            untranslated: &self.untranslated,
+            state: &mut self.mirrored,
+        };
+        mirror.views(&page);
+        self.ui.redraw(cx);
+    }
+
+    /// Page copy the language walker leaves alone — Markdown with no `EN`
+    /// key and not painted from code: names, the ₹0 price, the company line
+    /// and address. Noted while the page is still English, for `mirror_page`.
+    /// The example kitchen ticket keeps its lines at the left, as printed.
+    fn note_untranslated(&mut self, cx: &mut Cx) {
+        let mut skip: HashSet<WidgetUid> =
+            CODE_TEXT.iter().map(|path| self.ui.widget(cx, path).widget_uid()).collect();
+        for (path, _) in TABLES {
+            let tile = self.ui.widget(cx, path);
+            for part in [ids!(word), ids!(meta)] {
+                skip.insert(tile.widget(cx, part).widget_uid());
+            }
+        }
+        site_i18n::walk(&self.ui.widget(cx, ids!(ticket)), &mut |w| {
+            skip.insert(w.widget_uid());
+        });
+        let mut found = HashSet::new();
+        site_i18n::walk(&self.ui.widget(cx, ids!(page)), &mut |w| {
+            let uid = w.widget_uid();
+            if w.borrow::<Markdown>().is_some() && !skip.contains(&uid) && locale::key_for(&w.text()).is_none() {
+                found.insert(uid);
+            }
+        });
+        self.untranslated = found;
     }
 
     fn apply_responsive(&mut self, cx: &mut Cx) {
@@ -1219,6 +1464,16 @@ impl App {
                 view.walk.width = if content_w >= row_min_w { Size::Fixed(desk_w) } else { Size::fill() };
             }
         }
+        // CTA rows from the layout math, so the first frame is already right;
+        // fit_copy measures the drawn columns again once script faces load.
+        // Hero copy column = content less the floor card and the 44 px gap
+        // once hero_row is one row (ROWS / PROPS / ui.rs hero_row spacing).
+        let hero_col = if content_w >= 900.0 { content_w - 520.0 - 44.0 } else { content_w };
+        let sizes = std::mem::take(&mut self.fit_sizes);
+        for (path, col_w) in CTA_ROWS.into_iter().zip([hero_col, content_w]) {
+            self.fit_cta_row(cx, path, col_w, &sizes);
+        }
+        self.fit_sizes = sizes;
         self.layout_floor(cx, content_w);
         // Top bar: section links on wide windows (when they fit — see
         // fit_top_bar); tighter padding on phones.
@@ -1249,10 +1504,11 @@ impl App {
             if self.desk_font.is_empty() {
                 collect_label_sizes(&page, &mut self.desk_font);
             }
-            let mut next = 0;
-            scale_labels(&page, tier, &self.desk_font, &mut next);
+            scale_labels(&page, tier, &self.desk_font);
         }
         self.fit_ticket_lines(cx, layout_w);
+        // Rows that changed flow above: a stacked row keeps its order.
+        self.mirror_page(cx);
         self.sync_auth_chip(cx);
         self.ui.redraw(cx);
     }
@@ -1285,9 +1541,7 @@ impl App {
                 .resize(cx, dvec2(w, h));
         }
         if section.is_some() {
-            self.pending_section = section;
-            self.pending_frames = 120;
-            self.pending_stable = 0;
+            self.hold_section(section);
         }
         if let Ok(q) = std::env::var("SITE_SHELF_QUERY") {
             let q = q.trim().to_string();
@@ -1297,7 +1551,9 @@ impl App {
         }
     }
 
-    #[cfg(not(target_arch = "wasm32"))]
+    /// Type the native preview's shelf search (`SITE_SHELF_QUERY`). Built
+    /// for the web too, where there is never one: a native-only reader left
+    /// the field unread in the wasm build (a warning).
     fn flush_pending_shelf_query(&mut self, cx: &mut Cx) {
         let Some(q) = self.pending_shelf_query.take() else {
             return;
@@ -1932,27 +2188,117 @@ impl App {
 
 }
 
-fn collect_label_sizes(widget: &WidgetRef, out: &mut Vec<f32>) {
+/// A language pack as this page draws it. IBM Plex Sans (the body faces)
+/// gives U+02BB MODIFIER LETTER TURNED COMMA a 600-unit advance with the
+/// ink in its middle — about a space of air each side — so every Uzbek
+/// oʻ / gʻ read as "o ʻ zingizda". The page draws the same turned-comma
+/// shape as U+2018, which Plex spaces like a letter. The packs keep the
+/// Uzbek letter: the HTML pages draw it with the system font.
+fn page_pack_text(text: String) -> String {
+    if text.contains('\u{02BB}') {
+        text.replace('\u{02BB}', "\u{2018}")
+    } else {
+        text
+    }
+}
+
+/// The size the page asked for (before a fit pass shrank it) — the same
+/// reading as `site_i18n`'s fit passes.
+fn asked_size(sizes: &FitSizes, uid: WidgetUid, current: f32) -> f32 {
+    match sizes.get(&uid) {
+        Some(&(base, applied)) if (applied - current).abs() < 0.01 => base,
+        _ => current,
+    }
+}
+
+/// Width a Markdown's text takes on one line at the size the page asked for.
+fn markdown_line_width(cx: &mut Cx, w: &WidgetRef, sizes: &FitSizes) -> f64 {
+    let text = w.text();
+    let uid = w.widget_uid();
+    let Some(mut md) = w.borrow_mut::<Markdown>() else {
+        return 0.0;
+    };
+    let saved = md.draw_text.text_style.clone();
+    md.draw_text.text_style = md.text_style_normal.clone();
+    md.draw_text.text_style.font_size = asked_size(sizes, uid, md.text_style_normal.font_size);
+    let need = site_i18n::text_width(cx, &md.draw_text, &text);
+    md.draw_text.text_style = saved;
+    need
+}
+
+/// Width a CTA Button takes at the size the page asked for.
+fn cta_button_width(cx: &mut Cx, w: &WidgetRef, sizes: &FitSizes) -> f64 {
+    let text = w.text();
+    let uid = w.widget_uid();
+    let Some(mut b) = w.borrow_mut::<Button>() else {
+        return 0.0;
+    };
+    let current = b.draw_text.text_style.font_size;
+    b.draw_text.text_style.font_size = asked_size(sizes, uid, current);
+    let need = site_i18n::text_width(cx, &b.draw_text, &text);
+    b.draw_text.text_style.font_size = current;
+    need + CTA_CHROME
+}
+
+/// `App::mirror_page` over a widget tree.
+struct Mirror<'a> {
+    rtl: bool,
+    /// Subtrees left as they are.
+    keep: &'a [WidgetUid],
+    /// Markdown that aligns like the translated copy (`note_untranslated`).
+    untranslated: &'a HashSet<WidgetUid>,
+    /// Each view's own `align.x` and whether its children are reversed now;
+    /// each untranslated Markdown's own `paragraph_align_x`.
+    state: &'a mut HashMap<WidgetUid, (f64, bool)>,
+}
+
+impl Mirror<'_> {
+    /// Every view under `w` but the `keep` subtrees: reverse a row's
+    /// children while `rtl` (a stacked row keeps its order) and align to the
+    /// right; put both back for a left-to-right language.
+    fn views(&mut self, w: &WidgetRef) {
+        w.children(&mut |_, child| {
+            let uid = child.widget_uid();
+            if self.keep.contains(&uid) {
+                return;
+            }
+            if let Some(mut view) = child.borrow_mut::<View>() {
+                let (own_align, reversed) = self.state.entry(uid).or_insert((view.layout.align.x, false));
+                let want = self.rtl && matches!(view.layout.flow, Flow::Right { .. });
+                if *reversed != want {
+                    view.children.reverse();
+                    *reversed = want;
+                }
+                view.layout.align.x = if self.rtl { 1.0 - *own_align } else { *own_align };
+            } else if self.untranslated.contains(&uid)
+                && let Some(mut md) = child.borrow_mut::<Markdown>()
+            {
+                let (own_align, _) = *self.state.entry(uid).or_insert((md.paragraph_align_x, false));
+                md.paragraph_align_x = if self.rtl { 1.0 - own_align } else { own_align };
+            }
+            self.views(&child);
+        });
+    }
+}
+
+fn collect_label_sizes(widget: &WidgetRef, out: &mut HashMap<WidgetUid, f32>) {
     widget.children(&mut |_, child| {
         if let Some(label) = child.borrow::<Label>() {
-            out.push(label.draw_text.text_style.font_size);
+            out.insert(child.widget_uid(), label.draw_text.text_style.font_size);
         } else if let Some(md) = child.borrow::<Markdown>() {
-            out.push(md.draw_text.text_style.font_size);
+            out.insert(child.widget_uid(), md.draw_text.text_style.font_size);
         }
         collect_label_sizes(&child, out);
     });
 }
 
-fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &[f32], next: &mut usize) {
+fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &HashMap<WidgetUid, f32>) {
     widget.children(&mut |_, child| {
-        if let Some(mut label) = child.borrow_mut::<Label>() {
-            if let Some(&base) = desk.get(*next) {
-                label.draw_text.text_style.font_size = base * tier.type_scale(base);
-            }
-            *next += 1;
-        } else if let Some(mut md) = child.borrow_mut::<Markdown>() {
-            if let Some(&base) = desk.get(*next) {
-                let scaled = base * tier.type_scale(base);
+        if let Some(&base) = desk.get(&child.widget_uid()) {
+            let scaled = base * tier.type_scale(base);
+            if let Some(mut label) = child.borrow_mut::<Label>() {
+                label.draw_text.text_style.font_size = scaled;
+            } else if let Some(mut md) = child.borrow_mut::<Markdown>() {
                 md.font_size = scaled;
                 md.draw_text.text_style.font_size = scaled;
                 md.text_style_normal.font_size = scaled;
@@ -1960,9 +2306,8 @@ fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &[f32], next: &mut usize) 
                 md.text_style_italic.font_size = scaled;
                 md.text_style_bold_italic.font_size = scaled;
             }
-            *next += 1;
         }
-        scale_labels(&child, tier, desk, next);
+        scale_labels(&child, tier, desk);
     });
 }
 
@@ -2103,15 +2448,15 @@ impl MatchEvent for App {
         // Keys go to the page from the start (the `page` selection root also
         // answers Ctrl/Cmd+A with nothing focused).
         self.ui.view(cx, ids!(page)).set_key_focus(cx);
-        self.pending_section = self.section_from_page(cx);
-        self.pending_frames = 120;
-        self.pending_stable = 0;
+        self.hold_section(self.section_from_page(cx));
         // ~0.25s at 60fps — enough for hero RoundedView/text to compile alone.
         self.shelf_warmup_frames = 24;
         self.auth_chip_poll = 90;
         let _ = cx.new_next_frame();
         #[cfg(not(target_arch = "wasm32"))]
         self.apply_native_preview(cx);
+        // While every word is still English (before a pack is applied).
+        self.note_untranslated(cx);
         // `#l=<code>` from lang-nav.js (or SITE_LANG natively): fetch that pack.
         self.sync_lang(cx);
     }
@@ -2119,11 +2464,11 @@ impl MatchEvent for App {
     fn handle_actions(&mut self, cx: &mut Cx, actions: &Actions) {
         for (path, section) in NAV_LINKS {
             if self.ui.button(cx, path).clicked(actions) {
-                let _ = self.scroll_to(cx, section);
+                self.scroll_to(cx, section);
             }
         }
         if self.ui.button(cx, ids!(brand_hit)).clicked(actions) {
-            let _ = self.scroll_to(cx, "top");
+            self.scroll_to(cx, "top");
         }
         self.handle_floor(cx, actions);
         if self.ui.button(cx, ids!(menus.shelf_flow_left)).clicked(actions) {
@@ -2246,6 +2591,13 @@ impl AppMain for App {
             self.handle_photo_responses(cx, responses);
             self.handle_lang_responses(cx, responses);
         }
+        // The visitor scrolls, touches, clicks or types: the page is theirs.
+        if matches!(
+            event,
+            Event::Scroll(_) | Event::TouchUpdate(_) | Event::MouseDown(_) | Event::KeyDown(_)
+        ) {
+            self.pending_section = None;
+        }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         match event {
@@ -2276,26 +2628,7 @@ impl AppMain for App {
                     self.tick_shelf_anim(cx, ne.time);
                 }
                 // Deep link (#menus) once the page has drawn and has a size.
-                if let Some(section) = self.pending_section {
-                    let page_h = self.ui.view(cx, ids!(page)).area().rect(cx).size.y;
-                    if page_h > 0.0 {
-                        let y = self.scroll_to(cx, section);
-                        self.pending_frames = self.pending_frames.saturating_sub(1);
-                        if (y - self.pending_last_y).abs() < 0.5 {
-                            self.pending_stable += 1;
-                        } else {
-                            self.pending_stable = 0;
-                        }
-                        self.pending_last_y = y;
-                        if self.pending_frames == 0 || self.pending_stable >= 3 {
-                            self.pending_section = None;
-                            #[cfg(not(target_arch = "wasm32"))]
-                            self.flush_pending_shelf_query(cx);
-                        }
-                    }
-                    let _ = cx.new_next_frame();
-                } else {
-                    #[cfg(not(target_arch = "wasm32"))]
+                if self.follow_section(cx, event) {
                     self.flush_pending_shelf_query(cx);
                 }
             }
@@ -2307,26 +2640,7 @@ impl AppMain for App {
                 self.fit_top_bar(cx);
                 self.fit_copy(cx);
                 self.paint_nav_active(cx);
-                if let Some(section) = self.pending_section {
-                    let page_h = self.ui.view(cx, ids!(page)).area().rect(cx).size.y;
-                    if page_h > 0.0 {
-                        let y = self.scroll_to(cx, section);
-                        self.pending_frames = self.pending_frames.saturating_sub(1);
-                        if (y - self.pending_last_y).abs() < 0.5 {
-                            self.pending_stable += 1;
-                        } else {
-                            self.pending_stable = 0;
-                        }
-                        self.pending_last_y = y;
-                        if self.pending_frames == 0 || self.pending_stable >= 3 {
-                            self.pending_section = None;
-                            #[cfg(not(target_arch = "wasm32"))]
-                            self.flush_pending_shelf_query(cx);
-                        }
-                    }
-                    let _ = cx.new_next_frame();
-                } else {
-                    #[cfg(not(target_arch = "wasm32"))]
+                if self.follow_section(cx, event) {
                     self.flush_pending_shelf_query(cx);
                 }
             }

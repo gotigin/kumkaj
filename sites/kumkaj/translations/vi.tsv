@@ -62,6 +62,7 @@ book_a_parcel_or_take	Nhận gửi một kiện hoặc nhận một đơn
 save_the_bill_or_docket	Lưu hóa đơn hoặc vận đơn
 day_book_totals	Tổng sổ ngày
 find_an_old_sale	Tìm một lượt bán cũ
+working	Hoạt động
 the_internet_is_on_and	Internet đang bật — và quầy không dùng đến nó.
 things_that_leave_the_shop	Những thứ rời khỏi cửa hàng, như biên nhận WhatsApp, vẫn cần internet để tới nơi.
 n_05_price	05 · GIÁ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · AI LÀM RA
 made_under_gotigin	Làm dưới Gotigin.
 trademark	NHÃN HIỆU
 memon_for_find_it_pronounced	Tiếng Memon nghĩa là “hãy tìm nó” · đọc là go-tee-geen
+gotigin_slogan	Nơi công nghệ gặp sự khám phá.
 company	CÔNG TY
+director	Giám đốc
 brand	THƯƠNG HIỆU
 concrete_business_operating_system_apps	Ứng dụng hệ thống vận hành kinh doanh thực tế
 products	SẢN PHẨM
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Đám mây nhà hàng cho khaynjo.com
 shop_kirano_blurb	Đám mây quầy tạp hóa cho kirano.shop
 shop_tabiyat_blurb	Đám mây quầy nhà thuốc cho tabiyat.shop
 shop_open_shop	Mở cửa hàng
+lang_search_placeholder	Tìm trong {n} ngôn ngữ…
+lang_search_label	Tìm ngôn ngữ
+lang_no_match	Không có kết quả khớp

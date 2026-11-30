@@ -62,6 +62,7 @@ book_a_parcel_or_take	پارسل بُک کٔرِو یا آرڈر ہیٚیِو
 save_the_bill_or_docket	بِل یا ڈاکٹ محفوظ کٔرِو
 day_book_totals	دۄہٕکِس کھاتس ہُند ٹوٹل
 find_an_old_sale	پرٲنۍ فروخت ژھارِو
+working	کٲم چھُ کران
 the_internet_is_on_and	انٹرنیٹ چھُ آن — تہٕ کاؤنٹر چھُنہٕ تٔمیُک استعمال کران۔
 things_that_leave_the_shop	یِم چیز دُکانہِ نیبر گژھان چھِ، مثلاً WhatsApp رسید، تِمَن چھےٚ واتنہٕ خٲطرٕ وۄنہِ تہِ انٹرنیٹٕچ ضرورت۔
 n_05_price	05 · قیمت
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · کُس چھُ بناوان
 made_under_gotigin	Gotigin تحت بنیومُت۔
 trademark	ٹریڈ مارک
 memon_for_find_it_pronounced	میمن زبانہِ منٛز “ژھانڈِو” · تلفظ گو-ٹی-گین
+gotigin_slogan	یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ.
 company	کمپنی
+director	ڈائریکٹر
 brand	برانڈ
 concrete_business_operating_system_apps	اصلی کٲمہِ خٲطرٕ بزنس آپریٹنگ سِسٹم ایپ
 products	پراڈکٹ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com خٲطرٕ ریسٹورینٹ کلاؤڈ
 shop_kirano_blurb	kirano.shop خٲطرٕ کریانہٕ کاؤنٹر کلاؤڈ
 shop_tabiyat_blurb	tabiyat.shop خٲطرٕ فارمیسی کاؤنٹر کلاؤڈ
 shop_open_shop	دُکان کھولِو
+lang_search_placeholder	{n} زبانن منٛز ژھارِو…
+lang_search_label	زبانہٕ ژھارِو
+lang_no_match	کانٛہہ زبان چھےنہٕ میلان

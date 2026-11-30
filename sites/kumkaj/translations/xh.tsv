@@ -62,6 +62,7 @@ book_a_parcel_or_take	Bhukisha ipasile okanye uthathe i-odolo
 save_the_bill_or_docket	Gcina ibhili okanye idokethi
 day_book_totals	Izixa zencwadi yosuku
 find_an_old_sale	Fumana intengiso yakudala
+working	Kuyasebenza
 the_internet_is_on_and	I-intanethi ivuliwe — kwaye ikhawuntara ayiyisebenzisi.
 things_that_leave_the_shop	Izinto eziphuma evenkileni, njengerisithi ye-WhatsApp, zisafuna i-intanethi ukuze zifike.
 n_05_price	05 · IXABISO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · OYENZAYO
 made_under_gotigin	Yenziwe phantsi kwe-Gotigin.
 trademark	UPHAWU LORHWEBO
 memon_for_find_it_pronounced	Igama lesiMemon elithetha “yifumane” · lithiwa go-tee-geen
+gotigin_slogan	Apho ubugcisa buhlangana nokufumanisa.
 company	INKAMPANI
+director	Umlawuli
 brand	UPHAWU
 concrete_business_operating_system_apps	Ii-app zeenkqubo zokusebenza zeshishini ezibambekayo
 products	IIMVELISO
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ilifu lendawo yokutyela le-khaynjo.com
 shop_kirano_blurb	Ilifu lekhawuntara yevenkile yokutya le-kirano.shop
 shop_tabiyat_blurb	Ilifu lekhawuntara yekhemesti le-tabiyat.shop
 shop_open_shop	Vula ivenkile
+lang_search_placeholder	Khangela iilwimi ezili-{n}…
+lang_search_label	Khangela iilwimi
+lang_no_match	Akukho nto ihambelanayo

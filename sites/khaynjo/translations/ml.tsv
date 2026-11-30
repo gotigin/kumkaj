@@ -175,6 +175,7 @@ acct_mobile	മൊബൈൽ നമ്പർ
 acct_send_sms	SMS കോഡ് അയയ്ക്കൂ
 acct_sms_code	SMS കോഡ്
 acct_sms_expired	SMS സെഷൻ കാലഹരണപ്പെട്ടു — പുതിയ കോഡ് അഭ്യർത്ഥിക്കുക.
+acct_auth_timeout	സൈൻ-ഇൻ സേവനങ്ങളുമായി ബന്ധപ്പെടാനായില്ല. നിങ്ങളുടെ ഇന്റർനെറ്റ് പരിശോധിച്ച് പേജ് പുതുക്കൂ.
 acct_confirm_code	കോഡ് സ്ഥിരീകരിക്കൂ
 acct_signed_in	സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു
 acct_signed_in_as	സൈൻ ഇൻ ചെയ്ത അക്കൗണ്ട്
@@ -184,7 +185,6 @@ acct_cloud_username	ക്ലൗഡ് ഉപയോക്തൃനാമം
 acct_plan	പ്ലാൻ
 acct_resend_verify	സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയയ്ക്കൂ
 acct_sign_out	സൈൻ ഔട്ട്
-acct_cloud_sandbox	Kumkaj Cloud (സാൻഡ്‌ബോക്സ്)
 acct_current_password	നിലവിലെ പാസ്‌വേഡ്
 acct_email_for_password	പാസ്‌വേഡ് സൈൻ-ഇന്നിനുള്ള ഇമെയിൽ
 acct_new_password	പുതിയ പാസ്‌വേഡ്
@@ -203,7 +203,7 @@ shop_cart	കാർട്ട്
 shop_cart_empty_hint	നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്. Steady, Swift അല്ലെങ്കിൽ Priority ചേർക്കൂ.
 shop_checkout	ചെക്കൗട്ട്
 shop_clear	മായ്ക്കൂ
-shop_checkout_hint	ചെക്കൗട്ട് നിങ്ങളെ അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യിക്കുന്നു, പിന്നെ പണമടയ്ക്കൽ തുടങ്ങുന്നു (സാൻഡ്‌ബോക്സ് മോക്ക്, അല്ലെങ്കിൽ കീകൾ സജ്ജമാണെങ്കിൽ Paddle).
+shop_checkout_hint	ചെക്കൗട്ട് നിങ്ങളെ അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യിക്കുന്നു, പിന്നെ പണമടയ്ക്കൽ തുടങ്ങുന്നു.
 acct_billing_hint	വാർഷിക പ്ലാനുകൾ — ചെക്കൗട്ടിൽ ഗേറ്റ്‌വേ നികുതി ചേർക്കുന്നു. ലോക്കൽ ഉപയോഗം എന്നും സൗജന്യം. കസ്റ്റത്തിന് ക്വട്ടേഷൻ (Steady-യേക്കാൾ കുറവോ Priority-യേക്കാൾ കൂടുതലോ ആകാം).
 shop_cloud_plans	ക്ലൗഡ് പ്ലാനുകൾ
 acct_federated	ഫെഡറേറ്റഡ് സൈൻ-ഇൻ
@@ -231,7 +231,6 @@ acct_pw_hint_add	പാസ്‌വേഡ് ചേർക്കൂ, അപ്പ
 acct_pw_change	പാസ്‌വേഡ് മാറ്റൂ
 acct_pw_add	പാസ്‌വേഡ് ചേർക്കൂ
 acct_billing_off	ക്ലൗഡ് API-യിൽ ബില്ലിംഗ് ഇതുവരെ സജീവമല്ല.
-acct_billing_no_provider	ക്ലൗഡ് API-യിൽ യഥാർത്ഥ ബില്ലിംഗ് ദാതാവ് ആരും സജീവമല്ല (മോക്ക് മാത്രം, അതും ലോക്കൽ).
 price_quote	ക്വട്ടേഷൻ
 price_per_year	₹{amount}/വർഷം, നികുതി ഒഴികെ
 acct_pay_received	പണം ലഭിച്ചു — നിങ്ങളുടെ പ്ലാൻ പുതുക്കുന്നു…
@@ -279,3 +278,6 @@ plan_swift_blurb	ലൈവ് ക്ലൗഡ് · 25 GB · ഇടത്തര�
 plan_priority_blurb	ലൈവ് ക്ലൗഡ് · 50 GB · ഏറ്റവും ഉയർന്ന സ്റ്റാൻഡേർഡ് ബാൻഡ്‌വിഡ്ത്ത്
 plan_custom_title	കസ്റ്റം
 plan_custom_blurb	അംഗീകരിച്ച ക്വാട്ടയും ബാൻഡ്‌വിഡ്ത്തും. ക്വട്ടേഷൻ Steady-യേക്കാൾ കുറവോ Priority-യേക്കാൾ കൂടുതലോ ആകാം.
+lang_search_placeholder	{n} ഭാഷകളിൽ തിരയൂ…
+lang_search_label	ഭാഷകൾ തിരയൂ
+lang_no_match	ഒന്നും പൊരുത്തപ്പെടുന്നില്ല

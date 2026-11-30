@@ -62,6 +62,7 @@ book_a_parcel_or_take	Գրանցել ծանրոց կամ ընդունել պատ
 save_the_bill_or_docket	Պահել հաշիվը կամ բեռնագիրը
 day_book_totals	Օրվա մատյանի ընդհանուր գումարներ
 find_an_old_sale	Գտնել հին վաճառք
+working	Աշխատում է
 the_internet_is_on_and	Ինտերնետը միացված է, բայց վաճառասեղանը չի օգտագործում այն։
 things_that_leave_the_shop	Այն, ինչ դուրս է գալիս խանութից, օրինակ՝ WhatsApp կտրոնը, տեղ հասնելու համար դեռ ինտերնետ է պահանջում։
 n_05_price	05 · ԳԻՆ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ՈՎ Է ՍՏԵՂԾՈՒՄ
 made_under_gotigin	Ստեղծված է Gotigin-ի ներքո։
 trademark	ԱՊՐԱՆՔԱՅԻՆ ՆՇԱՆ
 memon_for_find_it_pronounced	Մեմոներեն «գտիր» · արտասանվում է go-tee-geen
+gotigin_slogan	Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը.
 company	ԸՆԿԵՐՈՒԹՅՈՒՆ
+director	Տնօրեն
 brand	ԲՐԵՆԴ
 concrete_business_operating_system_apps	Կոնկրետ բիզնեսի օպերացիոն համակարգերի հավելվածներ
 products	ԱՐՏԱԴՐԱՆՔՆԵՐ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ռեստորանի ամպ khaynjo.com-ի համար
 shop_kirano_blurb	Մթերային վաճառասեղանի ամպ kirano.shop-ի համար
 shop_tabiyat_blurb	Դեղատան վաճառասեղանի ամպ tabiyat.shop-ի համար
 shop_open_shop	Բացել խանութը
+lang_search_placeholder	Որոնել {n} լեզուների մեջ…
+lang_search_label	Լեզուների որոնում
+lang_no_match	Համապատասխանություն չկա

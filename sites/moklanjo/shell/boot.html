@@ -1,6 +1,6 @@
         <div class='canvas_loader' hidden></div>
         <div id="boot" data-wasm-bytes="__WASM_BYTES__" aria-busy="true">
-            <div class="boot-mark" id="boot-mark" role="progressbar" aria-label="Loading Moklanjo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="boot-mark" id="boot-mark" role="progressbar" aria-label="Loading Moklanjo" data-i18n-aria-label="boot_aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <svg viewBox="0 0 132 132" aria-hidden="true">
                     <circle class="boot-track" cx="66" cy="66" r="60"></circle>
                     <circle class="boot-arc" id="boot-arc" cx="66" cy="66" r="60"></circle>
@@ -9,12 +9,13 @@
                 <img class="boot-logo" src="__LOGO_DATA_URI__" width="84" height="84" alt="">
             </div>
             <p class="boot-name">Moklanjo</p>
-            <p class="boot-tag" id="boot-tag" data-lines="Book. Label. Hand over. Track. Settle.|One courier desk, internet or not|Parties, books, COD, labels and tracking">Book. Label. Hand over. Track. Settle.</p>
+            <!-- boot.js paints the tag and the status in the visitor's language (site-i18n.js). -->
+            <p class="boot-tag" id="boot-tag">Book. Label. Hand over. Track. Settle.</p>
             <p class="boot-status" id="boot-status" role="status" aria-live="polite">Loading…</p>
             <p class="boot-help" id="boot-help" hidden>
-                <button type="button" id="boot-reload">Reload</button> ·
-                <a href="/privacy">Privacy</a> ·
-                <a href="/terms/">Terms</a> ·
-                <a href="/cancellation">Cancellation</a>
+                <button type="button" id="boot-reload" data-i18n="boot_reload">Reload</button> ·
+                <a href="/privacy" data-i18n="privacy">Privacy</a> ·
+                <a href="/terms" data-i18n="terms">Terms</a> ·
+                <a href="/cancellation" data-i18n="cancellation">Cancellation</a>
             </p>
         </div>

@@ -149,6 +149,7 @@ acct_mobile	Fon number
 acct_send_sms	SMS code thawn rawh
 acct_sms_code	SMS-a code
 acct_sms_expired	SMS session a tawp tawh — code thar dil rawh.
+acct_auth_timeout	Luhna rawngbawlna nen kan inzawm thei lo. I internet inzawmna en la, phek hi tihthar leh rawh.
 acct_confirm_code	Code finfiah rawh
 acct_signed_in	I lut tawh
 acct_signed_in_as	Lut tawh
@@ -158,7 +159,7 @@ acct_cloud_username	Cloud hming
 acct_plan	Ruahmanna
 acct_resend_verify	Finfiahna e-mail thawn leh rawh
 acct_sign_out	Chhuak rawh
-acct_cloud_sandbox	Kumkaj Cloud (enchhinna)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Tun thuruk
 acct_email_for_password	Thuruk hmanga luh nan e-mail
 acct_new_password	Thuruk thar
@@ -177,7 +178,7 @@ shop_cart	Leina bawm
 shop_cart_empty_hint	I leina bawm a ruak. Steady, Swift emaw Priority belh rawh.
 shop_checkout	Pawisa pekna
 shop_clear	Thai fai rawh
-shop_checkout_hint	Pawisa pekna chuan Akaunt-ah a luttir che a, chumi hnuah pawisa pek a ṭan (enchhinna mock, emaw key siam a nih chuan Paddle).
+shop_checkout_hint	Pawisa pekna chuan Akaunt-ah a luttir che a, chumi hnuah pawisa pek a ṭan.
 acct_billing_hint	Kum tin ruahmanna — pawisa pekna-ah gateway-in chhiah a belh. Local hmanna chu chatuanin a man lovin a awm. Duh ang chu man chhut a ni (Steady aiin a hniam emaw Priority aiin a sang thei).
 shop_cloud_plans	Cloud ruahmanna te
 acct_federated	Inzawm luhna
@@ -205,7 +206,6 @@ acct_pw_hint_add	E-mail hmanga i luh theih nan thuruk belh rawh (provider pakhat
 acct_pw_change	Thuruk thlak rawh
 acct_pw_add	Thuruk belh rawh
 acct_billing_off	Cloud API-ah bil siamna a la ṭan lo.
-acct_billing_no_provider	Cloud API-ah bil siamna provider tak tak a la ṭan lo (mock chu local-ah chauh).
 price_quote	Man chhut
 price_per_year	₹{amount}/kum, chhiah tel lovin
 acct_pay_received	Pawisa kan dawng — i ruahmanna kan siam thar mek…
@@ -253,3 +253,19 @@ plan_swift_blurb	Live cloud · 25 GB · bandwidth lai
 plan_priority_blurb	Live cloud · 50 GB · bandwidth sang ber
 plan_custom_title	Duh ang
 plan_custom_blurb	Remruat kota leh bandwidth. Man chhut chu Steady aiin a hniam emaw Priority aiin a sang thei.
+boot_aria	Moklanjo a hawng mek
+boot_line_desk	Book rawh. Hming dahna belh rawh. Hlan rawh. Zui rawh. Inchhiar fel rawh.
+boot_line_offline	Courier dawhkan pakhat, internet awm emaw awm lo emaw
+boot_line_books	Mi te, lehkha te, COD, hming dahna leh zuina
+boot_loading	A hawng mek…
+boot_loading_percent	A hawng mek {percent}%
+boot_starting	A ṭan mek…
+boot_slow	Inzawmna a muan chuan hun rei deuh a duh thei.
+boot_failed_network	He phek hi a hawng thei lo. Inzawmna en rawh.
+boot_failed_status	He phek hi a hawng thei lo ({status}).
+boot_failed_start	He phek hi a ṭan thei lo.
+boot_no_webgl	He phek hian WebGL a mamawh a, he browser-ah hian tihthih a ni.
+boot_reload	Tihthar leh
+lang_search_placeholder	Ṭawng {n} zawng rawh…
+lang_search_label	Ṭawng zawng rawh
+lang_no_match	Hmuh tur a awm lo

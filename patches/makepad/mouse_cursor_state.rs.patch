@@ -62,11 +62,10 @@
                      from: {all: Forward {duration: 0.0}}
                      apply: {
                          draw_bg: {focus: 1.0}
-@@ -648,6 +648,16 @@
-                 } else {
+@@ -649,7 +649,17 @@
                      cx.set_cursor(MouseCursor::NotAllowed);
                  }
-+            }
+             }
 +            Hit::FingerHoverOver(_) => {
 +                // Re-assert after window-edge leave / focus animator / peers.
 +                if self.enabled {
@@ -74,14 +73,16 @@
 +                } else {
 +                    cx.set_cursor(MouseCursor::NotAllowed);
 +                }
-             }
++            }
              Hit::FingerHoverOut(_) => {
 +                // Clear Hand so the next widget (or page Default) is not stuck.
 +                cx.set_cursor(MouseCursor::Default);
                  self.animator_play(cx, ids!(hover.off));
+             }
+             Hit::FingerLongPress(_lp) if self.enabled && self.enable_long_press => {
 --- a/widgets/src/text_input.rs
 +++ b/widgets/src/text_input.rs
-@@ -2497,6 +2497,10 @@
+@@ -2507,6 +2507,10 @@
                  cx.set_cursor(MouseCursor::Text);
                  self.animator_play(cx, ids!(hover.on));
              }
@@ -92,7 +93,7 @@
              Hit::FingerHoverOut(_) => {
                  cx.set_cursor(MouseCursor::Default);
                  self.animator_play(cx, ids!(hover.off));
-@@ -2506,6 +2510,7 @@
+@@ -2516,6 +2520,7 @@
                  // and force the next ShowTextIME to call Android showKeyboard
                  // (config-cache dedup alone left retaps silent on API 26).
                  cx.request_ime_show();

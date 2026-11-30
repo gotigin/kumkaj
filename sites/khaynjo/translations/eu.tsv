@@ -175,6 +175,7 @@ acct_mobile	Mugikorreko zenbakia
 acct_send_sms	Bidali SMS kodea
 acct_sms_code	SMS kodea
 acct_sms_expired	SMS saioa iraungi da — eskatu kode berri bat.
+acct_auth_timeout	Ezin izan da saioa hasteko zerbitzuekin konektatu. Egiaztatu Interneteko konexioa eta freskatu orria.
 acct_confirm_code	Berretsi kodea
 acct_signed_in	Saioa hasita
 acct_signed_in_as	Saioa hasita honela:
@@ -184,7 +185,6 @@ acct_cloud_username	Hodeiko erabiltzaile-izena
 acct_plan	Plana
 acct_resend_verify	Bidali berriro egiaztapen-mezua
 acct_sign_out	Amaitu saioa
-acct_cloud_sandbox	Kumkaj Cloud (proba-ingurunea)
 acct_current_password	Uneko pasahitza
 acct_email_for_password	Pasahitzarekin saioa hasteko posta
 acct_new_password	Pasahitz berria
@@ -203,7 +203,7 @@ shop_cart	Saskia
 shop_cart_empty_hint	Zure saskia hutsik dago. Gehitu Steady, Swift edo Priority.
 shop_checkout	Ordaindu
 shop_clear	Hustu
-shop_checkout_hint	Ordaintzean, lehenik Kontua atalean hasten duzu saioa, eta gero ordainketa hasten da (proba-inguruneko simulazioa edo Paddle, gakoak ezarrita daudenean).
+shop_checkout_hint	Ordaintzean, lehenik Kontua atalean hasten duzu saioa, eta gero ordainketa hasten da.
 acct_billing_hint	Urteko planak — ordainbideak gehitzen ditu zergak ordaintzean. Tokiko erabilera doan geratzen da betiko. Plan pertsonalizatua aurrekontu bidez (Steady baino merkeagoa edo Priority baino garestiagoa izan daiteke).
 shop_cloud_plans	Hodeiko planak
 acct_federated	Saio-hasiera federatua
@@ -231,7 +231,6 @@ acct_pw_hint_add	Gehitu pasahitz bat posta elektronikoarekin ere saioa hasi ahal
 acct_pw_change	Aldatu pasahitza
 acct_pw_add	Gehitu pasahitza
 acct_billing_off	Fakturazioa ez dago oraindik gaituta hodeiko APIan.
-acct_billing_no_provider	Hodeiko APIan ez dago ordainketa-hornitzaile errealik gaituta (simulazioa tokian bakarrik dabil).
 price_quote	Aurrekontua
 price_per_year	₹{amount}/urtean zergarik gabe
 acct_pay_received	Ordainketa jaso da — zure plana eguneratzen…
@@ -279,3 +278,6 @@ plan_swift_blurb	Hodei aktiboa · 25 GB · banda-zabalera ertaina
 plan_priority_blurb	Hodei aktiboa · 50 GB · banda-zabalera estandar handiena
 plan_custom_title	Pertsonalizatua
 plan_custom_blurb	Adostutako kuota eta banda-zabalera. Aurrekontua Steady baino txikiagoa edo Priority baino handiagoa izan daiteke.
+lang_search_placeholder	Bilatu {n} hizkuntzen artean…
+lang_search_label	Bilatu hizkuntzak
+lang_no_match	Ez dago bat datorrenik

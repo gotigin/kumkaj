@@ -62,6 +62,7 @@ book_a_parcel_or_take	收件或接單
 save_the_bill_or_docket	儲存帳單或託運單
 day_book_totals	日記帳統計
 find_an_old_sale	查找過去的銷售
+working	正常運作
 the_internet_is_on_and	網路是開著的——但櫃檯並沒有用它。
 things_that_leave_the_shop	需要送出店外的東西，例如 WhatsApp 收據，仍然需要網路才能送達。
 n_05_price	05 · 價格
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · 出品方
 made_under_gotigin	由 Gotigin 出品。
 trademark	商標
 memon_for_find_it_pronounced	Memon 語意為「找到它」 · 讀作 go-tee-geen
+gotigin_slogan	技術與發現相遇之處。
 company	公司
+director	董事
 brand	品牌
 concrete_business_operating_system_apps	實用的企業營運系統 App
 products	產品
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com 的餐廳雲端
 shop_kirano_blurb	kirano.shop 的雜貨櫃檯雲端
 shop_tabiyat_blurb	tabiyat.shop 的藥局櫃檯雲端
 shop_open_shop	開啟商店
+lang_search_placeholder	搜尋 {n} 種語言…
+lang_search_label	搜尋語言
+lang_no_match	沒有符合的結果

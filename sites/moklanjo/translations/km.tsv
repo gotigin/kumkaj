@@ -149,6 +149,7 @@ acct_mobile	លេខទូរស័ព្ទ​ចល័ត
 acct_send_sms	ផ្ញើ​លេខ​កូដ SMS
 acct_sms_code	លេខ​កូដ SMS
 acct_sms_expired	សម័យ SMS បាន​ផុតកំណត់ — សូម​ស្នើសុំ​កូដ​ថ្មី។
+acct_auth_timeout	មិន​អាច​ភ្ជាប់​ទៅ​សេវា​ចូល​បានទេ។ សូម​ពិនិត្យ​ការ​តភ្ជាប់​អ៊ីនធឺណិត រួច​ផ្ទុក​ទំព័រ​នេះ​ឡើងវិញ។
 acct_confirm_code	បញ្ជាក់​លេខ​កូដ
 acct_signed_in	បាន​ចូល
 acct_signed_in_as	បាន​ចូល​ជា
@@ -158,7 +159,7 @@ acct_cloud_username	ឈ្មោះ​អ្នក​ប្រើ​ក្លោ
 acct_plan	គម្រោង
 acct_resend_verify	ផ្ញើ​អ៊ីមែល​ផ្ទៀងផ្ទាត់​ម្ដងទៀត
 acct_sign_out	ចាកចេញ
-acct_cloud_sandbox	Kumkaj Cloud (បរិស្ថាន​សាកល្បង)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ពាក្យសម្ងាត់​បច្ចុប្បន្ន
 acct_email_for_password	អ៊ីមែល​សម្រាប់​ចូល​ដោយ​ពាក្យសម្ងាត់
 acct_new_password	ពាក្យសម្ងាត់​ថ្មី
@@ -177,7 +178,7 @@ shop_cart	រទេះ
 shop_cart_empty_hint	រទេះ​របស់​អ្នក​ទទេ។ បន្ថែម Steady, Swift ឬ Priority។
 shop_checkout	ទូទាត់
 shop_clear	សម្អាត
-shop_checkout_hint	ការ​ទូទាត់​នឹង​ឲ្យ​អ្នក​ចូល​នៅ​គណនី រួច​ចាប់ផ្ដើម​ការ​បង់ប្រាក់ (ការ​ក្លែង​ធ្វើ​ក្នុង​បរិស្ថាន​សាកល្បង ឬ Paddle នៅពេល​កំណត់​កូនសោ​រួច)។
+shop_checkout_hint	ការ​ទូទាត់​នឹង​ឲ្យ​អ្នក​ចូល​នៅ​គណនី រួច​ចាប់ផ្ដើម​ការ​បង់ប្រាក់។
 acct_billing_hint	គម្រោង​ប្រចាំឆ្នាំ — ច្រក​ទូទាត់​បន្ថែម​ពន្ធ​ពេល​ទូទាត់។ ការប្រើ​លើ​ម៉ាស៊ីន​នៅតែ​ឥតគិតថ្លៃ​ជា​រៀង​រហូត។ តាម​តម្រូវការ​គឺជា​សម្រង់​តម្លៃ (អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority)។
 shop_cloud_plans	គម្រោងក្លោដ
 acct_federated	ការ​ចូល​តាម​អ្នកផ្ដល់​សេវា​ខាងក្រៅ
@@ -205,7 +206,6 @@ acct_pw_hint_add	បន្ថែម​ពាក្យសម្ងាត់ ដ�
 acct_pw_change	ប្ដូរ​ពាក្យសម្ងាត់
 acct_pw_add	បន្ថែម​ពាក្យសម្ងាត់
 acct_billing_off	ការ​ចេញ​វិក្កយបត្រ​មិនទាន់​បាន​បើក​នៅ​លើ API ក្លោដ​នៅឡើយ​ទេ។
-acct_billing_no_provider	គ្មាន​អ្នកផ្ដល់​សេវា​ចេញ​វិក្កយបត្រ​ពិតប្រាកដ​ណា​បាន​បើក​នៅ​លើ API ក្លោដ​ទេ (ការ​ក្លែង​ធ្វើមាន​តែ​លើ​ម៉ាស៊ីន)។
 price_quote	សម្រង់​តម្លៃ
 price_per_year	₹{amount}/ឆ្នាំ មិន​រួម​ពន្ធ
 acct_pay_received	បាន​ទទួលការ​បង់ប្រាក់ — កំពុង​ធ្វើ​បច្ចុប្បន្នភាព​គម្រោង​របស់​អ្នក…
@@ -253,3 +253,19 @@ plan_swift_blurb	ក្លោដ​ផ្ទាល់ · 25 GB · កម្រ�
 plan_priority_blurb	ក្លោដ​ផ្ទាល់ · 50 GB · កម្រិត​បញ្ជូន​ស្តង់ដារ​ខ្ពស់​បំផុត
 plan_custom_title	តាម​តម្រូវការ
 plan_custom_blurb	ទំហំ​ផ្ទុក និង​កម្រិត​បញ្ជូន​តាម​ការព្រមព្រៀង។ សម្រង់​តម្លៃ​អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority។
+boot_aria	កំពុង​ផ្ទុក Moklanjo
+boot_line_desk	ទទួល។ បិទ​ស្លាក។ ប្រគល់។ តាមដាន។ ទូទាត់។
+boot_line_offline	តុ​ដឹកជញ្ជូន​តែមួយ មាន​អ៊ីនធឺណិត​ឬ​គ្មាន​ក៏ដោយ
+boot_line_books	ភាគី សៀវភៅ​គណនី COD ស្លាក និង​ការ​តាមដាន
+boot_loading	កំពុង​ផ្ទុក…
+boot_loading_percent	កំពុង​ផ្ទុក {percent}%
+boot_starting	កំពុង​ចាប់ផ្ដើម…
+boot_slow	ការ​តភ្ជាប់​យឺត​អាច​ចំណាយពេល​យូរ​បន្តិច។
+boot_failed_network	មិន​អាច​ផ្ទុក​ទំព័រ​នេះ​បានទេ។ សូម​ពិនិត្យ​ការ​តភ្ជាប់។
+boot_failed_status	មិន​អាច​ផ្ទុក​ទំព័រ​នេះ​បានទេ ({status})។
+boot_failed_start	ទំព័រ​នេះ​មិន​អាច​ចាប់ផ្ដើម​បានទេ។
+boot_no_webgl	ទំព័រ​នេះ​ត្រូវការ WebGL ដែល​កម្មវិធី​រុករក​នេះ​បាន​បិទ។
+boot_reload	ផ្ទុក​ឡើងវិញ
+lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…
+lang_search_label	ស្វែងរក​ភាសា
+lang_no_match	គ្មាន​ភាសា​ណា​ត្រូវ​នឹង​ការស្វែងរក​ទេ

@@ -62,6 +62,7 @@ book_a_parcel_or_take	ཐུམ་སྒྲིལ་ཐོ་འགོད་ད�
 save_the_bill_or_docket	འཛིན་བྱང་ངམ་སྐྱེལ་ཐོ་ཉར།
 day_book_totals	ཉིན་རྩིས་ཀྱི་བསྡོམས།
 find_an_old_sale	ཚོང་འགྲེམས་རྙིང་པ་འཚོལ།
+working	ལས་ཀ་བྱེད་བཞིན།
 the_internet_is_on_and	དྲ་རྒྱ་ཡོད། — འོན་ཀྱང་ཚོང་ཅོག་གིས་བེད་སྤྱོད་མི་བྱེད།
 things_that_leave_the_shop	ཚོང་ཁང་ནས་ཕྱིར་འགྲོ་བའི་དངོས་པོ། དཔེར་ན་ WhatsApp འཛིན་བྱང་། འབྱོར་བར་ད་དུང་དྲ་རྒྱ་དགོས།
 n_05_price	05 · རིན་གོང་།
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · སུས་བཟོས།
 made_under_gotigin	Gotigin འོག་ཏུ་བཟོས།
 trademark	ཚོང་རྟགས།
 memon_for_find_it_pronounced	Memon སྐད་དུ་“དེ་འཚོལ་”ཞེས་པ། · go-tee-geen ཞེས་འདོན།
+gotigin_slogan	ལག་རྩལ་དང་རྙེད་པ་འཕྲད་ས།
 company	ཀུང་སི།
+director	འགན་འཛིན།
 brand	མཚོན་རྟགས།
 concrete_business_operating_system_apps	ཚོང་ལས་བཀོལ་སྤྱོད་མ་ལག་གི་ཉེར་སྤྱོད་དངོས།
 products	ཐོན་རྫས།
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ཆེད་ཟ་ཁང་གི་སྤྲི�
 shop_kirano_blurb	kirano.shop ཆེད་ཟ་ཆས་ཚོང་ཅོག་གི་སྤྲིན།
 shop_tabiyat_blurb	tabiyat.shop ཆེད་སྨན་ཚོང་ཅོག་གི་སྤྲིན།
 shop_open_shop	ཚོང་ཁང་ཁ་ཕྱེ།
+lang_search_placeholder	སྐད་ཡིག {n} ནང་ནས་འཚོལ་རོགས…
+lang_search_label	སྐད་ཡིག་འཚོལ་ཞིབ།
+lang_no_match	མཐུན་པ་མེད།

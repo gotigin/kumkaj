@@ -62,6 +62,7 @@ book_a_parcel_or_take	Emboheraguapy pakete térã ejapyhy jerure
 save_the_bill_or_docket	Eñongatu kuatia térã pakete kuatia
 day_book_totals	Ára aranduka mboaty
 find_an_old_sale	Ejuhu ñemu yma guare
+working	Omba’apo
 the_internet_is_on_and	Ñanduti oñemyendy — ha ñemuha mesa ndoiporúi.
 things_that_leave_the_shop	Umi mba’e osẽva ñemuhágui, WhatsApp kuatia ha’eháicha, oikotevẽ gueteri ñanduti og̃uahẽ hag̃ua.
 n_05_price	05 · HEPY
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · MÁVAPA OJAPO
 made_under_gotigin	Ojejapo Gotigin poguýpe.
 trademark	TECHAUKAHA ÑEMU REHEGUA
 memon_for_find_it_pronounced	Memon ñe’ẽme he’ise “ejuhu” · oñeñe’ẽ go-tee-geen
+gotigin_slogan	Moõpa tembiporu ojuajú ojejuhúvare.
 company	MBA’APOHA
+director	Motenondehára
 brand	TÉRA TECHAUKAHA
 concrete_business_operating_system_apps	Ñemu ñemboguata añetegua aplikasión
 products	MBA’EKUÉRA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Karuha arai khaynjo.com-pe g̃uarã
 shop_kirano_blurb	Ñemuha’i mesa arai kirano.shop-pe g̃uarã
 shop_tabiyat_blurb	Pohã ñemuha mesa arai tabiyat.shop-pe g̃uarã
 shop_open_shop	Eipe’a ñemuha
+lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…
+lang_search_label	Eheka ñe’ẽ
+lang_no_match	Ndaipóri ojojoguáva

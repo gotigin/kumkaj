@@ -350,10 +350,12 @@ script_mod! {
             text_style: theme.font_bold{font_family: StrongFont font_size: 16.}
         }
     }
-    // Footer legal / shop links on the navy band (Khaynjo NavLink weight).
+    // Footer legal / shop links (Khaynjo NavLink weight). The footer sits on
+    // the light page ground, so they take navy ink: the pale #C8D6F0 they
+    // had for a navy band measured 1.1:1 on #D6E0EC (2026-11-29 site test).
     let FootLink = Button{
         width: Fit height: Fit
-        padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+        padding: Inset{left: 8. right: 8. top: 8. bottom: 8.}
         align: Align{x: 0.5 y: 0.5}
         grab_key_focus: false
         reset_hover_on_click: true
@@ -361,26 +363,26 @@ script_mod! {
         icon_walk: Walk{width: 0. height: 0.}
         draw_bg +: {
             color: #x00000000
-            color_hover: #xFFFFFF1F
-            color_down: #xFFFFFF33
+            color_hover: #x0720581A
+            color_down: #x07205833
             color_focus: #x00000000
             color_2: #x00000000
-            color_2_hover: #xFFFFFF1F
-            color_2_down: #xFFFFFF33
+            color_2_hover: #x0720581A
+            color_2_down: #x07205833
             color_2_focus: #x00000000
             border_color: #x00000000
             border_radius: 10.
             border_size: 0.
         }
         draw_text +: {
-            color: #xC8D6F0
-            color_hover: #xFFFFFF
-            color_down: #xFFFFFF
-            color_focus: #xC8D6F0
+            color: Navy
+            color_hover: NavyHi
+            color_down: NavyBlack
+            color_focus: Navy
             text_style: theme.font_regular{font_family: StrongFont font_size: 14.}
         }
     }
-    // Footer brand/product names: same face as Small on the navy band.
+    // Footer brand/product names: same face as Small on the light ground.
     let FooterBrandMark = Button{
         width: Fit height: Fit
         padding: 0.
@@ -404,8 +406,8 @@ script_mod! {
         }
         draw_text +: {
             color: Hint
-            color_hover: RailInk
-            color_down: RailInk
+            color_hover: Navy
+            color_down: Navy
             color_focus: Hint
             text_style: theme.font_regular{font_family: TextFont font_size: 13. line_spacing: 1.4}
         }
@@ -598,15 +600,19 @@ script_mod! {
         draw_bg +: {
             top: instance(#xE3EAF3)
             bottom: instance(#xD2DDEA)
+            // 1 while a right-to-left language is shown (main.rs
+            // `mirror_page`): the streaks run in from the left edge, clear of
+            // the right-aligned headline they crossed.
+            rtl: instance(0.0)
             streak: fn(p, y, x0, thick) {
                 let line = 1.0 - smoothstep(thick * 0.5, thick * 0.5 + 1.2, abs(p.y - y))
                 let fade_in = smoothstep(x0, x0 + 260.0, p.x)
                 return line * fade_in
             }
             pixel: fn() {
-                let p = self.pos * self.rect_size
                 let w = self.rect_size.x
                 let h = self.rect_size.y
+                let p = vec2(mix(self.pos.x, 1.0 - self.pos.x, self.rtl) * w, self.pos.y * h)
                 var c = mix(self.top.xyz, self.bottom.xyz, self.pos.y)
                 let s1 = self.streak(p, h * 0.12, w * 0.58, 7.0)
                 let s2 = self.streak(p, h * 0.12 + 16.0, w * 0.70, 3.0)
@@ -663,8 +669,12 @@ script_mod! {
         show_bg: true
         draw_bg +: {
             bar: instance(#xDF5E16)
+            // 1 while a right-to-left language is shown: the bar moves to
+            // the right edge, beside the right-aligned text (main.rs
+            // `mirror_page`, which also swaps the padding).
+            rtl: instance(0.0)
             pixel: fn() {
-                let x = self.pos.x * self.rect_size.x
+                let x = mix(self.pos.x, 1.0 - self.pos.x, self.rtl) * self.rect_size.x
                 let on = 1.0 - step(4.0, x)
                 return vec4(self.bar.xyz * on, on)
             }
@@ -913,7 +923,7 @@ script_mod! {
                                 draw_text +: {color: Yellow text_style: theme.font_bold{font_family: StrongFont font_size: 12.5}}
                                 text: "courier operating system"
                             }
-                            View{width: Fill height: 1}
+                            bar_spacer := View{width: Fill height: 1}
                             step_pill := RoundedView{
                                 width: Fit height: Fit
                                 padding: Inset{left: 12. right: 12. top: 5. bottom: 6.}
@@ -1480,14 +1490,18 @@ script_mod! {
                             close_cta := CtaPair{}
                         }
 
+                        // On the light page ground (a Fit-height plain View
+                        // paints no background in this Makepad build, so the
+                        // navy band it once asked for never drew).
                         footer := View{
                             width: Fill height: Fit
                             flow: Down
                             spacing: 16
                             padding: Inset{top: 18. bottom: 22.}
-                            show_bg: true
-                            draw_bg +: {color: NavyBlack}
                             RoundedView{width: Fill height: 1 draw_bg +: {color: #x2B4C8F border_radius: 0.}}
+                            // main.rs `fit_footer`: brand beside the links only
+                            // when both measure into the column; stacked, the
+                            // brand takes the width so the company line wraps.
                             footer_row := View{
                                 width: Fill height: Fit
                                 flow: Right
@@ -1501,12 +1515,23 @@ script_mod! {
                                     BrandIcon{
                                         src: crate_resource("self:resources/media/app-icon.webp")
                                     }
-                                    View{
+                                    brand_text := View{
                                         width: Fit height: Fit
                                         flow: Down
                                         spacing: 2
-                                        Small{width: Fit body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
-                                        View{
+                                        // One line beside the links, wrapping when
+                                        // the footer stacks: `fit_footer` shows one
+                                        // of the two (a Markdown has no `visible`).
+                                        copyright_line := View{
+                                            width: Fit height: Fit
+                                            copy := Small{width: Fit body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
+                                        }
+                                        copyright_wrap := View{
+                                            visible: false
+                                            width: Fill height: Fit
+                                            copy_wrap := Small{body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
+                                        }
+                                        brand_marks := View{
                                             width: Fit height: Fit
                                             flow: Right
                                             spacing: 0

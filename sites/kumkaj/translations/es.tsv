@@ -62,6 +62,7 @@ book_a_parcel_or_take	Registra un paquete o toma un pedido
 save_the_bill_or_docket	Guarda la cuenta o la guía
 day_book_totals	Totales del libro del día
 find_an_old_sale	Encuentra una venta anterior
+working	Funciona
 the_internet_is_on_and	El internet está encendido — y el mostrador no lo usa.
 things_that_leave_the_shop	Lo que sale de la tienda, como un recibo por WhatsApp, todavía necesita internet para llegar.
 n_05_price	05 · PRECIO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · QUIÉN LO HACE
 made_under_gotigin	Hecho bajo Gotigin.
 trademark	MARCA REGISTRADA
 memon_for_find_it_pronounced	“Encuéntralo” en memon · se pronuncia go-tee-geen
+gotigin_slogan	Donde la tecnología se encuentra con el descubrimiento.
 company	EMPRESA
+director	Director
 brand	MARCA
 concrete_business_operating_system_apps	Apps concretas de sistema operativo para negocios
 products	PRODUCTOS
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Nube de restaurante para khaynjo.com
 shop_kirano_blurb	Nube de la caja de abarrotes para kirano.shop
 shop_tabiyat_blurb	Nube de la caja de farmacia para tabiyat.shop
 shop_open_shop	Abrir tienda
+lang_search_placeholder	Busca entre {n} idiomas…
+lang_search_label	Buscar idiomas
+lang_no_match	Ningún idioma coincide

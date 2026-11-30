@@ -149,6 +149,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजो
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खत्म होई गेआ — नमां कोड मंगो।
+acct_auth_timeout	साइन-इन सेवा कन्नै संपर्क नेईं होई सकेआ। अपना इंटरनेट संपर्क जांचो ते पन्ना ताज़ा करो।
 acct_confirm_code	कोड पक्का करो
 acct_signed_in	साइन इन होई गे
 acct_signed_in_as	इस रूप च साइन इन
@@ -158,7 +159,7 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुश्टी ईमेल फ्ही भेजो
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	मजूदा पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन आस्तै ईमेल
 acct_new_password	नमां पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तुंदी कार्ट खाली ऐ। Steady, Swift जां Priority जोड़ो।
 shop_checkout	चेकआउट
 shop_clear	मटाओ
-shop_checkout_hint	चेकआउट तुसेंगी खाते च साइन इन करांदा ऐ, फ्ही भुगतान शुरू करदा ऐ (सैंडबॉक्स मॉक, जां कीज़ सेट होने पर Paddle)।
+shop_checkout_hint	चेकआउट तुसेंगी खाते च साइन इन करांदा ऐ, फ्ही भुगतान शुरू करदा ऐ।
 acct_billing_hint	सलाना प्लान — चेकआउट पर गेटवे टैक्स जोड़दा ऐ। लोकल तौर पर बरतना हमेशा मुफ्त रौंह्दा ऐ। कस्टम इक कोटेशन ऐ (Steady कोला घट्ट जां Priority कोला बद्ध होई सकदा ऐ)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	इक पासवर्ड जोड़ो तां जे �
 acct_pw_change	पासवर्ड बदलो
 acct_pw_add	पासवर्ड जोड़ो
 acct_billing_off	क्लाउड API पर बिलिंग अजें चालू नेईं ऐ।
-acct_billing_no_provider	क्लाउड API पर कोई असली बिलिंग प्रोवाइडर चालू नेईं ऐ (मॉक सिर्फ लोकल ऐ)।
 price_quote	कोटेशन
 price_per_year	₹{amount}/साल, टैक्स बगैर
 acct_pay_received	भुगतान मिली गेआ — तुंदा प्लान ताज़ा होआ करदा ऐ…
@@ -253,3 +253,19 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · मझाटली 
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सारें कोला उच्ची मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तैह् कीती दी कोटा ते बैंडविड्थ। कोटेशन Steady कोला घट्ट जां Priority कोला बद्ध होई सकदी ऐ।
+boot_aria	Moklanjo लोड होआ करदा ऐ
+boot_line_desk	बुक करो। लेबल लाओ। सौंपो। ट्रैक करो। हिसाब करो।
+boot_line_offline	इक कूरियर डेस्क, इंटरनेट होऐ जां नेईं
+boot_line_books	पार्टियां, खाते, COD, लेबल ते ट्रैकिंग
+boot_loading	लोड होआ करदा ऐ…
+boot_loading_percent	लोड होआ करदा ऐ {percent}%
+boot_starting	शुरू होआ करदा ऐ…
+boot_slow	धीमे संपर्क पर थोह्ड़ा मता समां लग्गी सकदा ऐ।
+boot_failed_network	एह् पन्ना लोड नेईं होई सकेआ। संपर्क जांचो।
+boot_failed_status	एह् पन्ना लोड नेईं होई सकेआ ({status})।
+boot_failed_start	एह् पन्ना शुरू नेईं होई सकेआ।
+boot_no_webgl	इस पन्ने गी WebGL चाहिदा ऐ, जेह्ड़ा इस ब्राउजर च बंद ऐ।
+boot_reload	फ्ही लोड करो
+lang_search_placeholder	{n} भाशां खोजो…
+lang_search_label	भाशां खोजो
+lang_no_match	किश नेईं मिलेआ

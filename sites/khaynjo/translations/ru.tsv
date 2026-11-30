@@ -175,6 +175,7 @@ acct_mobile	Номер мобильного
 acct_send_sms	Отправить SMS-код
 acct_sms_code	SMS-код
 acct_sms_expired	Сеанс SMS истёк — запросите новый код.
+acct_auth_timeout	Не удалось связаться со службами входа. Проверьте подключение и обновите страницу.
 acct_confirm_code	Подтвердить код
 acct_signed_in	Вход выполнен
 acct_signed_in_as	Вы вошли как
@@ -184,7 +185,6 @@ acct_cloud_username	Имя пользователя в облаке
 acct_plan	Тариф
 acct_resend_verify	Отправить письмо для подтверждения ещё раз
 acct_sign_out	Выйти
-acct_cloud_sandbox	Kumkaj Cloud (песочница)
 acct_current_password	Текущий пароль
 acct_email_for_password	Почта для входа по паролю
 acct_new_password	Новый пароль
@@ -203,7 +203,7 @@ shop_cart	Корзина
 shop_cart_empty_hint	Корзина пуста. Добавьте Steady, Swift или Priority.
 shop_checkout	Оформить
 shop_clear	Очистить
-shop_checkout_hint	Оформление сначала выполняет вход в Аккаунт, затем запускает оплату (имитация в песочнице или Paddle, если ключи заданы).
+shop_checkout_hint	Оформление сначала выполняет вход в Аккаунт, затем запускает оплату.
 acct_billing_hint	Годовые тарифы — налог добавляет платёжный шлюз при оплате. Локальное использование остаётся бесплатным навсегда. Индивидуальный тариф — по запросу (может быть ниже Steady или выше Priority).
 shop_cloud_plans	Облачные тарифы
 acct_federated	Федеративный вход
@@ -231,7 +231,6 @@ acct_pw_hint_add	Добавьте пароль, чтобы входить и п�
 acct_pw_change	Сменить пароль
 acct_pw_add	Добавить пароль
 acct_billing_off	Оплата в облачном API пока не включена.
-acct_billing_no_provider	В облачном API не включён ни один реальный платёжный провайдер (имитация — только локально).
 price_quote	Предложение
 price_per_year	₹{amount}/год без налогов
 acct_pay_received	Платёж получен — обновляем ваш тариф…
@@ -279,3 +278,6 @@ plan_swift_blurb	Живое облако · 25 ГБ · средняя пропу
 plan_priority_blurb	Живое облако · 50 ГБ · максимальная стандартная пропускная способность
 plan_custom_title	Индивидуальный
 plan_custom_blurb	Согласованные квота и пропускная способность. Предложение может быть ниже Steady или выше Priority.
+lang_search_placeholder	Поиск среди {n} языков…
+lang_search_label	Поиск языка
+lang_no_match	Совпадений нет

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Andika ipaki cyangwa wakire komande
 save_the_bill_or_docket	Bika inyemezabuguzi cyangwa urupapuro rw’ipaki
 day_book_totals	Ibiteranyo by’igitabo cy’umunsi
 find_an_old_sale	Shakisha igurisha rya kera
+working	Birakora
 the_internet_is_on_and	Interineti irakora — kandi kontwari ntiyikoresha.
 things_that_leave_the_shop	Ibintu bisohoka mu iduka, nk’inyemezabwishyu ya WhatsApp, biracyakenera interineti kugira ngo bigere aho bijya.
 n_05_price	05 · IGICIRO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · UWAYIKOZE
 made_under_gotigin	Yakozwe munsi ya Gotigin.
 trademark	IKIRANGO CY’UBUCURUZI
 memon_for_find_it_pronounced	Ijambo ry’ururimi rwa Memon risobanura “bibone” · rivugwa go-tee-geen
+gotigin_slogan	Aho ikoranabuhanga rihurira n'ubuvumbuzi.
 company	SOSIYETE
+director	Umuyobozi
 brand	IKIRANGO
 concrete_business_operating_system_apps	Porogaramu za sisitemu zo gucunga ubucuruzi zifatika
 products	IBICURUZWA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Igicu cya resitora cya khaynjo.com
 shop_kirano_blurb	Igicu cya kontwari ya butike cya kirano.shop
 shop_tabiyat_blurb	Igicu cya kontwari ya farumasi cya tabiyat.shop
 shop_open_shop	Fungura iduka
+lang_search_placeholder	Shakisha mu ndimi {n}…
+lang_search_label	Shakisha indimi
+lang_no_match	Nta bihuye

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Skráðu pakka eða taktu pöntun
 save_the_bill_or_docket	Vistaðu reikninginn eða fylgibréfið
 day_book_totals	Heildartölur dagbókar
 find_an_old_sale	Finndu gamla sölu
+working	Virkar
 the_internet_is_on_and	Netið er tengt — og afgreiðslan notar það ekki.
 things_that_leave_the_shop	Það sem fer úr versluninni, eins og kvittun á WhatsApp, þarf samt netið til að komast á leiðarenda.
 n_05_price	05 · VERÐ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · HVER GERIR ÞAÐ
 made_under_gotigin	Gert undir merkjum Gotigin.
 trademark	SKRÁSETT VÖRUMERKI
 memon_for_find_it_pronounced	Á memon þýðir það „finndu það“ · borið fram go-tee-geen
+gotigin_slogan	Þar sem tækni mætir uppgötvun.
 company	FYRIRTÆKI
+director	Stjórnandi
 brand	VÖRUMERKI
 concrete_business_operating_system_apps	Áþreifanleg rekstrarkerfi í appformi
 products	VÖRUR
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ský veitingahúss fyrir khaynjo.com
 shop_kirano_blurb	Ský matvörukassa fyrir kirano.shop
 shop_tabiyat_blurb	Ský apóteksafgreiðslu fyrir tabiyat.shop
 shop_open_shop	Opna verslun
+lang_search_placeholder	Leita í {n} tungumálum…
+lang_search_label	Leita að tungumáli
+lang_no_match	Ekkert passar

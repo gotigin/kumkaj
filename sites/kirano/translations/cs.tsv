@@ -125,6 +125,7 @@ acct_mobile	Číslo mobilu
 acct_send_sms	Poslat kód SMS
 acct_sms_code	Kód z SMS
 acct_sms_expired	Relace SMS vypršela — vyžádejte si nový kód.
+acct_auth_timeout	Nepodařilo se spojit se službami přihlášení. Zkontrolujte připojení k internetu a obnovte stránku.
 acct_confirm_code	Potvrdit kód
 acct_signed_in	Přihlášeno
 acct_signed_in_as	Přihlášený účet
@@ -134,7 +135,7 @@ acct_cloud_username	Uživatelské jméno v cloudu
 acct_plan	Tarif
 acct_resend_verify	Znovu poslat ověřovací e-mail
 acct_sign_out	Odhlásit se
-acct_cloud_sandbox	Kumkaj Cloud (testovací prostředí)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Současné heslo
 acct_email_for_password	E-mail pro přihlášení heslem
 acct_new_password	Nové heslo
@@ -153,7 +154,7 @@ shop_cart	Košík
 shop_cart_empty_hint	Košík je prázdný. Přidejte Steady, Swift nebo Priority.
 shop_checkout	K pokladně
 shop_clear	Vyprázdnit
-shop_checkout_hint	Pokladna vás nejdřív přihlásí k účtu a pak spustí platbu (testovací simulace, nebo Paddle, když jsou nastavené klíče).
+shop_checkout_hint	Pokladna vás nejdřív přihlásí k účtu a pak spustí platbu.
 acct_billing_hint	Roční tarify — daň přičte platební brána při platbě. Místní používání zůstává navždy zdarma. Na míru je nabídka (může být pod Steady i nad Priority).
 shop_cloud_plans	Cloudové tarify
 acct_federated	Federované přihlášení
@@ -181,7 +182,6 @@ acct_pw_hint_add	Přidejte heslo, abyste se mohli přihlašovat i e-mailem (hod�
 acct_pw_change	Změnit heslo
 acct_pw_add	Přidat heslo
 acct_billing_off	Účtování v cloudovém API zatím není zapnuté.
-acct_billing_no_provider	V cloudovém API není zapnutý žádný skutečný poskytovatel plateb (simulace jen lokálně).
 price_quote	Nabídka
 price_per_year	₹{amount}/rok bez daně
 acct_pay_received	Platba přijata — obnovujeme váš tarif…
@@ -229,3 +229,7 @@ plan_swift_blurb	Živý cloud · 25 GB · střední propustnost
 plan_priority_blurb	Živý cloud · 50 GB · nejvyšší standardní propustnost
 plan_custom_title	Na míru
 plan_custom_blurb	Dohodnutá kvóta a propustnost. Nabídka může být pod Steady i nad Priority.
+boot_reload	Načíst znovu
+lang_search_placeholder	Hledejte mezi {n} jazyky…
+lang_search_label	Hledání jazyků
+lang_no_match	Neodpovídá žádný jazyk

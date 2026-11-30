@@ -62,6 +62,7 @@ book_a_parcel_or_take	ಪಾರ್ಸಲ್ ಬುಕ್ ಮಾಡಿ ಅಥವ�
 save_the_bill_or_docket	ಬಿಲ್ ಅಥವಾ ಡಾಕೆಟ್ ಉಳಿಸಿ
 day_book_totals	ದಿನ ಪುಸ್ತಕದ ಒಟ್ಟುಗಳು
 find_an_old_sale	ಹಳೆಯ ಮಾರಾಟ ಹುಡುಕಿ
+working	ಕೆಲಸ ಮಾಡುತ್ತಿದೆ
 the_internet_is_on_and	ಇಂಟರ್ನೆಟ್ ಆನ್ ಇದೆ — ಆದರೆ ಕೌಂಟರ್ ಅದನ್ನು ಬಳಸುತ್ತಿಲ್ಲ.
 things_that_leave_the_shop	ಅಂಗಡಿಯಿಂದ ಹೊರಗೆ ಹೋಗುವಂಥವು, ಉದಾಹರಣೆಗೆ WhatsApp ರಸೀದಿ, ತಲುಪಲು ಇನ್ನೂ ಇಂಟರ್ನೆಟ್ ಬೇಕು.
 n_05_price	05 · ಬೆಲೆ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ಇದನ್ನು ಯಾರು ತಯಾರಿಸುತ
 made_under_gotigin	Gotigin ಅಡಿಯಲ್ಲಿ ತಯಾರಿಸಲಾಗಿದೆ.
 trademark	ಟ್ರೇಡ್‌ಮಾರ್ಕ್
 memon_for_find_it_pronounced	ಮೆಮನ್ ಭಾಷೆಯಲ್ಲಿ “ಹುಡುಕು” · ಉಚ್ಚಾರ ಗೋ-ಟೀ-ಗೀನ್
+gotigin_slogan	ತಂತ್ರಜ್ಞಾನವು ಅನ್ವೇಷಣೆಯನ್ನು ಸಂಧಿಸುವೆಡೆ.
 company	ಕಂಪನಿ
+director	ನಿರ್ದೇಶಕ
 brand	ಬ್ರ್ಯಾಂಡ್
 concrete_business_operating_system_apps	ನೈಜ ವ್ಯಾಪಾರ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್ ಆ್ಯಪ್‌ಗಳು
 products	ಉತ್ಪನ್ನಗಳು
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ಗಾಗಿ ರೆಸ್ಟೋರೆಂಟ್ �
 shop_kirano_blurb	kirano.shop ಗಾಗಿ ದಿನಸಿ ಕೌಂಟರ್ ಕ್ಲೌಡ್
 shop_tabiyat_blurb	tabiyat.shop ಗಾಗಿ ಔಷಧಾಲಯ ಕೌಂಟರ್ ಕ್ಲೌಡ್
 shop_open_shop	ಶಾಪ್ ತೆರೆಯಿರಿ
+lang_search_placeholder	{n} ಭಾಷೆಗಳಲ್ಲಿ ಹುಡುಕಿ…
+lang_search_label	ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ
+lang_no_match	ಯಾವುದೂ ಹೊಂದುವುದಿಲ್ಲ

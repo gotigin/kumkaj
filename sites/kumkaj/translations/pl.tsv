@@ -62,6 +62,7 @@ book_a_parcel_or_take	Nadaj paczkę lub przyjmij zamówienie
 save_the_bill_or_docket	Zapisz rachunek lub list przewozowy
 day_book_totals	Sumy dziennika dnia
 find_an_old_sale	Znajdź starą sprzedaż
+working	Działa
 the_internet_is_on_and	Internet jest włączony — a lada z niego nie korzysta.
 things_that_leave_the_shop	To, co wychodzi ze sklepu, jak paragon na WhatsApp, nadal potrzebuje internetu, by dotrzeć.
 n_05_price	05 · CENA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KTO TO ROBI
 made_under_gotigin	Stworzone pod marką Gotigin.
 trademark	ZNAK TOWAROWY
 memon_for_find_it_pronounced	W języku memon „znajdź to” · wymowa go-tee-geen
+gotigin_slogan	Gdzie technologia spotyka odkrycie.
 company	FIRMA
+director	Dyrektor
 brand	MARKA
 concrete_business_operating_system_apps	Konkretne aplikacje — systemy operacyjne dla biznesu
 products	PRODUKTY
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Chmura restauracji dla khaynjo.com
 shop_kirano_blurb	Chmura kasy sklepu spożywczego dla kirano.shop
 shop_tabiyat_blurb	Chmura kasy apteki dla tabiyat.shop
 shop_open_shop	Otwórz sklep
+lang_search_placeholder	Szukaj wśród {n} języków…
+lang_search_label	Wyszukiwanie języków
+lang_no_match	Żaden język nie pasuje

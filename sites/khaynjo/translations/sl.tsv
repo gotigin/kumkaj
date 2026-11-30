@@ -175,6 +175,7 @@ acct_mobile	Mobilna številka
 acct_send_sms	Pošlji kodo SMS
 acct_sms_code	Koda SMS
 acct_sms_expired	Seja SMS je potekla — zahtevajte novo kodo.
+acct_auth_timeout	Storitve za prijavo niso dosegljive. Preverite povezavo in osvežite stran.
 acct_confirm_code	Potrdi kodo
 acct_signed_in	Prijavljeni ste
 acct_signed_in_as	Prijavljeni račun
@@ -184,7 +185,6 @@ acct_cloud_username	Uporabniško ime v oblaku
 acct_plan	Paket
 acct_resend_verify	Znova pošlji potrditveno e-pošto
 acct_sign_out	Odjava
-acct_cloud_sandbox	Kumkaj Cloud (testno okolje)
 acct_current_password	Trenutno geslo
 acct_email_for_password	E-pošta za prijavo z geslom
 acct_new_password	Novo geslo
@@ -203,7 +203,7 @@ shop_cart	Košarica
 shop_cart_empty_hint	Košarica je prazna. Dodajte Steady, Swift ali Priority.
 shop_checkout	Na blagajno
 shop_clear	Izprazni
-shop_checkout_hint	Blagajna vas najprej prijavi v račun, nato začne plačilo (testna simulacija ali Paddle, ko so ključi nastavljeni).
+shop_checkout_hint	Blagajna vas najprej prijavi v račun, nato začne plačilo.
 acct_billing_hint	Letni paketi — davek doda plačilni prehod ob plačilu. Lokalna uporaba ostane za vedno brezplačna. Po meri je ponudba (lahko je pod Steady ali nad Priority).
 shop_cloud_plans	Paketi v oblaku
 acct_federated	Federirana prijava
@@ -231,7 +231,6 @@ acct_pw_hint_add	Dodajte geslo, da se boste lahko prijavili tudi z e-pošto (kor
 acct_pw_change	Spremeni geslo
 acct_pw_add	Dodaj geslo
 acct_billing_off	Obračun v API-ju oblaka še ni vklopljen.
-acct_billing_no_provider	V API-ju oblaka ni vklopljen noben pravi ponudnik plačil (simulacija je samo lokalna).
 price_quote	Ponudba
 price_per_year	₹{amount}/leto brez davka
 acct_pay_received	Plačilo prejeto — osvežujemo vaš paket…
@@ -279,3 +278,6 @@ plan_swift_blurb	Živi oblak · 25 GB · srednja pasovna širina
 plan_priority_blurb	Živi oblak · 50 GB · najvišja standardna pasovna širina
 plan_custom_title	Po meri
 plan_custom_blurb	Dogovorjena kvota in pasovna širina. Ponudba je lahko pod Steady ali nad Priority.
+lang_search_placeholder	Preiščite {n} jezikov…
+lang_search_label	Iskanje jezikov
+lang_no_match	Noben jezik ne ustreza

@@ -75,8 +75,13 @@ echo "1/4 Bundle Firebase Analytics + Auth → static/js/firebase-init.js + acco
 echo "2/4 Build Makepad wasm (khaynjo-site, release, --no-threads)"
 (
   cd "$ROOT"
+  # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+  # /cargo/registry/<id>/<crate>-<version>/… or a workspace-relative path,
+  # never $HOME/.rustup or $HOME/.cargo (cargo-makepad sets RUSTFLAGS itself;
+  # arguments after `build` reach cargo as they are).
   cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
-    wasm --no-threads --strip --brotli build -p khaynjo-site --release
+    wasm --no-threads --strip --brotli build -p khaynjo-site --release \
+    -Z trim-paths --config 'profile.release.trim-paths="object"'
 )
 
 if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/khaynjo-site.wasm" ]]; then
@@ -158,7 +163,7 @@ echo "Presented /cancellation from apps/khaynjo/docs/CANCELLATION.md"
 
 
 # Cache-bust og/twitter image on secondary shells (same sha10 as home).
-for secondary in privacy terms cancellation account; do
+for secondary in privacy terms cancellation photo-credits account shop; do
   f="$OUT/$secondary/index.html"
   [[ -f "$f" ]] || continue
   sed -i -E "s#(https://khaynjo\.com/media/link-preview\.jpg)(\?v=[0-9a-f]+)?\"#\1?v=$PREVIEW_V\"#g" "$f"
@@ -194,6 +199,14 @@ fi
 # Cache-bust query so browsers fetch new wasm/JS after each deploy (filenames
 # stay stable; HTML is already max-age=0).
 BUILD_ID="$(date -u +%Y%m%d%H%M%S)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo local)"
+# The secondary pages load their own scripts and styles (/js, /css) by
+# fixed names: give them the same build id, so a page from this deploy
+# never runs with a copy a browser or proxy kept from the last one.
+for secondary in privacy terms cancellation photo-credits account shop; do
+  f="$OUT/$secondary/index.html"
+  [[ -f "$f" ]] || continue
+  sed -i -E "s#((src|href)=\"/(js|css)/[A-Za-z0-9._-]+\.(js|css))(\?v=[^\"]*)?\"#\1?v=$BUILD_ID\"#g" "$f"
+done
 INDEX="$OUT/index.html"
 TMP="$OUT/index.html.tmp"
 # Title, description and link-preview tags live in shell/head.html (one copy
@@ -205,7 +218,7 @@ HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIE
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
         <script src="./js/auth-session-menu.js?v='"$BUILD_ID"'" defer></script>
-        <noscript><p>Khaynjo — restaurant operating system. <a href="/privacy">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="https://play.google.com/store/apps/details?id=com.khaynjo">Get it on Google Play</a></p></noscript>
+        <noscript><p>Khaynjo — restaurant operating system. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="https://play.google.com/store/apps/details?id=com.khaynjo">Get it on Google Play</a></p></noscript>
     </body>'
 awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '
   BEGIN { done_title=0; done_body=0 }

@@ -122,6 +122,7 @@ acct_mobile	携帯電話番号
 acct_send_sms	SMS コードを送信
 acct_sms_code	SMS コード
 acct_sms_expired	SMS セッションの有効期限が切れました。新しいコードを請求してください。
+acct_auth_timeout	ログインサービスに接続できませんでした。インターネット接続を確認して、ページを再読み込みしてください。
 acct_confirm_code	コードを確認
 acct_signed_in	ログイン済み
 acct_signed_in_as	ログイン中のアカウント
@@ -131,7 +132,6 @@ acct_cloud_username	クラウドのユーザー名
 acct_plan	プラン
 acct_resend_verify	確認メールを再送信
 acct_sign_out	ログアウト
-acct_cloud_sandbox	Kumkaj Cloud（サンドボックス）
 acct_current_password	現在のパスワード
 acct_email_for_password	パスワードログイン用のメール
 acct_new_password	新しいパスワード
@@ -150,7 +150,7 @@ shop_cart	カート
 shop_cart_empty_hint	カートは空です。Steady、Swift、Priority のいずれかを追加してください。
 shop_checkout	お支払い
 shop_clear	クリア
-shop_checkout_hint	お支払いでは、まずアカウントにログインしてから決済を開始します（サンドボックスの模擬決済、またはキー設定済みなら Paddle）。
+shop_checkout_hint	お支払いでは、まずアカウントにログインしてから決済を開始します。
 acct_billing_hint	年間プラン——税金はお支払い時に決済代行が加算します。ローカルでの利用はずっと無料。カスタムはお見積もりです（Steady より安い場合も、Priority より高い場合もあります）。
 shop_cloud_plans	クラウドプラン
 acct_federated	フェデレーションログイン
@@ -178,7 +178,6 @@ acct_pw_hint_add	パスワードを追加すると、メールでもログイン
 acct_pw_change	パスワードを変更
 acct_pw_add	パスワードを追加
 acct_billing_off	クラウド API の課金はまだ有効になっていません。
-acct_billing_no_provider	クラウド API で実際の決済サービスは有効になっていません（模擬決済はローカルのみ）。
 price_quote	お見積もり
 price_per_year	₹{amount}/年（税別）
 acct_pay_received	お支払いを受け付けました——プランを更新しています…
@@ -226,3 +225,13 @@ plan_swift_blurb	ライブクラウド · 25 GB · 帯域幅：中
 plan_priority_blurb	ライブクラウド · 50 GB · 標準で最大の帯域幅
 plan_custom_title	カスタム
 plan_custom_blurb	取り決めた容量と帯域幅。見積もりは Steady より安くなることも、Priority より高くなることもあります。
+boot_loading	読み込み中…
+boot_starting	起動中…
+boot_reload	再読み込み
+boot_slow	接続が遅いと、少し時間がかかる場合があります。
+boot_load_failed	このページを読み込めませんでした。接続を確認してください。
+boot_start_failed	このページを起動できませんでした。
+boot_no_webgl	このページには WebGL が必要ですが、このブラウザでは無効になっています。
+lang_search_placeholder	{n} 言語を検索…
+lang_search_label	言語を検索
+lang_no_match	該当なし

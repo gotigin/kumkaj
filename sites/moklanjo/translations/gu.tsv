@@ -149,6 +149,7 @@ acct_mobile	મોબાઇલ નંબર
 acct_send_sms	SMS કોડ મોકલો
 acct_sms_code	SMS કોડ
 acct_sms_expired	SMS સત્રની મુદત પૂરી થઈ — નવો કોડ માંગો.
+acct_auth_timeout	સાઇન-ઇન સેવાઓનો સંપર્ક થઈ શક્યો નહીં. તમારું ઇન્ટરનેટ તપાસો અને પેજ રિફ્રેશ કરો.
 acct_confirm_code	કોડની પુષ્ટિ કરો
 acct_signed_in	સાઇન ઇન છે
 acct_signed_in_as	સાઇન ઇન થયેલું ખાતું
@@ -158,7 +159,7 @@ acct_cloud_username	ક્લાઉડ યુઝરનેમ
 acct_plan	પ્લાન
 acct_resend_verify	ચકાસણી ઈમેલ ફરી મોકલો
 acct_sign_out	સાઇન આઉટ
-acct_cloud_sandbox	Kumkaj Cloud (સૅન્ડબૉક્સ)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	હાલનો પાસવર્ડ
 acct_email_for_password	પાસવર્ડ સાઇન-ઇન માટે ઈમેલ
 acct_new_password	નવો પાસવર્ડ
@@ -177,7 +178,7 @@ shop_cart	કાર્ટ
 shop_cart_empty_hint	તમારું કાર્ટ ખાલી છે. Steady, Swift કે Priority ઉમેરો.
 shop_checkout	ચેકઆઉટ
 shop_clear	સાફ કરો
-shop_checkout_hint	ચેકઆઉટ તમને ખાતામાં સાઇન ઇન કરાવે છે, પછી ચુકવણી શરૂ કરે છે (સૅન્ડબૉક્સ મૉક, અથવા કી સેટ હોય તો Paddle).
+shop_checkout_hint	ચેકઆઉટ તમને ખાતામાં સાઇન ઇન કરાવે છે, પછી ચુકવણી શરૂ કરે છે.
 acct_billing_hint	વાર્ષિક પ્લાન — ચેકઆઉટ વખતે ગેટવે કર ઉમેરે છે. લોકલ ઉપયોગ કાયમ મફત. કસ્ટમ માટે ભાવપત્રક (Steady કરતાં ઓછું કે Priority કરતાં વધુ હોઈ શકે).
 shop_cloud_plans	ક્લાઉડ પ્લાન
 acct_federated	ફેડરેટેડ સાઇન-ઇન
@@ -205,7 +206,6 @@ acct_pw_hint_add	પાસવર્ડ ઉમેરો જેથી ઈમેલ
 acct_pw_change	પાસવર્ડ બદલો
 acct_pw_add	પાસવર્ડ ઉમેરો
 acct_billing_off	ક્લાઉડ API પર બિલિંગ હજી ચાલુ નથી.
-acct_billing_no_provider	ક્લાઉડ API પર કોઈ સાચો બિલિંગ પ્રોવાઇડર ચાલુ નથી (ફક્ત મૉક, તે પણ લોકલ).
 price_quote	ભાવપત્રક
 price_per_year	₹{amount}/વર્ષ, કર સિવાય
 acct_pay_received	ચુકવણી મળી — તમારો પ્લાન તાજો થાય છે…
@@ -253,3 +253,19 @@ plan_swift_blurb	લાઇવ ક્લાઉડ · 25 GB · મધ્યમ બ
 plan_priority_blurb	લાઇવ ક્લાઉડ · 50 GB · સૌથી ઊંચી માનક બૅન્ડવિડ્થ
 plan_custom_title	કસ્ટમ
 plan_custom_blurb	નક્કી થયેલ ક્વોટા અને બૅન્ડવિડ્થ. ભાવપત્રક Steady કરતાં ઓછું કે Priority કરતાં વધુ હોઈ શકે.
+boot_aria	Moklanjo લોડ થઈ રહ્યું છે
+boot_line_desk	બુક કરો. લેબલ લગાવો. સોંપો. ટ્રૅક કરો. હિસાબ પતાવો.
+boot_line_offline	એક કુરિયર ડેસ્ક, ઇન્ટરનેટ હોય કે ન હોય
+boot_line_books	પાર્ટી, ચોપડા, COD, લેબલ અને ટ્રૅકિંગ
+boot_loading	લોડ થઈ રહ્યું છે…
+boot_loading_percent	લોડ થઈ રહ્યું છે {percent}%
+boot_starting	શરૂ થઈ રહ્યું છે…
+boot_slow	ધીમા કનેક્શન પર થોડો વધુ સમય લાગી શકે છે.
+boot_failed_network	આ પેજ લોડ થઈ શક્યું નહીં. તમારું કનેક્શન તપાસો.
+boot_failed_status	આ પેજ લોડ થઈ શક્યું નહીં ({status}).
+boot_failed_start	આ પેજ શરૂ થઈ શક્યું નહીં.
+boot_no_webgl	આ પેજને WebGL જોઈએ, પણ આ બ્રાઉઝરમાં તે બંધ કરેલું છે.
+boot_reload	ફરીથી લોડ કરો
+lang_search_placeholder	{n} ભાષાઓમાં શોધો…
+lang_search_label	ભાષાઓ શોધો
+lang_no_match	કંઈ મળતું નથી

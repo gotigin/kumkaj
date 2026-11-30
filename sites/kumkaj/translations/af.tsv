@@ -62,6 +62,7 @@ book_a_parcel_or_take	Bespreek ’n pakkie of neem ’n bestelling
 save_the_bill_or_docket	Stoor die rekening of vragbrief
 day_book_totals	Dagboektotale
 find_an_old_sale	Vind ’n ou verkoping
+working	Werk
 the_internet_is_on_and	Die internet is aan — en die toonbank gebruik dit nie.
 things_that_leave_the_shop	Dinge wat die winkel verlaat, soos ’n WhatsApp-kwitansie, het steeds die internet nodig om aan te kom.
 n_05_price	05 · PRYS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · WIE MAAK DIT
 made_under_gotigin	Gemaak onder Gotigin.
 trademark	HANDELSMERK
 memon_for_find_it_pronounced	Memon vir “vind dit” · uitgespreek go-tee-geen
+gotigin_slogan	Waar tegnologie ontdekking ontmoet.
 company	MAATSKAPPY
+director	Direkteur
 brand	HANDELSNAAM
 concrete_business_operating_system_apps	Konkrete bedryfstelsel-apps vir sakeondernemings
 products	PRODUKTE
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restaurantwolk vir khaynjo.com
 shop_kirano_blurb	Kruidenierstoonbank-wolk vir kirano.shop
 shop_tabiyat_blurb	Apteektoonbank-wolk vir tabiyat.shop
 shop_open_shop	Maak winkel oop
+lang_search_placeholder	Deursoek {n} tale…
+lang_search_label	Soek tale
+lang_no_match	Niks pas nie

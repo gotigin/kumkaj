@@ -125,6 +125,7 @@ acct_mobile	ਮੋਬਾਈਲ ਨੰਬਰ
 acct_send_sms	SMS ਕੋਡ ਭੇਜੋ
 acct_sms_code	SMS ਕੋਡ
 acct_sms_expired	SMS ਸੈਸ਼ਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ — ਨਵਾਂ ਕੋਡ ਮੰਗੋ।
+acct_auth_timeout	ਸਾਈਨ-ਇਨ ਸੇਵਾਵਾਂ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਜਾਂਚੋ ਅਤੇ ਪੰਨਾ ਤਾਜ਼ਾ ਕਰੋ।
 acct_confirm_code	ਕੋਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
 acct_signed_in	ਸਾਈਨ ਇਨ ਹੈ
 acct_signed_in_as	ਸਾਈਨ ਇਨ ਕੀਤਾ ਖਾਤਾ
@@ -134,7 +135,7 @@ acct_cloud_username	ਕਲਾਊਡ ਯੂਜ਼ਰਨੇਮ
 acct_plan	ਪਲਾਨ
 acct_resend_verify	ਪੁਸ਼ਟੀ ਈਮੇਲ ਦੁਬਾਰਾ ਭੇਜੋ
 acct_sign_out	ਸਾਈਨ ਆਊਟ
-acct_cloud_sandbox	Kumkaj Cloud (ਸੈਂਡਬੌਕਸ)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ਮੌਜੂਦਾ ਪਾਸਵਰਡ
 acct_email_for_password	ਪਾਸਵਰਡ ਸਾਈਨ-ਇਨ ਲਈ ਈਮੇਲ
 acct_new_password	ਨਵਾਂ ਪਾਸਵਰਡ
@@ -153,7 +154,7 @@ shop_cart	ਕਾਰਟ
 shop_cart_empty_hint	ਤੁਹਾਡਾ ਕਾਰਟ ਖਾਲੀ ਹੈ। Steady, Swift ਜਾਂ Priority ਜੋੜੋ।
 shop_checkout	ਚੈੱਕਆਊਟ
 shop_clear	ਸਾਫ਼ ਕਰੋ
-shop_checkout_hint	ਚੈੱਕਆਊਟ ਤੁਹਾਨੂੰ ਖਾਤੇ ਉੱਤੇ ਸਾਈਨ ਇਨ ਕਰਾਉਂਦਾ ਹੈ, ਫਿਰ ਭੁਗਤਾਨ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ (ਸੈਂਡਬੌਕਸ ਮੌਕ, ਜਾਂ ਕੁੰਜੀਆਂ ਸੈੱਟ ਹੋਣ ਉੱਤੇ Paddle)।
+shop_checkout_hint	ਚੈੱਕਆਊਟ ਤੁਹਾਨੂੰ ਖਾਤੇ ਉੱਤੇ ਸਾਈਨ ਇਨ ਕਰਾਉਂਦਾ ਹੈ, ਫਿਰ ਭੁਗਤਾਨ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।
 acct_billing_hint	ਸਾਲਾਨਾ ਪਲਾਨ — ਚੈੱਕਆਊਟ ਵੇਲੇ ਗੇਟਵੇ ਟੈਕਸ ਜੋੜਦਾ ਹੈ। ਲੋਕਲ ਵਰਤੋਂ ਸਦਾ ਲਈ ਮੁਫ਼ਤ। ਕਸਟਮ ਦਾ ਕੋਟੇਸ਼ਨ ਮਿਲਦਾ ਹੈ (Steady ਤੋਂ ਘੱਟ ਜਾਂ Priority ਤੋਂ ਵੱਧ ਹੋ ਸਕਦਾ ਹੈ)।
 shop_cloud_plans	ਕਲਾਊਡ ਪਲਾਨ
 acct_federated	ਫ਼ੈਡਰੇਟਿਡ ਸਾਈਨ-ਇਨ
@@ -181,7 +182,6 @@ acct_pw_hint_add	ਪਾਸਵਰਡ ਜੋੜੋ ਤਾਂ ਜੋ ਤੁਸੀ�
 acct_pw_change	ਪਾਸਵਰਡ ਬਦਲੋ
 acct_pw_add	ਪਾਸਵਰਡ ਜੋੜੋ
 acct_billing_off	ਕਲਾਊਡ API ਉੱਤੇ ਬਿਲਿੰਗ ਅਜੇ ਚਾਲੂ ਨਹੀਂ।
-acct_billing_no_provider	ਕਲਾਊਡ API ਉੱਤੇ ਕੋਈ ਅਸਲੀ ਬਿਲਿੰਗ ਪ੍ਰਦਾਤਾ ਚਾਲੂ ਨਹੀਂ (ਸਿਰਫ਼ ਮੌਕ, ਉਹ ਵੀ ਲੋਕਲ)।
 price_quote	ਕੋਟੇਸ਼ਨ
 price_per_year	₹{amount}/ਸਾਲ, ਟੈਕਸ ਤੋਂ ਬਿਨਾਂ
 acct_pay_received	ਭੁਗਤਾਨ ਮਿਲ ਗਿਆ — ਤੁਹਾਡਾ ਪਲਾਨ ਤਾਜ਼ਾ ਹੋ ਰਿਹਾ ਹੈ…
@@ -229,3 +229,7 @@ plan_swift_blurb	ਲਾਈਵ ਕਲਾਊਡ · 25 GB · ਦਰਮਿਆਨੀ 
 plan_priority_blurb	ਲਾਈਵ ਕਲਾਊਡ · 50 GB · ਸਭ ਤੋਂ ਉੱਚੀ ਮਿਆਰੀ ਬੈਂਡਵਿਡਥ
 plan_custom_title	ਕਸਟਮ
 plan_custom_blurb	ਤੈਅ ਕੋਟਾ ਅਤੇ ਬੈਂਡਵਿਡਥ। ਕੋਟੇਸ਼ਨ Steady ਤੋਂ ਘੱਟ ਜਾਂ Priority ਤੋਂ ਵੱਧ ਹੋ ਸਕਦਾ ਹੈ।
+boot_reload	ਮੁੜ-ਲੋਡ ਕਰੋ
+lang_search_placeholder	{n} ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜੋ…
+lang_search_label	ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ
+lang_no_match	ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ

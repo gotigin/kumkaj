@@ -122,6 +122,7 @@ acct_mobile	Nambari ya simu ya mkononi
 acct_send_sms	Tuma msimbo wa SMS
 acct_sms_code	Msimbo wa SMS
 acct_sms_expired	Kipindi cha SMS kimeisha — omba msimbo mpya.
+acct_auth_timeout	Imeshindwa kufikia huduma za kuingia. Angalia muunganisho wako wa intaneti kisha upakie upya ukurasa.
 acct_confirm_code	Thibitisha msimbo
 acct_signed_in	Umeingia
 acct_signed_in_as	Umeingia kama
@@ -131,7 +132,6 @@ acct_cloud_username	Jina la mtumiaji la wingu
 acct_plan	Mpango
 acct_resend_verify	Tuma tena barua pepe ya uthibitisho
 acct_sign_out	Toka
-acct_cloud_sandbox	Kumkaj Cloud (mazingira ya majaribio)
 acct_current_password	Nenosiri la sasa
 acct_email_for_password	Barua pepe ya kuingia kwa nenosiri
 acct_new_password	Nenosiri jipya
@@ -150,7 +150,7 @@ shop_cart	Kikapu
 shop_cart_empty_hint	Kikapu chako ni tupu. Ongeza Steady, Swift au Priority.
 shop_checkout	Lipa
 shop_clear	Futa
-shop_checkout_hint	Kubofya “Lipa” kunakuingiza kwenye Akaunti kwanza, kisha kunaanzisha malipo (majaribio ya kuiga au Paddle funguo zikiwekwa).
+shop_checkout_hint	Kubofya “Lipa” kunakuingiza kwenye Akaunti kwanza, kisha kunaanzisha malipo.
 acct_billing_hint	Mipango ya kila mwaka — kodi huongezwa na lango la malipo wakati wa kulipa. Matumizi ya ndani yanabaki bure milele. Mpango maalum ni kwa nukuu (unaweza kuwa chini ya Steady au juu ya Priority).
 shop_cloud_plans	Mipango ya wingu
 acct_federated	Kuingia kwa shirikisho
@@ -178,7 +178,6 @@ acct_pw_hint_add	Ongeza nenosiri ili uweze pia kuingia kwa barua pepe (inafaa ik
 acct_pw_change	Badilisha nenosiri
 acct_pw_add	Ongeza nenosiri
 acct_billing_off	Utozaji bado haujawashwa kwenye API ya wingu.
-acct_billing_no_provider	Hakuna mtoa huduma halisi wa malipo aliyewashwa kwenye API ya wingu (uigaji ni wa ndani tu).
 price_quote	Nukuu ya bei
 price_per_year	₹{amount}/mwaka bila kodi
 acct_pay_received	Malipo yamepokelewa — tunasasisha mpango wako…
@@ -226,3 +225,13 @@ plan_swift_blurb	Wingu hai · 25 GB · kipimo data cha kati
 plan_priority_blurb	Wingu hai · 50 GB · kipimo data cha juu kabisa cha kawaida
 plan_custom_title	Maalum
 plan_custom_blurb	Kiwango na kipimo data vilivyokubaliwa. Nukuu inaweza kuwa chini ya Steady au juu ya Priority.
+boot_loading	Inapakia…
+boot_starting	Inaanza…
+boot_reload	Pakia upya
+boot_slow	Muunganisho wa polepole unaweza kuchukua muda kidogo zaidi.
+boot_load_failed	Ukurasa huu haukuweza kupakiwa. Angalia muunganisho.
+boot_start_failed	Ukurasa huu haukuweza kuanza.
+boot_no_webgl	Ukurasa huu unahitaji WebGL, ambayo imezimwa kwenye kivinjari hiki.
+lang_search_placeholder	Tafuta kati ya lugha {n}…
+lang_search_label	Tafuta lugha
+lang_no_match	Hakuna kinacholingana

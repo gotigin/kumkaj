@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करा किंवा ऑ
 save_the_bill_or_docket	बिल किंवा डॉकेट जतन करा
 day_book_totals	रोज बहीची बेरीज
 find_an_old_sale	जुनी विक्री शोधा
+working	काम करत आहे
 the_internet_is_on_and	इंटरनेट चालू आहे — आणि काउंटर ते वापरत नाही.
 things_that_leave_the_shop	दुकानाबाहेर जाणाऱ्या गोष्टींना, जसे WhatsApp पावती, पोहोचण्यासाठी अजूनही इंटरनेट लागते.
 n_05_price	05 · किंमत
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · हे कोण बनवते
 made_under_gotigin	Gotigin अंतर्गत बनवलेले.
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भाषेत “शोधा” · उच्चार गो-टी-गीन
+gotigin_slogan	जिथे तंत्रज्ञान शोधाला भेटते.
 company	कंपनी
+director	संचालक
 brand	ब्रँड
 concrete_business_operating_system_apps	प्रत्यक्ष कामाची बिझनेस ऑपरेटिंग सिस्टम ॲप्स
 products	उत्पादने
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com साठी रेस्टॉरंट क्�
 shop_kirano_blurb	kirano.shop साठी किराणा काउंटर क्लाउड
 shop_tabiyat_blurb	tabiyat.shop साठी फार्मसी काउंटर क्लाउड
 shop_open_shop	शॉप उघडा
+lang_search_placeholder	{n} भाषांमध्ये शोधा…
+lang_search_label	भाषा शोधा
+lang_no_match	काहीही जुळत नाही

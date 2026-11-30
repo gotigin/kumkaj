@@ -131,7 +131,7 @@ weight_kg	{kg} kg
 weight_working	{l} × {b} × {h} ÷ {d} = {kg} kg
 weight_on_scale	秤上：{kg} kg
 weight_scale_wins	由秤上重量決定費用。
-cta_installers_note	每個安裝檔在全新電腦上安裝測試通過後，都會發布在這裡。在那之前，請透過 WhatsApp 預約示範。
+cta_installers_note	每個安裝檔在全新電腦上安裝測試通過後，都會發佈在這裡。在那之前，請透過 WhatsApp 預約示範。
 cta_whatsapp_soon	WhatsApp 示範專線即將開通。您的訊息內容會是：「{message}」。
 acct_page_title	帳戶 — Moklanjo
 acct_lede	網站和 App 共用一個帳戶——新用戶和舊用戶都用同一張表單。
@@ -149,6 +149,7 @@ acct_mobile	手機號碼
 acct_send_sms	傳送簡訊驗證碼
 acct_sms_code	簡訊驗證碼
 acct_sms_expired	簡訊工作階段已過期，請重新索取驗證碼。
+acct_auth_timeout	無法連線至登入服務。請檢查網路連線並重新整理頁面。
 acct_confirm_code	確認驗證碼
 acct_signed_in	已登入
 acct_signed_in_as	目前登入的帳戶
@@ -158,7 +159,7 @@ acct_cloud_username	雲端使用者名稱
 acct_plan	方案
 acct_resend_verify	重新寄送驗證信
 acct_sign_out	登出
-acct_cloud_sandbox	Kumkaj Cloud（沙盒）
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	目前的密碼
 acct_email_for_password	用於密碼登入的電子郵件
 acct_new_password	新密碼
@@ -177,7 +178,7 @@ shop_cart	購物車
 shop_cart_empty_hint	購物車是空的。請加入 Steady、Swift 或 Priority。
 shop_checkout	結帳
 shop_clear	清除
-shop_checkout_hint	結帳會先在「帳戶」頁為您登入，然後開始付款（沙盒模擬，或設定金鑰後使用 Paddle）。
+shop_checkout_hint	結帳會先在「帳戶」頁為您登入，然後開始付款。
 acct_billing_hint	年度方案——結帳時由金流閘道計稅。本機使用永久免費。客製方案需報價（可能低於 Steady，也可能高於 Priority）。
 shop_cloud_plans	雲端方案
 acct_federated	聯合登入
@@ -205,7 +206,6 @@ acct_pw_hint_add	新增密碼後也能用電子郵件登入（在第三方登入
 acct_pw_change	變更密碼
 acct_pw_add	新增密碼
 acct_billing_off	雲端 API 尚未啟用計費。
-acct_billing_no_provider	雲端 API 尚未啟用真正的計費服務商（僅本機提供模擬）。
 price_quote	報價
 price_per_year	₹{amount}/年（未稅）
 acct_pay_received	已收到付款——正在更新您的方案…
@@ -236,7 +236,7 @@ acct_pw_added	密碼已新增。現在也能用電子郵件登入了。
 acct_method_linked	登入方式已連結。
 acct_phone_linked	手機已連結到此帳戶。
 acct_verify_sent	驗證信已寄出——請查看收件匣。
-shop_pricing_soon	價格即將公布
+shop_pricing_soon	價格即將公佈
 shop_request_quote	索取報價
 shop_add_to_cart	加入購物車
 shop_notify_later	稍後通知我
@@ -244,7 +244,7 @@ shop_included	已包含
 shop_in_cart	{plan} 已在您的購物車中。
 shop_remove	移除
 shop_cart_is_empty	購物車是空的。
-shop_prices_unpublished	這項產品尚未公布自助購買價格。請索取客製報價，或稍後再來查看。
+shop_prices_unpublished	這項產品尚未公佈自助購買價格。請索取客製報價，或稍後再來查看。
 shop_cart_cleared	購物車已清除。
 plan_free_title	永久免費
 plan_free_blurb	您裝置上的完整本機產品。沒有雲端費用。
@@ -253,3 +253,19 @@ plan_swift_blurb	即時雲端 · 25 GB · 中等頻寬
 plan_priority_blurb	即時雲端 · 50 GB · 最高標準頻寬
 plan_custom_title	客製
 plan_custom_blurb	依約定的配額和頻寬。報價可能低於 Steady，也可能高於 Priority。
+boot_aria	正在載入 Moklanjo
+boot_line_desk	收件。貼標。交接。追蹤。結算。
+boot_line_offline	一個快遞櫃檯，有沒有網路都行
+boot_line_books	往來方、帳本、貨到付款、標籤和追蹤
+boot_loading	載入中…
+boot_loading_percent	載入中 {percent}%
+boot_starting	啟動中…
+boot_slow	網路較慢時可能需要多等一下。
+boot_failed_network	無法載入此頁面。請檢查網路連線。
+boot_failed_status	無法載入此頁面（{status}）。
+boot_failed_start	此頁面無法啟動。
+boot_no_webgl	此頁面需要 WebGL，但這個瀏覽器已將其關閉。
+boot_reload	重新載入
+lang_search_placeholder	搜尋 {n} 種語言…
+lang_search_label	搜尋語言
+lang_no_match	沒有符合的結果

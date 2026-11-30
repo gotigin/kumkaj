@@ -62,6 +62,7 @@ book_a_parcel_or_take	Yi rajistar fakiti ko karɓi oda
 save_the_bill_or_docket	Adana lissafi ko takardar aikawa
 day_book_totals	Jimlar littafin yini
 find_an_old_sale	Nemo tsohuwar sayarwa
+working	Yana aiki
 the_internet_is_on_and	Intanet yana kunne — kuma teburin ciniki ba ya amfani da shi.
 things_that_leave_the_shop	Abubuwan da ke fita daga shago, kamar rasiɗi ta WhatsApp, har yanzu suna buƙatar intanet don isa.
 n_05_price	05 · FARASHI
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · WANDA KE YIN SA
 made_under_gotigin	An yi shi ƙarƙashin Gotigin.
 trademark	ALAMAR KASUWANCI
 memon_for_find_it_pronounced	Kalmar Memon mai ma’anar “nemo shi” · ana furta ta go-tee-geen
+gotigin_slogan	Inda fasaha ta haɗu da gano.
 company	KAMFANI
+director	Darakta
 brand	TAMBARI
 concrete_business_operating_system_apps	Manhajojin tsarin gudanar da kasuwanci na zahiri
 products	SAMFURORI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Gajimaren gidan abinci na khaynjo.com
 shop_kirano_blurb	Gajimaren teburin kayan masarufi na kirano.shop
 shop_tabiyat_blurb	Gajimaren teburin kantin magani na tabiyat.shop
 shop_open_shop	Buɗe shago
+lang_search_placeholder	Bincika harsuna {n}…
+lang_search_label	Bincika harsuna
+lang_no_match	Babu wanda ya dace

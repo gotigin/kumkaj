@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करो जां ऑर्
 save_the_bill_or_docket	बिल जां डॉकेट सेव करो
 day_book_totals	दिन लेजर दा जोड़
 find_an_old_sale	पुरानी बिक्री खोजो
+working	चला करदा
 the_internet_is_on_and	इंटरनेट चालू ऐ — ते काउंटर उसगी नेईं बरता करदा।
 things_that_leave_the_shop	जेह्ड़ियां चीजां दुकान थमां बाह्र जंदियां न, जि’यां WhatsApp रसीद, उनेंगी पुज्जने आस्तै अजें बी इंटरनेट लोड़चदा ऐ।
 n_05_price	05 · कीमत
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · कुन बनांदा ऐ
 made_under_gotigin	Gotigin दे तैह्त बनाया।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भाशा च “खोजो” · उच्चारण गो-टी-गीन
+gotigin_slogan	जित्थें तकनीक खोज कन्नै मिलदी ऐ.
 company	कंपनी
+director	निदेशक
 brand	ब्रांड
 concrete_business_operating_system_apps	असली कम्मै दे बिजनेस ऑपरेटिंग सिस्टम ऐप्प
 products	प्रोडक्ट
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com आस्तै रेस्टोरेंट �
 shop_kirano_blurb	kirano.shop आस्तै किराना काउंटर क्लाउड
 shop_tabiyat_blurb	tabiyat.shop आस्तै फार्मेसी काउंटर क्लाउड
 shop_open_shop	दुकान खोलो
+lang_search_placeholder	{n} भाशां खोजो…
+lang_search_label	भाशां खोजो
+lang_no_match	किश नेईं मिलेआ

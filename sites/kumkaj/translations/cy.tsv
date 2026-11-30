@@ -62,6 +62,7 @@ book_a_parcel_or_take	Archebu parsel neu gymryd archeb
 save_the_bill_or_docket	Cadw’r bil neu’r nodyn cludo
 day_book_totals	Cyfansymiau llyfr y dydd
 find_an_old_sale	Dod o hyd i hen werthiant
+working	Yn gweithio
 the_internet_is_on_and	Mae’r rhyngrwyd ymlaen — a dyw’r cownter ddim yn ei ddefnyddio.
 things_that_leave_the_shop	Mae pethau sy’n gadael y siop, fel derbynneb WhatsApp, yn dal angen y rhyngrwyd i gyrraedd.
 n_05_price	05 · PRIS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · PWY SY’N EI WNEUD
 made_under_gotigin	Wedi’i wneud o dan Gotigin.
 trademark	NOD MASNACH
 memon_for_find_it_pronounced	Memon am “dewch o hyd iddo” · ynganiad go-tee-geen
+gotigin_slogan	Lle mae technoleg yn cwrdd â darganfod.
 company	CWMNI
+director	Cyfarwyddwr
 brand	ENW MASNACH
 concrete_business_operating_system_apps	Apiau system weithredu busnes pendant
 products	CYNHYRCHION
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cwmwl bwyty ar gyfer khaynjo.com
 shop_kirano_blurb	Cwmwl cownter siop fwyd ar gyfer kirano.shop
 shop_tabiyat_blurb	Cwmwl cownter fferyllfa ar gyfer tabiyat.shop
 shop_open_shop	Agor siop
+lang_search_placeholder	Chwilio drwy {n} o ieithoedd…
+lang_search_label	Chwilio ieithoedd
+lang_no_match	Dim yn cyfateb

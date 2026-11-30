@@ -175,6 +175,7 @@ acct_mobile	شماره موبایل
 acct_send_sms	ارسال کد پیامکی
 acct_sms_code	کد پیامکی
 acct_sms_expired	نشست پیامک منقضی شد — کد جدید درخواست کنید.
+acct_auth_timeout	دسترسی به خدمات ورود ممکن نشد. اتصال اینترنت خود را بررسی کنید و صفحه را بازخوانی کنید.
 acct_confirm_code	تأیید کد
 acct_signed_in	وارد شده
 acct_signed_in_as	وارد شده با نام
@@ -184,7 +185,6 @@ acct_cloud_username	نام کاربری ابری
 acct_plan	طرح
 acct_resend_verify	ارسال دوباره ایمیل تأیید
 acct_sign_out	خروج
-acct_cloud_sandbox	Kumkaj Cloud (محیط آزمایشی)
 acct_current_password	گذرواژه فعلی
 acct_email_for_password	ایمیل برای ورود با گذرواژه
 acct_new_password	گذرواژه جدید
@@ -203,7 +203,7 @@ shop_cart	سبد خرید
 shop_cart_empty_hint	سبد خرید شما خالی است. Steady، Swift یا Priority را اضافه کنید.
 shop_checkout	پرداخت
 shop_clear	پاک کردن
-shop_checkout_hint	پرداخت ابتدا شما را در حساب وارد می‌کند، سپس پرداخت را آغاز می‌کند (شبیه‌سازی آزمایشی، یا Paddle وقتی کلیدها تنظیم شده باشند).
+shop_checkout_hint	پرداخت ابتدا شما را در حساب وارد می‌کند، سپس پرداخت را آغاز می‌کند.
 acct_billing_hint	طرح‌های سالانه — مالیات هنگام پرداخت توسط درگاه افزوده می‌شود. استفاده محلی برای همیشه رایگان می‌ماند. سفارشی یعنی پیش‌فاکتور (ممکن است کمتر از Steady یا بیشتر از Priority باشد).
 shop_cloud_plans	طرح‌های ابری
 acct_federated	ورود فدرال
@@ -231,7 +231,6 @@ acct_pw_hint_add	یک گذرواژه اضافه کنید تا بتوانید ب�
 acct_pw_change	تغییر گذرواژه
 acct_pw_add	افزودن گذرواژه
 acct_billing_off	صورتحساب‌دهی هنوز روی API ابری فعال نشده است.
-acct_billing_no_provider	هیچ ارائه‌دهنده واقعی صورتحساب روی API ابری فعال نیست (فقط شبیه‌سازی محلی).
 price_quote	پیش‌فاکتور
 price_per_year	₹{amount}/سال بدون مالیات
 acct_pay_received	پرداخت دریافت شد — در حال به‌روزرسانی طرح شما…
@@ -279,3 +278,6 @@ plan_swift_blurb	ابر زنده · 25 GB · پهنای باند متوسط
 plan_priority_blurb	ابر زنده · 50 GB · بالاترین پهنای باند استاندارد
 plan_custom_title	سفارشی
 plan_custom_blurb	سهمیه و پهنای باند توافقی. پیش‌فاکتور ممکن است کمتر از Steady یا بیشتر از Priority باشد.
+lang_search_placeholder	جستجو در {n} زبان…
+lang_search_label	جستجوی زبان‌ها
+lang_no_match	هیچ زبانی پیدا نشد

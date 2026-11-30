@@ -62,6 +62,7 @@ book_a_parcel_or_take	Kirjaa paketti tai ota tilaus
 save_the_bill_or_docket	Tallenna lasku tai rahtikirja
 day_book_totals	Päiväkirjan summat
 find_an_old_sale	Etsi vanha myynti
+working	Toimii
 the_internet_is_on_and	Netti on päällä — eikä tiski käytä sitä.
 things_that_leave_the_shop	Kaupasta lähtevät asiat, kuten WhatsApp-kuitti, tarvitsevat silti netin perille päästäkseen.
 n_05_price	05 · HINTA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KUKA SEN TEKEE
 made_under_gotigin	Tehty Gotiginin alla.
 trademark	TAVARAMERKKI
 memon_for_find_it_pronounced	Memonin kielellä ”löydä se” · lausutaan go-tee-geen
+gotigin_slogan	Siellä missä teknologia kohtaa löytämisen.
 company	YRITYS
+director	Johtaja
 brand	BRÄNDI
 concrete_business_operating_system_apps	Konkreettiset liiketoiminnan käyttöjärjestelmäsovellukset
 products	TUOTTEET
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ravintolapilvi sivustolle khaynjo.com
 shop_kirano_blurb	Ruokakaupan kassan pilvi sivustolle kirano.shop
 shop_tabiyat_blurb	Apteekkitiskin pilvi sivustolle tabiyat.shop
 shop_open_shop	Avaa kauppa
+lang_search_placeholder	Hae {n} kielestä…
+lang_search_label	Kielihaku
+lang_no_match	Mikään kieli ei vastaa hakua

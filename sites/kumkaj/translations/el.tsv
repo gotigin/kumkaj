@@ -62,6 +62,7 @@ book_a_parcel_or_take	Καταχωρίστε ένα δέμα ή πάρτε μι�
 save_the_bill_or_docket	Αποθηκεύστε τον λογαριασμό ή το δελτίο αποστολής
 day_book_totals	Σύνολα ημερολογίου ημέρας
 find_an_old_sale	Βρείτε μια παλιά πώληση
+working	Λειτουργεί
 the_internet_is_on_and	Το ίντερνετ είναι ενεργό — και το ταμείο δεν το χρησιμοποιεί.
 things_that_leave_the_shop	Ό,τι φεύγει από το κατάστημα, όπως μια απόδειξη στο WhatsApp, χρειάζεται ακόμη το ίντερνετ για να φτάσει.
 n_05_price	05 · ΤΙΜΗ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ΠΟΙΟΣ ΤΟ ΦΤΙΑΧΝΕΙ
 made_under_gotigin	Φτιαγμένο υπό την Gotigin.
 trademark	ΕΜΠΟΡΙΚΟ ΣΗΜΑ
 memon_for_find_it_pronounced	Στα μέμον σημαίνει «βρες το» · προφέρεται go-tee-geen
+gotigin_slogan	Εκεί όπου η τεχνολογία συναντά την ανακάλυψη.
 company	ΕΤΑΙΡΕΙΑ
+director	Διευθυντής
 brand	ΜΑΡΚΑ
 concrete_business_operating_system_apps	Συγκεκριμένες εφαρμογές — λειτουργικά συστήματα για επιχειρήσεις
 products	ΠΡΟΪΟΝΤΑ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud εστιατορίου για το khaynjo.com
 shop_kirano_blurb	Cloud ταμείου παντοπωλείου για το kirano.shop
 shop_tabiyat_blurb	Cloud πάγκου φαρμακείου για το tabiyat.shop
 shop_open_shop	Άνοιγμα καταστήματος
+lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
+lang_search_label	Αναζήτηση γλωσσών
+lang_no_match	Καμία γλώσσα δεν ταιριάζει

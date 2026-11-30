@@ -149,6 +149,7 @@ acct_mobile	मोबाइल नम्बर
 acct_send_sms	SMS कोड पठाउनुहोस्
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र सकियो — नयाँ कोड माग्नुहोस्।
+acct_auth_timeout	साइन-इन सेवाहरूसम्म पुग्न सकिएन। आफ्नो इन्टरनेट जडान जाँच गरेर पृष्ठ ताजा पार्नुहोस्।
 acct_confirm_code	कोड पुष्टि गर्नुहोस्
 acct_signed_in	साइन इन भयो
 acct_signed_in_as	यस रूपमा साइन इन
@@ -158,7 +159,7 @@ acct_cloud_username	क्लाउड प्रयोगकर्ता ना�
 acct_plan	प्लान
 acct_resend_verify	प्रमाणीकरण इमेल फेरि पठाउनुहोस्
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (स्यान्डबक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	हालको पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इनका लागि इमेल
 acct_new_password	नयाँ पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तपाईंको कार्ट खाली छ। Steady, Swift वा Priority थप्नुहोस्।
 shop_checkout	चेकआउट
 shop_clear	हटाउनुहोस्
-shop_checkout_hint	चेकआउटले तपाईंलाई खातामा साइन इन गराउँछ, अनि भुक्तानी सुरु गर्छ (स्यान्डबक्स मक, वा कुञ्जी सेट भएमा Paddle)।
+shop_checkout_hint	चेकआउटले तपाईंलाई खातामा साइन इन गराउँछ, अनि भुक्तानी सुरु गर्छ।
 acct_billing_hint	वार्षिक प्लान — चेकआउटमा गेटवेले कर थप्छ। स्थानीय प्रयोग सधैं निःशुल्क रहन्छ। कस्टम एउटा कोटेसन हो (Steady भन्दा कम वा Priority भन्दा बढी हुन सक्छ)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडेरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	पासवर्ड थप्नुहोस् ताकि 
 acct_pw_change	पासवर्ड बदल्नुहोस्
 acct_pw_add	पासवर्ड थप्नुहोस्
 acct_billing_off	क्लाउड API मा बिलिङ अझै सक्रिय छैन।
-acct_billing_no_provider	क्लाउड API मा कुनै वास्तविक बिलिङ प्रदायक सक्रिय छैन (मक स्थानीय मात्र हो)।
 price_quote	कोटेसन
 price_per_year	₹{amount}/वर्ष, कर बाहेक
 acct_pay_received	भुक्तानी प्राप्त भयो — तपाईंको प्लान ताजा हुँदैछ…
@@ -253,3 +253,19 @@ plan_swift_blurb	लाइभ क्लाउड · 25 GB · मध्यम ब
 plan_priority_blurb	लाइभ क्लाउड · 50 GB · सबैभन्दा उच्च मानक ब्यान्डविथ
 plan_custom_title	कस्टम
 plan_custom_blurb	सहमत कोटा र ब्यान्डविथ। कोटेसन Steady भन्दा कम वा Priority भन्दा बढी हुन सक्छ।
+boot_aria	Moklanjo लोड हुँदैछ
+boot_line_desk	बुक गर्नुहोस्। लेबल लगाउनुहोस्। हस्तान्तरण गर्नुहोस्। ट्र्याक गर्नुहोस्। हिसाब मिलाउनुहोस्।
+boot_line_offline	एउटै कुरियर डेस्क, इन्टरनेट होस् वा नहोस्
+boot_line_books	पार्टी, खाता, COD, लेबल र ट्र्याकिङ
+boot_loading	लोड हुँदैछ…
+boot_loading_percent	लोड हुँदैछ {percent}%
+boot_starting	सुरु हुँदैछ…
+boot_slow	ढिलो जडानमा अलि बढी समय लाग्न सक्छ।
+boot_failed_network	यो पृष्ठ लोड हुन सकेन। जडान जाँच गर्नुहोस्।
+boot_failed_status	यो पृष्ठ लोड हुन सकेन ({status})।
+boot_failed_start	यो पृष्ठ सुरु हुन सकेन।
+boot_no_webgl	यो पृष्ठलाई WebGL चाहिन्छ, जुन यो ब्राउजरमा बन्द गरिएको छ।
+boot_reload	पुनः लोड गर्नुहोस्
+lang_search_placeholder	{n} भाषामा खोज्नुहोस्…
+lang_search_label	भाषा खोज्नुहोस्
+lang_no_match	केही मिलेन

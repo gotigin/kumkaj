@@ -25,7 +25,7 @@
      Stopped,
      Drag {
 @@ -286,6 +303,20 @@
-     /// Desk panes that fill the strip set this true.
+     /// Desk panes / page ScrollYViews that fill the view set this true.
      #[live(false)]
      mouse_capture_overload: bool,
 +    /// Direction lock for press-drags (opt-in). A drag only becomes this
@@ -70,7 +70,7 @@
                          ScrollAxis::Vertical => e.scroll.y,
                      };
                      let mark_handled = |e: &crate::event::ScrollEvent, axis: ScrollAxis| match axis
-@@ -961,10 +999,51 @@
+@@ -924,8 +962,49 @@
                  self.scroll_state = ScrollState::Drag {
                      samples: vec![ScrollSample { abs, time: fe.time }],
                  };
@@ -121,15 +121,11 @@
                  ScrollState::Drag { samples } => {
                      let new_abs = match self.axis {
                          ScrollAxis::Horizontal => e.abs.x,
-                         ScrollAxis::Vertical => e.abs.y,
-                     };
-@@ -1022,7 +1104,8 @@
+@@ -985,6 +1064,7 @@
                      }
                  }
                  _ => (),
--            },
 +            }
-+            },
+             },
              Hit::FingerUp(fe) if fe.is_primary_hit() => match &mut self.scroll_state {
                  ScrollState::Drag { samples } => {
-                     // The press's release settles the fate of any fling it caught:

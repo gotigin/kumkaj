@@ -62,6 +62,7 @@ book_a_parcel_or_take	ទទួល​កញ្ចប់ ឬ​ទទួលកា
 save_the_bill_or_docket	រក្សាទុក​វិក្កយបត្រ ឬបណ្ណ
 day_book_totals	សរុប​សៀវភៅ​ប្រចាំថ្ងៃ
 find_an_old_sale	ស្វែងរក​ការ​លក់​ចាស់
+working	ដំណើរការ
 the_internet_is_on_and	អ៊ីនធឺណិត​បើក — ហើយ​តុ​លក់​មិន​ប្រើ​វា​ទេ។
 things_that_leave_the_shop	អ្វីៗ​ដែល​ចេញពី​ហាង ដូចជា​បង្កាន់ដៃ WhatsApp នៅតែ​ត្រូវការ​អ៊ីនធឺណិត​ដើម្បី​ទៅដល់។
 n_05_price	05 · តម្លៃ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · អ្នកបង្កើត
 made_under_gotigin	បង្កើត​ក្រោម Gotigin។
 trademark	ពាណិជ្ជសញ្ញា
 memon_for_find_it_pronounced	ភាសា Memon មានន័យថា “រក​វា” · អានថា go-tee-geen
+gotigin_slogan	កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ.
 company	ក្រុមហ៊ុន
+director	នាយក
 brand	ម៉ាក
 concrete_business_operating_system_apps	កម្មវិធី​ប្រព័ន្ធ​ប្រតិបត្តិ​ការ​អាជីវកម្ម​ជាក់ស្ដែង
 products	ផលិតផល
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	ក្លោដ​ភោជនីយដ្ឋាន​សម�
 shop_kirano_blurb	ក្លោដ​តុ​លក់​ហាង​លក់ទំនិញ​សម្រាប់ kirano.shop
 shop_tabiyat_blurb	ក្លោដ​តុ​លក់​ឱសថស្ថាន​សម្រាប់ tabiyat.shop
 shop_open_shop	បើកហាង
+lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…
+lang_search_label	ស្វែងរក​ភាសា
+lang_no_match	គ្មាន​ភាសា​ណា​ត្រូវ​នឹង​ការស្វែងរក​ទេ

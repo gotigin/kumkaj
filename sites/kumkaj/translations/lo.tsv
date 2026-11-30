@@ -62,6 +62,7 @@ book_a_parcel_or_take	ຮັບ​ຝາກ​ພັດສະດຸ ຫຼື �
 save_the_bill_or_docket	ບັນທຶກ​ໃບ​ບິນ ຫຼື ໃບຮັບ​ຝາກ
 day_book_totals	ຍອດ​ລວມ​ປຶ້ມ​ບັນຊີ​ປະຈຳວັນ
 find_an_old_sale	ຄົ້ນຫາ​ການຂາຍ​ເກົ່າ
+working	ເຮັດວຽກ​ໄດ້
 the_internet_is_on_and	ອິນ​ເຕີ​ເນັດ​ເປີດ​ຢູ່ — ແຕ່​ເຄົາ​ເຕີ​ບໍ່ໄດ້​ໃຊ້
 things_that_leave_the_shop	ສິ່ງ​ທີ່​ອອກ​ນອກ​ຮ້ານ ເຊັ່ນ ໃບຮັບ​ເງິນ​ທາງ WhatsApp ຍັງ​ຕ້ອງ​ໃຊ້​ອິນ​ເຕີ​ເນັດ​ຈຶ່ງ​ຈະ​ໄປ​ເຖິງ
 n_05_price	05 · ລາຄາ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ຜູ້ສ້າງ
 made_under_gotigin	ສ້າງ​ພາຍໃຕ້ Gotigin
 trademark	ເຄື່ອງໝາຍການຄ້າ
 memon_for_find_it_pronounced	ພາສາ Memon ແປ​ວ່າ “ຊອກຫາ​ມັນ” · ອ່ານ​ວ່າ go-tee-geen
+gotigin_slogan	ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ.
 company	ບໍລິສັດ
+director	ຜູ້​ອຳນວຍການ
 brand	ແບຣນ
 concrete_business_operating_system_apps	ແອັບ​ລະບົບ​ປະຕິບັດການ​ທຸລະກິດ​ທີ່​ໃຊ້ງານ​ໄດ້​ແທ້
 products	ຜະລິດຕະພັນ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	ຄລາວ​ຮ້ານ​ອາຫານ​ສຳລັ�
 shop_kirano_blurb	ຄລາວ​ເຄົາ​ເຕີ​ຮ້ານ​ຂາຍ​ເຄື່ອງຍ່ອຍ​ສຳລັບ kirano.shop
 shop_tabiyat_blurb	ຄລາວ​ເຄົາ​ເຕີ​ຮ້ານ​ຢາ​ສຳລັບ tabiyat.shop
 shop_open_shop	ເປີດ​ຮ້ານ​ຄ້າ
+lang_search_placeholder	ຄົ້ນຫາ​ຈາກ {n} ພາສາ…
+lang_search_label	ຄົ້ນຫາ​ພາສາ
+lang_no_match	ບໍ່ມີ​ພາສາ​ທີ່​ກົງກັນ

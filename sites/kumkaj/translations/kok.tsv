@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करात वा ऑर्
 save_the_bill_or_docket	बील वा डॉकेट सांबाळात
 day_book_totals	दिसाळी बहीची बेरीज
 find_an_old_sale	पोन्नी विक्री सोदात
+working	चलता
 the_internet_is_on_and	इंटरनेट चालू आसा — आनी गल्लो तें वापरिना।
 things_that_leave_the_shop	दुकाना भायर वचपी गजाली, देखीक WhatsApp पावती, पावपाक अजून इंटरनेट जाय।
 n_05_price	05 · किंमत
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · कोण तयार करता
 made_under_gotigin	Gotigin खाला तयार केल्लें।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भाशेंत “सोद” · उच्चार गो-टी-गीन
+gotigin_slogan	जंय तंत्रज्ञान सोद मेळटा.
 company	कंपनी
+director	संचालक
 brand	ब्रँड
 concrete_business_operating_system_apps	खऱ्या कामाचीं बिझनेस ऑपरेटिंग सिस्टम ॲपां
 products	उत्पादनां
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com खातीर रेस्टॉरंट क�
 shop_kirano_blurb	kirano.shop खातीर किराणा गल्लो क्लावड
 shop_tabiyat_blurb	tabiyat.shop खातीर फार्मसी गल्लो क्लावड
 shop_open_shop	दुकान उगडात
+lang_search_placeholder	{n} भासो सोदात…
+lang_search_label	भासो सोदात
+lang_no_match	कांयच जुळना

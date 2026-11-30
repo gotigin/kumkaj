@@ -125,6 +125,7 @@ acct_mobile	Número de mòbil
 acct_send_sms	Envia el codi per SMS
 acct_sms_code	Codi SMS
 acct_sms_expired	La sessió d'SMS ha caducat: demaneu un codi nou.
+acct_auth_timeout	No s’ha pogut connectar amb els serveis d’inici de sessió. Comprova la connexió a internet i actualitza la pàgina.
 acct_confirm_code	Confirma el codi
 acct_signed_in	Sessió iniciada
 acct_signed_in_as	Sessió iniciada com a
@@ -134,7 +135,7 @@ acct_cloud_username	Nom d’usuari al núvol
 acct_plan	Pla
 acct_resend_verify	Torna a enviar el correu de verificació
 acct_sign_out	Tanca la sessió
-acct_cloud_sandbox	Kumkaj Cloud (entorn de proves)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Contrasenya actual
 acct_email_for_password	Correu per iniciar la sessió amb contrasenya
 acct_new_password	Contrasenya nova
@@ -153,7 +154,7 @@ shop_cart	Cistella
 shop_cart_empty_hint	La cistella és buida. Afegeix Steady, Swift o Priority.
 shop_checkout	Finalitza la compra
 shop_clear	Buida
-shop_checkout_hint	En finalitzar la compra, primer inicies la sessió a Compte i després comença el pagament (simulació en l’entorn de proves o Paddle quan hi ha claus).
+shop_checkout_hint	En finalitzar la compra, primer inicies la sessió a Compte i després comença el pagament.
 acct_billing_hint	Plans anuals — la passarel·la de pagament afegeix els impostos en pagar. L’ús local continua gratis per sempre. El pla personalitzat és amb pressupost (pot ser inferior a Steady o superior a Priority).
 shop_cloud_plans	Plans del núvol
 acct_federated	Inici de sessió federat
@@ -181,7 +182,6 @@ acct_pw_hint_add	Afegeix una contrasenya per poder iniciar la sessió també amb
 acct_pw_change	Canvia la contrasenya
 acct_pw_add	Afegeix una contrasenya
 acct_billing_off	La facturació encara no està activada a l’API del núvol.
-acct_billing_no_provider	No hi ha cap proveïdor de pagament real activat a l’API del núvol (la simulació només és local).
 price_quote	Pressupost
 price_per_year	₹{amount}/any sense impostos
 acct_pay_received	Pagament rebut — actualitzem el teu pla…
@@ -229,3 +229,7 @@ plan_swift_blurb	Núvol actiu · 25 GB · amplada de banda mitjana
 plan_priority_blurb	Núvol actiu · 50 GB · la màxima amplada de banda estàndard
 plan_custom_title	Personalitzat
 plan_custom_blurb	Quota i amplada de banda acordades. El pressupost pot ser inferior a Steady o superior a Priority.
+boot_reload	Torna a carregar
+lang_search_placeholder	Cerca entre {n} llengües…
+lang_search_label	Cerca llengües
+lang_no_match	Cap coincidència

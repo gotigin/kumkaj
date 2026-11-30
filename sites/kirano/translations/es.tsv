@@ -125,6 +125,7 @@ acct_mobile	Número de celular
 acct_send_sms	Enviar código SMS
 acct_sms_code	Código SMS
 acct_sms_expired	La sesión de SMS ha caducado: solicita un código nuevo.
+acct_auth_timeout	No se pudo contactar con los servicios de inicio de sesión. Comprueba tu conexión y recarga la página.
 acct_confirm_code	Confirmar código
 acct_signed_in	Sesión iniciada
 acct_signed_in_as	Sesión iniciada como
@@ -134,7 +135,7 @@ acct_cloud_username	Usuario en la nube
 acct_plan	Plan contratado
 acct_resend_verify	Reenviar correo de verificación
 acct_sign_out	Cerrar sesión
-acct_cloud_sandbox	Kumkaj Cloud (entorno de pruebas)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Contraseña actual
 acct_email_for_password	Correo para iniciar sesión con contraseña
 acct_new_password	Contraseña nueva
@@ -153,7 +154,7 @@ shop_cart	Carrito
 shop_cart_empty_hint	Tu carrito está vacío. Agrega Steady, Swift o Priority.
 shop_checkout	Pagar
 shop_clear	Vaciar
-shop_checkout_hint	Pagar primero inicia tu sesión en Cuenta y luego empieza el pago (simulación en entorno de pruebas o Paddle cuando las claves están configuradas).
+shop_checkout_hint	Pagar primero inicia tu sesión en Cuenta y luego empieza el pago.
 acct_billing_hint	Planes anuales — la pasarela suma los impuestos al pagar. El uso local sigue gratis para siempre. Personalizado es una cotización (puede quedar por debajo de Steady o por encima de Priority).
 shop_cloud_plans	Planes en la nube
 acct_federated	Inicio de sesión federado
@@ -181,7 +182,6 @@ acct_pw_hint_add	Agrega una contraseña para iniciar sesión también con correo
 acct_pw_change	Cambiar contraseña
 acct_pw_add	Agregar contraseña
 acct_billing_off	La facturación todavía no está habilitada en la API de la nube.
-acct_billing_no_provider	No hay un proveedor de pagos real habilitado en la API de la nube (la simulación es solo local).
 price_quote	Cotización
 price_per_year	₹{amount}/año sin impuestos
 acct_pay_received	Pago recibido — actualizando tu plan…
@@ -229,3 +229,7 @@ plan_swift_blurb	Nube activa · 25 GB · ancho de banda medio
 plan_priority_blurb	Nube activa · 50 GB · el mayor ancho de banda estándar
 plan_custom_title	Personalizado
 plan_custom_blurb	Cuota y ancho de banda acordados. La cotización puede quedar por debajo de Steady o por encima de Priority.
+boot_reload	Recargar
+lang_search_placeholder	Busca entre {n} idiomas…
+lang_search_label	Buscar idiomas
+lang_no_match	Ningún idioma coincide

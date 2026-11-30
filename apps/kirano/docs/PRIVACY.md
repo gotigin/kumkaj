@@ -53,7 +53,7 @@ We do not sell shop data or use it for advertising.
 
 ## This policy and the website
 
-This file (`apps/kirano/docs/PRIVACY.md`) is the **one** privacy policy for
+This is the **one** privacy policy for
 the Kirano app and [kirano.shop](https://kirano.shop), presented as formatted
 text at [kirano.shop/privacy](https://kirano.shop/privacy). Brand-level notes:
 [kumkaj.com/privacy](https://kumkaj.com/privacy).

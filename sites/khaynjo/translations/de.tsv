@@ -175,6 +175,7 @@ acct_mobile	Handynummer
 acct_send_sms	SMS-Code senden
 acct_sms_code	SMS-Code
 acct_sms_expired	Die SMS-Sitzung ist abgelaufen – fordere einen neuen Code an.
+acct_auth_timeout	Die Anmeldedienste konnten nicht erreicht werden. Prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.
 acct_confirm_code	Code bestätigen
 acct_signed_in	Angemeldet
 acct_signed_in_as	Angemeldet als
@@ -184,7 +185,6 @@ acct_cloud_username	Cloud-Benutzername
 acct_plan	Tarif
 acct_resend_verify	Bestätigungs-E-Mail erneut senden
 acct_sign_out	Abmelden
-acct_cloud_sandbox	Kumkaj Cloud (Testumgebung)
 acct_current_password	Aktuelles Passwort
 acct_email_for_password	E-Mail für die Anmeldung mit Passwort
 acct_new_password	Neues Passwort
@@ -203,7 +203,7 @@ shop_cart	Warenkorb
 shop_cart_empty_hint	Ihr Warenkorb ist leer. Fügen Sie Steady, Swift oder Priority hinzu.
 shop_checkout	Zur Kasse
 shop_clear	Leeren
-shop_checkout_hint	„Zur Kasse“ meldet Sie zuerst im Konto an und startet dann die Zahlung (Test-Simulation oder Paddle, wenn Schlüssel gesetzt sind).
+shop_checkout_hint	„Zur Kasse“ meldet Sie zuerst im Konto an und startet dann die Zahlung.
 acct_billing_hint	Jährliche Tarife — die Steuer fügt der Zahlungsdienst an der Kasse hinzu. Die lokale Nutzung bleibt für immer kostenlos. Individuell ist ein Angebot (kann unter Steady oder über Priority liegen).
 shop_cloud_plans	Cloud-Tarife
 acct_federated	Föderierte Anmeldung
@@ -231,7 +231,6 @@ acct_pw_hint_add	Fügen Sie ein Passwort hinzu, damit Sie sich auch per E-Mail a
 acct_pw_change	Passwort ändern
 acct_pw_add	Passwort hinzufügen
 acct_billing_off	Die Abrechnung ist in der Cloud-API noch nicht aktiviert.
-acct_billing_no_provider	In der Cloud-API ist kein echter Zahlungsanbieter aktiviert (die Simulation gibt es nur lokal).
 price_quote	Angebot
 price_per_year	₹{amount}/Jahr zzgl. Steuern
 acct_pay_received	Zahlung erhalten — Ihr Tarif wird aktualisiert…
@@ -279,3 +278,6 @@ plan_swift_blurb	Live-Cloud · 25 GB · mittlere Bandbreite
 plan_priority_blurb	Live-Cloud · 50 GB · höchste Standardbandbreite
 plan_custom_title	Individuell
 plan_custom_blurb	Vereinbartes Kontingent und Bandbreite. Das Angebot kann unter Steady oder über Priority liegen.
+lang_search_placeholder	{n} Sprachen durchsuchen…
+lang_search_label	Sprachen durchsuchen
+lang_no_match	Keine passende Sprache

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Indlevér en pakke eller tag en bestilling
 save_the_bill_or_docket	Gem regningen eller fragtsedlen
 day_book_totals	Dagbogens totaler
 find_an_old_sale	Find et gammelt salg
+working	Virker
 the_internet_is_on_and	Internettet er slået til — og disken bruger det ikke.
 things_that_leave_the_shop	Det, der forlader butikken, som en WhatsApp-kvittering, skal stadig bruge internet for at nå frem.
 n_05_price	05 · PRIS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · HVEM LAVER DET
 made_under_gotigin	Lavet under Gotigin.
 trademark	VAREMÆRKE
 memon_for_find_it_pronounced	Memon for »find det« · udtales go-tee-geen
+gotigin_slogan	Der hvor teknologien møder opdagelsen.
 company	VIRKSOMHED
+director	Direktør
 brand	MÆRKE
 concrete_business_operating_system_apps	Konkrete styresystem-apps til virksomheder
 products	PRODUKTER
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restaurantcloud til khaynjo.com
 shop_kirano_blurb	Dagligvarediskens cloud til kirano.shop
 shop_tabiyat_blurb	Apoteksdiskens cloud til tabiyat.shop
 shop_open_shop	Åbn butikken
+lang_search_placeholder	Søg i {n} sprog…
+lang_search_label	Søg efter sprog
+lang_no_match	Ingen match

@@ -122,6 +122,7 @@ acct_mobile	Αριθμός κινητού
 acct_send_sms	Αποστολή κωδικού SMS
 acct_sms_code	Κωδικός SMS
 acct_sms_expired	Η συνεδρία SMS έληξε — ζητήστε νέο κωδικό.
+acct_auth_timeout	Δεν ήταν δυνατή η επικοινωνία με τις υπηρεσίες σύνδεσης. Ελέγξτε τη σύνδεσή σας στο ίντερνετ και ανανεώστε τη σελίδα.
 acct_confirm_code	Επιβεβαίωση κωδικού
 acct_signed_in	Συνδεθήκατε
 acct_signed_in_as	Σύνδεση ως
@@ -131,7 +132,6 @@ acct_cloud_username	Όνομα χρήστη cloud
 acct_plan	Πακέτο
 acct_resend_verify	Επανάληψη αποστολής e-mail επαλήθευσης
 acct_sign_out	Αποσύνδεση
-acct_cloud_sandbox	Kumkaj Cloud (δοκιμαστικό περιβάλλον)
 acct_current_password	Τρέχων κωδικός
 acct_email_for_password	E-mail για σύνδεση με κωδικό
 acct_new_password	Νέος κωδικός
@@ -150,7 +150,7 @@ shop_cart	Καλάθι
 shop_cart_empty_hint	Το καλάθι σας είναι άδειο. Προσθέστε Steady, Swift ή Priority.
 shop_checkout	Ολοκλήρωση αγοράς
 shop_clear	Εκκαθάριση
-shop_checkout_hint	Η ολοκλήρωση αγοράς σας συνδέει πρώτα στον Λογαριασμό και μετά ξεκινά την πληρωμή (δοκιμαστική προσομοίωση ή Paddle, όταν έχουν οριστεί τα κλειδιά).
+shop_checkout_hint	Η ολοκλήρωση αγοράς σας συνδέει πρώτα στον Λογαριασμό και μετά ξεκινά την πληρωμή.
 acct_billing_hint	Ετήσια πακέτα — οι φόροι προστίθενται από την πύλη πληρωμών κατά την πληρωμή. Η τοπική χρήση μένει δωρεάν για πάντα. Το εξατομικευμένο πακέτο δίνεται με προσφορά (μπορεί να είναι κάτω από το Steady ή πάνω από το Priority).
 shop_cloud_plans	Πακέτα cloud
 acct_federated	Ομοσπονδιακή σύνδεση
@@ -178,7 +178,6 @@ acct_pw_hint_add	Προσθέστε κωδικό για να μπορείτε ν
 acct_pw_change	Αλλαγή κωδικού
 acct_pw_add	Προσθήκη κωδικού
 acct_billing_off	Η χρέωση δεν έχει ενεργοποιηθεί ακόμη στο API του cloud.
-acct_billing_no_provider	Δεν έχει ενεργοποιηθεί πραγματικός πάροχος πληρωμών στο API του cloud (η προσομοίωση είναι μόνο τοπική).
 price_quote	Προσφορά
 price_per_year	₹{amount}/έτος χωρίς φόρους
 acct_pay_received	Η πληρωμή ελήφθη — ανανεώνουμε το πακέτο σας…
@@ -226,3 +225,13 @@ plan_swift_blurb	Ενεργό cloud · 25 GB · μεσαίο εύρος ζώνη
 plan_priority_blurb	Ενεργό cloud · 50 GB · το υψηλότερο τυπικό εύρος ζώνης
 plan_custom_title	Εξατομικευμένο
 plan_custom_blurb	Συμφωνημένο όριο και εύρος ζώνης. Η προσφορά μπορεί να είναι κάτω από το Steady ή πάνω από το Priority.
+boot_loading	Φόρτωση…
+boot_starting	Εκκίνηση…
+boot_reload	Επαναφόρτωση
+boot_slow	Με αργή σύνδεση μπορεί να χρειαστεί λίγο περισσότερος χρόνος.
+boot_load_failed	Δεν ήταν δυνατή η φόρτωση της σελίδας. Ελέγξτε τη σύνδεση.
+boot_start_failed	Δεν ήταν δυνατή η εκκίνηση της σελίδας.
+boot_no_webgl	Αυτή η σελίδα χρειάζεται WebGL, το οποίο είναι απενεργοποιημένο σε αυτό το πρόγραμμα περιήγησης.
+lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
+lang_search_label	Αναζήτηση γλωσσών
+lang_no_match	Καμία γλώσσα δεν ταιριάζει

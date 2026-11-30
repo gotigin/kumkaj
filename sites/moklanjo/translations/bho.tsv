@@ -149,6 +149,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजीं
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खतम हो गइल — नया कोड मांगीं।
+acct_auth_timeout	साइन-इन सेवा से संपर्क ना हो पावल। आपन इंटरनेट संपर्क जांचीं आ पन्ना ताजा करीं।
 acct_confirm_code	कोड पक्का करीं
 acct_signed_in	साइन इन हो गइल
 acct_signed_in_as	एह रूप में साइन इन
@@ -158,7 +159,7 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुष्टि ईमेल फेर से भेजीं
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	अबहीं के पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन खातिर ईमेल
 acct_new_password	नया पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	राउर कार्ट खाली बा। Steady, Swift भा Priority जोड़ीं।
 shop_checkout	चेकआउट
 shop_clear	मिटाईं
-shop_checkout_hint	चेकआउट रउआ के खाता में साइन इन करावेला, फेर भुगतान सुरू करेला (सैंडबॉक्स मॉक, भा कुंजी सेट रहला पर Paddle)।
+shop_checkout_hint	चेकआउट रउआ के खाता में साइन इन करावेला, फेर भुगतान सुरू करेला।
 acct_billing_hint	सालाना प्लान — चेकआउट पर गेटवे टैक्स जोड़ेला। लोकल इस्तेमाल हमेशा मुफ्त रहेला। कस्टम एगो कोटेशन ह (Steady से कम भा Priority से बेसी हो सकेला)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	एगो पासवर्ड जोड़ीं ताकि
 acct_pw_change	पासवर्ड बदलीं
 acct_pw_add	पासवर्ड जोड़ीं
 acct_billing_off	क्लाउड API पर बिलिंग अबहीं चालू नइखे।
-acct_billing_no_provider	क्लाउड API पर कवनो असली बिलिंग प्रोवाइडर चालू नइखे (मॉक खाली लोकल बा)।
 price_quote	कोटेशन
 price_per_year	₹{amount}/साल, टैक्स छोड़ के
 acct_pay_received	भुगतान मिल गइल — राउर प्लान ताजा होत बा…
@@ -253,3 +253,19 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · बीच के �
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सबसे ऊँच मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा आ बैंडविड्थ। कोटेशन Steady से कम भा Priority से बेसी हो सकेला।
+boot_aria	Moklanjo लोड होत बा
+boot_line_desk	बुक करीं। लेबल लगाईं। सौंपीं। ट्रैक करीं। हिसाब करीं।
+boot_line_offline	एगो कूरियर डेस्क, इंटरनेट रहे भा ना रहे
+boot_line_books	पार्टी, बही, COD, लेबल आ ट्रैकिंग
+boot_loading	लोड होत बा…
+boot_loading_percent	लोड होत बा {percent}%
+boot_starting	सुरू होत बा…
+boot_slow	धीमा संपर्क पर तनी अउरी समय लाग सकेला।
+boot_failed_network	ई पन्ना लोड ना हो पावल। संपर्क जांचीं।
+boot_failed_status	ई पन्ना लोड ना हो पावल ({status})।
+boot_failed_start	ई पन्ना सुरू ना हो पावल।
+boot_no_webgl	एह पन्ना के WebGL चाहीं, जवन एह ब्राउजर में बंद बा।
+boot_reload	फेर से लोड करीं
+lang_search_placeholder	{n} भाषा में खोजीं…
+lang_search_label	भाषा खोजीं
+lang_no_match	कुछ ना मिलल

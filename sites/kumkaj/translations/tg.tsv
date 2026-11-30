@@ -62,6 +62,7 @@ book_a_parcel_or_take	Бастча қабул кунед ё фармоиш ги�
 save_the_bill_or_docket	Ҳисоб ё борномаро нигоҳ доред
 day_book_totals	Ҷамъбасти дафтари рӯз
 find_an_old_sale	Фурӯши кӯҳнаро ёбед
+working	Кор мекунад
 the_internet_is_on_and	Интернет фаъол аст — аммо касса онро истифода намебарад.
 things_that_leave_the_shop	Чизҳое, ки аз мағоза берун мераванд, масалан квитансияи WhatsApp, барои расидан ҳанӯз интернет лозим доранд.
 n_05_price	05 · НАРХ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · КӢ МЕСОЗАД
 made_under_gotigin	Дар зери Gotigin сохта шудааст.
 trademark	ТАМҒАИ МОЛӢ
 memon_for_find_it_pronounced	Ба забони Memon «онро ёб» · талаффуз go-tee-geen
+gotigin_slogan	Ҷое, ки технология бо кашфиёт вомехӯрад.
 company	ШИРКАТ
+director	Директор
 brand	БРЕНД
 concrete_business_operating_system_apps	Барномаҳои мушаххаси системаи амалиётии тиҷорат
 products	МАҲСУЛОТ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Абри тарабхона барои khaynjo.com
 shop_kirano_blurb	Абри кассаи хӯрокворӣ барои kirano.shop
 shop_tabiyat_blurb	Абри кассаи дорухона барои tabiyat.shop
 shop_open_shop	Кушодани мағоза
+lang_search_placeholder	Ҷустуҷӯ дар {n} забон…
+lang_search_label	Ҷустуҷӯи забонҳо
+lang_no_match	Натиҷаи мувофиқ нест

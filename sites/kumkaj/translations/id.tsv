@@ -62,6 +62,7 @@ book_a_parcel_or_take	Daftarkan paket atau terima pesanan
 save_the_bill_or_docket	Simpan tagihan atau resi
 day_book_totals	Total buku harian
 find_an_old_sale	Cari penjualan lama
+working	Berfungsi
 the_internet_is_on_and	Internet menyala — dan konter tidak memakainya.
 things_that_leave_the_shop	Hal yang keluar dari toko, seperti struk WhatsApp, tetap butuh internet untuk sampai.
 n_05_price	05 · HARGA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · SIAPA PEMBUATNYA
 made_under_gotigin	Dibuat di bawah Gotigin.
 trademark	MEREK DAGANG
 memon_for_find_it_pronounced	Bahasa Memon untuk “temukan” · dibaca go-tee-geen
+gotigin_slogan	Tempat teknologi bertemu penemuan.
 company	PERUSAHAAN
+director	Direktur
 brand	MEREK
 concrete_business_operating_system_apps	Aplikasi sistem operasi bisnis yang nyata
 products	PRODUK
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud restoran untuk khaynjo.com
 shop_kirano_blurb	Cloud konter kelontong untuk kirano.shop
 shop_tabiyat_blurb	Cloud konter apotek untuk tabiyat.shop
 shop_open_shop	Buka toko
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tidak ada yang cocok

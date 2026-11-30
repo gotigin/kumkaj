@@ -810,19 +810,25 @@ pub fn fit_markdown(cx: &mut Cx, w: &WidgetRef, avail: f64, fit: Fit, sizes: &mu
     let saved = md.draw_text.text_style.clone();
     md.draw_text.text_style = md.text_style_normal.clone();
     md.draw_text.text_style.font_size = base;
-    let need = match fit {
-        Fit::Line => text_width(cx, &md.draw_text, &text),
+    // What has to fit: the whole text, or its widest word.
+    let (need, probe) = match fit {
+        Fit::Line => (text_width(cx, &md.draw_text, &text), text.as_str()),
         Fit::Words => text
             .split(|c: char| c.is_whitespace() || c == '\u{200B}')
             .filter(|word| !word.is_empty())
-            .map(|word| text_width(cx, &md.draw_text, word))
-            .fold(0.0, f64::max),
-        Fit::Restore => 0.0,
+            .map(|word| (text_width(cx, &md.draw_text, word), word))
+            .fold((0.0, ""), |widest, word| if word.0 > widest.0 { word } else { widest }),
+        Fit::Restore => (0.0, ""),
     };
+    let mut size = fit_size(base, need, avail);
+    if !probe.is_empty() {
+        size = keep_whole(cx, &mut md.draw_text, probe, avail, size, base * FIT_MIN_SCALE);
+    }
     md.draw_text.text_style = saved;
-    let size = fit_size(base, need, avail);
     sizes.insert(uid, (base, size));
-    if (size - current).abs() < 0.01 {
+    // Exact: the size is worked out the same way every frame, and a
+    // `keep_whole` step is far below any tolerance.
+    if size == current {
         return false;
     }
     md.font_size = size;
@@ -832,6 +838,39 @@ pub fn fit_markdown(cx: &mut Cx, w: &WidgetRef, avail: f64, fit: Fit, sizes: &mu
     md.text_style_italic.font_size = size;
     md.text_style_bold_italic.font_size = size;
     true
+}
+
+/// `size`, or the largest size below it (down to `floor`) at which the text
+/// layouter keeps `probe` whole in a row `avail` px wide.
+///
+/// `fit_size` makes the widest word exactly `avail` wide, and there the
+/// layouter's own comparison decides: it adds up the word's advances in
+/// another order than `text_width` (the shaped run's width in ems times the
+/// size, against the sum of each glyph's width in px), and when its sum came
+/// out a hair over the row (354.00003 px against 354) it broke the word before
+/// its last letter (Kazakh 'құрылғыларыңызд' / 'а') or before its comma (a
+/// Tamil row starting ', அனுப்புங்கள்,'). So ask the layouter, the way the
+/// page draws (wrapping at `avail`), and step the size down by the smallest
+/// steps that settle the tie.
+fn keep_whole(cx: &mut Cx, draw_text: &mut DrawText, probe: &str, avail: f64, size: f32, floor: f32) -> f32 {
+    // One row per line of the probe: only a wrap inside a line is a break.
+    let lines = probe.split('\n').count();
+    let mut size = size;
+    let mut step = 1u32;
+    loop {
+        draw_text.text_style.font_size = size;
+        let rows = draw_text
+            .layout(cx, 0.0, 0.0, Some(avail as f32), true, Align::default(), probe)
+            .rows
+            .len();
+        if rows <= lines || size <= floor {
+            return size;
+        }
+        // The next f32 sizes down (1, 2, 4 … steps): a rounding tie clears
+        // after a few; a probe wider than the row ends at the floor.
+        size = f32::from_bits(size.to_bits().saturating_sub(step)).max(floor);
+        step = step.saturating_mul(2);
+    }
 }
 
 /// Fit a Button so its whole width fits `avail` px; its padding is what it
@@ -1326,8 +1365,13 @@ pub mod checks {
             let text = std::fs::read_to_string(dir.join(file))
                 .unwrap_or_else(|e| panic!("{file}: {e}"));
             let mut rest = text.as_str();
-            while let Some(at) = rest.find("T(\"") {
-                rest = &rest[at + 3..];
+            // `T("key", "English")`, also written over several lines
+            // (`T(\n  "key",\n  "English"\n)`): a key the scan skipped
+            // shipped untranslated in every pack.
+            while let Some(at) = rest.find("T(") {
+                rest = &rest[at + 2..];
+                let Some(after_paren) = rest.trim_start().strip_prefix('"') else { continue };
+                rest = after_paren;
                 let Some((key, after)) = rest.split_once('"') else { break };
                 let after = after.trim_start();
                 let Some(after) = after.strip_prefix(',') else { continue };

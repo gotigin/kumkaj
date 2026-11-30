@@ -125,6 +125,7 @@ acct_mobile	Numero ng mobile
 acct_send_sms	Ipadala ang SMS code
 acct_sms_code	Code sa SMS
 acct_sms_expired	Nag-expire na ang SMS session — humingi ng bagong code.
+acct_auth_timeout	Hindi makakonekta sa mga serbisyo ng pag-sign in. Tingnan ang koneksyon mo sa internet at i-refresh ang pahina.
 acct_confirm_code	Kumpirmahin ang code
 acct_signed_in	Naka-sign in
 acct_signed_in_as	Naka-sign in bilang
@@ -134,7 +135,7 @@ acct_cloud_username	Username sa cloud
 acct_plan	Plano
 acct_resend_verify	Ipadala muli ang e-mail ng beripikasyon
 acct_sign_out	Mag-sign out
-acct_cloud_sandbox	Kumkaj Cloud (pansubok)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Kasalukuyang kontrasenyas
 acct_email_for_password	E-mail para sa pag-sign in gamit ang kontrasenyas
 acct_new_password	Bagong kontrasenyas
@@ -153,7 +154,7 @@ shop_cart	Kariton
 shop_cart_empty_hint	Walang laman ang kariton mo. Magdagdag ng Steady, Swift o Priority.
 shop_checkout	Magbayad
 shop_clear	Burahin
-shop_checkout_hint	Ipapasok ka muna ng pagbabayad sa Akawnt, saka sisimulan ang bayad (sandbox na kunwari, o Paddle kapag naitakda na ang mga susi).
+shop_checkout_hint	Ipapasok ka muna ng pagbabayad sa Akawnt, saka sisimulan ang bayad.
 acct_billing_hint	Mga taunang plano — idinadagdag ng gateway ang buwis sa pagbabayad. Libre habambuhay ang lokal na paggamit. Ang Pasadya ay isang kuwotasyon (maaaring mas mababa sa Steady o mas mataas sa Priority).
 shop_cloud_plans	Mga plano sa cloud
 acct_federated	Pinagsanib na pag-sign in
@@ -181,7 +182,6 @@ acct_pw_hint_add	Magdagdag ng kontrasenyas para makapag-sign in ka rin gamit ang
 acct_pw_change	Palitan ang kontrasenyas
 acct_pw_add	Magdagdag ng kontrasenyas
 acct_billing_off	Hindi pa naka-enable ang paniningil sa cloud API.
-acct_billing_no_provider	Walang totoong provider ng paniningil na naka-enable sa cloud API (lokal lang ang kunwari).
 price_quote	Kuwotasyon
 price_per_year	₹{amount}/taon, hindi kasama ang buwis
 acct_pay_received	Natanggap ang bayad — nire-refresh ang plano mo…
@@ -229,3 +229,7 @@ plan_swift_blurb	Live na cloud · 25 GB · katamtamang bandwidth
 plan_priority_blurb	Live na cloud · 50 GB · pinakamataas na karaniwang bandwidth
 plan_custom_title	Pasadya
 plan_custom_blurb	Napagkasunduang quota at bandwidth. Maaaring mas mababa sa Steady o mas mataas sa Priority ang kuwotasyon.
+boot_reload	I-reload
+lang_search_placeholder	Maghanap sa {n} wika…
+lang_search_label	Maghanap ng wika
+lang_no_match	Walang tumutugma

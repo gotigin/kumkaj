@@ -122,6 +122,7 @@ acct_mobile	မိုဘိုင်းဖုန်း​နံပါတ်
 acct_send_sms	SMS ကုဒ် ပို့​ပါ
 acct_sms_code	SMS ကုဒ်
 acct_sms_expired	SMS စက်​ရှင် သက်တမ်း​ကုန်​သွား​ပါ​ပြီ — ကုဒ်​အသစ် တောင်း​ပါ။
+acct_auth_timeout	ဝင်​ရောက်​ရန် ဝန်ဆောင်မှု​များ​ကို ဆက်​သွယ်၍ မ​ရ​ပါ။ သင့်​အင်​တာ​နက် ချိတ်ဆက်​မှု​ကို စစ်ဆေး​ပြီး စာမျက်နှာ​ကို ပြန်​တင်​ပါ။
 acct_confirm_code	ကုဒ်​ကို အတည်ပြု​ပါ
 acct_signed_in	ဝင်​ရောက်​ပြီး
 acct_signed_in_as	ဝင်​ရောက်​ထား​သည့် အ​ကော​င့်
@@ -131,7 +132,6 @@ acct_cloud_username	Cloud အသုံးပြု​သူ​အမည်
 acct_plan	အစီအစဉ်
 acct_resend_verify	အတည်ပြု အီး​မေး​လ် ပြန်​ပို့​ပါ
 acct_sign_out	ထွက်​ရန်
-acct_cloud_sandbox	Kumkaj Cloud (စမ်းသပ်​ပတ်ဝန်းကျင်)
 acct_current_password	လက်ရှိ စကားဝှက်
 acct_email_for_password	စကားဝှက်​ဖြင့် ဝင်​ရောက်​ရန် အီး​မေး​လ်
 acct_new_password	စကားဝှက်​အသစ်
@@ -150,7 +150,7 @@ shop_cart	ဈေး​ခြင်း
 shop_cart_empty_hint	သင့်​ဈေး​ခြင်း ဗလာ​ဖြစ်​နေသည်။ Steady၊ Swift သို့မဟုတ် Priority ထည့်​ပါ။
 shop_checkout	ငွေချေ​ရန်
 shop_clear	ရှင်း​ရန်
-shop_checkout_hint	ငွေချေ​ခြင်း​သည် သင့်​ကို အ​ကော​င့်​တွင် ဝင်​ရောက်​စေ​ပြီး​နောက် ငွေ​ပေးချေ​မှု စတင်သည် (စမ်းသပ် အတုအယောင်၊ သို့မဟုတ် ကီး​များ သတ်မှတ်​ထား​လျှင် Paddle)။
+shop_checkout_hint	ငွေချေ​ခြင်း​သည် သင့်​ကို အ​ကော​င့်​တွင် ဝင်​ရောက်​စေ​ပြီး​နောက် ငွေ​ပေးချေ​မှု စတင်သည်။
 acct_billing_hint	နှစ်စဉ် အစီအစဉ်​များ — ငွေချေ​ချိန်​တွင် ငွေ​ပေးချေ​မှု​ဂိတ်​က အခွန်​ထည့်သည်။ စက်​ပေါ်​တွင် သုံး​ခြင်း​သည် အမြဲတမ်း အခမဲ့ ဖြစ်သည်။ စိတ်ကြိုက် အစီအစဉ်​သည် ဈေးနှုန်း​အဆိုပြု​ချက် ဖြစ်သည် (Steady ထက် နည်း​နိုင်​သလို Priority ထက်​လည်း များ​နိုင်သည်)။
 shop_cloud_plans	Cloud အစီအစဉ်​များ
 acct_federated	ပူးပေါင်း ဝင်​ရောက်​မှု
@@ -178,7 +178,6 @@ acct_pw_hint_add	အီး​မေး​လ်​ဖြင့်​လည်း
 acct_pw_change	စကားဝှက် ပြောင်း​ရန်
 acct_pw_add	စကားဝှက် ထည့်​ရန်
 acct_billing_off	Cloud API တွင် ငွေ​တောင်းခံ​မှု​ကို မ​ဖွင့်​ရ​သေးပါ။
-acct_billing_no_provider	Cloud API တွင် တ​က​ယ့် ငွေ​တောင်းခံ​ဝန်ဆောင်မှု​ပေး​သူ မ​ဖွင့်​ထား​ပါ (အတုအယောင်​ကို စက်​ပေါ်​တွင်​သာ)။
 price_quote	ဈေးနှုန်း​အဆို
 price_per_year	₹{amount}/နှစ်၊ အခွန်​မ​ပါ
 acct_pay_received	ငွေ​လက်ခံ​ရရှိ​ပြီ — သင့်​အစီအစဉ်​ကို အပ်​ဒိတ်​လုပ်​နေသည်…
@@ -226,3 +225,13 @@ plan_swift_blurb	တိုက်ရိုက် Cloud · 25 GB · bandwidth အ�
 plan_priority_blurb	တိုက်ရိုက် Cloud · 50 GB · အမြင့်​ဆုံး စံ bandwidth
 plan_custom_title	စိတ်ကြိုက်
 plan_custom_blurb	သဘောတူ​ထား​သော ပမာဏ​နှင့် bandwidth။ ဈေးနှုန်း​အဆို​သည် Steady ထက် နည်း​နိုင်​သလို Priority ထက်​လည်း များ​နိုင်သည်။
+boot_loading	တင်​နေသည်…
+boot_starting	စတင်​နေသည်…
+boot_reload	ပြန်​တင်​ရန်
+boot_slow	ချိတ်ဆက်​မှု နှေး​ပါ​က အချိန် အနည်းငယ် ပို​ကြာ​နိုင်သည်။
+boot_load_failed	ဤ​စာမျက်နှာ​ကို တင်၍ မ​ရ​ပါ။ ချိတ်ဆက်​မှု​ကို စစ်ဆေး​ပါ။
+boot_start_failed	ဤ​စာမျက်နှာ​ကို စတင်၍ မ​ရ​ပါ။
+boot_no_webgl	ဤ​စာမျက်နှာ​သည် WebGL လိုအပ်​သော်လည်း ဤ​ဘ​ရောင်​ဇာ​တွင် ပိတ်​ထားသည်။
+lang_search_placeholder	ဘာသာစကား {n} မျိုး​ထဲ​မှ ရှာ​ပါ…
+lang_search_label	ဘာသာစကား ရှာ​ပါ
+lang_no_match	ကိုက်​ညီ​သော ဘာသာစကား မ​ရှိ​ပါ

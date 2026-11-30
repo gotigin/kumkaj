@@ -79,7 +79,7 @@ We do not sell office data or use it for advertising.
 
 ## This policy and the website
 
-This file (`apps/moklanjo/docs/PRIVACY.md`) is the **one** privacy policy for
+This is the **one** privacy policy for
 the Moklanjo app and [moklanjo.com](https://moklanjo.com), presented as
 formatted text at [moklanjo.com/privacy](https://moklanjo.com/privacy).
 Brand-level notes: [kumkaj.com/privacy](https://kumkaj.com/privacy).

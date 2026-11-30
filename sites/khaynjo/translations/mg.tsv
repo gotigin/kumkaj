@@ -175,6 +175,7 @@ acct_mobile	Laharan’ny finday
 acct_send_sms	Alefaso ny kaody SMS
 acct_sms_code	Kaody SMS
 acct_sms_expired	Tapitra ny session SMS — angataho kaody vaovao.
+acct_auth_timeout	Tsy tratra ny serivisy fidirana. Hamarino ny fifandraisanao amin’ny internet ary avaozy ny pejy.
 acct_confirm_code	Hamafiso ny kaody
 acct_signed_in	Tafiditra
 acct_signed_in_as	Tafiditra amin’ny anarana
@@ -184,7 +185,6 @@ acct_cloud_username	Anaran’ny mpampiasa rahona
 acct_plan	Tolotra
 acct_resend_verify	Avereno alefa ny mailaka fanamarinana
 acct_sign_out	Hivoaka
-acct_cloud_sandbox	Kumkaj Cloud (tontolo fitsapana)
 acct_current_password	Tenimiafina ankehitriny
 acct_email_for_password	Mailaka ho an’ny fidirana amin’ny tenimiafina
 acct_new_password	Tenimiafina vaovao
@@ -203,7 +203,7 @@ shop_cart	Harona
 shop_cart_empty_hint	Foana ny haronao. Ampio Steady, Swift na Priority.
 shop_checkout	Handoa
 shop_clear	Fafao
-shop_checkout_hint	Ampidirina ao amin’ny Kaonty aloha ianao rehefa mandoa, avy eo manomboka ny fandoavana (fakana tahaka ao amin’ny tontolo fitsapana na Paddle rehefa voapetraka ny lakile).
+shop_checkout_hint	Ampidirina ao amin’ny Kaonty aloha ianao rehefa mandoa, avy eo manomboka ny fandoavana.
 acct_billing_hint	Tolotra isan-taona — ampian’ny vavahady fandoavana ny hetra rehefa mandoa. Mijanona ho maimaim-poana mandrakizay ny fampiasana eo an-toerana. Araka ny tolo-bidy ny tolotra manokana (mety ho ambanin’ny Steady na ambonin’ny Priority).
 shop_cloud_plans	Tolotra rahona
 acct_federated	Fidirana mitambatra
@@ -231,7 +231,6 @@ acct_pw_hint_add	Ampio tenimiafina mba hahafahanao miditra amin’ny mailaka koa
 acct_pw_change	Ovay ny tenimiafina
 acct_pw_add	Ampio tenimiafina
 acct_billing_off	Mbola tsy alefa ao amin’ny API rahona ny faktiora.
-acct_billing_no_provider	Tsy misy mpamatsy fandoavana tena izy alefa ao amin’ny API rahona (eo an-toerana ihany ny fakana tahaka).
 price_quote	Tolo-bidy
 price_per_year	₹{amount}/taona tsy misy hetra
 acct_pay_received	Voaray ny fandoavana — havaozina ny tolotrao…
@@ -279,3 +278,6 @@ plan_swift_blurb	Rahona mivantana · 25 GB · fantsona antonony
 plan_priority_blurb	Rahona mivantana · 50 GB · fantsona mahazatra lehibe indrindra
 plan_custom_title	Manokana
 plan_custom_blurb	Fetra sy fantsona nifanarahana. Mety ho ambanin’ny Steady na ambonin’ny Priority ny tolo-bidy.
+lang_search_placeholder	Karohy amin’ny fiteny {n}…
+lang_search_label	Karohy fiteny
+lang_no_match	Tsy misy mifanaraka

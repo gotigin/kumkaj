@@ -62,6 +62,7 @@ book_a_parcel_or_take	ਪਾਰਸਲ ਬੁੱਕ ਕਰੋ ਜਾਂ ਆਰਡ
 save_the_bill_or_docket	ਬਿੱਲ ਜਾਂ ਡਾਕੇਟ ਸੇਵ ਕਰੋ
 day_book_totals	ਰੋਜ਼ ਬਹੀ ਦਾ ਜੋੜ
 find_an_old_sale	ਪੁਰਾਣੀ ਵਿਕਰੀ ਲੱਭੋ
+working	ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ
 the_internet_is_on_and	ਇੰਟਰਨੈੱਟ ਚਾਲੂ ਹੈ — ਅਤੇ ਕਾਊਂਟਰ ਉਸ ਨੂੰ ਵਰਤ ਨਹੀਂ ਰਿਹਾ।
 things_that_leave_the_shop	ਜੋ ਚੀਜ਼ਾਂ ਦੁਕਾਨ ਤੋਂ ਬਾਹਰ ਜਾਂਦੀਆਂ ਹਨ, ਜਿਵੇਂ WhatsApp ਰਸੀਦ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਹੁੰਚਣ ਲਈ ਅਜੇ ਵੀ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ।
 n_05_price	05 · ਕੀਮਤ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ਇਸ ਨੂੰ ਕੌਣ ਬਣਾਉਂਦਾ ਹੈ
 made_under_gotigin	Gotigin ਅਧੀਨ ਬਣਿਆ।
 trademark	ਟ੍ਰੇਡਮਾਰਕ
 memon_for_find_it_pronounced	ਮੇਮਨ ਬੋਲੀ ਵਿੱਚ “ਲੱਭੋ” · ਉਚਾਰਨ ਗੋ-ਟੀ-ਗੀਨ
+gotigin_slogan	ਜਿੱਥੇ ਤਕਨਾਲੋਜੀ ਖੋਜ ਨੂੰ ਮਿਲਦੀ ਹੈ।
 company	ਕੰਪਨੀ
+director	ਨਿਰਦੇਸ਼ਕ
 brand	ਬ੍ਰਾਂਡ
 concrete_business_operating_system_apps	ਠੋਸ ਕਾਰੋਬਾਰੀ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ ਐਪਾਂ
 products	ਉਤਪਾਦ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ਲਈ ਰੈਸਟੋਰੈਂਟ ਕਲਾਊ�
 shop_kirano_blurb	kirano.shop ਲਈ ਕਰਿਆਨਾ ਕਾਊਂਟਰ ਕਲਾਊਡ
 shop_tabiyat_blurb	tabiyat.shop ਲਈ ਫ਼ਾਰਮੇਸੀ ਕਾਊਂਟਰ ਕਲਾਊਡ
 shop_open_shop	ਸ਼ਾਪ ਖੋਲ੍ਹੋ
+lang_search_placeholder	{n} ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜੋ…
+lang_search_label	ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ
+lang_no_match	ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ

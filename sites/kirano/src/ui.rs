@@ -586,22 +586,33 @@ script_mod! {
             draw_text +: {color: Hint text_style: theme.font_regular{font_family: TextFont font_size: 12.}}
         }
     }
+    // The bullet dot is its own view beside the words (12 + 8 px, where the
+    // words used to start at 20 px), so main.rs `mirror_page` moves it to
+    // the right with them for a right-to-left language.
     let Point = View{
         width: Fill height: Fit
-        flow: Down
-        spacing: 3
-        padding: Inset{left: 20. right: 0. top: 0. bottom: 2.}
-        show_bg: true
-        draw_bg +: {
-            pixel: fn() {
-                let p = self.pos * self.rect_size
-                let d = length(p - vec2(6.0, 11.0))
-                let a = 1.0 - smoothstep(4.0, 5.2, d)
-                return vec4(vec3(0.655, 0.647, 0.212) * a, a)
+        flow: Right
+        spacing: 8
+        padding: Inset{left: 0. right: 0. top: 0. bottom: 2.}
+        dot := View{
+            width: 12 height: 22
+            show_bg: true
+            draw_bg +: {
+                pixel: fn() {
+                    let p = self.pos * self.rect_size
+                    let d = length(p - vec2(6.0, 11.0))
+                    let a = 1.0 - smoothstep(4.0, 5.2, d)
+                    return vec4(vec3(0.655, 0.647, 0.212) * a, a)
+                }
             }
         }
-        head := Strong{body: "Point"}
-        line := Body{body: "Detail"}
+        words := View{
+            width: Fill height: Fit
+            flow: Down
+            spacing: 3
+            head := Strong{body: "Point"}
+            line := Body{body: "Detail"}
+        }
     }
 
     let BillLine = View{
@@ -854,9 +865,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Search by name or short code" line.body: "Type atta, AT5 or an alias — the line lands on the bill."}
-                                    Point{head.body: "kg, g, pc, L, ml" line.body: "Quantity in the unit the packet uses; price follows."}
-                                    Point{head.body: "Cash, UPI or split" line.body: "Settle on the counter; the day book records the tender."}
+                                    Point{words.head.body: "Search by name or short code" words.line.body: "Type atta, AT5 or an alias — the line lands on the bill."}
+                                    Point{words.head.body: "kg, g, pc, L, ml" words.line.body: "Quantity in the unit the packet uses; price follows."}
+                                    Point{words.head.body: "Cash, UPI or split" words.line.body: "Settle on the counter; the day book records the tender."}
                                 }
                             }
                         }
@@ -888,9 +899,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Due on the bill" line.body: "What's left goes on the customer's khata — no separate ledger app."}
-                                    Point{head.body: "One party, two roles" line.body: "Customer AR and supplier AP share the same party book."}
-                                    Point{head.body: "Who, when, how much" line.body: "Every credit and settlement stays in the day book."}
+                                    Point{words.head.body: "Due on the bill" words.line.body: "What's left goes on the customer's khata — no separate ledger app."}
+                                    Point{words.head.body: "One party, two roles" words.line.body: "Customer AR and supplier AP share the same party book."}
+                                    Point{words.head.body: "Who, when, how much" words.line.body: "Every credit and settlement stays in the day book."}
                                 }
                             }
                         }
@@ -923,9 +934,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Buy creates stock" line.body: "Receive the goods; the catalogue quantity rises."}
-                                    Point{head.body: "Who we owe" line.body: "Supplier balance sits on the same party as customer khata."}
-                                    Point{head.body: "Low stock at a glance" line.body: "Inventory shows what is running out before the next rush."}
+                                    Point{words.head.body: "Buy creates stock" words.line.body: "Receive the goods; the catalogue quantity rises."}
+                                    Point{words.head.body: "Who we owe" words.line.body: "Supplier balance sits on the same party as customer khata."}
+                                    Point{words.head.body: "Low stock at a glance" words.line.body: "Inventory shows what is running out before the next rush."}
                                 }
                             }
                         }
@@ -960,9 +971,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 14
-                                    Point{head.body: "Tenders stay separate" line.body: "Cash and UPI never mix into one mystery total."}
-                                    Point{head.body: "Shift close" line.body: "Close the shift, print the slip, start the next one clean."}
-                                    day_extra := Point{head.body: "GST-facing bills" line.body: "Tax invoice or cash memo — the day report carries both."}
+                                    Point{words.head.body: "Tenders stay separate" words.line.body: "Cash and UPI never mix into one mystery total."}
+                                    Point{words.head.body: "Shift close" words.line.body: "Close the shift, print the slip, start the next one clean."}
+                                    day_extra := Point{words.head.body: "GST-facing bills" words.line.body: "Tax invoice or cash memo — the day report carries both."}
                                     day_note := Small{body: "Books · Sell · Buy · Items — four screens, and no restaurant floor."}
                                 }
                             }
@@ -1011,8 +1022,8 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 14
-                                    Point{head.body: "Books live on the shop devices" line.body: "When the internet drops mid-rush, nothing at the counter waits for it."}
-                                    lan_extra := Point{visible: false head.body: "One Server, LAN Clients" line.body: "Extra tills share the same books over the shop network."}
+                                    Point{words.head.body: "Books live on the shop devices" words.line.body: "When the internet drops mid-rush, nothing at the counter waits for it."}
+                                    lan_extra := Point{visible: false words.head.body: "One Server, LAN Clients" words.line.body: "Extra tills share the same books over the shop network."}
                                 }
                             }
                         }
@@ -1025,9 +1036,9 @@ script_mod! {
                                 width: Fill height: Fit
                                 flow: Right
                                 spacing: 20
-                                Point{head.body: "No per-bill charge" line.body: "No fee per sale, item, till or staff PIN on the local install."}
-                                Point{head.body: "Android, Windows, Linux" line.body: "The same Kirano on the phone behind the counter and the desktop till."}
-                                Point{head.body: "Optional Kumkaj Cloud" line.body: "Yearly Steady ₹6k · Swift ₹14k · Priority ₹28k ex-tax (or Custom quote). Shop at /shop."}
+                                Point{words.head.body: "No per-bill charge" words.line.body: "No fee per sale, item, till or staff PIN on the local install."}
+                                Point{words.head.body: "Android, Windows, Linux" words.line.body: "The same Kirano on the phone behind the counter and the desktop till."}
+                                Point{words.head.body: "Optional Kumkaj Cloud" words.line.body: "Yearly Steady ₹6k · Swift ₹14k · Priority ₹28k ex-tax (or Custom quote). Shop at /shop."}
                             }
                         }
 
@@ -1060,16 +1071,16 @@ script_mod! {
                                     to_privacy := GhostBtn{text: "Privacy"}
                                     to_terms := GhostBtn{text: "Terms"}
                                     to_cancellation := GhostBtn{text: "Cancellation"}
-to_shop := GhostBtn{text: "Cloud shop"}
-to_account := GhostBtn{text: "Account"}
+                                    to_shop := GhostBtn{text: "Cloud shop"}
+                                    to_account := GhostBtn{text: "Account"}
                                 }
                             }
                             View{
                                 width: Fill height: Fit
                                 flow: Down
                                 spacing: 2
-                                Small{body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
-                                Small{body: "support@gotigin.com"}
+                                foot_company := Small{body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
+                                foot_mail := Small{body: "support@gotigin.com"}
                                 View{
                                     width: Fit height: Fit
                                     flow: Right

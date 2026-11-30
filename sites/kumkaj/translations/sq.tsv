@@ -62,6 +62,7 @@ book_a_parcel_or_take	Regjistro një pako ose merr një porosi
 save_the_bill_or_docket	Ruaj faturën ose fletë-dërgesën
 day_book_totals	Totalet e librit të ditës
 find_an_old_sale	Gjej një shitje të vjetër
+working	Funksionon
 the_internet_is_on_and	Interneti është aktiv — dhe banaku nuk e përdor.
 things_that_leave_the_shop	Gjërat që largohen nga dyqani, si një kupon në WhatsApp, kanë ende nevojë për internet që të mbërrijnë.
 n_05_price	05 · ÇMIMI
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KUSH E BËN
 made_under_gotigin	Bërë nën Gotigin.
 trademark	MARKË TREGTARE
 memon_for_find_it_pronounced	Në memon do të thotë „gjeje“ · shqiptohet go-tee-geen
+gotigin_slogan	Ku teknologjia takon zbulimin.
 company	KOMPANIA
+director	Drejtor
 brand	MARKA
 concrete_business_operating_system_apps	Aplikacione konkrete të sistemeve operative për biznesin
 products	PRODUKTET
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud i restorantit për khaynjo.com
 shop_kirano_blurb	Cloud i arkës ushqimore për kirano.shop
 shop_tabiyat_blurb	Cloud i banakut të farmacisë për tabiyat.shop
 shop_open_shop	Hap dyqanin
+lang_search_placeholder	Kërko në {n} gjuhë…
+lang_search_label	Kërkimi i gjuhëve
+lang_no_match	Asnjë gjuhë nuk përputhet

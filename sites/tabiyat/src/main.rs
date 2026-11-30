@@ -19,6 +19,7 @@
 pub use makepad_widgets;
 
 use makepad_widgets::*;
+use std::collections::{HashMap, HashSet};
 
 mod counter;
 use counter::BillStep;
@@ -53,7 +54,7 @@ const WHATSAPP_MESSAGE: &str = "Tabiyat demo — pharmacy, city";
 
 /// Same-host legal pages (deploy-firebase.sh stages them next to the wasm).
 const PRIVACY_PATH: &str = "/privacy";
-const TERMS_PATH: &str = "/terms/";
+const TERMS_PATH: &str = "/terms";
 const CANCELLATION_PATH: &str = "/cancellation";
 const SHOP_PATH: &str = "/shop";
 const ACCOUNT_PATH: &str = "/account";
@@ -108,8 +109,8 @@ const BILL_LINES: [(&[LiveId], &str, u32); 3] = [
 
 const ROWS: [(&[LiveId], f64); 8] = [
     (ids!(brand.brand_row), 1024.0),
-    // Stack Download/WhatsApp before ~440 so the secondary label never clips
-    // on 400 CSS-px WebKit (and similar phone content columns).
+    // Download/WhatsApp: a first guess for the first frame only —
+    // `fit_cta_rows` measures both labels against their column and decides.
     (ids!(brand.brand_cta.buttons), 440.0),
     (ids!(sell.sell_row), 760.0),
     (ids!(search.search_row), 760.0),
@@ -123,6 +124,7 @@ const PROPS: [(&[LiveId], f64, f64); 2] = [
     (ids!(sell.ticket), 330.0, 760.0),
 ];
 const START_ROWS: [(&[LiveId], f64); 3] = [
+    // First guess, as for the hero buttons (`fit_cta_rows` decides).
     (ids!(start.close_cta.buttons), 440.0),
     // The footer container stays Down (links, then the copyright). Stacking
     // `start.footer` itself put the copyright beside the links.
@@ -130,6 +132,27 @@ const START_ROWS: [(&[LiveId], f64); 3] = [
     // Privacy · Terms · Cancellation · Cloud shop · Account overflow a phone row.
     (ids!(start.footer.footer_links), 900.0),
 ];
+
+/// Top-bar parts shown only where they fit, least wanted first: tagline,
+/// chapter name, "n / 8", GitHub mark, wordmark (`fit_top_bar` offers them
+/// room the other way round). The logo, the chapter tiles and the language
+/// chip always stay — the chip is how a phone visitor changes language, and
+/// the GitHub mark plus the counter used to push it off every screen under
+/// 600 px.
+const BAR_GIVES_WAY: [&[LiveId]; 5] = [
+    ids!(tagline),
+    ids!(chapter_name),
+    ids!(counter),
+    ids!(go_github),
+    ids!(brand_name),
+];
+/// `go_github`'s fixed width (ui.rs).
+const GITHUB_W: f64 = 44.0;
+/// `brand_mark`: the 36 px logo and the gap before the wordmark (ui.rs).
+const LOGO_W: f64 = 36.0;
+const LOGO_GAP: f64 = 10.0;
+/// `LangChip` padding, left + right (ui.rs).
+const CHIP_PAD: f64 = 24.0;
 
 /// The eight top-bar tiles (their width shrinks on the narrowest phones).
 const NAV_TILES: [&[LiveId]; 8] = [
@@ -159,6 +182,25 @@ const SECTION_WRAPS: [&[LiveId]; 8] = [
 
 /// Section to scroll to after layout (the Script derive wants plain types).
 type PendingSection = Option<&'static str>;
+
+/// How long a deep link (`#4`, `#l=ko&4`), a language switch or a chapter
+/// click keeps its section under the top bar while the page still changes
+/// beneath it: the script faces and the language pack arrive over the network
+/// after the first draws and reflow every section above it. The old hold let
+/// go once the target had kept still for three frames (frames in which nothing
+/// new had been drawn yet), and the link opened sections short. The visitor's
+/// own scroll, touch, click or key ends the hold sooner.
+const HOLD_SECTION_S: f64 = 10.0;
+
+/// The page as `mirror_page` left it, so a left-to-right language gets the
+/// page exactly as `ui.rs` built it back.
+#[derive(Default)]
+struct Mirror {
+    /// Rows whose children run in reverse.
+    reversed: HashSet<WidgetUid>,
+    /// `align.x` of each View as the page set it.
+    align: HashMap<WidgetUid, f64>,
+}
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Tier {
@@ -255,20 +297,29 @@ pub struct App {
     fit_frames: u16,
     #[rust]
     laid_out: Option<(Tier, i64, i64)>,
+    /// Desk font size of every Label / Markdown on the page, by widget (not
+    /// by walk order: `mirror_page` reverses rows for RTL languages).
     #[rust]
-    desk_font: Vec<f32>,
+    desk_font: HashMap<WidgetUid, f32>,
+    /// Top-bar parts `fit_top_bar` shows, in `BAR_GIVES_WAY` order.
+    #[rust]
+    bar_fit: Option<[bool; 5]>,
+    /// What `mirror_page` changed for a right-to-left language.
+    #[rust]
+    mirror: Mirror,
+    /// A layout change waits for the next frame's redraw (`redraw_soon`).
+    #[rust]
+    redraw_pending: bool,
     #[rust]
     chapter: usize,
     #[rust]
     bill: Option<BillStep>,
+    /// Section held under the top bar (hash / preview / language switch /
+    /// chapter click, `hold_section`) and until when (`Cx::time_now`).
     #[rust]
     pending_section: PendingSection,
     #[rust]
-    pending_frames: u8,
-    #[rust]
-    pending_last_y: f64,
-    #[rust]
-    pending_stable: u8,
+    pending_until: f64,
     /// Language the page shows (`#l=` from lang-nav.js), its packs and which
     /// widget shows which `locale::EN` key.
     #[rust]
@@ -488,14 +539,27 @@ const CODE_TEXT: &[&[LiveId]] = &[
     ids!(start.close_cta.note),
     ids!(lan.lan_eyebrow),
     ids!(lan.lan_headline),
+    // Names and product lines (not translated) still take the RTL alignment,
+    // so they line up with the translated lines around them.
+    ids!(bill.line1.name),
+    ids!(bill.line2.name),
+    ids!(bill.line3.name),
+    ids!(search.search_item),
+    ids!(batch.batch_item),
+    ids!(start.foot_company),
+    ids!(start.foot_mail),
 ];
 
 impl App {
     /// Show the wanted language everywhere once its pack is here.
     fn apply_lang(&mut self, cx: &mut Cx) {
+        // The new words reflow the page: hold the deep link still on its way,
+        // else the section the visitor is on (positions are the old draw's).
+        let held = self.pending_section.or_else(|| self.section_in_view(cx));
         if !self.walk_lang(cx, CODE_TEXT) {
             return;
         }
+        self.hold_section(held);
         self.apply_gates(cx);
         let chapter = self.chapter;
         self.paint_chrome(cx, chapter);
@@ -504,10 +568,74 @@ impl App {
             self.show_cta_note(cx, &key);
         }
         self.paint_lang_chip(cx);
+        self.mirror_page(cx);
+        // The chip and the chapter names changed width.
+        self.bar_fit = None;
         self.fit_frames = FIT_FRAMES;
         let _ = cx.new_next_frame();
         self.ui.redraw(cx);
     }
+
+    /// Lay the page out for a right-to-left language (and back): rows run
+    /// from the right — the hero card left of its text, a bullet right of its
+    /// point, a ₹ amount left of its label, the Example tag left of its title,
+    /// the footer links on the right — and short items in a stack hold the
+    /// right edge. A row stacked Down keeps its order (top to bottom is still
+    /// reading order), so this runs again whenever a row's flow changes.
+    /// Text alignment itself is the walker's (`SiteLang::apply`).
+    fn mirror_page(&mut self, cx: &mut Cx) {
+        let rtl = site_i18n::is_rtl(self.lang.code());
+        if !rtl && self.mirror.reversed.is_empty() && self.mirror.align.is_empty() {
+            return;
+        }
+        let page = self.ui.widget(cx, ids!(page));
+        let mut mirror = std::mem::take(&mut self.mirror);
+        let mut reversed = Vec::new();
+        mirror_views(&page, rtl, &mut mirror, &mut reversed);
+        self.mirror = mirror;
+        if !rtl {
+            self.mirror.align.clear();
+        }
+        // The widget tree indexes children in order: tell it they moved.
+        for uid in &reversed {
+            cx.widget_tree_mark_dirty(*uid);
+        }
+        // The way out to kumkaj.com points the way the page reads (the
+        // translated copy turns its arrows too: "بيع ← تسوية").
+        let kumkaj = if rtl { "←  kumkaj.com" } else { "kumkaj.com  →" };
+        self.ui.widget(cx, ids!(to_kumkaj)).set_text(cx, kumkaj);
+        self.redraw_soon(cx);
+    }
+}
+
+/// `mirror_page` for every View under `root`; collects the rows it reversed.
+fn mirror_views(root: &WidgetRef, rtl: bool, m: &mut Mirror, reversed: &mut Vec<WidgetUid>) {
+    root.children(&mut |_, child| {
+        mirror_view(&child, rtl, m, reversed);
+        mirror_views(&child, rtl, m, reversed);
+    });
+}
+
+fn mirror_view(w: &WidgetRef, rtl: bool, m: &mut Mirror, reversed: &mut Vec<WidgetUid>) {
+    let uid = w.widget_uid();
+    let Some(mut view) = w.borrow_mut::<View>() else {
+        return;
+    };
+    if matches!(view.layout.flow, Flow::Overlay) {
+        return;
+    }
+    let reverse = rtl && matches!(view.layout.flow, Flow::Right { .. }) && view.children.len() > 1;
+    if reverse != m.reversed.contains(&uid) {
+        view.children.reverse();
+        if reverse {
+            m.reversed.insert(uid);
+        } else {
+            m.reversed.remove(&uid);
+        }
+        reversed.push(uid);
+    }
+    let own = *m.align.entry(uid).or_insert(view.layout.align.x);
+    view.layout.align.x = if rtl { 1.0 - own } else { own };
 }
 
 
@@ -516,6 +644,67 @@ impl App {
 const FIT_FRAMES: u16 = 120;
 /// Rows of CTA buttons `fit_copy` fits to their width.
 const CTA_ROWS: [&[LiveId]; 2] = [ids!(brand_cta.buttons), ids!(close_cta.buttons)];
+
+/// Width of a top-bar chapter tile. Under 360 px the brand and eight 22 px
+/// tiles are wider than the bar (the last tile was cut off at 320).
+fn nav_tile_w(layout_w: f64) -> f64 {
+    if layout_w < 360.0 {
+        16.0
+    } else if layout_w < 400.0 {
+        18.0
+    } else {
+        22.0
+    }
+}
+
+/// Download and WhatsApp side by side only where both fit their row, measured
+/// in the shown language's font at the size the page asked for; stacked
+/// otherwise. A fixed 440 px rule left the Tamil and Malayalam pair in one
+/// row in the 1280 px hero column, and the second label ran off its edge.
+/// True when a row changed flow.
+fn fit_cta_rows(cx: &mut Cx, ui: &WidgetRef, sizes: &FitSizes) -> bool {
+    let mut changed = false;
+    for path in CTA_ROWS {
+        let row = ui.view(cx, path);
+        let row_w = row.area().rect(cx).size.x;
+        if row_w < 1.0 {
+            continue;
+        }
+        let mut need = 0.0;
+        for id in [live_id!(download), live_id!(whatsapp)] {
+            need += natural_button_w(cx, &row.widget(cx, &[id]), sizes);
+        }
+        let Some(mut view) = row.borrow_mut() else { continue };
+        need += view.layout.spacing;
+        let flow = if need <= row_w { Flow::right() } else { Flow::Down };
+        if view.layout.flow != flow {
+            view.layout.flow = flow;
+            changed = true;
+        }
+    }
+    changed
+}
+
+/// A button's width with its label at the size the page asked for (before
+/// `fit_button` shrank it): what it drew beyond its label, plus that label.
+fn natural_button_w(cx: &mut Cx, w: &WidgetRef, sizes: &FitSizes) -> f64 {
+    let drawn = w.area().rect(cx).size.x;
+    let text = w.text();
+    let uid = w.widget_uid();
+    let Some(mut b) = w.borrow_mut::<Button>() else {
+        return 0.0;
+    };
+    let current = b.draw_text.text_style.font_size;
+    let base = match sizes.get(&uid) {
+        Some(&(base, applied)) if (applied - current).abs() < 0.01 => base,
+        _ => current,
+    };
+    let now = site_i18n::text_width(cx, &b.draw_text, &text);
+    b.draw_text.text_style.font_size = base;
+    let full = site_i18n::text_width(cx, &b.draw_text, &text);
+    b.draw_text.text_style.font_size = current;
+    (drawn - now).max(0.0) + full
+}
 
 impl App {
     /// Shrink translated copy that is wider than its place in the language in
@@ -550,40 +739,187 @@ impl App {
         }
     }
 
+    /// Redraw on the next frame. The fits measure what a Draw laid out and
+    /// change it in the same Draw; on the web a redraw asked for there is
+    /// dropped (seen 2026-11-29: the Tamil hero buttons kept their row after
+    /// their flow had turned Down), so the redraw waits for `NextFrame`.
+    fn redraw_soon(&mut self, cx: &mut Cx) {
+        self.redraw_pending = true;
+        let _ = cx.new_next_frame();
+    }
+
+    /// `fit_cta_rows`, then the RTL order of a row that turned Right / Down.
+    /// Runs on every draw, not only in the fit frames: on the web a script
+    /// face arrives after its pack, and until then the labels measure in
+    /// .notdef boxes (the Tamil pair stayed in one row at 1280 px).
+    fn fit_ctas(&mut self, cx: &mut Cx) {
+        if fit_cta_rows(cx, &self.ui, &self.fit_sizes) {
+            self.mirror_page(cx);
+            self.redraw_soon(cx);
+        }
+    }
+
+    /// Show what fits in the top bar, dropping parts in `BAR_GIVES_WAY` order
+    /// until the rest fits the window. Every width is measured in the font the
+    /// part draws with, so it holds for every language (chapter names: the
+    /// widest of the eight, so the bar does not change as the page scrolls).
+    /// Runs on draws — script faces arrive a few frames late — and redraws
+    /// only when the choice changes.
+    fn fit_top_bar(&mut self, cx: &mut Cx) {
+        let size = self.ui.window(cx, ids!(main_window)).get_inner_size(cx);
+        if size.x < 1.0 || size.y < 1.0 {
+            return;
+        }
+        let bar_w = size.x.max(MIN_WIDTH);
+        let ui = self.ui.clone();
+        let Some((pad, gap)) = ui
+            .view(cx, ids!(top_bar))
+            .borrow()
+            .map(|v| (v.layout.padding.left + v.layout.padding.right, v.layout.spacing))
+        else {
+            return;
+        };
+        let tile_gap = ui.view(cx, ids!(nav)).borrow().map_or(0.0, |v| v.layout.spacing);
+        let tiles = NAV_TILES.len() as f64;
+        let nav_w = tiles * nav_tile_w(bar_w) + (tiles - 1.0) * tile_gap;
+        let label_w = |cx: &mut Cx, path: &[LiveId], text: &str| -> f64 {
+            match ui.label(cx, path).borrow() {
+                Some(label) => site_i18n::text_width(cx, &label.draw_text, text),
+                None => 0.0,
+            }
+        };
+        let tagline = ui.widget(cx, ids!(tagline)).text();
+        let tagline_w = label_w(cx, ids!(tagline), &tagline);
+        let names: Vec<String> = CHAPTERS.iter().map(|(_, name)| self.tr_en(name)).collect();
+        let chapter_w = names
+            .iter()
+            .map(|name| label_w(cx, ids!(chapter_name), name))
+            .fold(0.0, f64::max);
+        let counter = format!("{} / {}", CHAPTERS.len(), CHAPTERS.len());
+        let counter_w = label_w(cx, ids!(counter), &counter);
+        let brand = ui.widget(cx, ids!(brand_name)).text();
+        let name_w = label_w(cx, ids!(brand_name), &brand);
+        let chip_text = ui.widget(cx, ids!(go_lang)).text();
+        let chip_w = match ui.button(cx, ids!(go_lang)).borrow() {
+            Some(chip) => site_i18n::text_width(cx, &chip.draw_text, &chip_text) + CHIP_PAD,
+            None => 0.0,
+        };
+        // [tagline, chapter name, counter, GitHub, wordmark] as BAR_GIVES_WAY.
+        let need = |show: &[bool; 5]| -> f64 {
+            let logo = LOGO_W + if show[4] { LOGO_GAP + name_w } else { 0.0 };
+            // Logo, the Fill spacer, the tiles and the chip always walk.
+            let mut parts = vec![logo, 0.0, nav_w, chip_w];
+            for (on, w) in show.iter().zip([tagline_w, chapter_w, counter_w, GITHUB_W]) {
+                if *on {
+                    parts.push(w);
+                }
+            }
+            pad + parts.iter().sum::<f64>() + gap * (parts.len() as f64 - 1.0) + 4.0
+        };
+        // Most wanted first; a part that does not fit is left out and the
+        // next one still gets its chance (the GitHub mark where only the
+        // wordmark was too wide).
+        let mut show = [false; 5];
+        for part in (0..show.len()).rev() {
+            show[part] = true;
+            if need(&show) > bar_w {
+                show[part] = false;
+            }
+        }
+        if self.bar_fit == Some(show) {
+            return;
+        }
+        self.bar_fit = Some(show);
+        for (path, on) in BAR_GIVES_WAY.iter().zip(show) {
+            self.ui.widget(cx, path).set_visible(cx, on);
+        }
+        self.redraw_soon(cx);
+    }
+
     fn page(&self, cx: &mut Cx) -> ViewRef {
         self.ui.view(cx, ids!(page))
     }
 
-    /// Scroll the page so `section` sits under the top bar.
-    fn scroll_to(&mut self, cx: &mut Cx, section: &str) -> f64 {
-        let Some(&(id, path)) = SECTIONS.iter().find(|(sid, _)| *sid == section) else {
-            return 0.0;
-        };
-        let page = self.page(cx);
-        let page_rect = page.area().rect(cx);
-        let target = self.ui.widget(cx, path).area().rect(cx);
-        let top = self.ui.widget(cx, ids!(brand)).area().rect(cx);
-        if page_rect.size.y <= 0.0 {
-            self.pending_section = Some(id);
-            return 0.0;
+    /// Scroll offset that puts `section` under the top bar, from the last
+    /// draw (None before the page has a layout or while the section is hidden).
+    fn section_y(&self, cx: &mut Cx, section: &str) -> Option<f64> {
+        let (_, path) = SECTIONS.iter().find(|(sid, _)| *sid == section)?;
+        if self.page(cx).area().rect(cx).size.y <= 0.0 {
+            return None;
         }
-        let y = (target.pos.y - top.pos.y).max(0.0);
-        page.set_scroll_pos(cx, dvec2(0.0, y));
-        if let Some(i) = CHAPTERS.iter().position(|(cid, _)| *cid == id) {
+        let target = self.ui.widget(cx, path).area();
+        if !target.is_valid(cx) {
+            return None; // hidden, or not drawn yet
+        }
+        let target = target.rect(cx);
+        let top = self.ui.widget(cx, ids!(brand)).area().rect(cx);
+        Some((target.pos.y - top.pos.y).max(0.0))
+    }
+
+    /// Scroll the page so `section` sits under the top bar.
+    fn scroll_to(&mut self, cx: &mut Cx, section: &'static str) {
+        let Some(y) = self.section_y(cx, section) else {
+            self.hold_section(Some(section));
+            return;
+        };
+        self.page(cx).set_scroll_pos(cx, dvec2(0.0, y));
+        if let Some(i) = CHAPTERS.iter().position(|(cid, _)| *cid == section) {
             self.paint_chrome(cx, i);
         }
         self.ui.redraw(cx);
-        y
+    }
+
+    /// Keep `section` under the top bar for `HOLD_SECTION_S` (`follow_section`).
+    fn hold_section(&mut self, section: PendingSection) {
+        self.pending_section = section;
+        self.pending_until = Cx::time_now() + HOLD_SECTION_S;
+    }
+
+    /// The section at the top of the page now: the last one scrolled to or
+    /// past (the last one when the page is at its end).
+    fn section_in_view(&self, cx: &mut Cx) -> Option<&'static str> {
+        let page = self.page(cx);
+        let scroll = page.get_scroll_pos().y;
+        let end = (page.get_scroll_view_total().y - page.get_scroll_view_visible().y).max(0.0);
+        SECTIONS
+            .iter()
+            .map(|(id, _)| *id)
+            .filter(|id| self.section_y(cx, id).is_some_and(|y| y.min(end) <= scroll + 0.5))
+            .last()
+    }
+
+    /// After each draw, put the held section back under the top bar if the
+    /// page moved it. Scrolls on the next frame: a redraw asked for while
+    /// drawing is dropped (Cx::redraw_list).
+    fn follow_section(&mut self, cx: &mut Cx, event: &Event) {
+        let Some(section) = self.pending_section else {
+            return;
+        };
+        if Cx::time_now() > self.pending_until {
+            self.pending_section = None;
+            return;
+        }
+        let Some(y) = self.section_y(cx, section) else {
+            let _ = cx.new_next_frame(); // no layout yet
+            return;
+        };
+        let page = self.page(cx);
+        let end = (page.get_scroll_view_total().y - page.get_scroll_view_visible().y).max(0.0);
+        if (y.min(end) - page.get_scroll_pos().y).abs() < 0.5 {
+            return; // in place
+        }
+        if matches!(event, Event::NextFrame(_)) {
+            self.scroll_to(cx, section);
+        }
+        let _ = cx.new_next_frame();
     }
 
     fn go_to(&mut self, cx: &mut Cx, chapter: usize) {
         let chapter = chapter.min(CHAPTERS.len() - 1);
         // Pin chrome to the clicked chapter until scroll settles — otherwise
         // paint_scroll_chrome's spy overwrites the highlight mid-scroll.
-        self.pending_section = Some(CHAPTERS[chapter].0);
-        self.pending_frames = 120;
-        self.pending_stable = 0;
-        let _ = self.scroll_to(cx, CHAPTERS[chapter].0);
+        self.hold_section(Some(CHAPTERS[chapter].0));
+        self.scroll_to(cx, CHAPTERS[chapter].0);
     }
 
     fn paint_chrome(&mut self, cx: &mut Cx, chapter: usize) {
@@ -859,16 +1195,9 @@ impl App {
         if let Some(mut nav) = self.ui.view(cx, ids!(nav)).borrow_mut() {
             nav.layout.spacing = if tier == Tier::Phone { 0.0 } else { 2.0 };
         }
-        // Under 360 px the brand and eight 22 px tiles are wider than the bar:
-        // the last tile was cut off at 320. The language chip needs its room
-        // too: narrower tiles under 400 px, and a smaller wordmark under 360.
-        let tile_w = if layout_w < 360.0 {
-            16.0
-        } else if layout_w < 400.0 {
-            18.0
-        } else {
-            22.0
-        };
+        // Narrower tiles under 400 px and a smaller wordmark under 360 px;
+        // which bar parts show is `fit_top_bar`'s (measured).
+        let tile_w = nav_tile_w(layout_w);
         if let Some(mut name) = self.ui.label(cx, ids!(brand_name)).borrow_mut() {
             name.draw_text.text_style.font_size = if layout_w < 360.0 { 22.0 } else { 25.0 };
         }
@@ -877,22 +1206,17 @@ impl App {
                 tile.walk.width = Size::Fixed(tile_w);
             }
         }
+        self.fit_top_bar(cx);
         if tier_changed {
-            let stacked = tier.stacked();
-            let phone = tier == Tier::Phone;
-            // Tagline plus the chapter name overflow the fixed 58px bar
-            // from 480px through the rest of Narrow.
-            self.ui.label(cx, ids!(tagline)).set_visible(cx, !stacked);
-            self.ui.label(cx, ids!(chapter_name)).set_visible(cx, !stacked);
-            self.ui.label(cx, ids!(counter)).set_visible(cx, !phone);
             let page = self.ui.widget(cx, ids!(page));
             if self.desk_font.is_empty() {
                 collect_label_sizes(&page, &mut self.desk_font);
             }
-            let mut next = 0;
-            scale_labels(&page, tier, &self.desk_font, &mut next);
+            scale_labels(&page, tier, &self.desk_font);
         }
         self.fit_ticket_lines(cx, layout_w);
+        // ROWS may have turned a row Right or Down.
+        self.mirror_page(cx);
         self.ui.redraw(cx);
     }
 
@@ -908,33 +1232,31 @@ impl App {
                 .resize(cx, dvec2(w, h));
         }
         if section.is_some() {
-            self.pending_section = section;
-            self.pending_frames = 120;
-            self.pending_stable = 0;
+            self.hold_section(section);
         }
     }
 }
 
-fn collect_label_sizes(widget: &WidgetRef, out: &mut Vec<f32>) {
+fn collect_label_sizes(widget: &WidgetRef, out: &mut HashMap<WidgetUid, f32>) {
     widget.children(&mut |_, child| {
         if let Some(label) = child.borrow::<Label>() {
-            out.push(label.draw_text.text_style.font_size);
+            out.insert(child.widget_uid(), label.draw_text.text_style.font_size);
         } else if let Some(md) = child.borrow::<Markdown>() {
-            out.push(md.draw_text.text_style.font_size);
+            out.insert(child.widget_uid(), md.draw_text.text_style.font_size);
         }
         collect_label_sizes(&child, out);
     });
 }
 
-fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &[f32], next: &mut usize) {
+fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &HashMap<WidgetUid, f32>) {
     widget.children(&mut |_, child| {
+        let base = desk.get(&child.widget_uid()).copied();
         if let Some(mut label) = child.borrow_mut::<Label>() {
-            if let Some(&base) = desk.get(*next) {
+            if let Some(base) = base {
                 label.draw_text.text_style.font_size = base * tier.type_scale(base);
             }
-            *next += 1;
         } else if let Some(mut md) = child.borrow_mut::<Markdown>() {
-            if let Some(&base) = desk.get(*next) {
+            if let Some(base) = base {
                 let scaled = base * tier.type_scale(base);
                 md.font_size = scaled;
                 md.draw_text.text_style.font_size = scaled;
@@ -943,9 +1265,8 @@ fn scale_labels(widget: &WidgetRef, tier: Tier, desk: &[f32], next: &mut usize) 
                 md.text_style_italic.font_size = scaled;
                 md.text_style_bold_italic.font_size = scaled;
             }
-            *next += 1;
         }
-        scale_labels(&child, tier, desk, next);
+        scale_labels(&child, tier, desk);
     });
 }
 
@@ -1024,9 +1345,7 @@ impl MatchEvent for App {
         self.paint_bill(cx);
         self.paint_chrome(cx, 0);
         self.page(cx).set_key_focus(cx);
-        self.pending_section = self.section_from_page(cx);
-        self.pending_frames = 120;
-        self.pending_stable = 0;
+        self.hold_section(self.section_from_page(cx));
         #[cfg(not(target_arch = "wasm32"))]
         self.apply_native_preview(cx);
         // `#l=<code>` from lang-nav.js (or SITE_LANG natively): fetch that pack.
@@ -1105,6 +1424,13 @@ impl AppMain for App {
         if let Event::NetworkResponses(responses) = event {
             self.handle_lang_responses(cx, responses);
         }
+        // The visitor scrolls, touches, clicks or types: the page is theirs.
+        if matches!(
+            event,
+            Event::Scroll(_) | Event::TouchUpdate(_) | Event::MouseDown(_) | Event::KeyDown(_)
+        ) {
+            self.pending_section = None;
+        }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         match event {
@@ -1113,28 +1439,19 @@ impl AppMain for App {
             // hashchange (lang-nav.js writes `#l=<code>`) arrives as Signal on web.
             Event::Signal => self.sync_lang(cx),
             Event::Draw(_) | Event::NextFrame(_) => {
+                if matches!(event, Event::NextFrame(_)) && self.redraw_pending {
+                    self.redraw_pending = false;
+                    self.ui.redraw(cx);
+                }
                 if self.laid_out.is_none() {
                     self.apply_responsive(cx);
                 }
+                // Script faces load after the first draw: measure again.
+                self.fit_top_bar(cx);
+                self.fit_ctas(cx);
                 self.fit_copy(cx);
                 self.paint_scroll_chrome(cx);
-                if let Some(section) = self.pending_section {
-                    let page_h = self.page(cx).area().rect(cx).size.y;
-                    if page_h > 0.0 {
-                        let y = self.scroll_to(cx, section);
-                        self.pending_frames = self.pending_frames.saturating_sub(1);
-                        if (y - self.pending_last_y).abs() < 0.5 {
-                            self.pending_stable += 1;
-                        } else {
-                            self.pending_stable = 0;
-                        }
-                        self.pending_last_y = y;
-                        if self.pending_frames == 0 || self.pending_stable >= 3 {
-                            self.pending_section = None;
-                        }
-                    }
-                    let _ = cx.new_next_frame();
-                }
+                self.follow_section(cx, event);
             }
             _ => {}
         }

@@ -149,6 +149,7 @@ acct_mobile	U nombar mobile
 acct_send_sms	Phah ia u code SMS
 acct_sms_code	U code SMS
 acct_sms_expired	Ka sesen SMS ka la tam — kylli ia ka code kaba thymmai.
+acct_auth_timeout	Ym lah ban kynduh ia ki jingshakri jingrung. Khmih ia ka internet jong phi bad pynthymmai ia kane ka sla.
 acct_confirm_code	Pynshisha ia u code
 acct_signed_in	La rung
 acct_signed_in_as	La rung kum
@@ -158,7 +159,7 @@ acct_cloud_username	Ka kyrteng cloud
 acct_plan	Ka plan
 acct_resend_verify	Phah biang ia ka email jingpynshisha
 acct_sign_out	Mih
-acct_cloud_sandbox	Kumkaj Cloud (ka jaka pule)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Ka ktien rieh mynta
 acct_email_for_password	Ka email na ka bynta ka jingrung da ka ktien rieh
 acct_new_password	Ka ktien rieh thymmai
@@ -177,7 +178,7 @@ shop_cart	Ka cart
 shop_cart_empty_hint	Ka cart jong phi ka thylli. Pyndap ia Steady, Swift, lane Priority.
 shop_checkout	Ka jingsiew
 shop_clear	Pynkhuid
-shop_checkout_hint	Ka jingsiew ka pynrung ia phi ha ka Account, nangta ka sdang ia ka jingsiew (ka mock ka jaka pule lane Paddle haba la buh ia ki key).
+shop_checkout_hint	Ka jingsiew ka pynrung ia phi ha ka Account, nangta ka sdang ia ka jingsiew.
 acct_billing_hint	Ki plan man ka snem — ka shuiñ yn pyndap da u gateway ha ka jingsiew. Ka jingpyndonkam ha ka jaka ka sah khlem siew dor junom. Ka jaid ba la pynbeit ka dei ka jingkhein dor (ka lah ban duna ia Steady lane palat ia Priority).
 shop_cloud_plans	Ki plan cloud
 acct_federated	Ka jingrung ba iasoh
@@ -205,7 +206,6 @@ acct_pw_hint_add	Pyndap ia ka ktien rieh ba phi lah ruh ban rung da ka email (ka
 acct_pw_change	Kylla ia ka ktien rieh
 acct_pw_add	Pyndap ia ka ktien rieh
 acct_billing_off	Ka jingsiew bill kam pat sdang ha ka cloud API.
-acct_billing_no_provider	Ym don u nongai jingsiew bill shisha ha ka cloud API (ka mock tang ha ka jaka).
 price_quote	Ka jingkhein dor
 price_per_year	₹{amount}/snem khlem ka shuiñ
 acct_pay_received	La ioh ia ka jingsiew — dang pynthymmai ia ka plan jong phi…
@@ -253,3 +253,19 @@ plan_swift_blurb	Ka cloud ba im · 25 GB · bandwidth pdeng
 plan_priority_blurb	Ka cloud ba im · 50 GB · bandwidth ba kham jrong
 plan_custom_title	Ba la pynbeit
 plan_custom_blurb	Ka jingbun bad ka bandwidth ba la ia ngeit. Ka jingkhein dor ka lah ban duna ia Steady lane palat ia Priority.
+boot_aria	Dang plie ia Moklanjo
+boot_line_desk	Thoh. Buh label. Aiti. Bud. Pynbeit.
+boot_line_offline	Kawei ka miej courier, lada don lane ym don internet
+boot_line_books	Ki khata, ki kot, COD, ki label bad ka jingbud
+boot_loading	Dang plie…
+boot_loading_percent	Dang plie {percent}%
+boot_starting	Dang sdang…
+boot_slow	Ka jingiasoh ba suki ka lah ban shim kham bun ka por.
+boot_failed_network	Kane ka sla kam lah ban plie. Khmih ia ka jingiasoh.
+boot_failed_status	Kane ka sla kam lah ban plie ({status}).
+boot_failed_start	Kane ka sla kam lah ban sdang.
+boot_no_webgl	Kane ka sla ka donkam ia ka WebGL, hynrei kane ka browser ka la pynduh ia ka.
+boot_reload	Pynthymmai
+lang_search_placeholder	Wad ha {n} ki ktien…
+lang_search_label	Wad ia ki ktien
+lang_no_match	Ym don ba iadei

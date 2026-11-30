@@ -125,6 +125,7 @@ acct_mobile	Mobil belgi
 acct_send_sms	SMS koduny iber
 acct_sms_code	SMS kody
 acct_sms_expired	SMS sessiýasynyň möhleti gutardy — täze kod soraň.
+acct_auth_timeout	Giriş hyzmatlaryna birigip bolmady. Internet birikmäňizi barlaň we sahypany täzeläň.
 acct_confirm_code	Kody tassykla
 acct_signed_in	Girildi
 acct_signed_in_as	Giren akkaunt
@@ -134,7 +135,7 @@ acct_cloud_username	Bulutdaky ulanyjy ady
 acct_plan	Tarif
 acct_resend_verify	Tassyklama hatyny gaýtadan iber
 acct_sign_out	Çykmak
-acct_cloud_sandbox	Kumkaj Cloud (synag gurşawy)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Häzirki parol
 acct_email_for_password	Parol bilen giriş üçin e-poçta
 acct_new_password	Täze parol
@@ -153,7 +154,7 @@ shop_cart	Sebet
 shop_cart_empty_hint	Sebediňiz boş. Steady, Swift ýa-da Priority goşuň.
 shop_checkout	Tölemek
 shop_clear	Arassala
-shop_checkout_hint	Tölemek ilki sizi Akkaunta girizýär, soňra tölegi başlaýar (synag gurşawyndaky meňzetme ýa-da açarlar sazlanan bolsa Paddle).
+shop_checkout_hint	Tölemek ilki sizi Akkaunta girizýär, soňra tölegi başlaýar.
 acct_billing_hint	Ýyllyk tarifler — salgydy tölegde töleg şlýuzy goşýar. Ýerli ulanyş hemişe mugt galýar. Ýörite tarif — baha teklibi (Steady-den pes ýa-da Priority-den ýokary bolup biler).
 shop_cloud_plans	Bulut tarifleri
 acct_federated	Bilelikdäki giriş
@@ -181,7 +182,6 @@ acct_pw_hint_add	E-poçta bilen hem girip bilmek üçin parol goşuň (prowaýde
 acct_pw_change	Paroly üýtget
 acct_pw_add	Parol goş
 acct_billing_off	Bulut API-sinde töleg ulgamy entek açylmadyk.
-acct_billing_no_provider	Bulut API-sinde hakyky töleg prowaýderi açylmadyk (meňzetme diňe ýerli).
 price_quote	Baha teklibi
 price_per_year	₹{amount}/ýyl, salgytsyz
 acct_pay_received	Töleg alyndy — tarifiňiz täzelenýär…
@@ -229,3 +229,7 @@ plan_swift_blurb	Işjeň bulut · 25 GB · orta geçirijilik
 plan_priority_blurb	Işjeň bulut · 50 GB · iň ýokary standart geçirijilik
 plan_custom_title	Ýörite
 plan_custom_blurb	Ylalaşylan kwota we geçirijilik. Teklip Steady-den pes ýa-da Priority-den ýokary bolup biler.
+boot_reload	Gaýtadan ýükle
+lang_search_placeholder	{n} dilden gözläň…
+lang_search_label	Dil gözlegi
+lang_no_match	Laýyk gelýän netije ýok

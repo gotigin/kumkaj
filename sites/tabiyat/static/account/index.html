@@ -33,6 +33,10 @@
   <script src="/js/site-i18n.js" defer></script>
 </head>
 <body>
+  <header class="topbar site-page-chrome" style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;min-height:44px;padding:0.5rem 0.75rem 0;">
+    <!-- lang-nav.js mounts the language button here; auth-nav.js, where the page loads it, the signed-in avatar beside it. -->
+    <span id="site-lang-chrome"></span>
+  </header>
 <main class="account-main">
     <p class="account-back"><a href="/">← Tabiyat</a> · <a href="/shop" data-i18n="cloud_shop">Cloud shop</a></p>
     <h1 data-i18n="account">Account</h1>
@@ -42,6 +46,9 @@
     <p class="auth-ok" id="auth-ok" hidden></p>
     <p class="auth-error" id="auth-error" hidden></p>
     <script>
+      // Arrived from Checkout on /shop: name the plan that waits for the
+      // sign-in, in the page's language (site-i18n.js loads after this and
+      // fires "site:i18n" once its pack is in).
       (function () {
         try {
           var plan = (new URL(location.href).searchParams.get("checkout") || "")
@@ -51,10 +58,15 @@
           if (!titles[plan]) return;
           var el = document.getElementById("checkout-pending");
           if (!el) return;
+          var paint = function () {
+            var text = window.siteT
+              ? window.siteT("shop_in_cart", "{plan} is in your cart.")
+              : "{plan} is in your cart.";
+            el.textContent = text.replace("{plan}", titles[plan]);
+          };
           el.hidden = false;
-          el.textContent =
-            titles[plan] +
-            " is ready after you sign in — sandbox mock checkout, no live charge.";
+          paint();
+          window.addEventListener("site:i18n", paint);
         } catch (e) {}
       })();
     </script>
@@ -141,7 +153,7 @@
 
 
       <section class="auth-card" id="card-cloud-plans" aria-labelledby="plans-heading" hidden>
-        <h2 id="plans-heading" data-i18n="acct_cloud_sandbox">Kumkaj Cloud (sandbox)</h2>
+        <h2 id="plans-heading" data-i18n="shop_cloud_plans">Cloud plans</h2>
         <p class="auth-hint" id="billing-hint" data-i18n="acct_billing_hint">Yearly plans — tax added at checkout by the gateway. Local use stays free forever. Custom is a quote (may be below Steady or above Priority).</p>
         <p class="auth-hint" id="billing-status"></p>
         <div id="plan-list" class="plan-list"></div>
@@ -204,7 +216,7 @@
     </p>
     <p class="legal-foot">
       <span class="legal-foot-company">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</span>
-      <span class="legal-foot-meta">CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312</span>
+      <span class="legal-foot-meta">CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312</span></span>
       <span>Gotigin · Kumkaj · Tabiyat · tabiyat.shop</span>
     </p>
   </main>

@@ -62,6 +62,7 @@ book_a_parcel_or_take	ꯄꯥꯔꯁꯦꯜ ꯕꯨꯛ ꯇꯧꯕꯤꯌꯨ ꯅꯠꯔ�
 save_the_bill_or_docket	ꯕꯤꯜ ꯅꯠꯔꯒꯥ ꯗꯣꯀꯦꯠ ꯊꯝꯕꯤꯌꯨ
 day_book_totals	ꯅꯨꯃꯤꯠꯀꯤ ꯂꯥꯏꯔꯤꯛꯀꯤ ꯑꯄꯨꯟꯕ
 find_an_old_sale	ꯑꯔꯤꯕ ꯌꯣꯟꯕ ꯊꯤꯕꯤꯌꯨ
+working	ꯊꯕꯛ ꯇꯧꯔꯤ
 the_internet_is_on_and	ꯏꯟꯇꯔꯅꯦꯠ ꯂꯩꯔꯤ — ꯑꯗꯨꯕꯨ ꯀꯥꯎꯟꯇꯔꯅꯥ ꯁꯤꯖꯤꯟꯅꯗꯦ꯫
 things_that_leave_the_shop	ꯗꯨꯀꯥꯅꯗꯒꯤ ꯊꯣꯛꯄ ꯄꯣꯠꯁꯤꯡ, ꯈꯨꯗꯝ WhatsApp ꯔꯤꯁꯤꯞ, ꯌꯧꯅꯕꯥ ꯍꯧꯖꯤꯛꯁꯨ ꯏꯟꯇꯔꯅꯦꯠ ꯃꯊꯧ ꯇꯥꯏ꯫
 n_05_price	05 · ꯃꯃꯜ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ꯀꯅꯥꯅꯥ ꯁꯦꯝꯕꯒꯦ
 made_under_gotigin	Gotigin ꯒꯤ ꯃꯈꯥꯗꯥ ꯁꯦꯃꯈꯤꯕ꯫
 trademark	ꯇ꯭ꯔꯦꯗꯃꯥꯔꯛ
 memon_for_find_it_pronounced	ꯃꯦꯃꯟ ꯂꯣꯟꯗꯥ “ꯊꯤꯕꯤꯌꯨ” · ꯍꯥꯌꯕ ꯃꯑꯣꯡ: ꯒꯣ-ꯇꯤ-ꯒꯤꯟ
+gotigin_slogan	ꯇꯦꯛꯅꯣꯂꯣꯖꯤ ꯊꯤꯕꯒ ꯎꯅꯕ ꯃꯐꯝ.
 company	ꯀꯝꯄꯦꯅꯤ
+director	ꯗꯥꯏꯔꯦꯛꯇꯔ
 brand	ꯕ꯭ꯔꯦꯟꯗ
 concrete_business_operating_system_apps	ꯑꯁꯦꯡꯕ ꯊꯕꯛꯀꯤ ꯕꯤꯖꯤꯅꯦꯁ ꯑꯣꯄꯔꯦꯇꯤꯡ ꯁꯤꯁ꯭ꯇꯦꯝ ꯑꯦꯄꯁꯤꯡ
 products	ꯄ꯭ꯔꯣꯗꯛꯇꯁꯤꯡ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ꯒꯤꯗꯃꯛ ꯔꯦꯁ꯭ꯇꯣꯔꯦꯟꯠ �
 shop_kirano_blurb	kirano.shop ꯒꯤꯗꯃꯛ ꯀꯤꯔꯥꯅꯥ ꯀꯥꯎꯟꯇꯔ ꯀ꯭ꯂꯥꯎꯗ
 shop_tabiyat_blurb	tabiyat.shop ꯒꯤꯗꯃꯛ ꯐꯥꯔꯃꯦꯁꯤ ꯀꯥꯎꯟꯇꯔ ꯀ꯭ꯂꯥꯎꯗ
 shop_open_shop	ꯗꯨꯀꯥꯟ ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ
+lang_search_placeholder	ꯂꯣꯟ {n} ꯊꯤꯕꯤꯌꯨ…
+lang_search_label	ꯂꯣꯟ ꯊꯤꯕꯤꯌꯨ
+lang_no_match	ꯃꯥꯟꯅꯕ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ

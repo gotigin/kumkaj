@@ -62,6 +62,7 @@ book_a_parcel_or_take	Csomagfelvétel vagy rendelésfelvétel
 save_the_bill_or_docket	Számla vagy fuvarlevél mentése
 day_book_totals	A napi könyv összesítései
 find_an_old_sale	Egy régi eladás keresése
+working	Működik
 the_internet_is_on_and	Van internet — és a pult nem használja.
 things_that_leave_the_shop	Ami elhagyja az üzletet, például egy WhatsAppos nyugta, annak továbbra is internet kell a célba éréshez.
 n_05_price	05 · ÁR
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · KI KÉSZÍTI
 made_under_gotigin	A Gotigin égisze alatt készül.
 trademark	VÉDJEGY
 memon_for_find_it_pronounced	Memon nyelven „találd meg” · kiejtése: go-tee-geen
+gotigin_slogan	Ahol a technológia találkozik a felfedezéssel.
 company	CÉG
+director	Igazgató
 brand	MÁRKA
 concrete_business_operating_system_apps	Konkrét üzleti operációsrendszer-alkalmazások
 products	TERMÉKEK
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Éttermi felhő a khaynjo.com számára
 shop_kirano_blurb	Élelmiszerbolti felhő a kirano.shop számára
 shop_tabiyat_blurb	Gyógyszertári felhő a tabiyat.shop számára
 shop_open_shop	Bolt megnyitása
+lang_search_placeholder	Keresés {n} nyelv között…
+lang_search_label	Nyelvek keresése
+lang_no_match	Egy nyelv sem illik a kereséshez

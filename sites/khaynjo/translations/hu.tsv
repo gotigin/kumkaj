@@ -175,6 +175,7 @@ acct_mobile	Mobilszám
 acct_send_sms	SMS-kód küldése
 acct_sms_code	SMS-kód
 acct_sms_expired	Az SMS-munkamenet lejárt — kérjen új kódot.
+acct_auth_timeout	Nem sikerült elérni a bejelentkezési szolgáltatásokat. Ellenőrizze az internetkapcsolatot, és frissítse az oldalt.
 acct_confirm_code	Kód megerősítése
 acct_signed_in	Bejelentkezve
 acct_signed_in_as	Bejelentkezve mint
@@ -184,7 +185,6 @@ acct_cloud_username	Felhős felhasználónév
 acct_plan	Előfizetés
 acct_resend_verify	Megerősítő e-mail újraküldése
 acct_sign_out	Kijelentkezés
-acct_cloud_sandbox	Kumkaj Cloud (tesztkörnyezet)
 acct_current_password	Jelenlegi jelszó
 acct_email_for_password	E-mail a jelszavas bejelentkezéshez
 acct_new_password	Új jelszó
@@ -203,7 +203,7 @@ shop_cart	Kosár
 shop_cart_empty_hint	A kosara üres. Tegye bele a Steady, Swift vagy Priority csomagot.
 shop_checkout	Fizetés
 shop_clear	Ürítés
-shop_checkout_hint	A fizetés előbb bejelentkezteti a Fiók oldalon, majd elindítja a fizetést (tesztkörnyezeti szimuláció, vagy Paddle, ha a kulcsok be vannak állítva).
+shop_checkout_hint	A fizetés előbb bejelentkezteti a Fiók oldalon, majd elindítja a fizetést.
 acct_billing_hint	Éves csomagok — az adót fizetéskor a fizetési szolgáltató számítja fel. A helyi használat örökre ingyenes marad. Az egyedi csomag árajánlat alapján (lehet a Steady alatt vagy a Priority felett).
 shop_cloud_plans	Felhőcsomagok
 acct_federated	Összevont bejelentkezés
@@ -231,7 +231,6 @@ acct_pw_hint_add	Adjon meg jelszót, hogy e-maillel is bejelentkezhessen (haszno
 acct_pw_change	Jelszó módosítása
 acct_pw_add	Jelszó hozzáadása
 acct_billing_off	A számlázás még nincs bekapcsolva a felhő API-ban.
-acct_billing_no_provider	A felhő API-ban nincs bekapcsolva valódi fizetési szolgáltató (a szimuláció csak helyben fut).
 price_quote	Árajánlat
 price_per_year	₹{amount}/év adó nélkül
 acct_pay_received	A fizetés beérkezett — frissítjük az előfizetését…
@@ -279,3 +278,6 @@ plan_swift_blurb	Élő felhő · 25 GB · közepes sávszélesség
 plan_priority_blurb	Élő felhő · 50 GB · a legnagyobb standard sávszélesség
 plan_custom_title	Egyedi
 plan_custom_blurb	Egyeztetett kvóta és sávszélesség. Az ajánlat lehet a Steady alatt vagy a Priority felett.
+lang_search_placeholder	Keresés {n} nyelv között…
+lang_search_label	Nyelvek keresése
+lang_no_match	Egy nyelv sem illik a kereséshez

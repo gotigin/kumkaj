@@ -125,6 +125,7 @@ acct_mobile	Nimewo selilè
 acct_send_sms	Voye kòd SMS
 acct_sms_code	Kòd SMS
 acct_sms_expired	Sesyon SMS la fini — mande yon nouvo kòd.
+acct_auth_timeout	Nou pa t ka jwenn sèvis koneksyon yo. Verifye koneksyon entènèt ou epi rafrechi paj la.
 acct_confirm_code	Konfime kòd la
 acct_signed_in	Ou konekte
 acct_signed_in_as	Konekte kòm
@@ -134,7 +135,7 @@ acct_cloud_username	Non itilizatè nyaj
 acct_plan	Fòfè
 acct_resend_verify	Revoye imèl verifikasyon an
 acct_sign_out	Dekonekte
-acct_cloud_sandbox	Kumkaj Cloud (anviwònman tès)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Modpas aktyèl
 acct_email_for_password	Imèl pou konekte ak modpas
 acct_new_password	Nouvo modpas
@@ -153,7 +154,7 @@ shop_cart	Panye
 shop_cart_empty_hint	Panye ou vid. Ajoute Steady, Swift oswa Priority.
 shop_checkout	Peye
 shop_clear	Netwaye
-shop_checkout_hint	Peman an konekte w sou Kont anvan, apre sa li kòmanse peman an (simulasyon nan anviwònman tès oswa Paddle lè kle yo mete).
+shop_checkout_hint	Peman an konekte w sou Kont anvan, apre sa li kòmanse peman an.
 acct_billing_hint	Fòfè chak ane — pasaj peman an ajoute taks la lè w ap peye. Itilizasyon lokal rete gratis pou tout tan. Fòfè pèsonalize a se sou devi (li ka pi ba pase Steady oswa pi wo pase Priority).
 shop_cloud_plans	Fòfè nyaj
 acct_federated	Koneksyon federe
@@ -181,7 +182,6 @@ acct_pw_hint_add	Ajoute yon modpas pou w ka konekte ak imèl tou (itil si yon fo
 acct_pw_change	Chanje modpas
 acct_pw_add	Ajoute modpas
 acct_billing_off	Faktirasyon poko aktive sou API nyaj la.
-acct_billing_no_provider	Pa gen okenn vrè founisè peman ki aktive sou API nyaj la (simulasyon an se lokal sèlman).
 price_quote	Devi
 price_per_year	₹{amount}/ane san taks
 acct_pay_received	Peman resevwa — n ap mete fòfè ou ajou…
@@ -229,3 +229,7 @@ plan_swift_blurb	Nyaj an dirèk · 25 GB · debi mwayen
 plan_priority_blurb	Nyaj an dirèk · 50 GB · pi gwo debi estanda
 plan_custom_title	Pèsonalize
 plan_custom_blurb	Kota ak debi nou dakò sou yo. Devi a ka pi ba pase Steady oswa pi wo pase Priority.
+boot_reload	Rechaje
+lang_search_placeholder	Chèche nan {n} lang…
+lang_search_label	Chèche lang
+lang_no_match	Pa gen anyen ki koresponn

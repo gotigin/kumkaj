@@ -175,6 +175,7 @@ acct_mobile	Número de celular
 acct_send_sms	Enviar código SMS
 acct_sms_code	Código SMS
 acct_sms_expired	A sessão de SMS expirou — peça um novo código.
+acct_auth_timeout	Não foi possível acessar os serviços de login. Verifique sua conexão e atualize a página.
 acct_confirm_code	Confirmar código
 acct_signed_in	Conectado
 acct_signed_in_as	Conectado como
@@ -184,7 +185,6 @@ acct_cloud_username	Usuário na nuvem
 acct_plan	Plano
 acct_resend_verify	Reenviar e-mail de verificação
 acct_sign_out	Sair
-acct_cloud_sandbox	Kumkaj Cloud (ambiente de testes)
 acct_current_password	Senha atual
 acct_email_for_password	E-mail para entrar com senha
 acct_new_password	Nova senha
@@ -203,7 +203,7 @@ shop_cart	Carrinho
 shop_cart_empty_hint	Seu carrinho está vazio. Adicione Steady, Swift ou Priority.
 shop_checkout	Finalizar compra
 shop_clear	Limpar
-shop_checkout_hint	Finalizar compra primeiro faz você entrar na Conta e depois inicia o pagamento (simulação de testes ou Paddle quando as chaves estiverem configuradas).
+shop_checkout_hint	Finalizar compra primeiro faz você entrar na Conta e depois inicia o pagamento.
 acct_billing_hint	Planos anuais — o gateway soma os impostos no pagamento. O uso local continua grátis para sempre. Personalizado é um orçamento (pode ficar abaixo do Steady ou acima do Priority).
 shop_cloud_plans	Planos na nuvem
 acct_federated	Login federado
@@ -231,7 +231,6 @@ acct_pw_hint_add	Adicione uma senha para também entrar com e-mail (útil se um 
 acct_pw_change	Alterar senha
 acct_pw_add	Adicionar senha
 acct_billing_off	A cobrança ainda não está ativada na API da nuvem.
-acct_billing_no_provider	Nenhum provedor de pagamento real está ativado na API da nuvem (a simulação é só local).
 price_quote	Orçamento
 price_per_year	₹{amount}/ano sem impostos
 acct_pay_received	Pagamento recebido — atualizando seu plano…
@@ -279,3 +278,6 @@ plan_swift_blurb	Nuvem ativa · 25 GB · banda média
 plan_priority_blurb	Nuvem ativa · 50 GB · maior banda padrão
 plan_custom_title	Personalizado
 plan_custom_blurb	Cota e banda combinadas. O orçamento pode ficar abaixo do Steady ou acima do Priority.
+lang_search_placeholder	Busque entre {n} idiomas…
+lang_search_label	Buscar idiomas
+lang_no_match	Nenhum idioma corresponde

@@ -125,6 +125,7 @@ acct_mobile	Inombolo yeselula
 acct_send_sms	Thumela ikhodi ye-SMS
 acct_sms_code	Ikhodi ye-SMS
 acct_sms_expired	Iseshini ye-SMS iphelile — cela ikhodi entsha.
+acct_auth_timeout	Akukwazekanga ukufinyelela amasevisi okungena. Hlola uxhumano lwakho lwe-inthanethi bese uvuselela ikhasi.
 acct_confirm_code	Qinisekisa ikhodi
 acct_signed_in	Ungenile
 acct_signed_in_as	Ungene njengo
@@ -134,7 +135,7 @@ acct_cloud_username	Igama lomsebenzisi lefu
 acct_plan	Uhlelo
 acct_resend_verify	Phinda uthumele i-imeyili yokuqinisekisa
 acct_sign_out	Phuma
-acct_cloud_sandbox	Kumkaj Cloud (ukuhlola)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Iphasiwedi yamanje
 acct_email_for_password	I-imeyili yokungena ngephasiwedi
 acct_new_password	Iphasiwedi entsha
@@ -153,7 +154,7 @@ shop_cart	Inqola
 shop_cart_empty_hint	Inqola yakho ayinalutho. Engeza i-Steady, i-Swift noma i-Priority.
 shop_checkout	Khokha
 shop_clear	Sula
-shop_checkout_hint	Ukukhokha kukungenisa ekhasini le-akhawunti, bese kuqala inkokhelo (ukulingisa kokuhlola noma i-Paddle uma okhiye sebesethiwe).
+shop_checkout_hint	Ukukhokha kukungenisa ekhasini le-akhawunti, bese kuqala inkokhelo.
 acct_billing_hint	Izinhlelo zonyaka — isango lokukhokha lengeza intela lapho ukhokha. Ukusebenzisa kudivayisi yakho kuhlala kumahhala unomphela. Okwenziwe ngokwezifiso kuyisilinganiso sentengo (kungaba ngaphansi kwe-Steady noma ngaphezu kwe-Priority).
 shop_cloud_plans	Izinhlelo zefu
 acct_federated	Ukungena ngenye i-akhawunti
@@ -181,7 +182,6 @@ acct_pw_hint_add	Engeza iphasiwedi ukuze ukwazi ukungena nange-imeyili (kuyasiza
 acct_pw_change	Shintsha iphasiwedi
 acct_pw_add	Engeza iphasiwedi
 acct_billing_off	Ukukhokha akukavulwa ku-API yefu okwamanje.
-acct_billing_no_provider	Awukho umhlinzeki wangempela wokukhokha ovuliwe ku-API yefu (ukulingisa kuphela okusekudivayisi yakho).
 price_quote	Isilinganiso sentengo
 price_per_year	₹{amount}/ngonyaka ngaphandle kwentela
 acct_pay_received	Inkokhelo itholakele — kuvuselelwa uhlelo lwakho…
@@ -229,3 +229,7 @@ plan_swift_blurb	Ifu eliphilayo · 25 GB · isivinini sokudlulisa esiphakathi
 plan_priority_blurb	Ifu eliphilayo · 50 GB · isivinini sokudlulisa esiphezulu kakhulu
 plan_custom_title	Okwenziwe ngokwezifiso
 plan_custom_blurb	Isabelo nesivinini sokudlulisa okuvunyelwene ngakho. Isilinganiso sentengo singaba ngaphansi kwe-Steady noma ngaphezu kwe-Priority.
+boot_reload	Layisha kabusha
+lang_search_placeholder	Sesha izilimi eziyi-{n}…
+lang_search_label	Sesha izilimi
+lang_no_match	Akukho okuhambisanayo

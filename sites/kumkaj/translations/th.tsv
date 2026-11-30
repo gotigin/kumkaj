@@ -62,6 +62,7 @@ book_a_parcel_or_take	รับ​ฝาก​พัสดุ​หรือ​�
 save_the_bill_or_docket	บันทึก​บิล​หรือ​ใบรับ​ฝาก
 day_book_totals	ยอด​รวม​สมุด​ราย​วัน
 find_an_old_sale	ค้นหา​การ​ขาย​เก่า
+working	ทำงาน​ได้
 the_internet_is_on_and	อินเทอร์เน็ต​เปิด​อยู่ — แต่​เคาน์เตอร์​ไม่​ได้​ใช้
 things_that_leave_the_shop	สิ่ง​ที่​ออก​นอก​ร้าน เช่น ใบ​เสร็จ​ทาง WhatsApp ยัง​ต้อง​ใช้​อินเทอร์เน็ต​จึง​จะ​ไป​ถึง
 n_05_price	05 · ราคา
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ผู้​สร้าง
 made_under_gotigin	สร้าง​ภาย​ใต้ Gotigin
 trademark	เครื่องหมายการค้า
 memon_for_find_it_pronounced	ภาษา Memon แปล​ว่า “หา​มัน​ให้​เจอ” · อ่าน​ว่า go-tee-geen
+gotigin_slogan	ที่​ซึ่ง​เทคโนโลยี​พบ​การ​ค้น​พบ.
 company	บริษัท
+director	กรรมการ
 brand	แบรนด์
 concrete_business_operating_system_apps	แอป​ระบบ​ปฏิบัติ​การ​ธุรกิจ​ที่​ใช้​งาน​ได้​จริง
 products	ผลิตภัณฑ์
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	คลา​วด์​ร้าน​อาหาร​ส�
 shop_kirano_blurb	คลา​วด์​เคาน์เตอร์​ร้าน​ขาย​ของชำ​สำหรับ kirano.shop
 shop_tabiyat_blurb	คลา​วด์​เคาน์เตอร์​ร้าน​ยา​สำหรับ tabiyat.shop
 shop_open_shop	เปิด​ร้าน​ค้า
+lang_search_placeholder	ค้นหา​จาก {n} ภาษา…
+lang_search_label	ค้นหา​ภาษา
+lang_no_match	ไม่มี​ภาษา​ที่​ตรง​กัน

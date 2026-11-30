@@ -125,6 +125,7 @@ acct_mobile	Mobilā tālruņa numurs
 acct_send_sms	Nosūtīt SMS kodu
 acct_sms_code	SMS kods
 acct_sms_expired	SMS sesija ir beigusies — pieprasiet jaunu kodu.
+acct_auth_timeout	Neizdevās sazināties ar pieteikšanās pakalpojumiem. Pārbaudiet interneta savienojumu un atsvaidziniet lapu.
 acct_confirm_code	Apstiprināt kodu
 acct_signed_in	Pieteicies
 acct_signed_in_as	Pieteicies kā
@@ -134,7 +135,7 @@ acct_cloud_username	Mākoņa lietotājvārds
 acct_plan	Plāns
 acct_resend_verify	Atkārtoti nosūtīt apstiprinājuma e-pastu
 acct_sign_out	Izrakstīties
-acct_cloud_sandbox	Kumkaj Cloud (testa vide)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Pašreizējā parole
 acct_email_for_password	E-pasts pieteikšanai ar paroli
 acct_new_password	Jaunā parole
@@ -153,7 +154,7 @@ shop_cart	Grozs
 shop_cart_empty_hint	Jūsu grozs ir tukšs. Pievienojiet Steady, Swift vai Priority.
 shop_checkout	Noformēt pirkumu
 shop_clear	Notīrīt
-shop_checkout_hint	Noformējot pirkumu, vispirms piesakāties sadaļā Konts, pēc tam sākas maksājums (testa vides simulācija vai Paddle, kad atslēgas ir iestatītas).
+shop_checkout_hint	Noformējot pirkumu, vispirms piesakāties sadaļā Konts, pēc tam sākas maksājums.
 acct_billing_hint	Gada plāni — nodokļus pievieno maksājumu starpnieks apmaksas laikā. Lokālā lietošana paliek bez maksas uz visiem laikiem. Pielāgotais plāns — pēc piedāvājuma (var būt zem Steady vai virs Priority).
 shop_cloud_plans	Mākoņa plāni
 acct_federated	Federētā pieteikšanās
@@ -181,7 +182,6 @@ acct_pw_hint_add	Pievienojiet paroli, lai varētu pieteikties arī ar e-pastu (n
 acct_pw_change	Mainīt paroli
 acct_pw_add	Pievienot paroli
 acct_billing_off	Norēķini mākoņa API vēl nav iespējoti.
-acct_billing_no_provider	Mākoņa API nav iespējots neviens īsts maksājumu pakalpojums (simulācija darbojas tikai lokāli).
 price_quote	Piedāvājums
 price_per_year	₹{amount}/gadā bez nodokļiem
 acct_pay_received	Maksājums saņemts — atjauninām jūsu plānu…
@@ -229,3 +229,7 @@ plan_swift_blurb	Aktīvs mākonis · 25 GB · vidējs joslas platums
 plan_priority_blurb	Aktīvs mākonis · 50 GB · lielākais standarta joslas platums
 plan_custom_title	Pielāgots
 plan_custom_blurb	Saskaņota kvota un joslas platums. Piedāvājums var būt zem Steady vai virs Priority.
+boot_reload	Pārlādēt
+lang_search_placeholder	Meklējiet starp {n} valodām…
+lang_search_label	Valodu meklēšana
+lang_no_match	Neatbilst neviena valoda

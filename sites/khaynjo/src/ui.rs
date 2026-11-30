@@ -267,6 +267,11 @@ script_mod! {
         }
     }
     let Headline = Markdown{
+        // Display copy may draw below its last line: Malayalam below-base
+        // stacks (ല്ല) hang deeper than the Plex descender the row is
+        // measured with, and the block clip cut them flat. The next block
+        // sits a spacing below; across, the column still clips.
+        clip_y: false
         selectable: true
         height: Fit
         paragraph_spacing: 0.
@@ -384,6 +389,8 @@ script_mod! {
     // ---- Section type ---------------------------------------------------
     // Section titles (H2) and card titles (H3) — Baloo, maroon on cream.
     let H2 = Markdown{
+        // Deep script stacks draw below the last line (see Headline).
+        clip_y: false
         selectable: true
         height: Fit
         paragraph_spacing: 0.
@@ -404,6 +411,8 @@ script_mod! {
         }
     }
     let H3 = Markdown{
+        // Deep script stacks draw below the last line (see Headline).
+        clip_y: false
         selectable: true
         height: Fit
         paragraph_spacing: 0.
@@ -738,16 +747,24 @@ script_mod! {
             draw_block +: { selection_color: #xCFE3FFFF }
         }
     }
-    // Trust line: a green check dot + short claim.
+    // Trust line: a green check dot + short claim. The claim wraps: a one-line
+    // Fit label ran off 390 px phones in Russian, Czech, Bengali … (and lost
+    // its last letter in English at 320). The dot sits on the first line, at
+    // the reading start (main.rs mirror_page puts it right of the claim for
+    // right-to-left packs).
     let Trust = View{
-        width: Fit height: Fit
+        width: Fill height: Fit
         flow: Right
         spacing: 8
-        align: Align{y: 0.5}
-        RoundedView{width: 10 height: 10 draw_bg +: {color: BillLine border_radius: 5.}}
+        align: Align{y: 0.0}
+        RoundedView{
+            width: 10 height: 10
+            margin: Inset{top: 5. bottom: 0. left: 0. right: 0.}
+            draw_bg +: {color: BillLine border_radius: 5.}
+        }
         label := Markdown{
             selectable: true
-            width: Fit height: Fit
+            width: Fill height: Fit
             padding: 0.
             paragraph_spacing: 0.
             pre_code_spacing: 0.
@@ -868,7 +885,8 @@ script_mod! {
         bg_served := RoundedView{visible: false width: Fill height: Fill draw_bg +: {color: ServedFill border_color: ServedLine border_size: 2. border_radius: 14.}}
         bg_bill := RoundedView{visible: false width: Fill height: Fill draw_bg +: {color: BillFill border_color: BillLine border_size: 2. border_radius: 14.}}
         bg_paid := RoundedView{visible: false width: Fill height: Fill draw_bg +: {color: PaidFill border_color: PaidLine border_size: 2. border_radius: 14.}}
-        View{
+        // `body`: its padding mirrors for RTL packs (main.rs apply_lang).
+        body := View{
             width: Fill height: Fill
             flow: Down
             spacing: 2
@@ -892,7 +910,9 @@ script_mod! {
             }
             word := Markdown{
                 selectable: false
-                width: Fit height: Fit
+                // Fill: a status wider than the tile wraps between its words
+                // (main.rs fit_copy; Polish "Rachunek wydrukowany" was cut).
+                width: Fill height: Fit
                 padding: 0.
                 paragraph_spacing: 0.
                 pre_code_spacing: 0.
@@ -1187,6 +1207,15 @@ script_mod! {
                                         flow: Down
                                         spacing: 20
                                         hero_pill := Pill{label.body: "Restaurant POS · free forever"}
+                                        // Same words, wrapping: shown instead of hero_pill when the
+                                        // language's pill is wider than the column even at the
+                                        // smallest fit size (Malagasy at 390 px; main.rs fit_copy).
+                                        hero_pill_wrap := Pill{
+                                            visible: false
+                                            width: Fill
+                                            label.width: Fill
+                                            label.body: "Restaurant POS · free forever"
+                                        }
                                         hero_title := HeroTitle{body: "Lunch rush. No internet. No problem."}
                                         Lede{body: "Khaynjo runs your floor, kitchen and counter on devices you already own — from table to kitchen to bill, with or without the internet."}
                                         hero_cta := CtaRow{}

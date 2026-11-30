@@ -122,6 +122,7 @@ acct_mobile	Rhif ffôn symudol
 acct_send_sms	Anfon cod SMS
 acct_sms_code	Cod SMS
 acct_sms_expired	Mae sesiwn SMS wedi dod i ben — gofynnwch am god newydd.
+acct_auth_timeout	Methu cysylltu â’r gwasanaethau mewngofnodi. Gwiriwch eich cysylltiad rhyngrwyd ac adnewyddwch y dudalen.
 acct_confirm_code	Cadarnhau’r cod
 acct_signed_in	Wedi mewngofnodi
 acct_signed_in_as	Wedi mewngofnodi fel
@@ -131,7 +132,6 @@ acct_cloud_username	Enw defnyddiwr y cwmwl
 acct_plan	Cynllun
 acct_resend_verify	Ailanfon e-bost dilysu
 acct_sign_out	Allgofnodi
-acct_cloud_sandbox	Kumkaj Cloud (amgylchedd prawf)
 acct_current_password	Cyfrinair presennol
 acct_email_for_password	E-bost ar gyfer mewngofnodi â chyfrinair
 acct_new_password	Cyfrinair newydd
@@ -150,7 +150,7 @@ shop_cart	Basged
 shop_cart_empty_hint	Mae eich basged yn wag. Ychwanegwch Steady, Swift neu Priority.
 shop_checkout	Talu
 shop_clear	Clirio
-shop_checkout_hint	Mae talu’n eich mewngofnodi ar Cyfrif yn gyntaf, yna’n dechrau’r taliad (efelychiad yn yr amgylchedd prawf neu Paddle pan fydd allweddi wedi’u gosod).
+shop_checkout_hint	Mae talu’n eich mewngofnodi ar dudalen eich cyfrif yn gyntaf, yna’n dechrau’r taliad.
 acct_billing_hint	Cynlluniau blynyddol — y porth talu sy’n ychwanegu treth wrth dalu. Mae defnydd lleol yn aros am ddim am byth. Dyfynbris yw’r cynllun pwrpasol (gall fod yn is na Steady neu’n uwch na Priority).
 shop_cloud_plans	Cynlluniau cwmwl
 acct_federated	Mewngofnodi ffederal
@@ -178,7 +178,6 @@ acct_pw_hint_add	Ychwanegwch gyfrinair er mwyn gallu mewngofnodi ag e-bost hefyd
 acct_pw_change	Newid cyfrinair
 acct_pw_add	Ychwanegu cyfrinair
 acct_billing_off	Nid yw bilio wedi’i alluogi ar API y cwmwl eto.
-acct_billing_no_provider	Does dim darparwr bilio go iawn wedi’i alluogi ar API y cwmwl (lleol yn unig yw’r efelychiad).
 price_quote	Dyfynbris
 price_per_year	₹{amount}/blwyddyn heb dreth
 acct_pay_received	Taliad wedi’i dderbyn — yn adnewyddu eich cynllun…
@@ -226,3 +225,13 @@ plan_swift_blurb	Cwmwl byw · 25 GB · lled band canolig
 plan_priority_blurb	Cwmwl byw · 50 GB · y lled band safonol uchaf
 plan_custom_title	Pwrpasol
 plan_custom_blurb	Cwota a lled band wedi’u cytuno. Gall y dyfynbris fod yn is na Steady neu’n uwch na Priority.
+boot_loading	Wrthi’n llwytho…
+boot_starting	Wrthi’n cychwyn…
+boot_reload	Ail-lwytho
+boot_slow	Gall cysylltiad araf gymryd ychydig yn hirach.
+boot_load_failed	Methu llwytho’r dudalen hon. Gwiriwch y cysylltiad.
+boot_start_failed	Methu cychwyn y dudalen hon.
+boot_no_webgl	Mae angen WebGL ar y dudalen hon, ond mae wedi’i ddiffodd yn y porwr hwn.
+lang_search_placeholder	Chwilio drwy {n} o ieithoedd…
+lang_search_label	Chwilio ieithoedd
+lang_no_match	Dim yn cyfateb

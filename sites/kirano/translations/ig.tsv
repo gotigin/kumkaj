@@ -125,6 +125,7 @@ acct_mobile	Nọmba ekwentị
 acct_send_sms	Ziga koodu SMS
 acct_sms_code	Koodu SMS
 acct_sms_expired	Oge SMS agwụla — rịọ koodu ọhụrụ.
+acct_auth_timeout	Anyị enweghị ike iru ọrụ ịbanye. Lelee njikọ ịntanetị gị, wee mee ka ibe a dị ọhụrụ.
 acct_confirm_code	Kwado koodu
 acct_signed_in	Ị banyela
 acct_signed_in_as	Ị banyere dịka
@@ -134,7 +135,7 @@ acct_cloud_username	Aha njirimara igwe ojii
 acct_plan	Atụmatụ
 acct_resend_verify	Ziga ozi-e nkwenye ọzọ
 acct_sign_out	Pụọ
-acct_cloud_sandbox	Kumkaj Cloud (ule)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Okwuntughe dị ugbu a
 acct_email_for_password	Ozi-e maka ịbanye na okwuntughe
 acct_new_password	Okwuntughe ọhụrụ
@@ -153,7 +154,7 @@ shop_cart	Nkata
 shop_cart_empty_hint	Nkata gị tọgbọ chakoo. Tinye Steady, Swift ma ọ bụ Priority.
 shop_checkout	Kwụọ ụgwọ
 shop_clear	Hichapụ
-shop_checkout_hint	Ịkwụ ụgwọ na-abanye gị na Akaụntụ, wee bido ịkwụ ụgwọ (nṅomi ule ma ọ bụ Paddle mgbe e tinyere igodo).
+shop_checkout_hint	Ịkwụ ụgwọ na-abanye gị na Akaụntụ, wee bido ịkwụ ụgwọ.
 acct_billing_hint	Atụmatụ kwa afọ — ọnụ ụzọ ịkwụ ụgwọ na-agbakwunye ụtụ isi n’oge ịkwụ ụgwọ. Iji ya na ngwaọrụ gị na-anọgide n’efu ruo mgbe ebighị ebi. Nke ahaziri iche bụ atụmatụ ọnụahịa (ọ nwere ike ịdị ala karịa Steady ma ọ bụ ịdị elu karịa Priority).
 shop_cloud_plans	Atụmatụ igwe ojii
 acct_federated	Ịbanye site n’akaụntụ ọzọ
@@ -181,7 +182,6 @@ acct_pw_hint_add	Tinye okwuntughe ka i nwekwa ike iji ozi-e banye (ọ bara uru 
 acct_pw_change	Gbanwee okwuntughe
 acct_pw_add	Tinye okwuntughe
 acct_billing_off	A gbanyebeghị ịkwụ ụgwọ na API igwe ojii.
-acct_billing_no_provider	A gbanyeghị ezigbo onye na-enye ọrụ ịkwụ ụgwọ na API igwe ojii (nṅomi naanị dị na ngwaọrụ gị).
 price_quote	Atụmatụ ọnụahịa
 price_per_year	₹{amount}/afọ na-agụnyeghị ụtụ isi
 acct_pay_received	A natara ụgwọ — a na-emelite atụmatụ gị…
@@ -229,3 +229,7 @@ plan_swift_blurb	Igwe ojii dị ndụ · 25 GB · ọsọ nnyefe data etiti
 plan_priority_blurb	Igwe ojii dị ndụ · 50 GB · ọsọ nnyefe data nkịtị kachasị elu
 plan_custom_title	Ahaziri iche
 plan_custom_blurb	Oke na ọsọ nnyefe data e kwekọrịtara. Atụmatụ ọnụahịa nwere ike ịdị ala karịa Steady ma ọ bụ ịdị elu karịa Priority.
+boot_reload	Buo ọzọ
+lang_search_placeholder	Chọọ n’ime asụsụ {n}…
+lang_search_label	Chọọ asụsụ
+lang_no_match	Ọ dịghị ihe dabara

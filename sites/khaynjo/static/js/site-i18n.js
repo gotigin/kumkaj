@@ -21,6 +21,7 @@
 
   var STAND_IN = "@@EN@@ ";
   var packs = {}; // table code → { key: text }
+  var loading = {}; // table code → its fetch, while it runs
   var shown = "en";
 
   function tableOf(code) {
@@ -53,13 +54,18 @@
     return out;
   }
 
+  /** The pack for `code` (`{}` for English or a pack that did not load).
+   *  lang-nav.js reads its picker words through this too: one fetch. */
   function load(code) {
     var table = tableOf(code);
     if (code === "en" || packs[table]) return Promise.resolve(packs[table] || {});
-    return fetch("/i18n/" + encodeURIComponent(table) + ".tsv", { cache: "default" })
+    if (loading[table]) return loading[table];
+    loading[table] = fetch("/i18n/" + encodeURIComponent(table) + ".tsv", { cache: "default" })
       .then(function (r) { return r.ok ? r.text() : ""; })
       .then(function (t) { packs[table] = parse(t); return packs[table]; })
       .catch(function () { packs[table] = {}; return packs[table]; });
+    loading[table].then(function () { delete loading[table]; });
+    return loading[table];
   }
 
   /** Text for `key` in the shown language, else `english`. */
@@ -101,7 +107,7 @@
   }
 
   window.siteT = siteT;
-  window.__SITE_I18N__ = { show: show, paint: paint };
+  window.__SITE_I18N__ = { show: show, paint: paint, load: load };
 
   function start() {
     var api = window.__SITE_LANG__;

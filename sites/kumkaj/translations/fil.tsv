@@ -62,6 +62,7 @@ book_a_parcel_or_take	Mag-book ng parsela o kumuha ng order
 save_the_bill_or_docket	I-save ang singil o docket
 day_book_totals	Mga kabuuan ng talaan ng araw
 find_an_old_sale	Hanapin ang lumang benta
+working	Gumagana
 the_internet_is_on_and	Bukas ang internet — at hindi ito ginagamit ng kaunter.
 things_that_leave_the_shop	Kailangan pa rin ng internet para makarating ang mga lumalabas sa tindahan, tulad ng resibo sa WhatsApp.
 n_05_price	05 · PRESYO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · SINO ANG GUMAGAWA
 made_under_gotigin	Ginawa sa ilalim ng Gotigin.
 trademark	TATAK-PANGKALAKAL
 memon_for_find_it_pronounced	Sa Memon, “hanapin ito” · bigkas: go-tee-geen
+gotigin_slogan	Kung saan nagtatagpo ang teknolohiya at ang pagtuklas.
 company	KUMPANYA
+director	Direktor
 brand	TATAK
 concrete_business_operating_system_apps	Mga app ng tunay na sistema ng operasyon ng negosyo
 products	MGA PRODUKTO
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud ng restawran para sa khaynjo.com
 shop_kirano_blurb	Cloud ng kaunter ng sari-sari para sa kirano.shop
 shop_tabiyat_blurb	Cloud ng kaunter ng botika para sa tabiyat.shop
 shop_open_shop	Buksan ang tindahan
+lang_search_placeholder	Maghanap sa {n} wika…
+lang_search_label	Maghanap ng wika
+lang_no_match	Walang tumutugma

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Принять посылку или заказ
 save_the_bill_or_docket	Сохранить счёт или накладную
 day_book_totals	Итоги дневной книги
 find_an_old_sale	Найти старую продажу
+working	Работает
 the_internet_is_on_and	Интернет включён — но стойка им не пользуется.
 things_that_leave_the_shop	То, что уходит из магазина, например чек в WhatsApp, всё равно требует интернета, чтобы дойти.
 n_05_price	05 · ЦЕНА
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · КТО ДЕЛАЕТ
 made_under_gotigin	Сделано под Gotigin.
 trademark	ТОВАРНЫЙ ЗНАК
 memon_for_find_it_pronounced	На мемони «найди это» · произносится go-tee-geen
+gotigin_slogan	Там, где технология встречается с открытием.
 company	КОМПАНИЯ
+director	Директор
 brand	БРЕНД
 concrete_business_operating_system_apps	Конкретные приложения — операционные системы для бизнеса
 products	ПРОДУКТЫ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Облако ресторана для khaynjo.com
 shop_kirano_blurb	Облако кассы продуктового магазина для kirano.shop
 shop_tabiyat_blurb	Облако кассы аптеки для tabiyat.shop
 shop_open_shop	Открыть магазин
+lang_search_placeholder	Поиск среди {n} языков…
+lang_search_label	Поиск языка
+lang_no_match	Совпадений нет

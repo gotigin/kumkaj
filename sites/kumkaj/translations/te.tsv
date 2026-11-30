@@ -62,6 +62,7 @@ book_a_parcel_or_take	పార్సెల్ బుక్ చేయండి �
 save_the_bill_or_docket	బిల్ లేదా డాకెట్ సేవ్ చేయండి
 day_book_totals	రోజు పుస్తకం మొత్తాలు
 find_an_old_sale	పాత అమ్మకం వెతకండి
+working	పనిచేస్తోంది
 the_internet_is_on_and	ఇంటర్నెట్ ఆన్‌లో ఉంది — కానీ కౌంటర్ దాన్ని వాడటం లేదు.
 things_that_leave_the_shop	షాప్ బయటకు వెళ్లేవి, ఉదాహరణకు WhatsApp రసీదు, చేరడానికి ఇంకా ఇంటర్నెట్ అవసరం.
 n_05_price	05 · ధర
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · దీన్ని ఎవరు తయారు చే�
 made_under_gotigin	Gotigin కింద తయారైంది.
 trademark	ట్రేడ్‌మార్క్
 memon_for_find_it_pronounced	మేమన్ భాషలో “కనుగొను” · ఉచ్చారణ గో-టీ-గీన్
+gotigin_slogan	సాంకేతికత ఆవిష్కరణను కలిసే చోటు.
 company	కంపెనీ
+director	డైరెక్టర్
 brand	బ్రాండ్
 concrete_business_operating_system_apps	నిజమైన బిజినెస్ ఆపరేటింగ్ సిస్టమ్ యాప్‌లు
 products	ప్రోడక్ట్‌లు
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com కోసం రెస్టారెంట్ �
 shop_kirano_blurb	kirano.shop కోసం కిరాణా కౌంటర్ క్లౌడ్
 shop_tabiyat_blurb	tabiyat.shop కోసం ఫార్మసీ కౌంటర్ క్లౌడ్
 shop_open_shop	షాప్ తెరవండి
+lang_search_placeholder	{n} భాషల్లో వెతకండి…
+lang_search_label	భాషలను వెతకండి
+lang_no_match	ఏదీ సరిపోలలేదు

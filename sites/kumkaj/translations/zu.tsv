@@ -62,6 +62,7 @@ book_a_parcel_or_take	Bhuka iphasela noma uthathe i-oda
 save_the_bill_or_docket	Londoloza ibhili noma idokhethi
 day_book_totals	Izingqikithi zencwadi yosuku
 find_an_old_sale	Thola ukuthengisa kwakudala
+working	Kuyasebenza
 the_internet_is_on_and	I-inthanethi ivuliwe — futhi ikhawunta ayiyisebenzisi.
 things_that_leave_the_shop	Izinto eziphuma esitolo, njengerisidi le-WhatsApp, zisadinga i-inthanethi ukuze zifike.
 n_05_price	05 · INTENGO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · UBANI OYENZAYO
 made_under_gotigin	Kwenziwe ngaphansi kwe-Gotigin.
 trademark	UPHAWU LOHWEBO
 memon_for_find_it_pronounced	Igama lesi-Memon elisho “yithole” · liphinyiswa ngokuthi go-tee-geen
+gotigin_slogan	Lapho ubuchwepheshe buhlangana nokutholwa.
 company	INKAMPANI
+director	Umqondisi
 brand	UPHAWU
 concrete_business_operating_system_apps	Ama-app ezinhlelo zokusebenza zebhizinisi ezibambekayo
 products	IMIKHIQIZO
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Ifu lendawo yokudlela le-khaynjo.com
 shop_kirano_blurb	Ifu lekhawunta yesitolo sokudla le-kirano.shop
 shop_tabiyat_blurb	Ifu lekhawunta yekhemisi le-tabiyat.shop
 shop_open_shop	Vula isitolo
+lang_search_placeholder	Sesha izilimi eziyi-{n}…
+lang_search_label	Sesha izilimi
+lang_no_match	Akukho okuhambisanayo

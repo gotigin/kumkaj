@@ -49,6 +49,11 @@ echo "vendor ready: $VENDOR"
 # Kumkaj's fixes on top of upstream Makepad, applied in this order. The
 # vendor tree is rebuilt from scratch above, so every patch must apply
 # cleanly; a failure stops the script instead of leaving a half-patched tree.
+# --fuzz=0: a hunk whose context no longer matches must FAIL, never land
+# somewhere else (Wadhu, which applies many of these patches, found fuzz had
+# put Rust into scroll_bar.rs's script DSL). Regenerate a patch from a real
+# before/after tree, never hand-edit hunks (docs/DEV.md, "Local Makepad 2
+# tree" and § Text selection → Patch hygiene).
 # vendor/makepad is gitignored: a change made there without a patch here is
 # lost on the next setup.
 PATCHES=(
@@ -138,14 +143,23 @@ PATCHES=(
   line_break_uax14                  # wrap at UAX #14 break opportunities (+ tailorings) instead of word bounds
   rtl_paragraph_direction           # a paragraph starting with U+200F (or U+061C) is laid out right to left
   widget_tree_lookup_exact          # name-index lookups return exactly what the walk would (no detached / out-of-order answers), cached
+  web_to_wasm_block_skip            # wasm: JS→wasm buffers with 2+ messages (tab hide/show, link open) read each block from its stored end (was to_wasm.rs:181 panic)
+  sdf_hairline_glyph_no_box         # SDF of a glyph with no fully covered pixel (thin 。 ring at some sizes) is a real field, not a gray box
+  text_atlas_pressure               # CJK at DPR 3+: no MSDF slots on no-thread wasm, a declined MSDF upgrade never resets the atlas, a frame that overflows an empty atlas shrinks glyph resolution (was garbled text)
+  rtl_row_hanging_space             # RTL rows: later pieces of a row (the hanging space) go on its left, a Latin-only row keeps RTL levels; full rows meet the right margin, none clipped at the left
+  line_break_complex_runs_whole     # Thai/Lao/Khmer/Burmese without U+200B: a run stays whole between spaces (0.5 kg แรก no longer wraps as แร / ก); over-long runs still break by grapheme
+  row_hanging_space_align           # a wrapped row's hanging spaces are left out of its alignment (right end LTR, left end RTL): right/centred rows end at their edge or sit exactly centred
+  web_manifest_dir_no_host_path     # wasm: script_mod!/script! keep env!("CARGO_MANIFEST_DIR") on native only; wasm32 gets a host-free stand-in (/makepad/<dir>, /workspace/<dir>, /crate/<name>) that keeps the layout resource paths are matched against, and crate_resource_unmapped no longer prints abs_path (was 4 /home/… strings per site .wasm and in its console)
 )
 for name in "${PATCHES[@]}"; do
-  patch -p1 --forward --no-backup-if-mismatch --quiet -d "$VENDOR" \
+  patch -p1 --forward --fuzz=0 --no-backup-if-mismatch --quiet -d "$VENDOR" \
     < "$ROOT/patches/makepad/$name.rs.patch"
   echo "Applied $name"
 done
 
 # Real API migrations for newer rustc (associated MAX/MIN, Atomic::try_update).
-bash "$ROOT/scripts/fix-makepad-rust-deprecations.sh"
+# Only this tree: vendor/makepad-full (cargo-makepad's) is the Android
+# scripts' to migrate, never rebuilt or touched here.
+bash "$ROOT/scripts/fix-makepad-rust-deprecations.sh" "$VENDOR"
 
 echo "Done. Makepad 2 at vendor/makepad (stock direction, no invert_scroll)."

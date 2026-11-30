@@ -122,6 +122,7 @@ acct_mobile	Բջջային համար
 acct_send_sms	Ուղարկել SMS կոդը
 acct_sms_code	SMS կոդ
 acct_sms_expired	SMS նստաշրջանը ավարտվել է — խնդրեք նոր կոդ։
+acct_auth_timeout	Չհաջողվեց կապ հաստատել մուտքի ծառայությունների հետ։ Ստուգեք ինտերնետային կապը և թարմացրեք էջը։
 acct_confirm_code	Հաստատել կոդը
 acct_signed_in	Մուտք եք գործել
 acct_signed_in_as	Մուտք եք գործել որպես
@@ -131,7 +132,6 @@ acct_cloud_username	Ամպի օգտանուն
 acct_plan	Պլան
 acct_resend_verify	Կրկին ուղարկել հաստատման նամակը
 acct_sign_out	Ելք
-acct_cloud_sandbox	Kumkaj Cloud (փորձնական)
 acct_current_password	Ընթացիկ գաղտնաբառ
 acct_email_for_password	Էլ. փոստ գաղտնաբառով մուտքի համար
 acct_new_password	Նոր գաղտնաբառ
@@ -150,7 +150,7 @@ shop_cart	Զամբյուղ
 shop_cart_empty_hint	Ձեր զամբյուղը դատարկ է։ Ավելացրեք Steady, Swift կամ Priority։
 shop_checkout	Վճարում
 shop_clear	Մաքրել
-shop_checkout_hint	Վճարումը նախ մուտք է գործում «Հաշիվ»-ում, ապա սկսում վճարումը (փորձնական նմանակում կամ Paddle, երբ բանալիները կարգավորված են)։
+shop_checkout_hint	Վճարման ժամանակ նախ մուտք եք գործում ձեր հաշվի էջում, ապա սկսվում է վճարումը։
 acct_billing_hint	Տարեկան պլաններ՝ հարկն ավելացնում է վճարային համակարգը վճարման պահին։ Տեղային օգտագործումը մնում է ընդմիշտ անվճար։ Անհատական պլանը գնային առաջարկ է (կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր)։
 shop_cloud_plans	Ամպային պլաններ
 acct_federated	Մուտք այլ հաշվով
@@ -178,7 +178,6 @@ acct_pw_hint_add	Ավելացրեք գաղտնաբառ, որպեսզի կարո�
 acct_pw_change	Փոխել գաղտնաբառը
 acct_pw_add	Ավելացնել գաղտնաբառ
 acct_billing_off	Ամպային API-ում վճարումները դեռ միացված չեն։
-acct_billing_no_provider	Ամպային API-ում իրական վճարային մատակարար միացված չէ (նմանակումը միայն տեղային է)։
 price_quote	Գնային առաջարկ
 price_per_year	₹{amount}/տարի առանց հարկի
 acct_pay_received	Վճարումը ստացվեց՝ ձեր պլանը թարմացվում է…
@@ -226,3 +225,13 @@ plan_swift_blurb	Կենդանի ամպ · 25 GB · միջին թողունակո
 plan_priority_blurb	Կենդանի ամպ · 50 GB · ամենաբարձր ստանդարտ թողունակություն
 plan_custom_title	Անհատական
 plan_custom_blurb	Համաձայնեցված քվոտա և թողունակություն։ Առաջարկը կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր։
+boot_loading	Բեռնվում է…
+boot_starting	Գործարկվում է…
+boot_reload	Վերաբեռնել
+boot_slow	Դանդաղ կապի դեպքում կարող է մի փոքր ավելի երկար տևել։
+boot_load_failed	Այս էջը չհաջողվեց բեռնել։ Ստուգեք կապը։
+boot_start_failed	Այս էջը չհաջողվեց գործարկել։
+boot_no_webgl	Այս էջին անհրաժեշտ է WebGL, որն այս դիտարկիչում անջատված է։
+lang_search_placeholder	Որոնել {n} լեզուների մեջ…
+lang_search_label	Լեզուների որոնում
+lang_no_match	Համապատասխանություն չկա

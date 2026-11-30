@@ -62,6 +62,7 @@ book_a_parcel_or_take	Cláraigh beartán nó glac ordú
 save_the_bill_or_docket	Sábháil an bille nó an duillín seachadta
 day_book_totals	Iomláin an leabhair lae
 find_an_old_sale	Aimsigh seandíolachán
+working	Ag obair
 the_internet_is_on_and	Tá an t-idirlíon ar siúl — agus níl an cuntar á úsáid.
 things_that_leave_the_shop	Teastaíonn an t-idirlíon fós ó rudaí a fhágann an siopa, ar nós admháil WhatsApp, chun teacht ar an gceann scríbe.
 n_05_price	05 · PRAGHAS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · CÉ A DHÉANANN É
 made_under_gotigin	Déanta faoi Gotigin.
 trademark	TRÁDMHARC
 memon_for_find_it_pronounced	Memon ar “aimsigh é” · fuaimnítear go-tee-geen
+gotigin_slogan	Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain.
 company	COMHLACHT
+director	Stiúrthóir
 brand	BRANDA
 concrete_business_operating_system_apps	Aipeanna córas oibriúcháin gnó nithiúla
 products	TÁIRGÍ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Néal bialainne do khaynjo.com
 shop_kirano_blurb	Néal cuntair ghrósaera do kirano.shop
 shop_tabiyat_blurb	Néal cuntair chógaslainne do tabiyat.shop
 shop_open_shop	Oscail siopa
+lang_search_placeholder	Cuardaigh {n} teanga…
+lang_search_label	Cuardaigh teangacha
+lang_no_match	Níl aon mheaitseáil

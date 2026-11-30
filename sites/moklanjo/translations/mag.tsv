@@ -149,6 +149,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजऽ
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खतम हो गेल — नया कोड मांगू।
+acct_auth_timeout	साइन-इन सेवा से संपर्क न हो सकल। अपन इंटरनेट संपर्क जांचऽ आउ पन्ना ताजा करऽ।
 acct_confirm_code	कोड पक्का करऽ
 acct_signed_in	साइन इन हो गेल
 acct_signed_in_as	ई रूप में साइन इन
@@ -158,7 +159,7 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुष्टि ईमेल फिन से भेजऽ
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	अभी के पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन खातिर ईमेल
 acct_new_password	नया पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तोहर कार्ट खाली हे। Steady, Swift या Priority जोड़ऽ।
 shop_checkout	चेकआउट
 shop_clear	मिटावऽ
-shop_checkout_hint	चेकआउट तोहरा खाता में साइन इन करावऽ हे, फिन भुगतान सुरू करऽ हे (सैंडबॉक्स मॉक, या कुंजी सेट रहे पर Paddle)।
+shop_checkout_hint	चेकआउट तोहरा खाता में साइन इन करावऽ हे, फिन भुगतान सुरू करऽ हे।
 acct_billing_hint	सालाना प्लान — चेकआउट पर गेटवे टैक्स जोड़ऽ हे। लोकल इस्तेमाल हमेशा मुफ्त रहऽ हे। कस्टम एगो कोटेशन हे (Steady से कम या Priority से जादे हो सकऽ हे)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	एगो पासवर्ड जोड़ऽ ताकि �
 acct_pw_change	पासवर्ड बदलऽ
 acct_pw_add	पासवर्ड जोड़ऽ
 acct_billing_off	क्लाउड API पर बिलिंग अभी चालू नञ् हे।
-acct_billing_no_provider	क्लाउड API पर कोय असली बिलिंग प्रोवाइडर चालू नञ् हे (मॉक खाली लोकल हे)।
 price_quote	कोटेशन
 price_per_year	₹{amount}/साल, टैक्स छोड़ के
 acct_pay_received	भुगतान मिल गेल — तोहर प्लान ताजा हो रहल हे…
@@ -253,3 +253,19 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · बीच के �
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सबसे ऊँच मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा आउ बैंडविड्थ। कोटेशन Steady से कम या Priority से जादे हो सकऽ हे।
+boot_aria	Moklanjo लोड हो रहल हे
+boot_line_desk	बुक करऽ। लेबल लगावऽ। सौंपऽ। ट्रैक करऽ। हिसाब करऽ।
+boot_line_offline	एगो कूरियर डेस्क, इंटरनेट रहे चाहे नञ् रहे
+boot_line_books	पार्टी, बही, COD, लेबल आउ ट्रैकिंग
+boot_loading	लोड हो रहल हे…
+boot_loading_percent	लोड हो रहल हे {percent}%
+boot_starting	सुरू हो रहल हे…
+boot_slow	धीमा संपर्क पर तनी जादे समय लग सकऽ हे।
+boot_failed_network	ई पन्ना लोड नञ् हो सकल। संपर्क जांचऽ।
+boot_failed_status	ई पन्ना लोड नञ् हो सकल ({status})।
+boot_failed_start	ई पन्ना सुरू नञ् हो सकल।
+boot_no_webgl	ई पन्ना के WebGL चाही, जे ई ब्राउजर में बंद हे।
+boot_reload	फिन से लोड करऽ
+lang_search_placeholder	{n} भाषा में खोजऽ…
+lang_search_label	भाषा खोजऽ
+lang_no_match	कुछ नञ् मिलल

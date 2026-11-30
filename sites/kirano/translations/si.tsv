@@ -125,6 +125,7 @@ acct_mobile	ජංගම අංකය
 acct_send_sms	SMS කේතය යවන්න
 acct_sms_code	SMS කේතය
 acct_sms_expired	SMS සැසිය කල් ඉකුත් විය — නව කේතයක් ඉල්ලන්න.
+acct_auth_timeout	පිවිසුම් සේවා වෙත ළඟා විය නොහැකි විය. ඔබේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර පිටුව නැවත පූරණය කරන්න.
 acct_confirm_code	කේතය තහවුරු කරන්න
 acct_signed_in	පිවිසී ඇත
 acct_signed_in_as	පිවිසී ඇත්තේ
@@ -134,7 +135,7 @@ acct_cloud_username	වලාකුළු පරිශීලක නාමය
 acct_plan	සැලසුම
 acct_resend_verify	තහවුරු කිරීමේ ඊමේල් නැවත යවන්න
 acct_sign_out	නික්මෙන්න
-acct_cloud_sandbox	Kumkaj Cloud (පරීක්ෂණ පරිසරය)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	වත්මන් මුරපදය
 acct_email_for_password	මුරපද පිවිසුම සඳහා ඊමේල්
 acct_new_password	නව මුරපදය
@@ -153,7 +154,7 @@ shop_cart	කූඩය
 shop_cart_empty_hint	ඔබේ කූඩය හිස්ය. Steady, Swift හෝ Priority එක් කරන්න.
 shop_checkout	ගෙවීම
 shop_clear	හිස් කරන්න
-shop_checkout_hint	ගෙවීම ඔබව ගිණුමට පිවිසවා, පසුව ගෙවීම ආරම්භ කරයි (පරීක්ෂණ අනුකරණය, හෝ යතුරු සකසා ඇති විට Paddle).
+shop_checkout_hint	ගෙවීම ඔබව ගිණුමට පිවිසවා, පසුව ගෙවීම ආරම්භ කරයි.
 acct_billing_hint	වාර්ෂික සැලසුම් — ගෙවීමේදී ගෙවීම් දොරටුව මඟින් බදු එකතු කෙරේ. දේශීය භාවිතය සදහටම නොමිලේ. අභිරුචි සැලසුම සඳහා වෙනම මිල ගණනක් ලබා දෙනු ලැබේ (Steady ට වඩා අඩු හෝ Priority ට වඩා වැඩි විය හැක).
 shop_cloud_plans	වලාකුළු සැලසුම්
 acct_federated	ඒකාබද්ධ පිවිසුම
@@ -181,7 +182,6 @@ acct_pw_hint_add	ඊමේල් මඟින්ද පිවිසීමට ම
 acct_pw_change	මුරපදය වෙනස් කරන්න
 acct_pw_add	මුරපදය එක් කරන්න
 acct_billing_off	වලාකුළු API මත බිල්කරණය තවම සක්‍රිය කර නැත.
-acct_billing_no_provider	වලාකුළු API මත සැබෑ බිල්කරණ සපයන්නෙකු සක්‍රිය කර නැත (අනුකරණය පමණක් දේශීයව ඇත).
 price_quote	මිල ගණන
 price_per_year	₹{amount}/වසරට බදු රහිතව
 acct_pay_received	ගෙවීම ලැබුණි — ඔබේ සැලසුම යාවත්කාලීන කරමින්…
@@ -229,3 +229,7 @@ plan_swift_blurb	සජීවී වලාකුළ · 25 GB · මධ්‍ය�
 plan_priority_blurb	සජීවී වලාකුළ · 50 GB · ඉහළම සම්මත කලාප පළල
 plan_custom_title	අභිරුචි
 plan_custom_blurb	එකඟ වූ කොටස සහ කලාප පළල. මිල ගණන Steady ට වඩා අඩු හෝ Priority ට වඩා වැඩි විය හැක.
+boot_reload	නැවත පූරණය කරන්න
+lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…
+lang_search_label	භාෂා සොයන්න
+lang_no_match	ගැළපීමක් නැත

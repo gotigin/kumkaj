@@ -62,6 +62,7 @@ book_a_parcel_or_take	पोटलिकां पञ्जीकुर्वन
 save_the_bill_or_docket	देयकं डॉकेट् वा रक्षन्तु
 day_book_totals	दैनिकलेखायाः योगफलानि
 find_an_old_sale	पुरातनं विक्रयम् अन्विष्यन्तु
+working	प्रचलति
 the_internet_is_on_and	अन्तर्जालं सक्रियम् — काउण्टर् तत् न प्रयुङ्क्ते।
 things_that_leave_the_shop	ये विषयाः आपणात् बहिः गच्छन्ति, यथा WhatsApp-प्राप्तिपत्रम्, तेषां प्राप्त्यै अद्यापि अन्तर्जालम् आवश्यकम्।
 n_05_price	05 · मूल्यम्
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · कः निर्माति
 made_under_gotigin	Gotigin अन्तर्गतं निर्मितम्।
 trademark	व्यापारचिह्नम्
 memon_for_find_it_pronounced	मेमन्-भाषायां “अन्विष्यतु” · उच्चारणं गो-टी-गीन्
+gotigin_slogan	यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति.
 company	संस्था
+director	निर्देशकः
 brand	ब्राण्ड्
 concrete_business_operating_system_apps	वास्तविककार्याय व्यापार-सञ्चालन-तन्त्र-अनुप्रयोगाः
 products	उत्पादाः
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com कृते भोजनालय-मेघः
 shop_kirano_blurb	kirano.shop कृते किराणा-काउण्टर्-मेघः
 shop_tabiyat_blurb	tabiyat.shop कृते औषधालय-काउण्टर्-मेघः
 shop_open_shop	आपणम् उद्घाटयन्तु
+lang_search_placeholder	{n} भाषासु अन्विष्यन्तु…
+lang_search_label	भाषाः अन्विष्यन्तु
+lang_no_match	किमपि अनुरूपं नास्ति

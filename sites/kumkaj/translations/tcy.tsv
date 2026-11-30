@@ -62,6 +62,7 @@ book_a_parcel_or_take	ಒಂಜಿ ಪಾರ್ಸೆಲ್ ಬುಕ್ ಮಲ�
 save_the_bill_or_docket	ಬಿಲ್ ಅತ್ತಂಡ ಡಾಕೆಟ್ ಸೇವ್ ಮಲ್ಪುಲೆ
 day_book_totals	ದಿನ ಪುಸ್ತಕೊದ ಒಟ್ಟು
 find_an_old_sale	ಪರತ್ತ್ ಮಾರಾಟ ನಾಡ್ಲೆ
+working	ನಡತೊಂದುಂಡು
 the_internet_is_on_and	ಇಂಟರ್ನೆಟ್ ಆನ್ ಉಂಡು — ಬೊಕ್ಕ ಕೌಂಟರ್ ಅವೆನ್ ಬಳಸುಜಿ.
 things_that_leave_the_shop	ಅಂಗಡಿಡ್ದ್ ಪಿದಾಯಿ ಪೋಪುನವು, ಉದಾ. WhatsApp ರಸೀದಿ, ಮುಟ್ಟೆರೆ ಇತ್ತೆಲಾ ಇಂಟರ್ನೆಟ್ ಬೋಡು.
 n_05_price	05 · ಬೆಲೆ
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ಏರ್ ಮಲ್ಪುವೆರ್
 made_under_gotigin	Gotigin ದ ಅಡಿಟ್ ಮಲ್ತಿನವು.
 trademark	ಟ್ರೇಡ್‌ಮಾರ್ಕ್
 memon_for_find_it_pronounced	ಮೇಮನ್ ಬಾಸೆಡ್ “ನಾಡ್ಲೆ” · ಉಚ್ಚಾರಣೆ ಗೊ-ಟೀ-ಗೀನ್
+gotigin_slogan	ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ.
 company	ಕಂಪೆನಿ
+director	ನಿರ್ದೇಶಕ
 brand	ಬ್ರ್ಯಾಂಡ್
 concrete_business_operating_system_apps	ನಿಜವಾಯಿನ ಬೇಲೆದ ಬಿಸಿನೆಸ್ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್ ಆ್ಯಪ್‌ಲು
 products	ಪ್ರಾಡಕ್ಟ್‌ಲು
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ಗ್ ರೆಸ್ಟೋರೆಂಟ್ ಕ್�
 shop_kirano_blurb	kirano.shop ಗ್ ದಿನಸಿ ಕೌಂಟರ್ ಕ್ಲೌಡ್
 shop_tabiyat_blurb	tabiyat.shop ಗ್ ಫಾರ್ಮಸಿ ಕೌಂಟರ್ ಕ್ಲೌಡ್
 shop_open_shop	ಅಂಗಡಿ ಓಪನ್ ಮಲ್ಪುಲೆ
+lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…
+lang_search_label	ಬಾಸೆಲೆನ್ ನಾಡ್ಲೆ
+lang_no_match	ಒವ್ವೇ ಬಾಸೆ ಸರಿ ಆಪುಜಿ

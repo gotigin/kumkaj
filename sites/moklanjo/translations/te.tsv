@@ -149,6 +149,7 @@ acct_mobile	మొబైల్ నంబర్
 acct_send_sms	SMS కోడ్ పంపండి
 acct_sms_code	SMS కోడ్
 acct_sms_expired	SMS సెషన్ గడువు ముగిసింది — కొత్త కోడ్ అభ్యర్థించండి.
+acct_auth_timeout	సైన్-ఇన్ సేవలను చేరుకోవడం సాధ్యపడలేదు. మీ ఇంటర్నెట్ తనిఖీ చేసి, పేజీని రిఫ్రెష్ చేయండి.
 acct_confirm_code	కోడ్ నిర్ధారించండి
 acct_signed_in	సైన్ ఇన్ అయ్యారు
 acct_signed_in_as	సైన్ ఇన్ అయిన ఖాతా
@@ -158,7 +159,7 @@ acct_cloud_username	క్లౌడ్ యూజర్‌నేమ్
 acct_plan	ప్లాన్
 acct_resend_verify	ధృవీకరణ ఇమెయిల్ మళ్లీ పంపండి
 acct_sign_out	సైన్ అవుట్
-acct_cloud_sandbox	Kumkaj Cloud (శాండ్‌బాక్స్)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ప్రస్తుత పాస్‌వర్డ్
 acct_email_for_password	పాస్‌వర్డ్ సైన్-ఇన్ కోసం ఇమెయిల్
 acct_new_password	కొత్త పాస్‌వర్డ్
@@ -177,7 +178,7 @@ shop_cart	కార్ట్
 shop_cart_empty_hint	మీ కార్ట్ ఖాళీగా ఉంది. Steady, Swift లేదా Priority జోడించండి.
 shop_checkout	చెక్అవుట్
 shop_clear	తుడిచేయండి
-shop_checkout_hint	చెక్అవుట్ మిమ్మల్ని ఖాతాలో సైన్ ఇన్ చేయిస్తుంది, తర్వాత చెల్లింపు మొదలుపెడుతుంది (శాండ్‌బాక్స్ మాక్, లేదా కీలు సెట్ అయితే Paddle).
+shop_checkout_hint	చెక్అవుట్ మిమ్మల్ని ఖాతాలో సైన్ ఇన్ చేయిస్తుంది, తర్వాత చెల్లింపు మొదలుపెడుతుంది.
 acct_billing_hint	వార్షిక ప్లాన్లు — చెక్అవుట్‌లో గేట్‌వే పన్ను కలుపుతుంది. లోకల్ వాడకం ఎప్పటికీ ఉచితం. కస్టమ్‌కు కొటేషన్ (Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు).
 shop_cloud_plans	క్లౌడ్ ప్లాన్లు
 acct_federated	ఫెడరేటెడ్ సైన్-ఇన్
@@ -205,7 +206,6 @@ acct_pw_hint_add	పాస్‌వర్డ్ జోడించండి, అ
 acct_pw_change	పాస్‌వర్డ్ మార్చండి
 acct_pw_add	పాస్‌వర్డ్ జోడించండి
 acct_billing_off	క్లౌడ్ APIలో బిల్లింగ్ ఇంకా ఆన్ కాలేదు.
-acct_billing_no_provider	క్లౌడ్ APIలో నిజమైన బిల్లింగ్ ప్రొవైడర్ ఏదీ ఆన్‌లో లేదు (మాక్ మాత్రమే, అదీ లోకల్).
 price_quote	కొటేషన్
 price_per_year	₹{amount}/సంవత్సరం, పన్ను కాకుండా
 acct_pay_received	చెల్లింపు అందింది — మీ ప్లాన్ రిఫ్రెష్ అవుతోంది…
@@ -253,3 +253,19 @@ plan_swift_blurb	లైవ్ క్లౌడ్ · 25 GB · మధ్యస్�
 plan_priority_blurb	లైవ్ క్లౌడ్ · 50 GB · అత్యధిక ప్రామాణిక బ్యాండ్‌విడ్త్
 plan_custom_title	కస్టమ్
 plan_custom_blurb	అంగీకరించిన కోటా & బ్యాండ్‌విడ్త్. కొటేషన్ Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు.
+boot_aria	Moklanjo లోడ్ అవుతోంది
+boot_line_desk	బుక్ చేయండి. లేబుల్ వేయండి. అప్పగించండి. ట్రాక్ చేయండి. లెక్క తీర్చండి.
+boot_line_offline	ఒకే కొరియర్ డెస్క్, ఇంటర్నెట్ ఉన్నా లేకపోయినా
+boot_line_books	పార్టీలు, ఖాతా పుస్తకాలు, COD, లేబుళ్లు, ట్రాకింగ్
+boot_loading	లోడ్ అవుతోంది…
+boot_loading_percent	లోడ్ అవుతోంది {percent}%
+boot_starting	ప్రారంభమవుతోంది…
+boot_slow	కనెక్షన్ నెమ్మదిగా ఉంటే కొంచెం ఎక్కువ సమయం పట్టవచ్చు.
+boot_failed_network	ఈ పేజీ లోడ్ కాలేదు. మీ కనెక్షన్‌ను తనిఖీ చేయండి.
+boot_failed_status	ఈ పేజీ లోడ్ కాలేదు ({status}).
+boot_failed_start	ఈ పేజీ ప్రారంభం కాలేదు.
+boot_no_webgl	ఈ పేజీకి WebGL అవసరం, కానీ ఈ బ్రౌజర్‌లో అది ఆఫ్ చేసి ఉంది.
+boot_reload	మళ్లీ లోడ్ చేయండి
+lang_search_placeholder	{n} భాషల్లో వెతకండి…
+lang_search_label	భాషలను వెతకండి
+lang_no_match	ఏదీ సరిపోలలేదు

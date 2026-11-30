@@ -62,6 +62,7 @@ book_a_parcel_or_take	Rexistra un paquete ou toma un pedido
 save_the_bill_or_docket	Garda a conta ou o albará
 day_book_totals	Totais do libro do día
 find_an_old_sale	Atopa unha venda antiga
+working	Funciona
 the_internet_is_on_and	Internet está activo — e o mostrador non o usa.
 things_that_leave_the_shop	O que sae da tenda, como un recibo por WhatsApp, aínda precisa internet para chegar.
 n_05_price	05 · PREZO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · QUEN O FAI
 made_under_gotigin	Feito baixo Gotigin.
 trademark	MARCA REXISTRADA
 memon_for_find_it_pronounced	En memon significa «atópao» · pronúnciase go-tee-geen
+gotigin_slogan	Onde a tecnoloxía se atopa co descubrimento.
 company	EMPRESA
+director	Director
 brand	MARCA
 concrete_business_operating_system_apps	Aplicacións concretas de sistema operativo para empresas
 products	PRODUTOS
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Nube de restaurante para khaynjo.com
 shop_kirano_blurb	Nube da caixa de alimentación para kirano.shop
 shop_tabiyat_blurb	Nube do mostrador de farmacia para tabiyat.shop
 shop_open_shop	Abrir a tenda
+lang_search_placeholder	Busca entre {n} linguas…
+lang_search_label	Buscar linguas
+lang_no_match	Ningunha coincidencia

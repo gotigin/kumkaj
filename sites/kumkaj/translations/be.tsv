@@ -62,6 +62,7 @@ book_a_parcel_or_take	Прыняць пасылку або заказ
 save_the_bill_or_docket	Захаваць рахунак або накладную
 day_book_totals	Вынікі дзённай кнігі
 find_an_old_sale	Знайсці стары продаж
+working	Працуе
 the_internet_is_on_and	Інтэрнэт ёсць — а стойка ім не карыстаецца.
 things_that_leave_the_shop	Тое, што выходзіць за межы крамы, — напрыклад, чэк у WhatsApp, — усё ж патрабуе інтэрнэту, каб дайсці.
 n_05_price	05 · ЦАНА
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ХТО ГЭТА РОБІЦЬ
 made_under_gotigin	Створана пад маркай Gotigin.
 trademark	ГАНДЛЁВАЯ МАРКА
 memon_for_find_it_pronounced	Па-мемонску «знайдзі» · вымаўляецца go-tee-geen
+gotigin_slogan	Дзе тэхналогія сустракае адкрыццё.
 company	КАМПАНІЯ
+director	Дырэктар
 brand	БРЭНД
 concrete_business_operating_system_apps	Канкрэтныя праграмы — аперацыйныя сістэмы для бізнесу
 products	ПРАДУКТЫ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Воблака рэстарана для khaynjo.com
 shop_kirano_blurb	Воблака прадуктовай крамы для kirano.shop
 shop_tabiyat_blurb	Воблака аптэкі для tabiyat.shop
 shop_open_shop	Адкрыць краму
+lang_search_placeholder	Пошук сярод {n} моў…
+lang_search_label	Пошук мовы
+lang_no_match	Няма супадзенняў

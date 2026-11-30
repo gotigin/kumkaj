@@ -125,6 +125,7 @@ acct_mobile	ལག་ཁ་པར་ཨང་གྲངས།
 acct_send_sms	SMS ཨང་རྟགས་བསྐུར་རོགས།
 acct_sms_code	SMS ཨང་རྟགས།
 acct_sms_expired	SMS ཚོགས་འདུའི་དུས་ཚོད་ཐིམ་སོང་། — ཨང་རྟགས་གསར་པ་ཞུ།
+acct_auth_timeout	ནང་འཛུལ་ཞབས་ཞུ་དང་འབྲེལ་བ་བྱེད་མ་ཐུབ། ཁྱེད་ཀྱི་དྲ་རྒྱའི་འབྲེལ་མཐུད་ལ་བརྟག་དཔྱད་བྱས་ནས་ཤོག་ངོས་གསར་བསྐྱར་བྱེད་རོགས།
 acct_confirm_code	ཨང་རྟགས་གཏན་འཁེལ་བྱེད་རོགས།
 acct_signed_in	ནང་འཛུལ་ཟིན།
 acct_signed_in_as	འདི་ལྟར་ནང་འཛུལ།
@@ -134,7 +135,7 @@ acct_cloud_username	སྤྲིན་བེད་སྤྱོད་མིང་
 acct_plan	འཆར་གཞི།
 acct_resend_verify	ར་སྤྲོད་གློག་འཕྲིན་བསྐྱར་དུ་བསྐུར།
 acct_sign_out	ཕྱིར་ཐོན།
-acct_cloud_sandbox	Kumkaj Cloud (ཚོད་ལྟའི་ཁོར་ཡུག)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ད་ལྟའི་གསང་གྲངས།
 acct_email_for_password	གསང་གྲངས་ནང་འཛུལ་ཆེད་གློག་འཕྲིན།
 acct_new_password	གསང་གྲངས་གསར་པ།
@@ -153,7 +154,7 @@ shop_cart	ཉོ་སྒམ།
 shop_cart_empty_hint	ཁྱེད་ཀྱི་ཉོ་སྒམ་སྟོང་པ་རེད། Steady, Swift ཡང་ན་ Priority སྣོན་རོགས།
 shop_checkout	རིན་སྤྲོད།
 shop_clear	གཙང་སེལ།
-shop_checkout_hint	རིན་སྤྲོད་ཀྱིས་ཁྱེད་ཐོ་ཁོངས་སུ་ནང་འཛུལ་བྱེད་དུ་བཅུག་རྗེས་རིན་སྤྲོད་འགོ་འཛུགས། (ཚོད་ལྟའི་ཁོར་ཡུག་གི་དཔེ་བཟོ། ཡང་ན་ལྡེ་མིག་སྒྲིག་ཡོད་ན་ Paddle།)
+shop_checkout_hint	རིན་སྤྲོད་ཀྱིས་ཁྱེད་ཐོ་ཁོངས་སུ་ནང་འཛུལ་བྱེད་དུ་བཅུག་རྗེས་རིན་སྤྲོད་འགོ་འཛུགས།
 acct_billing_hint	ལོ་རེའི་འཆར་གཞི། — རིན་སྤྲོད་སྐབས་སྒོ་ལམ་གྱིས་ཁྲལ་སྣོན། ས་གནས་བེད་སྤྱོད་རྟག་ཏུ་རིན་མེད། སྒེར་བཟོ་ནི་རིན་ཐོ་ཞིག་ཡིན། (Steady ལས་དམའ་བའམ་ Priority ལས་མཐོ་བ་ཡོང་སྲིད།)
 shop_cloud_plans	སྤྲིན་འཆར་གཞི།
 acct_federated	མཉམ་འབྲེལ་ནང་འཛུལ།
@@ -181,7 +182,6 @@ acct_pw_hint_add	གློག་འཕྲིན་གྱིས་ཀྱང་ན
 acct_pw_change	གསང་གྲངས་བསྒྱུར།
 acct_pw_add	གསང་གྲངས་སྣོན།
 acct_billing_off	སྤྲིན་གྱི་ API སྟེང་རིན་སྤྲོད་ད་དུང་ཁ་ཕྱེ་མེད།
-acct_billing_no_provider	སྤྲིན་གྱི་ API སྟེང་རིན་སྤྲོད་མཁོ་སྤྲོད་པ་དངོས་ཡོད་གཅིག་ཀྱང་ཁ་ཕྱེ་མེད། (དཔེ་བཟོ་ཁོ་ན་ས་གནས་སུ་ཡོད།)
 price_quote	རིན་ཐོ།
 price_per_year	₹{amount}/ལོ། ཁྲལ་མ་ཚུད།
 acct_pay_received	རིན་སྤྲོད་འབྱོར་སོང་། — ཁྱེད་ཀྱི་འཆར་གཞི་གསར་བསྐྱར་བྱེད་བཞིན་པ…
@@ -229,3 +229,7 @@ plan_swift_blurb	དུས་ཐོག་སྤྲིན། · 25 GB · དྲ�
 plan_priority_blurb	དུས་ཐོག་སྤྲིན། · 50 GB · ཚད་ལྡན་དྲ་ཞེང་མཐོ་ཤོས།
 plan_custom_title	སྒེར་བཟོ།
 plan_custom_blurb	གྲོས་མཐུན་བྱས་པའི་ཚད་དང་དྲ་ཞེང་། རིན་ཐོ་ Steady ལས་དམའ་བའམ་ Priority ལས་མཐོ་བ་ཡོང་སྲིད།
+boot_reload	གསར་བསྐྱར།
+lang_search_placeholder	སྐད་ཡིག {n} ནང་ནས་འཚོལ་རོགས…
+lang_search_label	སྐད་ཡིག་འཚོལ་ཞིབ།
+lang_no_match	མཐུན་པ་མེད།

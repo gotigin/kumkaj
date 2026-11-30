@@ -149,6 +149,7 @@ acct_mobile	Număr de mobil
 acct_send_sms	Trimite codul prin SMS
 acct_sms_code	Cod SMS
 acct_sms_expired	Sesiunea SMS a expirat — solicită un cod nou.
+acct_auth_timeout	Nu s-au putut accesa serviciile de autentificare. Verifică-ți conexiunea la internet și reîncarcă pagina.
 acct_confirm_code	Confirmă codul
 acct_signed_in	Autentificat
 acct_signed_in_as	Autentificat ca
@@ -158,7 +159,7 @@ acct_cloud_username	Nume de utilizator în cloud
 acct_plan	Abonament
 acct_resend_verify	Retrimite e-mailul de verificare
 acct_sign_out	Deconectare
-acct_cloud_sandbox	Kumkaj Cloud (mediu de test)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Parola actuală
 acct_email_for_password	E-mail pentru autentificarea cu parolă
 acct_new_password	Parola nouă
@@ -177,7 +178,7 @@ shop_cart	Coș
 shop_cart_empty_hint	Coșul tău e gol. Adaugă Steady, Swift sau Priority.
 shop_checkout	Finalizează comanda
 shop_clear	Golește
-shop_checkout_hint	La finalizare te autentifici în Cont, apoi pornește plata (simulare în mediul de test sau Paddle, când cheile sunt setate).
+shop_checkout_hint	La finalizare te autentifici în Cont, apoi pornește plata.
 acct_billing_hint	Abonamente anuale — taxele le adaugă procesatorul de plăți la finalizare. Utilizarea locală rămâne gratuită pentru totdeauna. Abonamentul personalizat e pe bază de ofertă (poate fi sub Steady sau peste Priority).
 shop_cloud_plans	Abonamente cloud
 acct_federated	Autentificare federată
@@ -205,7 +206,6 @@ acct_pw_hint_add	Adaugă o parolă ca să te poți autentifica și cu e-mailul (
 acct_pw_change	Schimbă parola
 acct_pw_add	Adaugă parolă
 acct_billing_off	Facturarea nu este încă activată în API-ul cloud.
-acct_billing_no_provider	În API-ul cloud nu este activat niciun furnizor real de plăți (simularea există doar local).
 price_quote	Ofertă
 price_per_year	₹{amount}/an fără taxe
 acct_pay_received	Plată primită — îți actualizăm abonamentul…
@@ -253,3 +253,19 @@ plan_swift_blurb	Cloud activ · 25 GB · lățime de bandă medie
 plan_priority_blurb	Cloud activ · 50 GB · cea mai mare lățime de bandă standard
 plan_custom_title	Personalizat
 plan_custom_blurb	Cotă și lățime de bandă convenite. Oferta poate fi sub Steady sau peste Priority.
+boot_aria	Se încarcă Moklanjo
+boot_line_desk	Înregistrează. Etichetează. Predă. Urmărește. Decontează.
+boot_line_offline	Un singur ghișeu de curierat, cu sau fără internet
+boot_line_books	Parteneri, registre, ramburs, etichete și urmărire
+boot_loading	Se încarcă…
+boot_loading_percent	Se încarcă {percent} %
+boot_starting	Se pornește…
+boot_slow	Pe o conexiune lentă poate dura puțin mai mult.
+boot_failed_network	Pagina nu a putut fi încărcată. Verifică conexiunea.
+boot_failed_status	Pagina nu a putut fi încărcată ({status}).
+boot_failed_start	Pagina nu a putut porni.
+boot_no_webgl	Această pagină are nevoie de WebGL, care este dezactivat în acest browser.
+boot_reload	Reîncarcă
+lang_search_placeholder	Caută printre {n} limbi…
+lang_search_label	Căutare limbi
+lang_no_match	Nicio limbă nu se potrivește

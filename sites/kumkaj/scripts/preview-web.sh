@@ -77,6 +77,17 @@ present_cancellation() {
   cp "$CANCELLATION_MD" "$OUT/cancellation.md"
   echo "Presented /cancellation from $CANCELLATION_MD"
 }
+# /shop and /account load the same chrome scripts and styles as the home page
+# (lang-nav.js, site-i18n.js, shop.css). Version them with the build id like
+# the home page does, so a returning visitor never runs a cached script
+# against new HTML (firebase.json keeps /js and /css for 5 minutes).
+version_secondary_assets() {
+  local bid="$1" f
+  for f in "$OUT/shop/index.html" "$OUT/account/index.html"; do
+    [[ -f "$f" ]] || continue
+    sed -i -E 's#((src|href)="/(js|css)/[A-Za-z0-9._-]+\.(js|css))"#\1?v='"$bid"'"#g' "$f"
+  done
+}
 
 
 
@@ -84,8 +95,13 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
   echo "1/3 Build Makepad wasm (kumkaj-site, release, --no-threads)"
   (
     cd "$ROOT"
+    # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+    # /cargo/registry/<id>/<crate>-<version>/… or a workspace-relative path,
+    # never $HOME/.rustup or $HOME/.cargo (cargo-makepad sets RUSTFLAGS itself;
+    # arguments after `build` reach cargo as they are).
     cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
-      wasm --no-threads --strip build -p kumkaj-site --release
+      wasm --no-threads --strip build -p kumkaj-site --release \
+      -Z trim-paths --config 'profile.release.trim-paths="object"'
   )
   if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/kumkaj-site.wasm" ]]; then
     echo "error: wasm package incomplete at $WASM_PKG" >&2
@@ -124,6 +140,7 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
 
 
   BUILD_ID="preview-$(date -u +%Y%m%d%H%M%S)"
+  version_secondary_assets "$BUILD_ID"
   INDEX="$OUT/index.html"
   TMP="$OUT/index.html.tmp"
   # Title, description and link-preview tags live in shell/head.html (one copy
@@ -133,7 +150,7 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
   HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIEW_URL|g" "$SITE/shell/head.html")"
   BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
-        <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
+        <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
   awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '
     BEGIN { done_title=0; done_body=0 }

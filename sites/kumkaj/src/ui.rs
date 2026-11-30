@@ -798,6 +798,8 @@ script_mod! {
                             }
                             brand_name := Label{
                                 width: Fit
+                                // The theme's own padding, spelled out: fit_top_bar counts it.
+                                padding: 6.
                                 text: "Kumkaj"
                                 draw_text +: {color: Ink text_style: theme.font_bold{font_family: DisplayFont font_size: 21.}}
                             }
@@ -805,6 +807,8 @@ script_mod! {
                         View{width: Fill height: 1}
                         chapter_name := Label{
                             width: Fit
+                            // The theme's own padding, spelled out: fit_top_bar counts it.
+                            padding: 6.
                             text: "The promise"
                             draw_text +: {color: Muted text_style: theme.font_regular{font_family: TextFont font_size: 13.5}}
                         }
@@ -823,6 +827,8 @@ script_mod! {
                         }
                         counter := Label{
                             width: Fit
+                            // The theme's own padding, spelled out: fit_top_bar counts it.
+                            padding: 6.
                             text: "1 / 7"
                             draw_text +: {color: Faint text_style: theme.font_bold{font_family: StrongFont font_size: 12.5}}
                         }
@@ -873,6 +879,21 @@ script_mod! {
                                         margin: Inset{top: 6. bottom: 0. left: 0. right: 0.}
                                         to_trade := PrimaryBtn{text: "Choose your trade  ↓"}
                                         to_offline := GhostBtn{text: "Watch it keep working"}
+                                        // Full-width faces that wrap their label onto more
+                                        // lines: main.rs fit_ctas shows one instead of its
+                                        // twin above when the label is wider than the column.
+                                        to_trade_wrap := PrimaryBtn{
+                                            visible: false
+                                            width: Fill
+                                            flow: Right{wrap: true}
+                                            text: "Choose your trade  ↓"
+                                        }
+                                        to_offline_wrap := GhostBtn{
+                                            visible: false
+                                            width: Fill
+                                            flow: Right{wrap: true}
+                                            text: "Watch it keep working"
+                                        }
                                     }
                                 }
                                 status_card := Card{
@@ -1267,7 +1288,7 @@ script_mod! {
                                     Eyebrow{body: "TRADEMARK"}
                                     Strong{body: "Gotigin"}
                                     Small{body: "Memon for “find it” · pronounced go-tee-geen"}
-                                    Small{body: "Where Technology Meets Discovery"}
+                                    Small{body: "Where Technology Meets Discovery."}
                                 }
                                 View{
                                     width: Fill height: Fit
@@ -1276,7 +1297,8 @@ script_mod! {
                                     Eyebrow{body: "COMPANY"}
                                     Strong{body: "GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
                                     Small{body: "support@gotigin.com"}
-                                    Small{body: "Director · mearaj@gmail.com"}
+                                    // main.rs paint_company: the translated title, then the address.
+                                    director := Small{body: "Director · mearaj@gmail.com"}
                                 }
                                 View{
                                     width: Fill height: Fit
@@ -1391,10 +1413,13 @@ script_mod! {
                                         }
                                     }
                                 }
+                                // main.rs fit_footer: beside the brand when the chips fit,
+                                // else under it, wrapping onto more rows on a phone.
                                 footer_links := View{
                                     width: Fit height: Fit
                                     flow: Right
                                     spacing: 10
+                                    wrap_spacing: 10
                                     to_privacy := GhostBtn{text: "Privacy"}
                                     to_terms := GhostBtn{text: "Terms"}
                                     to_cancellation := GhostBtn{text: "Cancellation"}

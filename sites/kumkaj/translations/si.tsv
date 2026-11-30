@@ -62,6 +62,7 @@ book_a_parcel_or_take	පාර්සලයක් ලියාපදිංචි
 save_the_bill_or_docket	බිල්පත හෝ ලේඛනය සුරකින්න
 day_book_totals	දින ලෙජරයේ එකතු
 find_an_old_sale	පැරණි විකුණුමක් සොයන්න
+working	ක්‍රියාත්මකයි
 the_internet_is_on_and	අන්තර්ජාලය ඇත — නමුත් කවුන්ටරය එය භාවිත නොකරයි.
 things_that_leave_the_shop	WhatsApp රිසිට්පතක් වැනි සාප්පුවෙන් පිටතට යන දේ ළඟා වීමට තවමත් අන්තර්ජාලය අවශ්‍ය වේ.
 n_05_price	05 · මිල
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · එය සාදන්නේ කවුද
 made_under_gotigin	Gotigin යටතේ සාදන ලදී.
 trademark	වෙළඳ ලකුණ
 memon_for_find_it_pronounced	Memon භාෂාවෙන් “එය සොයා ගන්න” · උච්චාරණය go-tee-geen
+gotigin_slogan	තාක්ෂණය සොයාගැනීම හමුවන තැන.
 company	සමාගම
+director	අධ්‍යක්ෂ
 brand	සන්නාමය
 concrete_business_operating_system_apps	ප්‍රායෝගික ව්‍යාපාර මෙහෙයුම් පද්ධති යෙදුම්
 products	නිෂ්පාදන
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com සඳහා අවන්හල් වලාක�
 shop_kirano_blurb	kirano.shop සඳහා සිල්ලර කවුන්ටර වලාකුළ
 shop_tabiyat_blurb	tabiyat.shop සඳහා ඖෂධ කවුන්ටර වලාකුළ
 shop_open_shop	සාප්පුව විවෘත කරන්න
+lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…
+lang_search_label	භාෂා සොයන්න
+lang_no_match	ගැළපීමක් නැත

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Tempah bungkusan atau ambil pesanan
 save_the_bill_or_docket	Simpan bil atau dokumen
 day_book_totals	Jumlah lejar hari
 find_an_old_sale	Cari jualan lama
+working	Berfungsi
 the_internet_is_on_and	Internet hidup — dan kaunter tidak menggunakannya.
 things_that_leave_the_shop	Perkara yang keluar dari kedai, seperti resit WhatsApp, masih memerlukan Internet untuk sampai.
 n_05_price	05 · HARGA
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · SIAPA YANG MEMBUATNYA
 made_under_gotigin	Dibuat di bawah Gotigin.
 trademark	TANDA DAGANGAN
 memon_for_find_it_pronounced	Bahasa Memon bagi “carilah” · disebut go-tee-geen
+gotigin_slogan	Tempat teknologi bertemu penemuan.
 company	SYARIKAT
+director	Pengarah
 brand	JENAMA
 concrete_business_operating_system_apps	Aplikasi sistem pengendalian perniagaan yang konkrit
 products	PRODUK
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Awan restoran untuk khaynjo.com
 shop_kirano_blurb	Awan kaunter runcit untuk kirano.shop
 shop_tabiyat_blurb	Awan kaunter farmasi untuk tabiyat.shop
 shop_open_shop	Buka kedai
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tiada yang sepadan

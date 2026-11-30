@@ -175,6 +175,7 @@ acct_mobile	ಮೊಬೈಲ್ ಸಂಖ್ಯೆ
 acct_send_sms	SMS ಕೋಡ್ ಕಳುಹಿಸಿ
 acct_sms_code	SMS ಕೋಡ್
 acct_sms_expired	SMS ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ — ಹೊಸ ಕೋಡ್ ಕೇಳಿ.
+acct_auth_timeout	ಸೈನ್-ಇನ್ ಸೇವೆಗಳನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ, ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.
 acct_confirm_code	ಕೋಡ್ ದೃಢೀಕರಿಸಿ
 acct_signed_in	ಸೈನ್ ಇನ್ ಆಗಿದೆ
 acct_signed_in_as	ಸೈನ್ ಇನ್ ಆದ ಖಾತೆ
@@ -184,7 +185,6 @@ acct_cloud_username	ಕ್ಲೌಡ್ ಬಳಕೆದಾರಹೆಸರು
 acct_plan	ಪ್ಲಾನ್
 acct_resend_verify	ಪರಿಶೀಲನಾ ಇಮೇಲ್ ಮತ್ತೆ ಕಳುಹಿಸಿ
 acct_sign_out	ಸೈನ್ ಔಟ್
-acct_cloud_sandbox	Kumkaj Cloud (ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್)
 acct_current_password	ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್
 acct_email_for_password	ಪಾಸ್‌ವರ್ಡ್ ಸೈನ್-ಇನ್‌ಗಾಗಿ ಇಮೇಲ್
 acct_new_password	ಹೊಸ ಪಾಸ್‌ವರ್ಡ್
@@ -203,7 +203,7 @@ shop_cart	ಕಾರ್ಟ್
 shop_cart_empty_hint	ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ. Steady, Swift ಅಥವಾ Priority ಸೇರಿಸಿ.
 shop_checkout	ಚೆಕ್‌ಔಟ್
 shop_clear	ಅಳಿಸಿ
-shop_checkout_hint	ಚೆಕ್‌ಔಟ್ ನಿಮ್ಮನ್ನು ಖಾತೆಯಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿಸುತ್ತದೆ, ನಂತರ ಪಾವತಿ ಆರಂಭಿಸುತ್ತದೆ (ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಮಾಕ್, ಅಥವಾ ಕೀಗಳು ಹೊಂದಿಸಿದ್ದರೆ Paddle).
+shop_checkout_hint	ಚೆಕ್‌ಔಟ್ ನಿಮ್ಮನ್ನು ಖಾತೆಯಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿಸುತ್ತದೆ, ನಂತರ ಪಾವತಿ ಆರಂಭಿಸುತ್ತದೆ.
 acct_billing_hint	ವಾರ್ಷಿಕ ಪ್ಲಾನ್‌ಗಳು — ಚೆಕ್‌ಔಟ್‌ನಲ್ಲಿ ಗೇಟ್‌ವೇ ತೆರಿಗೆ ಸೇರಿಸುತ್ತದೆ. ಲೋಕಲ್ ಬಳಕೆ ಎಂದೆಂದೂ ಉಚಿತ. ಕಸ್ಟಮ್‌ಗೆ ದರಪಟ್ಟಿ (Steady ಗಿಂತ ಕಡಿಮೆ ಅಥವಾ Priority ಗಿಂತ ಹೆಚ್ಚು ಇರಬಹುದು).
 shop_cloud_plans	ಕ್ಲೌಡ್ ಪ್ಲಾನ್‌ಗಳು
 acct_federated	ಫೆಡರೇಟೆಡ್ ಸೈನ್-ಇನ್
@@ -231,7 +231,6 @@ acct_pw_hint_add	ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ, ಆಗ ಇ�
 acct_pw_change	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ
 acct_pw_add	ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ
 acct_billing_off	ಕ್ಲೌಡ್ API ನಲ್ಲಿ ಬಿಲ್ಲಿಂಗ್ ಇನ್ನೂ ಸಕ್ರಿಯವಾಗಿಲ್ಲ.
-acct_billing_no_provider	ಕ್ಲೌಡ್ API ನಲ್ಲಿ ಯಾವುದೇ ನೈಜ ಬಿಲ್ಲಿಂಗ್ ಪೂರೈಕೆದಾರ ಸಕ್ರಿಯವಾಗಿಲ್ಲ (ಮಾಕ್ ಮಾತ್ರ, ಅದೂ ಲೋಕಲ್).
 price_quote	ದರಪಟ್ಟಿ
 price_per_year	₹{amount}/ವರ್ಷ, ತೆರಿಗೆ ಹೊರತುಪಡಿಸಿ
 acct_pay_received	ಪಾವತಿ ಬಂದಿದೆ — ನಿಮ್ಮ ಪ್ಲಾನ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…
@@ -279,3 +278,6 @@ plan_swift_blurb	ಲೈವ್ ಕ್ಲೌಡ್ · 25 GB · ಮಧ್ಯಮ ಬ
 plan_priority_blurb	ಲೈವ್ ಕ್ಲೌಡ್ · 50 GB · ಅತಿ ಹೆಚ್ಚಿನ ಪ್ರಮಾಣಿತ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್
 plan_custom_title	ಕಸ್ಟಮ್
 plan_custom_blurb	ಒಪ್ಪಿದ ಕೋಟಾ ಮತ್ತು ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್. ದರಪಟ್ಟಿ Steady ಗಿಂತ ಕಡಿಮೆ ಅಥವಾ Priority ಗಿಂತ ಹೆಚ್ಚು ಇರಬಹುದು.
+lang_search_placeholder	{n} ಭಾಷೆಗಳಲ್ಲಿ ಹುಡುಕಿ…
+lang_search_label	ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ
+lang_no_match	ಯಾವುದೂ ಹೊಂದುವುದಿಲ್ಲ

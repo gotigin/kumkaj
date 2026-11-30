@@ -122,6 +122,7 @@ acct_mobile	Uimhir fóin póca
 acct_send_sms	Seol cód SMS
 acct_sms_code	Cód SMS
 acct_sms_expired	Tá seisiún SMS imithe in éag — iarr cód nua.
+acct_auth_timeout	Níorbh fhéidir teagmháil a dhéanamh leis na seirbhísí logála isteach. Seiceáil do nasc idirlín agus athnuaigh an leathanach.
 acct_confirm_code	Deimhnigh an cód
 acct_signed_in	Logáilte isteach
 acct_signed_in_as	Logáilte isteach mar
@@ -131,7 +132,6 @@ acct_cloud_username	Ainm úsáideora néil
 acct_plan	Plean
 acct_resend_verify	Athsheol ríomhphost fíoraithe
 acct_sign_out	Logáil amach
-acct_cloud_sandbox	Kumkaj Cloud (timpeallacht tástála)
 acct_current_password	Pasfhocal reatha
 acct_email_for_password	Ríomhphost le haghaidh logáil isteach le pasfhocal
 acct_new_password	Pasfhocal nua
@@ -150,7 +150,7 @@ shop_cart	Ciseán
 shop_cart_empty_hint	Tá do chiseán folamh. Cuir Steady, Swift nó Priority leis.
 shop_checkout	Seiceáil amach
 shop_clear	Glan
-shop_checkout_hint	Logálann an tseiceáil amach isteach thú ar Cuntas ar dtús, ansin tosaíonn an íocaíocht (insamhladh sa timpeallacht tástála nó Paddle nuair a bhíonn eochracha socraithe).
+shop_checkout_hint	Logálann an tseiceáil amach isteach thú ar leathanach do chuntais ar dtús, ansin tosaíonn an íocaíocht.
 acct_billing_hint	Pleananna bliantúla — cuireann an tairseach íocaíochta an cháin leis ag an tseiceáil amach. Fanann úsáid áitiúil saor in aisce go deo. Is luachan é an plean saincheaptha (d’fhéadfadh sé a bheith faoi Steady nó os cionn Priority).
 shop_cloud_plans	Pleananna néil
 acct_federated	Logáil isteach chónasctha
@@ -178,7 +178,6 @@ acct_pw_hint_add	Cuir pasfhocal leis ionas gur féidir leat logáil isteach le r
 acct_pw_change	Athraigh pasfhocal
 acct_pw_add	Cuir pasfhocal leis
 acct_billing_off	Níl billeáil cumasaithe ar API an néil fós.
-acct_billing_no_provider	Níl aon fhíorsholáthraí billeála cumasaithe ar API an néil (áitiúil amháin atá an insamhladh).
 price_quote	Luachan
 price_per_year	₹{amount}/bliain gan cháin
 acct_pay_received	Íocaíocht faighte — do phlean á athnuachan…
@@ -226,3 +225,13 @@ plan_swift_blurb	Néal beo · 25 GB · bandaleithead meánach
 plan_priority_blurb	Néal beo · 50 GB · an bandaleithead caighdeánach is airde
 plan_custom_title	Saincheaptha
 plan_custom_blurb	Cuóta agus bandaleithead comhaontaithe. D’fhéadfadh an luachan a bheith faoi Steady nó os cionn Priority.
+boot_loading	Á lódáil…
+boot_starting	Á thosú…
+boot_reload	Athlódáil
+boot_slow	Má tá an nasc mall, d’fhéadfadh sé beagán níos faide a thógáil.
+boot_load_failed	Níorbh fhéidir an leathanach seo a lódáil. Seiceáil an nasc.
+boot_start_failed	Níorbh fhéidir an leathanach seo a thosú.
+boot_no_webgl	Teastaíonn WebGL ón leathanach seo, ach tá sé múchta sa bhrabhsálaí seo.
+lang_search_placeholder	Cuardaigh {n} teanga…
+lang_search_label	Cuardaigh teangacha
+lang_no_match	Níl aon mheaitseáil

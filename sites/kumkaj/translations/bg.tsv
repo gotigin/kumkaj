@@ -62,6 +62,7 @@ book_a_parcel_or_take	Приемете пратка или поръчка
 save_the_bill_or_docket	Запазете сметката или товарителницата
 day_book_totals	Суми в дневника
 find_an_old_sale	Намерете стара продажба
+working	Работи
 the_internet_is_on_and	Интернетът е включен — но тезгяхът не го използва.
 things_that_leave_the_shop	Това, което излиза от магазина, като бележка в WhatsApp, все още има нужда от интернет, за да стигне.
 n_05_price	05 · ЦЕНА
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · КОЙ ГО ПРАВИ
 made_under_gotigin	Създадено под марката Gotigin.
 trademark	ТЪРГОВСКА МАРКА
 memon_for_find_it_pronounced	На мемони „намери го“ · произнася се go-tee-geen
+gotigin_slogan	Където технологията среща откритието.
 company	КОМПАНИЯ
+director	Директор
 brand	МАРКА
 concrete_business_operating_system_apps	Конкретни приложения — операционни системи за бизнеса
 products	ПРОДУКТИ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Облак на ресторанта за khaynjo.com
 shop_kirano_blurb	Облак на касата за хранителни стоки за kirano.shop
 shop_tabiyat_blurb	Облак на касата на аптеката за tabiyat.shop
 shop_open_shop	Отвори магазина
+lang_search_placeholder	Търсене сред {n} езика…
+lang_search_label	Търсене на език
+lang_no_match	Няма съвпадения

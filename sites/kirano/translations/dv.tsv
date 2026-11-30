@@ -125,6 +125,7 @@ acct_mobile	މޯބައިލް ނަމްބަރު
 acct_send_sms	SMS ކޯޑު ފޮނުވާ
 acct_sms_code	SMS ކޯޑު
 acct_sms_expired	އެސްއެމްއެސް ސެޝަން ހަމަވެއްޖެ — ކޯޑެއް އަލުން އެދިލައްވާ.
+acct_auth_timeout	ސައިން އިން ޚިދުމަތްތަކާ ގުޅޭކަށް ނުކެރުނު. އިންޓަނެޓް ގުޅުން ބައްލަވައި، ޞަފްޙާ އަލުން ހުޅުއްވާ.
 acct_confirm_code	ކޯޑު ކަށަވަރުކުރައްވާ
 acct_signed_in	ސައިން އިން ވެފައި
 acct_signed_in_as	ސައިން އިން ވެފައިވަނީ
@@ -134,7 +135,7 @@ acct_cloud_username	ކްލައުޑް ޔޫޒަރނޭމް
 acct_plan	ޕްލޭން
 acct_resend_verify	ވެރިފިކޭޝަން އީމެއިލް އަލުން ފޮނުވާ
 acct_sign_out	ސައިން އައުޓް
-acct_cloud_sandbox	Kumkaj Cloud (ޓެސްޓް މާޙައުލު)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	މިހާރުގެ ޕާސްވޯޑް
 acct_email_for_password	ޕާސްވޯޑުން ސައިން އިން ވުމަށް އީމެއިލް
 acct_new_password	އައު ޕާސްވޯޑް
@@ -153,7 +154,7 @@ shop_cart	ކާޓް
 shop_cart_empty_hint	ތިޔަބޭފުޅާގެ ކާޓް ހުސް. Steady، Swift ނުވަތަ Priority އިތުރުކުރައްވާ.
 shop_checkout	ޗެކްއައުޓް
 shop_clear	ފޮހެލާ
-shop_checkout_hint	ޗެކްއައުޓް އިން ފުރަތަމަ އެކައުންޓުގައި ސައިން އިން ކުރުވައި، ދެން ފައިސާ ދެއްކުން ފަށައެވެ (ޓެސްޓް މޮކް، ނުވަތަ ކީތައް ސެޓްކޮށްފައިވާނަމަ Paddle).
+shop_checkout_hint	ޗެކްއައުޓް އިން ފުރަތަމަ އެކައުންޓުގައި ސައިން އިން ކުރުވައި، ދެން ފައިސާ ދެއްކުން ފަށައެވެ.
 acct_billing_hint	އަހަރީ ޕްލޭންތައް — ޓެކްސް އިތުރުކުރަނީ ޗެކްއައުޓްގައި ގޭޓްވޭއިން. ލޯކަލް ބޭނުން އަބަދުވެސް ހިލޭ. ކަސްޓަމް އަކީ އަގު ކިޔުމެއް (Steady އަށްވުރެ ދަށް ނުވަތަ Priority އަށްވުރެ މަތި ވެދާނެ).
 shop_cloud_plans	ކްލައުޑް ޕްލޭންތައް
 acct_federated	ފެޑެރޭޓެޑް ސައިން އިން
@@ -181,7 +182,6 @@ acct_pw_hint_add	އީމެއިލުންވެސް ސައިން އިން ވެވޭނެ
 acct_pw_change	ޕާސްވޯޑް ބަދަލުކުރުން
 acct_pw_add	ޕާސްވޯޑް އިތުރުކުރުން
 acct_billing_off	ކްލައުޑް API ގައި ބިލިން އަދި ހުޅުވާލާފައެއް ނެތް.
-acct_billing_no_provider	ކްލައުޑް API ގައި އެއްވެސް ހަޤީޤީ ބިލިން ޕްރޮވައިޑަރެއް ހުޅުވާލާފައެއް ނެތް (މޮކް އެކަނި ލޯކަލްކޮށް).
 price_quote	އަގު ކިޔުން
 price_per_year	₹{amount}/އަހަރު ޓެކްސް ނުހިމަނައި
 acct_pay_received	ފައިސާ ލިބިއްޖެ — ތިޔަބޭފުޅާގެ ޕްލޭން އަޕްޑޭޓްކުރަމުން…
@@ -229,3 +229,7 @@ plan_swift_blurb	ލައިވް ކްލައުޑް · 25 GB · މެދު ބޭންޑް
 plan_priority_blurb	ލައިވް ކްލައުޑް · 50 GB · އެންމެ މަތީ ސްޓޭންޑަޑް ބޭންޑްވިޑްތް
 plan_custom_title	ކަސްޓަމް
 plan_custom_blurb	އެއްބަސްވާ ކޯޓާއާއި ބޭންޑްވިޑްތް. އަގު ކިޔުން Steady އަށްވުރެ ދަށް ނުވަތަ Priority އަށްވުރެ މަތި ވެދާނެ.
+boot_reload	އަލުން ލޯޑްކުރުން
+lang_search_placeholder	{n} ބަހުގެ ތެރެއިން ހޯއްދަވާ…
+lang_search_label	ބަސް ހޯއްދަވާ
+lang_no_match	ދިމާވާ އެއްވެސް ބަހެއް ނެތް

@@ -62,6 +62,7 @@ book_a_parcel_or_take	ପାର୍ସେଲ ବୁକ୍ କରନ୍ତୁ ବ�
 save_the_bill_or_docket	ବିଲ୍ ବା ଡକେଟ ସେଭ କରନ୍ତୁ
 day_book_totals	ଦିନ ବୁକ୍‌ର ମୋଟ
 find_an_old_sale	ପୁରୁଣା ବିକ୍ରୟ ଖୋଜନ୍ତୁ
+working	କାମ କରୁଛି
 the_internet_is_on_and	ଇଣ୍ଟରନେଟ ଚାଲୁ ଅଛି — ଆଉ କାଉଣ୍ଟର ତାକୁ ବ୍ୟବହାର କରୁନାହିଁ।
 things_that_leave_the_shop	ଦୋକାନ ବାହାରକୁ ଯାଉଥିବା ଜିନିଷ, ଯେପରି WhatsApp ରସିଦ, ପହଞ୍ଚିବାକୁ ଏବେ ବି ଇଣ୍ଟରନେଟ ଦରକାର।
 n_05_price	05 · ଦର
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ଏହାକୁ କିଏ ତିଆରି କରେ
 made_under_gotigin	Gotigin ଅଧୀନରେ ନିର୍ମିତ।
 trademark	ଟ୍ରେଡମାର୍କ
 memon_for_find_it_pronounced	ମେମନ ଭାଷାରେ “ଖୋଜିନିଅ” · ଉଚ୍ଚାରଣ ଗୋ-ଟି-ଗିନ
+gotigin_slogan	ଯେଉଁଠି ପ୍ରଯୁକ୍ତି ଆବିଷ୍କାର ସହ ମିଳେ.
 company	କମ୍ପାନୀ
+director	ନିର୍ଦ୍ଦେଶକ
 brand	ବ୍ରାଣ୍ଡ
 concrete_business_operating_system_apps	ପ୍ରକୃତ କାମର ବ୍ୟବସାୟ ଅପରେଟିଂ ସିଷ୍ଟମ ଆପ୍
 products	ଉତ୍ପାଦ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com ପାଇଁ ରେଷ୍ଟୁରାଣ୍ଟ �
 shop_kirano_blurb	kirano.shop ପାଇଁ କିରାଣା କାଉଣ୍ଟର କ୍ଲାଉଡ
 shop_tabiyat_blurb	tabiyat.shop ପାଇଁ ଫାର୍ମାସି କାଉଣ୍ଟର କ୍ଲାଉଡ
 shop_open_shop	ଦୋକାନ ଖୋଲନ୍ତୁ
+lang_search_placeholder	{n} ଭାଷାରେ ଖୋଜନ୍ତୁ…
+lang_search_label	ଭାଷା ଖୋଜନ୍ତୁ
+lang_no_match	କିଛି ମେଳ ଖାଉନାହିଁ

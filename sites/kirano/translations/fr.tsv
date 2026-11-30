@@ -125,6 +125,7 @@ acct_mobile	Numéro de mobile
 acct_send_sms	Envoyer le code SMS
 acct_sms_code	Code SMS
 acct_sms_expired	La session SMS a expiré : demandez un nouveau code.
+acct_auth_timeout	Impossible de joindre les services de connexion. Vérifiez votre connexion internet et actualisez la page.
 acct_confirm_code	Confirmer le code
 acct_signed_in	Connecté
 acct_signed_in_as	Connecté en tant que
@@ -134,7 +135,7 @@ acct_cloud_username	Nom d'utilisateur cloud
 acct_plan	Formule
 acct_resend_verify	Renvoyer l'e-mail de vérification
 acct_sign_out	Se déconnecter
-acct_cloud_sandbox	Kumkaj Cloud (bac à sable)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Mot de passe actuel
 acct_email_for_password	E-mail pour la connexion par mot de passe
 acct_new_password	Nouveau mot de passe
@@ -153,7 +154,7 @@ shop_cart	Panier
 shop_cart_empty_hint	Votre panier est vide. Ajoutez Steady, Swift ou Priority.
 shop_checkout	Paiement
 shop_clear	Vider
-shop_checkout_hint	Le paiement vous connecte d'abord à votre Compte, puis lance le règlement (simulation en bac à sable, ou Paddle si les clés sont configurées).
+shop_checkout_hint	Le paiement vous connecte d'abord à votre Compte, puis lance le règlement.
 acct_billing_hint	Formules annuelles — taxes ajoutées au paiement par la passerelle. L'usage local reste gratuit pour toujours. Sur mesure, c'est un devis (peut être inférieur à Steady ou supérieur à Priority).
 shop_cloud_plans	Formules cloud
 acct_federated	Connexion fédérée
@@ -181,7 +182,6 @@ acct_pw_hint_add	Ajoutez un mot de passe pour pouvoir aussi vous connecter par e
 acct_pw_change	Changer le mot de passe
 acct_pw_add	Ajouter un mot de passe
 acct_billing_off	La facturation n'est pas encore activée sur l'API cloud.
-acct_billing_no_provider	Aucun vrai prestataire de paiement n'est activé sur l'API cloud (la simulation est uniquement locale).
 price_quote	Devis
 price_per_year	₹{amount}/an HT
 acct_pay_received	Paiement reçu — actualisation de votre formule…
@@ -229,3 +229,7 @@ plan_swift_blurb	Cloud actif · 25 Go · bande passante moyenne
 plan_priority_blurb	Cloud actif · 50 Go · bande passante standard la plus élevée
 plan_custom_title	Sur mesure
 plan_custom_blurb	Quota et bande passante convenus. Le devis peut être inférieur à Steady ou supérieur à Priority.
+boot_reload	Actualiser
+lang_search_placeholder	Rechercher parmi {n} langues…
+lang_search_label	Rechercher une langue
+lang_no_match	Aucune langue ne correspond

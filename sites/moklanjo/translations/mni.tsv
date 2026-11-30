@@ -149,6 +149,7 @@ acct_mobile	ꯃꯣꯕꯥꯏꯜ ꯅꯝꯕꯔ
 acct_send_sms	SMS ꯀꯣꯗ ꯊꯥꯔꯛꯄꯤꯌꯨ
 acct_sms_code	SMS ꯀꯣꯗ
 acct_sms_expired	ꯑꯦꯁꯑꯦꯝꯑꯦꯁ ꯁꯦꯁꯟ ꯂꯣꯏꯈ꯭ꯔꯦ — ꯀꯣꯗ ꯑꯅꯧꯕꯥ ꯍꯥꯌꯖꯧ꯫
+acct_auth_timeout	ꯁꯥꯏꯟ-ꯏꯟ ꯁꯦꯕꯥꯁꯤꯡꯒꯥ ꯁꯝꯅꯕ ꯉꯝꯗꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯁꯝꯅꯕ ꯌꯦꯡꯗꯨꯅꯥ ꯂꯃꯥꯏ ꯑꯁꯤ ꯑꯅꯧꯕ ꯑꯣꯏꯍꯟꯕꯤꯌꯨ꯫
 acct_confirm_code	ꯀꯣꯗ ꯁꯣꯏꯗꯅꯥ ꯇꯧꯕꯤꯌꯨ
 acct_signed_in	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ
 acct_signed_in_as	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯕ ꯑꯦꯀꯥꯎꯟꯠ
@@ -158,7 +159,7 @@ acct_cloud_username	ꯀ꯭ꯂꯥꯎꯗ ꯌꯨꯖꯔꯅꯦꯝ
 acct_plan	ꯄ꯭ꯂꯥꯟ
 acct_resend_verify	ꯆꯦꯛꯁꯤꯟꯅꯕꯒꯤ ꯏꯃꯦꯏꯜ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯊꯥꯔꯛꯄꯤꯌꯨ
 acct_sign_out	ꯁꯥꯏꯟ ꯑꯥꯎꯠ
-acct_cloud_sandbox	Kumkaj Cloud (ꯁꯦꯟꯗꯕꯣꯛꯁ)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ
 acct_email_for_password	ꯄꯥꯁꯋꯥꯔꯗ ꯁꯥꯏꯟ-ꯏꯟꯒꯤꯗꯃꯛ ꯏꯃꯦꯏꯜ
 acct_new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ
@@ -177,7 +178,7 @@ shop_cart	ꯀꯥꯔꯠ
 shop_cart_empty_hint	ꯅꯍꯥꯛꯀꯤ ꯀꯥꯔꯠ ꯑꯍꯥꯡꯕꯅꯤ꯫ Steady, Swift ꯅꯠꯔꯒꯥ Priority ꯍꯥꯄꯆꯤꯟꯕꯤꯌꯨ꯫
 shop_checkout	ꯆꯦꯛꯑꯥꯎꯠ
 shop_clear	ꯁꯦꯡꯗꯣꯛꯄꯤꯌꯨ
-shop_checkout_hint	ꯆꯦꯛꯑꯥꯎꯠꯅꯥ ꯅꯍꯥꯛꯄꯨ ꯑꯦꯀꯥꯎꯟꯇꯇꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯍꯜꯂꯤ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯟ ꯄꯤꯕ ꯍꯧꯗꯣꯀꯏ (ꯁꯦꯟꯗꯕꯣꯛꯁ ꯃꯣꯛ, ꯅꯠꯔꯒꯥ ꯀꯤ ꯁꯦꯝꯂꯕꯗꯤ Paddle)꯫
+shop_checkout_hint	ꯆꯦꯛꯑꯥꯎꯠꯅꯥ ꯅꯍꯥꯛꯄꯨ ꯑꯦꯀꯥꯎꯟꯇꯇꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯍꯜꯂꯤ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯁꯦꯟ ꯄꯤꯕ ꯍꯧꯗꯣꯀꯏ꯫
 acct_billing_hint	ꯆꯍꯤ ꯈꯨꯗꯤꯡꯒꯤ ꯄ꯭ꯂꯥꯟ — ꯆꯦꯛꯑꯥꯎꯠꯇꯥ ꯒꯦꯇꯋꯦꯅꯥ ꯇꯦꯛꯁ ꯍꯥꯄꯆꯤꯜꯂꯤ꯫ ꯂꯣꯀꯦꯜ ꯁꯤꯖꯤꯟꯅꯕ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇꯥ ꯃꯃꯜ ꯂꯩꯇꯅꯥ ꯂꯩꯒꯅꯤ꯫ ꯀꯁ꯭ꯇꯝ ꯑꯁꯤ ꯀꯣꯇꯦꯁꯟ ꯑꯃꯅꯤ (Steady ꯗꯒꯤ ꯍꯟꯊꯕ ꯅꯠꯔꯒꯥ Priority ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯣꯏꯕ ꯌꯥꯏ)꯫
 shop_cloud_plans	ꯀ꯭ꯂꯥꯎꯗ ꯄ꯭ꯂꯥꯟꯁꯤꯡ
 acct_federated	ꯐꯦꯗꯔꯦꯇꯦꯗ ꯁꯥꯏꯟ-ꯏꯟ
@@ -205,7 +206,6 @@ acct_pw_hint_add	ꯏꯃꯦꯏꯂꯅꯥ ꯁꯨ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯕ ꯌ�
 acct_pw_change	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯗꯣꯛꯄꯤꯌꯨ
 acct_pw_add	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯥꯄꯆꯤꯟꯕꯤꯌꯨ
 acct_billing_off	ꯀ꯭ꯂꯥꯎꯗ API ꯗꯥ ꯕꯤꯂꯤꯡ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯂꯃꯗ꯭ꯔꯤ꯫
-acct_billing_no_provider	ꯀ꯭ꯂꯥꯎꯗ API ꯗꯥ ꯑꯁꯦꯡꯕ ꯕꯤꯂꯤꯡ ꯄ꯭ꯔꯣꯚꯥꯏꯗꯔ ꯑꯃꯠꯇꯥ ꯍꯥꯡꯗꯣꯛꯂꯃꯗ꯭ꯔꯤ (ꯃꯣꯛ ꯑꯁꯤ ꯂꯣꯀꯦꯜ ꯈꯛꯇꯅꯤ)꯫
 price_quote	ꯀꯣꯇꯦꯁꯟ
 price_per_year	₹{amount}/ꯆꯍꯤ, ꯇꯦꯛꯁ ꯌꯥꯎꯗꯅꯥ
 acct_pay_received	ꯁꯦꯟ ꯐꯪꯂꯦ — ꯅꯍꯥꯛꯀꯤ ꯄ꯭ꯂꯥꯟ ꯑꯅꯧꯕ ꯑꯣꯏꯍꯜꯂꯤ…
@@ -253,3 +253,19 @@ plan_swift_blurb	ꯂꯥꯏꯚ ꯀ꯭ꯂꯥꯎꯗ · 25 GB · ꯃꯌꯥꯏꯒꯤ 
 plan_priority_blurb	ꯂꯥꯏꯚ ꯀ꯭ꯂꯥꯎꯗ · 50 GB · ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ ꯁ꯭ꯇꯦꯟꯗꯔꯗ ꯕꯦꯟꯗꯋꯤꯗꯊ
 plan_custom_title	ꯀꯁ꯭ꯇꯝ
 plan_custom_blurb	ꯌꯥꯅꯈꯤꯕ ꯀꯣꯇꯥ ꯑꯃꯁꯨꯡ ꯕꯦꯟꯗꯋꯤꯗꯊ꯫ ꯀꯣꯇꯦꯁꯟ Steady ꯗꯒꯤ ꯍꯟꯊꯕ ꯅꯠꯔꯒꯥ Priority ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯣꯏꯕ ꯌꯥꯏ꯫
+boot_aria	Moklanjo ꯂꯣꯗ ꯇꯧꯔꯤ
+boot_line_desk	ꯕꯨꯛ ꯇꯧꯕꯤꯌꯨ꯫ ꯂꯦꯕꯦꯜ ꯊꯥꯕꯤꯌꯨ꯫ ꯁꯤꯟꯕꯤꯌꯨ꯫ ꯇ꯭ꯔꯦꯛ ꯇꯧꯕꯤꯌꯨ꯫ ꯍꯤꯁꯥꯕ ꯃꯄꯨꯡ ꯐꯥꯍꯅꯕꯤꯌꯨ꯫
+boot_line_offline	ꯀꯨꯔꯤꯌꯔ ꯗꯦꯁ꯭ꯛ ꯑꯃꯈꯛ, ꯏꯟꯇꯔꯅꯦꯠ ꯂꯩꯔꯕꯁꯨ ꯂꯩꯇꯔꯕꯁꯨ
+boot_line_books	ꯄꯥꯔꯇꯤ, ꯍꯤꯁꯥꯕ ꯂꯥꯏꯔꯤꯛ, COD, ꯂꯦꯕꯦꯜ ꯑꯃꯁꯨꯡ ꯇ꯭ꯔꯦꯀꯤꯡ
+boot_loading	ꯂꯣꯗ ꯇꯧꯔꯤ…
+boot_loading_percent	ꯂꯣꯗ ꯇꯧꯔꯤ {percent}%
+boot_starting	ꯍꯧꯗꯣꯛꯂꯤ…
+boot_slow	ꯁꯝꯅꯕ ꯇꯞꯂꯕꯗꯤ ꯃꯇꯝ ꯈꯔꯥ ꯍꯦꯟꯅꯥ ꯆꯪꯕ ꯌꯥꯏ꯫
+boot_failed_network	ꯂꯃꯥꯏ ꯑꯁꯤ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯗꯦ꯫ ꯁꯝꯅꯕ ꯌꯦꯡꯕꯤꯌꯨ꯫
+boot_failed_status	ꯂꯃꯥꯏ ꯑꯁꯤ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯗꯦ ({status})꯫
+boot_failed_start	ꯂꯃꯥꯏ ꯑꯁꯤ ꯍꯧꯗꯣꯛꯄ ꯉꯝꯗꯦ꯫
+boot_no_webgl	ꯂꯃꯥꯏ ꯑꯁꯤꯗꯥ WebGL ꯃꯊꯧ ꯇꯥꯏ, ꯑꯗꯨꯕꯨ ꯕ꯭ꯔꯥꯎꯖꯔ ꯑꯁꯤꯗꯥ ꯃꯗꯨ ꯊꯤꯡꯖꯤꯜꯂꯦ꯫
+boot_reload	ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ
+lang_search_placeholder	ꯂꯣꯟ {n} ꯊꯤꯕꯤꯌꯨ…
+lang_search_label	ꯂꯣꯟ ꯊꯤꯕꯤꯌꯨ
+lang_no_match	ꯃꯥꯟꯅꯕ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ

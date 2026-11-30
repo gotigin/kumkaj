@@ -62,6 +62,7 @@ book_a_parcel_or_take	Bawm book rawh emaw order la rawh
 save_the_bill_or_docket	Bil emaw docket dah ṭha rawh
 day_book_totals	Ni lehkha belhkhawm
 find_an_old_sale	Hralh hlui zawng rawh
+working	A thawk
 the_internet_is_on_and	Internet a nung — mahse zuar dawhkanin a hmang lo.
 things_that_leave_the_shop	Dawr pawna kal thil, entirnan WhatsApp receipt, chu thlen turin internet a la mamawh.
 n_05_price	05 · MAN
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · TUIN NGE A SIAM
 made_under_gotigin	Gotigin hnuaiah siam.
 trademark	HMING CHHINCHHIAH
 memon_for_find_it_pronounced	Memon ṭawngin “zawng rawh” · lam dan go-tee-geen
+gotigin_slogan	Technology leh hmuhchhuah inhmuhna.
 company	KAWMPANI
+director	Hotu
 brand	THIL HMING
 concrete_business_operating_system_apps	Hna tak tak atan sumdawnna system app te
 products	THIL SIAM TE
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com atan chawfakna cloud
 shop_kirano_blurb	kirano.shop atan kirana zuar dawhkan cloud
 shop_tabiyat_blurb	tabiyat.shop atan damdawi zuarna dawhkan cloud
 shop_open_shop	Dawr hawng rawh
+lang_search_placeholder	Ṭawng {n} zawng rawh…
+lang_search_label	Ṭawng zawng rawh
+lang_no_match	Hmuh tur a awm lo

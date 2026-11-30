@@ -62,6 +62,7 @@ book_a_parcel_or_take	登记包裹或接单
 save_the_bill_or_docket	保存账单或运单
 day_book_totals	日记账汇总
 find_an_old_sale	查找以往的销售
+working	正常运转
 the_internet_is_on_and	网络是开着的——但柜台并没有用它。
 things_that_leave_the_shop	需要发出店外的东西，比如 WhatsApp 收据，仍然需要网络才能送达。
 n_05_price	05 · 价格
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · 出品方
 made_under_gotigin	由 Gotigin 出品。
 trademark	商标
 memon_for_find_it_pronounced	Memon 语意为“找到它” · 读作 go-tee-geen
+gotigin_slogan	技术与发现相遇之处。
 company	公司
+director	董事
 brand	品牌
 concrete_business_operating_system_apps	实用的企业经营系统应用
 products	产品
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com 的餐厅云
 shop_kirano_blurb	kirano.shop 的杂货柜台云
 shop_tabiyat_blurb	tabiyat.shop 的药店柜台云
 shop_open_shop	打开商店
+lang_search_placeholder	搜索 {n} 种语言…
+lang_search_label	搜索语言
+lang_no_match	没有匹配结果

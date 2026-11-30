@@ -149,6 +149,7 @@ acct_mobile	मोबाइल नंबर
 acct_send_sms	SMS कोड भेजो
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सत्र खतम हो ग्यो — नयो कोड मंगावो।
+acct_auth_timeout	साइन-इन सेवा सूं संपर्क नीं हो सक्यो। थांरो इंटरनेट जांचो अर पानो ताजो करो।
 acct_confirm_code	कोड पक्को करो
 acct_signed_in	साइन इन हुयो
 acct_signed_in_as	साइन इन करियोड़ो खातो
@@ -158,7 +159,7 @@ acct_cloud_username	क्लाउड यूजरनेम
 acct_plan	प्लान
 acct_resend_verify	पुस्टि ईमेल फेरूं भेजो
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सैंडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	अबार रो पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इन रै वास्तै ईमेल
 acct_new_password	नवो पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	थांरी कार्ट खाली छै। Steady, Swift या Priority जोड़ो।
 shop_checkout	चेकआउट
 shop_clear	मिटाओ
-shop_checkout_hint	चेकआउट थांनै खातै में साइन इन करावै छै, फेर भुगतान सरू करै छै (सैंडबॉक्स मॉक, या कुंजियां सेट होवण माथै Paddle)।
+shop_checkout_hint	चेकआउट थांनै खातै में साइन इन करावै छै, फेर भुगतान सरू करै छै।
 acct_billing_hint	सालाना प्लान — चेकआउट माथै गेटवे टैक्स जोड़ै छै। लोकल बरताव हमेशा मुफत रैवै छै। कस्टम एक कोटेसन छै (Steady सूं कम या Priority सूं बेसी हो सकै छै)।
 shop_cloud_plans	क्लाउड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	एक पासवर्ड जोड़ो ताकि ई�
 acct_pw_change	पासवर्ड बदलो
 acct_pw_add	पासवर्ड जोड़ो
 acct_billing_off	क्लाउड API माथै बिलिंग अबार तांई चालू कोनी।
-acct_billing_no_provider	क्लाउड API माथै कोई असली बिलिंग प्रोवाइडर चालू कोनी (मॉक फगत लोकल छै)।
 price_quote	कोटेसन
 price_per_year	₹{amount}/साल, टैक्स छोड़ नै
 acct_pay_received	भुगतान मिलग्यो — थांरो प्लान ताजो हो रियो छै…
@@ -253,3 +253,19 @@ plan_swift_blurb	लाइव क्लाउड · 25 GB · बिचली ब
 plan_priority_blurb	लाइव क्लाउड · 50 GB · सगळां सूं ऊंची मानक बैंडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा अर बैंडविड्थ। कोटेसन Steady सूं कम या Priority सूं बेसी हो सकै छै।
+boot_aria	Moklanjo लोड हो रियो छै
+boot_line_desk	बुक करो। लेबल लगाओ। सूंपो। ट्रैक करो। हिसाब करो।
+boot_line_offline	एक कूरियर डेस्क, इंटरनेट हो या नीं हो
+boot_line_books	पार्टी, बही, COD, लेबल अर ट्रैकिंग
+boot_loading	लोड हो रियो छै…
+boot_loading_percent	लोड हो रियो छै {percent}%
+boot_starting	सरू हो रियो छै…
+boot_slow	धीमै कनेक्सन में थोड़ो बेसी बगत लाग सकै छै।
+boot_failed_network	ओ पानो लोड नीं हो सक्यो। कनेक्सन जांचो।
+boot_failed_status	ओ पानो लोड नीं हो सक्यो ({status})।
+boot_failed_start	ओ पानो सरू नीं हो सक्यो।
+boot_no_webgl	इण पानै नै WebGL चाइजै, जको इण ब्राउजर में बंद छै।
+boot_reload	फेरूं लोड करो
+lang_search_placeholder	{n} भाषावां में खोजो…
+lang_search_label	भाषावां खोजो
+lang_no_match	कीं कोनी मिल्यो

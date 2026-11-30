@@ -62,6 +62,7 @@ book_a_parcel_or_take	പാർസൽ ബുക്ക് ചെയ്യൂ അ�
 save_the_bill_or_docket	ബില്ലോ ഡോക്കറ്റോ സേവ് ചെയ്യൂ
 day_book_totals	ദിന ബുക്കിലെ ആകെത്തുകകൾ
 find_an_old_sale	പഴയ വിൽപ്പന കണ്ടെത്തൂ
+working	പ്രവർത്തിക്കുന്നു
 the_internet_is_on_and	ഇന്റർനെറ്റ് ഓണാണ് — പക്ഷേ കൗണ്ടർ അത് ഉപയോഗിക്കുന്നില്ല.
 things_that_leave_the_shop	കടയ്ക്ക് പുറത്തേക്ക് പോകുന്നവയ്ക്ക്, ഉദാഹരണത്തിന് WhatsApp രസീത്, എത്താൻ ഇപ്പോഴും ഇന്റർനെറ്റ് വേണം.
 n_05_price	05 · വില
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · ഇത് ആര് നിർമ്മിക്കുന
 made_under_gotigin	Gotigin-നു കീഴിൽ നിർമ്മിച്ചത്.
 trademark	ട്രേഡ്‌മാർക്ക്
 memon_for_find_it_pronounced	മേമൻ ഭാഷയിൽ “കണ്ടെത്തൂ” · ഉച്ചാരണം ഗോ-ടീ-ഗീൻ
+gotigin_slogan	സാങ്കേതികവിദ്യ കണ്ടെത്തലിനെ കണ്ടുമുട്ടുന്നിടം.
 company	കമ്പനി
+director	ഡയറക്ടർ
 brand	ബ്രാൻഡ്
 concrete_business_operating_system_apps	യഥാർത്ഥ ബിസിനസ് ഓപ്പറേറ്റിംഗ് സിസ്റ്റം ആപ്പുകൾ
 products	ഉൽപ്പന്നങ്ങൾ
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-നുള്ള റെസ്റ്റോറന്
 shop_kirano_blurb	kirano.shop-നുള്ള പലചരക്ക് കൗണ്ടർ ക്ലൗഡ്
 shop_tabiyat_blurb	tabiyat.shop-നുള്ള ഫാർമസി കൗണ്ടർ ക്ലൗഡ്
 shop_open_shop	ഷോപ്പ് തുറക്കൂ
+lang_search_placeholder	{n} ഭാഷകളിൽ തിരയൂ…
+lang_search_label	ഭാഷകൾ തിരയൂ
+lang_no_match	ഒന്നും പൊരുത്തപ്പെടുന്നില്ല

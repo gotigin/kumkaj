@@ -175,6 +175,7 @@ acct_mobile	মোবাইল নম্বৰ
 acct_send_sms	SMS ক’ড পঠিয়াওক
 acct_sms_code	SMS ক’ড
 acct_sms_expired	এছএমএছ ছেছন শেষ হৈছে — নতুন ক'ড অনুৰোধ কৰক।
+acct_auth_timeout	ছাইন-ইন সেৱাসমূহৰ সৈতে সংযোগ কৰিব পৰা নগ’ল। আপোনাৰ ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পৃষ্ঠাটো পুনৰ লোড কৰক।
 acct_confirm_code	ক’ড নিশ্চিত কৰক
 acct_signed_in	ছাইন ইন হৈ আছে
 acct_signed_in_as	ছাইন ইন কৰা একাউণ্ট
@@ -184,7 +185,6 @@ acct_cloud_username	ক্লাউড ইউজাৰনেম
 acct_plan	প্লেন
 acct_resend_verify	সত্যাপন ইমেইল আকৌ পঠিয়াওক
 acct_sign_out	ছাইন আউট
-acct_cloud_sandbox	Kumkaj Cloud (চেণ্ডবক্স)
 acct_current_password	বৰ্তমানৰ পাছৱৰ্ড
 acct_email_for_password	পাছৱৰ্ড ছাইন-ইনৰ বাবে ইমেইল
 acct_new_password	নতুন পাছৱৰ্ড
@@ -203,7 +203,7 @@ shop_cart	কাৰ্ট
 shop_cart_empty_hint	আপোনাৰ কাৰ্ট খালী। Steady, Swift বা Priority যোগ কৰক।
 shop_checkout	চেকআউট
 shop_clear	মচক
-shop_checkout_hint	চেকআউটে আপোনাক একাউণ্টত ছাইন ইন কৰায়, তাৰ পিছত পৰিশোধ আৰম্ভ কৰে (চেণ্ডবক্স মক, বা কী ছেট থাকিলে Paddle)।
+shop_checkout_hint	চেকআউটে আপোনাক একাউণ্টত ছাইন ইন কৰায়, তাৰ পিছত পৰিশোধ আৰম্ভ কৰে।
 acct_billing_hint	বাৰ্ষিক প্লেন — চেকআউটত গেটৱেই কৰ যোগ কৰে। লোকেল ব্যৱহাৰ চিৰদিন বিনামূলীয়া। কাষ্টমৰ বাবে কোটেচন (Steady-তকৈ কম বা Priority-তকৈ বেছি হ’ব পাৰে)।
 shop_cloud_plans	ক্লাউড প্লেন
 acct_federated	ফেডাৰেটেড ছাইন-ইন
@@ -231,7 +231,6 @@ acct_pw_hint_add	এটা পাছৱৰ্ড যোগ কৰক যাত�
 acct_pw_change	পাছৱৰ্ড সলাওক
 acct_pw_add	পাছৱৰ্ড যোগ কৰক
 acct_billing_off	ক্লাউড API-ত বিলিং এতিয়াও সক্ৰিয় কৰা হোৱা নাই।
-acct_billing_no_provider	ক্লাউড API-ত কোনো প্ৰকৃত বিলিং প্ৰভাইডাৰ সক্ৰিয় নহয় (মক কেৱল লোকেল)।
 price_quote	কোটেচন
 price_per_year	₹{amount}/বছৰ, কৰৰ বাহিৰে
 acct_pay_received	পৰিশোধ পোৱা গ’ল — আপোনাৰ প্লেন নতুনকৈ লোড হৈ আছে…
@@ -279,3 +278,6 @@ plan_swift_blurb	লাইভ ক্লাউড · 25 GB · মধ্যম ব
 plan_priority_blurb	লাইভ ক্লাউড · 50 GB · সৰ্বোচ্চ মানক বেণ্ডৱিথ
 plan_custom_title	কাষ্টম
 plan_custom_blurb	সন্মত কোটা আৰু বেণ্ডৱিথ। কোটেচন Steady-তকৈ কম বা Priority-তকৈ বেছি হ’ব পাৰে।
+lang_search_placeholder	{n}টা ভাষাত বিচাৰক…
+lang_search_label	ভাষা বিচাৰক
+lang_no_match	একো নিমিলিল

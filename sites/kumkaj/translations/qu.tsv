@@ -62,6 +62,7 @@ book_a_parcel_or_take	Q’ipita qillqay utaq mañakuyta chaskiy
 save_the_bill_or_docket	Pagana qillqata utaq q’ipi qillqata waqaychay
 day_book_totals	P’unchaw hatun qillqap llapanninkuna
 find_an_old_sale	Ñawpa qhatuyta tariy
+working	Llamk’ashan
 the_internet_is_on_and	Internetqa kicharisqam — qhatuna mesataq mana llamk’achinchu.
 things_that_leave_the_shop	Qhatumanta lluqsiq imakuna, WhatsApp qillqacha hina, chayanankupaqqa internettaraqmi munanku.
 n_05_price	05 · CHANIN
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · PIM RUWAN
 made_under_gotigin	Gotigin ukhupi ruwasqa.
 trademark	RANTIKUY UNANCHA
 memon_for_find_it_pronounced	Memon simipi “tariy” · go-tee-geen hina rimakun
+gotigin_slogan	Maypi llamk'ana tariywan tinkun.
 company	LLAMK’AY WASI
+director	Kamachiq
 brand	SUTI UNANCHA
 concrete_business_operating_system_apps	Chiqap qhatu llamk’ay kamachina app-kuna
 products	RURUYKUNA
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com-paq mikhuna wasi phuyu
 shop_kirano_blurb	kirano.shop-paq mikhuna qhatu mesa phuyu
 shop_tabiyat_blurb	tabiyat.shop-paq hampi qhatu mesa phuyu
 shop_open_shop	Qhatuta kichay
+lang_search_placeholder	{n} simikunapi maskay…
+lang_search_label	Simikunata maskay
+lang_no_match	Manan imapas tupanchu

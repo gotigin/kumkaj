@@ -62,6 +62,7 @@ book_a_parcel_or_take	पार्सल बुक करऽ या ऑर्ड
 save_the_bill_or_docket	बिल या डॉकेट सहेजऽ
 day_book_totals	रोज़ बही के जोड़
 find_an_old_sale	पुरान बिक्री खोजऽ
+working	चल रहल हे
 the_internet_is_on_and	इंटरनेट चालू हे — आउ काउंटर ओकर इस्तेमाल नञ् कर रहल हे।
 things_that_leave_the_shop	जे चीज दोकान से बाहर जा हे, जइसे WhatsApp रसीद, ओकरा पहुँचे खातिर अभियो इंटरनेट चाही।
 n_05_price	05 · दर
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · के बनावऽ हे
 made_under_gotigin	Gotigin के तहत बनल।
 trademark	ट्रेडमार्क
 memon_for_find_it_pronounced	मेमन भाषा में “खोज लऽ” · उच्चारन गो-टी-गीन
+gotigin_slogan	जहाँ तकनीक खोज से मिलऽ हई.
 company	कंपनी
+director	निदेशक
 brand	ब्रांड
 concrete_business_operating_system_apps	असली काम के बिजनेस ऑपरेटिंग सिस्टम ऐप
 products	प्रोडक्ट
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com खातिर रेस्टोरेंट �
 shop_kirano_blurb	kirano.shop खातिर किराना काउंटर क्लाउड
 shop_tabiyat_blurb	tabiyat.shop खातिर फार्मेसी काउंटर क्लाउड
 shop_open_shop	दोकान खोलऽ
+lang_search_placeholder	{n} भाषा में खोजऽ…
+lang_search_label	भाषा खोजऽ
+lang_no_match	कुछ नञ् मिलल

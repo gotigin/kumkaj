@@ -62,6 +62,7 @@ book_a_parcel_or_take	Посылка кабыл алыңыз же заказ а�
 save_the_bill_or_docket	Эсепти же жүк кагазын сактаңыз
 day_book_totals	Күн китебинин жыйынтыктары
 find_an_old_sale	Эски сатууну табыңыз
+working	Иштеп жатат
 the_internet_is_on_and	Интернет күйүк — бирок касса аны колдонбойт.
 things_that_leave_the_shop	Дүкөндөн чыккан нерселерге, мисалы WhatsApp дүмүрчөгүнө, жетүү үчүн баары бир интернет керек.
 n_05_price	05 · БАА
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · КИМ ЖАСАЙТ
 made_under_gotigin	Gotigin алдында жасалган.
 trademark	СООДА БЕЛГИСИ
 memon_for_find_it_pronounced	Memon тилинде «тап аны» · айтылышы go-tee-geen
+gotigin_slogan	Технология ачылыш менен жолуккан жер.
 company	КОМПАНИЯ
+director	Директор
 brand	БРЕНД
 concrete_business_operating_system_apps	Конкреттүү бизнес операциялык система тиркемелери
 products	ПРОДУКТТАР
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	khaynjo.com үчүн ресторан булуту
 shop_kirano_blurb	kirano.shop үчүн азык-түлүк кассасынын булуту
 shop_tabiyat_blurb	tabiyat.shop үчүн дарыкана кассасынын булуту
 shop_open_shop	Дүкөндү ачуу
+lang_search_placeholder	{n} тилден издөө…
+lang_search_label	Тилдерди издөө
+lang_no_match	Туура келген натыйжа жок

@@ -62,6 +62,7 @@ book_a_parcel_or_take	Lever inn en pakke eller ta en bestilling
 save_the_bill_or_docket	Lagre regningen eller fraktseddelen
 day_book_totals	Dagbokas summer
 find_an_old_sale	Finn et gammelt salg
+working	Virker
 the_internet_is_on_and	Internett er på — og disken bruker det ikke.
 things_that_leave_the_shop	Det som forlater butikken, som en WhatsApp-kvittering, trenger fortsatt internett for å komme fram.
 n_05_price	05 · PRIS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · HVEM LAGER DET
 made_under_gotigin	Laget under Gotigin.
 trademark	VAREMERKE
 memon_for_find_it_pronounced	Memon for «finn det» · uttales go-tee-geen
+gotigin_slogan	Der teknologien møter oppdagelsen.
 company	SELSKAP
+director	Direktør
 brand	MERKE
 concrete_business_operating_system_apps	Konkrete operativsystem-apper for bedrifter
 products	PRODUKTER
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restaurantsky for khaynjo.com
 shop_kirano_blurb	Dagligvarediskens sky for kirano.shop
 shop_tabiyat_blurb	Apotekdiskens sky for tabiyat.shop
 shop_open_shop	Åpne butikken
+lang_search_placeholder	Søk blant {n} språk…
+lang_search_label	Søk etter språk
+lang_no_match	Ingen språk passer

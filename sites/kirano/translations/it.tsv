@@ -125,6 +125,7 @@ acct_mobile	Numero di cellulare
 acct_send_sms	Invia codice SMS
 acct_sms_code	Codice SMS
 acct_sms_expired	La sessione SMS è scaduta: richiedi un nuovo codice.
+acct_auth_timeout	Impossibile raggiungere i servizi di accesso. Controlla la connessione e ricarica la pagina.
 acct_confirm_code	Conferma codice
 acct_signed_in	Accesso effettuato
 acct_signed_in_as	Accesso effettuato come
@@ -134,7 +135,7 @@ acct_cloud_username	Nome utente cloud
 acct_plan	Piano
 acct_resend_verify	Invia di nuovo l'e-mail di verifica
 acct_sign_out	Esci
-acct_cloud_sandbox	Kumkaj Cloud (ambiente di prova)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Password attuale
 acct_email_for_password	E-mail per l'accesso con password
 acct_new_password	Nuova password
@@ -153,7 +154,7 @@ shop_cart	Carrello
 shop_cart_empty_hint	Il carrello è vuoto. Aggiungi Steady, Swift o Priority.
 shop_checkout	Paga
 shop_clear	Svuota
-shop_checkout_hint	Il pagamento ti fa prima accedere all'Area personale, poi avvia il pagamento (simulazione di prova o Paddle quando le chiavi sono impostate).
+shop_checkout_hint	Il pagamento ti fa prima accedere all'Area personale, poi avvia il pagamento.
 acct_billing_hint	Piani annuali — le tasse le aggiunge il gateway al pagamento. L'uso locale resta gratis per sempre. Su misura è un preventivo (può essere sotto Steady o sopra Priority).
 shop_cloud_plans	Piani cloud
 acct_federated	Accesso federato
@@ -181,7 +182,6 @@ acct_pw_hint_add	Aggiungi una password per accedere anche con l'e-mail (utile se
 acct_pw_change	Cambia password
 acct_pw_add	Aggiungi password
 acct_billing_off	La fatturazione non è ancora attiva sull'API cloud.
-acct_billing_no_provider	Nessun vero provider di pagamento è attivo sull'API cloud (la simulazione è solo locale).
 price_quote	Preventivo
 price_per_year	₹{amount}/anno tasse escluse
 acct_pay_received	Pagamento ricevuto — aggiornamento del piano…
@@ -229,3 +229,7 @@ plan_swift_blurb	Cloud attivo · 25 GB · banda media
 plan_priority_blurb	Cloud attivo · 50 GB · banda standard più alta
 plan_custom_title	Su misura
 plan_custom_blurb	Quota e banda concordate. Il preventivo può essere sotto Steady o sopra Priority.
+boot_reload	Ricarica
+lang_search_placeholder	Cerca tra {n} lingue…
+lang_search_label	Cerca lingue
+lang_no_match	Nessuna lingua corrisponde

@@ -37,7 +37,7 @@ backup before you uninstall or change phones.
 Schedule H / Rx flags and prescription notes are **owner-entered**. Tabiyat
 does not validate prescriptions, does not claim Drugs & Cosmetics Act
 compliance, and does not give medical advice. See
-[`TABIYAT.md`](TABIYAT.md) §2.
+[tabiyat.shop/terms](https://tabiyat.shop/terms).
 
 ## Backups you export
 
@@ -61,7 +61,7 @@ We do not sell shop data or use it for advertising.
 
 ## This policy and the website
 
-This file (`apps/tabiyat/docs/PRIVACY.md`) is the **one** privacy policy for
+This is the **one** privacy policy for
 the Tabiyat app and [tabiyat.shop](https://tabiyat.shop), presented as
 formatted text at [tabiyat.shop/privacy](https://tabiyat.shop/privacy).
 Brand-level notes: [kumkaj.com/privacy](https://kumkaj.com/privacy).

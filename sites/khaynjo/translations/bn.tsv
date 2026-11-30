@@ -175,6 +175,7 @@ acct_mobile	মোবাইল নম্বর
 acct_send_sms	SMS কোড পাঠান
 acct_sms_code	SMS কোড
 acct_sms_expired	এসএমএস সেশনের মেয়াদ শেষ — নতুন কোড চান।
+acct_auth_timeout	সাইন-ইনের পরিষেবার সঙ্গে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।
 acct_confirm_code	কোড নিশ্চিত করুন
 acct_signed_in	সাইন ইন করা আছে
 acct_signed_in_as	যে অ্যাকাউন্টে সাইন ইন
@@ -184,7 +185,6 @@ acct_cloud_username	ক্লাউড ইউজারনেম
 acct_plan	প্ল্যান
 acct_resend_verify	যাচাইয়ের ইমেইল আবার পাঠান
 acct_sign_out	সাইন আউট
-acct_cloud_sandbox	Kumkaj Cloud (স্যান্ডবক্স)
 acct_current_password	বর্তমান পাসওয়ার্ড
 acct_email_for_password	পাসওয়ার্ড দিয়ে সাইন-ইনের ইমেইল
 acct_new_password	নতুন পাসওয়ার্ড
@@ -203,7 +203,7 @@ shop_cart	কার্ট
 shop_cart_empty_hint	আপনার কার্ট খালি। Steady, Swift বা Priority যোগ করুন।
 shop_checkout	চেকআউট
 shop_clear	মুছুন
-shop_checkout_hint	চেকআউট আপনাকে অ্যাকাউন্টে সাইন ইন করায়, তারপর পেমেন্ট শুরু করে (স্যান্ডবক্স মক, বা কী সেট থাকলে Paddle)।
+shop_checkout_hint	চেকআউট আপনাকে অ্যাকাউন্টে সাইন ইন করায়, তারপর পেমেন্ট শুরু করে।
 acct_billing_hint	বার্ষিক প্ল্যান — চেকআউটে গেটওয়ে কর যোগ করে। লোকাল ব্যবহার চিরকাল বিনামূল্যে। কাস্টম-এর জন্য কোটেশন (Steady-র চেয়ে কম বা Priority-র চেয়ে বেশি হতে পারে)।
 shop_cloud_plans	ক্লাউড প্ল্যান
 acct_federated	ফেডারেটেড সাইন-ইন
@@ -231,7 +231,6 @@ acct_pw_hint_add	একটি পাসওয়ার্ড যোগ করু
 acct_pw_change	পাসওয়ার্ড বদলান
 acct_pw_add	পাসওয়ার্ড যোগ করুন
 acct_billing_off	ক্লাউড API-তে বিলিং এখনো চালু হয়নি।
-acct_billing_no_provider	ক্লাউড API-তে কোনো আসল বিলিং প্রোভাইডার চালু নেই (শুধু মক, তাও লোকাল)।
 price_quote	কোটেশন
 price_per_year	₹{amount}/বছর, কর বাদে
 acct_pay_received	পেমেন্ট পাওয়া গেছে — আপনার প্ল্যান হালনাগাদ হচ্ছে…
@@ -279,3 +278,6 @@ plan_swift_blurb	লাইভ ক্লাউড · 25 GB · মাঝারি 
 plan_priority_blurb	লাইভ ক্লাউড · 50 GB · সর্বোচ্চ সাধারণ ব্যান্ডউইথ
 plan_custom_title	কাস্টম
 plan_custom_blurb	সম্মত কোটা ও ব্যান্ডউইথ। কোটেশন Steady-র চেয়ে কম বা Priority-র চেয়ে বেশি হতে পারে।
+lang_search_placeholder	{n}টি ভাষায় খুঁজুন…
+lang_search_label	ভাষা খুঁজুন
+lang_no_match	কিছু মেলেনি

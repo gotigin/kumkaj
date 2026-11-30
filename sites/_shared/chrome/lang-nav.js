@@ -8,14 +8,18 @@
  *   `/i18n/<code>.tsv` (no web-sys on the wasm side);
  * - dispatches "gotigin:lang" ({ lang, meta }): site-i18n.js repaints the
  *   HTML pages (account, shop) from the same packs.
- * A link that already carries `#l=hi` wins over the stored choice.
- * Canonical file: sites/_shared/chrome/lang-nav.js. The served copy is
- * sites/kumkaj/static/js/lang-nav.js — keep the two the same.
+ * A link that already carries `#l=hi` wins over the stored choice; a first
+ * visit with neither follows the browser's languages (`hi-IN` → hi).
+ * Canonical file: sites/_shared/chrome/lang-nav.js, copied into every site's
+ * static/js/ by scripts/sync-site-i18n.sh — do not edit the copies.
  */
 (function () {
   "use strict";
 
   var KEY = "gotigin.site.lang";
+  // This script's own URL, read while it runs (`currentScript` is null
+  // later): the picker's stylesheet is served beside it.
+  var SELF = (document.currentScript && document.currentScript.src) || "";
   var LANGS = [{"code": "en", "en": "English", "label": "English", "region": "World"}, {"code": "hi", "en": "Hindi", "label": "हिन्दी", "region": "India"}, {"code": "bn", "en": "Bengali", "label": "বাংলা", "region": "India"}, {"code": "te", "en": "Telugu", "label": "తెలుగు", "region": "India"}, {"code": "mr", "en": "Marathi", "label": "मराठी", "region": "India"}, {"code": "ta", "en": "Tamil", "label": "தமிழ்", "region": "India"}, {"code": "ur", "en": "Urdu", "label": "اردو", "region": "India"}, {"code": "gu", "en": "Gujarati", "label": "ગુજરાતી", "region": "India"}, {"code": "kn", "en": "Kannada", "label": "ಕನ್ನಡ", "region": "India"}, {"code": "ml", "en": "Malayalam", "label": "മലയാളം", "region": "India"}, {"code": "or", "en": "Odia", "label": "ଓଡ଼ିଆ", "region": "India"}, {"code": "pa", "en": "Punjabi", "label": "ਪੰਜਾਬੀ", "region": "India"}, {"code": "as", "en": "Assamese", "label": "অসমীয়া", "region": "India"}, {"code": "mai", "en": "Maithili", "label": "मैथिली", "region": "India"}, {"code": "sa", "en": "Sanskrit", "label": "संस्कृतम्", "region": "India"}, {"code": "ks", "en": "Kashmiri", "label": "كٲشُر", "region": "India"}, {"code": "ne", "en": "Nepali", "label": "नेपाली", "region": "India"}, {"code": "sd", "en": "Sindhi", "label": "سنڌي", "region": "India"}, {"code": "kok", "en": "Konkani", "label": "कोंकणी", "region": "India"}, {"code": "doi", "en": "Dogri", "label": "डोगरी", "region": "India"}, {"code": "mni", "en": "Manipuri", "label": "ꯃꯤꯇꯩꯂꯣꯟ", "region": "India"}, {"code": "sat", "en": "Santali", "label": "ᱥᱟᱱᱛᱟᱲᱤ", "region": "India"}, {"code": "brx", "en": "Bodo", "label": "बर'", "region": "India"}, {"code": "bho", "en": "Bhojpuri", "label": "भोजपुरी", "region": "India"}, {"code": "awa", "en": "Awadhi", "label": "अवधी", "region": "India"}, {"code": "mag", "en": "Magahi", "label": "मगही", "region": "India"}, {"code": "hne", "en": "Chhattisgarhi", "label": "छत्तीसगढ़ी", "region": "India"}, {"code": "raj", "en": "Rajasthani", "label": "राजस्थानी", "region": "India"}, {"code": "tcy", "en": "Tulu", "label": "ತುಳು", "region": "India"}, {"code": "trp", "en": "Kokborok", "label": "ককবরক", "region": "India"}, {"code": "lus", "en": "Mizo", "label": "Mizo ṭawng", "region": "India"}, {"code": "kha", "en": "Khasi", "label": "Khasi", "region": "India"}, {"code": "gom", "en": "Goan Konkani", "label": "गोंयची कोंकणी", "region": "India"}, {"code": "bo", "en": "Tibetan", "label": "བོད་སྐད་", "region": "India"}, {"code": "si", "en": "Sinhala", "label": "සිංහල", "region": "South Asia"}, {"code": "dv", "en": "Dhivehi", "label": "ދިވެހި", "region": "South Asia"}, {"code": "ps", "en": "Pashto", "label": "پښتو", "region": "South Asia"}, {"code": "fa", "en": "Persian", "label": "فارسی", "region": "Middle East"}, {"code": "zh", "en": "Chinese (Simplified)", "label": "中文", "region": "East Asia"}, {"code": "zh-Hant", "en": "Chinese (Traditional)", "label": "繁體中文", "region": "East Asia"}, {"code": "yue", "en": "Cantonese", "label": "粵語", "region": "East Asia"}, {"code": "ja", "en": "Japanese", "label": "日本語", "region": "East Asia"}, {"code": "ko", "en": "Korean", "label": "한국어", "region": "East Asia"}, {"code": "vi", "en": "Vietnamese", "label": "Tiếng Việt", "region": "Southeast Asia"}, {"code": "th", "en": "Thai", "label": "ไทย", "region": "Southeast Asia"}, {"code": "id", "en": "Indonesian", "label": "Bahasa Indonesia", "region": "Southeast Asia"}, {"code": "ms", "en": "Malay", "label": "Bahasa Melayu", "region": "Southeast Asia"}, {"code": "fil", "en": "Filipino", "label": "Filipino", "region": "Southeast Asia"}, {"code": "my", "en": "Burmese", "label": "မြန်မာ", "region": "Southeast Asia"}, {"code": "km", "en": "Khmer", "label": "ខ្មែរ", "region": "Southeast Asia"}, {"code": "lo", "en": "Lao", "label": "ລາວ", "region": "Southeast Asia"}, {"code": "ar", "en": "Arabic", "label": "العربية", "region": "Middle East"}, {"code": "he", "en": "Hebrew", "label": "עברית", "region": "Middle East"}, {"code": "tr", "en": "Turkish", "label": "Türkçe", "region": "Middle East"}, {"code": "az", "en": "Azerbaijani", "label": "Azərbaycan", "region": "Central Asia"}, {"code": "kk", "en": "Kazakh", "label": "Қазақша", "region": "Central Asia"}, {"code": "uz", "en": "Uzbek", "label": "Oʻzbekcha", "region": "Central Asia"}, {"code": "ky", "en": "Kyrgyz", "label": "Кыргызча", "region": "Central Asia"}, {"code": "tg", "en": "Tajik", "label": "Тоҷикӣ", "region": "Central Asia"}, {"code": "tk", "en": "Turkmen", "label": "Türkmençe", "region": "Central Asia"}, {"code": "mn", "en": "Mongolian", "label": "Монгол", "region": "East Asia"}, {"code": "es", "en": "Spanish", "label": "Español", "region": "Europe"}, {"code": "fr", "en": "French", "label": "Français", "region": "Europe"}, {"code": "pt", "en": "Portuguese", "label": "Português", "region": "Europe"}, {"code": "de", "en": "German", "label": "Deutsch", "region": "Europe"}, {"code": "it", "en": "Italian", "label": "Italiano", "region": "Europe"}, {"code": "ru", "en": "Russian", "label": "Русский", "region": "Europe"}, {"code": "uk", "en": "Ukrainian", "label": "Українська", "region": "Europe"}, {"code": "pl", "en": "Polish", "label": "Polski", "region": "Europe"}, {"code": "nl", "en": "Dutch", "label": "Nederlands", "region": "Europe"}, {"code": "ro", "en": "Romanian", "label": "Română", "region": "Europe"}, {"code": "hu", "en": "Hungarian", "label": "Magyar", "region": "Europe"}, {"code": "cs", "en": "Czech", "label": "Čeština", "region": "Europe"}, {"code": "sk", "en": "Slovak", "label": "Slovenčina", "region": "Europe"}, {"code": "bg", "en": "Bulgarian", "label": "Български", "region": "Europe"}, {"code": "sr", "en": "Serbian", "label": "Српски", "region": "Europe"}, {"code": "hr", "en": "Croatian", "label": "Hrvatski", "region": "Europe"}, {"code": "bs", "en": "Bosnian", "label": "Bosanski", "region": "Europe"}, {"code": "sl", "en": "Slovenian", "label": "Slovenščina", "region": "Europe"}, {"code": "el", "en": "Greek", "label": "Ελληνικά", "region": "Europe"}, {"code": "sv", "en": "Swedish", "label": "Svenska", "region": "Europe"}, {"code": "no", "en": "Norwegian", "label": "Norsk", "region": "Europe"}, {"code": "da", "en": "Danish", "label": "Dansk", "region": "Europe"}, {"code": "fi", "en": "Finnish", "label": "Suomi", "region": "Europe"}, {"code": "is", "en": "Icelandic", "label": "Íslenska", "region": "Europe"}, {"code": "ga", "en": "Irish", "label": "Gaeilge", "region": "Europe"}, {"code": "cy", "en": "Welsh", "label": "Cymraeg", "region": "Europe"}, {"code": "ca", "en": "Catalan", "label": "Català", "region": "Europe"}, {"code": "eu", "en": "Basque", "label": "Euskara", "region": "Europe"}, {"code": "gl", "en": "Galician", "label": "Galego", "region": "Europe"}, {"code": "lt", "en": "Lithuanian", "label": "Lietuvių", "region": "Europe"}, {"code": "lv", "en": "Latvian", "label": "Latviešu", "region": "Europe"}, {"code": "et", "en": "Estonian", "label": "Eesti", "region": "Europe"}, {"code": "mt", "en": "Maltese", "label": "Malti", "region": "Europe"}, {"code": "sq", "en": "Albanian", "label": "Shqip", "region": "Europe"}, {"code": "mk", "en": "Macedonian", "label": "Македонски", "region": "Europe"}, {"code": "be", "en": "Belarusian", "label": "Беларуская", "region": "Europe"}, {"code": "ka", "en": "Georgian", "label": "ქართული", "region": "Europe"}, {"code": "hy", "en": "Armenian", "label": "Հայերեն", "region": "Europe"}, {"code": "sw", "en": "Swahili", "label": "Kiswahili", "region": "Africa"}, {"code": "am", "en": "Amharic", "label": "አማርኛ", "region": "Africa"}, {"code": "ha", "en": "Hausa", "label": "Hausa", "region": "Africa"}, {"code": "yo", "en": "Yoruba", "label": "Yorùbá", "region": "Africa"}, {"code": "ig", "en": "Igbo", "label": "Igbo", "region": "Africa"}, {"code": "zu", "en": "Zulu", "label": "isiZulu", "region": "Africa"}, {"code": "xh", "en": "Xhosa", "label": "isiXhosa", "region": "Africa"}, {"code": "af", "en": "Afrikaans", "label": "Afrikaans", "region": "Africa"}, {"code": "so", "en": "Somali", "label": "Soomaali", "region": "Africa"}, {"code": "rw", "en": "Kinyarwanda", "label": "Ikinyarwanda", "region": "Africa"}, {"code": "mg", "en": "Malagasy", "label": "Malagasy", "region": "Africa"}, {"code": "pt-BR", "en": "Portuguese (Brazil)", "label": "Português (Brasil)", "region": "Americas"}, {"code": "es-MX", "en": "Spanish (Mexico)", "label": "Español (México)", "region": "Americas"}, {"code": "ht", "en": "Haitian Creole", "label": "Kreyòl ayisyen", "region": "Americas"}, {"code": "qu", "en": "Quechua", "label": "Runa Simi", "region": "Americas"}, {"code": "gn", "en": "Guarani", "label": "Avañe'ẽ", "region": "Americas"}];
   var RTL = ["ar", "ur", "fa", "he", "dv", "ps", "sd", "ks", "yi", "ckb", "ug"];
 
@@ -46,7 +50,10 @@
     for (var i = 0; i < parts.length; i++) {
       var m = /^l=(.+)$/i.exec(parts[i].trim());
       if (!m) continue;
-      var raw = decodeURIComponent(m[1]);
+      var raw = m[1];
+      try {
+        raw = decodeURIComponent(raw);
+      } catch (_) {} // a broken escape (`#l=%E0`) matches no language
       var hit = LANGS.find(function (l) { return l.code.toLowerCase() === raw.toLowerCase(); });
       if (hit) return hit.code;
     }
@@ -73,13 +80,56 @@
     } catch (_) {}
   }
 
+  /** Catalogue language for a BCP 47 tag (`hi-IN` → hi, `pt-BR` → pt-BR,
+   *  `zh-TW` → zh-Hant), or null. */
+  function catalogueCode(tag) {
+    var lower = String(tag || "").replace(/_/g, "-").toLowerCase();
+    if (!lower) return null;
+    var exact = LANGS.find(function (l) { return l.code.toLowerCase() === lower; });
+    if (exact) return exact.code;
+    var parts = lower.split("-");
+    if (parts[0] === "zh" && known("zh-Hant") &&
+        (parts.indexOf("hant") !== -1 || /^(tw|hk|mo)$/.test(parts[parts.length - 1]))) {
+      return "zh-Hant";
+    }
+    var primary = LANGS.find(function (l) { return l.code.toLowerCase() === parts[0]; });
+    return primary ? primary.code : null;
+  }
+
+  /**
+   * First catalogue language among the browser's own (navigator.languages).
+   * Without it a phone set to Hindi got the English page with no visible way
+   * out (the Makepad top bar has no room for the language chip at phone
+   * widths, and the HTML pages had no picker).
+   */
+  function browserLang() {
+    try {
+      var list = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language];
+      for (var i = 0; i < list.length; i++) {
+        var hit = catalogueCode(list[i]);
+        if (hit) return hit;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // The language this page last applied: English has no `l=` in the hash,
+  // and where localStorage is blocked the browser's language must not take
+  // an explicit English choice back.
+  var chosen = null;
+
   function current() {
     var fromHash = hashLang();
     if (fromHash) return fromHash;
+    if (chosen) return chosen;
     try {
       var v = localStorage.getItem(KEY);
       if (v && LANGS.some(function (l) { return l.code === v; })) return v;
     } catch (_) {}
+    var fromBrowser = browserLang();
+    if (fromBrowser) return fromBrowser;
     var html = (document.documentElement.lang || "en").replace("_", "-");
     if (LANGS.some(function (l) { return l.code === html; })) return html;
     var primary = html.split("-")[0];
@@ -93,6 +143,7 @@
 
   function apply(code) {
     var meta = metaFor(code);
+    chosen = meta.code;
     document.documentElement.lang = meta.code;
     document.documentElement.dir = isRtl(meta.code) ? "rtl" : "ltr";
     try {
@@ -284,6 +335,127 @@
     (document.head || document.documentElement).appendChild(style);
   }
 
+  /**
+   * The picker's look is css/auth-nav.css. The Makepad home and the product
+   * shops link it; a page that does not (/account, kumkaj.com's /shop) showed
+   * `#lang` as a bare list at the foot of the page. So the script links the
+   * file served beside it (same `?v=`) and runs `then` once it has loaded —
+   * or failed, or after 3 s: an unstyled picker still works.
+   */
+  function ensureChromeCss(then) {
+    var links = document.querySelectorAll('link[rel~="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if (/\/auth-nav\.css([?#]|$)/.test(links[i].getAttribute("href") || "")) {
+        then();
+        return;
+      }
+    }
+    var at = /\/js\/lang-nav\.js(\?[^#]*)?(#.*)?$/;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = at.test(SELF) ? SELF.replace(at, "/css/auth-nav.css$1") : "/css/auth-nav.css";
+    var done = false;
+    var go = function () {
+      if (done) return;
+      done = true;
+      then();
+    };
+    link.onload = go;
+    link.onerror = go;
+    setTimeout(go, 3000);
+    (document.head || document.documentElement).appendChild(link);
+  }
+
+  var styled = false;
+  var whenStyledQueue = [];
+  function whenStyled(fn) {
+    if (styled) fn();
+    else whenStyledQueue.push(fn);
+  }
+
+  // ---- The picker's own words --------------------------------------------
+  // English below; every site's src/locale.rs EN carries the same keys and
+  // translations/<code>.tsv their words, staged as /i18n/<code>.tsv — the
+  // file the page itself reads. The Makepad home has no site-i18n.js, so the
+  // picker fetches the pack when it opens (the wasm's own fetch of that file
+  // is in the HTTP cache by then); on the HTML pages it asks site-i18n.js.
+  var WORDS_EN = {
+    lang_search_placeholder: "Search {n} languages…",
+    lang_search_label: "Search languages",
+    lang_no_match: "No match"
+  };
+  var words = {}; // table language → { key: text } (the keys above)
+
+  /** Languages that read another one's pack (as site-i18n.js / the wasm). */
+  function tableOf(code) {
+    switch (code) {
+      case "pt-BR": return "pt";
+      case "es-MX": return "es";
+      case "yue": return "zh-Hant";
+      case "gom": return "kok";
+      default: return code;
+    }
+  }
+
+  function pickWords(pack) {
+    var out = {};
+    Object.keys(WORDS_EN).forEach(function (k) {
+      var v = pack && pack[k];
+      // A scaffold row ("@@EN@@ …") is not a translation.
+      if (typeof v === "string" && v && v.indexOf("@@EN@@") !== 0) out[k] = v;
+    });
+    return out;
+  }
+
+  function parseWords(text) {
+    var pack = {};
+    if (!text || /^\s*</.test(text)) return pack; // an HTML fallback page is not a pack
+    text.split("\n").forEach(function (line) {
+      var tab = line.indexOf("\t");
+      if (tab < 1) return;
+      var key = line.slice(0, tab).trim();
+      if (WORDS_EN.hasOwnProperty(key)) pack[key] = line.slice(tab + 1).replace(/\r$/, "");
+    });
+    return pickWords(pack);
+  }
+
+  /** Load `code`'s words, then `done()` (also on failure: English stays). */
+  function loadWords(code, done) {
+    var table = tableOf(code);
+    if (code === "en" || words[table]) {
+      done();
+      return;
+    }
+    var keep = function (pack) {
+      words[table] = pack;
+      done();
+    };
+    try {
+      var i18n = window.__SITE_I18N__;
+      if (i18n && typeof i18n.load === "function") {
+        i18n.load(code).then(function (pack) { keep(pickWords(pack)); }, done);
+        return;
+      }
+      fetch("/i18n/" + encodeURIComponent(table) + ".tsv", { cache: "default" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (text) { keep(parseWords(text)); })
+        .catch(done);
+    } catch (_) {
+      done();
+    }
+  }
+
+  /** The picker's `key` text in `code` (English until its pack is here). */
+  function word(key, code) {
+    var pack = code === "en" ? null : words[tableOf(code)];
+    var own = pack && pack[key];
+    var text = (own || WORDS_EN[key]).replace("{n}", String(LANGS.length));
+    // English on a right-to-left page: isolate it, or its trailing "…" is
+    // drawn at the left end ("…Search 115 languages").
+    if (!own && isRtl(code)) text = "\u2066" + text + "\u2069";
+    return text;
+  }
+
   function paint(root) {
     ensureScriptFonts();
     root.textContent = "";
@@ -297,7 +469,8 @@
     btn.setAttribute("aria-haspopup", "listbox");
     btn.setAttribute("aria-expanded", "false");
     btn.textContent = meta.code.toUpperCase();
-    btn.title = meta.label + " — " + meta.en + " (" + LANGS.length + " languages)";
+    // Native name and English name; the count is in the search placeholder.
+    btn.title = meta.label === meta.en ? meta.label : meta.label + " — " + meta.en;
 
     var pop = document.createElement("div");
     pop.className = "site-lang-pop";
@@ -309,8 +482,6 @@
     search.autocomplete = "off";
     search.autocapitalize = "off";
     search.spellcheck = false;
-    search.placeholder = "Search " + LANGS.length + " languages…";
-    search.setAttribute("aria-label", "Search languages");
     pop.appendChild(search);
 
     var menu = document.createElement("ul");
@@ -334,9 +505,13 @@
         var native = document.createElement("span");
         native.className = "site-lang-native";
         native.textContent = l.label;
+        // Each name in its own direction: "Chinese (Traditional)" on a
+        // right-to-left page otherwise reads "(Chinese (Traditional".
+        native.dir = "auto";
         var en = document.createElement("span");
         en.className = "site-lang-en";
         en.textContent = l.en;
+        en.dir = "auto";
         li.appendChild(native);
         li.appendChild(en);
         if (l.code === code) li.setAttribute("aria-selected", "true");
@@ -357,7 +532,7 @@
       if (!n) {
         var empty = document.createElement("li");
         empty.className = "site-lang-empty";
-        empty.textContent = "No match";
+        empty.textContent = word("lang_no_match", code);
         menu.appendChild(empty);
       }
     }
@@ -391,6 +566,16 @@
         closeAllPops();
       }
     });
+
+    /** Placeholder, label and empty state in the shown language. */
+    function setWords() {
+      search.placeholder = word("lang_search_placeholder", code);
+      search.setAttribute("aria-label", word("lang_search_label", code));
+      var empty = menu.querySelector(".site-lang-empty");
+      if (empty) empty.textContent = word("lang_no_match", code);
+    }
+    setWords();
+    loadWords(code, setWords);
 
     root.appendChild(btn);
     root.appendChild(pop);
@@ -436,7 +621,7 @@
           return;
         }
         // Focus was elsewhere (usually .cx_webgl_textinput): insert ourselves.
-        if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        if (ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
           search.value += ev.key;
           try {
             search.dispatchEvent(new Event("input", { bubbles: true }));
@@ -460,6 +645,18 @@
 
   /** Full 115-lang menu for Makepad EN nav chip (hash #lang) or HTML topnav slot. */
   function openPicker() {
+    whenStyled(openPickerNow);
+  }
+
+  function openPickerNow() {
+    // A page with its own language button (shop, account) opens that one,
+    // anchored to it; the float is for the Makepad home's chip.
+    var slot = mountRoot();
+    var own = slot && slot.querySelector(".site-lang-btn");
+    if (own) {
+      if (own.getAttribute("aria-expanded") !== "true") own.click();
+      return;
+    }
     var host = document.getElementById("site-lang-float");
     if (!host) {
       host = document.createElement("div");
@@ -524,11 +721,20 @@
     ensureScriptFonts();
     apply(current());
     window.__SITE_OPEN_LANG__ = openPicker;
+    ensureChromeCss(function () {
+      styled = true;
+      whenStyledQueue.splice(0).forEach(function (fn) {
+        try {
+          fn();
+        } catch (_) {}
+      });
+    });
+    whenStyled(function () {
+      var root = mountRoot();
+      if (root) paint(root);
+    });
     onHash();
     window.addEventListener("hashchange", onHash);
-    var root = mountRoot();
-    if (!root) return;
-    paint(root);
   }
 
   if (document.readyState === "loading") {

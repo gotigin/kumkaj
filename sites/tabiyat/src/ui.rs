@@ -546,22 +546,26 @@ script_mod! {
             draw_text +: {color: Hint text_style: theme.font_regular{font_family: TextFont font_size: 12.}}
         }
     }
+    // Bullet + text as a row (spacing, not margins), so a right-to-left
+    // language reverses it like every other row and the bullet sits on the
+    // right of its text (main.rs `mirror_page`).
     let Point = View{
         width: Fill height: Fit
-        flow: Down
-        spacing: 3
-        padding: Inset{left: 20. right: 0. top: 0. bottom: 2.}
-        show_bg: true
-        draw_bg +: {
-            pixel: fn() {
-                let p = self.pos * self.rect_size
-                let d = length(p - vec2(6.0, 11.0))
-                let a = 1.0 - smoothstep(4.0, 5.2, d)
-                return vec4(vec3(0.216, 0.745, 0.157) * a, a)
-            }
+        flow: Right
+        spacing: 10
+        padding: Inset{left: 0. right: 0. top: 0. bottom: 2.}
+        dot := RoundedView{
+            width: 10 height: 10
+            margin: Inset{top: 6.}
+            draw_bg +: {color: Lime border_radius: 5.}
         }
-        head := Strong{body: "Point"}
-        line := Body{body: "Detail"}
+        col := View{
+            width: Fill height: Fit
+            flow: Down
+            spacing: 3
+            head := Strong{body: "Point"}
+            line := Body{body: "Detail"}
+        }
     }
 
     let BillLine = View{
@@ -814,9 +818,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Fast counter billing" line.body: "Add the line, set the qty, settle — cash, UPI or split."}
-                                    Point{head.body: "GST Tax invoice or cash memo" line.body: "The bill lane you need for the sale."}
-                                    Point{head.body: "Day book follows" line.body: "Every tender lands in Books when you close the sale."}
+                                    Point{col.head.body: "Fast counter billing" col.line.body: "Add the line, set the qty, settle — cash, UPI or split."}
+                                    Point{col.head.body: "GST Tax invoice or cash memo" col.line.body: "The bill lane you need for the sale."}
+                                    Point{col.head.body: "Day book follows" col.line.body: "Every tender lands in Books when you close the sale."}
                                 }
                             }
                         }
@@ -838,7 +842,7 @@ script_mod! {
                                         Strong{width: Fill body: "Search"}
                                         ExampleTag{}
                                     }
-                                    Strong{body: "8901030… · Paracetamol 500 mg"}
+                                    search_item := Strong{body: "8901030… · Paracetamol 500 mg"}
                                     Body{body: "Composition: Paracetamol · strip of 10"}
                                     Strong{body: "Salt: amoxicillin"}
                                     Body{body: "Ranks barcode, name and composition together."}
@@ -849,9 +853,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Barcode first" line.body: "Scan or paste the code; the catalogue match comes up."}
-                                    Point{head.body: "Salt / composition" line.body: "Type the salt when the brand name is not what the customer said."}
-                                    Point{head.body: "Owner Rx / Schedule H flags" line.body: "Reminders you set — not a statutory register, not medical advice."}
+                                    Point{col.head.body: "Barcode first" col.line.body: "Scan or paste the code; the catalogue match comes up."}
+                                    Point{col.head.body: "Salt / composition" col.line.body: "Type the salt when the brand name is not what the customer said."}
+                                    Point{col.head.body: "Owner Rx / Schedule H flags" col.line.body: "Reminders you set — not a statutory register, not medical advice."}
                                 }
                             }
                         }
@@ -873,7 +877,7 @@ script_mod! {
                                         Strong{width: Fill body: "Buy · batch A12"}
                                         ExampleTag{}
                                     }
-                                    Strong{body: "Amoxicillin 250 mg · 10 × 10"}
+                                    batch_item := Strong{body: "Amoxicillin 250 mg · 10 × 10"}
                                     Body{body: "Expires 2027-03 · alert in 7 days"}
                                     Strong{body: "ORS sachets · batch B04"}
                                     Body{body: "Expires 2026-11 · near-expiry strip on Books"}
@@ -884,9 +888,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Batch on buy" line.body: "Record batch and expiry when stock comes in."}
-                                    Point{head.body: "Near-expiry alerts" line.body: "Books and Sell can hint before the date passes."}
-                                    batch_extra := Point{head.body: "Owner practice" line.body: "FEFO hints and Rx notes are yours to follow — Tabiyat records what you enter."}
+                                    Point{col.head.body: "Batch on buy" col.line.body: "Record batch and expiry when stock comes in."}
+                                    Point{col.head.body: "Near-expiry alerts" col.line.body: "Books and Sell can hint before the date passes."}
+                                    batch_extra := Point{col.head.body: "Owner practice" col.line.body: "FEFO hints and Rx notes are yours to follow — Tabiyat records what you enter."}
                                 }
                             }
                         }
@@ -918,9 +922,9 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 16
-                                    Point{head.body: "Due on the bill" line.body: "Leave a balance on khata without a separate ledger app."}
-                                    Point{head.body: "Supplier buys too" line.body: "Who you owe updates when stock arrives."}
-                                    Point{head.body: "Auditable" line.body: "Who, when and how much stays in the day book."}
+                                    Point{col.head.body: "Due on the bill" col.line.body: "Leave a balance on khata without a separate ledger app."}
+                                    Point{col.head.body: "Supplier buys too" col.line.body: "Who you owe updates when stock arrives."}
+                                    Point{col.head.body: "Auditable" col.line.body: "Who, when and how much stays in the day book."}
                                 }
                             }
                         }
@@ -968,8 +972,8 @@ script_mod! {
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 14
-                                    Point{head.body: "Books live on the shop devices" line.body: "When the internet drops, nothing at the pharmacy counter waits for it."}
-                                    lan_extra := Point{visible: false head.body: "One Server, LAN Clients" line.body: "Extra tills share the same books over the shop network."}
+                                    Point{col.head.body: "Books live on the shop devices" col.line.body: "When the internet drops, nothing at the pharmacy counter waits for it."}
+                                    lan_extra := Point{visible: false col.head.body: "One Server, LAN Clients" col.line.body: "Extra tills share the same books over the shop network."}
                                 }
                             }
                         }
@@ -982,9 +986,9 @@ script_mod! {
                                 width: Fill height: Fit
                                 flow: Right
                                 spacing: 20
-                                Point{head.body: "No per-bill charge" line.body: "No fee per sale, medicine, till or staff PIN on the local install."}
-                                Point{head.body: "Android, Windows, Linux" line.body: "The same Tabiyat on the phone and the desktop till."}
-                                Point{head.body: "Optional Kumkaj Cloud" line.body: "Yearly Steady ₹6k · Swift ₹14k · Priority ₹28k ex-tax (or Custom quote). Shop at /shop."}
+                                Point{col.head.body: "No per-bill charge" col.line.body: "No fee per sale, medicine, till or staff PIN on the local install."}
+                                Point{col.head.body: "Android, Windows, Linux" col.line.body: "The same Tabiyat on the phone and the desktop till."}
+                                Point{col.head.body: "Optional Kumkaj Cloud" col.line.body: "Yearly Steady ₹6k · Swift ₹14k · Priority ₹28k ex-tax (or Custom quote). Shop at /shop."}
                             }
                         }
 
@@ -1011,8 +1015,8 @@ script_mod! {
                                         to_privacy := SecondaryBtn{text: "Privacy"}
                                         to_terms := SecondaryBtn{text: "Terms"}
                                         to_cancellation := SecondaryBtn{text: "Cancellation"}
-to_shop := SecondaryBtn{text: "Cloud shop"}
-to_account := SecondaryBtn{text: "Account"}
+                                        to_shop := SecondaryBtn{text: "Cloud shop"}
+                                        to_account := SecondaryBtn{text: "Account"}
                                     }
                                     View{width: Fill height: 1}
                                     to_kumkaj := SecondaryBtn{text: "kumkaj.com  →"}
@@ -1021,8 +1025,8 @@ to_account := SecondaryBtn{text: "Account"}
                                     width: Fill height: Fit
                                     flow: Down
                                     spacing: 2
-                                    Small{body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
-                                    Small{body: "support@gotigin.com"}
+                                    foot_company := Small{body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"}
+                                    foot_mail := Small{body: "support@gotigin.com"}
                                     View{
                                         width: Fit height: Fit
                                         flow: Right

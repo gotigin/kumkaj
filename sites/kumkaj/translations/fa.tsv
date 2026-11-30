@@ -62,6 +62,7 @@ book_a_parcel_or_take	یک مرسوله ثبت کنید یا سفارش بگیر
 save_the_bill_or_docket	ذخیره صورتحساب یا بارنامه
 day_book_totals	جمع‌های دفتر روز
 find_an_old_sale	یافتن یک فروش قدیمی
+working	کار می‌کند
 the_internet_is_on_and	اینترنت روشن است — و پیشخوان از آن استفاده نمی‌کند.
 things_that_leave_the_shop	چیزهایی که از فروشگاه بیرون می‌روند، مثل رسید WhatsApp، برای رسیدن هنوز به اینترنت نیاز دارند.
 n_05_price	05 · قیمت
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · سازنده
 made_under_gotigin	ساخته‌شده زیر چتر Gotigin.
 trademark	نشان تجاری
 memon_for_find_it_pronounced	به زبان Memon یعنی «پیدایش کن» · تلفظ go-tee-geen
+gotigin_slogan	جایی که فناوری به کشف می‌رسد.
 company	شرکت
+director	مدیر
 brand	برند
 concrete_business_operating_system_apps	برنامه‌های عملی سیستم عامل کسب‌وکار
 products	محصولات
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	ابر رستوران برای khaynjo.com
 shop_kirano_blurb	ابر پیشخوان بقالی برای kirano.shop
 shop_tabiyat_blurb	ابر پیشخوان داروخانه برای tabiyat.shop
 shop_open_shop	باز کردن فروشگاه
+lang_search_placeholder	جستجو در {n} زبان…
+lang_search_label	جستجوی زبان‌ها
+lang_no_match	هیچ زبانی پیدا نشد

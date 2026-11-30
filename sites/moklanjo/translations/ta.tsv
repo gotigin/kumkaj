@@ -149,6 +149,7 @@ acct_mobile	கைபேசி எண்
 acct_send_sms	SMS குறியீட்டை அனுப்பு
 acct_sms_code	SMS குறியீடு
 acct_sms_expired	SMS அமர்வு காலாவதியானது — புதிய குறியீட்டைக் கோரவும்.
+acct_auth_timeout	உள்நுழைவுச் சேவைகளை அணுக முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து, பக்கத்தைப் புதுப்பியுங்கள்.
 acct_confirm_code	குறியீட்டை உறுதிசெய்
 acct_signed_in	உள்நுழைந்துள்ளீர்கள்
 acct_signed_in_as	உள்நுழைந்த கணக்கு
@@ -158,7 +159,7 @@ acct_cloud_username	கிளவுட் பயனர்பெயர்
 acct_plan	திட்டம்
 acct_resend_verify	சரிபார்ப்பு மின்னஞ்சலை மீண்டும் அனுப்பு
 acct_sign_out	வெளியேறு
-acct_cloud_sandbox	Kumkaj Cloud (சாண்ட்பாக்ஸ்)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	தற்போதைய கடவுச்சொல்
 acct_email_for_password	கடவுச்சொல் உள்நுழைவுக்கான மின்னஞ்சல்
 acct_new_password	புதிய கடவுச்சொல்
@@ -177,7 +178,7 @@ shop_cart	கூடை
 shop_cart_empty_hint	உங்கள் கூடை காலியாக உள்ளது. Steady, Swift அல்லது Priority சேருங்கள்.
 shop_checkout	செக்அவுட்
 shop_clear	அழி
-shop_checkout_hint	செக்அவுட் உங்களைக் கணக்கில் உள்நுழையச் செய்து, பின் கட்டணத்தைத் தொடங்கும் (சாண்ட்பாக்ஸ் மாக், அல்லது சாவிகள் அமைத்திருந்தால் Paddle).
+shop_checkout_hint	செக்அவுட் உங்களைக் கணக்கில் உள்நுழையச் செய்து, பின் கட்டணத்தைத் தொடங்கும்.
 acct_billing_hint	ஆண்டுத் திட்டங்கள் — செக்அவுட்டில் கேட்வே வரியைச் சேர்க்கும். உள்ளூர்ப் பயன்பாடு என்றும் இலவசம். தனிப்பயனுக்கு மேற்கோள் (Steady-ஐ விடக் குறைவாகவோ Priority-ஐ விட அதிகமாகவோ இருக்கலாம்).
 shop_cloud_plans	கிளவுட் திட்டங்கள்
 acct_federated	கூட்டமைப்பு உள்நுழைவு
@@ -205,7 +206,6 @@ acct_pw_hint_add	கடவுச்சொல்லைச் சேருங்�
 acct_pw_change	கடவுச்சொல்லை மாற்று
 acct_pw_add	கடவுச்சொல்லைச் சேர்
 acct_billing_off	கிளவுட் API-இல் பில்லிங் இன்னும் இயக்கப்படவில்லை.
-acct_billing_no_provider	கிளவுட் API-இல் உண்மையான பில்லிங் வழங்குநர் எதுவும் இயக்கத்தில் இல்லை (மாக் மட்டும், அதுவும் உள்ளூரில்).
 price_quote	மேற்கோள்
 price_per_year	₹{amount}/ஆண்டு, வரி தவிர்த்து
 acct_pay_received	கட்டணம் பெறப்பட்டது — உங்கள் திட்டம் புதுப்பிக்கப்படுகிறது…
@@ -253,3 +253,19 @@ plan_swift_blurb	நேரடி கிளவுட் · 25 GB · நடுத�
 plan_priority_blurb	நேரடி கிளவுட் · 50 GB · அதிகபட்ச நிலையான அலைவரிசை
 plan_custom_title	தனிப்பயன்
 plan_custom_blurb	ஒப்புக்கொண்ட ஒதுக்கீடு & அலைவரிசை. மேற்கோள் Steady-ஐ விடக் குறைவாகவோ Priority-ஐ விட அதிகமாகவோ இருக்கலாம்.
+boot_aria	Moklanjo ஏற்றப்படுகிறது
+boot_line_desk	பதிவுசெய்யுங்கள். லேபிள் இடுங்கள். ஒப்படையுங்கள். கண்காணியுங்கள். கணக்கை முடியுங்கள்.
+boot_line_offline	ஒரே கூரியர் மேசை, இணையம் இருந்தாலும் இல்லாவிட்டாலும்
+boot_line_books	தரப்புகள், கணக்குப் புத்தகங்கள், COD, லேபிள்கள், கண்காணிப்பு
+boot_loading	ஏற்றுகிறது…
+boot_loading_percent	ஏற்றுகிறது {percent}%
+boot_starting	தொடங்குகிறது…
+boot_slow	இணைப்பு மெதுவாக இருந்தால் சற்று அதிக நேரம் ஆகலாம்.
+boot_failed_network	இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபாருங்கள்.
+boot_failed_status	இந்தப் பக்கத்தை ஏற்ற முடியவில்லை ({status}).
+boot_failed_start	இந்தப் பக்கத்தைத் தொடங்க முடியவில்லை.
+boot_no_webgl	இந்தப் பக்கத்துக்கு WebGL தேவை, ஆனால் இந்த உலாவியில் அது முடக்கப்பட்டுள்ளது.
+boot_reload	மீண்டும் ஏற்று
+lang_search_placeholder	{n} மொழிகளில் தேடுங்கள்…
+lang_search_label	மொழிகளைத் தேடுங்கள்
+lang_no_match	எதுவும் பொருந்தவில்லை

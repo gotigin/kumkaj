@@ -62,6 +62,7 @@ book_a_parcel_or_take	Ein Paket annehmen oder eine Bestellung aufnehmen
 save_the_bill_or_docket	Rechnung oder Frachtbrief speichern
 day_book_totals	Summen im Tagesbuch
 find_an_old_sale	Einen alten Verkauf finden
+working	Funktioniert
 the_internet_is_on_and	Das Internet ist an — und die Theke nutzt es nicht.
 things_that_leave_the_shop	Was den Laden verlässt, etwa ein WhatsApp-Beleg, braucht weiterhin Internet, um anzukommen.
 n_05_price	05 · PREIS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · WER ES MACHT
 made_under_gotigin	Entwickelt unter Gotigin.
 trademark	WARENZEICHEN
 memon_for_find_it_pronounced	Memon für „finde es“ · gesprochen go-tee-geen
+gotigin_slogan	Wo Technologie auf Entdeckung trifft.
 company	UNTERNEHMEN
+director	Direktor
 brand	MARKE
 concrete_business_operating_system_apps	Konkrete Betriebssystem-Apps für Unternehmen
 products	PRODUKTE
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restaurant-Cloud für khaynjo.com
 shop_kirano_blurb	Lebensmittelkassen-Cloud für kirano.shop
 shop_tabiyat_blurb	Apothekenkassen-Cloud für tabiyat.shop
 shop_open_shop	Shop öffnen
+lang_search_placeholder	{n} Sprachen durchsuchen…
+lang_search_label	Sprachen durchsuchen
+lang_no_match	Keine passende Sprache

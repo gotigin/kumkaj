@@ -125,6 +125,7 @@ acct_mobile	Mobil nömrə
 acct_send_sms	SMS kodu göndər
 acct_sms_code	SMS kodu
 acct_sms_expired	SMS sessiyasının vaxtı bitdi — yeni kod istəyin.
+acct_auth_timeout	Giriş xidmətlərinə qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın və səhifəni yeniləyin.
 acct_confirm_code	Kodu təsdiqlə
 acct_signed_in	Daxil olunub
 acct_signed_in_as	Daxil olan
@@ -134,7 +135,7 @@ acct_cloud_username	Bulud istifadəçi adı
 acct_plan	Tarif
 acct_resend_verify	Təsdiq məktubunu yenidən göndər
 acct_sign_out	Çıxış
-acct_cloud_sandbox	Kumkaj Cloud (sınaq mühiti)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Cari parol
 acct_email_for_password	Parolla giriş üçün e-poçt
 acct_new_password	Yeni parol
@@ -153,7 +154,7 @@ shop_cart	Səbət
 shop_cart_empty_hint	Səbətiniz boşdur. Steady, Swift və ya Priority əlavə edin.
 shop_checkout	Ödəniş
 shop_clear	Təmizlə
-shop_checkout_hint	Ödəniş əvvəlcə sizi Hesab bölməsində daxil edir, sonra ödənişə başlayır (sınaq simulyasiyası və ya açarlar qurulubsa Paddle).
+shop_checkout_hint	Ödəniş əvvəlcə sizi Hesab bölməsində daxil edir, sonra ödənişə başlayır.
 acct_billing_hint	İllik tariflər — vergi ödənişdə ödəniş şlüzü tərəfindən əlavə olunur. Yerli istifadə həmişəlik pulsuzdur. Fərdi tarif qiymət təklifidir (Steady-dən aşağı və ya Priority-dən yuxarı ola bilər).
 shop_cloud_plans	Bulud tarifləri
 acct_federated	Birləşmiş giriş
@@ -181,7 +182,6 @@ acct_pw_hint_add	E-poçtla da daxil ola bilmək üçün parol əlavə edin (prov
 acct_pw_change	Parolu dəyiş
 acct_pw_add	Parol əlavə et
 acct_billing_off	Bulud API-də ödəniş sistemi hələ aktiv deyil.
-acct_billing_no_provider	Bulud API-də heç bir real ödəniş provayderi aktiv deyil (simulyasiya yalnız yerlidir).
 price_quote	Qiymət təklifi
 price_per_year	₹{amount}/il, vergisiz
 acct_pay_received	Ödəniş alındı — tarifiniz yenilənir…
@@ -229,3 +229,7 @@ plan_swift_blurb	Canlı bulud · 25 GB · orta ötürmə zolağı
 plan_priority_blurb	Canlı bulud · 50 GB · ən yüksək standart ötürmə zolağı
 plan_custom_title	Fərdi
 plan_custom_blurb	Razılaşdırılmış kvota və ötürmə zolağı. Təklif Steady-dən aşağı və ya Priority-dən yuxarı ola bilər.
+boot_reload	Yenidən yüklə
+lang_search_placeholder	{n} dildə axtarın…
+lang_search_label	Dil axtarın
+lang_no_match	Uyğun dil yoxdur

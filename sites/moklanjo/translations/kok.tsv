@@ -149,6 +149,7 @@ acct_mobile	मोबायल क्रमांक
 acct_send_sms	SMS कोड धाडात
 acct_sms_code	SMS कोड
 acct_sms_expired	एसएमएस सेशन सोंपलें — नवो कोड मागचो.
+acct_auth_timeout	साइन-इन सेवांकडेन संपर्क जावंक ना। तुमची इंटरनेट जोडणी तपासात आनी पान ताजें करात।
 acct_confirm_code	कोड थारावात
 acct_signed_in	साइन इन जालें
 acct_signed_in_as	ह्या रुपान साइन इन
@@ -158,7 +159,7 @@ acct_cloud_username	क्लावड वापरपी नांव
 acct_plan	प्लान
 acct_resend_verify	पडताळणी ईमेल परत धाडात
 acct_sign_out	साइन आउट
-acct_cloud_sandbox	Kumkaj Cloud (सँडबॉक्स)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	सद्याचो पासवर्ड
 acct_email_for_password	पासवर्ड साइन-इना खातीर ईमेल
 acct_new_password	नवो पासवर्ड
@@ -177,7 +178,7 @@ shop_cart	कार्ट
 shop_cart_empty_hint	तुमची कार्ट रिकामी आसा। Steady, Swift वा Priority जोडात।
 shop_checkout	चेकआउट
 shop_clear	काडात
-shop_checkout_hint	चेकआउट तुमकां खात्यांत साइन इन करता, मागीर फारीक करप सुरू करता (सँडबॉक्स मॉक, वा कीज सेट आसल्यार Paddle)।
+shop_checkout_hint	चेकआउट तुमकां खात्यांत साइन इन करता, मागीर फारीक करप सुरू करता।
 acct_billing_hint	वर्सुकी प्लान — चेकआउटाक गेटवे कर जोडटा। स्थानीक वापर सदांच फुकट उरता। कस्टम म्हळ्यार कोटेशन (Steady परस उणें वा Priority परस चड जावंक शकता)।
 shop_cloud_plans	क्लावड प्लान
 acct_federated	फेडरेटेड साइन-इन
@@ -205,7 +206,6 @@ acct_pw_hint_add	पासवर्ड जोडात जाका लागू
 acct_pw_change	पासवर्ड बदलात
 acct_pw_add	पासवर्ड जोडात
 acct_billing_off	क्लावड API चेर बिलिंग अजून सुरू ना।
-acct_billing_no_provider	क्लावड API चेर खंयचोच खरो बिलिंग पुरवणदार सुरू ना (मॉक फकत स्थानीक)।
 price_quote	कोटेशन
 price_per_year	₹{amount}/वर्स, कर सोडून
 acct_pay_received	फारीक मेळ्ळें — तुमचो प्लान ताजो जाता…
@@ -253,3 +253,19 @@ plan_swift_blurb	लायव क्लावड · 25 GB · मध्यम ब
 plan_priority_blurb	लायव क्लावड · 50 GB · सगळ्यांत चड प्रमाणीत बँडविड्थ
 plan_custom_title	कस्टम
 plan_custom_blurb	मान्य कोटा आनी बँडविड्थ। कोटेशन Steady परस उणें वा Priority परस चड जावंक शकता।
+boot_aria	Moklanjo लोड जाता
+boot_line_desk	बुक करात। लेबल लायात। हातांत दियात। ट्रॅक करात। हिशोब करात।
+boot_line_offline	एकूच कुरियर डेस्क, इंटरनेट आसूं वा नासूं
+boot_line_books	पार्टी, खातीं, COD, लेबलां आनी ट्रॅकिंग
+boot_loading	लोड जाता…
+boot_loading_percent	लोड जाता {percent}%
+boot_starting	सुरू जाता…
+boot_slow	जोडणी मंद आसल्यार अजून कांय वेळ लागूं शकता।
+boot_failed_network	हें पान लोड जावंक ना। जोडणी तपासात।
+boot_failed_status	हें पान लोड जावंक ना ({status})।
+boot_failed_start	हें पान सुरू जावंक ना।
+boot_no_webgl	ह्या पानाक WebGL जाय, पूण ह्या ब्राउझरांत तें बंद आसा।
+boot_reload	परत लोड करात
+lang_search_placeholder	{n} भासो सोदात…
+lang_search_label	भासो सोदात
+lang_no_match	कांयच जुळना

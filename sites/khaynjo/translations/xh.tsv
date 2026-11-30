@@ -175,6 +175,7 @@ acct_mobile	Inombolo yeselula
 acct_send_sms	Thumela ikhowudi ye-SMS
 acct_sms_code	Ikhowudi ye-SMS
 acct_sms_expired	Iseshoni ye-SMS iphelile — cela ikhowudi entsha.
+acct_auth_timeout	Akukwazekanga ukufikelela kwiinkonzo zokungena. Khangela uqhagamshelo lwakho lwe-intanethi uze uhlaziye iphepha.
 acct_confirm_code	Qinisekisa ikhowudi
 acct_signed_in	Ungenile
 acct_signed_in_as	Ungene njengo
@@ -184,7 +185,6 @@ acct_cloud_username	Igama lomsebenzisi lelifu
 acct_plan	Isicwangciso
 acct_resend_verify	Phinda uthumele i-imeyile yokuqinisekisa
 acct_sign_out	Phuma
-acct_cloud_sandbox	Kumkaj Cloud (uvavanyo)
 acct_current_password	Igama lokugqitha langoku
 acct_email_for_password	I-imeyile yokungena ngegama lokugqitha
 acct_new_password	Igama lokugqitha elitsha
@@ -203,7 +203,7 @@ shop_cart	Inqwelo
 shop_cart_empty_hint	Inqwelo yakho ayinanto. Yongeza i-Steady, i-Swift okanye i-Priority.
 shop_checkout	Hlawula
 shop_clear	Cima
-shop_checkout_hint	Ukuhlawula kukungenisa kwiphepha le-akhawunti, emva koko kuqalise intlawulo (ukulinganisa kovavanyo okanye i-Paddle xa izitshixo zisetiwe).
+shop_checkout_hint	Ukuhlawula kukungenisa kwiphepha le-akhawunti, emva koko kuqalise intlawulo.
 acct_billing_hint	Izicwangciso zonyaka — isango lokuhlawula longeza irhafu xa uhlawula. Ukusebenzisa kwisixhobo sakho kuhlala kusimahla ngonaphakade. Okwenziwe ngokwezifiso luqikelelo lwexabiso (lunokuba ngaphantsi kwe-Steady okanye ngaphezu kwe-Priority).
 shop_cloud_plans	Izicwangciso zelifu
 acct_federated	Ukungena ngenye i-akhawunti
@@ -231,7 +231,6 @@ acct_pw_hint_add	Yongeza igama lokugqitha ukuze ukwazi ukungena nange-imeyile (k
 acct_pw_change	Tshintsha igama lokugqitha
 acct_pw_add	Yongeza igama lokugqitha
 acct_billing_off	Ukuhlawula akukavulwa kwi-API yelifu okwangoku.
-acct_billing_no_provider	Akukho mboneleli wokwenyani wokuhlawula ovuliweyo kwi-API yelifu (ukulinganisa kuphela okukwisixhobo sakho).
 price_quote	Uqikelelo lwexabiso
 price_per_year	₹{amount}/ngonyaka ngaphandle kwerhafu
 acct_pay_received	Intlawulo ifunyenwe — kuhlaziywa isicwangciso sakho…
@@ -279,3 +278,6 @@ plan_swift_blurb	Ilifu eliphilayo · 25 GB · isantya sokudlulisa esiphakathi
 plan_priority_blurb	Ilifu eliphilayo · 50 GB · isantya sokudlulisa esiphezulu kakhulu
 plan_custom_title	Okwenziwe ngokwezifiso
 plan_custom_blurb	Isabelo nesantya sokudlulisa ekuvunyelwene ngaso. Uqikelelo lwexabiso lunokuba ngaphantsi kwe-Steady okanye ngaphezu kwe-Priority.
+lang_search_placeholder	Khangela iilwimi ezili-{n}…
+lang_search_label	Khangela iilwimi
+lang_no_match	Akukho nto ihambelanayo

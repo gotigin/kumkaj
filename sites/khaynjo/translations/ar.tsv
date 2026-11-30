@@ -175,6 +175,7 @@ acct_mobile	رقم الجوال
 acct_send_sms	أرسل رمز SMS
 acct_sms_code	رمز SMS
 acct_sms_expired	انتهت جلسة الرسالة النصية — اطلب رمزًا جديدًا.
+acct_auth_timeout	تعذّر الوصول إلى خدمات تسجيل الدخول. تحقّق من اتصالك بالإنترنت وحدّث الصفحة.
 acct_confirm_code	تأكيد الرمز
 acct_signed_in	تم تسجيل الدخول
 acct_signed_in_as	مسجّل الدخول باسم
@@ -184,7 +185,6 @@ acct_cloud_username	اسم المستخدم في السحابة
 acct_plan	الخطة
 acct_resend_verify	إعادة إرسال رسالة التحقق
 acct_sign_out	تسجيل الخروج
-acct_cloud_sandbox	Kumkaj Cloud (بيئة تجريبية)
 acct_current_password	كلمة المرور الحالية
 acct_email_for_password	البريد لتسجيل الدخول بكلمة المرور
 acct_new_password	كلمة المرور الجديدة
@@ -203,7 +203,7 @@ shop_cart	السلة
 shop_cart_empty_hint	سلتك فارغة. أضف Steady أو Swift أو Priority.
 shop_checkout	الدفع
 shop_clear	مسح
-shop_checkout_hint	تسجّل خطوة الدفع دخولك في الحساب، ثم تبدأ عملية الدفع (محاكاة تجريبية، أو Paddle عند ضبط المفاتيح).
+shop_checkout_hint	تسجّل خطوة الدفع دخولك في الحساب، ثم تبدأ عملية الدفع.
 acct_billing_hint	خطط سنوية — تضيف بوابة الدفع الضريبة عند الدفع. يبقى الاستخدام المحلي مجانيًا للأبد. المخصّص بعرض سعر (قد يكون أقل من Steady أو أعلى من Priority).
 shop_cloud_plans	الخطط السحابية
 acct_federated	تسجيل الدخول الموحّد
@@ -231,7 +231,6 @@ acct_pw_hint_add	أضف كلمة مرور لتتمكن أيضًا من الدخ�
 acct_pw_change	تغيير كلمة المرور
 acct_pw_add	إضافة كلمة مرور
 acct_billing_off	الفوترة غير مفعّلة على واجهة السحابة بعد.
-acct_billing_no_provider	لا يوجد مزوّد فوترة حقيقي مفعّل على واجهة السحابة (المحاكاة محلية فقط).
 price_quote	عرض سعر
 price_per_year	₹{amount}/سنة دون الضريبة
 acct_pay_received	تم استلام الدفعة — جارٍ تحديث خطتك…
@@ -279,3 +278,6 @@ plan_swift_blurb	سحابة مباشرة · 25 GB · نطاق ترددي متو�
 plan_priority_blurb	سحابة مباشرة · 50 GB · أعلى نطاق ترددي قياسي
 plan_custom_title	مخصّص
 plan_custom_blurb	حصة ونطاق ترددي متفق عليهما. قد يكون عرض السعر أقل من Steady أو أعلى من Priority.
+lang_search_placeholder	ابحث في {n} لغة…
+lang_search_label	البحث في اللغات
+lang_no_match	لا يوجد تطابق

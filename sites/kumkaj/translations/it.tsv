@@ -62,6 +62,7 @@ book_a_parcel_or_take	Accetta un pacco o prendi un ordine
 save_the_bill_or_docket	Salva il conto o la lettera di vettura
 day_book_totals	Totali del libro del giorno
 find_an_old_sale	Trova una vecchia vendita
+working	Funziona
 the_internet_is_on_and	Internet è attivo — e il banco non lo usa.
 things_that_leave_the_shop	Quello che esce dal negozio, come una ricevuta WhatsApp, ha comunque bisogno di internet per arrivare.
 n_05_price	05 · PREZZO
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · CHI LO FA
 made_under_gotigin	Realizzato sotto Gotigin.
 trademark	MARCHIO REGISTRATO
 memon_for_find_it_pronounced	In memon «trovalo» · si pronuncia go-tee-geen
+gotigin_slogan	Dove la tecnologia incontra la scoperta.
 company	AZIENDA
+director	Direttore
 brand	MARCHIO
 concrete_business_operating_system_apps	App concrete di sistema operativo per le aziende
 products	PRODOTTI
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Cloud per ristoranti per khaynjo.com
 shop_kirano_blurb	Cloud della cassa dell'alimentari per kirano.shop
 shop_tabiyat_blurb	Cloud della cassa della farmacia per tabiyat.shop
 shop_open_shop	Apri il negozio
+lang_search_placeholder	Cerca tra {n} lingue…
+lang_search_label	Cerca lingue
+lang_no_match	Nessuna lingua corrisponde

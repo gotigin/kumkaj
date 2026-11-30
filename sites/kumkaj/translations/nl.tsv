@@ -62,6 +62,7 @@ book_a_parcel_or_take	Een pakket aannemen of een bestelling opnemen
 save_the_bill_or_docket	De rekening of vrachtbrief opslaan
 day_book_totals	Totalen in het dagboek
 find_an_old_sale	Een oude verkoop vinden
+working	Werkt
 the_internet_is_on_and	Het internet staat aan — en de balie gebruikt het niet.
 things_that_leave_the_shop	Wat de winkel verlaat, zoals een WhatsApp-bon, heeft nog steeds internet nodig om aan te komen.
 n_05_price	05 · PRIJS
@@ -80,7 +81,9 @@ n_07_who_makes_it	07 · WIE HET MAAKT
 made_under_gotigin	Gemaakt onder Gotigin.
 trademark	HANDELSMERK
 memon_for_find_it_pronounced	Memon voor ‘vind het’ · uitgesproken go-tee-geen
+gotigin_slogan	Waar technologie ontdekking ontmoet.
 company	BEDRIJF
+director	Directeur
 brand	MERK
 concrete_business_operating_system_apps	Concrete bedrijfsbesturingssysteem-apps
 products	PRODUCTEN
@@ -119,3 +122,6 @@ shop_khaynjo_blurb	Restaurantcloud voor khaynjo.com
 shop_kirano_blurb	Kruideniersbalie-cloud voor kirano.shop
 shop_tabiyat_blurb	Apotheekbalie-cloud voor tabiyat.shop
 shop_open_shop	Winkel openen
+lang_search_placeholder	Zoek in {n} talen…
+lang_search_label	Talen zoeken
+lang_no_match	Geen passende taal

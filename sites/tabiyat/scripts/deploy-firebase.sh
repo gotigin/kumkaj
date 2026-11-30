@@ -77,8 +77,13 @@ echo "1/4 Bundle Firebase Auth → static/js/firebase-init.js + account.js"
 echo "2/4 Build Makepad wasm (tabiyat-site, release, --no-threads)"
 (
   cd "$ROOT"
+  # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+  # /cargo/registry/<id>/<crate>-<version>/… or a workspace-relative path,
+  # never $HOME/.rustup or $HOME/.cargo (cargo-makepad sets RUSTFLAGS itself;
+  # arguments after `build` reach cargo as they are).
   cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
-    wasm --no-threads --strip --brotli build -p tabiyat-site --release
+    wasm --no-threads --strip --brotli build -p tabiyat-site --release \
+    -Z trim-paths --config 'profile.release.trim-paths="object"'
 )
 
 if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/tabiyat-site.wasm" ]]; then
@@ -154,7 +159,7 @@ echo "Presented /cancellation from apps/tabiyat/docs/CANCELLATION.md"
 
 
 # Cache-bust og/twitter image on secondary shells (same sha10 as home).
-for secondary in privacy terms cancellation account; do
+for secondary in privacy terms cancellation account shop; do
   f="$OUT/$secondary/index.html"
   [[ -f "$f" ]] || continue
   sed -i -E "s#(https://tabiyat\.shop/media/link-preview\.jpg)(\?v=[0-9a-f]+)?\"#\1?v=$PREVIEW_V\"#g" "$f"
@@ -187,6 +192,14 @@ if [[ ! -f "$OUT/account/index.html" ]]; then
 fi
 
 BUILD_ID="$(date -u +%Y%m%d%H%M%S)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo local)"
+# /shop and /account load the same chrome scripts and styles as the home page
+# (lang-nav.js, site-i18n.js, shop.css, …): version them with the build id
+# like the home page does, so a returning visitor never runs a cached script
+# against new HTML.
+for f in "$OUT/shop/index.html" "$OUT/account/index.html"; do
+  [[ -f "$f" ]] || continue
+  sed -i -E 's#((src|href)="/(js|css)/[A-Za-z0-9._-]+\.(js|css))"#\1?v='"$BUILD_ID"'"#g' "$f"
+done
 INDEX="$OUT/index.html"
 TMP="$OUT/index.html.tmp"
 # Title, description and link-preview tags live in shell/head.html (one copy
@@ -196,7 +209,7 @@ TMP="$OUT/index.html.tmp"
 HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIEW_URL|g" "$SITE/shell/head.html")"
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
-        <noscript><p>Tabiyat — pharmacy counter OS. Cloud plans (ex-tax/yr): Free forever ₹0 · Steady ₹6,000 · Swift ₹14,000 · Priority ₹28,000 · Custom quote — <a href="/shop">/shop</a>. <a href="/privacy">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
+        <noscript><p>Tabiyat — pharmacy counter OS. Cloud plans (ex-tax/yr): Free forever ₹0 · Steady ₹6,000 · Swift ₹14,000 · Priority ₹28,000 · Custom quote — <a href="/shop">/shop</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
 BODY_INJECT='        <script src="./js/firebase-init.js?v='"$BUILD_ID"'" defer></script>
 '"$BODY_INJECT"

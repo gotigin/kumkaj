@@ -125,6 +125,7 @@ acct_mobile	Mobiilinumber
 acct_send_sms	Saada SMS-kood
 acct_sms_code	SMS-kood
 acct_sms_expired	SMS-seanss aegus — taotle uus kood.
+acct_auth_timeout	Sisselogimisteenustega ei õnnestunud ühendust saada. Kontrolli internetiühendust ja värskenda lehte.
 acct_confirm_code	Kinnita kood
 acct_signed_in	Sisse logitud
 acct_signed_in_as	Sisse logitud kui
@@ -134,7 +135,7 @@ acct_cloud_username	Pilve kasutajanimi
 acct_plan	Pakett
 acct_resend_verify	Saada kinnitusmeil uuesti
 acct_sign_out	Logi välja
-acct_cloud_sandbox	Kumkaj Cloud (testkeskkond)
+acct_kumkaj_cloud	Kumkaj Cloud
 acct_current_password	Praegune parool
 acct_email_for_password	E-post parooliga sisselogimiseks
 acct_new_password	Uus parool
@@ -153,7 +154,7 @@ shop_cart	Ostukorv
 shop_cart_empty_hint	Sinu ostukorv on tühi. Lisa Steady, Swift või Priority.
 shop_checkout	Vormista ost
 shop_clear	Tühjenda
-shop_checkout_hint	Ostu vormistamisel logid esmalt lehel Konto sisse, seejärel algab makse (testkeskkonna simulatsioon või Paddle, kui võtmed on seadistatud).
+shop_checkout_hint	Ostu vormistamisel logid esmalt lehel Konto sisse, seejärel algab makse.
 acct_billing_hint	Aastased paketid — maksu lisab makseteenus maksmisel. Kohalik kasutus jääb igavesti tasuta. Kohandatud pakett on pakkumise põhjal (võib olla alla Steady või üle Priority).
 shop_cloud_plans	Pilvepaketid
 acct_federated	Föderatiivne sisselogimine
@@ -181,7 +182,6 @@ acct_pw_hint_add	Lisa parool, et saaksid sisse logida ka e-postiga (kasulik, kui
 acct_pw_change	Muuda parooli
 acct_pw_add	Lisa parool
 acct_billing_off	Arveldus pole pilve API-s veel lubatud.
-acct_billing_no_provider	Pilve API-s pole lubatud ühtegi päris makseteenust (simulatsioon töötab ainult kohapeal).
 price_quote	Hinnapakkumine
 price_per_year	₹{amount}/aastas maksudeta
 acct_pay_received	Makse laekus — värskendame sinu paketti…
@@ -229,3 +229,7 @@ plan_swift_blurb	Aktiivne pilv · 25 GB · keskmine ribalaius
 plan_priority_blurb	Aktiivne pilv · 50 GB · suurim standardne ribalaius
 plan_custom_title	Kohandatud
 plan_custom_blurb	Kokkulepitud kvoot ja ribalaius. Pakkumine võib olla alla Steady või üle Priority.
+boot_reload	Laadi uuesti
+lang_search_placeholder	Otsi {n} keele seast…
+lang_search_label	Keelte otsing
+lang_no_match	Ükski keel ei vasta

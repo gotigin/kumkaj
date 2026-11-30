@@ -122,6 +122,7 @@ acct_mobile	Mobil raqam
 acct_send_sms	SMS kodni yuborish
 acct_sms_code	SMS kod
 acct_sms_expired	SMS seansi muddati tugadi — yangi kod so'rang.
+acct_auth_timeout	Kirish xizmatlariga ulanib boʻlmadi. Internet aloqasini tekshiring va sahifani yangilang.
 acct_confirm_code	Kodni tasdiqlash
 acct_signed_in	Kirildi
 acct_signed_in_as	Kirgan hisob
@@ -131,7 +132,6 @@ acct_cloud_username	Bulutdagi foydalanuvchi nomi
 acct_plan	Tarif
 acct_resend_verify	Tasdiqlash xatini qayta yuborish
 acct_sign_out	Chiqish
-acct_cloud_sandbox	Kumkaj Cloud (sinov muhiti)
 acct_current_password	Joriy parol
 acct_email_for_password	Parol bilan kirish uchun pochta
 acct_new_password	Yangi parol
@@ -150,7 +150,7 @@ shop_cart	Savat
 shop_cart_empty_hint	Savatingiz boʻsh. Steady, Swift yoki Priority qoʻshing.
 shop_checkout	Toʻlov
 shop_clear	Tozalash
-shop_checkout_hint	Toʻlov avval sizni Hisob boʻlimiga kiritadi, soʻng toʻlovni boshlaydi (sinov muhitidagi taqlid yoki kalitlar sozlangan boʻlsa Paddle).
+shop_checkout_hint	Toʻlov avval sizni Hisob boʻlimiga kiritadi, soʻng toʻlovni boshlaydi.
 acct_billing_hint	Yillik tariflar — soliqni toʻlovda toʻlov shlyuzi qoʻshadi. Mahalliy foydalanish abadiy bepul. Maxsus tarif — narx taklifi (Steady’dan past yoki Priority’dan yuqori boʻlishi mumkin).
 shop_cloud_plans	Bulut tariflari
 acct_federated	Birlashgan kirish
@@ -178,7 +178,6 @@ acct_pw_hint_add	Elektron pochta bilan ham kira olish uchun parol qoʻshing (pro
 acct_pw_change	Parolni oʻzgartirish
 acct_pw_add	Parol qoʻshish
 acct_billing_off	Bulut API’da toʻlov tizimi hali yoqilmagan.
-acct_billing_no_provider	Bulut API’da haqiqiy toʻlov provayderi yoqilmagan (taqlid faqat mahalliy).
 price_quote	Narx taklifi
 price_per_year	₹{amount}/yil, soliqsiz
 acct_pay_received	Toʻlov qabul qilindi — tarifingiz yangilanmoqda…
@@ -226,3 +225,13 @@ plan_swift_blurb	Jonli bulut · 25 GB · oʻrtacha oʻtkazuvchanlik
 plan_priority_blurb	Jonli bulut · 50 GB · eng yuqori standart oʻtkazuvchanlik
 plan_custom_title	Maxsus
 plan_custom_blurb	Kelishilgan kvota va oʻtkazuvchanlik. Taklif Steady’dan past yoki Priority’dan yuqori boʻlishi mumkin.
+boot_loading	Yuklanmoqda…
+boot_starting	Ishga tushmoqda…
+boot_reload	Qayta yuklash
+boot_slow	Aloqa sekin boʻlsa, biroz koʻproq vaqt ketishi mumkin.
+boot_load_failed	Bu sahifani yuklab boʻlmadi. Aloqani tekshiring.
+boot_start_failed	Bu sahifani ishga tushirib boʻlmadi.
+boot_no_webgl	Bu sahifa uchun WebGL kerak, lekin u ushbu brauzerda oʻchirilgan.
+lang_search_placeholder	{n} til orasidan qidirish…
+lang_search_label	Tillarni qidirish
+lang_no_match	Mos natija yoʻq

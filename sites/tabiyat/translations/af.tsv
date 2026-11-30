@@ -122,6 +122,7 @@ acct_mobile	Selfoonnommer
 acct_send_sms	Stuur SMS-kode
 acct_sms_code	SMS-kode
 acct_sms_expired	SMS-sessie het verval — vra 'n nuwe kode aan.
+acct_auth_timeout	Kon nie die aanmelddienste bereik nie. Gaan jou internetverbinding na en herlaai die bladsy.
 acct_confirm_code	Bevestig kode
 acct_signed_in	Aangemeld
 acct_signed_in_as	Aangemeld as
@@ -131,7 +132,6 @@ acct_cloud_username	Wolk-gebruikersnaam
 acct_plan	Pakket
 acct_resend_verify	Stuur verifikasie-e-pos weer
 acct_sign_out	Meld af
-acct_cloud_sandbox	Kumkaj Cloud (toetsomgewing)
 acct_current_password	Huidige wagwoord
 acct_email_for_password	E-pos vir aanmelding met wagwoord
 acct_new_password	Nuwe wagwoord
@@ -150,7 +150,7 @@ shop_cart	Mandjie
 shop_cart_empty_hint	Jou mandjie is leeg. Voeg Steady, Swift of Priority by.
 shop_checkout	Betaal
 shop_clear	Maak skoon
-shop_checkout_hint	Betaling meld jou eers by Rekening aan en begin dan die betaling (toetsomgewing-simulasie of Paddle wanneer sleutels gestel is).
+shop_checkout_hint	Betaling meld jou eers by Rekening aan en begin dan die betaling.
 acct_billing_hint	Jaarlikse pakkette — belasting word by betaling deur die betaalpoort bygevoeg. Plaaslike gebruik bly vir altyd gratis. ’n Pasgemaakte pakket is op kwotasie (kan onder Steady of bo Priority wees).
 shop_cloud_plans	Wolkpakkette
 acct_federated	Gefedereerde aanmelding
@@ -178,7 +178,6 @@ acct_pw_hint_add	Voeg ’n wagwoord by sodat jy ook met e-pos kan aanmeld (nutti
 acct_pw_change	Verander wagwoord
 acct_pw_add	Voeg wagwoord by
 acct_billing_off	Fakturering is nog nie op die wolk-API geaktiveer nie.
-acct_billing_no_provider	Geen werklike betalingsverskaffer is op die wolk-API geaktiveer nie (simulasie is net plaaslik).
 price_quote	Kwotasie
 price_per_year	₹{amount}/jaar sonder belasting
 acct_pay_received	Betaling ontvang — jou pakket word opgedateer…
@@ -226,3 +225,13 @@ plan_swift_blurb	Lewendige wolk · 25 GB · middelmatige bandwydte
 plan_priority_blurb	Lewendige wolk · 50 GB · hoogste standaardbandwydte
 plan_custom_title	Pasgemaak
 plan_custom_blurb	Ooreengekome kwota en bandwydte. Die kwotasie kan onder Steady of bo Priority wees.
+boot_loading	Laai tans…
+boot_starting	Begin tans…
+boot_reload	Herlaai
+boot_slow	’n Stadige verbinding kan ’n bietjie langer neem.
+boot_load_failed	Hierdie bladsy kon nie gelaai word nie. Gaan die verbinding na.
+boot_start_failed	Hierdie bladsy kon nie begin nie.
+boot_no_webgl	Hierdie bladsy het WebGL nodig, maar dit is in hierdie blaaier afgeskakel.
+lang_search_placeholder	Deursoek {n} tale…
+lang_search_label	Soek tale
+lang_no_match	Niks pas nie
