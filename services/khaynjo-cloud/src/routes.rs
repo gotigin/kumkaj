@@ -21,6 +21,7 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/me/subscription", get(subscription))
         .route("/v1/billing/config", get(billing_config))
         .route("/v1/billing/checkout", post(billing_checkout))
+        .route("/v1/billing/confirm", post(billing_confirm))
         .route("/v1/billing/sandbox/complete", post(billing_sandbox_complete))
         .route(
             "/v1/billing/webhooks/paddle",
@@ -88,6 +89,11 @@ struct CheckoutBody {
 #[derive(Deserialize)]
 struct SandboxCompleteBody {
     checkout_id: String,
+}
+
+#[derive(Deserialize)]
+struct ConfirmBody {
+    transaction_id: String,
 }
 
 async fn me(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
@@ -202,6 +208,52 @@ async fn billing_checkout(
     };
     match billing::start_checkout(&state.pool, cfg, &account, &body.plan_id, provider).await {
         Ok(out) => Json(out).into_response(),
+        Err(e) => api_err(e.status(), e.message()),
+    }
+}
+
+async fn billing_confirm(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Json(body): Json<ConfirmBody>,
+) -> Response {
+    let account = match authed_account(&state, &headers).await {
+        Ok(a) => a,
+        Err(resp) => return resp,
+    };
+    let Some(cfg) = state.billing.as_ref() else {
+        return api_err(StatusCode::SERVICE_UNAVAILABLE, "billing disabled");
+    };
+    match billing::confirm_paddle_transaction(
+        &state.pool,
+        cfg,
+        &account,
+        body.transaction_id.trim(),
+    )
+    .await
+    {
+        Ok((plan_id, ends_at)) => {
+            let title = db::plan_by_id(&state.pool, &plan_id)
+                .await
+                .ok()
+                .flatten()
+                .map(|p| p.title)
+                .unwrap_or_else(|| plan_id.clone());
+            let ends = ends_at.unwrap_or_else(|| chrono::Utc::now().to_rfc3339());
+            if let Some(ref email) = account.email {
+                if let Err(e) =
+                    crate::mail::send_plan_activated(&state.mail, email, &title, &ends).await
+                {
+                    tracing::warn!(error = %e, "confirm: plan confirmation email failed");
+                }
+            }
+            Json(serde_json::json!({
+                "ok": true,
+                "plan_id": plan_id,
+                "ends_at": ends,
+            }))
+            .into_response()
+        }
         Err(e) => api_err(e.status(), e.message()),
     }
 }

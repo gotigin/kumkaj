@@ -240,7 +240,7 @@ khaynjo_start_site() {
 
 khaynjo_print_banner() {
   local lan_ip="${1:-}"
-  local mode="${2:-mock}"
+  local mode="${2:-paddle-sandbox}"
   cat <<EOF
 
 ══════════════════════════════════════════════════════════════
@@ -255,7 +255,7 @@ $( [[ -n "$lan_ip" ]] && echo "          http://${lan_ip}:${PORT_API}/healthz" )
  Mailpit  http://127.0.0.1:${MAILPIT_UI_PORT}
 $( [[ -n "$lan_ip" ]] && echo "          http://${lan_ip}:${MAILPIT_UI_PORT}" )
  Firewall allow LAN: ${PORT_SITE}, ${PORT_API}, ${AUTH_EMU_PORT}, ${MAILPIT_UI_PORT}
- Stop with: ./scripts/dev-down.sh
+ Stop with: ./khaynjo-dev stop   (from kumkaj-workspace root)
 ══════════════════════════════════════════════════════════════
 EOF
 }

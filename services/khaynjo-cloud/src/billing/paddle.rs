@@ -81,6 +81,45 @@ pub async fn create_checkout(
     })
 }
 
+/// Fetch a transaction from Paddle (used after overlay `checkout.completed`
+/// so local/LAN does not need an inbound webhook tunnel).
+pub async fn fetch_transaction(
+    cfg: &BillingConfig,
+    transaction_id: &str,
+) -> Result<serde_json::Value, BillingError> {
+    let api_key = cfg
+        .paddle_api_key
+        .as_deref()
+        .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
+    if transaction_id.is_empty() || !transaction_id.starts_with("txn_") {
+        return Err(BillingError::BadRequest("invalid Paddle transaction id".into()));
+    }
+    let client = reqwest::Client::new();
+    let res = client
+        .get(format!(
+            "{}/transactions/{}",
+            cfg.mode.paddle_api_base(),
+            transaction_id
+        ))
+        .bearer_auth(api_key)
+        .header("Paddle-Version", "1")
+        .send()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle request failed: {e}")))?;
+    let status = res.status();
+    let body: serde_json::Value = res
+        .json()
+        .await
+        .map_err(|e| BillingError::Upstream(format!("paddle decode failed: {e}")))?;
+    if !status.is_success() {
+        return Err(BillingError::Upstream(format!(
+            "paddle transaction get {}: {}",
+            status, body
+        )));
+    }
+    Ok(body.get("data").cloned().unwrap_or(body))
+}
+
 /// Paddle Billing notification signature (ts;h1=…).
 pub fn verify_signature(secret: &str, signature_header: &str, body: &[u8]) -> Result<(), String> {
     let mut ts = None;

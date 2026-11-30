@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # One command for Khaynjo development. You should not need anything else day-to-day.
 #
-#   ./khaynjo-dev              # local/LAN stack + keep AWS API idle (no Fargate bill)
-#   ./khaynjo-dev paddle       # same + Paddle sandbox checkout
+#   ./khaynjo-dev              # local/LAN + Paddle sandbox (pay / cancel / decline)
+#   ./khaynjo-dev mock         # unpaid mock only (no payment overlay; API smoke)
 #   ./khaynjo-dev stop         # stop local stack
 #   ./khaynjo-dev aws-up       # rare: turn hosted api.khaynjo.com back on
 #   ./khaynjo-dev aws-idle     # only scale AWS to 0 (no local start)
@@ -17,14 +17,20 @@ source "$CLOUD/scripts/aws-idle.sh"
 cmd="${1:-up}"
 case "$cmd" in
   up|"")
-    echo "== Khaynjo dev =="
+    echo "== Khaynjo dev (Paddle sandbox) =="
     khaynjo_aws_idle_stop
     exec "$CLOUD/scripts/dev-up.sh"
     ;;
   paddle|--paddle)
+    # Obsolete alias — default already is Paddle sandbox.
     echo "== Khaynjo dev (Paddle sandbox) =="
     khaynjo_aws_idle_stop
-    exec "$CLOUD/scripts/dev-up.sh" --paddle
+    exec "$CLOUD/scripts/dev-up.sh"
+    ;;
+  mock|--mock)
+    echo "== Khaynjo dev (mock / unpaid) =="
+    khaynjo_aws_idle_stop
+    exec "$CLOUD/scripts/dev-up.sh" --mock
     ;;
   stop|down)
     exec "$CLOUD/scripts/dev-down.sh"
@@ -40,7 +46,7 @@ case "$cmd" in
     sed -n '2,14p' "$0"
     ;;
   *)
-    echo "Unknown: $cmd — try: ./khaynjo-dev | ./khaynjo-dev paddle | ./khaynjo-dev stop | ./khaynjo-dev aws-up" >&2
+    echo "Unknown: $cmd (try: up | mock | stop | aws-up | aws-idle)" >&2
     exit 1
     ;;
 esac

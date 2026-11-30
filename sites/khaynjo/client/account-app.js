@@ -511,6 +511,22 @@ function loadScriptOnce(src) {
   });
 }
 
+/** Confirm paid Paddle txn with our API (no inbound webhook required on LAN). */
+async function confirmPaddlePayment(user, transactionId) {
+  const idToken = await user.getIdToken();
+  const res = await fetch(`${CLOUD_API_BASE}/v1/billing/confirm`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ transaction_id: transactionId }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `Confirm HTTP ${res.status}`);
+  return body;
+}
+
 /** Paddle.js overlay — keeps the account page; no full navigation. */
 async function openPaddleOverlay(user, transactionId, billingCfg) {
   const token = billingCfg?.paddle_client_token;
@@ -520,6 +536,7 @@ async function openPaddleOverlay(user, transactionId, billingCfg) {
   if (!Paddle) throw new Error("Paddle.js failed to initialize");
   window.__kumkajCheckoutPaid = false;
   window.__kumkajCheckoutFailed = false;
+  window.__kumkajCheckoutTxn = transactionId;
   if (!window.__kumkajPaddleReady) {
     if ((billingCfg.paddle_env || billingCfg.mode) === "sandbox") {
       Paddle.Environment.set("sandbox");
@@ -530,9 +547,37 @@ async function openPaddleOverlay(user, transactionId, billingCfg) {
         const name = ev?.name || ev?.type || "";
         if (name === "checkout.completed") {
           window.__kumkajCheckoutPaid = true;
-          void syncCloudAccount(user);
           showError("");
           showOk(T("acct_pay_received", "Payment received — refreshing your plan…"));
+          const txn =
+            ev?.data?.transaction_id ||
+            ev?.data?.id ||
+            window.__kumkajCheckoutTxn ||
+            "";
+          void (async () => {
+            try {
+              if (txn) {
+                const done = await confirmPaddlePayment(user, txn);
+                showOk(
+                  T("acct_plan_until", "{plan} · until {date}")
+                    .replace("{plan}", String(done.plan_id || "plan"))
+                    .replace("{date}", String(done.ends_at || "").slice(0, 10))
+                );
+              }
+              await syncCloudAccount(user);
+            } catch (err) {
+              console.warn("confirm payment:", err?.message || err);
+              showError(
+                T(
+                  "acct_pay_confirm_failed",
+                  "Payment went through, but activating the plan failed. Refresh in a moment or try again."
+                )
+              );
+              void syncCloudAccount(user);
+            } finally {
+              setBusy(false);
+            }
+          })();
         }
         if (
           name === "checkout.error" ||
@@ -675,10 +720,17 @@ async function paintBillingPlans(user, idToken) {
     // preview only, never to customers.
     if (els.billingStatus) {
       const local = isLocalPreview();
-      els.billingStatus.textContent = local
-        ? `Billing mode: ${cfg.mode} · providers: ${(cfg.providers || []).join(", ") || "none"} · default: ${cfg.default_provider || "—"}`
-        : "";
-      els.billingStatus.hidden = !local;
+      if (!local) {
+        els.billingStatus.textContent = "";
+        els.billingStatus.hidden = true;
+      } else if ((cfg.default_provider || "") === "paddle" || (cfg.providers || []).includes("paddle")) {
+        els.billingStatus.textContent =
+          "Paddle sandbox — success 4242 4242 4242 4242 · decline 4000 0000 0000 0002 · close overlay = cancel";
+        els.billingStatus.hidden = false;
+      } else {
+        els.billingStatus.textContent = `Local billing: ${(cfg.providers || []).join(", ") || "none"} (default ${cfg.default_provider || "—"})`;
+        els.billingStatus.hidden = false;
+      }
     }
     const sellable = (plans || []).filter(
       (p) => p.includes_live_cloud && p.plan_id !== "custom" && p.checkout_ready

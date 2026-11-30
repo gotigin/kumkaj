@@ -162,6 +162,83 @@ pub async fn start_checkout(
     })
 }
 
+/// After Paddle.js `checkout.completed`, confirm the paid transaction with
+/// Paddle's API and activate. Works without inbound webhooks (no ngrok on LAN).
+pub async fn confirm_paddle_transaction(
+    pool: &PgPool,
+    cfg: &BillingConfig,
+    account: &Account,
+    transaction_id: &str,
+) -> Result<(String, Option<String>), BillingError> {
+    if !cfg.enabled {
+        return Err(BillingError::Unavailable("billing is disabled".into()));
+    }
+    if !cfg.provider_enabled(Provider::Paddle) {
+        return Err(BillingError::Unavailable(
+            "Paddle is not configured on this API".into(),
+        ));
+    }
+    let data = paddle::fetch_transaction(cfg, transaction_id).await?;
+    let status = data
+        .get("status")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if status != "completed" && status != "paid" {
+        return Err(BillingError::BadRequest(format!(
+            "Paddle transaction is `{status}` — not paid yet"
+        )));
+    }
+    let custom = data
+        .get("custom_data")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
+    let account_id = custom
+        .get("account_id")
+        .and_then(|v| v.as_str())
+        .and_then(|s| Uuid::parse_str(s).ok())
+        .ok_or_else(|| BillingError::BadRequest("transaction missing account_id".into()))?;
+    if account_id != account.account_id {
+        return Err(BillingError::BadRequest(
+            "transaction belongs to another account".into(),
+        ));
+    }
+    let plan_id = custom
+        .get("plan_id")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    if plan_id.is_empty() || plan_id == "free" || plan_id == "custom" {
+        return Err(BillingError::BadRequest(
+            "transaction missing a sellable plan_id".into(),
+        ));
+    }
+    let checkout_id = custom
+        .get("checkout_id")
+        .and_then(|v| v.as_str())
+        .and_then(|s| Uuid::parse_str(s).ok());
+    let sub_id = data
+        .get("subscription_id")
+        .and_then(|v| v.as_str())
+        .map(str::to_string);
+    let event_id = format!("paddle.confirm.{transaction_id}");
+    activate_subscription(
+        pool,
+        account_id,
+        &plan_id,
+        Provider::Paddle,
+        sub_id.as_deref(),
+        checkout_id,
+        &event_id,
+        data.clone(),
+    )
+    .await?;
+    let ends_at = db::subscription_for(pool, account_id)
+        .await?
+        .and_then(|s| s.ends_at.map(|t| t.to_rfc3339()));
+    Ok((plan_id, ends_at))
+}
+
 /// Sandbox-only completion for mock checkouts (local E2E without Paddle UI).
 pub async fn complete_mock_checkout(
     pool: &PgPool,

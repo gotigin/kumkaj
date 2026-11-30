@@ -12,26 +12,26 @@
 | Piece | State |
 | --- | --- |
 | Mock local smoke (`./scripts/local-smoke.sh`) | Green (mock-only) |
-| Local/LAN full stack (`./scripts/dev-up.sh`) | Preferred prove path — Auth Emulator + Docker DB + Mailpit + API/site on `0.0.0.0` |
-| `/account` plan checkout UI | Done — prefers Paddle when configured; LAN uses same-host API/emulator |
+| Local/LAN full stack (`./khaynjo-dev`) | **Default** — Auth Emulator + Docker DB + Mailpit + **Paddle sandbox** checkout |
+| `/account` plan checkout UI | Done — Paddle overlay (pay / cancel / decline); LAN uses same-host API/emulator |
 | Paddle sandbox Prices + keys + webhooks | Done (sandbox; Chrome MEARAJ/Gotigin) |
 | Live mode | Only after owner approval |
 | Day-to-day AWS | **Off** — `./scripts/aws-dev-cost-stop.sh` (scale ECS to 0). Do not burn Fargate for local tests. |
 
 ## Modes — do not mix
 
-| Mode | Auth | Cloud API | Paddle | Webhook destination |
+| Mode | Auth | Cloud API | Paddle | How plan activates |
 | --- | --- | --- | --- | --- |
-| **Local mock** | `DEV_AUTH_BYPASS` (API smoke only) | local + `BILLING_ALLOW_MOCK=1` | none | n/a (`sandbox/complete`) |
-| **Local/LAN isolated E2E** | **Firebase Auth Emulator** (`0.0.0.0:9099`) | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox** | **local tunnel** (`PADDLE_NTF_LOCAL_ID`) |
-| **Deployed sandbox** | **Real** Firebase (khaynjo.com) | AWS `api.khaynjo.com` + sandbox keys | **sandbox** | `https://api.khaynjo.com/...` (`PADDLE_NTF_DEPLOYED_ID`) — rare; not the default test path |
-| **Live** | Real Firebase | AWS + live keys | **live** | live notification URLs |
+| **Local/LAN (default `./khaynjo-dev`)** | Auth Emulator `0.0.0.0:9099` | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox overlay** | `POST /v1/billing/confirm` after pay (no ngrok) |
+| **Local mock** (`./khaynjo-dev mock`) | `DEV_AUTH_BYPASS` / emulator | local + `BILLING_ALLOW_MOCK=1` | none | `sandbox/complete` unpaid |
+| **Deployed sandbox** | Real Firebase | AWS `api.khaynjo.com` | sandbox | webhook → `api.khaynjo.com/...` |
+| **Live** | Real Firebase | AWS + live keys | live | live webhooks |
 
 Never open the production account site against the Auth Emulator, and never point local UI at production Auth for isolated E2E.
 
 | `BILLING_MODE` | Meaning |
 | --- | --- |
-| `sandbox` (default) | Test money. Mock only if `BILLING_ALLOW_MOCK=1`. Paddle sandbox API when keys set. |
+| `sandbox` (default) | Test money. Local uses **Paddle sandbox**. Mock only via `./khaynjo-dev mock`. |
 | `live` | Real money. Mock disabled. Paddle live keys + live Price ids. |
 
 | `BILLING_ENABLED` | Meaning |
@@ -42,12 +42,9 @@ Never open the production account site against the Auth Emulator, and never poin
 ## Prove before production (local/LAN first)
 
 ```bash
-cd services/khaynjo-cloud
-cp .env.example .env.development   # once — fill sandbox Paddle keys
-./scripts/dev-up.sh                # mock path; open http://127.0.0.1:8012 and http://<LAN_IP>:8012
-./scripts/dev-up.sh --paddle       # Paddle sandbox + ngrok (api.khaynjo.com untouched)
-./scripts/dev-down.sh
-./scripts/aws-dev-cost-stop.sh     # keep AWS idle while iterating
+# From kumkaj-workspace root
+./khaynjo-dev              # Paddle sandbox checkout — pay / cancel / decline
+./khaynjo-dev stop
 ```
 
 On private LAN / loopback, the site automatically uses Auth Emulator +
@@ -64,8 +61,9 @@ Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9099` (Auth Emulat
 | --- | --- | --- | --- |
 | GET | `/v1/billing/config` | Bearer | mode, providers, Paddle client token |
 | POST | `/v1/billing/checkout` | Bearer | `{ "plan_id", "provider": "mock"|"paddle" }` |
+| POST | `/v1/billing/confirm` | Bearer | `{ "transaction_id" }` — verify paid txn with Paddle API + activate |
 | POST | `/v1/billing/sandbox/complete` | Bearer | mock only + `BILLING_ALLOW_MOCK=1` |
-| POST | `/v1/billing/webhooks/paddle` | Paddle-Signature | activate paid plan |
+| POST | `/v1/billing/webhooks/paddle` | Paddle-Signature | hosted activation |
 | GET | `/v1/me/subscription` | Bearer | current plan |
 
 Prices are **tax exclusive** INR; Paddle adds tax at checkout.
@@ -80,8 +78,8 @@ cp .env.example .env.development
 ## Local/LAN isolated E2E (site + Auth Emulator + Paddle sandbox)
 
 ```bash
-./scripts/dev-up.sh --paddle
-# or: ./scripts/local-paddle-e2e.sh
+./khaynjo-dev
+# or: ./scripts/dev-up.sh
 ```
 
 Open `http://127.0.0.1:8012/account` or `http://<LAN_IP>:8012/account`, use
@@ -143,15 +141,15 @@ Keep ECS at desired count **0** while proving locally (`aws-dev-cost-stop.sh`). 
 
 ## Failure / cancel checks (overlay)
 
-Paddle overlay events:
+Paddle overlay events (local shows card numbers on the plans card):
 
-| Event | UI |
+| Event | UI / activation |
 | --- | --- |
-| `checkout.completed` | Refresh plan; success message |
+| `checkout.completed` | `POST /v1/billing/confirm` → plan active + Mailpit mail |
 | `checkout.error` / payment failed | Error; **plan unchanged** |
 | `checkout.closed` without completed | “Checkout closed — no payment…”; **plan unchanged** |
 
-Decline test card: `4000 0000 0000 0002`.
+Cards: `4242…4242` success · `4000…0002` decline · close overlay = cancel.
 
 ## Receipt / catalog naming (Company → Brand → Product → Plan)
 

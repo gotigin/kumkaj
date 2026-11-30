@@ -5,17 +5,15 @@
 - HTTPS APIs: `https://api.khaynjo.com` / `api.moklanjo.com` / `api.kirano.shop` / `api.tabiyat.shop`.
 - Sites + apps use those HTTPS bases; Firebase Hosting redeployed.
 - **Stripe discarded** for Gotigin cloud billing: India is not a supported *business location* for Stripe Tax (`stripe_tax_inactive`). Code/routes/env no longer offer Stripe.
-- Billing providers: **mock** (local `BILLING_ALLOW_MOCK=1` only) + **Paddle**.
-- **Khaynjo local/LAN first (2026-03):** `services/khaynjo-cloud/scripts/dev-up.sh` boots Docker Postgres + Mailpit + Auth Emulator + API/site on `0.0.0.0`. Prove shop → account → (mock or Paddle sandbox) **without AWS**. Scale ECS to 0 with `aws-dev-cost-stop.sh` while iterating.
-- Local mock smoke still: `./scripts/smoke-all-clouds.sh` (labeled mock-only).
+- Billing: **Paddle sandbox** for local/LAN; unpaid **mock** only for API smoke (`./khaynjo-dev mock`).
+- **Khaynjo local/LAN first:** `./khaynjo-dev` boots Docker Postgres + Mailpit + Auth Emulator + API/site + **Paddle sandbox checkout** (pay / cancel / decline). No AWS. ECS auto-idles.
 - Testing rules: [TESTING.md](TESTING.md). Sandbox guide: [services/khaynjo-cloud/docs/BILLING_SANDBOX.md](../services/khaynjo-cloud/docs/BILLING_SANDBOX.md).
 
 ## Prove on local/LAN (default)
 
 ```bash
-# From kumkaj-workspace root — one command; AWS API auto-idles so you are not charged
-./khaynjo-dev              # mock
-./khaynjo-dev paddle       # Paddle sandbox
+# From kumkaj-workspace root — one command; AWS API auto-idles
+./khaynjo-dev              # Paddle sandbox checkout
 # Phone / other till: http://<LAN_IP>:8012
 ./khaynjo-dev stop
 # Rare hosted bring-up: ./khaynjo-dev aws-up
