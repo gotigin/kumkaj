@@ -9,7 +9,9 @@ rules: [`docs/WEBSITES.md`](../../docs/WEBSITES.md).
 
 ```bash
 ./sites/khaynjo/scripts/run-desktop.sh   # native window
-./sites/khaynjo/scripts/run-web.sh       # wasm → http://127.0.0.1:8012
+./sites/khaynjo/scripts/run-web.sh       # wasm → 0.0.0.0:8012 (LAN-reachable)
+# Cloud billing local/LAN stack (Auth Emulator + API + Mailpit):
+#   ../services/khaynjo-cloud/scripts/dev-up.sh
 ```
 
 ## Deploy (khaynjo.com — Firebase)
@@ -137,7 +139,9 @@ Any `Small` / `Body` / `Lede` that a layout rule hides sits inside a
 | Switch | Ships | Turns on |
 |---|---|---|
 | `WHATSAPP_NUMBER` | `None` (**TODO owner**) | "WhatsApp for a demo" opens `wa.me` with "Khaynjo demo — restaurant type, tables, city" |
-| `DOWNLOADS_LIVE` | `true` | "Get it on Google Play" → Play listing `com.khaynjo` |
+| `DOWNLOADS_LIVE` | `true` | Play + Microsoft Store CTAs live |
+| Play URL | — | `https://play.google.com/store/apps/details?id=com.khaynjo` |
+| Microsoft Store | — | `https://apps.microsoft.com/detail/9n89hx706mqt` |
 | `LAN_PILOT_PASSED` | `false` | "Prints itself" (KOT auto-print) and the tablets + kitchen screen on Wi‑Fi line |
 
 ## Files

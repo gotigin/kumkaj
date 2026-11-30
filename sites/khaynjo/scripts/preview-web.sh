@@ -5,7 +5,9 @@
 #
 #   ./sites/khaynjo/scripts/preview-web.sh
 #   ./sites/khaynjo/scripts/preview-web.sh --no-build   # re-serve last public/
+#   ./sites/khaynjo/scripts/preview-web.sh --no-serve   # stage public/ only (for cloud/scripts/dev-up.sh)
 #
+# Serves on 0.0.0.0 so phones / other tills on the LAN can open http://<LAN_IP>:8012.
 # Faster iteration (debug wasm, hot rebuild): ./sites/khaynjo/scripts/run-web.sh
 # Native window (fastest): ./sites/khaynjo/scripts/run-desktop.sh
 set -euo pipefail
@@ -16,12 +18,24 @@ OUT="$SITE/public"
 WASM_PKG="$ROOT/target/makepad-wasm-app/release/khaynjo-site"
 PORT="${PORT:-8012}"
 DO_BUILD=1
+DO_SERVE=1
+
+lan_ip() {
+  local ip=""
+  if command -v ip >/dev/null 2>&1; then
+    ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="src") {print $(i+1); exit}}' || true)"
+  fi
+  case "$ip" in
+    10.*|172.1[6-9].*|172.2[0-9].*|172.3[0-1].*|192.168.*) echo "$ip" ;;
+  esac
+}
 
 for arg in "$@"; do
   case "$arg" in
     --no-build) DO_BUILD=0 ;;
+    --no-serve) DO_SERVE=0 ;;
     -h|--help)
-      sed -n '2,14p' "$0"
+      sed -n '2,16p' "$0"
       exit 0
       ;;
     *)
@@ -175,7 +189,15 @@ else
   fi
 fi
 
-echo "3/3 Serve $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
-echo "    Open that URL in a private window if an old tab still looks cached."
-# (the server below takes the directory itself)
-exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 127.0.0.1 --port "$PORT"
+if [[ "$DO_SERVE" -eq 0 ]]; then
+  echo "3/3 Skipped serve (--no-serve). Tree ready at $OUT"
+  exit 0
+fi
+
+LAN="$(lan_ip || true)"
+echo "3/3 Serve $OUT on 0.0.0.0:${PORT}/ (Ctrl+C to stop)"
+echo "    http://127.0.0.1:${PORT}/"
+[[ -n "${LAN:-}" ]] && echo "    http://${LAN}:${PORT}/  ← LAN (phone / other till)"
+echo "    Open in a private window if an old tab still looks cached."
+# On private LAN / loopback, account.js + firebase-init.js auto-use Auth Emulator + local API.
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 0.0.0.0 --port "$PORT"

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# One command for Khaynjo development. You should not need anything else day-to-day.
+#
+#   ./khaynjo-dev              # local/LAN stack + keep AWS API idle (no Fargate bill)
+#   ./khaynjo-dev paddle       # same + Paddle sandbox checkout
+#   ./khaynjo-dev stop         # stop local stack
+#   ./khaynjo-dev aws-up       # rare: turn hosted api.khaynjo.com back on
+#   ./khaynjo-dev aws-idle     # only scale AWS to 0 (no local start)
+#
+# Open http://127.0.0.1:8012 or http://<LAN-IP>:8012 — never remember env toggles.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+CLOUD="$ROOT/services/khaynjo-cloud"
+# shellcheck disable=SC1091
+source "$CLOUD/scripts/aws-idle.sh"
+
+cmd="${1:-up}"
+case "$cmd" in
+  up|"")
+    echo "== Khaynjo dev =="
+    khaynjo_aws_idle_stop
+    exec "$CLOUD/scripts/dev-up.sh"
+    ;;
+  paddle|--paddle)
+    echo "== Khaynjo dev (Paddle sandbox) =="
+    khaynjo_aws_idle_stop
+    exec "$CLOUD/scripts/dev-up.sh" --paddle
+    ;;
+  stop|down)
+    exec "$CLOUD/scripts/dev-down.sh"
+    ;;
+  aws-idle|idle)
+    khaynjo_aws_idle_stop
+    ;;
+  aws-up|hosted)
+    echo "== Bring hosted api.khaynjo.com back (rare) =="
+    khaynjo_aws_idle_start
+    ;;
+  -h|--help|help)
+    sed -n '2,14p' "$0"
+    ;;
+  *)
+    echo "Unknown: $cmd — try: ./khaynjo-dev | ./khaynjo-dev paddle | ./khaynjo-dev stop | ./khaynjo-dev aws-up" >&2
+    exit 1
+    ;;
+esac

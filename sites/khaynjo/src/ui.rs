@@ -1097,11 +1097,20 @@ script_mod! {
         card := ShelfCard{}
     }
 
+    // Store pair on one row when they fit; WhatsApp on the next line so a
+    // wide desk never collapses into a phone stack of three full-width buttons.
     let CtaRow = View{
         width: Fill height: Fit
-        flow: Right
+        flow: Down
         spacing: 12
-        download := PrimaryBtn{text: "Get it on Google Play"}
+        store_row := View{
+            width: Fill height: Fit
+            flow: Right
+            spacing: 12
+            // Same face + hover/down for every store / demo CTA (no primary highlight).
+            download := SecondaryBtn{text: "Get it on Google Play"}
+            download_ms := SecondaryBtn{text: "Get it on Microsoft Store"}
+        }
         whatsapp := SecondaryBtn{text: "WhatsApp for a demo"}
     }
 
@@ -1219,7 +1228,7 @@ script_mod! {
                                         hero_title := HeroTitle{body: "Lunch rush. No internet. No problem."}
                                         Lede{body: "Khaynjo runs your floor, kitchen and counter on devices you already own — from table to kitchen to bill, with or without the internet."}
                                         hero_cta := CtaRow{}
-                                        cta_note := View{width: Fill height: Fit cta_note_text := Small{body: "Android on Google Play today · Windows and Linux packages coming."}}
+                                        cta_note := View{width: Fill height: Fit cta_note_text := Small{body: "Android on Google Play · Windows on Microsoft Store · Linux coming."}}
                                         trust_row := View{
                                             width: Fill height: Fit
                                             flow: Down
@@ -1785,7 +1794,7 @@ script_mod! {
                                         width: Fill height: Fit
                                         flow: Right
                                         spacing: 16
-                                        FaqItem{q.body: "Which devices does it run on?" a.body: "Android phones and tablets today, from Google Play. Windows and Linux packages are on their way."}
+                                        FaqItem{q.body: "Which devices does it run on?" a.body: "Android from Google Play, Windows from Microsoft Store. Linux packages are on their way."}
                                         FaqItem{q.body: "Does it print KOTs and bills?" a.body: "Yes — on thermal printers you set up in Settings → Printers, one kitchen ticket per station."}
                                     }
                                     faq_r2 := View{
@@ -1806,12 +1815,18 @@ script_mod! {
                                 padding: Inset{left: 64. right: 64. top: 64. bottom: 64.}
                                 OnRedEyebrow{body: "READY FOR LUNCH?"}
                                 OnRedTitle{body: "Run your next service on Khaynjo."}
-                                OnRedBody{body: "Free on Google Play. Want a walk-through first? Message us on WhatsApp."}
+                                OnRedBody{body: "Free on Google Play and Microsoft Store. Want a walk-through first? Message us on WhatsApp."}
                                 close_cta := View{
                                     width: Fill height: Fit
-                                    flow: Right
+                                    flow: Down
                                     spacing: 12
-                                    download := GoldBtn{text: "Get it on Google Play"}
+                                    store_row := View{
+                                        width: Fill height: Fit
+                                        flow: Right
+                                        spacing: 12
+                                        download := GhostOnRedBtn{text: "Get it on Google Play"}
+                                        download_ms := GhostOnRedBtn{text: "Get it on Microsoft Store"}
+                                    }
                                     whatsapp := GhostOnRedBtn{text: "WhatsApp for a demo"}
                                 }
                                 close_note := View{width: Fill height: Fit close_note_text := OnRedBody{body: " "}}
@@ -1886,6 +1901,7 @@ script_mod! {
                                         to_shop := NavLink{text: "Cloud shop"}
                                         to_account := NavLink{text: "Account"}
                                         to_play := NavLink{text: "Google Play"}
+                                        to_microsoft := NavLink{text: "Microsoft Store"}
                                         to_kumkaj := NavLink{text: "kumkaj.com"}
                                     }
                                     // Hidden font prototypes for translated copy (never drawn; see Ui* families).

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run khaynjo.com (Makepad fullpage) in the browser.
-# Serves at http://127.0.0.1:8012 — open that URL after the build finishes.
+# Serves on 0.0.0.0:8012 — open http://127.0.0.1:8012 or http://<LAN_IP>:8012.
 # (kumkaj.com runs on :8010; served locally, each site links to the others'
 # local ports instead of the public domains.)
 #
@@ -14,6 +14,16 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SITE="$ROOT/sites/khaynjo"
 PKG="$ROOT/target/makepad-wasm-app/debug/khaynjo-site"
 PORT="${PORT:-8012}"
+
+lan_ip() {
+  local ip=""
+  if command -v ip >/dev/null 2>&1; then
+    ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="src") {print $(i+1); exit}}' || true)"
+  fi
+  case "$ip" in
+    10.*|172.1[6-9].*|172.2[0-9].*|172.3[0-1].*|192.168.*) echo "$ip" ;;
+  esac
+}
 
 cd "$ROOT"
 cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
@@ -29,8 +39,10 @@ mkdir -p "$PKG/css"
 rsync -a "$SITE/static/css/" "$PKG/css/" 2>/dev/null || true
 "$SITE/scripts/patch-web-shell.sh" "$PKG/index.html"
 
-echo "Serving $PKG at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
+LAN="$(lan_ip || true)"
+echo "Serving $PKG on 0.0.0.0:${PORT}/ (Ctrl+C to stop)"
+echo "    http://127.0.0.1:${PORT}/"
+[[ -n "${LAN:-}" ]] && echo "    http://${LAN}:${PORT}/  ← LAN"
 echo "    Hard-refresh if an old tab still looks cached."
 echo "    Edit → re-run this script (no live wasm hot-reload on this path)."
-# (the server below takes the directory itself)
-exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 127.0.0.1 --port "$PORT"
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 0.0.0.0 --port "$PORT"

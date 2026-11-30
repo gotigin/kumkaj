@@ -46,12 +46,11 @@ include!("ui.rs");
 /// §3; KHAYNJO_WEBSITE.md §5 "Gate").
 const LAN_PILOT_PASSED: bool = false;
 
-/// Play listing is live (`com.khaynjo`). Desktop installers still land on
-/// the download page when we publish MSI/AUR packages there.
+/// Play + Microsoft Store listings are live. Linux / AUR still later.
 const DOWNLOADS_LIVE: bool = true;
-/// "Download free" → Google Play (Android). Desktop packages stay on
-/// khaynjo.com/download when that page ships installers.
 const DOWNLOAD_URL: &str = "https://play.google.com/store/apps/details?id=com.khaynjo";
+const MICROSOFT_STORE_URL: &str =
+    "https://apps.microsoft.com/detail/9n89hx706mqt";
 
 /// TODO(owner): Khaynjo's WhatsApp Business number — digits only, with the
 /// country code (no "+", no spaces). Agents must not invent one. Until it
@@ -172,7 +171,7 @@ const MIN_WIDTH: f64 = 320.0;
 /// chip into its own row (phone 2026-11-20). `shelf_bar` is one ScrollX
 /// strip of Fit chips (play/pause icons + speed number).
 /// The two CTA rows are not here: they go side by side when both buttons
-/// fit their own column in the language shown (`CTA_ROWS`, `fit_cta_row`).
+/// fit their own column in the language shown (`CTA_STORE_ROWS`, `fit_store_row`).
 const ROWS: [(&[LiveId], f64); 20] = [
     (ids!(hero_row), 900.0),
     (ids!(visit_key), 760.0),
@@ -196,15 +195,14 @@ const ROWS: [(&[LiveId], f64); 20] = [
     // Footer brand+links stack in ui.rs (flow Down). Links stay one row until phone.
     (ids!(footer_links), 720.0),
 ];
-/// Download + WhatsApp rows (hero, closing band). A fixed width rule (560 px of
-/// content column) kept the hero pair side by side in its ~600 px column
-/// beside the floor card, where Arabic, Greek, Malayalam … ran the WhatsApp
-/// button off the column (and at 1024 px only a sliver of it showed).
-const CTA_ROWS: [&[LiveId]; 2] = [ids!(hero_cta), ids!(close_cta)];
+/// Hero / closing CTA blocks: each has `store_row` (Play + Microsoft) then WhatsApp.
+/// Store pair stays side by side on desk; only stacks on narrow phones.
+const CTA_STORE_ROWS: [&[LiveId]; 2] = [ids!(hero_cta.store_row), ids!(close_cta.store_row)];
+const CTA_BLOCKS: [&[LiveId]; 2] = [ids!(hero_cta), ids!(close_cta)];
 /// Room a CTA button takes beyond its text: PrimaryBtn's 22 + 22 px padding
 /// and 2 + 2 px label margin (SecondaryBtn is 4 px less — this errs on stacking).
 const CTA_CHROME: f64 = 48.0;
-/// CtaRow / close_cta spacing between the two buttons.
+/// Spacing between the two store buttons.
 const CTA_GAP: f64 = 12.0;
 /// Room a floor-tile status word keeps spare on its line (fit_copy): the flow
 /// wraps a word a few px before the width `text_width` measures for it.
@@ -1059,6 +1057,14 @@ impl App {
         }
     }
 
+    fn download_microsoft(&mut self, cx: &mut Cx) {
+        if DOWNLOADS_LIVE {
+            open_link(cx, MICROSOFT_STORE_URL);
+        } else {
+            self.show_cta_note(cx, "cta_installers_note");
+        }
+    }
+
     fn whatsapp(&mut self, cx: &mut Cx) {
         match WHATSAPP_NUMBER {
             Some(number) => {
@@ -1283,16 +1289,19 @@ impl App {
             }
         }
         let mut reflowed = false;
-        for path in CTA_ROWS {
+        for path in CTA_STORE_ROWS {
             let row = self.ui.widget(cx, path);
             let row_w = row.area().rect(cx).size.x;
             if row_w > 1.0 {
-                reflowed |= self.fit_cta_row(cx, path, row_w, &sizes);
+                reflowed |= self.fit_store_row(cx, path, row_w, &sizes);
             }
-            changed |= site_i18n::fit_buttons_in(cx, &row, &mut sizes);
+        }
+        for path in CTA_BLOCKS {
+            let block = self.ui.widget(cx, path);
+            changed |= site_i18n::fit_buttons_in(cx, &block, &mut sizes);
         }
         if reflowed {
-            // A stacked pair reads top to bottom; a pair side by side from the right.
+            // A stacked store pair reads top to bottom; side by side from the right.
             self.mirror_page(cx);
             changed = true;
         }
@@ -1343,14 +1352,14 @@ impl App {
         }
     }
 
-    /// One CTA row (`CTA_ROWS`): Download and WhatsApp side by side when both
-    /// fit `avail` px at the size the page asked for, else stacked (each is
-    /// then fitted to the column by `fit_buttons_in`). True when it changed.
-    fn fit_cta_row(&mut self, cx: &mut Cx, path: &[LiveId], avail: f64, sizes: &FitSizes) -> bool {
+    /// Play + Microsoft Store: side by side when both fit `avail`, else stacked.
+    /// WhatsApp stays on the next line (outer CTA block is always Down) so a
+    /// desk hero never becomes a three-button phone stack.
+    fn fit_store_row(&mut self, cx: &mut Cx, path: &[LiveId], avail: f64, sizes: &FitSizes) -> bool {
         let row = self.ui.widget(cx, path);
         let need = cta_button_width(cx, &row.widget(cx, ids!(download)), sizes)
             + CTA_GAP
-            + cta_button_width(cx, &row.widget(cx, ids!(whatsapp)), sizes);
+            + cta_button_width(cx, &row.widget(cx, ids!(download_ms)), sizes);
         let side_by_side = need <= avail;
         let row = self.ui.view(cx, path);
         let Some(mut view) = row.borrow_mut() else {
@@ -1470,8 +1479,8 @@ impl App {
         // once hero_row is one row (ROWS / PROPS / ui.rs hero_row spacing).
         let hero_col = if content_w >= 900.0 { content_w - 520.0 - 44.0 } else { content_w };
         let sizes = std::mem::take(&mut self.fit_sizes);
-        for (path, col_w) in CTA_ROWS.into_iter().zip([hero_col, content_w]) {
-            self.fit_cta_row(cx, path, col_w, &sizes);
+        for (path, col_w) in CTA_STORE_ROWS.into_iter().zip([hero_col, content_w]) {
+            self.fit_store_row(cx, path, col_w, &sizes);
         }
         self.fit_sizes = sizes;
         self.layout_floor(cx, content_w);
@@ -2509,11 +2518,23 @@ impl MatchEvent for App {
             self.set_shelf_query(cx, text);
         }
         let download = self.ui.button(cx, ids!(bar_cta)).clicked(actions)
-            || self.ui.button(cx, ids!(hero_cta.download)).clicked(actions)
-            || self.ui.button(cx, ids!(close_cta.download)).clicked(actions)
+            || self.ui.button(cx, ids!(hero_cta.store_row.download)).clicked(actions)
+            || self.ui.button(cx, ids!(close_cta.store_row.download)).clicked(actions)
             || self.ui.button(cx, ids!(to_play)).clicked(actions);
         if download {
             self.download(cx);
+        }
+        let download_ms = self
+            .ui
+            .button(cx, ids!(hero_cta.store_row.download_ms))
+            .clicked(actions)
+            || self
+                .ui
+                .button(cx, ids!(close_cta.store_row.download_ms))
+                .clicked(actions)
+            || self.ui.button(cx, ids!(to_microsoft)).clicked(actions);
+        if download_ms {
+            self.download_microsoft(cx);
         }
         let whatsapp = self.ui.button(cx, ids!(hero_cta.whatsapp)).clicked(actions)
             || self.ui.button(cx, ids!(close_cta.whatsapp)).clicked(actions);
@@ -2698,6 +2719,7 @@ mod tests {
         assert!(WHATSAPP_NUMBER.is_none());
         assert!(DOWNLOADS_LIVE);
         assert!(DOWNLOAD_URL.contains("play.google.com/store/apps/details?id=com.khaynjo"));
+        assert!(MICROSOFT_STORE_URL.contains("apps.microsoft.com/detail/9n89hx706mqt"));
         assert!(!LAN_PILOT_PASSED);
     }
 

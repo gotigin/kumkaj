@@ -41,3 +41,15 @@ Do **not** create RDS or App Runner until that smoke is green. Never set
 Activate credits cover RDS + App Runner/EC2 while learning cost → price.
 
 **Do not** put Moklanjo data in this RDS or this API.
+
+## Cost while iterating (local/LAN first)
+
+Day-to-day billing proof uses `./scripts/dev-up.sh` on your LAN — not this AWS stack.
+Scale the API to zero when not needed:
+
+```bash
+./scripts/aws-dev-cost-stop.sh    # ECS desiredCount=0
+./scripts/aws-dev-cost-start.sh   # bring back for go-live / rare hosted check
+```
+
+Optional: `START_RDS=1 ./scripts/aws-dev-cost-start.sh` if you stopped the RDS instance.

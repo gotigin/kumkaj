@@ -56,10 +56,11 @@ with no internet and more control
 - "From table to kitchen to bill — on your own devices."
 
 **Main actions:** **Get it on Google Play**
-(https://play.google.com/store/apps/details?id=com.khaynjo — live) and
+(https://play.google.com/store/apps/details?id=com.khaynjo — live),
+**Get it on Microsoft Store**
+(https://apps.microsoft.com/detail/9n89hx706mqt — live), and
 **WhatsApp for a demo** (prefilled: "Khaynjo demo — restaurant type,
-tables, city"; number still TODO). Windows / Linux packages follow on
-`/download` when those installers ship.
+tables, city"; number still TODO). Linux packages follow later.
 
 **What these visitors check first** (from the client's own service
 video, research §3): does a table show time and amount at a glance;

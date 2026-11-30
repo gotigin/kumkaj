@@ -3,8 +3,9 @@
 //
 // Modes (do not mix):
 //   Production Hosting (khaynjo.com) → real Auth, no emulator.
-//   Local loopback (127.0.0.1 / localhost) → Auth emulator :9099 automatically.
-//   Override: window.__KUMKAJ_AUTH_EMULATOR__ = "http://127.0.0.1:9099" (or "" to force off).
+//   Local / private LAN (127.0.0.1, localhost, 10/8, 172.16–31, 192.168)
+//     → Auth emulator on same hostname :9099 (phones use the host LAN IP, not 127.0.0.1).
+//   Override: window.__KUMKAJ_AUTH_EMULATOR__ = "http://<host>:9099" (or "" to force off).
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import {
@@ -31,14 +32,27 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+function isPrivateOrLoopbackHost(host) {
+  const h = String(host || "").toLowerCase();
+  if (h === "localhost" || h === "127.0.0.1") return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  const m = /^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(h);
+  if (m) {
+    const second = Number(m[1]);
+    return second >= 16 && second <= 31;
+  }
+  return false;
+}
+
 function resolveAuthEmulatorHost() {
   if (typeof window === "undefined") return "";
   if (typeof window.__KUMKAJ_AUTH_EMULATOR__ === "string") {
     return window.__KUMKAJ_AUTH_EMULATOR__.trim();
   }
-  const host = (location.hostname || "").toLowerCase();
-  if (host === "127.0.0.1" || host === "localhost") {
-    return "http://127.0.0.1:9099";
+  const host = location.hostname || "";
+  if (isPrivateOrLoopbackHost(host)) {
+    return `http://${host}:9099`;
   }
   return "";
 }

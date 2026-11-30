@@ -1,53 +1,43 @@
 # Khaynjo Cloud (API + DB)
 
-**Own** AWS API service + **own** Postgres. Never shared with Moklanjo or other products.
+**Own** AWS API + **own** Postgres. Never shared with other products.
 
-Firebase Auth project: `khaynjo-2b2a2` (same as khaynjo.com `/account`).
+Firebase Auth: `khaynjo-2b2a2`. Paddle: Chrome **MEARAJ (Gotigin)**.  
+Billing modes: [`docs/BILLING_SANDBOX.md`](docs/BILLING_SANDBOX.md).
 
-Paddle dashboards: Chrome profile **MEARAJ (Gotigin)**.  
-Sandbox billing guide: [`docs/BILLING_SANDBOX.md`](docs/BILLING_SANDBOX.md).
+## Develop (this is all you need)
 
-## Milestone 1 — Auth + plans
-
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| GET | `/healthz` | no | liveness |
-| GET | `/v1/me` | Bearer Firebase ID token | ensure account (`account_id` + unique `username`) |
-| GET | `/v1/plans` | Bearer | available plan catalog |
-| GET | `/v1/me/subscription` | Bearer | current plan (defaults to Free forever) |
-
-## Milestone 2 — Billing (sandbox first)
-
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| GET | `/v1/billing/config` | Bearer | sandbox/live + enabled providers |
-| POST | `/v1/billing/checkout` | Bearer | start mock / Paddle checkout |
-| POST | `/v1/billing/sandbox/complete` | Bearer | finish **mock** checkout locally |
-| POST | `/v1/billing/webhooks/paddle` | Paddle-Signature | activate after sandbox/live pay |
-
-Default local path uses the **mock** provider (`BILLING_DEFAULT_PROVIDER=mock`) so
-checkout → subscription can be proven without gateway keys. Wire Paddle sandbox keys when ready (same Chrome profile).
-
-## Local
+From the Kumkaj workspace root:
 
 ```bash
-docker compose up -d
-cp .env.example .env.development
-# BILLING_ENABLED=1 already in the example
-./scripts/local-smoke.sh
-# or: set -a && source .env.development && set +a && cargo run
+./khaynjo-dev              # local/LAN + auto-idle AWS (no Fargate while you work)
+./khaynjo-dev paddle       # + real Paddle sandbox checkout
+./khaynjo-dev stop         # stop local
 ```
 
-API default: `http://127.0.0.1:8080`.
+Then open **`http://127.0.0.1:8012`** or **`http://<your-LAN-IP>:8012`** on a phone/tablet.
 
-## AWS (Gotigin account)
+Local automatically uses Auth Emulator, Docker DB, Mailpit, sandbox billing.  
+`khaynjo.com` / `api.khaynjo.com` stay the hosted stack — you do not flip modes by hand.
 
-Two services per product:
+Rare: turn hosted API back on → `./khaynjo-dev aws-up`
 
-1. **Database** — RDS Postgres (private VPC; not public).
-2. **API** — App Runner or ECS/EC2; only the API may open the DB.
+First-time only: `cp services/khaynjo-cloud/.env.example services/khaynjo-cloud/.env.development`  
+(and sandbox Paddle keys if you use `paddle`). If `sites/khaynjo/public/` is missing once:  
+`./sites/khaynjo/scripts/preview-web.sh --no-serve`.
 
-Deploy notes: [`scripts/deploy-aws.md`](scripts/deploy-aws.md).
+## API surface
 
-Account for ops: AWS IAM / console via Chrome profile **MEARAJ (Gotigin)**.
-Configure CLI with that profile before deploy (`aws configure --profile gotigin`).
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/healthz` | liveness |
+| GET | `/v1/me` | ensure account |
+| GET | `/v1/plans` | plan catalog |
+| GET | `/v1/me/subscription` | current plan |
+| GET | `/v1/billing/config` | sandbox/live + providers |
+| POST | `/v1/billing/checkout` | start mock / Paddle |
+| POST | `/v1/billing/webhooks/paddle` | activate after pay |
+
+## AWS deploy
+
+See [`scripts/deploy-aws.md`](scripts/deploy-aws.md). Ops profile: Gotigin / `ap-south-1`.

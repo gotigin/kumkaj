@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Local smoke — Docker Postgres only. Do not point at AWS RDS.
+# Local smoke — Docker Postgres (+ Mailpit). Do not point at AWS RDS.
 # Never set DEV_AUTH_BYPASS=1 on AWS.
 # Billing: mock sandbox path (no Paddle keys required).
+# Full LAN stack: ./scripts/dev-up.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# shellcheck disable=SC1091
+source ./scripts/dev-lib.sh
+khaynjo_compose_up
+
 export DATABASE_URL='postgres://khaynjo:khaynjo_dev@127.0.0.1:5433/khaynjo_cloud'
 export FIREBASE_PROJECT_ID='khaynjo-2b2a2'
 export HOST=127.0.0.1
@@ -17,6 +22,7 @@ export BILLING_ALLOW_MOCK=1
 export BILLING_SUCCESS_URL='http://127.0.0.1:8012/account?billing=success'
 export BILLING_CANCEL_URL='http://127.0.0.1:8012/account?billing=cancel'
 export PUBLIC_API_BASE="http://127.0.0.1:${PORT}"
+export MAIL_ENABLED=0
 export RUST_LOG=info
 
 cargo build -q

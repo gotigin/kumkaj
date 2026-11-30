@@ -60,7 +60,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mail = MailConfig::from_env();
     if mail.enabled {
-        tracing::info!(from = %mail.from, "MAIL_ENABLED — SES plan confirmations on");
+        if mail.smtp_url.is_some() {
+            tracing::info!(from = %mail.from, smtp = ?mail.smtp_url, "MAIL_ENABLED — SMTP plan confirmations on");
+        } else {
+            tracing::info!(from = %mail.from, "MAIL_ENABLED — SES plan confirmations on");
+        }
     }
 
     let state = Arc::new(AppState {

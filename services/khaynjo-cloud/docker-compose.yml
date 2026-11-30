@@ -1,4 +1,5 @@
-# Local DB only for Khaynjo cloud. API runs on the host (cargo run) or add an api service later.
+# Local DB + Mailpit for Khaynjo cloud.
+# API runs on the host (cargo / scripts/dev-up.sh) — not in this compose file.
 services:
   db:
     image: postgres:16-alpine
@@ -16,6 +17,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: khaynjo-cloud-mailpit
+    ports:
+      # SMTP for local API (MAIL_SMTP_URL=smtp://127.0.0.1:1025)
+      - "1025:1025"
+      # Web UI — open on LAN: http://<LAN_IP>:8025
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
 volumes:
   khaynjo_cloud_pg:

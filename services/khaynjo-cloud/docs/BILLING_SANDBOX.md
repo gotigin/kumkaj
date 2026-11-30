@@ -12,20 +12,22 @@
 | Piece | State |
 | --- | --- |
 | Mock local smoke (`./scripts/local-smoke.sh`) | Green (mock-only) |
-| `/account` plan checkout UI | Done — prefers Paddle when configured |
+| Local/LAN full stack (`./scripts/dev-up.sh`) | Preferred prove path — Auth Emulator + Docker DB + Mailpit + API/site on `0.0.0.0` |
+| `/account` plan checkout UI | Done — prefers Paddle when configured; LAN uses same-host API/emulator |
 | Paddle sandbox Prices + keys + webhooks | Done (sandbox; Chrome MEARAJ/Gotigin) |
 | Live mode | Only after owner approval |
+| Day-to-day AWS | **Off** — `./scripts/aws-dev-cost-stop.sh` (scale ECS to 0). Do not burn Fargate for local tests. |
 
 ## Modes — do not mix
 
 | Mode | Auth | Cloud API | Paddle | Webhook destination |
 | --- | --- | --- | --- | --- |
 | **Local mock** | `DEV_AUTH_BYPASS` (API smoke only) | local + `BILLING_ALLOW_MOCK=1` | none | n/a (`sandbox/complete`) |
-| **Local isolated E2E** | **Firebase Auth Emulator** | local + sandbox `PADDLE_*` | **sandbox** | **local tunnel** (`PADDLE_NTF_LOCAL_ID`) |
-| **Deployed sandbox** | **Real** Firebase (khaynjo.com) | AWS `api.khaynjo.com` + sandbox keys | **sandbox** | `https://api.khaynjo.com/...` (`PADDLE_NTF_DEPLOYED_ID`) |
+| **Local/LAN isolated E2E** | **Firebase Auth Emulator** (`0.0.0.0:9099`) | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox** | **local tunnel** (`PADDLE_NTF_LOCAL_ID`) |
+| **Deployed sandbox** | **Real** Firebase (khaynjo.com) | AWS `api.khaynjo.com` + sandbox keys | **sandbox** | `https://api.khaynjo.com/...` (`PADDLE_NTF_DEPLOYED_ID`) — rare; not the default test path |
 | **Live** | Real Firebase | AWS + live keys | **live** | live notification URLs |
 
-Never open the production account site against the Auth Emulator, and never point local UI at production Auth for isolated E2E (authorized-domain / mixing hell).
+Never open the production account site against the Auth Emulator, and never point local UI at production Auth for isolated E2E.
 
 | `BILLING_MODE` | Meaning |
 | --- | --- |
@@ -36,6 +38,25 @@ Never open the production account site against the Auth Emulator, and never poin
 | --- | --- |
 | `0` / unset | Checkout refuses; Auth + plans still work. |
 | `1` | Checkout + Paddle webhook on. |
+
+## Prove before production (local/LAN first)
+
+```bash
+cd services/khaynjo-cloud
+cp .env.example .env.development   # once — fill sandbox Paddle keys
+./scripts/dev-up.sh                # mock path; open http://127.0.0.1:8012 and http://<LAN_IP>:8012
+./scripts/dev-up.sh --paddle       # Paddle sandbox + ngrok (api.khaynjo.com untouched)
+./scripts/dev-down.sh
+./scripts/aws-dev-cost-stop.sh     # keep AWS idle while iterating
+```
+
+On private LAN / loopback, the site automatically uses Auth Emulator +
+`http://<same-host>:18080` — phones must open the **host LAN IP**, not `127.0.0.1`
+(that would be the phone itself).
+
+Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9099` (Auth Emulator), `8025` (Mailpit UI).
+
+`dev-up.sh` **refuses** `BILLING_MODE=live` and live-looking Paddle keys.
 
 ## API
 
@@ -53,21 +74,18 @@ Prices are **tax exclusive** INR; Paddle adds tax at checkout.
 
 ```bash
 cp .env.example .env.development
-# BILLING_ENABLED=1, BILLING_ALLOW_MOCK=1
 ./scripts/local-smoke.sh
 ```
 
-## Local isolated E2E (site + Auth Emulator + Paddle sandbox)
+## Local/LAN isolated E2E (site + Auth Emulator + Paddle sandbox)
 
 ```bash
-./scripts/local-paddle-e2e.sh
+./scripts/dev-up.sh --paddle
+# or: ./scripts/local-paddle-e2e.sh
 ```
 
-Starts Auth Emulator (`:9099`), local API, local site with
-`__KUMKAJ_AUTH_EMULATOR__` + `__KUMKAJ_CLOUD_API__`, ngrok on the **local**
-notification destination only, and an HTTPS return URL for Paddle.
-Open `http://127.0.0.1:8012/account`, use **email/password** (emulator), buy with
-sandbox test cards below.
+Open `http://127.0.0.1:8012/account` or `http://<LAN_IP>:8012/account`, use
+**email/password** against the emulator, buy with sandbox test cards below.
 
 ## Sandbox test cards
 
@@ -93,33 +111,23 @@ the customer email normally.
 So seeing the receipt on the **owner** inbox while the buyer’s personal email
 stays empty is expected sandbox behavior — not a broken webhook.
 
-## Deployed sandbox
+## Product confirmation email
 
-Real Firebase + AWS API + Paddle sandbox keys on ECS + notification
-`https://api.khaynjo.com/v1/billing/webhooks/paddle`. Not the local tunnel.
-
-## Product confirmation email (SES)
-
-Each product API sends **its own** plan-activation mail via Amazon SES after a
-successful Paddle (or mock) activation. This is **not** a shared Kumkaj mailer.
+Each product API sends **its own** plan-activation mail. This is **not** a shared Kumkaj mailer.
 
 | Env | Purpose |
 | --- | --- |
-| `MAIL_ENABLED=1` | Turn SES send on (AWS task defs have this) |
+| `MAIL_ENABLED=1` | Turn send on |
+| `MAIL_SMTP_URL` | Local/LAN → Mailpit (`smtp://127.0.0.1:1025`). **Unset on AWS.** |
 | `MAIL_FROM` | Product From (e.g. `noreply@khaynjo.com`) |
 | `MAIL_PRODUCT_NAME` | Brand in subject/body |
 | `MAIL_ACCOUNT_URL` | Link to `/account` |
 
-Mail is **best-effort**: activation still succeeds if SES fails (logged).
+When `MAIL_SMTP_URL` is unset, AWS SES is used (`ap-south-1`). Mail is **best-effort**: activation still succeeds if send fails (logged).
 
-SES identities are created in `ap-south-1`. Domains sit on **GoDaddy**
-(`domaincontrol.com` NS) — add the three DKIM CNAMEs per domain (from
-`aws sesv2 get-email-identity`), then wait for `VerifiedForSendingStatus=true`.
-Until then, and while the account is in the SES sandbox, sends may fail until
-(1) domain/email verified and (2) recipient verified **or** production access.
+Local check: `./scripts/local-mail-smoke.sh` → Mailpit UI `http://127.0.0.1:8025` (or LAN IP).
 
-Click the SES verification mail for `mearaj@gotigin.com` to use that inbox as a
-sandbox recipient during testing.
+SES (AWS only): DKIM on GoDaddy + `VerifiedForSendingStatus=true` + production access for arbitrary recipients.
 
 ## Deployed sandbox AWS wiring
 
@@ -127,9 +135,11 @@ ECS task defs inject sandbox `PADDLE_API_KEY`, `PADDLE_CLIENT_TOKEN`, and the
 **deployed** notification secret (`PADDLE_WEBHOOK_SECRET` for `api.*`) from SSM
 SecureString params under `/{product}-cloud/…`. Task role
 `kumkaj-cloud-ecs-task` may `ses:SendEmail`. `BILLING_ALLOW_MOCK=0` on AWS.
+**No** `MAIL_SMTP_URL` on AWS.
 
-Sandbox Price ids ship in migration `0003_paddle_sandbox_prices.sql` (applied on
-API boot). Live Price ids only after owner approval for live mode.
+Sandbox Price ids ship in migration. Live Price ids only after owner approval for live mode.
+
+Keep ECS at desired count **0** while proving locally (`aws-dev-cost-stop.sh`). Bring up only for go-live (`aws-dev-cost-start.sh`).
 
 ## Failure / cancel checks (overlay)
 
