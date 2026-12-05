@@ -206,8 +206,11 @@ staff, settings, and schema:
 | Settings → Backup → **Clear history now** (where present) | Same purge as above | Same |
 | **Emergency unlock PIN** (below) | Same books wipe at unlock | Same; unlock looks like a normal Owner login |
 
-**Shop setup** wipe is different — it removes the books database and returns
-to DeviceSetup. Do not confuse with Business records.
+**Shop setup** wipe is different — it removes the books database of the shop
+that is open and returns to DeviceSetup. Do not confuse with Business records.
+Every path here reaches only the shop whose books are open: one install may
+hold several shops (2026-12-05), and an Owner PIN proves ownership of one
+([`DESIGN.md`](DESIGN.md) § DeviceSetup — Server Mode).
 
 ### Emergency unlock PIN (duress) — offline Server/Client LAN only
 

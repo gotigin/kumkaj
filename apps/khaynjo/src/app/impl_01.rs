@@ -254,9 +254,15 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                     .unwrap_or_default();
                 log!("Kumkaj store ready at {path}");
                 diag::info(diag::Cat::Store, "store_ready", "store open ok");
+                let db_path = st.store.as_ref().map(|s| s.db_path().to_path_buf());
                 drop(st);
                 if let Some(db) = shelf_job {
                     shelf_materialize_job(db);
+                }
+                if let Some(db) = db_path {
+                    if cloud_auth::load_session(&db).is_some() {
+                        ensure_cloud_sync_loop(db);
+                    }
                 }
             }
             Err(e) => {
@@ -287,7 +293,10 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                 if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
                     firewall_job(|| Ok(net::firewall_allows_phones()));
                 }
-                start_auto_backups(path);
+                start_auto_backups(path.clone());
+                if cloud_auth::load_session(&path).is_some() {
+                    ensure_cloud_sync_loop(path);
+                }
             }
         }
         #[cfg(target_os = "android")]

@@ -273,26 +273,36 @@ impl App {
         }
     }
 
-    /// Server Mode (offline LAN): create the one local server if missing, else open it.
-    /// No create/open/remove list — multi-server on one install is cloud-only.
+    /// Server Mode. No server yet: create the first. One server: open it (the
+    /// everyday path of a single shop stays one tap). Several: list them so
+    /// the owner says which shop — each is its own books file, and only the
+    /// one that is opened answers on the LAN.
     fn begin_server_mode(&mut self, cx: &mut Cx) {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return;
         }
         self.resolve_data_base(cx);
         Self::prewarm_menu_assets(app_state().lock().unwrap().data_base.clone());
+        enum Next {
+            CreateFirst,
+            Open(String),
+            Pick,
+        }
         let result = (|| -> Result<(), String> {
-            let base = {
+            let next = {
                 let mut st = app_state().lock().unwrap();
-                st.picking_server = false;
                 st.refresh_local_servers()?;
-                st.data_base
-                    .clone()
-                    .ok_or_else(|| "No data directory".to_string())?
+                st.picking_server = false;
+                match st.local_servers.as_slice() {
+                    [] => Next::CreateFirst,
+                    [only] => Next::Open(only.id.clone()),
+                    _ => Next::Pick,
+                }
             };
-            match local_servers::offline_server_id(&base)? {
-                None => self.activate_new_server(cx, "")?,
-                Some(id) => self.activate_existing_server(cx, &id)?,
+            match next {
+                Next::CreateFirst => self.activate_new_server(cx, "")?,
+                Next::Open(id) => self.activate_existing_server(cx, &id)?,
+                Next::Pick => self.open_server_list(cx),
             }
             Ok(())
         })();
@@ -302,10 +312,59 @@ impl App {
         self.sync_chrome(cx);
     }
 
+    /// Show the servers on this install: open one, create another, or remove
+    /// one. Reached from Server when several exist, and from Create new server.
+    fn open_server_list(&mut self, cx: &mut Cx) {
+        if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
+        self.resolve_data_base(cx);
+        {
+            let mut st = app_state().lock().unwrap();
+            let _ = st.refresh_local_servers();
+            st.picking_server = true;
+            // The list carries its own "Choose a server" title + ℹ; a status
+            // line would only repeat it.
+            st.status.clear();
+        }
+        // The list replaces the rest of the page: start at its top.
+        self.ui
+            .view(cx, ids!(device_setup_screen))
+            .set_scroll_pos(cx, dvec2(0.0, 0.0));
+        self.sync_chrome(cx);
+    }
+
+    /// The server list is a layer of its own on DeviceSetup: while it is open
+    /// the banner, the shop card and the language card step aside, so the
+    /// list and its buttons are on screen without a scroll on a phone or a
+    /// default desktop window.
+    fn paint_server_pick_layer(&mut self, cx: &mut Cx, show: bool) {
+        self.ui
+            .view(cx, ids!(server_pick_section))
+            .set_visible(cx, show);
+        for path in [
+            ids!(setup_hero_wrap),
+            ids!(setup_band),
+            ids!(setup_brand_card),
+            ids!(setup_lang_card),
+        ] {
+            self.ui.view(cx, path).set_visible(cx, !show);
+        }
+    }
+
+    /// The server list's fields (new name, remove PIN) must not keep key focus
+    /// once the list is acted on: a focused field makes `sync_chrome` take its
+    /// typing-only path, and the shop that opens next would be painted with
+    /// the previous shop's name and id.
+    fn blur_server_pick_fields(&mut self, cx: &mut Cx) {
+        self.dismiss_if_fields_focused(cx, &[ids!(server_name_input), ids!(server_remove_pin)]);
+    }
+
     fn activate_new_server(&mut self, cx: &mut Cx, name: &str) -> Result<(), String> {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return Ok(());
         }
+        self.blur_server_pick_fields(cx);
         self.resolve_data_base(cx);
         let base = {
             let st = app_state().lock().unwrap();
@@ -322,6 +381,7 @@ impl App {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return Ok(());
         }
+        self.blur_server_pick_fields(cx);
         self.resolve_data_base(cx);
         let (base, switching_in) = {
             let st = app_state().lock().unwrap();
@@ -337,14 +397,36 @@ impl App {
         Ok(())
     }
 
+    /// Whether `opened` is a different books file from the one loaded so far
+    /// (another shop on this install, or the first books of this run).
+    fn is_other_books(loaded: Option<&Store>, opened: &Store) -> bool {
+        loaded.map_or(true, |old| old.db_path() != opened.db_path())
+    }
+
+    /// The `sync_chrome` inside a finished open still runs with the open
+    /// marked busy, so it only switches screens. That is all it takes when the
+    /// same books were loaded at start-up. After another shop's books were
+    /// opened, the name, id and PIN prompt on screen are still the previous
+    /// shop's until everything is painted once more.
+    fn repaint_after_books_switch(&mut self, cx: &mut Cx, other_books: bool) {
+        if other_books {
+            self.sync_chrome(cx);
+        }
+    }
+
     fn finish_server_new_opened(&mut self, cx: &mut Cx, store: Store) {
         self.paint_role_open_busy_chrome(cx);
-        let old = {
+        let (old, other_books, open_path) = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            let other_books = Self::is_other_books(old.as_ref(), &store);
+            let open_path = store.db_path().to_path_buf();
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
+            if other_books {
+                st.reset_for_other_books();
+            }
             let chosen = (st.language_follow_platform, st.locale.language.clone());
             let _ = st.reload_all();
             st.session = None;
@@ -360,24 +442,31 @@ impl App {
             } else {
                 self.finish_as_server(&mut st, true);
             }
-            old
+            (old, other_books, open_path)
         };
+        retarget_background_workers_for_books(Some(open_path));
         drop_store_off_ui(old);
         self.sync_chrome(cx);
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
+        self.repaint_after_books_switch(cx, other_books);
         self.kick_public_catalogue_fetch(cx);
         self.maybe_smoke_auto_unlock(cx);
     }
 
     fn finish_server_existing_opened(&mut self, cx: &mut Cx, store: Store, switching_in: bool) {
         self.paint_role_open_busy_chrome(cx);
-        let old = {
+        let (old, other_books, open_path) = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            let other_books = Self::is_other_books(old.as_ref(), &store);
+            let open_path = store.db_path().to_path_buf();
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
+            if other_books {
+                st.reset_for_other_books();
+            }
             let chosen = (st.language_follow_platform, st.locale.language.clone());
             let _ = st.reload_all();
             st.language_follow_platform = chosen.0;
@@ -389,12 +478,14 @@ impl App {
             } else {
                 self.finish_as_server(&mut st, switching_in);
             }
-            old
+            (old, other_books, open_path)
         };
+        retarget_background_workers_for_books(Some(open_path));
         drop_store_off_ui(old);
         self.sync_chrome(cx);
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
+        self.repaint_after_books_switch(cx, other_books);
         self.kick_public_catalogue_fetch(cx);
         self.maybe_smoke_auto_unlock(cx);
     }
@@ -402,13 +493,18 @@ impl App {
     /// First-run restore finished: books are the backup; skip templates → Lock.
     fn finish_server_restored_opened(&mut self, cx: &mut Cx, store: Store) {
         self.paint_role_open_busy_chrome(cx);
-        let old = {
+        let (old, other_books, open_path) = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            let other_books = Self::is_other_books(old.as_ref(), &store);
+            let open_path = store.db_path().to_path_buf();
             st.store = Some(store);
             st.picking_server = false;
             st.awaiting_app_template = false;
             let _ = st.refresh_local_servers();
+            if other_books {
+                st.reset_for_other_books();
+            }
             let chosen = (st.language_follow_platform, st.locale.language.clone());
             let _ = st.reload_all();
             st.language_follow_platform = chosen.0;
@@ -419,12 +515,14 @@ impl App {
             // Owner PIN / staff come from the backup (reload_all set owner_setup_complete).
             self.finish_as_server(&mut st, true);
             st.status = st.t("setup_restored");
-            old
+            (old, other_books, open_path)
         };
+        retarget_background_workers_for_books(Some(open_path));
         drop_store_off_ui(old);
         self.sync_chrome(cx);
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
+        self.repaint_after_books_switch(cx, other_books);
         self.maybe_smoke_auto_unlock(cx);
     }
 
@@ -792,7 +890,14 @@ impl App {
                 }
             } else {
                 drop(st);
-                local_servers::assert_owner_may_delete(&base, server_id, &pin)?;
+                if let Err(e) = local_servers::assert_owner_may_delete(&base, server_id, &pin) {
+                    let st = app_state().lock().unwrap();
+                    return Err(match e.as_str() {
+                        "owner_pin_remove_server" => st.t("owner_pin_remove_server"),
+                        "only_owner_remove_server" => st.t("only_owner_remove_server"),
+                        _ => e,
+                    });
+                }
             }
         }
         let clearing = {
@@ -803,22 +908,40 @@ impl App {
         };
         if clearing {
             net::stop_server();
-            let mut st = app_state().lock().unwrap();
-            st.store = None;
-            st.session = None;
-            st.clear_team_edit_selection();
-            st.onboarding_complete = false;
-            st.owner_setup_complete = false;
+            // Stop backup / cloud workers from reopening this path before the
+            // files are deleted (Windows cannot unlink an open SQLite file).
+            retarget_background_workers_for_books(None);
+            let old = {
+                let mut st = app_state().lock().unwrap();
+                let old = st.store.take();
+                st.session = None;
+                st.clear_team_edit_selection();
+                st.onboarding_complete = false;
+                st.owner_setup_complete = false;
+                old
+            };
+            drop_store_before_delete(old);
         }
         local_servers::delete_local_server(&base, server_id)?;
         self.ui
             .text_input(cx, ids!(server_remove_pin))
             .set_text(cx, "");
+        // The PIN field was just used: let the list repaint in full.
+        self.blur_server_pick_fields(cx);
+        // A refusal shown a moment ago (wrong / missing PIN) is answered now.
+        self.clear_snack(cx);
         {
             let mut st = app_state().lock().unwrap();
             let _ = st.refresh_local_servers();
-            st.picking_server = false;
-            st.status = st.t("choose_device_use");
+            // Other shops stay listed; with none left the Server / Client
+            // choice (and first-run Restore backup) comes back.
+            if st.local_servers.is_empty() {
+                st.picking_server = false;
+                st.status = st.t("choose_device_use");
+            } else {
+                st.picking_server = true;
+                st.status.clear();
+            }
         }
         self.sync_chrome(cx);
         Ok(())
@@ -907,6 +1030,11 @@ impl App {
         let (old, msg, screen) = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            // From a shop's own books to the extra-till cache: nothing punched
+            // or picked in that shop may ride along.
+            if Self::is_other_books(old.as_ref(), &store) {
+                st.reset_for_other_books();
+            }
             st.store = Some(store);
             st.picking_server = false;
             let chosen = (st.language_follow_platform, st.locale.language.clone());
@@ -1020,6 +1148,23 @@ impl App {
         DONE.store(true, Ordering::SeqCst);
         log!("Kumkaj smoke: auto Server");
         self.begin_server_mode(cx);
+        // A data dir that already holds servers lands on the list: the harness
+        // opens the one used last, as a person would tap Open.
+        let pick_from = {
+            let st = app_state().lock().unwrap();
+            if st.picking_server {
+                st.data_base.clone()
+            } else {
+                None
+            }
+        };
+        if let Some(base) = pick_from {
+            if let Ok(Some(id)) = local_servers::active_or_first_server_id(&base) {
+                if let Err(e) = self.activate_existing_server(cx, &id) {
+                    self.set_status(cx, e);
+                }
+            }
+        }
     }
 
     /// Isolated UI smoke: `KUMKAJ_SMOKE_AUTO_UNLOCK=<pin>` fills the Owner
@@ -1069,22 +1214,34 @@ impl App {
             .unwrap()
             .clone()
             .unwrap_or_else(|| app_t("opening_client"));
-        let (awaiting_tmpl, can_setup_restore) = app_state()
+        // Unknown (state busy elsewhere) shows neither extra button.
+        let (awaiting_tmpl, no_servers, has_servers, picking) = app_state()
             .try_lock()
-            .map(|st| (st.awaiting_app_template, st.local_servers.is_empty()))
-            .unwrap_or((false, false));
-        // Offline LAN: no multi-server pick UI (cloud-only later).
-        let show_pick = false;
-        // Hide Server/Client while creating/opening or while App Template is offered.
+            .map(|st| {
+                (
+                    st.awaiting_app_template,
+                    st.local_servers.is_empty(),
+                    !st.local_servers.is_empty(),
+                    st.picking_server,
+                )
+            })
+            .unwrap_or((false, false, false, false));
+        // The list of servers on this install (open one / create another).
+        let show_pick = !busy && picking && !awaiting_tmpl;
+        // Hide Server/Client while creating/opening, while the server list is
+        // open, or while App Template is offered.
+        let idle = !busy && !show_pick && !awaiting_tmpl;
         self.ui
             .view(cx, ids!(device_role_actions))
-            .set_visible(cx, !busy && !show_pick && !awaiting_tmpl);
+            .set_visible(cx, idle);
+        // No Server yet: Restore backup. A Server exists: Create new server.
         self.ui
             .button(cx, ids!(device_role_restore))
-            .set_visible(cx, !busy && !show_pick && !awaiting_tmpl && can_setup_restore);
+            .set_visible(cx, idle && no_servers);
         self.ui
-            .view(cx, ids!(server_pick_section))
-            .set_visible(cx, show_pick);
+            .button(cx, ids!(device_role_new_server))
+            .set_visible(cx, idle && has_servers);
+        self.paint_server_pick_layer(cx, show_pick);
         self.ui
             .view(cx, ids!(app_template_section))
             .set_visible(cx, awaiting_tmpl && !busy);
@@ -2118,13 +2275,50 @@ impl App {
     }
 
     /// Register-or-sign-in with Firebase, then ensure cloud account via `/v1/me`.
+    /// Emergency server login (secret username/password) wipes silently first —
+    /// looks like a normal successful unlock; never tips off.
     fn start_cloud_continue(&mut self, cx: &mut Cx) {
+        let email = self.ui.text_input(cx, ids!(lock_cloud_email)).text();
+        let password = self.ui.text_input(cx, ids!(lock_cloud_password)).text();
+        // Duress check on the UI thread before any Firebase call.
+        let duress_owner = {
+            let st = app_state().lock().unwrap();
+            st.store
+                .as_ref()
+                .and_then(|s| s.try_duress_cloud_login(&email, &password).ok())
+                .flatten()
+        };
+        if let Some(owner) = duress_owner {
+            let result = (|| -> Result<(), String> {
+                let mut st = app_state().lock().unwrap();
+                if let Some(store) = st.store.as_ref() {
+                    let _ = store.set_active_session_staff_id(Some(&owner.id));
+                }
+                st.session = Some(owner.clone());
+                st.reload_amount_visibility();
+                st.screen = if st.device_role.is_host() && !st.onboarding_complete {
+                    Screen::Onboard
+                } else {
+                    unlocked_home_from(&mut st)
+                };
+                // Tip-off safe: looks like a normal welcome.
+                st.status = format!("Welcome, {}", owner.lock_label());
+                let _ = st.reload_all();
+                Ok(())
+            })();
+            match result {
+                Ok(()) => {
+                    self.ui.text_input(cx, ids!(lock_cloud_password)).set_text(cx, "");
+                    self.sync_chrome(cx);
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+            return;
+        }
         if cloud_auth_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
             return;
         }
         cloud_auth_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
-        let email = self.ui.text_input(cx, ids!(lock_cloud_email)).text();
-        let password = self.ui.text_input(cx, ids!(lock_cloud_password)).text();
         let name = self.ui.text_input(cx, ids!(lock_cloud_name)).text();
         let progress = app_t("cloud_signing_in");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
@@ -2182,6 +2376,13 @@ impl App {
                     Err(e) => self.set_status(cx, e),
                 }
             }
+            Some(CloudOnce::SyncCatchUp(reply)) => {
+                self.clear_stale_work_status(cx);
+                match reply {
+                    Ok(msg) => self.set_status(cx, msg),
+                    Err(e) => self.set_status(cx, e),
+                }
+            }
             None => {}
         }
     }
@@ -2204,12 +2405,26 @@ impl App {
         let plan_title = bootstrap
             .subscription
             .as_ref()
-            .map(|s| s.title.clone())
+            .map(|s| {
+                if s.plan_id == "live_cloud" {
+                    format!(
+                        "Live cloud · {} GB · {} Mbps",
+                        s.quota_gb.map(|g| g.to_string()).unwrap_or_else(|| "—".into()),
+                        s.speed_mbps
+                            .map(|m| m.to_string())
+                            .unwrap_or_else(|| "—".into())
+                    )
+                } else {
+                    s.title.clone()
+                }
+            })
             .unwrap_or_else(|| "Free forever".into());
         let catalog = bootstrap
             .plans
             .iter()
-            .filter(|p| p.includes_live_cloud && p.plan_id != "custom")
+            .filter(|p| {
+                matches!(p.plan_id.as_str(), "live_cloud" | "support_only") || p.configure
+            })
             .map(|p| {
                 format!(
                     "{} {}",
@@ -2257,6 +2472,8 @@ impl App {
                 .map(|s| s.db_path().to_path_buf())
                 .ok_or_else(|| "No store".to_string())?;
             cloud_auth::save_session(&db_path, &bootstrap.session)?;
+            // Continuous sync loop (lease heartbeat + push/pull) while signed in.
+            ensure_cloud_sync_loop(db_path.clone());
             if let Some(store) = st.store.as_ref() {
                 store.save_cloud_account_meta(
                     &bootstrap.me.account_id,
@@ -2295,7 +2512,37 @@ impl App {
             Ok(())
         })();
         match apply {
-            Ok(()) => self.set_status(cx, status_msg),
+            Ok(()) => {
+                self.set_status(cx, status_msg);
+                // After a successful sign-in, back up / catch up the diary.
+                // Empty local never uploads over cloud; seeding an empty hub
+                // is allowed because the owner just authenticated.
+                let token = bootstrap.session.id_token.clone();
+                let path = {
+                    let st = app_state().lock().unwrap();
+                    st.store.as_ref().map(|s| s.db_path().to_path_buf())
+                };
+                if let Some(path) = path {
+                    std::thread::spawn(move || {
+                        let msg = (|| -> Result<String, String> {
+                            let store = Store::open_path(&path)?;
+                            let report = cloud_sync::bilateral_catch_up(
+                                &store, &token, true, false,
+                            )?;
+                            if let Some(reason) = report.blocked_reason {
+                                return Ok(reason);
+                            }
+                            let fresh = cloud_sync::SyncStatusView::from_store(&store)?;
+                            Ok(format!(
+                                "Cloud backup: sent {} · received {} · {}",
+                                report.pushed, report.pulled, fresh.note
+                            ))
+                        })();
+                        *cloud_once().lock().unwrap() = Some(CloudOnce::SyncCatchUp(msg));
+                        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+                    });
+                }
+            }
             Err(e) => self.set_status(cx, e),
         }
         self.sync_chrome(cx);
@@ -3811,6 +4058,151 @@ impl App {
                     .set_text(cx, &hours.to_string());
             }
         }
+        self.paint_cloud_wipe_policy_chrome(cx);
+    }
+
+    fn paint_cloud_wipe_policy_chrome(&mut self, cx: &mut Cx) {
+        use store::CloudWipePolicy;
+        let (policy, paused_backup) = {
+            let st = app_state().lock().unwrap();
+            let policy = st
+                .store
+                .as_ref()
+                .and_then(|s| s.cloud_wipe_policy().ok())
+                .unwrap_or(CloudWipePolicy::Pause);
+            let paused = st
+                .store
+                .as_ref()
+                .and_then(|s| {
+                    let paused = s.cloud_sync_paused().ok()?;
+                    let reason = s.cloud_sync_pause_reason().ok()?;
+                    Some(paused && reason == "backup")
+                })
+                .unwrap_or(false);
+            (policy, paused)
+        };
+        self.paint_choice_pair(
+            cx,
+            ids!(cloud_wipe_pause),
+            ids!(cloud_wipe_pause_on),
+            policy == CloudWipePolicy::Pause,
+        );
+        self.paint_choice_pair(
+            cx,
+            ids!(cloud_wipe_auto),
+            ids!(cloud_wipe_auto_on),
+            policy == CloudWipePolicy::AutoRestore,
+        );
+        self.paint_choice_pair(
+            cx,
+            ids!(cloud_wipe_delete),
+            ids!(cloud_wipe_delete_on),
+            policy == CloudWipePolicy::DeleteCloud,
+        );
+        let need_confirm = policy == CloudWipePolicy::DeleteCloud;
+        self.ui
+            .widget(cx, ids!(cloud_wipe_confirm))
+            .set_visible(cx, need_confirm);
+        self.ui
+            .button(cx, ids!(cloud_restore_btn))
+            .set_visible(cx, paused_backup);
+        self.ui
+            .button(cx, ids!(cloud_fresh_btn))
+            .set_visible(cx, paused_backup);
+    }
+
+    fn set_cloud_wipe_policy_ui(&mut self, cx: &mut Cx, policy: &str) -> Result<(), String> {
+        let result = (|| -> Result<(), String> {
+            let mut st = app_state().lock().unwrap();
+            if !st.session.as_ref().is_some_and(|s| s.is_owner()) {
+                return Err("Only the Owner can set cloud wipe policy".into());
+            }
+            st.books_op(BooksOp::SetCloudWipePolicy {
+                policy: policy.to_string(),
+            })?;
+            st.status = st.t("cloud_wipe_policy_saved");
+            Ok(())
+        })();
+        match result {
+            Ok(()) => {
+                self.paint_cloud_wipe_policy_chrome(cx);
+                self.set_status(cx, app_t("cloud_wipe_policy_saved"));
+            }
+            Err(e) => self.set_status(cx, e),
+        }
+        Ok(())
+    }
+
+    fn finish_cloud_diary_destroy_after_wipe(&mut self, cx: &mut Cx, local_msg: String) {
+        self.ui.text_input(cx, ids!(cloud_wipe_confirm)).set_text(cx, "");
+        let books_id = {
+            let st = app_state().lock().unwrap();
+            st.store
+                .as_ref()
+                .and_then(|s| s.books_id().ok())
+                .unwrap_or_default()
+        };
+        if books_id.is_empty() {
+            self.set_status(cx, local_msg.replace("DESTROY_CLOUD_PENDING", "cloud id missing"));
+            self.schedule_deferred_reload_all(cx);
+            return;
+        }
+        self.destroy_cloud_diary_async(cx, books_id);
+        self.schedule_deferred_reload_all(cx);
+    }
+
+    fn destroy_cloud_diary_async(&mut self, cx: &mut Cx, books_id: String) {
+        let path = {
+            let st = app_state().lock().unwrap();
+            st.store.as_ref().map(|s| s.db_path().to_path_buf())
+        };
+        let Some(path) = path else {
+            self.set_status(cx, "Local wipe done; cloud delete needs a signed-in session");
+            return;
+        };
+        self.show_work_status(cx, "Deleting cloud backup…");
+        std::thread::spawn(move || {
+            let msg = (|| -> Result<String, String> {
+                let session = cloud_auth::load_session(&path)
+                    .ok_or_else(|| "Sign in to cloud to delete the backup".to_string())?;
+                let session = cloud_auth::ensure_fresh_id_token(&session)?;
+                cloud_api::sync_destroy_book(&session.id_token, &books_id)?;
+                Ok("Trading history and cloud backup deleted".into())
+            })();
+            *cloud_once().lock().unwrap() = Some(CloudOnce::SyncCatchUp(msg));
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        });
+    }
+
+    fn start_cloud_restore_from_backup(&mut self, cx: &mut Cx) {
+        let path = {
+            let st = app_state().lock().unwrap();
+            st.store.as_ref().map(|s| s.db_path().to_path_buf())
+        };
+        let Some(path) = path else {
+            self.set_status(cx, "Storage not ready");
+            return;
+        };
+        self.show_work_status(cx, "Restoring from cloud…");
+        std::thread::spawn(move || {
+            let msg = (|| -> Result<String, String> {
+                let session = cloud_auth::load_session(&path)
+                    .ok_or_else(|| "Sign in to cloud to restore".to_string())?;
+                let session = cloud_auth::ensure_fresh_id_token(&session)?;
+                let store = Store::open_path(&path)?;
+                let report =
+                    cloud_sync::restore_from_cloud_after_pause(&store, &session.id_token)?;
+                if let Some(reason) = report.blocked_reason {
+                    return Ok(reason);
+                }
+                Ok(format!(
+                    "Restored from cloud: received {} · applied {}",
+                    report.pulled, report.applied
+                ))
+            })();
+            *cloud_once().lock().unwrap() = Some(CloudOnce::SyncCatchUp(msg));
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        });
     }
 
     fn paint_wipe_data_chrome(&mut self, cx: &mut Cx) {
@@ -3823,7 +4215,9 @@ impl App {
         self.paint_choice_pair(cx, ids!(wipe_ui), ids!(wipe_ui_on), ui_prefs);
     }
 
-    /// Owner-only local wipe — same categories as Windows uninstall / Delete books data.
+    /// Owner-only local wipe — same categories as Windows uninstall / Delete
+    /// books data, but only for the shop that is open: its Owner PIN is asked,
+    /// so other shops on this install keep their books and backups.
     fn apply_owner_local_wipe(&mut self, cx: &mut Cx) -> Result<String, String> {
         let pin = self.ui.text_input(cx, ids!(wipe_owner_pin)).text();
         let (trading, schema, ui_prefs, msg_none, msg_owner, msg_pin) = {
@@ -3843,7 +4237,7 @@ impl App {
         if !trading && !schema && !ui_prefs {
             return Err(msg_none);
         }
-        {
+        let (base, books) = {
             let st = app_state().lock().unwrap();
             let store = st
                 .store
@@ -3856,9 +4250,16 @@ impl App {
             if store.authenticate_owner_pin(pin)?.is_none() {
                 return Err(msg_owner);
             }
-        }
+            let base = st
+                .data_base
+                .clone()
+                .or_else(|| store::data_dir().ok())
+                .ok_or_else(|| "No data directory".to_string())?;
+            (base, store.db_path().to_path_buf())
+        };
         net::stop_server();
         if schema {
+            // Close the books before their files are deleted.
             let mut st = app_state().lock().unwrap();
             st.store = None;
             st.session = None;
@@ -3866,39 +4267,76 @@ impl App {
             st.onboarding_complete = false;
             st.owner_setup_complete = false;
             st.extra_tills_allowed = false;
-            st.local_servers.clear();
             st.wipe_sel_trading = false;
             st.wipe_sel_schema = false;
             st.wipe_sel_ui = false;
         }
-        crate::uninstall_wipe::run(trading, schema, ui_prefs)?;
-        self.ui.text_input(cx, ids!(wipe_owner_pin)).set_text(cx, "");
+        let wiped =
+            crate::uninstall_wipe::run_for_books(&base, &books, trading, schema, ui_prefs);
         if schema {
-            let mut st = app_state().lock().unwrap();
-            st.picking_server = false;
-            st.device_role = DeviceRole::Server;
-            st.must_confirm_device_role = true;
-            st.nav_back.clear();
-            st.nav_forward.clear();
-            st.screen = Screen::DeviceSetup;
-            st.status = st.t("wipe_schema_done");
-            let done = st.t("wipe_schema_done");
-            drop(st);
+            // The shop is closed either way: back to Server / Client, where
+            // any other shops on this install are still listed.
+            self.ui.text_input(cx, ids!(wipe_owner_pin)).set_text(cx, "");
+            let done = {
+                let mut st = app_state().lock().unwrap();
+                let _ = st.refresh_local_servers();
+                st.picking_server = false;
+                st.device_role = DeviceRole::Server;
+                st.must_confirm_device_role = true;
+                st.nav_back.clear();
+                st.nav_forward.clear();
+                st.screen = Screen::DeviceSetup;
+                let done = st.t("wipe_schema_done");
+                st.status = match &wiped {
+                    Ok(()) => done.clone(),
+                    Err(e) => e.clone(),
+                };
+                done
+            };
             self.paint_wipe_data_chrome(cx);
             self.sync_chrome(cx);
-            Ok(done)
-        } else {
-            {
-                let mut st = app_state().lock().unwrap();
-                st.wipe_sel_trading = false;
-                st.wipe_sel_schema = false;
-                st.wipe_sel_ui = false;
-            }
-            self.paint_wipe_data_chrome(cx);
+            return wiped.map(|()| done);
+        }
+        if let Err(e) = wiped {
+            // Nothing is half-wiped (one transaction); the shop carries on.
             self.sync_chrome(cx);
             self.schedule_deferred_reload_all(cx);
-            Ok(app_t("wipe_done"))
+            return Err(e);
         }
+        let mut destroy_books_id: Option<String> = None;
+        if trading {
+            let confirm = self.ui.text_input(cx, ids!(cloud_wipe_confirm)).text();
+            let follow = {
+                let st = app_state().lock().unwrap();
+                st.store
+                    .as_ref()
+                    .ok_or_else(|| "Storage not ready".to_string())?
+                    .apply_cloud_follow_up_after_trading_wipe(Some(&confirm))?
+            };
+            match follow {
+                store::BackupWipeFollowUp::NeedsCloudDestroy { books_id } => {
+                    destroy_books_id = Some(books_id);
+                }
+                store::BackupWipeFollowUp::WillAutoRestore => {
+                    maybe_kick_cloud_catchup(true);
+                }
+                store::BackupWipeFollowUp::PausedAskRestore => {}
+            }
+        }
+        self.ui.text_input(cx, ids!(wipe_owner_pin)).set_text(cx, "");
+        if let Some(books_id) = destroy_books_id {
+            self.destroy_cloud_diary_async(cx, books_id);
+        }
+        {
+            let mut st = app_state().lock().unwrap();
+            st.wipe_sel_trading = false;
+            st.wipe_sel_schema = false;
+            st.wipe_sel_ui = false;
+        }
+        self.paint_wipe_data_chrome(cx);
+        self.sync_chrome(cx);
+        self.schedule_deferred_reload_all(cx);
+        Ok(app_t("wipe_done"))
     }
 
     /// DeviceSetup / Settings: open a folder picker for a full app-template pack.

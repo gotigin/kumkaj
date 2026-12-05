@@ -1121,12 +1121,12 @@ Dev and prod can sit side-by-side on one machine because paths differ by id. No 
 | Windows | `%APPDATA%\com.moklanjo.debug\` | `%APPDATA%\com.moklanjo\` |
 | macOS | `~/Library/Application Support/com.moklanjo.debug/` | `~/Library/Application Support/com.moklanjo/` |
 | Android | `/data/user/0/com.moklanjo.debug/files/` | `/data/user/0/com.moklanjo/files/` |
-| Local servers | `servers.json` + `servers/{id}/moklanjo.sqlite3` (one DB per business/server) | same |
+| Local servers | `servers.json` (the list + `active_id`, the one opened last) + `servers/{id}/moklanjo.sqlite3` — one DB per business/server; one install may hold several, one open at a time (§ Branches) | same |
 | Client cache | `client/moklanjo.sqlite3` | same |
-| Backups | `…/<APP_ID>/backups/` | same |
+| Backups | Per shop, beside its books: `servers/{id}/backups/` (automatic, and **Back up now** — all four apps in the working tree). The install-level `…/<APP_ID>/backups/` otherwise holds only files with no shop id: older manual copies, outlet day snapshots and their `import_branch_snapshot.json` drop file | same |
 | Override | `KUMKAJ_DATA_DIR` | same |
 
-**DeviceSetup (every launch):** language (platform default, immediate apply) + Server/Client. **First-run with no Server yet:** **Restore backup** creates that one Server from a verified `.sqlite3` (`check_backup_file`: `meta.app = khaynjo`, refuse newer schema) via `create_local_server_from_backup` — same checks as Settings → Backup → Restore; skips the shop-template offer and opens Lock with the Owner PIN from the backup. Once a Server exists, restore stays in Settings only. **Offline LAN:** Server Mode creates the **one** local server if none exist, otherwise opens it — no create/open/remove list (multi-server on one install is cloud-only later). **Client/Server role open (do not regress):** open books on a worker (`client_mode_job` / `server_*_job`); DeviceSetup **replaces** the Server/Client CTAs with **Opening… / Preparing desk… + Cancel** for the whole busy life — including after the worker returns, while the UI drops the previous SQLite (off-thread) and runs `reload_all` / `sync_chrome` (bug **7b** Progress + Cancel). Never clear `role_open_busy` in `role_open_finish` on success (that left a silent multi-minute freeze). Gate `sync_chrome` with `role_open_busy` like other heavy jobs. **Owner wipe:** Settings → Backup → Delete local data (business records / shop setup / screen preferences + Owner PIN), same categories as Windows uninstall / `delete-books-data.ps1`. **Emergency unlock PIN (offline LAN only — do not regress):** Team → optional duress PIN; unlock path calls `try_duress_unlock` → `wipe_trading_data_keep_structure` — books entries gone, catalogue/schema/staff/settings kept, opens as Owner looking normal (vision §17). Scope is cloudless Server/Client shops, not cloud multi-shop. Never conflate with Backup “shop setup” wipe. **Person rights ≠ DeviceRole (do not regress):** what chrome a person sees is `NavCaps` / Team rights — never strip Owner/Waiter (etc.) features because the till is Client Mode. Client/Server only changes *how* the action runs (LAN write / Server kitchen printers vs local). Khaynjo KOT “Print selected again” → Client `POST /kot_reprint`; Server prints. After staff sync/`reload_all`, refresh `session` features/rights from the roster. **Khaynjo:** after a successful first-server create (and before Owner PIN), a one-shot **Rajdhani App Template** card may appear (Apply = menu import with status + Cancel; Skip → Lock). See [`DESIGN.md`](DESIGN.md) § Launch / auth.
+**DeviceSetup (every launch):** language (platform default, immediate apply) + Server/Client. **First-run with no Server yet:** **Restore backup** creates the first Server from a verified `.sqlite3` (`check_backup_file`: `meta.app = khaynjo`, refuse newer schema) via `create_local_server_from_backup` — same checks as Settings → Backup → Restore; skips the shop-template offer and opens Lock with the Owner PIN from the backup. Once a Server exists, restore stays in Settings only, where it replaces the books that are open. **Server Mode (owner decision 2026-12-05 — several local servers on one install, one open at a time; § Branches):** no server yet → creates the first; exactly one → opens it straight away, no list; several → the server list (**Open** / **Remove** per row, a name field, **Create new server**). Once a server exists DeviceSetup also shows a quiet **Create new server** that opens the same list. All of it offline — not a cloud feature. **Client/Server role open (do not regress):** open books on a worker (`client_mode_job` / `server_*_job`); DeviceSetup **replaces** the Server/Client CTAs with **Opening… / Preparing desk… + Cancel** for the whole busy life — including after the worker returns, while the UI drops the previous SQLite (off-thread) and runs `reload_all` / `sync_chrome` (bug **7b** Progress + Cancel). Never clear `role_open_busy` in `role_open_finish` on success (that left a silent multi-minute freeze). Gate `sync_chrome` with `role_open_busy` like other heavy jobs. **Owner wipe:** Settings → Backup → Delete local data (business records / shop setup / screen preferences + Owner PIN), same categories as Windows uninstall / `delete-books-data.ps1` — but for the **open shop only** (`uninstall_wipe::run_for_books`): a PIN proves ownership of one shop, so the other shops on the install keep their books, backups, attachments, printers and preferences. Shop setup removes that shop's registry row and its `servers/{id}/` folder and returns to DeviceSetup, where the other shops are still listed. Windows uninstall (`--uninstall-wipe`, `delete-books-data.ps1`) stays install-wide (`uninstall_wipe::run`) — the app itself is going away. **Emergency unlock PIN (offline LAN only — do not regress):** Team → optional duress PIN; unlock path calls `try_duress_unlock` → `wipe_trading_data_keep_structure` — books entries gone, catalogue/schema/staff/settings kept, opens as Owner looking normal (vision §17). Scope is the cloudless Server/Client shop being unlocked — only that shop's books, never another shop on the install; it is not a cloud-account feature. Never conflate with Backup “shop setup” wipe. **Person rights ≠ DeviceRole (do not regress):** what chrome a person sees is `NavCaps` / Team rights — never strip Owner/Waiter (etc.) features because the till is Client Mode. Client/Server only changes *how* the action runs (LAN write / Server kitchen printers vs local). Khaynjo KOT “Print selected again” → Client `POST /kot_reprint`; Server prints. After staff sync/`reload_all`, refresh `session` features/rights from the roster. **Khaynjo:** after a successful new-server create (and before Owner PIN), a one-shot **Rajdhani App Template** card may appear (Apply = menu import with status + Cancel; Skip → Lock). See [`DESIGN.md`](DESIGN.md) § Launch / auth.
 
 ### Product / template default (onboarding)
 
@@ -1916,7 +1916,7 @@ Android-as-Server is first-class: Network, BT, USB, and document PrintManager.
 Failures via `take_problems`. Client devices print at the Server.
 
 **Backups.** The server writes a backup automatically once a day
-(`auto_backup_if_due`; the last 14 are kept in the data folder's `backups/`)
+(`auto_backup_if_due`; the last 14 are kept beside that shop's books, in `servers/{id}/backups/`)
 and Settings → **Also copy backups to a folder…** keeps a second copy, e.g. on a USB drive.
 A restore goes **into the live books through SQLite's backup API**
 (`restore_from_to_path`, one step, one transaction) — never by replacing
@@ -1932,21 +1932,67 @@ Do not start discovery until TCP bind succeeded — otherwise Clients find the
 real venue name, type the correct pairing code, and get “Wrong pairing code”
 from whatever still holds the TCP port.
 
-## Branches offline = separate installs (vision §5); not multi-server on one device
+## Branches = separate books (vision §5); several local servers on one install
 
-A branch is its own business. **Offline cloudless LAN:** each outlet runs its
-own app install (or OS user profile) with **one** local Server books file —
-DeviceSetup never offers a second local server. One set of books never holds
-two branches. Apps may still carry a `branch_id` column and a single
-built-in branch row (legacy shape; the books' own code/name used on
+A branch is its own business. **Owner decision 2026-12-05** (overrides the
+2026-11-04 rule "offline LAN = one local Server per install; multi-server is
+cloud-only later"): one install may hold **several** local Servers — outlets
+or separate businesses — each its own books file, **one open at a time**. It
+works fully offline and is not a cloud feature. A separate device (or OS user
+profile) per outlet stays a valid setup, and is what two outlets trading at
+the same hour need: each needs its own running Server device. One set of
+books never holds two branches. Apps may still carry a `branch_id` column and
+a single built-in branch row (legacy shape; the books' own code/name used on
 invoice numbers) — new code must not add in-book branch switching.
-**Multi-server registry UI on one install is cloud-only (later), not offline.**
+**Nothing is shared, merged or inherited between servers:** menu / catalogue,
+prices, tables, staff, rights, Owner PIN, printers, invoice series, day close
+and backups are each shop's own. A new shop may start from a copy (export
+template → import); after that the copies diverge. Rule file:
+`.cursor/rules/multi-server-isolated-books.mdc`.
 
 - Meta: `org_name` (the business name), `active_branch_id` (the books' single branch row)
 - **Export:** day/period snapshot → `backups/branch_snapshot_{CODE}_{YYYY-MM-DD}.json` (+ clipboard)
 - **Import (owner's roll-up):** place a branch's file as `backups/import_branch_snapshot.json`, then Import — read-only, never writes into the importing books' sales
 - **Roll-up:** this restaurant's live day + imported snapshots side by side (stale/missing called out)
 - Every finalize enqueues `sync_outbox` (`sale.finalize`). The queue is write-only; local billing never waits on it, and no process drains it until Kumkaj Cloud exists. When a drain marks an event synced, `mark_outbox_synced` also stamps `sales.server_at` (triple timestamps).
+
+**How it is built** (Khaynjo, 2026-12-05 — names as in `apps/khaynjo/src`;
+duplicated per app, never a shared crate. Moklanjo, Kirano and Tabiyat are
+ported to the same contract in this wave; until a port lands that app's
+`create_local_server` still refuses a second server and its Owner wipe still
+calls the install-wide `uninstall_wipe::run`):
+
+- **Registry — `local_servers.rs`.** `servers.json` = the list + `active_id`
+  (the server opened last); books at `servers/{id}/<app>.sqlite3`.
+  `create_local_server` adds a server and leaves the others untouched;
+  `open_server` opens one, makes it the active one and refreshes its listed
+  name from the books; `active_or_first_server_id` is what start-up (and the
+  smoke harness) loads before anyone picks; `server_id_for_db` maps an open
+  books file back to its registry row; `assert_owner_may_delete` (that shop's
+  Owner PIN — none while its first-run Owner PIN was never set) comes before
+  `delete_local_server` (registry row + the `servers/{id}/` folder).
+- **DeviceSetup shell — `app/impl_06.rs`.** `begin_server_mode` → no server:
+  create the first · exactly one: open it · several: `open_server_list`.
+  `picking_server` (app state) shows `server_pick_section`; the quiet
+  **Create new server** button opens the same list. The open jobs stop the
+  LAN server before they open books and the previous `Store` is dropped, so
+  one shop is open and only it answers Clients. When the books that open are
+  not the ones loaded so far, `reset_for_other_books` (`app_state_impl.rs`)
+  drops what lived only in memory for the previous shop — who was signed in,
+  the cart, the picked table / customer / bill; the wrong-PIN wait is kept.
+- **Wipe — `uninstall_wipe.rs`.** `run` = the whole install (Windows
+  uninstall, `--uninstall-wipe`); `run_for_books` = the open shop (Settings →
+  Backup → Delete local data, given the open store's own `db_path`). Shop
+  setup goes through `delete_local_server` for that id; the install-level
+  `backups/` folder goes only when no other shop is registered.
+  **Open gap (2026-12-05):** the contract says the other install-level files
+  (app language, window size, last Server/Client hint, diagnostics) are also
+  cleared only when that shop is the only one; `run_for_books` still clears
+  them whenever Screen preferences is ticked.
+- **Backup / Restore.** Per shop: `Store::auto_backup_dir` is
+  `servers/{id}/backups/`, and **Back up now** writes there too. Restore
+  replaces the open store's `db_path` (`Store::restore_from_to_path` takes
+  the destination) — never "whichever server the registry calls active".
 
 ## Look at the screen (UI changes are not done until seen)
 
@@ -2575,7 +2621,7 @@ Platform ids: see **Platform naming** above (`com.moklanjo` / `com.moklanjo.debu
 5. More → Rates: zones/services, tax rate name or %, optional photo (initials or custom — no food-menu pack)
 5b. Settings → Country & tax: apply `GB` (VAT inclusive, £), then `US` (sales tax exclusive, $); save a business id and check it prints
 6. Ops / COD / Riders when fleet features are used
-7. Branches (offline): two installs (or OS users) as Server; export a day snapshot from each, import on the owner's device, open the roll-up — do **not** expect Create new server on one DeviceSetup
+7. Branches (offline): two Servers — two installs (or OS users), or two shops on one install where the app already carries the 2026-12-05 contract (Khaynjo today; § Branches): DeviceSetup → **Create new server**, after which Server lists both and each opens with its own Owner PIN, catalogue and day book. Export a day snapshot from each, import on the owner's device, open the roll-up
 8. Extra till: pair IP + code after the shop allows extra tills → book against the shop
 
 ### Amount visibility (screen eye vs per-figure)

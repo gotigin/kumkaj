@@ -325,6 +325,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 ids!(device_role_client),
                 ids!(device_role_client_on),
                 ids!(device_role_restore),
+                ids!(device_role_new_server),
             ] {
                 self.ui.button(cx, path).set_visible(cx, false);
             }
@@ -341,15 +342,22 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
                 ids!(device_role_client_on),
                 device_role == DeviceRole::Client,
             );
-            // Restore only when no Server exists yet (paint_role_open_busy_chrome
-            // also gates it; keep the hide here so choice-state sync agrees).
-            let can_setup_restore = {
+            // Restore only when no Server exists yet; Create new server once
+            // one does (paint_role_open_busy_chrome also gates both; keep the
+            // same answer here so choice-state sync agrees).
+            let (can_setup_restore, busy) = {
                 let st = app_state().lock().unwrap();
-                st.local_servers.is_empty()
+                (
+                    st.local_servers.is_empty(),
+                    role_open_busy().load(std::sync::atomic::Ordering::SeqCst),
+                )
             };
             self.ui
                 .button(cx, ids!(device_role_restore))
                 .set_visible(cx, can_setup_restore);
+            self.ui
+                .button(cx, ids!(device_role_new_server))
+                .set_visible(cx, !can_setup_restore && !busy);
         }
         self.paint_choice_pair(
             cx,
@@ -1221,6 +1229,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.align_label(cx, ids!(h_duress_heading), rtl);
         self.align_label(cx, ids!(h_duress_help), rtl);
         self.align_label(cx, ids!(duress_status), rtl);
+        self.align_label(cx, ids!(duress_cloud_status), rtl);
         self.align_label(cx, ids!(h_country_pack_help), rtl);
         self.align_label(cx, ids!(h_language_setup_hint), rtl);
         self.align_label(cx, ids!(h_currency_use_help), rtl);
@@ -1661,6 +1670,29 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         }
         self.ui.button(cx, ids!(save_duress_pin)).set_text(cx, &s("save_duress_pin"));
         self.ui.button(cx, ids!(clear_duress_pin)).set_text(cx, &s("clear_duress_pin"));
+        self.ui
+            .widget(cx, ids!(h_duress_cloud_heading))
+            .set_text(cx, &plain_display_text(&s("duress_cloud_heading")));
+        {
+            let help = self.ui.widget(cx, ids!(h_duress_cloud_help)).as_info_help();
+            help.set_title(cx, "");
+            help.set_tip(&plain_display_text(&s("duress_cloud_help")));
+        }
+        self.ui
+            .text_input(cx, ids!(duress_cloud_user))
+            .set_empty_text(cx, s("duress_cloud_user_ph"));
+        self.ui
+            .text_input(cx, ids!(duress_cloud_password))
+            .set_empty_text(cx, s("duress_cloud_password_ph"));
+        self.ui
+            .text_input(cx, ids!(duress_cloud_confirm))
+            .set_empty_text(cx, s("duress_cloud_confirm_ph"));
+        self.ui
+            .button(cx, ids!(save_duress_cloud))
+            .set_text(cx, &s("save_duress_cloud"));
+        self.ui
+            .button(cx, ids!(clear_duress_cloud))
+            .set_text(cx, &s("clear_duress_cloud"));
         self.ui.widget(cx, ids!(h_country_pack_help)).set_text(cx, &plain_display_text(&s("country_pack_help")));
         self.ui
             .widget(cx, ids!(h_datetime_appearance))
@@ -1726,6 +1758,25 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         self.ui
             .button(cx, ids!(history_clear_now))
             .set_text(cx, &s("history_clear_now"));
+        self.ui
+            .widget(cx, ids!(h_cloud_wipe_policy))
+            .set_text(cx, &plain_display_text(&s("cloud_wipe_policy_heading")));
+        {
+            let help = self.ui.widget(cx, ids!(cloud_wipe_policy_help)).as_info_help();
+            help.set_title(cx, "");
+            help.set_tip(&plain_display_text(&s("cloud_wipe_policy_help")));
+        }
+        self.ui.button(cx, ids!(cloud_wipe_pause)).set_text(cx, &s("cloud_wipe_pause"));
+        self.ui.button(cx, ids!(cloud_wipe_pause_on)).set_text(cx, &s("cloud_wipe_pause"));
+        self.ui.button(cx, ids!(cloud_wipe_auto)).set_text(cx, &s("cloud_wipe_auto"));
+        self.ui.button(cx, ids!(cloud_wipe_auto_on)).set_text(cx, &s("cloud_wipe_auto"));
+        self.ui.button(cx, ids!(cloud_wipe_delete)).set_text(cx, &s("cloud_wipe_delete"));
+        self.ui.button(cx, ids!(cloud_wipe_delete_on)).set_text(cx, &s("cloud_wipe_delete"));
+        self.ui
+            .text_input(cx, ids!(cloud_wipe_confirm))
+            .set_empty_text(cx, s("cloud_wipe_confirm_ph"));
+        self.ui.button(cx, ids!(cloud_restore_btn)).set_text(cx, &s("cloud_restore_btn"));
+        self.ui.button(cx, ids!(cloud_fresh_btn)).set_text(cx, &s("cloud_fresh_btn"));
         self.paint_history_retention_chrome(cx);
         self.ui.widget(cx, ids!(h_wipe_data)).set_text(cx, &plain_display_text(&s("wipe_data_heading")));
         self.ui.widget(cx, ids!(wipe_data_help)).set_text(cx, &plain_display_text(&s("wipe_data_help")));

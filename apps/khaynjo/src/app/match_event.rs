@@ -1124,6 +1124,9 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(device_role_restore)).clicked(actions) {
             self.begin_setup_restore(cx);
         }
+        if self.ui.button(cx, ids!(device_role_new_server)).clicked(actions) {
+            self.open_server_list(cx);
+        }
         if self.ui.button(cx, ids!(device_role_cancel)).clicked(actions) {
             // Back to the Server / Client choice now; SQLite on the worker is
             // interrupted too, and its late result is dropped (`role_open_gen`).
@@ -5910,6 +5913,53 @@ impl MatchEvent for App {
             self.sync_chrome(cx);
         }
 
+        if self.ui.button(cx, ids!(save_duress_cloud)).clicked(actions) {
+            let user = self.ui.text_input(cx, ids!(duress_cloud_user)).text();
+            let password = self.ui.text_input(cx, ids!(duress_cloud_password)).text();
+            let confirm = self.ui.text_input(cx, ids!(duress_cloud_confirm)).text();
+            let result = (|| -> Result<(), String> {
+                let mut st = app_state().lock().unwrap();
+                if !st.session.as_ref().is_some_and(|s| s.is_owner()) {
+                    return Err("Only the Owner can set the emergency server login".into());
+                }
+                st.books_op(BooksOp::SetDuressCloudLogin {
+                    user,
+                    password,
+                    confirm,
+                })?;
+                st.status = st.t("duress_cloud_saved");
+                Ok(())
+            })();
+            if let Err(e) = result {
+                self.set_status(cx, e);
+            } else {
+                self.ui.text_input(cx, ids!(duress_cloud_user)).set_text(cx, "");
+                self.ui
+                    .text_input(cx, ids!(duress_cloud_password))
+                    .set_text(cx, "");
+                self.ui
+                    .text_input(cx, ids!(duress_cloud_confirm))
+                    .set_text(cx, "");
+            }
+            self.sync_chrome(cx);
+        }
+
+        if self.ui.button(cx, ids!(clear_duress_cloud)).clicked(actions) {
+            let result = (|| -> Result<(), String> {
+                let mut st = app_state().lock().unwrap();
+                if !st.session.as_ref().is_some_and(|s| s.is_owner()) {
+                    return Err("Only the Owner can clear the emergency server login".into());
+                }
+                st.books_op(BooksOp::ClearDuressCloudLogin)?;
+                st.status = st.t("duress_cloud_cleared");
+                Ok(())
+            })();
+            if let Err(e) = result {
+                self.set_status(cx, e);
+            }
+            self.sync_chrome(cx);
+        }
+
         for (id, on, toggle) in [
             (ids!(feat_sell), ids!(feat_sell_on), "sell"),
             (ids!(feat_items), ids!(feat_items_on), "items"),
@@ -10168,7 +10218,9 @@ impl MatchEvent for App {
                         return Err("Not allowed to create a backup".into());
                     }
                     let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
-                    let dest = default_backup_path()?;
+                    // Beside this shop's books, where Restore looks first and
+                    // where the shop's own wipe can find it.
+                    let dest = store.auto_backup_dir().join(manual_backup_file_name());
                     Ok((store.db_path().to_path_buf(), dest))
                 })();
                 match job {
@@ -10269,15 +10321,60 @@ impl MatchEvent for App {
                 Err(e) => self.set_status(cx, e),
             }
         }
+        if self.ui.button(cx, ids!(cloud_wipe_pause)).clicked(actions)
+            || self.ui.button(cx, ids!(cloud_wipe_pause_on)).clicked(actions)
+        {
+            let _ = self.set_cloud_wipe_policy_ui(cx, "pause");
+        }
+        if self.ui.button(cx, ids!(cloud_wipe_auto)).clicked(actions)
+            || self.ui.button(cx, ids!(cloud_wipe_auto_on)).clicked(actions)
+        {
+            let _ = self.set_cloud_wipe_policy_ui(cx, "auto_restore");
+        }
+        if self.ui.button(cx, ids!(cloud_wipe_delete)).clicked(actions)
+            || self.ui.button(cx, ids!(cloud_wipe_delete_on)).clicked(actions)
+        {
+            let _ = self.set_cloud_wipe_policy_ui(cx, "delete_cloud");
+        }
         if self.ui.button(cx, ids!(history_clear_now)).clicked(actions) {
+            let confirm = self.ui.text_input(cx, ids!(cloud_wipe_confirm)).text();
             let result = (|| -> Result<String, String> {
                 let mut st = app_state().lock().unwrap();
-                st.books_op(BooksOp::ClearTradingHistory)
+                st.books_op(BooksOp::ClearTradingHistory {
+                    cloud_confirm: confirm,
+                })
+            })();
+            match result {
+                Ok(msg) if msg.contains("DESTROY_CLOUD_PENDING") => {
+                    self.finish_cloud_diary_destroy_after_wipe(cx, msg);
+                }
+                Ok(msg) => {
+                    self.ui.text_input(cx, ids!(cloud_wipe_confirm)).set_text(cx, "");
+                    let kick = msg.contains("auto-restore") || msg.contains("restore on next");
+                    self.set_status(cx, msg);
+                    self.paint_cloud_wipe_policy_chrome(cx);
+                    self.schedule_deferred_reload_all(cx);
+                    if kick {
+                        maybe_kick_cloud_catchup(true);
+                    }
+                }
+                Err(e) => self.set_status(cx, e),
+            }
+        }
+        if self.ui.button(cx, ids!(cloud_restore_btn)).clicked(actions) {
+            self.start_cloud_restore_from_backup(cx);
+        }
+        if self.ui.button(cx, ids!(cloud_fresh_btn)).clicked(actions) {
+            let result = (|| -> Result<String, String> {
+                let st = app_state().lock().unwrap();
+                let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+                let id = store.start_fresh_shop_after_wipe()?;
+                Ok(format!("Fresh shop started (books {id})"))
             })();
             match result {
                 Ok(msg) => {
                     self.set_status(cx, msg);
-                    self.schedule_deferred_reload_all(cx);
+                    self.paint_cloud_wipe_policy_chrome(cx);
                 }
                 Err(e) => self.set_status(cx, e),
             }

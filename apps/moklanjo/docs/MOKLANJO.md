@@ -277,14 +277,21 @@ Moklanjo pilot sheet: [`LAN_PILOT.md`](LAN_PILOT.md). Store: [`PUBLISH_PLAY_STOR
 
 ## Doctrine follow-ups (Moklanjo code not yet aligned)
 
-- **Branches (vision §5) — offline single-server 2026-11-04:** a branch is
-  its own business — offline that means one Server **install** (or OS user)
-  per outlet, not Create/Open another server on DeviceSetup. Multi-server
-  on one install is cloud-only later. In-book *Add branch* / *Switch this
-  device* stay hidden; snapshot export/import/roll-up compare branches.
-  Owner wipe of local data: Settings → Backup (same categories as Windows
-  uninstall). Legacy `branch_id` columns and the store's branch API stay
-  for existing data.
+- **Branches (vision §5) — several servers on one install, 2026-12-05
+  (overrides the 2026-11-04 single-server rule) — in the working tree:** a
+  branch is its own business with its own books. One install may hold
+  several courier desks, one open at a time — Server Mode: none → create
+  the first, one → open it, several → the list (Open / Remove /
+  **Create new server**); a device or OS user per outlet still works.
+  In-book *Add branch* / *Switch this device* stay hidden; snapshot
+  export/import/roll-up compare branches. Remove needs that desk's Owner
+  PIN; the Owner wipe of local data (Settings → Backup, same categories as
+  Windows uninstall) acts on the open desk only
+  (`uninstall_wipe::run_for_books`); backups sit beside each desk's books.
+  Printers on Moklanjo still share one install-level `printers.json` until
+  a later per-desk move. Legacy `branch_id` columns and the store's branch
+  API stay for existing data
+  ([`DEV.md`](../../../docs/DEV.md) § Branches).
 - **Known failing test — resolved 2026-10-24:**
   `store::tests::bank_posting_aging_period_and_rich_receipt` asserted a
   `Party: …` line that `format_receipt_text` never prints. The receipt

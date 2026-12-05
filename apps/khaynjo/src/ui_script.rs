@@ -6086,7 +6086,10 @@ script_mod! {
                                 // so the logo and half the words were cut off (seen on the
                                 // first Android capture, 2026-11-21). The cap keeps it a
                                 // banner on a wide window instead of half the screen.
-                                View{
+                                // Hidden with the band, shop card and language card
+                                // while the server list is open, so the list is on
+                                // screen without a scroll (`paint_server_pick_layer`).
+                                setup_hero_wrap := View{
                                     width: Fill height: Fit
                                     align: Align{x: 0.5}
                                     setup_hero_banner := Image{
@@ -6096,7 +6099,7 @@ script_mod! {
                                     }
                                 }
 
-                                RoundedView{
+                                setup_band := RoundedView{
                                     width: Fill height: Fit
                                     padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
                                     flow: Right
@@ -6127,7 +6130,7 @@ script_mod! {
                                     draw_bg.color: #xF9F4F0
                                     draw_bg.border_radius: 16.
 
-                                    RoundedView{
+                                    setup_brand_card := RoundedView{
                                         width: Fill height: Fit
                                         padding: Inset{left: 14. right: 14. top: 14. bottom: 14.}
                                         flow: Down spacing: 8
@@ -6172,7 +6175,7 @@ script_mod! {
                                         }
                                     }
 
-                                    RoundedView{
+                                    setup_lang_card := RoundedView{
                                         width: Fill height: Fit
                                         padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
                                         flow: Down spacing: 8
@@ -6245,6 +6248,10 @@ script_mod! {
                                                 // First-run only (no Server yet): reuse Settings restore checks.
                                                 device_role_restore := StackSecondaryBtn{text: "Restore backup"}
                                             }
+                                            // Once a Server exists: another shop on this install
+                                            // (its own books). Quiet — opening the shop stays the
+                                            // main action; this opens the server list.
+                                            device_role_new_server := QuietFitBtn{text: "Create new server" visible: false}
                                             // Busy: replace Server/Client with status + Cancel
                                             // (DEV.md 7b — never set_text on wrapping Stack* faces).
                                             device_role_busy_label := WrapLabel{
@@ -6254,8 +6261,11 @@ script_mod! {
                                                 font_size: 15.
                                             }
                                             device_role_cancel := QuietFitBtn{text: "Cancel" visible: false}
-                                            // Offline LAN: multi-server pick unused (cloud-only later).
-                                            // Ids kept so live reload / old bindings do not break.
+                                            // Servers on this install: open one, create another,
+                                            // or remove one with that shop's Owner PIN. Shown by
+                                            // Server when several exist, and by Create new server.
+                                            // The list comes first: opening a shop is the everyday
+                                            // action, creating one is rare.
                                             server_pick_section := View{
                                                 width: Fill height: Fit
                                                 flow: Down spacing: 12
@@ -6271,17 +6281,17 @@ script_mod! {
                                                         font_size: 14.
                                                     }
                                                     server_pick_help := InfoHelp{
-                                                        tip: "Offline: one shop server per install. Multi-server is cloud-only later."
+                                                        tip: "Open an existing server, or create one for another business."
                                                     }
                                                 }
-                                                server_name_input := FieldInput{empty_text: "New server name (optional)"}
-                                                server_create_new := NavBtn{text: "Create new server"}
+                                                setup_server_list := mod.widgets.ServerList{}
                                                 // Remove needs that shop's Owner PIN (vision §17) — not on Open.
                                                 server_remove_pin := FieldInput{
                                                     empty_text: "Owner PIN to remove a server"
                                                     is_password: true
                                                 }
-                                                setup_server_list := mod.widgets.ServerList{}
+                                                server_name_input := FieldInput{empty_text: "New server name (optional)"}
+                                                server_create_new := NavBtn{text: "Create new server"}
                                                 server_pick_cancel := BackBtn{text: "Back"}
                                             }
                                             // One-shot after Server open — before Owner PIN.
@@ -9798,7 +9808,7 @@ script_mod! {
                                         font_size: 15.
                                     }
                                     h_duress_help := InfoHelp{
-                                        tip: "Offline Server/Client LAN only — not cloud. Off by default: Owner turns it on once by saving this PIN (Team, including on a Client till). At unlock, if this PIN is typed instead of a real staff PIN, books are wiped on the Server (same as Clear history now) and the till opens as Owner looking normal — menu, prices, parties, tables, staff and settings stay. Never the same as anyone's PIN."
+                                        tip: "Silent wipe when coerced. Off by default. At unlock, if this PIN is typed instead of a real staff PIN, trading books are wiped and the till opens as Owner looking normal — no prompt. Cloud is not deleted; pull is paused so history cannot refill. Never the same as anyone's PIN. Separate from Backup cloud wipe policy."
                                     }
                                 }
                                 duress_status := WrapLabel{
@@ -9817,6 +9827,39 @@ script_mod! {
                                 }
                                 save_duress_pin := StackPrimaryBtn{text: "Save emergency PIN"}
                                 clear_duress_pin := RowSecondaryBtn{text: "Turn off emergency PIN"}
+                                View{
+                                    width: Fill height: Fit
+                                    flow: Right spacing: 0
+                                    align: Align{y: 0.5}
+                                    h_duress_cloud_heading := WrapLabel{
+                                        width: Fit
+                                        body: "Emergency server login (Owner only)"
+                                        font_color: #x260B08
+                                        font_size: 15.
+                                    }
+                                    h_duress_cloud_help := InfoHelp{
+                                        tip: "Same silent wipe as the emergency PIN, for cloud / server username+password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins."
+                                    }
+                                }
+                                duress_cloud_status := WrapLabel{
+                                    width: Fit
+                                    body: " "
+                                    font_color: #x69090C
+                                    font_size: 12.
+                                }
+                                duress_cloud_user := FieldInput{
+                                    empty_text: "Emergency username or email"
+                                }
+                                duress_cloud_password := FieldInput{
+                                    empty_text: "Emergency password (6+)"
+                                    is_password: true
+                                }
+                                duress_cloud_confirm := FieldInput{
+                                    empty_text: "Type password again"
+                                    is_password: true
+                                }
+                                save_duress_cloud := StackPrimaryBtn{text: "Save emergency server login"}
+                                clear_duress_cloud := RowSecondaryBtn{text: "Turn off emergency server login"}
                                 }
                                 }
                             }
@@ -12671,7 +12714,43 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                 }
                                 history_hours_input := FieldInput{empty_text: "Hours (1–168, default 4)"}
                                 history_hours_save := StackPrimaryBtn{text: "Save hours"}
+                                View{
+                                    width: Fill height: Fit
+                                    flow: Right spacing: 0
+                                    align: Align{y: 0.5}
+                                    h_cloud_wipe_policy := WrapLabel{
+                                        width: Fit
+                                        body: "Cloud after Backup wipe"
+                                        font_color: #x260B08
+                                        font_size: 17.
+                                    }
+                                    cloud_wipe_policy_help := InfoHelp{
+                                        tip: "Only for intentional Clear history / Business records — not the emergency PIN or emergency server login. 1 Keep cloud and ask before restore. 2 Keep cloud and auto-restore on next sync. 3 Also delete this shop's cloud diary (type DELETE CLOUD when wiping)."
+                                    }
+                                }
+                                View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 6
+                                    View{width: Fill height: Fit flow: Overlay
+                                        cloud_wipe_pause := SegBtn{text: "Keep cloud · ask"}
+                                        cloud_wipe_pause_on := SegBtnOn{text: "Keep cloud · ask" visible: false}
+                                    }
+                                    View{width: Fill height: Fit flow: Overlay
+                                        cloud_wipe_auto := SegBtn{text: "Keep cloud · restore"}
+                                        cloud_wipe_auto_on := SegBtnOn{text: "Keep cloud · restore" visible: false}
+                                    }
+                                    View{width: Fill height: Fit flow: Overlay
+                                        cloud_wipe_delete := SegBtn{text: "Delete cloud too"}
+                                        cloud_wipe_delete_on := SegBtnOn{text: "Delete cloud too" visible: false}
+                                    }
+                                }
+                                cloud_wipe_confirm := FieldInput{
+                                    empty_text: "Type DELETE CLOUD if deleting cloud"
+                                    is_password: false
+                                }
                                 history_clear_now := DangerBtn{text: "Clear history now"}
+                                cloud_restore_btn := StackPrimaryBtn{text: "Restore from cloud"}
+                                cloud_fresh_btn := StackSecondaryBtn{text: "Start fresh shop"}
                                 View{
                                     width: Fill height: Fit
                                     flow: Right spacing: 0
@@ -12683,7 +12762,7 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                         font_size: 17.
                                     }
                                     wipe_data_help := InfoHelp{
-                                        tip: "Owner only — same choices as Windows uninstall. Business records keeps menu/setup (like emergency unlock PIN). Shop setup removes the books. Confirm with Owner PIN. Team emergency PIN is separate."
+                                        tip: "Owner only — same choices as Windows uninstall. Business records keeps menu/setup. Shop setup removes the books. Confirm with Owner PIN. Emergency PIN / emergency server login are separate and never use this cloud policy."
                                     }
                                 }
                                 View{

@@ -132,7 +132,11 @@ would make one app's change impact another.
   (`Store::saved_org_name`). A local server made without a name is labelled
   "Server af76697b" in the server list only — that label is never taken as
   the restaurant's name, and books that took it earlier read as unnamed
-  (`is_generated_server_label`).
+  (`is_generated_server_label`). The server list on DeviceSetup (several
+  restaurants on one install, 2026-12-05) otherwise names each restaurant
+  as its owner does: the listed name is refreshed from the books each time
+  that restaurant is opened (`local_servers::open_server`,
+  `Store::listing_name`).
 - Image upload follows Moklanjo's idea, copied with the crate:
   menu-item/party photos are user-picked (or shelf) files re-encoded
   to WebP (`src/media.rs`), item/category photos capped at 768 px
@@ -243,7 +247,7 @@ internet (vision §20).
 | Search by name / short code | **Done** — aliases double as short codes | Order desk search |
 | Bill & KOT format: header, GSTIN, FSSAI, footer | **Done** | Settings → Bill & KOT format |
 | Day end: cancellations, NC, tips | **Done** on the day close text | `day_close_summary` |
-| Branches | **Done (doctrine)** — offline: one Server install (or OS user) per restaurant; in-book branch switching hidden; multi-server on one install is cloud-only later. Owner wipe: Settings → Backup (records / shop setup / screen prefs) | vision §5 |
+| Branches | **Several restaurants on one install — owner decision 2026-12-05** (replaces the 2026-11-04 one-Server-per-install rule); in the working tree, not yet committed or released. Every restaurant is its own local Server with its own books — menu, prices, tables, staff, Owner PIN, printers, backups; nothing is shared and in-book branch switching stays hidden. Server Mode: none → create the first; one → open it; several → the server list (**Open** / **Remove** / **Create new server**). One restaurant is open at a time and only it answers on the LAN. A device (or OS user) per restaurant still works, and two restaurants trading at the same hour need two. Remove needs that restaurant's Owner PIN. Owner wipe: Settings → Backup (records / shop setup / screen prefs) acts on the open restaurant only; **Back up now** and the automatic backups sit beside its books | vision §5; `local_servers.rs`, `uninstall_wipe::run_for_books`; [`DEV.md`](../../../docs/DEV.md) § Branches |
 | Sizes (Half/Full) | **Done — each size is an item of its own** (decided 2026-10-23): own UUID, price, photo, station, tax, stock, sold-out, area prices and short code, because each is sold, cooked, cancelled and reported on its own. Quick entry "Half=120, Full=200" on the item form creates "Paneer Tikka (Half)" / "(Full)" with the form's shared settings (not its area prices or short codes, which belong to one size); an optional **dish group** label ("Paneer Tikka") finds and totals them together — a label, never identity. Combos / BOGO / fixed combo **Done 2026-10-27** (components expand on Send KOT; combo price only) | Menu form; `Store::add_variant_items`, `Product::group_name`; day report "By dish group"; Settings → Schemes; `seat_fixed_combo` |
 | Area-wise prices (AC dearer) | **Done** — "AC=220, Parcel=210" on the item; a table in that area bills that price, others the item price; the grid shows the open table's price | Menu form; `Product::price_in_area` |
 | Menu timings / happy hour | **Done 2026-10-27** — windows on the item (`Mon-Fri 07:00-11:00`, `HappyHour 17:00-19:00=150`); desk uses `price_now` / hides outside visibility windows | Menu form; `Product::schedule_json` |

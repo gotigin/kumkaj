@@ -45,7 +45,7 @@ struct AppState {
     must_confirm_device_role: bool,
     /// DeviceSetup / Settings: follow OS language vs a fixed catalogue pick.
     language_follow_platform: bool,
-    /// Legacy flag; offline LAN never shows multi-server pick (kept false).
+    /// DeviceSetup is showing the list of pharmacies on this install.
     picking_server: bool,
     awaiting_app_template: bool,
     app_template_selected_id: Option<String>,
@@ -53,7 +53,7 @@ struct AppState {
     folder_pick_for_app_template: bool,
     app_template_wipe_pending: Option<AppTemplateImportPending>,
     app_template_settings_import: bool,
-    /// Registry rows (offline: at most one active shop server).
+    /// Pharmacies registered on this install (one books file each).
     local_servers: Vec<LocalServerInfo>,
     /// Settings → Backup wipe checkboxes (Owner; same categories as Windows uninstall).
     wipe_sel_trading: bool,

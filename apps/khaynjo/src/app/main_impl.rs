@@ -101,14 +101,37 @@ impl App {
                         }
                     }
                     Ok(RoleOpenReady::ServerNew(store)) => {
-                        self.finish_server_new_opened(cx, store)
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_new_opened(cx, store);
+                        }
                     }
                     Ok(RoleOpenReady::ServerExisting {
                         store,
                         switching_in,
-                    }) => self.finish_server_existing_opened(cx, store, switching_in),
+                    }) => {
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_existing_opened(cx, store, switching_in);
+                        }
+                    }
                     Ok(RoleOpenReady::ServerRestored(store)) => {
-                        self.finish_server_restored_opened(cx, store)
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_restored_opened(cx, store);
+                        }
                     }
                     Err(e) if e == "Cancelled" => {
                         self.set_status(cx, app_t("cancelled"));
@@ -819,6 +842,7 @@ impl App {
             }
             self.take_lan_answers(cx);
             self.take_cloud_answers(cx);
+            maybe_kick_cloud_catchup(false);
             // A printer that did not print says so where people look; newly
             // found printers show in Settings.
             let mut problems = print_share::take_problems();
@@ -913,14 +937,37 @@ impl App {
                         }
                     }
                     Ok(RoleOpenReady::ServerNew(store)) => {
-                        self.finish_server_new_opened(cx, store)
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_new_opened(cx, store);
+                        }
                     }
                     Ok(RoleOpenReady::ServerExisting {
                         store,
                         switching_in,
-                    }) => self.finish_server_existing_opened(cx, store, switching_in),
+                    }) => {
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_existing_opened(cx, store, switching_in);
+                        }
+                    }
                     Ok(RoleOpenReady::ServerRestored(store)) => {
-                        self.finish_server_restored_opened(cx, store)
+                        if role_cancelled() {
+                            drop_store_off_ui(Some(store));
+                            end_role_open_busy();
+                            self.set_status(cx, app_t("cancelled"));
+                            self.paint_role_open_busy_chrome(cx);
+                        } else {
+                            self.finish_server_restored_opened(cx, store);
+                        }
                     }
                     Err(e) if e == "Cancelled" => {
                         self.set_status(cx, app_t("cancelled"));

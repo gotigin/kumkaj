@@ -369,6 +369,93 @@ impl AppState {
         self.draft_features = StaffFeatures::for_role(StaffRole::Cashier);
     }
 
+    /// Another shop's books were just opened on this install. Drop everything
+    /// that belonged to the previous shop and lived only in memory: who was
+    /// signed in, the booking being punched, the party / bill / parcel that
+    /// was picked, the open Settings section, texts worked out from its
+    /// figures. The lists themselves come from the new books (`reload_all`).
+    ///
+    /// Ids are per books file, so a cart line or a picked sale carried over
+    /// would point at nothing — or at another rate — in the shop now open.
+    /// The wrong-PIN wait is kept: switching shops is not a way around it.
+    fn reset_for_other_books(&mut self) {
+        self.session = None;
+        self.lock_staff_id = None;
+        self.lock_as_owner = true;
+        self.pin_buffer.clear();
+        self.pin_visible = false;
+        self.clear_team_edit_selection();
+        self.cart = Cart::default();
+        self.amend_cart = Cart::default();
+        self.amend_pay = PayMethod::Cash;
+        self.sale_revisions.clear();
+        self.selected_customer_id = None;
+        self.money_lane = MoneyLane::Declared;
+        self.buy_on_account = false;
+        self.day_close_text.clear();
+        self.ops_panel_text.clear();
+        self.branches_text.clear();
+        self.last_receipt = "No sale yet".into();
+        self.undo_sale_id = None;
+        self.undo_snack_text.clear();
+        self.snack_text.clear();
+        self.selected_sale_id = None;
+        self.selected_expense_id = None;
+        self.attach_pick = None;
+        self.pending_ops_pod = None;
+        self.settings_panel = None;
+        self.settings_panel_after_go = None;
+        self.nav_tab_after_unlock = None;
+        self.last_nav_saved = None;
+        self.suggest_open = None;
+        self.suggest_rows.clear();
+        self.found_servers.clear();
+        self.booking_origin_name.clear();
+        self.booking_origin_phone.clear();
+        self.booking_origin_address.clear();
+        self.booking_destination.clear();
+        self.booking_consignee.clear();
+        self.booking_consignee_phone.clear();
+        self.booking_consignee_address.clear();
+        self.booking_actual_kg.clear();
+        self.booking_length_cm.clear();
+        self.booking_breadth_cm.clear();
+        self.booking_height_cm.clear();
+        self.booking_cod.clear();
+        self.booking_carrier_cost.clear();
+        self.booking_declared.clear();
+        self.booking_contents.clear();
+        self.booking_eway.clear();
+        self.booking_insurance = false;
+        self.booking_notify_phone.clear();
+        self.booking_fuel.clear();
+        self.booking_docket.clear();
+        self.booking_zone.clear();
+        self.booking_pieces.clear();
+        self.booking_carrier_pick.clear();
+        self.active_draft_id = None;
+        self.today_board_rows.clear();
+        self.today_board_filter = TodayBoardFilter::All;
+        self.booking_bulk_preview_line.clear();
+        self.last_carrier_bill_report.clear();
+        self.last_carrier_compare.clear();
+        self.last_awb.clear();
+        self.editing_product_id = None;
+        self.pay_in_flight = false;
+        self.ops_rows.clear();
+        self.ops_picked.clear();
+        self.ops_history.clear();
+        self.ops_reason = None;
+        self.ops_counts = [0; 5];
+        self.receipt_preview_printer = None;
+        self.label_preview_printer = None;
+        self.printer_paper_open = None;
+        self.draft_image_key = None;
+        self.draft_party_image_key = None;
+        self.party_form_country.clear();
+        self.pending_entity_template_apply = None;
+    }
+
     /// Overlay live `staff` features/rights onto `session` (same person id).
     /// Missing or inactive → clear session and lock (do not keep stale rights).
     fn refresh_session_from_staff_roster(&mut self) {

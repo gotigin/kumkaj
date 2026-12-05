@@ -1210,25 +1210,35 @@ fn dismiss_soft_keyboard(&mut self, cx: &mut Cx) {
         }
     }
 
-    /// Server Mode (offline LAN): create the one local server if missing, else open it.
-    /// No create/open/remove list — multi-server on one install is cloud-only.
+    /// Server Mode. No server yet: create the first. One server: open it (the
+    /// everyday path of a single shop stays one tap). Several: list them so
+    /// the owner says which shop — each is its own books file, and only the
+    /// one that is opened answers on the LAN.
     fn begin_server_mode(&mut self, cx: &mut Cx) {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return;
         }
         self.resolve_data_base(cx);
+        enum Next {
+            CreateFirst,
+            Open(String),
+            Pick,
+        }
         let result = (|| -> Result<(), String> {
-            let base = {
+            let next = {
                 let mut st = app_state().lock().unwrap();
-                st.picking_server = false;
                 st.refresh_local_servers()?;
-                st.data_base
-                    .clone()
-                    .ok_or_else(|| "No data directory".to_string())?
+                st.picking_server = false;
+                match st.local_servers.as_slice() {
+                    [] => Next::CreateFirst,
+                    [only] => Next::Open(only.id.clone()),
+                    _ => Next::Pick,
+                }
             };
-            match local_servers::offline_server_id(&base)? {
-                None => self.activate_new_server(cx, "")?,
-                Some(id) => self.activate_existing_server(cx, &id)?,
+            match next {
+                Next::CreateFirst => self.activate_new_server(cx, "")?,
+                Next::Open(id) => self.activate_existing_server(cx, &id)?,
+                Next::Pick => self.open_server_list(cx),
             }
             Ok(())
         })();
@@ -1238,10 +1248,47 @@ fn dismiss_soft_keyboard(&mut self, cx: &mut Cx) {
         self.sync_chrome(cx);
     }
 
+    /// Show the servers on this install: open one, create another, or remove
+    /// one. Reached from Server when several exist, and from Create new server.
+    fn open_server_list(&mut self, cx: &mut Cx) {
+        if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
+        self.resolve_data_base(cx);
+        {
+            let mut st = app_state().lock().unwrap();
+            let _ = st.refresh_local_servers();
+            st.picking_server = true;
+            // The list carries its own "Choose a server" title + ℹ; a status
+            // line would only repeat it.
+            st.status.clear();
+        }
+        self.ui
+            .view(cx, ids!(device_setup_screen))
+            .set_scroll_pos(cx, dvec2(0.0, 0.0));
+        self.sync_chrome(cx);
+    }
+
+    /// The server list's fields (new name, remove PIN) must not keep key focus
+    /// once the list is acted on: a focused field makes `sync_chrome` take its
+    /// typing-only path, and the shop that opens next would be painted with
+    /// the previous shop's name and id.
+    fn blur_server_pick_fields(&mut self, cx: &mut Cx) {
+        for id in [ids!(server_name_input), ids!(server_remove_pin)] {
+            let field = self.ui.text_input(cx, id);
+            let area = field.area();
+            if !area.is_empty() && cx.has_key_focus(area) {
+                self.dismiss_soft_keyboard(cx);
+                return;
+            }
+        }
+    }
+
     fn activate_new_server(&mut self, cx: &mut Cx, name: &str) -> Result<(), String> {
         if role_open_busy().load(std::sync::atomic::Ordering::SeqCst) {
             return Ok(());
         }
+        self.blur_server_pick_fields(cx);
         self.resolve_data_base(cx);
         let base = {
             let st = app_state().lock().unwrap();
@@ -1254,14 +1301,34 @@ fn dismiss_soft_keyboard(&mut self, cx: &mut Cx) {
         Ok(())
     }
 
+    /// Whether `opened` is a different books file from the one loaded so far
+    /// (another shop on this install, or the first books of this run).
+    fn is_other_books(loaded: Option<&Store>, opened: &Store) -> bool {
+        loaded.map_or(true, |old| old.db_path() != opened.db_path())
+    }
+
+    /// The `sync_chrome` inside a finished open still runs with the open
+    /// marked busy, so it only switches screens. After another shop's books
+    /// were opened, paint once more so the name and id are this shop's.
+    fn repaint_after_books_switch(&mut self, cx: &mut Cx, other_books: bool) {
+        if other_books {
+            self.sync_chrome(cx);
+        }
+    }
+
     fn finish_server_new_opened(&mut self, cx: &mut Cx, store: Store) {
         self.paint_role_open_busy_chrome(cx);
-        let old = {
+        let (old, other_books, open_path) = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            let other_books = Self::is_other_books(old.as_ref(), &store);
+            let open_path = store.db_path().to_path_buf();
             st.store = Some(store);
             st.picking_server = false;
             let _ = st.refresh_local_servers();
+            if other_books {
+                st.reset_for_other_books();
+            }
             let chosen = (st.language_follow_platform, st.locale.language.clone());
             let _ = st.reload_all();
             st.session = None;
@@ -1276,12 +1343,14 @@ fn dismiss_soft_keyboard(&mut self, cx: &mut Cx) {
             } else {
                 self.finish_as_server(&mut st, true);
             }
-            old
+            (old, other_books, open_path)
         };
+        retarget_auto_backups(Some(open_path));
         drop_store_off_ui(old);
         self.sync_chrome(cx);
         end_role_open_busy();
         self.paint_role_open_busy_chrome(cx);
+        self.repaint_after_books_switch(cx, other_books);
         self.maybe_smoke_auto_unlock(cx);
     }
 

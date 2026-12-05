@@ -63,18 +63,23 @@ outside a sidebar row goes in `HEADER_CONTROLS` / `RAIL_CONTROLS`
 - Changing language **updates this screen immediately** (Server/Client labels and help text included).
 - Choice is persisted when the user continues into Server or Client Mode. Settings can change it later.
 
-#### DeviceSetup — Server Mode (offline cloudless LAN = **one** local server)
+#### DeviceSetup — Server Mode (several local servers on one install, **one** open at a time)
 
-Offline / LAN Server–Client: **one shop server per install**. Server Mode creates it if missing, otherwise opens that one books file (`servers/{id}/…sqlite3` + `servers.json`). There is **no** create-another / open-list / remove-server picker on DeviceSetup.
+Owner decision 2026-12-05 — it overrides the 2026-11-04 rule "one shop server per install; multi-server is cloud-only later". One install may hold **several** local servers: outlets of one owner or separate businesses. Each is its own books file (`servers/{id}/…sqlite3`; `servers.json` lists them and remembers the one opened last) with its own menu / catalogue, prices, tables, staff, rights, Owner PIN, printers, invoice series, day close and backups. Nothing is shared, merged or inherited between them (vision §5). It works fully offline — not a cloud feature — and **one** server is open at a time. Same contract in all four apps (restaurant / courier desk / shop / pharmacy), duplicated per app in the working tree (not yet a released build).
 
 | Situation | Behaviour |
 |---|---|
-| **No local server yet** | Server Mode **creates** the server and continues to Lock / Owner PIN. |
-| **Server already exists** | Server Mode **opens** it (no list). |
-| **Wipe local data** | **Owner** in Settings → Backup: same categories as Windows uninstall (**business records** / **shop setup** / **screen preferences**) + Owner PIN. Shop setup wipe returns to DeviceSetup. |
-| **Emergency unlock PIN (duress)** | **Offline Server/Client LAN only** (not cloud). **Off by default** — Owner enables once by saving a PIN on Team (Server or Client till; written on the Server). Unlock (local or Client→Server login) always checks it first; match wipes **books entries only** and opens as Owner looking normal — **catalogue/staff/settings/schema stay**. Separate from Backup → Business records. Vision §17; [`BUSINESS_BOOKS.md`](BUSINESS_BOOKS.md). |
+| **No local server yet** | Server Mode **creates** the first server and continues to Lock / Owner PIN. First-run **Restore backup** is offered only while no server exists. |
+| **Exactly one server** | Server Mode **opens** it straight away (no list) — the everyday path of a single shop stays one tap. |
+| **Several servers** | Server Mode shows the **server list**: **Open** or **Remove** on each row, plus a name field and **Create new server**. |
+| **Another shop on this install** | Once a server exists, DeviceSetup also shows a quiet **Create new server** button that opens the same list. The new shop may start from a copy (export template → import); after that the copies diverge. |
+| **Which shop is live** | Only the open shop answers on the LAN: Clients find and pair with that shop. Opening another shop closes the previous books first. To switch: back to DeviceSetup → Server → pick the other shop. |
+| **Remove a server** | Needs **that shop's** Owner PIN (vision §17). A shop whose first-run Owner PIN was never set can be removed without a PIN. |
+| **Wipe local data** | **Owner** in Settings → Backup: same categories as Windows uninstall (**business records** / **shop setup** / **screen preferences**) + Owner PIN — for the **open shop only**. A PIN proves ownership of one shop, so the other shops keep their books, backups, attachments, printers and preferences. Shop setup wipe removes that shop from the list with its `servers/{id}/` folder and returns to DeviceSetup, where the other shops are still listed. Files of the install that carry no shop id (the install-level `backups/` folder, app language, window size, last Server/Client hint, diagnostics) go only when that shop is the only one. Windows uninstall stays install-wide: the app itself is going away. |
+| **Backup / Restore** | Per shop. **Back up now** and the automatic backups are written beside that shop's books (`servers/{id}/backups/`); Restore replaces the books that are open. |
+| **Emergency unlock PIN (duress)** | **Offline Server/Client LAN only** (not cloud). **Off by default** — Owner enables once by saving a PIN on Team (Server or Client till; written on the Server). Unlock (local or Client→Server login) always checks it first; match wipes **books entries only** — of the shop being unlocked, never another shop on the install — and opens as Owner looking normal — **catalogue/staff/settings/schema stay**. Separate from Backup → Business records. Vision §17; [`BUSINESS_BOOKS.md`](BUSINESS_BOOKS.md). |
 
-**Another outlet offline** = another device (or OS user profile) with its own install — not a second server inside this app. **Multi-server on one install** is reserved for a **future cloud** plan, not offline LAN.
+**Two outlets trading at the same hour** still need two devices (or OS user profiles), each a running Server: one install serves one shop at a time. A device per outlet remains a valid way to run branches. **Cloud** is never needed to hold several shops on one install. Planned, not built: one cloud account may own many shops, with entitlement, sync and messaging attached to each shop's `books_id` rather than one subscription per account.
 
 **Client Mode** uses a separate client cache DB (`client/…sqlite3`) and pairs over LAN to a Server.
 
@@ -539,7 +544,7 @@ every state.
 
 - Empty rates: CTA to More → Rates & services (no sample rates pre-loaded).
 - Extra tills: pairing code on Lock / Settings when allowed.
-- Multi-branch offline: one Server install (or OS user) per outlet (vision §5); the header shows that shop's own name. Multi-server on one DeviceSetup is cloud-only later.
+- Multi-branch offline: every outlet is its own local server with its own books (vision §5) — several on one install, picked on DeviceSetup and open one at a time, or one device / OS user per outlet. The header shows the open shop's own name, so it is always plain which books are open.
 - Day book empty/first-day copy teaches money in, money out, parties — not “open Booking to begin.”
 - Day books follow **user / business time** (`user_at`); device write / cloud accept times are separate ([`BUSINESS_BOOKS.md`](BUSINESS_BOOKS.md) § Triple timestamps).
 - Walk-in desk, AWB/barcode, tracking: product roadmap in [`MOKLANJO.md`](../apps/moklanjo/docs/MOKLANJO.md).

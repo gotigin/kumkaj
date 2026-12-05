@@ -580,7 +580,7 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
 
     fn restore_backup_from(&mut self, cx: &mut Cx, backup: PathBuf) {
         // VACUUM + full SQLite copy must never run on the UI thread.
-        let job = (|| -> Result<(PathBuf, PathBuf, PathBuf), String> {
+        let job = (|| -> Result<(PathBuf, PathBuf, PathBuf, PathBuf), String> {
             store::check_backup_file(&backup)?;
             let mut st = app_state().lock().unwrap();
             st.require_server_host("Restore a backup")?;
@@ -588,6 +588,10 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
             if !st.session.as_ref().is_some_and(|a| a.is_owner()) {
                 return Err(st.t("restore_owner_only"));
             }
+            let base = st
+                .data_base
+                .clone()
+                .ok_or_else(|| "No data directory".to_string())?;
             let store = st.store.as_ref().ok_or("No store")?;
             let db = store.db_path().to_path_buf();
             let before = store.auto_backup_dir().join(format!(
@@ -596,12 +600,12 @@ fn add_menu_item(&mut self, cx: &mut Cx) {
             ));
             // Release the UI connection so the worker can VACUUM / restore.
             st.store = None;
-            Ok((db, backup, before))
+            Ok((base, db, backup, before))
         })();
         match job {
-            Ok((db, backup, before)) => {
+            Ok((base, db, backup, before)) => {
                 self.set_status(cx, "Restoring backup…");
-                restore_job(db, backup, before);
+                restore_job(base, db, backup, before);
                 self.sync_chrome(cx);
             }
             Err(e) => {

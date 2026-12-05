@@ -34,6 +34,10 @@ pub struct PlanResponse {
     pub price_inr_paise: Option<i64>,
     pub includes_live_cloud: bool,
     #[serde(default)]
+    pub includes_support: bool,
+    #[serde(default)]
+    pub configure: bool,
+    #[serde(default)]
     pub checkout_ready: bool,
 }
 
@@ -45,9 +49,13 @@ pub struct SubscriptionResponse {
     pub ends_at: Option<String>,
     pub title: String,
     pub quota_gb: Option<i32>,
+    #[serde(default)]
+    pub speed_mbps: Option<f64>,
     pub bandwidth_band: String,
     pub price_inr_paise: Option<i64>,
     pub includes_live_cloud: bool,
+    #[serde(default)]
+    pub support_included: bool,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -121,6 +129,17 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
         .map_err(|e| format!("Cloud response: {e}"))
 }
 
+fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, String> {
+    let url = format!("{}{path}", api_base());
+    let resp = ureq::delete(&url)
+        .set("Authorization", &format!("Bearer {id_token}"))
+        .set("Accept", "application/json")
+        .call()
+        .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
+    resp.into_json::<T>()
+        .map_err(|e| format!("Cloud response: {e}"))
+}
+
 fn map_ureq_err(e: ureq::Error, env_hint: &str) -> String {
     match e {
         ureq::Error::Status(code, r) => {
@@ -156,6 +175,10 @@ pub fn fetch_billing_config(id_token: &str) -> Result<BillingConfigResponse, Str
 struct CheckoutBody<'a> {
     plan_id: &'a str,
     provider: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    quota_gb: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    speed_mbps: Option<f64>,
 }
 
 #[derive(Serialize)]
@@ -163,16 +186,32 @@ struct SandboxCompleteBody<'a> {
     checkout_id: &'a str,
 }
 
-/// Start checkout for a self-serve plan (`steady` / `swift` / `priority`).
+/// Start checkout for a self-serve offer (`live_cloud` / `support_only`).
 pub fn start_checkout(
     id_token: &str,
     plan_id: &str,
     provider: &str,
 ) -> Result<CheckoutResponse, String> {
+    start_checkout_configure(id_token, plan_id, provider, None, None)
+}
+
+/// Configure live cloud (GB + Mbps) or support-only at the cloud API.
+pub fn start_checkout_configure(
+    id_token: &str,
+    plan_id: &str,
+    provider: &str,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+) -> Result<CheckoutResponse, String> {
     bearer_post_json(
         "/v1/billing/checkout",
         id_token,
-        &CheckoutBody { plan_id, provider },
+        &CheckoutBody {
+            plan_id,
+            provider,
+            quota_gb,
+            speed_mbps,
+        },
     )
 }
 
@@ -194,7 +233,17 @@ pub fn purchase_plan(
     plan_id: &str,
     provider: &str,
 ) -> Result<SubscriptionResponse, String> {
-    let co = start_checkout(id_token, plan_id, provider)?;
+    purchase_plan_configure(id_token, plan_id, provider, None, None)
+}
+
+pub fn purchase_plan_configure(
+    id_token: &str,
+    plan_id: &str,
+    provider: &str,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+) -> Result<SubscriptionResponse, String> {
+    let co = start_checkout_configure(id_token, plan_id, provider, quota_gb, speed_mbps)?;
     if provider == "mock" {
         let _ = sandbox_complete(id_token, &co.checkout_id)?;
         return fetch_subscription(id_token);
@@ -243,6 +292,179 @@ pub fn ensure_with_session(
     })
 }
 
+// ---------------------------------------------------------------- cloud sync API
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct EnsureBookResponse {
+    pub books_id: String,
+    #[serde(default)]
+    pub created: bool,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct CloudFingerprint {
+    pub books_id: String,
+    pub event_count: i64,
+    pub head_seq: i64,
+    pub head_event_id: Option<String>,
+    pub has_data: bool,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct LeaseResponse {
+    pub ok: bool,
+    pub holder_device_id: String,
+    pub expires_at: String,
+    #[serde(default)]
+    pub stolen: bool,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct PushEventBody {
+    pub event_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch_id: Option<String>,
+    pub event_type: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub schema_ver: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hlc: Option<String>,
+    pub payload: serde_json::Value,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct PushResult {
+    pub accepted: usize,
+    pub duplicates: usize,
+    pub quarantined: usize,
+    pub head_seq: i64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct PullEvent {
+    pub seq: i64,
+    pub event_id: String,
+    pub device_id: String,
+    pub branch_id: String,
+    pub event_type: String,
+    pub schema_ver: i32,
+    pub hlc: String,
+    pub payload: serde_json::Value,
+    pub received_at: String,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct PullResponse {
+    pub books_id: String,
+    pub after_seq: i64,
+    pub events: Vec<PullEvent>,
+    pub head_seq: i64,
+    #[serde(default)]
+    pub has_more: bool,
+}
+
+#[derive(Serialize)]
+struct EnsureBookBody<'a> {
+    books_id: &'a str,
+    display_name: Option<&'a str>,
+}
+
+#[derive(Serialize)]
+struct RegisterDeviceBody<'a> {
+    device_id: &'a str,
+    label: Option<&'a str>,
+}
+
+#[derive(Serialize)]
+struct LeaseBody<'a> {
+    device_id: &'a str,
+    steal: bool,
+}
+
+#[derive(Serialize)]
+struct PushBody<'a> {
+    device_id: &'a str,
+    events: &'a [PushEventBody],
+}
+
+pub fn sync_ensure_book(
+    id_token: &str,
+    books_id: &str,
+    display_name: Option<&str>,
+) -> Result<EnsureBookResponse, String> {
+    bearer_post_json(
+        "/v1/sync/books",
+        id_token,
+        &EnsureBookBody {
+            books_id,
+            display_name,
+        },
+    )
+}
+
+pub fn sync_fingerprint(id_token: &str, books_id: &str) -> Result<CloudFingerprint, String> {
+    bearer_get(
+        &format!("/v1/sync/books/{books_id}/fingerprint"),
+        id_token,
+    )
+}
+
+pub fn sync_register_device(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    label: Option<&str>,
+) -> Result<serde_json::Value, String> {
+    bearer_post_json(
+        &format!("/v1/sync/books/{books_id}/devices"),
+        id_token,
+        &RegisterDeviceBody { device_id, label },
+    )
+}
+
+pub fn sync_acquire_lease(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    steal: bool,
+) -> Result<LeaseResponse, String> {
+    bearer_post_json(
+        &format!("/v1/sync/books/{books_id}/lease"),
+        id_token,
+        &LeaseBody { device_id, steal },
+    )
+}
+
+pub fn sync_push_events(
+    id_token: &str,
+    books_id: &str,
+    device_id: &str,
+    events: &[PushEventBody],
+) -> Result<PushResult, String> {
+    bearer_post_json(
+        &format!("/v1/sync/books/{books_id}/push"),
+        id_token,
+        &PushBody { device_id, events },
+    )
+}
+
+pub fn sync_pull_events(
+    id_token: &str,
+    books_id: &str,
+    after_seq: i64,
+    limit: i64,
+) -> Result<PullResponse, String> {
+    bearer_get(
+        &format!("/v1/sync/books/{books_id}/pull?after_seq={after_seq}&limit={limit}"),
+        id_token,
+    )
+}
+
+/// Intentional Backup policy 3 only — destroy this books_id diary on the hub.
+pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::Value, String> {
+    bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -267,14 +489,16 @@ mod tests {
     }
 
     #[test]
-    fn plan_deserializes_steady_checkout_ready() {
+    fn plan_deserializes_live_cloud_configure() {
         let raw = r#"{
-            "plan_id":"steady","sort_order":2,"title":"Steady",
-            "quota_gb":10,"bandwidth_band":"lower","price_inr_paise":600000,
-            "includes_live_cloud":true,"checkout_ready":true
+            "plan_id":"live_cloud","sort_order":2,"title":"Live cloud",
+            "quota_gb":10,"bandwidth_band":"configure","price_inr_paise":900000,
+            "includes_live_cloud":true,"includes_support":true,"configure":true,"checkout_ready":true
         }"#;
         let p: PlanResponse = serde_json::from_str(raw).unwrap();
         assert!(p.checkout_ready);
-        assert_eq!(format_plan_price_inr(p.price_inr_paise), "₹6000/yr ex-tax");
+        assert!(p.configure);
+        assert!(p.includes_support);
+        assert_eq!(format_plan_price_inr(p.price_inr_paise), "₹9000/yr ex-tax");
     }
 }

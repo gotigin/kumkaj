@@ -10,9 +10,12 @@
 //! - **Output** — under Receipt or AWB label: ordered printers. Tries the
 //!   first that works. Empty = don't print.
 //!
-//! No kitchen station groups. `printers.json` beside the books. Jobs go
-//! through one worker; failures via [`take_problems`]. Tests never reach a
-//! printer ([`PrintSink`]).
+//! No kitchen station groups. Jobs go through one worker; failures via
+//! [`take_problems`]. Tests never reach a printer ([`PrintSink`]).
+//!
+//! Several shops on one install currently share the install-level
+//! `printers.json` (`base.join("printers.json")`). Moving that file under
+//! `servers/{id}/` is a follow-up; do not treat the shared file as per-shop.
 
 use std::fs;
 use std::io::Write;
@@ -1013,6 +1016,8 @@ pub fn printers() -> DevicePrinters {
 }
 
 fn printers_path(base: &Path) -> PathBuf {
+    // Follow-up: per-shop `servers/{id}/printers.json`. Several shops on one
+    // install currently share this install-level file.
     base.join("printers.json")
 }
 

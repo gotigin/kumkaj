@@ -1,13 +1,14 @@
-//! Offline (cloudless) LAN: **one** local Server books file per install.
+//! Local multi-server registry: one SQLite books file per pharmacy on this install.
 //!
-//! Server Mode creates that server if none exists, otherwise opens it. Create /
-//! open / remove of *additional* local servers is not part of offline usage —
-//! multi-shop on one install belongs to a future cloud plan. Client Mode uses a
-//! separate `client/` cache and does not appear here.
+//! One install may hold several pharmacies (outlets or separate businesses). Each
+//! is its own books file under `servers/{id}/` with its own catalogue, prices,
+//! staff, Owner PIN, printers and backups; nothing is shared or merged between
+//! them (vision §5). Server Mode creates the first server, or lists them so
+//! the owner can open one or create another. Only one is open at a time, so
+//! only one answers on the LAN. Client Mode uses a separate `client/` cache
+//! and does not appear here.
 //!
-//! On-disk layout still uses `servers/{id}/` + `servers.json` (one active entry)
-//! so backups and wipe paths stay stable. Legacy installs that somehow have
-//! several registry rows keep only the active (or first) for Server Mode.
+//! `servers.json` holds the list and which server was opened last (`active_id`).
 
 use crate::domain::new_id;
 use crate::store::{self, Store};
@@ -116,15 +117,9 @@ pub fn set_active_server_id(base: &Path, id: &str) -> Result<(), String> {
     save_registry(base, &reg)
 }
 
-/// Create the offline local server (refuses if one already exists).
+/// Create a new local server (own directory + empty books), register it and
+/// make it the active one. Servers already on this install are left untouched.
 pub fn create_local_server(base: &Path, name: &str) -> Result<(LocalServerInfo, Store), String> {
-    let existing = load_registry(base)?;
-    if !existing.servers.is_empty() {
-        return Err(
-            "This install already has a shop server — offline LAN allows only one. Wipe shop setup in Settings → Backup if you mean to start over."
-                .into(),
-        );
-    }
     let id = new_id();
     let db = server_db_path(base, &id);
     if let Some(parent) = db.parent() {
@@ -158,7 +153,7 @@ pub fn create_local_server(base: &Path, name: &str) -> Result<(LocalServerInfo, 
     Ok((info, store))
 }
 
-/// First-run: create the one offline Server by restoring a verified backup.
+/// First-run: create the first Server by restoring a verified backup.
 ///
 /// Reuses [`store::check_backup_file`] (meta.app = tabiyat, refuse newer schema)
 /// and [`Store::restore_from_to_path`]. Refuses when a Server already exists —
@@ -168,7 +163,7 @@ pub fn create_local_server_from_backup(
     backup: &Path,
 ) -> Result<(LocalServerInfo, Store), String> {
     store::check_backup_file(backup)?;
-    if offline_server_id(base)?.is_some() {
+    if !load_registry(base)?.servers.is_empty() {
         return Err(
             "This install already has a shop server — use Settings → Backup → Restore backup."
                 .into(),
@@ -193,8 +188,7 @@ pub fn create_local_server_from_backup(
 }
 
 pub fn open_server(base: &Path, server_id: &str) -> Result<Store, String> {
-    let reg = load_registry(base)?;
-    if !reg.servers.iter().any(|s| s.id == server_id) {
+    if !load_registry(base)?.servers.iter().any(|s| s.id == server_id) {
         return Err("Server not found".into());
     }
     let path = server_db_path(base, server_id);
@@ -203,13 +197,38 @@ pub fn open_server(base: &Path, server_id: &str) -> Result<Store, String> {
     }
     let store = Store::open_path(&path)?;
     let _ = store.set_device_role("server");
-    set_active_server_id(base, server_id)?;
+    // The server list names a pharmacy the way its owner does: it may have been
+    // created without a name, or renamed in Settings since it was listed.
+    let listed = store.listing_name().unwrap_or_default();
+    let listed = listed.trim();
+    let mut reg = load_registry(base)?;
+    let Some(row) = reg.servers.iter_mut().find(|s| s.id == server_id) else {
+        return Err("Server not found".into());
+    };
+    if !listed.is_empty() && row.name != listed {
+        row.name = listed.to_string();
+    }
+    reg.active_id = Some(server_id.into());
+    save_registry(base, &reg)?;
     Ok(store)
+}
+
+/// The registered server whose books file is `db`, if any. Lets a wipe or a
+/// restore act on exactly the pharmacy that is open, never on a sibling.
+pub fn server_id_for_db(base: &Path, db: &Path) -> Result<Option<String>, String> {
+    Ok(load_registry(base)?
+        .servers
+        .into_iter()
+        .find(|s| server_db_path(base, &s.id) == db)
+        .map(|s| s.id))
 }
 
 /// Owner-only gate before wiping a local server (vision §17).
 /// Incomplete first-run shops (no Owner PIN yet) may be removed without a PIN.
 /// Otherwise the Owner PIN for **that** server's books is required.
+///
+/// Errors for the PIN gate are locale keys (`owner_pin_remove_server` /
+/// `only_owner_remove_server`) so the caller can translate them.
 pub fn assert_owner_may_delete(base: &Path, server_id: &str, pin: &str) -> Result<(), String> {
     let path = server_db_path(base, server_id);
     if !path.exists() {
@@ -221,11 +240,11 @@ pub fn assert_owner_may_delete(base: &Path, server_id: &str, pin: &str) -> Resul
     }
     let pin = pin.trim();
     if pin.is_empty() {
-        return Err("Owner PIN required to remove this server".into());
+        return Err("owner_pin_remove_server".into());
     }
     match store.authenticate_owner_pin(pin)? {
         Some(_) => Ok(()),
-        None => Err("Only the Owner can remove a server".into()),
+        None => Err("only_owner_remove_server".into()),
     }
 }
 
@@ -269,8 +288,9 @@ pub fn open_client_store_cancellable(
     Store::open_path_cancellable(&path, register_interrupt)
 }
 
-/// Id of the single offline server to open (active, else first registry row).
-pub fn offline_server_id(base: &Path) -> Result<Option<String>, String> {
+/// The server opened last (`active_id`), else the first one in the list.
+/// `None` when this install has no server yet.
+pub fn active_or_first_server_id(base: &Path) -> Result<Option<String>, String> {
     let reg = load_registry(base)?;
     if let Some(id) = reg.active_id.clone() {
         if reg.servers.iter().any(|s| s.id == id) {
@@ -281,9 +301,9 @@ pub fn offline_server_id(base: &Path) -> Result<Option<String>, String> {
 }
 
 /// Open the active server DB if one exists; otherwise `Err` so the shell can
-/// wait for Server Mode create (or Client Mode).
+/// wait for Server Mode create/pick (or Client Mode).
 pub fn open_active_server(base: &Path) -> Result<Store, String> {
-    let Some(id) = offline_server_id(base)? else {
+    let Some(id) = active_or_first_server_id(base)? else {
         return Err("No local server yet — choose Server Mode".into());
     };
     open_server(base, &id)
@@ -321,7 +341,7 @@ mod tests {
 
         let dest = temp_base();
         assert!(create_local_server_from_backup(&dest, &backup).is_err());
-        assert!(offline_server_id(&dest).unwrap().is_none());
+        assert!(active_or_first_server_id(&dest).unwrap().is_none());
         assert!(list_local_servers(&dest).unwrap().is_empty());
         let leftovers = fs::read_dir(servers_root(&dest)).map(|d| d.count()).unwrap_or(0);
         assert_eq!(leftovers, 0);
@@ -341,49 +361,152 @@ mod tests {
     }
 
     #[test]
-    fn offline_create_refuses_a_second_server() {
+    fn create_second_server_lists_both() {
         let base = temp_base();
         assert!(list_local_servers(&base).unwrap().is_empty());
-        let (a, _) = create_local_server(&base, "Tea stall").unwrap();
-        let err = match create_local_server(&base, "Restaurant desk") {
-            Err(e) => e,
-            Ok(_) => panic!("second create should fail"),
-        };
-        assert!(err.contains("only one"), "{err}");
+        let (a, _) = create_local_server(&base, "Asha Pharmacy").unwrap();
+        let (b, _) = create_local_server(&base, "City Chemist").unwrap();
         let list = list_local_servers(&base).unwrap();
-        assert_eq!(list.len(), 1);
-        assert_eq!(list[0].id, a.id);
-        assert_eq!(offline_server_id(&base).unwrap().as_deref(), Some(a.id.as_str()));
-        let opened = open_active_server(&base).unwrap();
+        assert_eq!(list.len(), 2);
+        assert!(list.iter().any(|s| s.id == a.id && s.name == "Asha Pharmacy"));
+        assert!(list.iter().any(|s| s.id == b.id && s.name == "City Chemist"));
+        // The newest server is the active one until another is opened.
+        assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(b.id.as_str()));
+        let opened = open_server(&base, &a.id).unwrap();
         assert!(opened.db_path().ends_with(DB_FILENAME));
+        assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(a.id.as_str()));
+        assert_eq!(
+            active_or_first_server_id(&base).unwrap().as_deref(),
+            Some(a.id.as_str())
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// Two pharmacies on one install are two books files: what one sells, names
+    /// and locks with its Owner PIN never shows up in the other, and each
+    /// keeps its own folder for backups and printers.
+    #[test]
+    fn two_servers_keep_separate_books() {
+        use crate::domain::{Money, Product};
+
+        let base = temp_base();
+        let (a, store_a) = create_local_server(&base, "Asha Pharmacy").unwrap();
+        let (b, store_b) = create_local_server(&base, "City Chemist").unwrap();
+        assert_ne!(a.id, b.id);
+        assert_ne!(store_a.db_path(), store_b.db_path());
+        assert_ne!(store_a.auto_backup_dir(), store_b.auto_backup_dir());
+
+        store_a
+            .upsert_product(&Product::new_basic(new_id(), "Paracetamol", Money::from_rupees(20)))
+            .unwrap();
+        store_a.complete_owner_setup("2468").unwrap();
+        assert_eq!(store_a.list_products(false).unwrap().len(), 1);
+        assert!(store_b.list_products(false).unwrap().is_empty());
+        assert_eq!(store_a.venue_title().unwrap(), "Asha Pharmacy");
+        assert_eq!(store_b.venue_title().unwrap(), "City Chemist");
+        // A's Owner PIN is A's alone: B has no Owner yet and does not know it.
+        assert!(store_a.owner_setup_complete().unwrap());
+        assert!(!store_b.owner_setup_complete().unwrap());
+        drop(store_a);
+        drop(store_b);
+
+        // Switching back and forth reopens each pharmacy as it was left.
+        let again_b = open_server(&base, &b.id).unwrap();
+        assert!(again_b.list_products(false).unwrap().is_empty());
+        drop(again_b);
+        let again_a = open_server(&base, &a.id).unwrap();
+        assert_eq!(again_a.list_products(false).unwrap().len(), 1);
+        assert!(again_a.authenticate_owner_pin("2468").unwrap().is_some());
+        assert_eq!(
+            server_id_for_db(&base, again_a.db_path()).unwrap().as_deref(),
+            Some(a.id.as_str())
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// The list must tell pharmacies apart: a server made without a name shows
+    /// its generated label only until the owner names the business, and a later
+    /// rename shows the next time that shop is opened.
+    #[test]
+    fn server_list_shows_the_name_the_owner_gave() {
+        let base = temp_base();
+        let (unnamed, store) = create_local_server(&base, "").unwrap();
+        assert!(store::is_generated_server_label(&unnamed.name));
+        store.set_org_name("Asha Stores").unwrap();
+        drop(store);
+        let (named, store) = create_local_server(&base, "City Chemist").unwrap();
+        store.set_venue_title("Night Pharmacy").unwrap();
+        drop(store);
+
+        drop(open_server(&base, &unnamed.id).unwrap());
+        drop(open_server(&base, &named.id).unwrap());
+        let list = list_local_servers(&base).unwrap();
+        let name_of = |id: &str| list.iter().find(|s| s.id == id).unwrap().name.clone();
+        assert_eq!(name_of(&unnamed.id), "Asha Stores");
+        assert_eq!(name_of(&named.id), "Night Pharmacy");
+        assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(named.id.as_str()));
         let _ = fs::remove_dir_all(base);
     }
 
     #[test]
     fn delete_server_drops_registry_and_files() {
         let base = temp_base();
-        let (a, store_a) = create_local_server(&base, "Tea stall").unwrap();
+        let (a, store_a) = create_local_server(&base, "Asha Pharmacy").unwrap();
+        let (b, _) = create_local_server(&base, "City Chemist").unwrap();
         drop(store_a);
-        assert_eq!(list_local_servers(&base).unwrap().len(), 1);
+        assert_eq!(list_local_servers(&base).unwrap().len(), 2);
         // First-run incomplete: Owner PIN not required yet.
         assert_owner_may_delete(&base, &a.id, "").unwrap();
         delete_local_server(&base, &a.id).unwrap();
-        assert!(list_local_servers(&base).unwrap().is_empty());
+        let list = list_local_servers(&base).unwrap();
+        assert_eq!(list.len(), 1);
+        assert_eq!(list[0].id, b.id);
         assert!(!server_db_path(&base, &a.id).exists());
-        assert!(offline_server_id(&base).unwrap().is_none());
+        // The other pharmacy's books are untouched and still the active ones.
+        assert!(server_db_path(&base, &b.id).is_file());
+        assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(b.id.as_str()));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// Removing the server that was opened last hands "active" to one that is
+    /// left; removing the last one leaves the install at first run.
+    #[test]
+    fn delete_active_server_falls_back_then_empties() {
+        let base = temp_base();
+        let (a, store_a) = create_local_server(&base, "Asha Pharmacy").unwrap();
+        let (b, store_b) = create_local_server(&base, "City Chemist").unwrap();
+        drop(store_a);
+        drop(store_b);
+        assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(b.id.as_str()));
+        delete_local_server(&base, &b.id).unwrap();
+        assert_eq!(
+            active_or_first_server_id(&base).unwrap().as_deref(),
+            Some(a.id.as_str())
+        );
+        let reopened = open_active_server(&base).unwrap();
+        assert_eq!(reopened.venue_title().unwrap(), "Asha Pharmacy");
+        drop(reopened);
+        delete_local_server(&base, &a.id).unwrap();
+        assert!(list_local_servers(&base).unwrap().is_empty());
+        assert!(active_or_first_server_id(&base).unwrap().is_none());
+        assert!(open_active_server(&base).is_err());
         let _ = fs::remove_dir_all(base);
     }
 
     #[test]
     fn delete_after_owner_setup_needs_owner_pin() {
         let base = temp_base();
-        let (a, store) = create_local_server(&base, "Tea stall").unwrap();
+        let (a, store) = create_local_server(&base, "Asha Pharmacy").unwrap();
         store.complete_owner_setup("2468").unwrap();
         drop(store);
-        assert!(assert_owner_may_delete(&base, &a.id, "").unwrap_err().contains("Owner PIN"));
-        assert!(assert_owner_may_delete(&base, &a.id, "0000")
-            .unwrap_err()
-            .contains("Only the Owner"));
+        assert_eq!(
+            assert_owner_may_delete(&base, &a.id, "").unwrap_err(),
+            "owner_pin_remove_server"
+        );
+        assert_eq!(
+            assert_owner_may_delete(&base, &a.id, "0000").unwrap_err(),
+            "only_owner_remove_server"
+        );
         assert_owner_may_delete(&base, &a.id, "2468").unwrap();
         delete_local_server(&base, &a.id).unwrap();
         assert!(list_local_servers(&base).unwrap().is_empty());
@@ -457,10 +580,10 @@ mod tests {
         assert!(store::check_backup_file(&backup).is_ok());
 
         let dest = temp_base();
-        assert!(offline_server_id(&dest).unwrap().is_none());
+        assert!(active_or_first_server_id(&dest).unwrap().is_none());
         let (info, restored) = create_local_server_from_backup(&dest, &backup).unwrap();
         assert_ne!(info.id, source_info.id);
-        assert_eq!(offline_server_id(&dest).unwrap().as_deref(), Some(info.id.as_str()));
+        assert_eq!(active_or_first_server_id(&dest).unwrap().as_deref(), Some(info.id.as_str()));
         let got = restored.get_sale(&sale_id).unwrap().expect("sale from backup");
         assert_eq!(got.invoice_no, invoice);
         assert_eq!(restored.sale_lines(&sale_id).unwrap().len(), 1);
@@ -491,7 +614,7 @@ mod tests {
             Ok(_) => panic!("newer schema should fail"),
         };
         assert!(err.contains("newer Tabiyat"), "{err}");
-        assert!(offline_server_id(&other).unwrap().is_none());
+        assert!(active_or_first_server_id(&other).unwrap().is_none());
 
         let _ = fs::remove_dir_all(source_base);
         let _ = fs::remove_dir_all(dest);

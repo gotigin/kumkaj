@@ -1003,7 +1003,12 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(device_role_restore)).clicked(actions) {
             self.begin_setup_restore(cx);
         }
+        if self.ui.button(cx, ids!(device_role_new_server)).clicked(actions) {
+            self.open_server_list(cx);
+        }
         if self.ui.button(cx, ids!(device_role_cancel)).clicked(actions) {
+            // Back to the Server / Client choice now; SQLite on the worker is
+            // interrupted too, and its late result is dropped (`role_open_gen`).
             request_role_open_cancel();
             self.set_status(cx, app_t("cancelled"));
             self.paint_role_open_busy_chrome(cx);

@@ -86,7 +86,8 @@ struct AppState {
     must_confirm_device_role: bool,
     /// DeviceSetup / Settings: follow OS language vs a fixed catalogue pick.
     language_follow_platform: bool,
-    /// Legacy flag; offline LAN never shows multi-server pick (kept false).
+    /// True while Server Mode shows the servers on this install (open one,
+    /// create another, remove one).
     picking_server: bool,
     /// True while a brand-new server offers remote catalogue templates (before Owner PIN).
     awaiting_app_template: bool,
@@ -110,9 +111,10 @@ struct AppState {
     app_template_wipe_pending: Option<AppTemplateImportPending>,
     /// Settings → Brand full app-template import in flight (not Menu items-only).
     app_template_settings_import: bool,
-    /// Registry rows (offline: at most one active shop server).
+    /// Local servers registered on this install (one books file per shop).
     local_servers: Vec<LocalServerInfo>,
-    /// Settings → Backup wipe checkboxes (Owner; same categories as Windows uninstall).
+    /// Settings → Backup wipe checkboxes (Owner; same categories as Windows
+    /// uninstall, but only for the shop that is open).
     wipe_sel_trading: bool,
     wipe_sel_schema: bool,
     wipe_sel_ui: bool,

@@ -921,7 +921,17 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         let size = win.get_inner_size(cx);
         let min = store::MIN_DESKTOP_WINDOW_CSS;
         let w = size.x.max(min);
-        let h = size.y.max(min);
+        let mut h = size.y.max(min);
+        // Full-monitor height covers the top bar. Pull it into the work area.
+        if store::window_height_covers_panel(h) {
+            h = store::fit_window_geom_below_panel(store::WindowGeomPrefs {
+                width: w,
+                height: h,
+                x: 0.0,
+                y: 0.0,
+            })
+            .height;
+        }
         if (w - size.x).abs() > 0.5 || (h - size.y).abs() > 0.5 {
             win.resize(cx, dvec2(w, h));
         }
@@ -944,6 +954,11 @@ fn print_or_share_receipt(&mut self, cx: &mut Cx, text: &str) {
         let size = win.get_inner_size(cx);
         let pos = win.get_position(cx);
         let min = store::MIN_DESKTOP_WINDOW_CSS;
+        // Full-bleed height covers the panel and must not replace the last
+        // real floating size. `enforce_min_desktop_window_size` shrinks it.
+        if store::window_height_covers_panel(size.y) {
+            return;
+        }
         store::save_window_geom(store::WindowGeomPrefs {
             width: size.x.max(min),
             height: size.y.max(min),

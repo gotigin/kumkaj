@@ -1523,6 +1523,92 @@ impl AppState {
         self.selected_customer_id = None;
     }
 
+    /// Another pharmacy's books were just opened on this install. Drop everything
+    /// that belonged to the previous pharmacy and lived only in memory: who was
+    /// signed in, the sale being punched, the customer / bill that was picked,
+    /// the open Settings section, the item form (Schedule H / Rx), texts worked
+    /// out from its figures. The lists themselves come from the new books
+    /// (`reload_all`).
+    ///
+    /// Ids are per books file, so a cart line or a picked product carried over
+    /// would point at nothing — or at another item — in the pharmacy now open.
+    /// The wrong-PIN wait is kept: switching pharmacies is not a way around it.
+    fn reset_for_other_books(&mut self) {
+        self.session = None;
+        self.lock_staff_id = None;
+        self.lock_as_owner = true;
+        self.pin_buffer.clear();
+        self.pin_visible = false;
+        self.clear_team_edit_selection();
+        self.clear_order_desk();
+        self.amend_cart.clear();
+        self.amend_pay = PayMethod::Cash;
+        self.sale_revisions.clear();
+        self.pay_parts.clear();
+        self.pending_loyalty_points = 0;
+        self.pending_wallet_paise = 0;
+        self.pending_voucher_code.clear();
+        self.pending_voucher_paise = 0;
+        self.cart_qty_busy = None;
+        self.pending_cart_bump = None;
+        self.discount_panel_open = false;
+        self.selected_sale_id = None;
+        self.selected_expense_id = None;
+        self.attach_pick = None;
+        self.undo_sale_id = None;
+        self.undo_snack_text.clear();
+        self.snack_text.clear();
+        self.last_receipt.clear();
+        self.editing_product_id = None;
+        self.form_category_id = None;
+        self.form_category_label.clear();
+        self.form_category_photo = None;
+        self.form_category_auto = false;
+        self.form_resale = false;
+        self.form_schedule_h = false;
+        self.form_rx_required = false;
+        self.category_photo_id = None;
+        self.menu_category = None;
+        self.menu_filter.clear();
+        self.menu_list_filter.clear();
+        self.menu_unpriced_only = false;
+        self.template_confirm = false;
+        self.client_template_confirm = None;
+        self.dish_picker_open = false;
+        self.dish_picks.clear();
+        self.category_picker_open = false;
+        self.category_picks.clear();
+        self.menu_pick_open = false;
+        self.printer_selected_id = None;
+        self.bill_preview_printer = None;
+        self.printer_paper_open = None;
+        self.virtual_printer_sel = None;
+        self.printer_route_sel = None;
+        self.test_printer_ids.clear();
+        self.settings_panel = None;
+        self.settings_panel_after_go = None;
+        self.nav_tab_after_unlock = None;
+        self.last_nav_saved = None;
+        self.suggest_open = None;
+        self.suggest_rows.clear();
+        self.day_close_text.clear();
+        self.books_cards = None;
+        self.till_balance_label.clear();
+        self.ops_panel_text.clear();
+        self.branches_text.clear();
+        self.low_stock_line.clear();
+        self.found_servers.clear();
+        self.app_template_wipe_pending = None;
+        self.settings_app_template_selected_id = None;
+        self.pay_in_flight = false;
+        self.pair_note.clear();
+        self.buy_on_account = false;
+        self.money_lane = MoneyLane::Declared;
+        self.crm_segment = store::CrmSegment::BirthdayThisWeek;
+        self.format_save_bill = false;
+        self.today_cache.replace(None);
+    }
+
     /// Money-lane chip words in the UI language (`lane_*_label` keys). The
     /// template's English copy stays for books / report text only.
     fn lane_declared_label(&self) -> String {

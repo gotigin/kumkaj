@@ -235,6 +235,15 @@ pub enum BooksOp {
         confirm: String,
     },
     ClearDuressPin,
+    SetDuressCloudLogin {
+        user: String,
+        password: String,
+        confirm: String,
+    },
+    ClearDuressCloudLogin,
+    SetCloudWipePolicy {
+        policy: String,
+    },
     ApplyCountry {
         code: String,
     },
@@ -452,7 +461,10 @@ pub enum BooksOp {
         hours: u32,
     },
     /// Wipe sales / KOTs / ledgers; keep catalogue, staff, printers, settings.
-    ClearTradingHistory,
+    /// Intentional Backup wipe. `cloud_confirm` must be `DELETE CLOUD` when policy is delete_cloud.
+    ClearTradingHistory {
+        cloud_confirm: String,
+    },
     LogExpense {
         amount_paise: i64,
         note: String,
@@ -524,6 +536,9 @@ impl BooksOp {
             Self::SetStaffFeatures { .. } => "Change staff permissions",
             Self::SetDuressPin { .. } => "Set emergency unlock PIN",
             Self::ClearDuressPin => "Clear emergency unlock PIN",
+            Self::SetDuressCloudLogin { .. } => "Set emergency server login",
+            Self::ClearDuressCloudLogin => "Clear emergency server login",
+            Self::SetCloudWipePolicy { .. } => "Set cloud wipe policy",
             Self::ApplyCountry { .. } => "Change the country pack",
             Self::SetTaxPricing { .. } => "Change tax pricing",
             Self::SetZeroSales { .. } => "Change zero-value sales",
@@ -571,7 +586,7 @@ impl BooksOp {
             Self::SetContentWidth { .. } => "Change the content width",
             Self::PrintTestPage { .. } => "Print a test page",
             Self::SetHistoryRetention { .. } => "Change history clearing",
-            Self::ClearTradingHistory => "Clear trading history",
+            Self::ClearTradingHistory { .. } => "Clear trading history",
             Self::LogExpense { .. } => "Log expenses",
             Self::SaveBackupCopy => "Save a backup copy",
             Self::SetWhatsappCloud { .. } => "WhatsApp Cloud settings",
@@ -637,6 +652,9 @@ impl BooksOp {
             Self::SetStaffFeatures { .. } => "Staff features saved".into(),
             Self::SetDuressPin { .. } => "Emergency unlock PIN saved".into(),
             Self::ClearDuressPin => "Emergency unlock PIN turned off".into(),
+            Self::SetDuressCloudLogin { .. } => "Emergency server login saved".into(),
+            Self::ClearDuressCloudLogin => "Emergency server login turned off".into(),
+            Self::SetCloudWipePolicy { .. } => "Cloud wipe policy saved".into(),
             Self::ApplyCountry { .. } => "Country pack applied".into(),
             Self::SetTaxPricing { .. } => "Tax pricing saved".into(),
             Self::SetZeroSales { allow: true } => "Zero-value sales on".into(),
@@ -698,7 +716,7 @@ impl BooksOp {
             Self::SetContentWidth { mm, kot: false } => format!("Bill content width {mm} mm"),
             Self::PrintTestPage { .. } => "Test page sent".into(),
             Self::SetHistoryRetention { .. } => "History clearing saved".into(),
-            Self::ClearTradingHistory => "Trading history cleared — setup kept".into(),
+            Self::ClearTradingHistory { .. } => "Trading history cleared — setup kept".into(),
             Self::LogExpense { .. } => "Expense logged".into(),
             Self::SaveBackupCopy => "Backup saved on the shop device".into(),
             Self::SetWhatsappCloud { .. } => "WhatsApp settings saved".into(),
@@ -1202,6 +1220,26 @@ impl Store {
                 self.clear_duress_pin(actor)?;
                 Ok("Emergency unlock PIN turned off".into())
             }
+            BooksOp::SetDuressCloudLogin {
+                user,
+                password,
+                confirm,
+            } => {
+                self.set_duress_cloud_login(&user, &password, &confirm, actor)?;
+                Ok("Emergency server login saved".into())
+            }
+            BooksOp::ClearDuressCloudLogin => {
+                self.clear_duress_cloud_login(actor)?;
+                Ok("Emergency server login turned off".into())
+            }
+            BooksOp::SetCloudWipePolicy { policy } => {
+                if !actor.is_owner() {
+                    return Err("Only the Owner can set cloud wipe policy".into());
+                }
+                let p = crate::store::CloudWipePolicy::parse(&policy);
+                self.set_cloud_wipe_policy(p)?;
+                Ok(format!("Cloud wipe policy: {}", p.as_str()))
+            }
             BooksOp::ApplyCountry { code } => {
                 if !actor.is_owner() {
                     return Err("Only the Owner can change the country pack".into());
@@ -1674,13 +1712,24 @@ impl Store {
                 self.set_history_retention(retention)?;
                 Ok("History clearing saved".into())
             }
-            BooksOp::ClearTradingHistory => {
+            BooksOp::ClearTradingHistory { cloud_confirm } => {
                 if !actor.is_owner() && !actor.role.is_admin() {
                     return Err("Only Owner or Admin can clear history".into());
                 }
-                self.purge_trading_history_keep_setup()?;
+                let follow = self.apply_intentional_trading_wipe(Some(&cloud_confirm))?;
                 self.audit(actor, "history.clear", "Trading history cleared; setup kept")?;
-                Ok("Trading history cleared — setup kept".into())
+                let msg = match follow {
+                    crate::store::BackupWipeFollowUp::PausedAskRestore => {
+                        "Trading history cleared — cloud kept; Restore or Start fresh in Backup when ready"
+                    }
+                    crate::store::BackupWipeFollowUp::WillAutoRestore => {
+                        "Trading history cleared — cloud will restore on next sync"
+                    }
+                    crate::store::BackupWipeFollowUp::NeedsCloudDestroy { .. } => {
+                        "Trading history cleared — DESTROY_CLOUD_PENDING"
+                    }
+                };
+                Ok(msg.into())
             }
             BooksOp::LogExpense {
                 amount_paise,

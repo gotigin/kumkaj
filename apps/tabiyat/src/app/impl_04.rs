@@ -353,9 +353,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             help.set_tip(&plain_display_text(&s("shop_login_help")));
         }
         self.paint_cloud_auth_busy_chrome(cx);
-        self.ui
-            .button(cx, ids!(server_create_new))
-            .set_text(cx, &s("create_new_server"));
+        for path in [ids!(server_create_new), ids!(device_role_new_server)] {
+            self.ui.button(cx, path).set_text(cx, &s("create_new_server"));
+        }
         self.ui
             .button(cx, ids!(server_pick_cancel))
             .set_text(cx, &s("back"));
@@ -365,10 +365,17 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         self.ui
             .text_input(cx, ids!(server_remove_pin))
             .set_empty_text(cx, s("server_remove_pin_ph"));
-        // Offline LAN: multi-server pick hidden (cloud-only later).
-        self.ui
-            .view(cx, ids!(server_pick_section))
-            .set_visible(cx, false);
+        let (picking_server, awaiting_app_template) = {
+            let st = app_state().lock().unwrap();
+            let busy = role_open_busy().load(std::sync::atomic::Ordering::SeqCst);
+            (
+                st.picking_server && !st.awaiting_app_template && !busy,
+                st.awaiting_app_template && !busy,
+            )
+        };
+        // Pharmacies on this install: open one, create another, or remove one.
+        self.paint_server_pick_layer(cx, picking_server);
+        self.paint_app_template_chrome(cx, awaiting_app_template);
         // Device-role chip visibility (idle/active pair) is owned by paint_choice_state.
         self.ui
             .button(cx, ids!(lang_setup_platform))

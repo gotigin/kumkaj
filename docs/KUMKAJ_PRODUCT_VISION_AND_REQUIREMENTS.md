@@ -15,7 +15,7 @@
 > later finalized decisions in this document, **the later decision
 > wins**. In particular, Community / Professional trial / annual
 > entitlement pricing is superseded by free-forever local use and
-> yearly cloud plans (Steady / Swift / Priority / Custom —
+> yearly cloud (configure quota + speed + support, or Custom —
 > [`CLOUD_PLANS.md`](CLOUD_PLANS.md)). When earlier “one generic app for everyone”
 > wording conflicts with **concrete products in a common workspace**, the
 > concrete-products model wins. When earlier “shared internals / extract
@@ -249,13 +249,23 @@ invoice series and day close. Prices, products and people really do
 differ from branch to branch (a highway outlet is not the city outlet),
 so nothing about one branch is shared with or inherited by another.
 
--   **One branch = one local server (books).** Offline, that means a
-    separate install (or OS user) per outlet — not several servers inside
-    one DeviceSetup. An owner with three restaurants runs three Servers
-    (three devices or profiles). Each stands alone, works with no
-    internet, and can be backed up, restored, sold or closed without
-    touching the others. Holding many shops under one install is a
-    **cloud** concern later, not the cloudless LAN model.
+**Amendment (2026-12-05, overrides the 2026-11-04 rule "offline, one
+local server per install; several servers on one install are cloud-only
+later"):** one install may hold **several** local servers, one open at
+a time. What a branch is has not changed — a separate business with its
+own books; only where those books may sit has.
+
+-   **One branch = one local server (its own books).** One install may
+    hold several such servers — outlets of one owner or separate
+    businesses — and opens **one at a time**. That works with no
+    internet and is not a cloud feature. An owner with three
+    restaurants runs three Servers: on one device, choosing which one
+    to open, or on three devices (or OS users). A separate device or OS
+    user per outlet remains a valid choice, and is what outlets trading
+    at the same hour need — each needs its own running Server device.
+    Each server stands alone and can be backed up, restored, wiped,
+    sold or closed without touching the others: its Owner PIN proves
+    ownership of that one business only (§17).
 -   **No in-book branch switching.** One set of books never contains two
     branches, so data from one branch cannot leak into another (§27
     rule 9) and one branch's settings can never change another's.
@@ -268,8 +278,11 @@ so nothing about one branch is shared with or inherited by another.
     reports, never a second writer into a branch's books.
 -   **Optional Kumkaj Cloud, later:** WAN snapshot exchange, remote
     dashboard, offsite backup — yearly cloud plans (§21,
-    [`CLOUD_PLANS.md`](CLOUD_PLANS.md)). Never required;
-    a cloud outage never stops a branch from billing (§6).
+    [`CLOUD_PLANS.md`](CLOUD_PLANS.md)). Planned, not built: one cloud
+    account may own many branches, with entitlement, sync and messaging
+    attached to each branch's own books, not to one subscription per
+    account. Never required — not to hold several branches on one
+    install, and a cloud outage never stops a branch from billing (§6).
 
 What a "multi-branch owner" gets is therefore *the same concrete
 product, N times*, plus a way to compare them — not an organization
@@ -640,7 +653,7 @@ internet**: optional paid **Cloud SMS** through a third-party SMS
 gateway provider (per-SMS / prepaid / plan; internet and regulatory
 compliance required). Local gateways are intended for all Kumkaj
 products and, where useful, third parties. Cloud SMS must obey §21–22
-(Steady+ membership + never hostage local books;
+(live cloud or Custom membership + never hostage local books;
 [`CLOUD_PLANS.md`](CLOUD_PLANS.md)).
 
 Kumkaj should collect only information actually required by the
@@ -939,36 +952,34 @@ Earlier planning used **Community / Professional Evaluation
 The finalized commercial identity for Kumkaj is:
 
 > **Kumkaj is free to run locally, forever. Use the local product fully.
-> If you want Kumkaj Cloud, join a yearly cloud plan (same sheet for
-> everyone). Plans package how much cloud data and bandwidth you get.
-> Software capability on the device is not what is sold.**
+> If you want Kumkaj Cloud, configure a yearly live cloud (same sheet for
+> everyone). You pick how much cloud data and sync speed you need; dedicated
+> support is included. Software capability on the device is not what is sold.**
 
 Core principle:
 
 > **Local software capability is not the thing being sold. Cloud
-> infrastructure (storage + live sync bandwidth) is.**
+> infrastructure (storage + live sync bandwidth) plus support is.**
 
-There are **five** customer-facing plans. Every paid plan **includes**
-free forever local / LAN:
+Customer-facing offers (same for Khaynjo / Moklanjo / Kirano / Tabiyat).
+Every paid cloud offer **includes** free forever local / LAN:
 
-| # | Plan | Cloud |
+| # | Offer | Cloud |
 | --- | --- | --- |
 | 1 | **Free forever** | None required |
-| 2 | **Steady** | Live cloud, 10 GB, lower bandwidth |
-| 3 | **Swift** | Live cloud, 25 GB, mid bandwidth |
-| 4 | **Priority** | Live cloud, 50 GB, highest standard bandwidth |
-| 5 | **Custom** | As contracted |
+| 2 | **Live cloud (configure)** | Floor + independent **quota (GB)** and **speed (Mbps)** sliders; **dedicated support included** |
+| 3 | **Support only** | Dedicated online support without live sync |
+| 4 | **Custom** | As contracted |
 
-All of Steady / Swift / Priority are **live** sync — do not restrict
-connection interval by plan. Do **not** cap device / till count by plan.
-Exact yearly prices, grace, and deletion rules:
+Live cloud is **live** sync — do not restrict connection interval by spend.
+Do **not** cap device / till count by configuration. Exact yearly formulas
+(min ₹9,000/yr ex-tax), Gotigin COGS, grace, and deletion:
 [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
-Other paid services (defined later) require membership in Steady, Swift,
-Priority, or Custom.
+Other paid sync add-ons (defined later) require **live cloud** or **Custom**.
 
-A single-outlet shop and a larger group see the **same plan sheet**.
-Heavier cloud use means a higher plan or Custom — not a different local
+A single-outlet shop and a larger group see the **same sheet**. Heavier
+cloud use means more GB and/or Mbps (or Custom) — not a different local
 edition.
 
 There is **no 14-day Professional trial**, no annual Pro/Enterprise
@@ -1006,18 +1017,20 @@ local devices on a LAN, inventory features, KOT, or local reports.
 A restaurant may run locally for years, never pay Kumkaj, and still
 have a functioning system. Local data remains owned by the restaurant.
 
-### Kumkaj Cloud --- Yearly plans (same sheet for all)
+### Kumkaj Cloud --- Yearly configure (same sheet for all four products)
 
-Cloud is optional. Customers who want hosted sync/backup join a yearly
-plan — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knobs:
+Cloud is optional. Customers who want hosted sync/backup configure a yearly
+live cloud — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md). Customer-facing knobs
+(priced separately):
 
--   **Storage quota** (10 / 25 / 50 GB, or Custom);
--   **Live sync bandwidth** (lower / mid / highest standard, or Custom).
+-   **Storage quota** (from 10 GB up, or Custom);
+-   **Live sync speed / bandwidth** (from 2.5 Mbps up, or Custom);
+-   **Dedicated support** (obligatory on live cloud; also sold alone).
 
 Cloud means **live** replication of the shop’s logical database (local
 SQLite remains source of day-to-day truth; cloud is the hosted replica).
-Do not sell batch-only intervals as the difference between Steady /
-Swift / Priority.
+Do not sell batch-only intervals as the difference between configurations;
+Mbps is throttle, not poll interval.
 
 Related cloud-only capabilities (as implemented over time) sit behind
 plan membership, for example:
@@ -1040,7 +1053,7 @@ delete) lives there too, not as scattered claims here.
 
 Optional later services (SSO, on-premise managed deployments, custom
 integrations) may exist as contracted offerings under **Custom** or as
-add-ons that still require Steady+. They must **not** be advertised as
+add-ons that still require live cloud or Custom. They must **not** be advertised as
 already implemented until evidence exists, and they must not reintroduce
 feature-tier gating of the free local product.
 
@@ -1050,7 +1063,7 @@ feature-tier gating of the free local product.
 | --- | --- |
 | Community Edition as a limited free tier | Full local Kumkaj free forever |
 | 14-day Professional evaluation | Removed --- no trial of local software |
-| Annual Professional / Enterprise entitlement | Replaced by Steady / Swift / Priority / Custom cloud plans |
+| Annual Professional / Enterprise entitlement | Replaced by configure live cloud / support-only / Custom ([`CLOUD_PLANS.md`](CLOUD_PLANS.md)) |
 | Feature unlock by edition | Local features free; cloud quota + bandwidth billed |
 | Branch / device ceilings as the main paid limit | No device caps; scale via cloud quota + bandwidth |
 | “Activation” one-time gate as the primary SKU | Superseded by yearly cloud membership (Free + four cloud plans) |
@@ -1454,8 +1467,8 @@ product enables them):
 5.  **Extra tills and multi-branch** — LAN clients on the shop's own
     Wi‑Fi; one local server per branch (§5) + snapshot roll-up.
 6.  **Optional Kumkaj Cloud** — WAN sync, remote visibility, hosted
-    backup via yearly Steady / Swift / Priority / Custom
-    ([`CLOUD_PLANS.md`](CLOUD_PLANS.md)). Same plan sheet for all;
+    backup via yearly configure live cloud / support-only / Custom
+    ([`CLOUD_PLANS.md`](CLOUD_PLANS.md)). Same sheet for all four products;
     heavier use means a higher plan. Each branch still runs free local
     Kumkaj. Cloud is additive, never required for counter service.
 

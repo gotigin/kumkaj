@@ -11,17 +11,17 @@ pub use makepad_widgets;
 // links the same package's library as `kumkaj_khaynjo`.
 #[cfg(target_os = "android")]
 use crate::{
-    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, diag, domain, entity_template,
-    fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net, notify, os_paper,
-    phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack, startup, store,
-    suggest, thumbs, upi_qr,
+    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_sync, diag, domain,
+    entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
+    notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
+    startup, store, suggest, thumbs, upi_qr,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_khaynjo::{
-    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, diag, domain, entity_template,
-    fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net, notify, os_paper,
-    phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack, startup, store,
-    suggest, thumbs, uninstall_wipe, upi_qr,
+    books_op, business_day, catalogue_remote, cloud_api, cloud_auth, cloud_sync, diag, domain,
+    entity_template, fiscal, locale, local_servers, lan_images, menu_images, menu_templates, net,
+    notify, os_paper, phone, precise, privacy_policy, print_share, receipt_raster, schemes, snack,
+    startup, store, suggest, thumbs, uninstall_wipe, upi_qr,
 };
 use snack::SnackKind;
 
@@ -34,7 +34,7 @@ use fiscal::{FiscalSettings, TaxPricing};
 use locale::{LanguageSource, LocaleSettings, CURRENCIES, LANGUAGES};
 use local_servers::LocalServerInfo;
 use books_op::BooksOp;
-use store::{default_backup_path, Store};
+use store::{manual_backup_file_name, Store};
 use makepad_widgets::makepad_platform::event::finger::TouchState;
 use makepad_widgets::*;
 use std::path::PathBuf;

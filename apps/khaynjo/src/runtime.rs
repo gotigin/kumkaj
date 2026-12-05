@@ -125,6 +125,8 @@ fn lan_once() -> &'static Mutex<Option<LanOnce>> {
 enum CloudOnce {
     Continue(Result<cloud_api::CloudBootstrap, String>),
     Forgot(Result<(), String>),
+    /// Bilateral diary catch-up finished (status line for the owner).
+    SyncCatchUp(Result<String, String>),
 }
 
 fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {
@@ -145,6 +147,152 @@ fn cloud_auth_cancel() -> &'static std::sync::atomic::AtomicBool {
 fn cloud_auth_progress() -> &'static Mutex<String> {
     static SLOT: OnceLock<Mutex<String>> = OnceLock::new();
     SLOT.get_or_init(|| Mutex::new(String::new()))
+}
+
+/// Continuous cloud sync: books path + whether the loop thread is running.
+/// Interval keeps the writer lease alive (cloud lease TTL ≈ 90s).
+fn cloud_sync_loop_target() -> &'static Mutex<(Option<PathBuf>, bool)> {
+    static SLOT: OnceLock<Mutex<(Option<PathBuf>, bool)>> = OnceLock::new();
+    SLOT.get_or_init(|| Mutex::new((None, false)))
+}
+
+fn cloud_sync_wake_now() -> &'static std::sync::atomic::AtomicBool {
+    static WAKE: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
+    WAKE.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+}
+
+const CLOUD_SYNC_INTERVAL_SECS: u64 = 20;
+
+/// Keep a long-lived sync loop while this install has a cloud session.
+/// Push/pull + lease renew every ~20s (not only on UI Signals).
+fn ensure_cloud_sync_loop(db_path: PathBuf) {
+    retarget_cloud_sync_loop(Some(db_path));
+    let mut slot = cloud_sync_loop_target().lock().unwrap();
+    if slot.1 {
+        return;
+    }
+    slot.1 = true;
+    let _ = std::thread::Builder::new()
+        .name("khaynjo-cloud-sync".into())
+        .spawn(|| loop {
+            let path = cloud_sync_loop_target().lock().unwrap().0.clone();
+            if let Some(path) = path {
+                let _ = run_cloud_sync_round(&path);
+            }
+            // Sleep in 1s slices so `force` / wake can shorten the wait.
+            for _ in 0..CLOUD_SYNC_INTERVAL_SECS {
+                if cloud_sync_wake_now().swap(false, std::sync::atomic::Ordering::SeqCst) {
+                    break;
+                }
+                std::thread::sleep(Duration::from_secs(1));
+            }
+        });
+}
+
+/// Point the cloud sync loop at the open books, or stop it from opening any
+/// path (switch to a shop with no cloud session / Remove the open shop).
+fn retarget_cloud_sync_loop(db_path: Option<PathBuf>) {
+    let mut slot = cloud_sync_loop_target().lock().unwrap();
+    slot.0 = db_path;
+    if slot.1 {
+        cloud_sync_wake_now().store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
+/// Point the automatic backup loop at the open books, or clear it.
+fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    auto_backup_target().lock().unwrap().0 = db_path;
+}
+
+/// After a books switch / Remove: workers must not keep opening the previous
+/// shop. Cloud sync only runs when this path still has a session.
+fn retarget_background_workers_for_books(db_path: Option<PathBuf>) {
+    match db_path {
+        Some(path) if cloud_auth::load_session(&path).is_some() => {
+            ensure_cloud_sync_loop(path.clone());
+            retarget_auto_backups(Some(path));
+        }
+        Some(path) => {
+            retarget_cloud_sync_loop(None);
+            retarget_auto_backups(Some(path));
+        }
+        None => {
+            retarget_cloud_sync_loop(None);
+            retarget_auto_backups(None);
+        }
+    }
+}
+
+/// Drop a previous books file and wait until SQLite has released it — needed
+/// before deleting that path on Windows.
+fn drop_store_before_delete(old: Option<Store>) {
+    let Some(store) = old else {
+        return;
+    };
+    let handle = std::thread::Builder::new()
+        .name("khaynjo-drop-store-join".into())
+        .spawn(move || drop(store));
+    match handle {
+        Ok(h) => {
+            let _ = h.join();
+        }
+        Err(_) => {}
+    }
+}
+
+fn run_cloud_sync_round(path: &PathBuf) -> Result<(), String> {
+    let Some(session) = cloud_auth::load_session(path) else {
+        return Ok(());
+    };
+    let session = cloud_auth::ensure_fresh_id_token(&session)?;
+    let store = Store::open_path(path)?;
+    if store.cloud_sync_paused()? && store.cloud_sync_pause_reason()? == "duress" {
+        // Tip-off safe: stay connected-idle, do not pull.
+        return Ok(());
+    }
+    let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    let msg = if let Some(reason) = report.blocked_reason {
+        Some(reason)
+    } else if report.pushed > 0 || report.pulled > 0 || report.applied > 0 {
+        let fresh = cloud_sync::SyncStatusView::from_store(&store)?;
+        Some(format!(
+            "Cloud sync: sent {} · received {} · {}",
+            report.pushed, report.pulled, fresh.note
+        ))
+    } else {
+        None
+    };
+    if let Some(msg) = msg {
+        // Avoid drowning the status line on every quiet heartbeat.
+        static LAST_STATUS: OnceLock<Mutex<String>> = OnceLock::new();
+        let slot = LAST_STATUS.get_or_init(|| Mutex::new(String::new()));
+        let mut prev = slot.lock().unwrap();
+        if *prev != msg {
+            *prev = msg.clone();
+            *cloud_once().lock().unwrap() = Some(CloudOnce::SyncCatchUp(Ok(msg)));
+            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+        }
+    }
+    Ok(())
+}
+
+/// Ensure the continuous cloud sync loop is running for the open books.
+/// `force` wakes the loop immediately (e.g. after wipe → auto-restore).
+fn maybe_kick_cloud_catchup(force: bool) {
+    let path = {
+        let st = app_state().lock().unwrap();
+        st.store.as_ref().map(|s| s.db_path().to_path_buf())
+    };
+    let Some(path) = path else {
+        return;
+    };
+    if cloud_auth::load_session(&path).is_none() {
+        return;
+    }
+    ensure_cloud_sync_loop(path);
+    if force {
+        cloud_sync_wake_now().store(true, std::sync::atomic::Ordering::SeqCst);
+    }
 }
 
 /// The name a Server lists this device under.
@@ -269,7 +417,7 @@ fn restore_once() -> &'static Mutex<Option<Result<(PathBuf, PathBuf), String>>> 
 }
 
 /// VACUUM + SQLite restore off the UI thread. Caller must drop `st.store` first.
-fn restore_job(db_path: PathBuf, backup: PathBuf, before: PathBuf) {
+fn restore_job(base: PathBuf, db_path: PathBuf, backup: PathBuf, before: PathBuf) {
     if restore_busy().swap(true, std::sync::atomic::Ordering::SeqCst) {
         return;
     }
@@ -293,7 +441,14 @@ fn restore_job(db_path: PathBuf, backup: PathBuf, before: PathBuf) {
                 if restore_cancel().load(std::sync::atomic::Ordering::SeqCst) {
                     return Err("Cancelled".into());
                 }
-                let _ = Store::restore_from(&backup)?;
+                // Into the books that were open (and just saved to `before`),
+                // never "whichever server the registry calls active": with
+                // several shops on one install those must be the same file.
+                let store = Store::restore_from_to_path(&backup, &db_path)?;
+                // Sibling collision: restoring shop A's backup into open shop B
+                // must not leave two registered servers with the same books_id.
+                let _ = local_servers::ensure_unique_books_id_on_install(&base, &store);
+                drop(store);
                 Ok((backup, before))
             })();
             *restore_once().lock().unwrap() = Some(result);
@@ -1236,7 +1391,7 @@ fn server_existing_job(base: PathBuf, server_id: String, switching_in: bool) {
         });
 }
 
-/// First-run: create the one Server by restoring a verified backup (worker).
+/// First-run: create the first Server by restoring a verified backup (worker).
 fn server_restore_job(base: PathBuf, backup: PathBuf) {
     if !role_open_start(&app_t("setup_restoring")) {
         return;
@@ -1372,8 +1527,8 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
+    retarget_auto_backups(Some(db_path));
     let mut slot = auto_backup_target().lock().unwrap();
-    slot.0 = Some(db_path);
     if slot.1 {
         return;
     }

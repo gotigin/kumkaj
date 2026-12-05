@@ -292,7 +292,13 @@ fn restore_job(db_path: PathBuf, backup: PathBuf, before: PathBuf) {
                 if restore_cancel().load(std::sync::atomic::Ordering::SeqCst) {
                     return Err("Cancelled".into());
                 }
-                let _ = Store::restore_from(&backup)?;
+                // Into the books that were open (and just saved to `before`),
+                // never "whichever server the registry calls active": with
+                // several shops on one install those must be the same file.
+                // Kirano has no `books_id` yet, so a sibling restore cannot
+                // rotate a colliding lineage here.
+                let store = Store::restore_from_to_path(&backup, &db_path)?;
+                drop(store);
                 Ok((backup, before))
             })();
             *restore_once().lock().unwrap() = Some(result);
@@ -950,6 +956,34 @@ fn drop_store_off_ui(old: Option<Store>) {
     let _ = std::thread::Builder::new()
         .name("kirano-drop-store".into())
         .spawn(move || drop(store));
+}
+
+/// Drop a previous books file and wait until SQLite has released it — needed
+/// before deleting that path on Windows.
+fn drop_store_before_delete(old: Option<Store>) {
+    let Some(store) = old else {
+        return;
+    };
+    let handle = std::thread::Builder::new()
+        .name("kirano-drop-store-join".into())
+        .spawn(move || drop(store));
+    match handle {
+        Ok(h) => {
+            let _ = h.join();
+        }
+        Err(_) => {}
+    }
+}
+
+/// Point the automatic backup loop at the open books, or clear it so a
+/// removed shop is not reopened. No cloud sync loop on Kirano.
+fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    match db_path {
+        Some(path) => start_auto_backups(path),
+        None => {
+            auto_backup_target().lock().unwrap().0 = None;
+        }
+    }
 }
 
 fn end_role_open_busy() {

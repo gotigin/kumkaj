@@ -382,6 +382,16 @@ fn locale_row_height() -> &'static Mutex<f64> {
     HEIGHT.get_or_init(|| Mutex::new(88.0))
 }
 
+/// Pitch of one row in the DeviceSetup server list, its own measure: it
+/// shared [`locale_row_height`] with the language and found-server lists, so
+/// a second server was laid out with whichever list had painted last and its
+/// Open / Remove buttons were cut off.
+fn server_row_height() -> &'static Mutex<f64> {
+    static HEIGHT: OnceLock<Mutex<f64>> = OnceLock::new();
+    // Seed: ServerRow (name + Open/Remove + pads) + item pad + list spacing.
+    HEIGHT.get_or_init(|| Mutex::new(112.0))
+}
+
 /// Nested PortalList inside a page `ScrollYView` — **scroll chaining**:
 /// the list keeps the wheel only while it can still move that way; at the
 /// edge the page takes over. Claiming Y unconditionally trapped the page

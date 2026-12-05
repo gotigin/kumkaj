@@ -21,8 +21,12 @@ the same network as) the kitchen printer.
 ## 1. The Server
 
 1. Install the app and open it. At **How will this device be used?** tap
-   **Server Mode** (creates the shop's server once, or opens that one). The first
-   start asks you to choose the Owner PIN — there is no default PIN.
+   **Server Mode** (creates the shop's server the first time, opens it after
+   that). The first start asks you to choose the Owner PIN — there is no
+   default PIN. A device that holds several shops lists them instead: tap
+   **Open** on the shop that trades now. Only the open shop answers on the
+   Wi‑Fi, and each shop has its own Owner PIN, pairing code and paired
+   devices.
 2. **Settings → Extra tills → Allow extra tills.** The app opens the
    shop TCP port **before** it answers Find-server on Wi‑Fi. The screen
    shows a 6‑digit **pairing code** (leading zeros count — copy or type
@@ -36,7 +40,8 @@ the same network as) the kitchen printer.
    blocks them (Android, or a computer with no firewall on).
 4. On a computer, tap **Start with this computer** so the server is back by
    itself after a power cut or restart (see §5 — the computer must sign in
-   by itself for that). On Android, keep the app open on screen, plugged in.
+   by itself for that; with several shops on the device, the one opened
+   last comes back). On Android, keep the app open on screen, plugged in.
    While it serves, the app keeps the device from sleeping.
 5. **Settings → Printers on this device:** leave blank for the device's
    default printer, pick one by name, or type a network receipt printer's
@@ -151,7 +156,7 @@ never raw materials, and at most 50 at a time.
 | "Wrong pairing code" | Read **all six digits** on the Server again (leading zeros count). Prefer **Copy pairing code** on the Server. After 5 wrong tries that device's address must wait 5 minutes. |
 | Port busy / Allow extra tills fails | Another copy of the app (or an old process) still holds the shop TCP port. Quit it, then **Allow extra tills** again so this shop binds before it answers Find. |
 | "That address answered as a different shop…" | Find listed one shop; something else answered on that IP. Find again, tap **Use** on the right row, then Pair with the code from **that** Server. |
-| **Pair this device again** | The device was forgotten, or the Server's books were replaced by a backup older than the pairing. Pair with the current code. |
+| **Pair this device again** | The device was forgotten, or the Server's books were replaced by a backup older than the pairing. Pair with the current code. If the Server device holds several shops, first check the right shop is open there — another shop's books do not know this device. |
 | KOTs do not print | On the Server: **Settings → Printers on this device → Print a test page**. A network printer must be on the same Wi‑Fi and switched on. |
 | "This device's clock is … off" | Set the date and time on that device (automatic time is best). |
 | "Update the app — this device and the shop's server have different versions" | Install the same version of the app on the Server and every device. Waiting KOTs and payments stay on the device and go once both match. |

@@ -37,6 +37,6 @@ Mark `LAN_PILOT_PASSED` on the website only after this run ([`MOKLANJO_RELEASE.m
 
 ## Doctrine reminders
 
-- One Server books file per install ([`offline-single-server`](../../../.cursor/rules/offline-single-server.mdc)).
-- Multi-outlet = separate install or OS user; Branches screen is **export/import day**, not in-book multi-server switch (Add branch stays hidden).
+- One Server books file per courier desk; one install may hold several, one open at a time, and only the open desk answers Clients ([`multi-server-isolated-books`](../../../.cursor/rules/multi-server-isolated-books.mdc), 2026-12-05). Server Mode creates the first, opens the only one, or lists them.
+- Multi-outlet = each outlet its own Server (a second server on this install, or a separate device). Two outlets trading at the same hour still need two devices. Branches screen is **export/import day**, not an in-book branch switch (Add branch stays hidden).
 - Shop face (hide Riders, cash-only, Ops depth) = Settings / templates — not a second app.

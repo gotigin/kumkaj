@@ -292,7 +292,10 @@ fn restore_job(db_path: PathBuf, backup: PathBuf, before: PathBuf) {
                 if restore_cancel().load(std::sync::atomic::Ordering::SeqCst) {
                     return Err("Cancelled".into());
                 }
-                let _ = Store::restore_from(&backup)?;
+                // Into the books that were open (and just saved to `before`),
+                // never "whichever server the registry calls active": with
+                // several pharmacies on one install those must be the same file.
+                let _ = Store::restore_from_to_path(&backup, &db_path)?;
                 Ok((backup, before))
             })();
             *restore_once().lock().unwrap() = Some(result);
@@ -952,6 +955,29 @@ fn drop_store_off_ui(old: Option<Store>) {
         .spawn(move || drop(store));
 }
 
+/// Drop a previous books file and wait until SQLite has released it — needed
+/// before deleting that path on Windows.
+fn drop_store_before_delete(old: Option<Store>) {
+    let Some(store) = old else {
+        return;
+    };
+    let handle = std::thread::Builder::new()
+        .name("tabiyat-drop-store-join".into())
+        .spawn(move || drop(store));
+    match handle {
+        Ok(h) => {
+            let _ = h.join();
+        }
+        Err(_) => {}
+    }
+}
+
+/// Point the automatic backup loop at the open books, or clear it so a
+/// removed pharmacy is not reopened.
+fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    auto_backup_target().lock().unwrap().0 = db_path;
+}
+
 fn end_role_open_busy() {
     role_open_busy().store(false, std::sync::atomic::Ordering::SeqCst);
     clear_books_work_status();
@@ -1055,7 +1081,7 @@ fn server_existing_job(base: PathBuf, server_id: String, switching_in: bool) {
 }
 
 
-/// First-run: create the one Server by restoring a verified backup (worker).
+/// First-run: create the first Server by restoring a verified backup (worker).
 fn server_restore_job(base: PathBuf, backup: PathBuf) {
     if !role_open_start(&app_t("setup_restoring")) {
         return;

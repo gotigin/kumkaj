@@ -5017,7 +5017,7 @@ script_mod! {
                                 flow: Down spacing: 16
                                 padding: Inset{left: 22. right: 22. top: 16. bottom: 120.}
 
-                                RoundedView{
+                                setup_banner_card := RoundedView{
                                     width: Fill height: Fit
                                     padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
                                     flow: Right
@@ -5046,7 +5046,7 @@ script_mod! {
                                     draw_bg.color: #xFBFCFC
                                     draw_bg.border_radius: 16.
 
-                                    RoundedView{
+                                    setup_brand_card := RoundedView{
                                         width: Fill height: Fit
                                         padding: Inset{left: 14. right: 14. top: 14. bottom: 14.}
                                         flow: Down spacing: 8
@@ -5090,7 +5090,7 @@ script_mod! {
                                         }
                                     }
 
-                                    RoundedView{
+                                    setup_lang_card := RoundedView{
                                         width: Fill height: Fit
                                         padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
                                         flow: Down spacing: 8
@@ -5163,6 +5163,10 @@ script_mod! {
                                                 // First-run only (no Server yet): reuse Settings restore checks.
                                                 device_role_restore := StackSecondaryBtn{text: "Restore backup"}
                                             }
+                                            // Once a Server exists: another pharmacy on this install
+                                            // (its own books). Quiet — opening the pharmacy stays the
+                                            // main action; this opens the server list.
+                                            device_role_new_server := QuietFitBtn{text: "Create new server" visible: false}
                                             // Busy: replace Server/Client with status + Cancel
                                             // (DEV.md 7b — never set_text on wrapping Stack* faces).
                                             device_role_busy_label := WrapLabel{
@@ -5172,8 +5176,11 @@ script_mod! {
                                                 font_size: 15.
                                             }
                                             device_role_cancel := QuietFitBtn{text: "Cancel" visible: false}
-                                            // Offline LAN: multi-server pick unused (cloud-only later).
-                                            // Ids kept so live reload / old bindings do not break.
+                                            // Pharmacies on this install: open one, create another,
+                                            // or remove one with that pharmacy's Owner PIN. Shown by
+                                            // Server when several exist, and by Create new server.
+                                            // The list comes first: opening a pharmacy is the everyday
+                                            // action, creating one is rare.
                                             server_pick_section := View{
                                                 width: Fill height: Fit
                                                 flow: Down spacing: 12
@@ -5189,17 +5196,17 @@ script_mod! {
                                                         font_size: 14.
                                                     }
                                                     server_pick_help := InfoHelp{
-                                                        tip: "Offline: one shop server per install. Multi-server is cloud-only later."
+                                                        tip: "Open an existing server, or create one for another business."
                                                     }
                                                 }
-                                                server_name_input := FieldInput{empty_text: "New server name (optional)"}
-                                                server_create_new := NavBtn{text: "Create new server"}
-                                                // Remove needs that shop's Owner PIN (vision §17) — not on Open.
+                                                setup_server_list := mod.widgets.ServerList{}
+                                                // Remove needs that pharmacy's Owner PIN (vision §17) — not on Open.
                                                 server_remove_pin := FieldInput{
                                                     empty_text: "Owner PIN to remove a server"
                                                     is_password: true
                                                 }
-                                                setup_server_list := mod.widgets.ServerList{}
+                                                server_name_input := FieldInput{empty_text: "New server name (optional)"}
+                                                server_create_new := NavBtn{text: "Create new server"}
                                                 server_pick_cancel := BackBtn{text: "Back"}
                                             }
                                             app_template_section := View{

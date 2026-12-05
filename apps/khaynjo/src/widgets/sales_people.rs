@@ -297,8 +297,9 @@ impl Widget for ServerList {
                 st.t("remove"),
             )
         };
-        // Viewport shows ~3 ServerRows; pitch is measured (old 72 clipped Open).
-        let row = *locale_row_height().lock().unwrap();
+        // Viewport shows up to 3 ServerRows; the pitch is this list's own
+        // measure (`server_row_height`), never another list's shorter rows.
+        let row = *server_row_height().lock().unwrap();
         let n = servers.len().max(1);
         let want = list_content_height(n.min(3).max(1), row, 0.0).max(row + 16.0);
         let walk = Walk {
@@ -333,7 +334,16 @@ impl Widget for ServerList {
                 }
             }
         }
-        remember_content_row(cx, &mut self.view, locale_row_height(), row, measured_row);
+        remember_content_row(cx, &mut self.view, server_row_height(), row, measured_row);
+        // A name that wraps (phone width) makes the row taller than the pitch
+        // this pass used: paint once more at the measured pitch, or the row's
+        // lower edge stays cut until the next event. Grow only — a shorter
+        // measure waits for the next paint, so this cannot ping-pong. (A plain
+        // `redraw` is dropped while a draw is running.)
+        if measured_row > row + 1.0 {
+            let area = self.view.area();
+            cx.redraw_area_in_draw(area);
+        }
         DrawStep::done()
     }
 

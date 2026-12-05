@@ -20,10 +20,11 @@ Canonical code: `apps/khaynjo/src/store.rs` (`SCHEMA_VERSION`, `bring_up_to_date
 3. **No silent “pin to current”.** Never rewrite a higher `schema_version`
    back to an older number. That was pre-release behaviour; it is forbidden
    after publish.
-4. **Additive within a version only for repairs.** Schema **1** may still
-   `CREATE IF NOT EXISTS` / `ALTER TABLE … ADD COLUMN` to repair incomplete
-   pre-release files. **New product features** that need columns or tables
-   ship as schema **2+**, not as unversioned alters.
+4. **Additive within a version only for repairs.** Schema **1** baseline may
+   still `CREATE IF NOT EXISTS` / `ALTER TABLE … ADD COLUMN` to repair
+   incomplete pre-release files. **New product features** that need columns
+   or tables ship as schema **2+** (`migrate_1_to_2` = cloud `sync_inbox`),
+   not as unversioned alters.
 5. **Pre-migrate snapshot.** Before applying *N→N+1*, write
    `backups/pre-migrate-vN-to-vM-<timestamp>.sqlite3` via `VACUUM INTO` and
    `check_backup_file`. If the snapshot fails (disk full, permission),

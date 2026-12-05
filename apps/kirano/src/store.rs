@@ -10658,14 +10658,6 @@ impl Store {
         })
     }
 
-    /// Restore into the active local server DB (Server Mode).
-    pub fn restore_from(backup: &Path) -> Result<Self, String> {
-        let dir = data_dir()?;
-        let id = crate::local_servers::active_server_id(&dir)?
-            .ok_or_else(|| "No local server to restore into".to_string())?;
-        Self::restore_from_to_path(backup, &crate::local_servers::server_db_path(&dir, &id))
-    }
-
     /// Replace the DB at `dest` with `backup` and reopen it. The caller must
     /// have dropped any [`Store`] on `dest` first.
     pub fn restore_from_to_path(backup: &Path, dest: &Path) -> Result<Self, String> {

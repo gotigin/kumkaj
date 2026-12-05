@@ -3717,6 +3717,24 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
                 self.ui
                     .widget(cx, ids!(duress_status))
                     .set_text(cx, &plain_display_text(&status));
+                let cloud_cfg = is_owner
+                    && app_state()
+                        .lock()
+                        .unwrap()
+                        .store
+                        .as_ref()
+                        .and_then(|s| s.duress_cloud_login_configured().ok())
+                        .unwrap_or(false);
+                let cloud_status = if !is_owner {
+                    String::new()
+                } else if cloud_cfg {
+                    app_state().lock().unwrap().t("duress_cloud_on")
+                } else {
+                    app_state().lock().unwrap().t("duress_cloud_off")
+                };
+                self.ui
+                    .widget(cx, ids!(duress_cloud_status))
+                    .set_text(cx, &plain_display_text(&cloud_status));
             }
             {
                 let (paired, on_lock, on_pair) = {

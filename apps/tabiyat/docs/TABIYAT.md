@@ -48,6 +48,14 @@ refuse a newer schema) and opens the books as that backup — Owner PIN from the
 backup; template offer skipped. Once a Server exists, Settings → Backup →
 Restore is the path.
 
+**Several pharmacies on one install (owner decision 2026-12-05, vision §5) —
+in the working tree:** each pharmacy its own books under `servers/{id}/`,
+one open at a time; Server Mode: none → create the first, one → open it,
+several → the list (Open / Remove / **Create new server**); Remove and the
+Owner wipe reach one pharmacy only, behind that pharmacy's Owner PIN
+([`DESIGN.md`](../../../docs/DESIGN.md) § DeviceSetup — Server Mode;
+`local_servers.rs`, `uninstall_wipe::run_for_books`).
+
 ------------------------------------------------------------------------
 
 ## 2. Compliance posture (hard rule)

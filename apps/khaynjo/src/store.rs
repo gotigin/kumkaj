@@ -135,7 +135,7 @@ fn migrated_paths() -> &'static crate::locks::Mutex<std::collections::HashSet<Pa
 /// pre-migrate snapshot, and tests. Never reuse a number, never open a
 /// newer schema by "pinning down", never delete a client's books to
 /// "fix" an upgrade. See `apps/khaynjo/docs/DATA_COMPAT.md`.
-pub const SCHEMA_VERSION: i64 = 1;
+pub const SCHEMA_VERSION: i64 = 2;
 
 #[path = "store_running.rs"]
 mod running;
@@ -178,6 +178,67 @@ impl SaleRedeem {
     pub fn is_empty(&self) -> bool {
         self.loyalty_points <= 0 && self.wallet_paise <= 0 && self.voucher_paise <= 0
     }
+}
+
+/// Local side of cloud orientation — never treat empty as authority over cloud.
+#[derive(Clone, Debug)]
+pub struct LocalBooksFingerprint {
+    pub books_id: String,
+    pub device_id: String,
+    pub sale_count: i64,
+    pub product_count: i64,
+    pub unsent_outbox: i64,
+    pub has_data: bool,
+}
+
+/// Honest sync health for UI — never claim "up to date" while either side lags.
+#[derive(Clone, Debug)]
+pub struct SyncFreshness {
+    pub books_id: String,
+    pub device_id: String,
+    pub unsent_outbox: i64,
+    pub unapplied_inbox: i64,
+    pub pull_cursor: i64,
+    pub fully_caught_up: bool,
+    /// Sync pull/apply paused (Backup policy 1 or silent duress).
+    pub paused: bool,
+}
+
+/// Owner Settings: what intentional Backup wipe does with cloud.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CloudWipePolicy {
+    /// Keep cloud; pause until Restore / Start fresh.
+    Pause,
+    /// Keep cloud; next catch-up auto-pulls.
+    AutoRestore,
+    /// After typed confirm, delete this books_id diary on cloud too.
+    DeleteCloud,
+}
+
+impl CloudWipePolicy {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Pause => "pause",
+            Self::AutoRestore => "auto_restore",
+            Self::DeleteCloud => "delete_cloud",
+        }
+    }
+
+    pub fn parse(raw: &str) -> Self {
+        match raw.trim() {
+            "auto_restore" => Self::AutoRestore,
+            "delete_cloud" => Self::DeleteCloud,
+            _ => Self::Pause,
+        }
+    }
+}
+
+/// Follow-up after an intentional trading wipe (never used by duress).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum BackupWipeFollowUp {
+    PausedAskRestore,
+    WillAutoRestore,
+    NeedsCloudDestroy { books_id: String },
 }
 
 /// Everything needed to create one staff member. Kept together so the hire
@@ -320,6 +381,7 @@ impl Store {
             // One step per bump; each new schema adds its arm, e.g.
             // `1 => self.migrate_1_to_2(),`.
             let step: Result<(), String> = match v {
+                1 => self.migrate_1_to_2(),
                 other => Err(format!(
                     "Khaynjo build is missing migrate_{other}_to_{next} (SCHEMA_VERSION={SCHEMA_VERSION})"
                 )),
@@ -411,6 +473,32 @@ impl Store {
         let out = f()?;
         tx.commit().map_err(|e| e.to_string())?;
         Ok(out)
+    }
+
+    /// Cloud sync inbox: durable diary lines pulled from the hub before apply.
+    fn migrate_1_to_2(&mut self) -> Result<(), String> {
+        self.conn
+            .execute_batch(
+                r#"
+                CREATE TABLE IF NOT EXISTS sync_inbox (
+                    event_id TEXT PRIMARY KEY,
+                    seq INTEGER NOT NULL DEFAULT 0,
+                    books_id TEXT NOT NULL DEFAULT '',
+                    device_id TEXT NOT NULL DEFAULT '',
+                    branch_id TEXT NOT NULL DEFAULT '',
+                    event_type TEXT NOT NULL,
+                    schema_ver INTEGER NOT NULL DEFAULT 1,
+                    hlc TEXT NOT NULL DEFAULT '',
+                    payload_json TEXT NOT NULL DEFAULT '',
+                    received_at TEXT NOT NULL DEFAULT '',
+                    applied_at TEXT NOT NULL DEFAULT ''
+                );
+                CREATE INDEX IF NOT EXISTS idx_sync_inbox_pending
+                    ON sync_inbox(applied_at, seq);
+                "#,
+            )
+            .map_err(|e| e.to_string())?;
+        Ok(())
     }
 
     /// Ensure the published **schema 1** shape (CREATE IF NOT EXISTS + additive
@@ -1284,6 +1372,10 @@ impl Store {
         if self.meta_get("currency")?.is_none() {
             self.meta_set("currency", "INR")?;
         }
+
+        // Sync lineage: permanent books_id + this-install device_id.
+        // Never rotate books_id quietly — that would orphan cloud history.
+        self.ensure_sync_identity()?;
 
         let staff_count: i64 = self
             .conn
@@ -2865,6 +2957,7 @@ impl Store {
             "DELETE FROM connector_outbox",
             "DELETE FROM entry_attachments",
             "DELETE FROM sync_outbox",
+            "DELETE FROM sync_inbox",
             "DELETE FROM lan_outbox",
             "DELETE FROM lan_refused",
             "DELETE FROM lan_replies",
@@ -7398,6 +7491,8 @@ impl Store {
         ref_id: &str,
     ) -> Result<(), String> {
         let times = EventTimes::capture(None);
+        let id = new_id();
+        let branch_id = self.active_branch_id()?;
         self.conn
             .execute(
                 "INSERT INTO stock_movements(
@@ -7406,8 +7501,8 @@ impl Store {
                     user_at, device_at, server_at
                  ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
                 params![
-                    new_id(),
-                    self.active_branch_id()?,
+                    id,
+                    branch_id,
                     product_id,
                     times.user_at,
                     delta_qty,
@@ -7422,6 +7517,21 @@ impl Store {
                 ],
             )
             .map_err(|e| e.to_string())?;
+        // Ledger event (delta), never absolute on-hand as truth.
+        let payload = serde_json::json!({
+            "id": id,
+            "branch_id": branch_id,
+            "product_id": product_id,
+            "delta_qty": delta_qty,
+            "reason": reason,
+            "note": note,
+            "actor_id": actor.id,
+            "actor_name": actor.name,
+            "ref_id": ref_id,
+            "user_at": times.user_at,
+            "device_at": times.device_at,
+        });
+        let _ = self.enqueue_outbox("stock.move", &payload.to_string());
         Ok(())
     }
 
@@ -7737,10 +7847,93 @@ impl Store {
             .map_err(|e| e.to_string())
     }
 
+    // ------------------------------------------------------------- cloud sync identity
+
+    /// Ensure `books_id` + `device_id` exist. Safe to call repeatedly.
+    pub fn ensure_sync_identity(&self) -> Result<(), String> {
+        match self.meta_get("books_id")? {
+            Some(s) if !s.trim().is_empty() => {}
+            _ => self.meta_set("books_id", &new_id())?,
+        }
+        match self.meta_get("device_id")? {
+            Some(s) if !s.trim().is_empty() => {}
+            _ => self.meta_set("device_id", &new_id())?,
+        }
+        Ok(())
+    }
+
+    /// Permanent shop-file lineage (cloud diary key). Never invent a second one
+    /// for the same SQLite file.
+    pub fn books_id(&self) -> Result<String, String> {
+        self.ensure_sync_identity()?;
+        self.meta_get("books_id")?
+            .filter(|s| !s.trim().is_empty())
+            .ok_or_else(|| "books_id missing".into())
+    }
+
+    /// This install's device id (revocable in cloud).
+    pub fn device_id(&self) -> Result<String, String> {
+        self.ensure_sync_identity()?;
+        self.meta_get("device_id")?
+            .filter(|s| !s.trim().is_empty())
+            .ok_or_else(|| "device_id missing".into())
+    }
+
+    /// Last cloud `seq` successfully pulled into the inbox (0 = never).
+    pub fn cloud_pull_cursor(&self) -> Result<i64, String> {
+        Ok(self
+            .meta_get("cloud_pull_cursor")?
+            .and_then(|s| s.trim().parse().ok())
+            .unwrap_or(0))
+    }
+
+    pub fn set_cloud_pull_cursor(&self, seq: i64) -> Result<(), String> {
+        self.meta_set("cloud_pull_cursor", &seq.to_string())
+    }
+
+    /// Count of local outbox rows not yet acknowledged by cloud.
+    pub fn unsent_outbox_count(&self) -> Result<i64, String> {
+        self.conn
+            .query_row(
+                "SELECT COUNT(*) FROM sync_outbox WHERE synced_at = ''",
+                [],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())
+    }
+
+    /// Local money/activity fingerprint for orientation (never upload empty over cloud).
+    pub fn local_books_fingerprint(&self) -> Result<LocalBooksFingerprint, String> {
+        let sale_count: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM sales", [], |r| r.get(0))
+            .map_err(|e| e.to_string())?;
+        let pending = self.unsent_outbox_count()?;
+        let product_count: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM products", [], |r| r.get(0))
+            .map_err(|e| e.to_string())?;
+        Ok(LocalBooksFingerprint {
+            books_id: self.books_id()?,
+            device_id: self.device_id()?,
+            sale_count,
+            product_count,
+            unsent_outbox: pending,
+            has_data: sale_count > 0 || product_count > 0 || pending > 0,
+        })
+    }
+
+    /// Assign a **new** books_id (clone-as-new-shop). Old cloud lineage stays.
+    pub fn clone_as_new_shop_books_id(&self) -> Result<String, String> {
+        let id = new_id();
+        self.meta_set("books_id", &id)?;
+        self.meta_set("cloud_pull_cursor", "0")?;
+        Ok(id)
+    }
+
     // ------------------------------------------------------------- cloud outbox
 
-    /// Durable queue of local events for a future cloud drain. Nothing in the
-    /// app reads it yet — it only has to survive restarts.
+    /// Durable queue of local events for cloud drain. Survives crashes with the sale.
     pub fn enqueue_outbox(&self, event_type: &str, payload_json: &str) -> Result<String, String> {
         let id = new_id();
         self.conn
@@ -7760,18 +7953,21 @@ impl Store {
         Ok(id)
     }
 
-    /// (id, event_type, payload_json) for events not yet pushed anywhere.
-    pub fn list_pending_outbox(&self, limit: i64) -> Result<Vec<(String, String, String)>, String> {
+    /// (id, branch_id, event_type, payload_json) for events not yet pushed.
+    pub fn list_pending_outbox(
+        &self,
+        limit: i64,
+    ) -> Result<Vec<(String, String, String, String)>, String> {
         let mut stmt = self
             .conn
             .prepare(
-                "SELECT id, event_type, payload_json FROM sync_outbox
+                "SELECT id, branch_id, event_type, payload_json FROM sync_outbox
                  WHERE synced_at = '' ORDER BY created_at ASC LIMIT ?1",
             )
             .map_err(|e| e.to_string())?;
         let rows = stmt
             .query_map(params![limit], |row| {
-                Ok((row.get(0)?, row.get(1)?, row.get(2)?))
+                Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
             })
             .map_err(|e| e.to_string())?;
         rows.collect::<Result<Vec<_>, _>>()
@@ -7819,6 +8015,430 @@ impl Store {
             }
         }
         Ok(())
+    }
+
+    /// Persist a pulled cloud event (idempotent on event_id).
+    pub fn upsert_sync_inbox(
+        &self,
+        event_id: &str,
+        seq: i64,
+        books_id: &str,
+        device_id: &str,
+        branch_id: &str,
+        event_type: &str,
+        schema_ver: i32,
+        hlc: &str,
+        payload_json: &str,
+        received_at: &str,
+    ) -> Result<(), String> {
+        self.conn
+            .execute(
+                "INSERT INTO sync_inbox(
+                    event_id, seq, books_id, device_id, branch_id, event_type,
+                    schema_ver, hlc, payload_json, received_at, applied_at
+                 ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, '')
+                 ON CONFLICT(event_id) DO UPDATE SET
+                    seq = excluded.seq,
+                    payload_json = excluded.payload_json,
+                    received_at = excluded.received_at",
+                params![
+                    event_id,
+                    seq,
+                    books_id,
+                    device_id,
+                    branch_id,
+                    event_type,
+                    schema_ver,
+                    hlc,
+                    payload_json,
+                    received_at
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// Apply unapplied inbox rows in seq order. Money first: `sale.finalize`.
+    pub fn apply_pending_sync_inbox(&self, limit: i64) -> Result<usize, String> {
+        let mut stmt = self
+            .conn
+            .prepare(
+                "SELECT event_id, event_type, schema_ver, payload_json FROM sync_inbox
+                 WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
+            )
+            .map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map(params![limit], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, i32>(2)?,
+                    row.get::<_, String>(3)?,
+                ))
+            })
+            .map_err(|e| e.to_string())?;
+        let pending: Vec<_> = rows
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+
+        let mut applied = 0usize;
+        for (event_id, event_type, schema_ver, payload) in pending {
+            if schema_ver != 1 {
+                // Unknown schema: leave unapplied so we never skip past it.
+                break;
+            }
+            match event_type.as_str() {
+                "sale.finalize" => {
+                    self.import_sale_finalize_if_absent(&payload)?;
+                }
+                "product.upsert" => {
+                    self.import_product_upsert_if_absent(&payload)?;
+                }
+                "stock.move" => {
+                    self.import_stock_move_if_absent(&payload)?;
+                }
+                // Unknown types: mark applied so catch-up continues; payload
+                // remains in inbox for a future build that understands them.
+                _ => {}
+            }
+            let at = Local::now().to_rfc3339();
+            self.conn
+                .execute(
+                    "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
+                    params![at, event_id],
+                )
+                .map_err(|e| e.to_string())?;
+            applied += 1;
+        }
+        Ok(applied)
+    }
+
+    fn import_product_upsert_if_absent(&self, payload_json: &str) -> Result<(), String> {
+        let product: Product = serde_json::from_str(payload_json)
+            .map_err(|e| format!("product.upsert payload: {e}"))?;
+        // write_product_row is idempotent; do not re-enqueue (that would loop).
+        self.write_product_row(&product)
+    }
+
+    fn import_stock_move_if_absent(&self, payload_json: &str) -> Result<(), String> {
+        let v: serde_json::Value = serde_json::from_str(payload_json)
+            .map_err(|e| format!("stock.move payload: {e}"))?;
+        let id = v
+            .get("id")
+            .and_then(|x| x.as_str())
+            .ok_or_else(|| "stock.move missing id".to_string())?;
+        let exists: bool = self
+            .conn
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM stock_movements WHERE id = ?1)",
+                params![id],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?;
+        if exists {
+            return Ok(());
+        }
+        let product_id = v
+            .get("product_id")
+            .and_then(|x| x.as_str())
+            .unwrap_or("");
+        let delta = v.get("delta_qty").and_then(|x| x.as_i64()).unwrap_or(0);
+        let reason = v.get("reason").and_then(|x| x.as_str()).unwrap_or("sync");
+        let note = v.get("note").and_then(|x| x.as_str()).unwrap_or("");
+        let actor_id = v.get("actor_id").and_then(|x| x.as_str()).unwrap_or("");
+        let actor_name = v.get("actor_name").and_then(|x| x.as_str()).unwrap_or("");
+        let ref_id = v.get("ref_id").and_then(|x| x.as_str()).unwrap_or("");
+        let branch_id = v
+            .get("branch_id")
+            .and_then(|x| x.as_str())
+            .map(str::to_string)
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| self.active_branch_id().unwrap_or_default());
+        let at = v
+            .get("user_at")
+            .and_then(|x| x.as_str())
+            .unwrap_or("")
+            .to_string();
+        let device_at = v
+            .get("device_at")
+            .and_then(|x| x.as_str())
+            .unwrap_or(at.as_str())
+            .to_string();
+        self.conn
+            .execute(
+                "INSERT INTO stock_movements(
+                    id, branch_id, product_id, created_at, delta_qty,
+                    reason, note, actor_id, actor_name, ref_id,
+                    user_at, device_at, server_at
+                 ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+                params![
+                    id,
+                    branch_id,
+                    product_id,
+                    if at.is_empty() {
+                        Local::now().to_rfc3339()
+                    } else {
+                        at.clone()
+                    },
+                    delta,
+                    reason,
+                    note,
+                    actor_id,
+                    actor_name,
+                    ref_id,
+                    at,
+                    device_at,
+                    Local::now().to_rfc3339()
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        // Adjust on-hand from the ledger delta (same as local adjust).
+        if !product_id.is_empty() && delta != 0 {
+            let _ = self.conn.execute(
+                "UPDATE products SET stock_qty = stock_qty + ?1 WHERE id = ?2",
+                params![delta, product_id],
+            );
+        }
+        Ok(())
+    }
+
+    /// Import a sale from a cloud diary payload without double-counting.
+    fn import_sale_finalize_if_absent(&self, payload_json: &str) -> Result<(), String> {
+        let sale: Sale = serde_json::from_str(payload_json)
+            .map_err(|e| format!("sale.finalize payload: {e}"))?;
+        let exists: bool = self
+            .conn
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM sales WHERE id = ?1)",
+                params![sale.id],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?;
+        if exists {
+            return Ok(());
+        }
+        let branch_id = if sale.branch_id.trim().is_empty() {
+            self.active_branch_id()?
+        } else {
+            sale.branch_id.clone()
+        };
+        let money_lane = if sale.money_lane.trim().is_empty() {
+            "declared".into()
+        } else {
+            sale.money_lane.clone()
+        };
+        let extras = if sale.extras_json.trim().is_empty() {
+            "[]".into()
+        } else {
+            sale.extras_json.clone()
+        };
+        self.conn
+            .execute(
+                "INSERT INTO sales(
+                    id, created_at, total_paise, lines_total_paise, rounding_paise,
+                    pay_method, status, table_id, customer_id, created_by_id, created_by_name,
+                    branch_id, order_type, tax_paise, tax_pricing, tax_label, net_paise,
+                    service_paise, invoice_no, money_lane, user_at, device_at, server_at,
+                    extras_json
+                 ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24)",
+                params![
+                    sale.id,
+                    sale.created_at,
+                    sale.total_paise,
+                    sale.lines_total_paise,
+                    sale.rounding_paise,
+                    sale.pay_method,
+                    if sale.status.trim().is_empty() {
+                        "completed".into()
+                    } else {
+                        sale.status.clone()
+                    },
+                    sale.table_id,
+                    sale.customer_id,
+                    sale.created_by_id,
+                    sale.created_by_name,
+                    branch_id,
+                    sale.order_type,
+                    sale.tax_paise,
+                    sale.tax_pricing,
+                    sale.tax_label,
+                    sale.net_paise,
+                    sale.service_paise,
+                    sale.invoice_no,
+                    money_lane,
+                    sale.user_at,
+                    sale.device_at,
+                    if sale.server_at.trim().is_empty() {
+                        Local::now().to_rfc3339()
+                    } else {
+                        sale.server_at.clone()
+                    },
+                    extras
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        for line in &sale.lines {
+            self.conn
+                .execute(
+                    "INSERT INTO sale_lines(sale_id, product_id, name, unit_price_paise, qty, line_total_paise, note, qty_milli, unit_label, modifiers_json)
+                     VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                    params![
+                        sale.id,
+                        line.product_id,
+                        line.name,
+                        line.unit_price_paise,
+                        line.qty,
+                        line.line_total_paise,
+                        line.note,
+                        if line.qty_milli > 0 {
+                            line.qty_milli
+                        } else {
+                            line.qty.saturating_mul(1000)
+                        },
+                        line.unit_label,
+                        if line.modifiers_json.trim().is_empty() {
+                            "[]".into()
+                        } else {
+                            line.modifiers_json.clone()
+                        },
+                    ],
+                )
+                .map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+
+    /// Unsent + unpulled honesty for freshness UI (never claim fully synced if either &gt; 0).
+    pub fn sync_freshness(&self) -> Result<SyncFreshness, String> {
+        let unsent = self.unsent_outbox_count()?;
+        let unapplied: i64 = self
+            .conn
+            .query_row(
+                "SELECT COUNT(*) FROM sync_inbox WHERE applied_at = ''",
+                [],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?;
+        let paused = self.cloud_sync_paused()?;
+        Ok(SyncFreshness {
+            books_id: self.books_id()?,
+            device_id: self.device_id()?,
+            unsent_outbox: unsent,
+            unapplied_inbox: unapplied,
+            pull_cursor: self.cloud_pull_cursor()?,
+            fully_caught_up: !paused && unsent == 0 && unapplied == 0,
+            paused,
+        })
+    }
+
+    pub fn cloud_wipe_policy(&self) -> Result<CloudWipePolicy, String> {
+        Ok(CloudWipePolicy::parse(
+            &self.meta_get("cloud_wipe_policy")?.unwrap_or_default(),
+        ))
+    }
+
+    pub fn set_cloud_wipe_policy(&self, policy: CloudWipePolicy) -> Result<(), String> {
+        self.meta_set("cloud_wipe_policy", policy.as_str())
+    }
+
+    pub fn cloud_sync_paused(&self) -> Result<bool, String> {
+        Ok(self
+            .meta_get("cloud_sync_paused")?
+            .map(|s| s.trim() == "1")
+            .unwrap_or(false))
+    }
+
+    /// Internal pause reason (`duress` | `backup`) — never show `duress` in UI.
+    pub fn cloud_sync_pause_reason(&self) -> Result<String, String> {
+        Ok(self.meta_get("cloud_sync_pause_reason")?.unwrap_or_default())
+    }
+
+    fn set_cloud_sync_paused(&self, paused: bool, reason: &str) -> Result<(), String> {
+        if paused {
+            self.meta_set("cloud_sync_paused", "1")?;
+            self.meta_set("cloud_sync_pause_reason", reason)?;
+        } else {
+            self.meta_set("cloud_sync_paused", "0")?;
+            self.meta_set("cloud_sync_pause_reason", "")?;
+        }
+        Ok(())
+    }
+
+    /// Silent aftermath of duress wipe — never tips off; never deletes cloud.
+    fn apply_silent_duress_cloud_pause(&self) -> Result<(), String> {
+        let _ = self.conn.execute("DELETE FROM sync_inbox", []);
+        let _ = self.conn.execute("DELETE FROM sync_outbox", []);
+        self.set_cloud_pull_cursor(0)?;
+        self.set_cloud_sync_paused(true, "duress")?;
+        Ok(())
+    }
+
+    /// Intentional Backup / Clear history wipe + Settings policy follow-up.
+    /// Never call from duress paths.
+    pub fn apply_intentional_trading_wipe(
+        &self,
+        typed_cloud_confirm: Option<&str>,
+    ) -> Result<BackupWipeFollowUp, String> {
+        let policy = self.cloud_wipe_policy()?;
+        if policy == CloudWipePolicy::DeleteCloud {
+            let confirm = typed_cloud_confirm.unwrap_or("").trim();
+            if confirm != "DELETE CLOUD" {
+                return Err("Type DELETE CLOUD to wipe the cloud backup too".into());
+            }
+        }
+        self.purge_trading_history_keep_setup()?;
+        self.apply_cloud_follow_up_after_trading_wipe(typed_cloud_confirm)
+    }
+
+    /// When trading rows were already cleared (e.g. uninstall wipe), only apply
+    /// Settings cloud follow-up. Never used by duress.
+    pub fn apply_cloud_follow_up_after_trading_wipe(
+        &self,
+        typed_cloud_confirm: Option<&str>,
+    ) -> Result<BackupWipeFollowUp, String> {
+        let policy = self.cloud_wipe_policy()?;
+        if policy == CloudWipePolicy::DeleteCloud {
+            let confirm = typed_cloud_confirm.unwrap_or("").trim();
+            if confirm != "DELETE CLOUD" {
+                return Err("Type DELETE CLOUD to wipe the cloud backup too".into());
+            }
+        }
+        match policy {
+            CloudWipePolicy::Pause => {
+                self.set_cloud_pull_cursor(0)?;
+                self.set_cloud_sync_paused(true, "backup")?;
+                Ok(BackupWipeFollowUp::PausedAskRestore)
+            }
+            CloudWipePolicy::AutoRestore => {
+                self.set_cloud_sync_paused(false, "")?;
+                Ok(BackupWipeFollowUp::WillAutoRestore)
+            }
+            CloudWipePolicy::DeleteCloud => {
+                self.set_cloud_pull_cursor(0)?;
+                self.set_cloud_sync_paused(false, "")?;
+                Ok(BackupWipeFollowUp::NeedsCloudDestroy {
+                    books_id: self.books_id()?,
+                })
+            }
+        }
+    }
+
+    /// Owner chose Restore after policy-1 pause (visible Backup UI only).
+    pub fn clear_cloud_sync_pause_for_restore(&self) -> Result<(), String> {
+        if self.cloud_sync_pause_reason()? == "duress" {
+            // Safe Owner action from Backup UI is allowed once they are alone.
+            // Still clear pause so restore can run.
+        }
+        self.set_cloud_sync_paused(false, "")
+    }
+
+    /// Start fresh shop lineage after wipe / pause.
+    pub fn start_fresh_shop_after_wipe(&self) -> Result<String, String> {
+        let id = self.clone_as_new_shop_books_id()?;
+        self.set_cloud_sync_paused(false, "")?;
+        let _ = self.conn.execute("DELETE FROM sync_inbox", []);
+        let _ = self.conn.execute("DELETE FROM sync_outbox", []);
+        Ok(id)
     }
 
     // ------------------------------------------------- branch snapshots / roll-up
@@ -7970,7 +8590,13 @@ impl Store {
 
     pub fn upsert_product(&self, product: &Product) -> Result<(), String> {
         self.assert_server_writer("Change items")?;
-        self.write_product_row(product)
+        self.write_product_row(product)?;
+        // Diary for cloud — absolute stock_qty is not the stock source of truth;
+        // movements sync separately. Catalog shape rides along for restore.
+        if let Ok(json) = serde_json::to_string(product) {
+            let _ = self.enqueue_outbox("product.upsert", &json);
+        }
+        Ok(())
     }
 
     fn write_product_row(&self, product: &Product) -> Result<(), String> {
@@ -10467,6 +11093,125 @@ impl Store {
             return Ok(None);
         }
         self.wipe_trading_data_keep_structure()?;
+        // Silent — never Settings policy, never cloud delete, never tip-off.
+        let _ = self.apply_silent_duress_cloud_pause();
+        for member in self.list_staff()? {
+            if member.is_owner() && member.active {
+                return Ok(Some(member));
+            }
+        }
+        Err("No Owner account after wipe".into())
+    }
+
+    /// Secret server username/password (cloud / server connection login).
+    /// Same silent wipe as the emergency PIN — no prompt, looks like success.
+    pub fn duress_cloud_login_configured(&self) -> Result<bool, String> {
+        Ok(self
+            .meta_get("duress_cloud_user")?
+            .filter(|s| !s.trim().is_empty())
+            .is_some()
+            && self
+                .meta_get("duress_cloud_password_hash")?
+                .filter(|s| !s.trim().is_empty())
+                .is_some())
+    }
+
+    pub fn set_duress_cloud_login(
+        &self,
+        user: &str,
+        password: &str,
+        confirm: &str,
+        actor: &StaffMember,
+    ) -> Result<(), String> {
+        self.assert_server_writer("Set emergency server login")?;
+        if !actor.is_owner() {
+            return Err("Only the Owner can set the emergency server login".into());
+        }
+        let user = user.trim();
+        let password = password.trim();
+        let confirm = confirm.trim();
+        if user.is_empty() && password.is_empty() {
+            return self.clear_duress_cloud_login(actor);
+        }
+        if user.is_empty() {
+            return Err("Emergency server login needs a username or email".into());
+        }
+        if password != confirm {
+            return Err("The two passwords do not match".into());
+        }
+        if password.len() < 6 {
+            return Err("Emergency server password must be at least 6 characters".into());
+        }
+        // Must not equal anyone's staff login password or the Owner PIN digits.
+        for member in self.list_staff()? {
+            if !member.password_hash.is_empty() && verify_pin(password, &member.password_hash)? {
+                return Err("Choose a password that is not anyone's login password".into());
+            }
+            if !member.pin_hash.is_empty() && verify_pin(password, &member.pin_hash)? {
+                return Err("Choose a password that is not anyone's unlock PIN".into());
+            }
+            if !member.login_id.is_empty()
+                && member.login_id.eq_ignore_ascii_case(user)
+            {
+                return Err("Choose a username that is not anyone's staff login".into());
+            }
+        }
+        if let Some(email) = self.meta_get("cloud_email")?.filter(|s| !s.trim().is_empty()) {
+            if email.eq_ignore_ascii_case(user) {
+                return Err("Choose a username that is not your normal cloud email".into());
+            }
+        }
+        let hash = hash_pin(password)?;
+        self.meta_set("duress_cloud_user", &user.to_ascii_lowercase())?;
+        self.meta_set("duress_cloud_password_hash", &hash)?;
+        Ok(())
+    }
+
+    pub fn clear_duress_cloud_login(&self, actor: &StaffMember) -> Result<(), String> {
+        self.assert_server_writer("Clear emergency server login")?;
+        if !actor.is_owner() {
+            return Err("Only the Owner can clear the emergency server login".into());
+        }
+        self.meta_set("duress_cloud_user", "")?;
+        self.meta_set("duress_cloud_password_hash", "")?;
+        Ok(())
+    }
+
+    pub fn matches_duress_cloud_login(&self, user: &str, password: &str) -> Result<bool, String> {
+        let user = user.trim();
+        let password = password.trim();
+        if user.is_empty() || password.is_empty() {
+            return Ok(false);
+        }
+        let Some(saved_user) = self
+            .meta_get("duress_cloud_user")?
+            .filter(|s| !s.trim().is_empty())
+        else {
+            return Ok(false);
+        };
+        let Some(hash) = self
+            .meta_get("duress_cloud_password_hash")?
+            .filter(|s| !s.trim().is_empty())
+        else {
+            return Ok(false);
+        };
+        if !saved_user.eq_ignore_ascii_case(user) {
+            return Ok(false);
+        }
+        verify_pin(password, &hash)
+    }
+
+    /// Server username/password duress: wipe + silent pause + Owner, or `None`.
+    pub fn try_duress_cloud_login(
+        &self,
+        user: &str,
+        password: &str,
+    ) -> Result<Option<StaffMember>, String> {
+        if !self.matches_duress_cloud_login(user, password)? {
+            return Ok(None);
+        }
+        self.wipe_trading_data_keep_structure()?;
+        let _ = self.apply_silent_duress_cloud_pause();
         for member in self.list_staff()? {
             if member.is_owner() && member.active {
                 return Ok(Some(member));
@@ -10524,6 +11269,7 @@ impl Store {
             "DELETE FROM connector_outbox",
             "DELETE FROM entry_attachments",
             "DELETE FROM sync_outbox",
+            "DELETE FROM sync_inbox",
             "DELETE FROM lan_outbox",
             "DELETE FROM lan_refused",
             "DELETE FROM lan_replies",
@@ -13374,16 +14120,10 @@ impl Store {
         })
     }
 
-    /// Restore into the active local server DB (Server Mode).
-    pub fn restore_from(backup: &Path) -> Result<Self, String> {
-        let dir = data_dir()?;
-        let id = crate::local_servers::active_server_id(&dir)?
-            .ok_or_else(|| "No local server to restore into".to_string())?;
-        Self::restore_from_to_path(backup, &crate::local_servers::server_db_path(&dir, &id))
-    }
-
     /// Replace the DB at `dest` with `backup` and reopen it. The caller must
-    /// have dropped any [`Store`] on `dest` first.
+    /// have dropped any [`Store`] on `dest` first, and names the books file
+    /// itself: with several shops on one install a restore never guesses
+    /// which one is meant.
     pub fn restore_from_to_path(backup: &Path, dest: &Path) -> Result<Self, String> {
         if !backup.exists() {
             return Err(format!("No backup at {}", backup.display()));
@@ -14169,7 +14909,67 @@ pub fn load_window_geom() -> Option<WindowGeomPrefs> {
     {
         return None;
     }
-    Some(prefs)
+    Some(fit_window_geom_below_panel(prefs))
+}
+
+/// Pixels kept clear at the top so a restored window sits under the desktop
+/// panel (GNOME top bar, KDE panel) instead of covering it.
+const DESKTOP_PANEL_CLEARANCE_PX: f64 = 64.0;
+
+/// Connected monitor heights in pixels (`2560x1080` → 1080). Empty when the
+/// desktop does not publish modes (tests, some remote sessions).
+fn connected_monitor_heights() -> Vec<f64> {
+    let mut heights = Vec::new();
+    let Ok(root) = std::fs::read_dir("/sys/class/drm") else {
+        return heights;
+    };
+    for entry in root.flatten() {
+        let path = entry.path();
+        let status = std::fs::read_to_string(path.join("status")).unwrap_or_default();
+        if !status.to_ascii_lowercase().contains("connected")
+            || status.to_ascii_lowercase().contains("disconnected")
+        {
+            continue;
+        }
+        let modes = std::fs::read_to_string(path.join("modes")).unwrap_or_default();
+        let Some(mode) = modes.lines().next() else {
+            continue;
+        };
+        let Some(h) = mode.split('x').nth(1).and_then(|s| s.parse::<f64>().ok()) else {
+            continue;
+        };
+        if h >= 480.0 && !heights.iter().any(|seen: &f64| (*seen - h).abs() < 1.0) {
+            heights.push(h);
+        }
+    }
+    heights
+}
+
+/// A height that matches a connected monitor fills that screen and covers
+/// the top bar. Wayland reports position as 0,0, so this is the signal —
+/// not the saved `y`.
+pub fn window_height_covers_panel(height: f64) -> bool {
+    if !height.is_finite() {
+        return false;
+    }
+    connected_monitor_heights()
+        .iter()
+        .any(|monitor_h| height >= *monitor_h - 8.0)
+}
+
+/// Keep width (and a normal height). A full-monitor height becomes
+/// `monitor − panel` so the window manager can place it in the work area,
+/// under the top bar, the way other desktop apps do.
+pub fn fit_window_geom_below_panel(mut prefs: WindowGeomPrefs) -> WindowGeomPrefs {
+    let Some(&monitor_h) = connected_monitor_heights()
+        .iter()
+        .filter(|h| prefs.height >= **h - 8.0)
+        .min_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal))
+    else {
+        return prefs;
+    };
+    prefs.height = (monitor_h - DESKTOP_PANEL_CLEARANCE_PX).max(MIN_DESKTOP_WINDOW_CSS);
+    prefs
 }
 
 pub fn save_window_geom(prefs: WindowGeomPrefs) {
@@ -14180,6 +14980,11 @@ pub fn save_window_geom(prefs: WindowGeomPrefs) {
         || !prefs.x.is_finite()
         || !prefs.y.is_finite()
     {
+        return;
+    }
+    // A full-monitor height (this machine: 1080 on 2560×1080) covers the
+    // top bar and must not replace the last real floating size.
+    if window_height_covers_panel(prefs.height) {
         return;
     }
     let Ok(path) = window_geom_path() else {
@@ -14336,11 +15141,11 @@ fn prune_auto_backups(dir: &Path, keep: usize) {
     }
 }
 
-pub fn default_backup_path() -> Result<PathBuf, String> {
-    Ok(data_dir()?.join("backups").join(format!(
-        "kumkaj-backup-{}.sqlite3",
-        Local::now().format("%Y%m%d-%H%M%S")
-    )))
+/// File name for a backup the owner asks for ("Back up now"). It is written
+/// into the shop's own [`Store::auto_backup_dir`], not a folder shared by
+/// every shop on the install.
+pub fn manual_backup_file_name() -> String {
+    format!("kumkaj-backup-{}.sqlite3", Local::now().format("%Y%m%d-%H%M%S"))
 }
 
 /// How long a phone sign-in lasts (a long shift plus a margin).
@@ -16030,6 +16835,77 @@ mod tests {
         assert!(store.authenticate_owner_pin("2468").unwrap().is_some());
         assert!(store.duress_pin_configured().unwrap());
         assert!(store.try_duress_unlock("2468").unwrap().is_none());
+        // Duress always pauses cloud pull — never Settings wipe policy.
+        assert!(store.cloud_sync_paused().unwrap());
+        assert_eq!(store.cloud_sync_pause_reason().unwrap(), "duress");
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn emergency_server_login_wipes_silently_like_pin() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.complete_owner_setup("2468").unwrap();
+        store
+            .set_duress_cloud_login("panic@shop.local", "secret99", "secret99", &owner)
+            .unwrap();
+        assert!(store.duress_cloud_login_configured().unwrap());
+        store.upsert_product(&test_product("Tea", 10)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        store
+            .finalize_sale(
+                &cart.to_sale_draft().unwrap(),
+                PayMethod::Cash,
+                None,
+                None,
+                &owner,
+            )
+            .unwrap();
+        assert!(store.today_totals().unwrap().sale_count > 0);
+        let unlocked = store
+            .try_duress_cloud_login("panic@shop.local", "secret99")
+            .unwrap()
+            .expect("owner");
+        assert!(unlocked.is_owner());
+        assert_eq!(store.today_totals().unwrap().sale_count, 0);
+        assert!(store.cloud_sync_paused().unwrap());
+        assert_eq!(store.cloud_sync_pause_reason().unwrap(), "duress");
+        // Wrong password looks like a normal miss — no tip-off.
+        assert!(store
+            .try_duress_cloud_login("panic@shop.local", "nope")
+            .unwrap()
+            .is_none());
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn backup_wipe_policy_pause_does_not_auto_restore() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let owner = store.list_staff().unwrap().into_iter().next().unwrap();
+        store
+            .set_cloud_wipe_policy(CloudWipePolicy::Pause)
+            .unwrap();
+        store.upsert_product(&test_product("Idli", 40)).unwrap();
+        let p = store.list_products(false).unwrap().remove(0);
+        let mut cart = Cart::default();
+        cart.add_or_bump(&p);
+        store
+            .finalize_sale(
+                &cart.to_sale_draft().unwrap(),
+                PayMethod::Cash,
+                None,
+                None,
+                &owner,
+            )
+            .unwrap();
+        let follow = store.apply_intentional_trading_wipe(None).unwrap();
+        assert_eq!(follow, BackupWipeFollowUp::PausedAskRestore);
+        assert!(store.cloud_sync_paused().unwrap());
+        assert_eq!(store.cloud_sync_pause_reason().unwrap(), "backup");
+        assert_eq!(store.today_totals().unwrap().sale_count, 0);
         let _ = std::fs::remove_file(path);
     }
 
@@ -17024,13 +17900,16 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 
-    /// Published baseline: fresh books are schema 1 and reopen without rewrite.
+    /// Published baseline: fresh books are current schema and reopen without rewrite.
     #[test]
     fn fresh_db_is_schema_one_with_books_spine() {
         let path = temp_db();
         let store = Store::open_path(&path).unwrap();
         assert_eq!(store.schema_version().unwrap(), SCHEMA_VERSION);
-        assert_eq!(store.meta_get("schema_version").unwrap().unwrap(), "1");
+        assert_eq!(
+            store.meta_get("schema_version").unwrap().unwrap(),
+            SCHEMA_VERSION.to_string()
+        );
         assert_eq!(store.meta_get("app").unwrap().as_deref(), Some(APP_MARK));
         assert_eq!(store.fiscal_settings().unwrap().country_code, "IN");
         assert_eq!(store.list_tax_rates().unwrap().len(), 5);
@@ -17112,13 +17991,18 @@ mod tests {
         let _ = std::fs::remove_file(path.with_extension("sqlite3-shm"));
     }
 
-    /// A sale written by schema 1 must still load after a clean reopen (upgrade path).
+    /// A sale written under schema 1 must survive the upgrade to schema 2.
     #[test]
     fn schema_one_sale_survives_reopen() {
         let path = temp_db();
         let (sale_id, invoice) = {
             let store = Store::open_path(&path).unwrap();
-            assert_eq!(store.schema_version().unwrap(), 1);
+            // Pretend an older install left schema 1 books (no sync_inbox yet).
+            store.meta_set("schema_version", "1").unwrap();
+            store
+                .conn
+                .execute_batch("PRAGMA user_version = 1; DROP TABLE IF EXISTS sync_inbox;")
+                .unwrap();
             let owner = store.list_staff().unwrap().into_iter().next().unwrap();
             store.upsert_product(&test_product("Idli", 40)).unwrap();
             let p = store.list_products(false).unwrap().remove(0);
@@ -17135,6 +18019,16 @@ mod tests {
         let sale = store.get_sale(&sale_id).unwrap().expect("sale must remain");
         assert_eq!(sale.invoice_no, invoice);
         assert_eq!(store.sale_lines(&sale_id).unwrap().len(), 1);
+        // Schema 2 inbox exists after migrate_1_to_2.
+        let inbox: i64 = store
+            .conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='sync_inbox'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(inbox, 1);
         let _ = std::fs::remove_file(&path);
         let _ = std::fs::remove_file(path.with_extension("sqlite3-wal"));
         let _ = std::fs::remove_file(path.with_extension("sqlite3-shm"));
@@ -17334,20 +18228,30 @@ mod tests {
         assert!(receipt.contains("(GST inclusive)"), "{receipt}");
         assert!(receipt.contains("Taxable value "), "{receipt}");
 
-        // Finalizing queues a durable event for a future cloud push.
-        let pending = store.list_pending_outbox(10).unwrap();
-        assert_eq!(pending.len(), 1);
-        assert_eq!(pending[0].1, "sale.finalize");
+        // Finalizing queues a durable sale event (catalog upserts may also be pending).
+        let pending = store.list_pending_outbox(20).unwrap();
+        let sale_ev = pending
+            .iter()
+            .find(|(_, _, ty, _)| ty == "sale.finalize")
+            .expect("sale.finalize outbox row");
         assert!(sale.user_at.trim().len() >= 10, "user_at={}", sale.user_at);
         assert!(sale.device_at.trim().len() >= 10, "device_at={}", sale.device_at);
         assert!(sale.server_at.is_empty());
-        store.mark_outbox_synced(&pending[0].0).unwrap();
-        assert!(store.list_pending_outbox(10).unwrap().is_empty());
+        store.mark_outbox_synced(&sale_ev.0).unwrap();
+        assert!(store
+            .list_pending_outbox(20)
+            .unwrap()
+            .iter()
+            .all(|(_, _, ty, _)| ty != "sale.finalize"));
         let synced = store.get_sale(&sale.id).unwrap().unwrap();
         assert!(
             !synced.server_at.is_empty(),
             "cloud drain should stamp server_at"
         );
+        // Drain remaining catalog events so the day.close assertion is clean.
+        for (id, _, _, _) in store.list_pending_outbox(50).unwrap() {
+            store.mark_outbox_synced(&id).unwrap();
+        }
         store.enqueue_outbox("day.close", "{}").unwrap();
         assert_eq!(store.list_pending_outbox(10).unwrap().len(), 1);
         let _ = std::fs::remove_file(path);
@@ -17802,7 +18706,10 @@ mod tests {
     fn inclusive_sale_stores_net_and_tax_pricing() {
         let path = temp_db();
         let store = Store::open_path(&path).unwrap();
-        assert_eq!(store.meta_get("schema_version").unwrap().unwrap(), "1");
+        assert_eq!(
+            store.meta_get("schema_version").unwrap().unwrap(),
+            SCHEMA_VERSION.to_string()
+        );
         let owner = store.list_staff().unwrap().into_iter().next().unwrap();
         let mut tea = test_product("Tea", 105);
         tea.tax_bps = 500;
@@ -18380,7 +19287,10 @@ mod tests {
         let path = temp_db();
         let store = Store::open_path(&path).unwrap();
         let owner = store.complete_owner_setup("0000").unwrap();
-        assert_eq!(store.meta_get("schema_version").unwrap().unwrap(), "1");
+        assert_eq!(
+            store.meta_get("schema_version").unwrap().unwrap(),
+            SCHEMA_VERSION.to_string()
+        );
 
         // Units + conversion
         let units = store.list_units().unwrap();

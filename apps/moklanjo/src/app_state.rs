@@ -33,9 +33,9 @@ struct AppState {
     must_confirm_device_role: bool,
     /// DeviceSetup / Settings: follow OS language vs a fixed catalogue pick.
     language_follow_platform: bool,
-    /// Legacy flag; offline LAN never shows multi-server pick (kept false).
+    /// DeviceSetup is showing the servers on this install (open / create / remove).
     picking_server: bool,
-    /// Registry rows (offline: at most one active shop server).
+    /// Registry rows: one books file per shop on this install.
     local_servers: Vec<LocalServerInfo>,
     /// Settings → Backup wipe checkboxes (Owner; same categories as Windows uninstall).
     wipe_sel_trading: bool,
