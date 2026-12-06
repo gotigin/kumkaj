@@ -48,7 +48,7 @@ is `multi-server-messaging-wave`; nothing of it is deployed anywhere.
 |---|---|---|
 | 0 | Docs and rule say "several shops per install" | **Done** |
 | 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. Not yet on Android or Windows |
-| 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks). **The app's sync round against it not yet run**; the three sibling clouds are untouched |
+| 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks); Khaynjo's own sync round passes against it (unpaid → mock purchase → push → pull, stock kept). The three sibling clouds are untouched |
 | 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM. Defects found afterwards (list below). Not yet with a real SIM |
 | 3a | WhatsApp through Wadhu Connect | **Not started** on the Kumkaj side. A real send is blocked until Wadhu ships per-client connections |
 | 3c | Cloud SMS | **Not started.** Price, provider and the rules are not decided |
@@ -455,10 +455,9 @@ In this order:
 3. ~~Cloud service hardening (items 11–17), then the smoke on the isolated
    stack~~ — done 2026-12-06; an independent review of it is still to run.
 4. Khaynjo app cloud fixes — items 5–9 done 2026-12-06; of item 10 the on-
-   screen link state is left (needs words). To do once the service work has
-   landed: run the end-to-end test of the app's sync round against the
-   isolated API (`cargo test -p kumkaj-khaynjo --lib -- --ignored
-   against_a_local_cloud`, with `KHAYNJO_CLOUD_API_BASE` set to it).
+   screen link state is left (needs words). ~~The end-to-end test of the
+   app's sync round against the isolated API~~ — passed 2026-12-06 (§ Test
+   verdicts).
 5. ~~Khaynjo site (items 18–19)~~ — done without new texts 2026-12-06,
    checked headless against a stand-in API; a run against the isolated API is left.
 6. Words, once they are final: translate the new app and site texts (and, if
@@ -620,6 +619,17 @@ test` "test result: ok. 28 passed; 0 failed; 18 ignored"; Postgres "test
 result: ok. 18 passed; 0 failed"; shop-smoke again "checks: 88 passed, 0
 failed, 0 skipped".
 
+Khaynjo's sync round against that isolated API (same day, a new account, a
+shop with one item, `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:18180
+./scripts/check-tests-never-print.sh khaynjo -- --lib -- --ignored
+against_a_local_cloud`): "test result: ok. 1 passed; 0 failed; 0 ignored; 0
+measured; 555 filtered out"; "no-print check clean". The test walks: an
+unpaid shop is a state, not an error, and sends nothing; a mock checkout
+names the shop; the paid round sends what waited; a rename pushed and
+pulled back keeps the count on hand (8); another account cannot take the
+shop's id (409). Read back from the database: the account, the shop with
+its name, 2 events, a `live_cloud` entitlement.
+
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
 test capture).
@@ -693,7 +703,12 @@ the lock-screen sign-in (item 4); Khaynjo's app-side cloud fixes (items
 5–9, 10 in its first wordless form); the cloud service hardening (items
 11–17, smoke 88/88 on an isolated stack); the site's checkout fixes
 without new texts (items 18–19; a headless run of the real pages against a
-stand-in API, 63 checks); a push from an unregistered device refused.
+stand-in API, 63 checks); a push from an unregistered device refused;
+Khaynjo's sync round against an isolated API (passed; rerun it after any
+change to cloud_sync.rs: start the API as in § How to continue, then
+`KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
+./scripts/check-tests-never-print.sh khaynjo -- --lib -- --ignored
+against_a_local_cloud`).
 
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
@@ -703,12 +718,9 @@ have landed since this was written:
    2026-12-06 and write to target/ms-wave/review/{cloud,apps,site}.md — if
    those files exist, read them instead of reviewing again. Repair what is
    confirmed, each with a failing test first.
-2. Khaynjo's sync round against an isolated API: start the API (tracker §
-   How to continue), then `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
-   cargo test -p kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`.
-3. The site in a headless browser against the isolated API instead of the
+2. The site in a headless browser against the isolated API instead of the
    stand-in (scratch script of the site stage: target/ms-wave/site/smoke/run.mjs).
-4. Full suites of all four apps (the last full run is r12; the two
+3. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
