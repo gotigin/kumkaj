@@ -118,12 +118,21 @@ impl App {
 
     /// The pairing worker answered (checked on every `Event::Signal`).
     fn take_sms_pair_result(&mut self, cx: &mut Cx) {
-        let Some(result) = sms_gateway::take_pair_result() else {
+        if !sms_gateway::pair_answer_ready() {
             return;
-        };
+        }
+        // An answer for a shop that is no longer the open one is dropped
+        // unseen; the "pairing…" line goes either way.
+        let open_books = app_state()
+            .lock()
+            .unwrap()
+            .store
+            .as_ref()
+            .map(|s| s.db_path().to_path_buf());
+        let result = sms_gateway::take_pair_result(open_books.as_deref());
         self.clear_stale_work_status(cx);
         match result {
-            Ok(_) => {
+            Some(Ok(_)) => {
                 // A wrong code a moment ago is answered: its error would
                 // otherwise outrank this line and stay up.
                 self.clear_snack(cx);
@@ -134,10 +143,11 @@ impl App {
                 }
             }
             // A text key from the pairing worker (any other error as it is).
-            Err(e) => {
+            Some(Err(e)) => {
                 let msg = app_t(&e);
                 self.show_refusal(cx, msg);
             }
+            None => {}
         }
     }
 }

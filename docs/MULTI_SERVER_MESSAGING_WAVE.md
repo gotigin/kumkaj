@@ -137,16 +137,14 @@ reported; an item is not "confirmed" until a failing test shows it.
    so a sent message stays `submitted`. The worker looked at the 20 oldest
    unfinished rows only, and asked the phone about them every 8 seconds for
    ever; once 20 had been sent, a new SMS was never handed over.
-   **Fixed in Khaynjo** (see § In progress); Kirano, Tabiyat, Moklanjo still
-   have the defect.
+   **Fixed in all four apps, 2026-12-06** (see § In progress).
 2. **The bill SMS carries the printer's marks** (Khaynjo, Kirano, Tabiyat):
    "Share WhatsApp" also queues the bill as an SMS, with the raw print text;
    a row is queued even with no customer phone, on a Client too, and once per
-   tap. **Fixed in Khaynjo**; Kirano and Tabiyat still have it.
+   tap. **Fixed in all three, 2026-12-06.**
 3. A pairing answer that arrives after another shop was opened was shown (and
    saved) for the wrong shop; a shop removed while a pairing or a send was in
-   flight could get its folder back. **Fixed in Khaynjo**; the other three
-   still have it.
+   flight could get its folder back. **Fixed in all four, 2026-12-06.**
 
 **Apps — cloud sign-in and sync (older than this wave, all in the app-side
 cloud code)**
@@ -233,24 +231,23 @@ copies the link.
 
 ## In progress at the handover (2026-12-06)
 
-- **Khaynjo, Local SMS fixes (items 1–3)** — `apps/khaynjo/src/sms_gateway.rs`,
-  `store_sms.rs`, `app/main_impl.rs`, `app/match_event.rs`. The worker takes
+- **Local SMS fixes (items 1–3), all four apps** — `sms_gateway.rs`,
+  `store_sms.rs`, the pairing answer (`app/main_impl.rs` in Khaynjo,
+  `app/sms_panel.rs` in the others) and the bill SMS (`app/match_event.rs`;
+  Moklanjo has none). The worker takes
   its work in three separate lots (to hand over · still on the phone · sent
   and waiting for a report), asks about a sent row for two minutes only,
   settles a message the phone does not know as `indeterminate`, gives up a
   pass at the first call the phone does not answer, opens the books only for
   two short looks under a gate that `watch()` also takes (so a removed shop is
   never opened again), and never re-aims itself from a late `poke`. Unit tests:
-  `cargo test -p kumkaj-khaynjo --lib sms` → "test result: ok. 17 passed; 0
-  failed". **Not yet:** the full suite, a look on screen with more than 20
-  messages against the lab gateway, the port to Kirano / Tabiyat / Moklanjo
-  (their `sms_gateway.rs` differs from Khaynjo's only in the app name, the two
-  thread names and the test file name; `store_sms.rs` only in the test file
-  name — copy and rename; their `app/sms_panel.rs` needs the same change as
-  Khaynjo's `main_impl.rs`, and Kirano / Tabiyat `match_event.rs` the same
-  change to the bill SMS).
-- **Cloud service hardening (items 11–17)** — not started in the tree (a first
-  attempt was stopped after minutes and put back). The agreed shape of each
+  among them `sent_rows_never_hold_up_new_ones` (fifty queued, all fifty
+  handed over once) — verdicts in § Test verdicts. **Not yet:** a look on
+  screen with more than 20 messages against the lab gateway; a real SIM.
+- **Cloud service hardening (items 11–17)** — begun 2026-12-06, one small
+  commit per fix, each test first: the price overflow (11), destroy keeps
+  the paid term (14), the transaction id and the writer lease (17). Open:
+  12, 13, 15, 16 and the rest of 17. The agreed shape of each
   fix is in § Fix shapes below.
 
 ## Fix shapes already worked out
@@ -317,8 +314,8 @@ server's reason.
 
 In this order:
 
-1. Finish Local SMS: port Khaynjo's fix to the three siblings, full suites, a
-   look on screen with 25 messages against the lab gateway.
+1. Local SMS: a look on screen with 25 messages against the lab gateway (the
+   code and the suites are done in all four apps).
 2. Lock-screen sign-in (item 4) in all four apps.
 3. Cloud service hardening (items 11–17), then the smoke on the isolated
    stack.
@@ -419,6 +416,25 @@ sms` → "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 527
 filtered out"; `cargo build -p kumkaj-khaynjo --bins` exit 0, no warnings. The
 full Khaynjo suite and the on-screen check were **not** run after it.
 
+After the fix was ported to the other three (same day, logs in
+`target/ms-wave/r10/`), every target per app, verbatim:
+
+- kirano: library "test result: ok. 355 passed; 0 failed; 3 ignored"; shell
+  "ok. 59 passed; 0 failed"; integration "ok. 13 passed; 0 failed".
+- tabiyat: library "test result: ok. 356 passed; 0 failed; 3 ignored"; shell
+  "ok. 59 passed; 0 failed"; integration "ok. 13 passed; 0 failed".
+- moklanjo: library "test result: ok. 345 passed; 0 failed; 3 ignored"; shell
+  "ok. 44 passed; 0 failed"; integration "ok. 9 passed; 0 failed".
+- "no-print check clean" in the three; "lock-guard scan clean" in all four;
+  the binaries of all four build.
+- khaynjo-cloud after its four fixes: `cargo test` "test result: ok. 15
+  passed; 0 failed; 5 ignored"; on a fresh throwaway Postgres, `-- --ignored
+  pg_`: "test result: ok. 5 passed; 0 failed".
+
+Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
+`KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
+test capture).
+
 ## How to continue
 
 Read, in this order: this file; the rule
@@ -484,13 +500,14 @@ Commit and push to this branch after each verified slice and update the
 tracker in the same commit; never amend or force-push; never deploy.
 
 Do next, in the tracker's order (§ "Left — an agent can do it"):
-1. Local SMS: check `git log` / `git status` for the Khaynjo fix (tracker
-   § In progress), then port it to Kirano, Tabiyat and Moklanjo, run all four
-   suites, and look on screen with 25 messages against the lab gateway.
+1. Local SMS is fixed in all four apps (suites green). Still to do: the
+   on-screen check with 25 messages against the lab gateway (tracker
+   § In progress).
 2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
    apps (fix shape in the tracker).
-3. Cloud service hardening, test first, then the HTTP smoke on the isolated
-   stack.
+3. Cloud service hardening — items 12, 13, 15, 16 and the rest of 17 are
+   open (11, 14 and parts of 17 are done) — test first, then the HTTP smoke
+   on the isolated stack.
 4. Khaynjo app cloud fixes, then the Khaynjo site.
 Report test verdicts verbatim and say what was not run. When everything an
 agent can do is done, stop and list what the owner must decide and test.
