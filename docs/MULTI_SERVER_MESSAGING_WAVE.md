@@ -279,6 +279,21 @@ copies the link.
   the rest of 17. The agreed shape of each
   fix is in § Fix shapes below.
 
+- **Three pieces were in flight when this line was written (2026-12-06).** If
+  `git status` shows uncommitted files, they are unfinished work of one of
+  these — look before keeping or discarding (`git diff`, the tests):
+  1. `apps/` — Khaynjo's cloud fixes (items 5–10: the app reads the cloud's
+     refusal codes, pulled product changes keep the stock, wipe policy 2
+     restores, the sync loop wakes less, the shop link names the shop) and,
+     in all four apps, the workers pointed away when Client Mode opens.
+  2. `services/khaynjo-cloud/` — the rest of item 17 (error bodies with
+     codes, a readable per-shop entitlement, the HTTP smoke script). Its
+     reports are `target/ms-wave/cloud/{contract,smoke,repair}.md`; with no
+     `repair.md` the run did not finish.
+  3. `sites/khaynjo/client`, `sites/_shared/shop`, `sites/khaynjo/static/js`
+     — items 18–19 without new texts. Reports:
+     `target/ms-wave/site/{site,repair}.md`.
+
 ## Fix shapes already worked out
 
 So the next person does not have to derive them again. None of these takes a
