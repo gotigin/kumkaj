@@ -325,6 +325,88 @@ cloud code)**
     `html_and_script_copy_match_en`, passes since the shop page's empty-cart
     line was set to its EN text.
 
+**Second review, 2026-12-06** — three fresh read-only reviews of everything
+since `e9a364d8` (reports: `target/ms-wave/review/{cloud,site,apps}.md`, not
+in git). Severity as reported; "→ repair" items were handed to a repair run
+(each test first) — see § In progress.
+
+*Cloud service*
+
+21. **High — a payment is activated from data the buyer controls.** The
+    webhook and `/v1/billing/confirm` take account, plan, shop, quota, speed
+    and price from Paddle's `custom_data` and never tie the payment to a
+    checkout this service created: a checkout opened with Paddle.js for any
+    cheap catalogue price in the seller account, with hand-written
+    `custom_data`, would buy a year of the largest live cloud. → repair: a
+    Paddle payment activates only through its own checkout row (same account,
+    `external_id` = the transaction id), everything is taken from that row,
+    `subscription.*` events activate nothing.
+22. **High — a support-only payment replaces a live-cloud year paid just
+    before it** (both checkouts made while the shop had nothing). → repair:
+    support-only never replaces live cloud that still covers (superseded,
+    logged).
+23. Medium — buying support-only in the **retrieve-only month** replaces the
+    live-cloud row, so the copy can no longer be fetched (CLOUD_PLANS §5
+    promises that month). **Owner decision:** refuse support-only in that
+    month, or keep support apart from the live-cloud row.
+24. Medium — a **support credit can be spent twice**: a pending checkout
+    holds the credit for 24 hours only, but stays payable after that; and the
+    credit is decided outside the account lock (a race). → repair the race;
+    **owner decision:** hold a credit until its checkout is paid or cancelled
+    (an abandoned checkout then blocks it), or keep 24 hours (a credit can be
+    used twice).
+25. Medium — one shop's pending credited checkout takes away **another shop's
+    own** credit (the hold is per account, not per credit). → repair: hold
+    per credit source.
+26. Medium — an unscoped support-only payment that writes nothing still reads
+    "activated" and mails. → repair (superseded, logged).
+27. Low — a superseded payment leaves no mark in the database and the payer
+    reads "ok". → repair: checkout status `superseded` (migration 0011), and
+    confirm / mock-complete say the outcome.
+28. Low — checkout and activation take their locks in opposite orders
+    (deadlock → 500, a retry works). → repair.
+29. Low — a push re-takes the writer lease whatever happened meanwhile (a
+    steal is undone). → repair.
+30. Low — a revoked device can still take the lease; destroying the cloud
+    copy forgets revocations. → repair.
+31. Low (latent) — a `paddle_price_id` on the `live_cloud` row would charge
+    that fixed price for any configuration. → repair.
+32. Low — the webhook does not check which app a Paddle event is for (the
+    four apps share one seller account). → repair.
+33. Low (older) — two overlapping pushes for one shop can make a till's pull
+    skip an event. → repair: one shop's pushes are serialised.
+
+Also found, for decision 7 (renewal): the Paddle checkout is created as a
+**yearly recurring price**, so Paddle will charge again every year — and
+since one activation per checkout (12), that renewal changes nothing: the
+customer is charged and the shop is not extended. After 21 it is logged as a
+renewal "charged, not applied". This must be decided before live billing:
+one-off prepaid year, or renewals that extend. And a second live-cloud
+payment for a shop that is still covered restarts the year (decision 7 as
+well).
+
+*Khaynjo site*
+
+34. **High — Back + reload after a sign-in during checkout pays the same
+    line again** (the sign-in adds a history entry that still holds the
+    checkout request, and the page pays what the address asks without
+    looking at the cart). → repair: start only a line the cart still holds;
+    the sign-in adds no history entry.
+35. **High — a confirm that fails or is cut off leaves the paid line in the
+    cart** to be paid again; nothing records the payment. → repair: the line
+    leaves at Paddle's "completed", the confirm is kept and retried.
+36. Medium — **open redirect** after sign-in through `?next=` (`/\evil…`).
+    → repair.
+37. Medium — a sign-in in one tab starts the same line's checkout in every
+    tab waiting on it. → repair: a line being paid is marked for 10 minutes.
+38. Low — the Paddle callback confirms with the first account that opened
+    an overlay on the page. → repair.
+39. Low — a shop id spelled without hyphens is paid as "no shop". → repair.
+40. Low — a line changed in another tab is removed by the payment of its
+    older configuration. → repair.
+41. Low (older) — when `/v1/me` fails the visitor who came to pay is told
+    nothing, and a later render can start the checkout by itself. → repair.
+
 **Older WhatsApp panel in Khaynjo** (Settings → WhatsApp, the shop's own Meta
 token; not part of this wave — listed so it is not lost): Test and Send block
 the UI thread for up to 45 s; the bill PDF shows `?` for ₹ and for any
@@ -361,6 +443,15 @@ copies the link.
   agreed shape of each fix is in § Fix shapes below. Open: an independent
   review of the whole service change (running 2026-12-06; reports go to
   `target/ms-wave/review/`).
+
+- **Repairs of the second review** (items 21–41, without 23 and the
+  24-hour part of 24) — started 2026-12-06 as one workflow run: the cloud's
+  billing fixes (21, 22, the race of 24, 25–28, 31, 32), then its sync fixes
+  (29, 30, 33), and the site (34–41) at the same time; afterwards each track
+  is checked by an adversarial reviewer who runs everything again and tries
+  to break the fixes. Uncommitted changes under `services/khaynjo-cloud/` or
+  `sites/` are that run's — look at them and run the tests before keeping
+  them. Reports: `target/ms-wave/repair/`.
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of
@@ -784,13 +875,18 @@ against_a_local_cloud`); the real site pages against that API (passed,
 
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
-1. Independent reviews (fresh agents, given the diff, not conclusions): the
-   cloud service change since `e9a364d8`; the site change; the app-side
-   changes (SMS worker, lock-screen sign-in, sync fixes). Three were started
-   2026-12-06 and write to target/ms-wave/review/{cloud,apps,site}.md — if
-   those files exist, read them instead of reviewing again. Repair what is
-   confirmed, each with a failing test first.
-2. Full suites of all four apps (the last full run is r12; the two
+1. The repair run of the second review (tracker items 21–41, § In
+   progress). If `git status` shows uncommitted changes under
+   services/khaynjo-cloud/ or sites/, they are that run's: check them (cloud:
+   `cargo test`, the Postgres suite on a fresh database, shop-smoke; site:
+   catalog.test.mjs, check-shop-static.sh, bundles equal a fresh build, the
+   scratch smokes in target/ms-wave/site/smoke/) and commit each track. Its
+   reports: target/ms-wave/repair/.
+2. The app review (target/ms-wave/review/apps.md, if it exists — else run
+   one: the app-side changes since `e9a364d8`, SMS worker, lock-screen
+   sign-in, sync fixes, all four apps). Repair what is confirmed, test
+   first, in all four apps.
+3. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
