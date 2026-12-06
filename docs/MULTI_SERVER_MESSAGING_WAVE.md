@@ -49,7 +49,7 @@ is `multi-server-messaging-wave`; nothing of it is deployed anywhere.
 | 0 | Docs and rule say "several shops per install" | **Done** |
 | 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. Not yet on Android or Windows |
 | 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks); Khaynjo's own sync round passes against it (unpaid → mock purchase → push → pull, stock kept). The three sibling clouds are untouched |
-| 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM. Defects found afterwards (list below). Not yet with a real SIM |
+| 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM; the defects found afterwards (items 1–3) are fixed and seen again on screen (26 messages). Not yet with a real SIM |
 | 3a | WhatsApp through Wadhu Connect | **Not started** on the Kumkaj side. A real send is blocked until Wadhu ships per-client connections |
 | 3c | Cloud SMS | **Not started.** Price, provider and the rules are not decided |
 | 4 | Live billing, hosted deploys | **Owner only** |
@@ -103,8 +103,10 @@ throwaway local database (two shops of one account are entitled separately,
 another account cannot entitle a shop, the windows after the term ends);
 migrations 0001–0009 apply from scratch.
 
-Not checked: any route through a running API; the site in a browser; the app
-against it.
+~~Not checked: any route through a running API; the site in a browser; the app
+against it.~~ All three checked 2026-12-06 on an isolated stack (§ Test
+verdicts: the HTTP smoke, the site's real pages, Khaynjo's sync round). Not
+checked: real Firebase Auth, the Paddle overlay, anything hosted.
 
 ### Phase 3b — Local SMS (all four apps)
 
