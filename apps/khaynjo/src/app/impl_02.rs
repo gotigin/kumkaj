@@ -787,6 +787,17 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
     fn sync_chrome(&mut self, cx: &mut Cx) {
+        // Another shop was opened: what was typed for the previous shop's cloud
+        // sign-in does not stay on this shop's lock screen.
+        if std::mem::take(&mut app_state().lock().unwrap().lock_cloud_fields_stale) {
+            for field in [
+                ids!(lock_cloud_name),
+                ids!(lock_cloud_email),
+                ids!(lock_cloud_password),
+            ] {
+                self.ui.text_input(cx, field).set_text(cx, "");
+            }
+        }
         self.sync_chrome_body(cx);
         let tab = {
             let mut st = app_state().lock().unwrap();

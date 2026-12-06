@@ -144,6 +144,7 @@ impl AppState {
             snack_secs: SnackKind::DEFAULT_SECS,
             pending_cloud_link: None,
             cloud_sign_in_books: None,
+            lock_cloud_fields_stale: false,
             live_timer: Timer::empty(),
             pin_buffer: String::new(),
             pin_visible: false,
@@ -411,6 +412,7 @@ impl AppState {
     fn reset_for_other_books(&mut self) {
         self.pending_cloud_link = None;
         self.cloud_sign_in_books = None;
+        self.lock_cloud_fields_stale = true;
         self.session = None;
         self.lock_staff_id = None;
         self.lock_as_owner = true;

@@ -334,9 +334,12 @@ product decision.
   it arrives; the typed password is cleared once the cloud has answered.
 - No new text was needed: the line shown is the translated "Signed in as
   …" followed by the translated "ENTER OWNER PIN".
-- Done 2026-12-06 in all four apps. Still open there: what was typed but
-  never sent stays in the fields when another shop is opened; nothing on
-  screen says a sign-in is waiting once the status line is gone.
+- The lock screen's cloud fields (one set for the install) are emptied when
+  another shop is opened — seen on a private display in Kirano: an e-mail
+  and a password typed on one shop's lock screen were gone on the next
+  shop's.
+- Done 2026-12-06 in all four apps. Still open there: nothing on screen
+  says a sign-in is waiting once the status line is gone.
 
 **Cloud service (items 11–17)** — test first; schema changes only as a new
 migration `0010`

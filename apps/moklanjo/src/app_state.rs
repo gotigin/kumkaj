@@ -15,6 +15,9 @@ struct AppState {
     /// The shop a lock-screen cloud sign-in was started for: its answer is
     /// dropped when another shop is open by the time it arrives.
     cloud_sign_in_books: Option<PathBuf>,
+    /// Another shop was opened: the lock screen's cloud fields (one set for the
+    /// whole install) are emptied at the next repaint.
+    lock_cloud_fields_stale: bool,
     store: Option<Store>,
     products: Vec<Product>,
     cart: Cart,
