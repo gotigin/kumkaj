@@ -341,22 +341,20 @@ async fn resolve_checkout_price(
             } else if let Some(sub) = db::subscription_for(pool, account_id).await? {
                 // Unscoped support stays an account template. It does not
                 // rewrite a sibling shop row (no books_id → no shop write).
-                if sub.status == "active" && sub_still_covering(&sub) {
-                    if sub.plan_id == pricing::OFFER_SUPPORT_ONLY {
+                match account_support_blocked(Utc::now(), &sub) {
+                    Some(AccountSupportBlocked::AlreadyActive) => {
                         return Err(BillingError::refused(
                             code::SUPPORT_ALREADY_ACTIVE,
                             "dedicated support is already active — only one standalone support at a time",
-                        ));
+                        ))
                     }
-                    if sub.plan_id == pricing::OFFER_LIVE_CLOUD
-                        || sub.includes_live_cloud
-                        || sub.support_included
-                    {
+                    Some(AccountSupportBlocked::Included) => {
                         return Err(BillingError::refused(
                             code::SUPPORT_INCLUDED,
                             "dedicated support is already included in your live cloud plan",
-                        ));
+                        ))
                     }
+                    None => {}
                 }
             }
             Ok((None, None, pricing::support_only_paise()))
@@ -405,8 +403,39 @@ fn still_covering(
     }
 }
 
-fn sub_still_covering(sub: &db::SubscriptionRow) -> bool {
-    ent_still_covering(sub.ends_at, sub.includes_live_cloud)
+/// Why support only for the account (no shop) cannot be added now to the
+/// account's template row. Checkout refuses with it (`resolve_checkout_price`);
+/// the payment of a checkout made before then is superseded by it
+/// (`activate_subscription`) — one rule, asked at both moments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AccountSupportBlocked {
+    /// Support only for the account is in force already.
+    AlreadyActive,
+    /// The account's plan includes support: live cloud, in its term or grace.
+    Included,
+}
+
+impl AccountSupportBlocked {
+    /// Why a payment of support only for the account changed nothing.
+    fn why(self) -> &'static str {
+        match self {
+            Self::AlreadyActive => "support only for the account, whose support only is in force",
+            Self::Included => "support only for the account, whose live cloud is in force",
+        }
+    }
+}
+
+fn account_support_blocked(now: DateTime<Utc>, sub: &db::SubscriptionRow) -> Option<AccountSupportBlocked> {
+    if sub.status != "active" || !still_covering(now, sub.ends_at, sub.includes_live_cloud) {
+        return None;
+    }
+    if sub.plan_id == pricing::OFFER_SUPPORT_ONLY {
+        Some(AccountSupportBlocked::AlreadyActive)
+    } else if sub.plan_id == pricing::OFFER_LIVE_CLOUD || sub.includes_live_cloud || sub.support_included {
+        Some(AccountSupportBlocked::Included)
+    } else {
+        None
+    }
 }
 
 /// A support credit a live-cloud checkout carries: how much, and the
@@ -626,7 +655,9 @@ pub enum Activation {
     /// it was made before the shop's current entitlement began, or it is
     /// support only for a shop whose live cloud is in force, or it is
     /// support only for the account and older than the account's latest
-    /// checkout. A person has to credit or refund it (a warning is logged).
+    /// checkout or paid while the account's plan has support in force (what
+    /// checkout would refuse now). A person has to credit or refund it (a
+    /// warning is logged).
     /// The same answer, and no write, every time it arrives again.
     Superseded,
 }
@@ -778,11 +809,19 @@ pub async fn activate_subscription(
     let template_is_newer = db::template_origin(&mut tx, account_id)
         .await?
         .is_some_and(|origin| origin > made_at);
-    if books_id.is_none() && template_is_newer {
+    if books_id.is_none() {
         // Support only for the account: the template is all it writes.
-        return superseded
-            .record(tx, "support only for the account, older than the account's latest checkout")
-            .await;
+        if template_is_newer {
+            return superseded
+                .record(tx, "support only for the account, older than the account's latest checkout")
+                .await;
+        }
+        // Nor does it replace a template with support in force: the refusal
+        // checkout makes, made again now that the payment arrives.
+        let template = db::subscription_for(&mut *tx, account_id).await?;
+        if let Some(blocked) = template.as_ref().and_then(|t| account_support_blocked(now, t)) {
+            return superseded.record(tx, blocked.why()).await;
+        }
     }
     if !template_is_newer {
         db::upsert_paid_subscription(

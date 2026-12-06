@@ -2411,6 +2411,91 @@ mod pg_tests {
         assert_eq!(checkout_by_id(&pool, support).await.unwrap().unwrap().status, "superseded");
     }
 
+    /// Support only for the account (no shop) is refused at checkout while
+    /// the account's plan has support in force — live cloud in its term or
+    /// grace, or support only — and the payment of one made before that
+    /// changes nothing either. It answered "activated": the account's
+    /// live-cloud template became support only and the plan mail went out,
+    /// with no line saying a refund was owed.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_account_support_never_replaces_a_plan_that_has_support() {
+        use crate::billing::Activation::{Activated, Superseded};
+        let pool = pool().await;
+        let owner = signed_up(&pool).await;
+        let shop = book(&pool, owner).await;
+        let live = checkout(&pool, owner, "live_cloud", Some(shop)).await;
+        // Made while the account had nothing, so checkout allowed it.
+        let support = checkout(&pool, owner, "support_only", None).await;
+        assert_eq!(activate(&pool, owner, "live_cloud", live, &format!("pay.{live}")).await.unwrap(), Activated);
+        let template = |pool: PgPool| async move {
+            sqlx::query_as::<_, (String, Option<Uuid>, Option<DateTime<Utc>>)>(
+                "SELECT plan_id, last_checkout_id, ends_at FROM subscriptions WHERE account_id = $1",
+            )
+            .bind(owner)
+            .fetch_one(&pool)
+            .await
+            .unwrap()
+        };
+        let year = template(pool.clone()).await;
+        assert_eq!((year.0.as_str(), year.1), ("live_cloud", Some(live)));
+        let move_end = |days: i64| {
+            let pool = pool.clone();
+            async move {
+                sqlx::query("UPDATE subscriptions SET ends_at = now() - make_interval(days => $2) WHERE account_id = $1")
+                    .bind(owner)
+                    .bind(days as i32)
+                    .execute(&pool)
+                    .await
+                    .unwrap();
+            }
+        };
+
+        // A new one is refused now…
+        let cfg = crate::billing::BillingConfig::from_env_map([
+            ("BILLING_ENABLED", "1"),
+            ("BILLING_MODE", "sandbox"),
+            ("BILLING_ALLOW_MOCK", "1"),
+        ]);
+        let req = crate::billing::CheckoutRequest {
+            plan_id: "support_only".into(),
+            quota_gb: None,
+            speed_mbps: None,
+            books_id: None,
+        };
+        let no = crate::billing::start_checkout(&pool, &cfg, &signed_in(owner), &req, crate::billing::Provider::Mock)
+            .await
+            .expect_err("account-wide support was sold over live cloud");
+        assert_eq!(no.code(), "support_included");
+        // …and the payment of the one made before changes nothing.
+        let late = activate(&pool, owner, "support_only", support, &format!("pay.{support}")).await.unwrap();
+        assert_eq!(late, Superseded, "account-wide support replaced the account's live cloud");
+        assert_eq!(template(pool.clone()).await, year);
+        assert_eq!(checkout_by_id(&pool, support).await.unwrap().unwrap().status, "superseded");
+        assert_eq!(shop_entitlement_for(&pool, shop).await.unwrap().unwrap().plan_id, "live_cloud");
+
+        // In its month of grace live cloud still includes support.
+        move_end(10).await;
+        let in_grace = checkout(&pool, owner, "support_only", None).await;
+        let got = activate(&pool, owner, "support_only", in_grace, &format!("pay.{in_grace}")).await.unwrap();
+        assert_eq!(got, Superseded, "account-wide support replaced live cloud in its grace");
+        assert_eq!(template(pool.clone()).await.1, Some(live));
+
+        // Once live cloud has ended (its retrieve month), support only is what the account has.
+        move_end(45).await;
+        let after = checkout(&pool, owner, "support_only", None).await;
+        let got = activate(&pool, owner, "support_only", after, &format!("pay.{after}")).await.unwrap();
+        assert_eq!(got, Activated);
+        let now_support = template(pool.clone()).await;
+        assert_eq!((now_support.0.as_str(), now_support.1), ("support_only", Some(after)));
+
+        // While that support year runs, another one paid changes nothing.
+        let again = checkout(&pool, owner, "support_only", None).await;
+        let got = activate(&pool, owner, "support_only", again, &format!("pay.{again}")).await.unwrap();
+        assert_eq!(got, Superseded, "a second account-wide support year replaced the first");
+        assert_eq!(template(pool.clone()).await, now_support);
+    }
+
     /// Activation takes the account's template row first, as a checkout
     /// does. It used to lock the checkout and the shop and only then the
     /// account's row — while a checkout of the same account held that row and

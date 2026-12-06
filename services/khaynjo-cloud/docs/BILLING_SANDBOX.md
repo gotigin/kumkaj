@@ -116,8 +116,9 @@ payment activates.
   - `superseded`: paid and nothing changed — an older checkout than the
     shop's current entitlement, support only while the shop's live cloud is
     in its term or grace, or account-wide support older than the account's
-    latest checkout. The checkout row says `superseded` and a warning is
-    logged: credit or refund it by hand. No mail.
+    latest checkout or paid while the account's plan has support in force
+    (what checkout would refuse now). The checkout row says `superseded` and
+    a warning is logged: credit or refund it by hand. No mail.
 - The amount Paddle charged is not compared with the checkout's price.
 
 ## Local mock (API only)

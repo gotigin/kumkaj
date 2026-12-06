@@ -222,12 +222,16 @@ credit already taken off) — and nothing else. A Paddle transaction's
   did: `activated` (the entitlement was written; the plan mail is sent),
   `already_active` (activated before; nothing changed), or `superseded`.
   **Superseded**: paid, and nothing changed — the checkout was made before
-  the shop's current entitlement began, or it is support only for a shop
-  whose live cloud is in its term or grace, or it is support only for the
-  account (no shop) and older than the account's latest checkout. Its row
-  says `superseded`, a warning is logged, no mail is sent; a person credits
-  or refunds it. It answers `superseded` again, and writes nothing, every
-  time it arrives.
+  the shop's current entitlement began; or it is support only for a shop
+  whose live cloud is in its term or grace; or it is support only for the
+  account (no shop), older than the account's latest checkout or paid while
+  the account's plan has support in force (live cloud in its term or grace,
+  or a support-only year) — the refusal checkout makes for it
+  (`support_included`, `support_already_active`), made again when the
+  payment of a checkout made before then arrives. Its row says
+  `superseded`, a warning is logged, no mail is sent; a person credits or
+  refunds it. It answers `superseded` again, and writes nothing, every time
+  it arrives.
 - **Support credit**: a live-cloud checkout takes the unused part of a
   support-only year off its price — the shop's own year, or the account's
   unattached one while no shop has an entitlement. It is decided when the
@@ -282,7 +286,7 @@ the client gets `internal` or `gateway`.
 | `invalid_books_id` | 400 | checkout: `books_id` is not a shop id |
 | `price_out_of_range` | 400 | quota or speed below the minimum, off its step, or absurdly large |
 | `support_already_active` | 400 | support-only is already active for this shop (or account) |
-| `support_included` | 400 | the shop's live cloud already includes support |
+| `support_included` | 400 | the shop's live cloud (for support without a shop: the account's plan) already includes support |
 | `checkout_not_found` | 400 on sandbox complete, 404 on confirm | sandbox complete: no such checkout; confirm: no checkout of this service carries that transaction (Paddle is not asked) |
 | `checkout_other_account` | 400 | sandbox complete: the checkout belongs to another account |
 | `payment_not_completed` | 400 | confirm: the gateway says the payment is not completed yet |
