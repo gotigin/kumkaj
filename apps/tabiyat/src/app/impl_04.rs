@@ -1089,6 +1089,18 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         };
         self.ui
             .widget(cx, ids!(brand_title)).set_text(cx, &plain_display_text(&header_title));
+        // Which cloud account (and cloud shop) the open shop is linked to — bare
+        // identifiers, nothing to translate; empty and hidden when it is not.
+        let linked = app_state()
+            .lock()
+            .unwrap()
+            .store
+            .as_ref()
+            .map(|s| s.cloud_link_line())
+            .unwrap_or_default();
+        let linked_label = self.ui.widget(cx, ids!(lock_cloud_linked));
+        linked_label.set_text(cx, &plain_display_text(&linked));
+        linked_label.set_visible(cx, !linked.is_empty());
         for id in [ids!(setup_brand_title), ids!(lock_brand_title)] {
             self.ui.widget(cx, id).set_text(cx, &plain_display_text(&title));
         }

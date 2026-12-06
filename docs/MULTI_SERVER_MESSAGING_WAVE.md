@@ -187,12 +187,20 @@ cloud code)**
    shop, as Khaynjo did); seen on a private display in Kirano and Moklanjo
    (Server shop → Client Mode → back, own PIN). A Client's sign-in links
    nothing (item 4).
-10. Khaynjo: nothing on screen says whether the open shop is signed in, as
-    whom, which cloud shop it is, whether that shop is paid, or when it last
-    synced; the shop id the website asks for is shown nowhere; the app's own
-    synced (needs words — not built). **Done 2026-12-06:** the shop's name is
+10. ~~Nothing on screen says whether the open shop is signed in, as whom, or
+    which cloud shop it is.~~ **Done 2026-12-06, a first wordless version in all
+    four apps:** each shop's lock screen shows, under the account heading, the
+    user name of the account it is linked to — in Khaynjo followed by the
+    first eight letters of the shop's cloud id, the same eight the website
+    shows in the cart (e.g. `asha42 · 7966e018`); nothing when the shop is not
+    linked. Seen on a private display in all four at 1280 and 360 wide.
+    Also done: the shop's name is
     sent to the cloud, the "Cloud plans / shop" link carries the shop's id
     (`?books=`), and the app's own checkout call can name the shop.
+    Still open (needs words): whether that shop is paid, and when it last
+    synced. Note for the owner: Khaynjo's header shows the shop's LAN id while
+    the cloud line and the website show the first letters of its cloud id —
+    two different eight-letter tags for one shop.
 
 **Khaynjo cloud service** (`services/khaynjo-cloud`)
 

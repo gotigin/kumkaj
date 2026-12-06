@@ -5128,6 +5128,14 @@ script_mod! {
                                             tip: "Register or sign in with the same account as moklanjo.com/account. Creates your cloud id and free plan."
                                         }
                                     }
+                                    // The account this shop is linked to (and its cloud shop id): shown
+                                    // per shop, so opening another shop says at once which one it is.
+                                    lock_cloud_linked := WrapLabel{
+                                        visible: false
+                                        body: ""
+                                        font_color: #x0B1220
+                                        font_size: 12.
+                                    }
                                     lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                     lock_cloud_email := FieldInput{empty_text: "Email"}
                                     lock_cloud_password := FieldInput{

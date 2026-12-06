@@ -8488,6 +8488,22 @@ impl Store {
         self.meta_get("cloud_username")
     }
 
+    /// The cloud account this shop is linked to, for its lock screen — the
+    /// account's user name.
+    /// Empty when the shop is not linked.
+    pub fn cloud_link_line(&self) -> String {
+        let linked = self
+            .cloud_firebase_uid()
+            .ok()
+            .flatten()
+            .is_some_and(|uid| !uid.trim().is_empty());
+        if !linked {
+            return String::new();
+        }
+        let user = self.cloud_username().ok().flatten().unwrap_or_default();
+        user.trim().to_string()
+    }
+
     /// The Firebase user id of the account this shop was linked to (empty: never linked).
     pub fn cloud_firebase_uid(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_firebase_uid")
@@ -11864,6 +11880,24 @@ mod tests {
             .unwrap()
             .as_nanos();
         crate::test_dirs::run_root().join(format!("kumkaj-smoke-{n}-{}.sqlite3", new_id()))
+    }
+
+    /// The lock screen names the cloud account a shop is linked to — only
+    /// once it is linked, and never a line of nothing but separators.
+    #[test]
+    fn the_lock_screen_line_names_the_linked_account() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        assert_eq!(store.cloud_link_line(), "", "a shop that was never linked shows nothing");
+        store
+            .save_cloud_account_meta("acct-1", "asha42", "uid-1", Some("asha@example.test"))
+            .unwrap();
+        let line = store.cloud_link_line();
+        assert_eq!(line, "asha42");
+        assert!(!line.contains("asha@example.test"), "the e-mail is not for the lock screen");
+        store.clear_cloud_account_meta().unwrap();
+        assert_eq!(store.cloud_link_line(), "");
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]
