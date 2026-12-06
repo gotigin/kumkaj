@@ -5922,6 +5922,22 @@ script_mod! {
                                         }
                                     }
                                 }
+                                rail_x30_slot := View{
+                                    visible: false
+                                    width: Fill height: Fit
+                                    flow: Overlay
+                                    rail_x30 := TabBtn{text: ""}
+                                    rail_x30_on := TabBtnActive{text: "" visible: false}
+                                    View{
+                                        width: Fit height: 40
+                                        align: Align{x: 0.0 y: 0.5}
+                                        padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                        rail_x30_icon := Image{
+                                            width: 22 height: 22
+                                            fit: ImageFit.Stretch
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -12648,6 +12664,33 @@ sibling_pickers_heading := WrapLabel{body: "Areas · stations · tax rates" font
                                         }
                                     }
                                 }
+                                settings_panel_sms := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    FormCard{
+                                        View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 0
+                                            align: Align{y: 0.5}
+                                            h_sms := WrapLabel{width: Fit body: "Local SMS" font_color: #x260B08 font_size: 16.}
+                                            h_sms_help := InfoHelp{
+                                                tip: "On the phone: SMS Gateway, Allow a new app, then type that 6-digit code here. Same Wi-Fi. With no phone paired, SMS stays queued and the counter keeps working."
+                                            }
+                                        }
+                                        sms_status_label := WrapLabel{
+                                            width: Fill
+                                            body: ""
+                                            font_color: #x260B08
+                                            font_size: 14.
+                                        }
+                                        sms_code_input := FieldInput{empty_text: "6-digit Allow code"}
+                                        ActionStack{
+                                            sms_pair_btn := StackPrimaryBtn{text: "Pair phone"}
+                                            sms_forget_btn := DangerBtn{text: "Forget phone"}
+                                        }
+                                    }
+                                }
                                 settings_panel_backup := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
@@ -13810,6 +13853,22 @@ h_backup := WrapLabel{body: "Backup" font_color: #x260B08 font_size: 16.}
                                             align: Align{x: 0.0 y: 0.5}
                                             padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
                                             nav_x29_icon := Image{
+                                                width: 22 height: 22
+                                                fit: ImageFit.Stretch
+                                            }
+                                        }
+                                    }
+                                    nav_x30_slot := View{
+                                        visible: false
+                                        width: Fit{min: FitBound.Abs(72.)} height: Fit
+                                        flow: Overlay
+                                        nav_x30 := NavChip{text: ""}
+                                        nav_x30_on := NavChipActive{text: "" visible: false}
+                                        View{
+                                            width: Fit height: Fill
+                                            align: Align{x: 0.0 y: 0.5}
+                                            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                            nav_x30_icon := Image{
                                                 width: 22 height: 22
                                                 fit: ImageFit.Stretch
                                             }

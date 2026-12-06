@@ -941,3 +941,17 @@ sel_copied	কপি হয়েছে
 nav_loading	লোড হচ্ছে…
 print_head_dots	প্রিন্ট হেডের প্রস্থ (ডট)
 print_head_dots_help	থার্মাল হেডের আড়াআড়ি ডটের সংখ্যা — বেশিরভাগ 58 mm প্রিন্টারে 384, বেশিরভাগ 80 mm-এ 576, কিছু 104 mm-এ 832 (ম্যানুয়াল দেখুন)। শুধু ESC/POS-এর জন্য। এর চেয়ে চওড়া রসিদ হেডের কিনারায় কেটে দেওয়া হয়, পরের লাইনে মুড়ে দেওয়া হয় না। ফাঁকা: আঁকা অবস্থায় পাঠানো হয়।
+settings_sec_sms	স্থানীয় SMS
+sms_local_help	ফোনে: SMS Gateway খুলুন, নতুন অ্যাপকে অনুমতি দিন, ৬ সংখ্যার কোড এখানে লিখুন। একই Wi-Fi। ফোন জোড়া না থাকলে SMS সারিতে থাকে, কাউন্টার চলতে থাকে।
+sms_local_code_ph	৬ সংখ্যার অনুমতি কোড
+sms_local_pair	ফোন জোড়া লাগান
+sms_local_forget	ফোন ভুলে যান
+sms_local_unpaired	কোনো ফোন জোড়া নেই — SMS সারিতে থাকে
+sms_local_paired	জোড়া হয়েছে: {url}
+sms_local_server_only	দোকানের ডিভাইসে SMS ফোন জোড়া লাগান
+sms_local_pairing	Wi-Fi-তে ফোন খোঁজা হচ্ছে...
+sms_local_paired_ok	ফোন জোড়া হয়েছে। সারির SMS যাবে।
+sms_local_forgotten	SMS ফোন ভোলা হয়েছে। বার্তা সারিতে থাকবে।
+sms_local_bad_code	SMS Gateway-এর ৬ সংখ্যার কোড লিখুন
+sms_local_busy	ফোন ইতিমধ্যে খোঁজা হচ্ছে
+sms_local_not_allowed	SMS জোড়া বদলানোর অনুমতি নেই

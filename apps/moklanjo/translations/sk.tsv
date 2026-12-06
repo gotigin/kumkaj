@@ -941,3 +941,17 @@ sel_copied	Skopírované
 nav_loading	Načítava sa…
 print_head_dots	Šírka tlačovej hlavy (body)
 print_head_dots_help	Body naprieč termálnou hlavou — 384 pri väčšine tlačiarní 58 mm, 576 pri väčšine 80 mm, 832 pri niektorých 104 mm (pozri návod). Len pre ESC/POS. Širší blok sa odreže na okraji hlavy a nezalomí sa na ďalší riadok. Prázdne: odošle sa tak, ako je nakreslený.
+settings_sec_sms	Miestna SMS
+sms_local_help	V telefóne: otvorte SMS Gateway, povoľte novú aplikáciu a zadajte 6-miestny kód. Rovnaká Wi-Fi. Bez telefónu ostane SMS v rade a pult ide ďalej.
+sms_local_code_ph	6-miestny kód povolenia
+sms_local_pair	Spárovať telefón
+sms_local_forget	Zabudnúť telefón
+sms_local_unpaired	Žiadny telefón nie je spárovaný — SMS ostáva v rade
+sms_local_paired	Spárované: {url}
+sms_local_server_only	Spárujte SMS telefón na zariadení predajne
+sms_local_pairing	Hľadám telefón vo Wi-Fi...
+sms_local_paired_ok	Telefón je spárovaný. SMS z radu odíde.
+sms_local_forgotten	SMS telefón je zabudnutý. Správy ostanú v rade.
+sms_local_bad_code	Zadajte 6-miestny kód z SMS Gateway
+sms_local_busy	Telefón sa už hľadá
+sms_local_not_allowed	SMS párovanie nesmiete meniť

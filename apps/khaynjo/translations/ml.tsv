@@ -827,6 +827,8 @@ virtual_width_mm	വെർച്വൽ വീതി (mm)
 virtual_length_mm	വെർച്വൽ നീളം (mm)
 reported_width_mm	റിപ്പോർട്ട് ചെയ്ത വീതി (mm)
 reported_length_mm	റിപ്പോർട്ട് ചെയ്ത നീളം (mm)
+print_head_dots	പ്രിന്റ് ഹെഡിന്റെ വീതി (ഡോട്ട്)
+print_head_dots_help	തെർമൽ ഹെഡിന് കുറുകെയുള്ള ഡോട്ടുകൾ — മിക്ക 58 mm പ്രിന്ററുകളിലും 384, മിക്ക 80 mm ലും 576, ചില 104 mm ലും 832 (മാനുവൽ കാണുക). ESC/POS-ന് മാത്രം. ഇതിലും വീതിയുള്ള രസീത് ഹെഡിന്റെ അരികിൽ മുറിക്കപ്പെടും, അടുത്ത വരിയിലേക്ക് മടങ്ങില്ല. ശൂന്യം: വരച്ചതുപോലെ അയയ്ക്കും.
 reported_paper	റിപ്പോർട്ട് ചെയ്തത്: {paper}
 virtual_paper	വെർച്വൽ: {paper}
 printer_paper_help	റിപ്പോർട്ട് ചെയ്തത് എന്നത് ഈ പ്രിന്ററിന്റെ ഡ്രൈവർ സജ്ജമാക്കിയിരിക്കുന്ന പേപ്പറാണ്; ആപ്പ് അത് വായിക്കുക മാത്രം ചെയ്യുന്നു, “ഇല്ല” എന്നാൽ ചോദിക്കാൻ ഡ്രൈവർ ഇല്ല എന്നർത്ഥം. വെർച്വൽ എന്നത് പ്രിന്ററിൽ യഥാർത്ഥത്തിൽ ഉണ്ടെന്ന് നിങ്ങൾ പറയുന്ന പേപ്പറാണ്, mm-ൽ; ശൂന്യമായ നീളം റോൾ ആണ്. പ്രിന്റർ അതിന്റെ സ്വന്തം പേപ്പറിൽ അച്ചടിക്കുന്നു; അതിൽ എത്രത്തോളം യഥാർത്ഥ പേപ്പർ ആണെന്ന് വെർച്വൽ പേപ്പർ ആപ്പിനോട് പറയുന്നു, പ്രിവ്യൂ, പേജിന്റെ നീളം, സ്ലിപ്പിന്റെ സ്ഥാനം എന്നിവയ്ക്കായി. പ്രിന്ററുകൾ കണ്ടെത്തുക ശൂന്യമായ വെർച്വൽ പേപ്പർ പൂരിപ്പിക്കുന്നു, നിങ്ങൾ സജ്ജമാക്കിയത് ഒരിക്കലും മാറ്റുന്നില്ല.
@@ -944,6 +946,26 @@ duress_on	അടിയന്തര അൺലോക്ക് PIN ഓണാണ്
 duress_off	അടിയന്തര അൺലോക്ക് PIN ഓഫാണ്
 duress_saved	അടിയന്തര അൺലോക്ക് PIN സേവ് ചെയ്തു
 duress_cleared	അടിയന്തര അൺലോക്ക് PIN ഓഫാക്കി
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI തുക
 void	റദ്ദാക്കുക
 write_off_ap	AP എഴുതിത്തള്ളുക
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ഇനം ടെംപ്ലേറ്റുകൾ
 items_tmpl_help	നിങ്ങളുടെ മെനുവിനുള്ള വിഭവങ്ങൾ, വിഭാഗങ്ങൾ, ഫോട്ടോകൾ. കടയുടെ ക്രമീകരണങ്ങളും ജീവനക്കാരും അതേപടി തുടരും.
 public_tmpl_help	ആർക്കും ഡൗൺലോഡ് ചെയ്യാവുന്ന തുടക്ക മെനുകൾ. ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം.
 private_tmpl_help	നിങ്ങളുടെ Khaynjo കോൺടാക്റ്റിൽ നിന്നുള്ള 12 അക്ക കോഡ് കൊണ്ട് സംരക്ഷിച്ച ഉപഭോക്തൃ മെനുകൾ.
-print_head_dots	പ്രിന്റ് ഹെഡിന്റെ വീതി (ഡോട്ട്)
-print_head_dots_help	തെർമൽ ഹെഡിന് കുറുകെയുള്ള ഡോട്ടുകൾ — മിക്ക 58 mm പ്രിന്ററുകളിലും 384, മിക്ക 80 mm ലും 576, ചില 104 mm ലും 832 (മാനുവൽ കാണുക). ESC/POS-ന് മാത്രം. ഇതിലും വീതിയുള്ള രസീത് ഹെഡിന്റെ അരികിൽ മുറിക്കപ്പെടും, അടുത്ത വരിയിലേക്ക് മടങ്ങില്ല. ശൂന്യം: വരച്ചതുപോലെ അയയ്ക്കും.
+settings_sec_sms	പ്രാദേശിക SMS
+sms_local_help	ഫോണിൽ: SMS Gateway തുറക്കുക, പുതിയ ആപ്പിന് അനുവാദം നൽകുക, 6 അക്ക കോഡ് എഴുതുക. അതേ Wi-Fi. ഫോൺ ജോടിയാക്കിയിട്ടില്ലെങ്കിൽ SMS വരിയിൽ നിൽക്കും, കൗണ്ടർ തുടരും.
+sms_local_code_ph	6 അക്ക അനുവാദ കോഡ്
+sms_local_pair	ഫോൺ ജോടിയാക്കുക
+sms_local_forget	ഫോൺ മറക്കുക
+sms_local_unpaired	ഫോൺ ജോടിയാക്കിയിട്ടില്ല — SMS വരിയിൽ
+sms_local_paired	ജോടിയായി: {url}
+sms_local_server_only	കടയുടെ ഉപകരണത്തിൽ SMS ഫോൺ ജോടിയാക്കുക
+sms_local_pairing	Wi-Fi-യിൽ ഫോൺ തിരയുന്നു...
+sms_local_paired_ok	ഫോൺ ജോടിയായി. വരിയിലെ SMS പോകും.
+sms_local_forgotten	SMS ഫോൺ മറന്നു. സന്ദേശങ്ങൾ വരിയിൽ നിൽക്കും.
+sms_local_bad_code	SMS Gateway-യിലെ 6 അക്ക കോഡ് എഴുതുക
+sms_local_busy	ഫോൺ നേരത്തേ തിരയുന്നു
+sms_local_not_allowed	SMS ജോടി മാറ്റാൻ അനുവാദമില്ല

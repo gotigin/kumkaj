@@ -923,3 +923,17 @@ bill_logo_solid	ທຶບ
 bill_logo_shaded	ມີ​ເງົາ
 print_head_dots	ຄວາມກວ້າງ​ຫົວ​ພິມ (ຈຸດ)
 print_head_dots_help	ຈຸດ​ຕາມ​ຄວາມກວ້າງ​ຫົວ​ຄວາມຮ້ອນ — 384 ໃນ​ເຄື່ອງ​ພິມ 58 mm ສ່ວນຫຼາຍ, 576 ໃນ 80 mm ສ່ວນຫຼາຍ, 832 ໃນ​ບາງ 104 mm (ເບິ່ງ​ຄູ່ມື). ສຳລັບ ESC/POS ເທົ່ານັ້ນ. ໃບ​ບິນ​ທີ່​ກວ້າງ​ກວ່າ​ນີ້​ຖືກ​ຕັດ​ທີ່​ຂອບ​ຫົວ ບໍ່ໄດ້​ມ້ວນ​ໄປ​ແຖວ​ຕໍ່ໄປ. ວ່າງ: ສົ່ງ​ຕາມ​ທີ່​ແຕ້ມ.
+settings_sec_sms	SMS ໃນ​ຮ້ານ
+sms_local_help	ໃນ​ໂທລະສັບ: ເປີດ SMS Gateway, ອະນຸ​ຍາດ​ແອັບ​ໃໝ່, ພິມ​ລະຫັດ 6 ຕົວ. Wi-Fi ດຽວກັນ. ບໍ່ມີ​ໂທລະສັບ SMS ຄ້າງ​ແຖວ ແລະ​ເຄົາ​ເຕີ​ທຳ​ງານ​ຕໍ່.
+sms_local_code_ph	ລະຫັດ​ອະນຸຍາດ 6 ຕົວ
+sms_local_pair	ຈັບ​ຄູ່​ໂທລະສັບ
+sms_local_forget	ລືມ​ໂທລະສັບ
+sms_local_unpaired	ຍັງ​ບໍ່​ຈັບ​ຄູ່​ໂທລະສັບ — SMS ຄ້າງ​ແຖວ
+sms_local_paired	ຈັບ​ຄູ່​ແລ້ວ: {url}
+sms_local_server_only	ຈັບ​ຄູ່​ໂທລະສັບ SMS ບົນ​ອຸປະກອນ​ຮ້ານ
+sms_local_pairing	ກຳລັງ​ຫາ​ໂທລະສັບ​ໃນ Wi-Fi...
+sms_local_paired_ok	ຈັບ​ຄູ່​ໂທລະສັບ​ແລ້ວ. SMS ໃນ​ແຖວ​ຈະ​ສົ່ງ.
+sms_local_forgotten	ລືມ​ໂທລະສັບ SMS ແລ້ວ. ຂໍ້ຄວາມ​ຄ້າງ​ແຖວ.
+sms_local_bad_code	ພິມ​ລະຫັດ 6 ຕົວ​ຈາກ SMS Gateway
+sms_local_busy	ກຳລັງ​ຫາ​ໂທລະສັບ​ຢູ່ແລ້ວ
+sms_local_not_allowed	ບໍ່​ອະນຸຍາດ​ໃຫ້​ປ່ຽນ​ການ​ຈັບ​ຄູ່ SMS

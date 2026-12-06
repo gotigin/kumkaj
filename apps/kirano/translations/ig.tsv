@@ -923,3 +923,17 @@ bill_logo_solid	Siri ike
 bill_logo_shaded	Nwere ndò
 print_head_dots	Obosara isi mbipụta (ntụpọ)
 print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.
+settings_sec_sms	SMS mpaghara
+sms_local_help	Na ekwentị: mepee SMS Gateway, kwe ka ngwa ọhụrụ, dee koodu ọnụọgụgụ 6. Otu Wi-Fi. Ọ bụrụ na ekwentị ejighị, SMS nọ n'ahịrị, kaụnta na-aga n'ihu.
+sms_local_code_ph	Koodu ikike ọnụọgụgụ 6
+sms_local_pair	Jikọta ekwentị
+sms_local_forget	Chefuo ekwentị
+sms_local_unpaired	Onweghị ekwentị ejikọtara — SMS nọ n'ahịrị
+sms_local_paired	Ejikọtara: {url}
+sms_local_server_only	Jikọta ekwentị SMS na ngwaọrụ ụlọ ahịa
+sms_local_pairing	Na-achọ ekwentị na Wi-Fi...
+sms_local_paired_ok	Ekwentị ejikọtara. SMS n'ahịrị ga-aga.
+sms_local_forgotten	Echefuola ekwentị SMS. Ozi nọ n'ahịrị.
+sms_local_bad_code	Dee koodu ọnụọgụgụ 6 sitere na SMS Gateway
+sms_local_busy	A na-achọ ekwentị ugbu a
+sms_local_not_allowed	I nweghị ikike ịgbanwe njikọ SMS

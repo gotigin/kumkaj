@@ -827,6 +827,8 @@ virtual_width_mm	Sanal genişlik (mm)
 virtual_length_mm	Sanal uzunluk (mm)
 reported_width_mm	Bildirilen genişlik (mm)
 reported_length_mm	Bildirilen uzunluk (mm)
+print_head_dots	Yazdırma başlığı genişliği (nokta)
+print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.
 reported_paper	Bildirilen: {paper}
 virtual_paper	Sanal: {paper}
 printer_paper_help	Bildirilen, bu yazıcının sürücüsünün ayarlı olduğu kâğıttır; uygulama onu yalnızca okur ve “Yok”, sorulacak bir sürücü olmadığı anlamına gelir. Sanal, yazıcıda gerçekten bulunduğunu söylediğiniz kâğıttır, mm cinsinden; boş uzunluk rulodur. Yazıcı kendi kâğıdına basar; sanal kâğıt uygulamaya bunun ne kadarının gerçek kâğıt olduğunu söyler: önizleme, sayfa uzunluğu ve fişin yeri için. Yazıcıları bul, boş sanal kâğıdı doldurur ve sizin ayarladığınızı asla değiştirmez.
@@ -944,6 +946,26 @@ duress_on	Acil kilit açma PIN'i açık
 duress_off	Acil kilit açma PIN'i kapalı
 duress_saved	Acil kilit açma PIN'i kaydedildi
 duress_cleared	Acil kilit açma PIN'i kapatıldı
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI tutarı
 void	İptal et
 write_off_ap	AP zarara yaz
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Ürün şablonları
 items_tmpl_help	Menünüz için yemekler, kategoriler ve fotoğraflar. Mağaza ayarları ve personel olduğu gibi kalır.
 public_tmpl_help	Herkesin indirebileceği başlangıç menüleri. Bir kez internet gerekir.
 private_tmpl_help	Khaynjo bağlantınızdan gelen 12 haneli kodla korunan müşteri menüleri.
-print_head_dots	Yazdırma başlığı genişliği (nokta)
-print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.
+settings_sec_sms	Yerel SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni uygulamaya izin verin, 6 haneli kodu yazın. Aynı Wi-Fi. Telefon eşlenmezse SMS kuyrukta kalır, kasa çalışmaya devam eder.
+sms_local_code_ph	6 haneli izin kodu
+sms_local_pair	Telefonu eşle
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Eşlenmiş telefon yok — SMS kuyrukta kalır
+sms_local_paired	Eşlendi: {url}
+sms_local_server_only	SMS telefonunu dükkan cihazında eşleyin
+sms_local_pairing	Telefon Wi-Fi'de aranıyor...
+sms_local_paired_ok	Telefon eşlendi. Kuyruktaki SMS gidecek.
+sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
+sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
+sms_local_busy	Telefon zaten aranıyor
+sms_local_not_allowed	SMS eşlemesi değiştirilemez

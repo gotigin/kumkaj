@@ -827,6 +827,8 @@ virtual_width_mm	Виртуална ширина (mm)
 virtual_length_mm	Виртуална дължина (mm)
 reported_width_mm	Отчетена ширина (mm)
 reported_length_mm	Отчетена дължина (mm)
+print_head_dots	Ширина на печатащата глава (точки)
+print_head_dots_help	Точки по ширината на термоглавата — 384 при повечето принтери от 58 мм, 576 при повечето от 80 мм, 832 при някои от 104 мм (вижте ръководството). Само за ESC/POS. По-широка бележка се отрязва по ръба на главата, а не се пренася на следващия ред. Празно: изпраща се както е начертана.
 reported_paper	Отчетена: {paper}
 virtual_paper	Виртуална: {paper}
 printer_paper_help	Отчетена е хартията, на която е настроен драйверът на този принтер; приложението само я чете, а н/п означава, че няма драйвер, който да бъде попитан. Виртуална е хартията, която според вас наистина е в принтера, в mm; празна дължина означава ролка. Принтерът печата на своята хартия; виртуалната хартия казва на приложението каква част от нея е истинска хартия — за прегледа, дължината на страницата и мястото на бележката. Намери принтери попълва празна виртуална хартия и никога не променя зададената от вас.
@@ -944,6 +946,26 @@ duress_on	Аварийният PIN за отключване е включен
 duress_off	Аварийният PIN за отключване е изключен
 duress_saved	Аварийният PIN за отключване е запазен
 duress_cleared	Аварийният PIN за отключване е изключен
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Сума UPI
 void	Анулирай
 write_off_ap	Отпиши AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Шаблони за артикули
 items_tmpl_help	Ястия, категории и снимки за вашето меню. Настройките на магазина и персоналът остават същите.
 public_tmpl_help	Начални менюта, които всеки може да изтегли. Нужен е интернет веднъж.
 private_tmpl_help	Клиентски менюта, заключени с 12-цифрен код от вашия контакт в Khaynjo.
-print_head_dots	Ширина на печатащата глава (точки)
-print_head_dots_help	Точки по ширината на термоглавата — 384 при повечето принтери от 58 мм, 576 при повечето от 80 мм, 832 при някои от 104 мм (вижте ръководството). Само за ESC/POS. По-широка бележка се отрязва по ръба на главата, а не се пренася на следващия ред. Празно: изпраща се както е начертана.
+settings_sec_sms	Местен SMS
+sms_local_help	На телефона: отворете SMS Gateway, разрешете ново приложение, въведете 6-цифрения код. Същият Wi-Fi. Без телефон SMS остава на опашка, касата работи.
+sms_local_code_ph	6-цифрен код за достъп
+sms_local_pair	Свържи телефона
+sms_local_forget	Забрави телефона
+sms_local_unpaired	Няма свързан телефон — SMS остава на опашка
+sms_local_paired	Свързан: {url}
+sms_local_server_only	Свържете SMS телефона на устройството на магазина
+sms_local_pairing	Търсене на телефона в Wi-Fi...
+sms_local_paired_ok	Телефонът е свързан. Чакащите SMS ще тръгнат.
+sms_local_forgotten	SMS телефонът е забравен. Съобщенията остават на опашка.
+sms_local_bad_code	Въведете 6-цифрения код от SMS Gateway
+sms_local_busy	Телефонът вече се търси
+sms_local_not_allowed	Нямате право да сменяте SMS връзката

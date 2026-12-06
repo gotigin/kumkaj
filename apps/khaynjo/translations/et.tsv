@@ -827,6 +827,8 @@ virtual_width_mm	Virtuaalne laius (mm)
 virtual_length_mm	Virtuaalne pikkus (mm)
 reported_width_mm	Teatatud laius (mm)
 reported_length_mm	Teatatud pikkus (mm)
+print_head_dots	Prindipea laius (punkti)
+print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.
 reported_paper	Teatatud: {paper}
 virtual_paper	Virtuaalne: {paper}
 printer_paper_help	Teatatud on paber, millele selle printeri draiver on seadistatud; rakendus ainult loeb seda ja „Ei kehti“ tähendab, et pole draiverit, kellelt küsida. Virtuaalne on paber, mis teie sõnul on tegelikult printeris, millimeetrites; tühi pikkus tähendab rulli. Printer prindib oma paberile; virtuaalne paber ütleb rakendusele, kui suur osa sellest on päris paber – eelvaate, lehe pikkuse ja tšeki asukoha jaoks. „Otsige printereid“ täidab tühja virtuaalse paberi ega muuda kunagi teie määratut.
@@ -944,6 +946,26 @@ duress_on	Hädaavamine PIN on sisse lülitatud
 duress_off	Hädaavamine PIN on välja lülitatud
 duress_saved	Hädaavamine PIN on salvestatud
 duress_cleared	Hädaavamine PIN on välja lülitatud
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI summa
 void	Tühimüük
 write_off_ap	AP maha kanda
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Kaubamallid
 items_tmpl_help	Toidud, kategooriad ja fotod teie menüü jaoks. Poe seaded ja töötajad jäävad samaks.
 public_tmpl_help	Algmenüüd, mida igaüks saab alla laadida. Internetti on vaja üks kord.
 private_tmpl_help	Kliendimenüüd, mis on lukustatud teie Khaynjo kontakti 12-kohalise koodiga.
-print_head_dots	Prindipea laius (punkti)
-print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.
+settings_sec_sms	Kohalik SMS
+sms_local_help	Telefonis: avage SMS Gateway, lubage uus rakendus, sisestage 6-kohaline kood. Sama Wi-Fi. Ilma telefonita jääb SMS järjekorda ja lett töötab edasi.
+sms_local_code_ph	6-kohaline lubakood
+sms_local_pair	Seo telefon
+sms_local_forget	Unusta telefon
+sms_local_unpaired	Telefoni pole seotud — SMS jääb järjekorda
+sms_local_paired	Seotud: {url}
+sms_local_server_only	Siduge SMS-telefon poe seadmes
+sms_local_pairing	Otsin telefoni Wi-Fi võrgust...
+sms_local_paired_ok	Telefon on seotud. Järjekorras olev SMS saadetakse.
+sms_local_forgotten	SMS-telefon on unustatud. Sõnumid jäävad järjekorda.
+sms_local_bad_code	Sisestage SMS Gateway 6-kohaline kood
+sms_local_busy	Telefoni juba otsitakse
+sms_local_not_allowed	SMS-i sidumist ei tohi muuta

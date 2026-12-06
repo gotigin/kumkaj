@@ -923,3 +923,17 @@ bill_logo_solid	Ƙaƙƙarfa
 bill_logo_shaded	Mai inuwa
 print_head_dots	Faɗin kan bugawa (digo)
 print_head_dots_help	Digo a faɗin kan zafi — 384 a yawancin firintocin 58 mm, 576 a yawancin 80 mm, 832 a wasu 104 mm (duba littafin jagorarsa). Don ESC/POS kawai. Takardar da ta fi faɗi ana yanke ta a gefen kan, ba a nannaɗe ta zuwa layi na gaba ba. Fanko: ana aika yadda aka zana.
+settings_sec_sms	SMS na gida
+sms_local_help	A wayar: buɗe SMS Gateway, ba da izini ga app sabuwa, rubuta lambar haruffa 6. Wi-Fi ɗaya. Idan babu wayar da aka haɗa, SMS ya zauna a layi, counter ya ci gaba.
+sms_local_code_ph	Lambar izini haruffa 6
+sms_local_pair	Haɗa waya
+sms_local_forget	Manta da waya
+sms_local_unpaired	Babu wayar da aka haɗa — SMS ya zauna a layi
+sms_local_paired	An haɗa: {url}
+sms_local_server_only	Haɗa wayar SMS a na'urar shago
+sms_local_pairing	Ana neman wayar a Wi-Fi...
+sms_local_paired_ok	An haɗa waya. SMS a layi zai tafi.
+sms_local_forgotten	An manta da wayar SMS. Saƙonni sun zauna a layi.
+sms_local_bad_code	Rubuta lambar haruffa 6 daga SMS Gateway
+sms_local_busy	Ana riga an nemi wayar
+sms_local_not_allowed	Ba a yarda a canza haɗin SMS ba

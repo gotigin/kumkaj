@@ -941,3 +941,17 @@ sel_copied	已复制
 nav_loading	加载中…
 print_head_dots	打印头宽度（点）
 print_head_dots_help	热敏打印头横向的点数：多数 58 mm 打印机为 384，多数 80 mm 为 576，部分 104 mm 为 832（请参阅说明书）。仅用于 ESC/POS。比此更宽的小票会在打印头边缘被裁掉，而不会折到下一行。留空：按绘制的原样发送。
+settings_sec_sms	本店短信
+sms_local_help	在手机上打开短信网关，允许新应用，输入 6 位代码。同一 Wi-Fi。没有配对手机时，短信留在队列，柜台照常营业。
+sms_local_code_ph	6 位允许代码
+sms_local_pair	配对手机
+sms_local_forget	忘记手机
+sms_local_unpaired	尚未配对手机 — 短信留在队列
+sms_local_paired	已配对: {url}
+sms_local_server_only	在店铺设备上配对短信手机
+sms_local_pairing	正在 Wi-Fi 上寻找手机...
+sms_local_paired_ok	手机已配对。队列中的短信会发出。
+sms_local_forgotten	已忘记短信手机。消息仍留在队列。
+sms_local_bad_code	输入短信网关的 6 位代码
+sms_local_busy	已经在寻找手机
+sms_local_not_allowed	不能更改短信配对

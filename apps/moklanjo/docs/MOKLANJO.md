@@ -158,7 +158,7 @@ Supplier.
 | Month GST summary CSV | CA handoff (not GSTR filing) | **Ship** (2026-10-29) — Reports CSV |
 | Month mix report (courier / service / top clients) | Reports facet; Day book stays home | **Ship** (2026-10-29) — Reports action |
 | Consignment search/filters | **Ship** — AWB / party / date / billed / status |
-| WhatsApp / SMS notify drain | **Ship** — outbox + Open WhatsApp / Copy SMS / mark sent. SMS **delivery** Planned (local SIM/modem + Cloud gateway) — [`SMS_MESSAGING.md`](../../../docs/SMS_MESSAGING.md) |
+| WhatsApp / SMS notify drain | **Ship** — outbox + Open WhatsApp / Copy SMS / mark sent. **Local SMS** since 2026-12-06: Settings → Local SMS pairs the desk's phone (Allow code) and booking alerts drain through it; unpaired = they stay queued. USB modem / Cloud SMS still Planned — [`SMS_MESSAGING.md`](../../../docs/SMS_MESSAGING.md) |
 | One-tap WhatsApp receipt | **Ship** — `wa.me` with receipt text |
 | Optional GPS on POD | **Ship** — lat/lon on tracking event when OS provides; no map tiles |
 | Delivery feedback (local) | **Ship** — score on delivered AWB; no public Net survey |
@@ -288,8 +288,10 @@ Moklanjo pilot sheet: [`LAN_PILOT.md`](LAN_PILOT.md). Store: [`PUBLISH_PLAY_STOR
   PIN; the Owner wipe of local data (Settings → Backup, same categories as
   Windows uninstall) acts on the open desk only
   (`uninstall_wipe::run_for_books`); backups sit beside each desk's books.
-  Printers on Moklanjo still share one install-level `printers.json` until
-  a later per-desk move. Legacy `branch_id` columns and the store's branch
+  Printers are per desk too since 2026-12-06 (`servers/{id}/printers.json`;
+  a Client keeps `client/printers.json`): a desk from before that day takes
+  a copy of the install's old shared file once, a new desk starts with
+  none (`print_share::use_books_printers`). Legacy `branch_id` columns and the store's branch
   API stay for existing data
   ([`DEV.md`](../../../docs/DEV.md) § Branches).
 - **Known failing test — resolved 2026-10-24:**

@@ -923,3 +923,17 @@ bill_logo_solid	Суцільно
 bill_logo_shaded	З растром
 print_head_dots	Ширина друкувальної голівки (точки)
 print_head_dots_help	Кількість точок по ширині термоголівки — 384 у більшості принтерів 58 мм, 576 у більшості 80 мм, 832 у деяких 104 мм (див. інструкцію). Лише для ESC/POS. Ширший чек обрізається по краю голівки, а не переноситься на наступний рядок. Порожньо: надсилається як намальований.
+settings_sec_sms	Місцева SMS
+sms_local_help	На телефоні: відкрийте SMS Gateway, дозвольте новий застосунок, введіть 6-значний код. Та сама Wi-Fi. Без телефона SMS лишається в черзі, каса працює далі.
+sms_local_code_ph	6-значний код дозволу
+sms_local_pair	Зв'язати телефон
+sms_local_forget	Забути телефон
+sms_local_unpaired	Телефон не зв'язано — SMS у черзі
+sms_local_paired	Зв'язано: {url}
+sms_local_server_only	Зв'яжіть SMS-телефон на пристрої крамниці
+sms_local_pairing	Шукаємо телефон у Wi-Fi...
+sms_local_paired_ok	Телефон зв'язано. SMS з черги піде.
+sms_local_forgotten	SMS-телефон забуто. Повідомлення лишаються в черзі.
+sms_local_bad_code	Введіть 6-значний код із SMS Gateway
+sms_local_busy	Телефон уже шукають
+sms_local_not_allowed	Змінювати зв'язок SMS не можна

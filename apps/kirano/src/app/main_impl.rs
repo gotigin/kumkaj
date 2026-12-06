@@ -277,6 +277,7 @@ impl App {
             // Windows answers "start with this computer" on a worker (reg.exe).
             startup::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             phone::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            sms_gateway::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             print_share::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             // A printer's paper is read on a worker (CUPS / the Windows print API).
             os_paper::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
@@ -356,6 +357,7 @@ impl App {
             }
         }
         if matches!(event, Event::Signal) {
+            self.take_sms_pair_result(cx);
             if let Some(result) = backup_once().lock().unwrap().take() {
                 match result {
                     Ok(path) => {

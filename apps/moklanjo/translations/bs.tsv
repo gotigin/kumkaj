@@ -941,3 +941,17 @@ sel_copied	Kopirano
 nav_loading	Učitavanje…
 print_head_dots	Širina glave štampanja (tačke)
 print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: otvorite SMS Gateway, dozvolite novu aplikaciju, upišite 6-cifreni kod. Isti Wi-Fi. Bez telefona SMS ostaje u redu, a pult radi dalje.
+sms_local_code_ph	6-cifreni kod dozvole
+sms_local_pair	Upari telefon
+sms_local_forget	Zaboravi telefon
+sms_local_unpaired	Nema uparenog telefona — SMS ostaje u redu
+sms_local_paired	Upareno: {url}
+sms_local_server_only	Uparite SMS telefon na uređaju radnje
+sms_local_pairing	Tražim telefon na Wi-Fi...
+sms_local_paired_ok	Telefon je uparen. SMS iz reda će otići.
+sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
+sms_local_bad_code	Unesite 6-cifreni kod iz SMS Gateway
+sms_local_busy	Telefon se već traži
+sms_local_not_allowed	Nije dozvoljeno mijenjati SMS uparivanje

@@ -935,3 +935,17 @@ bill_logo_solid	ٺوس
 bill_logo_shaded	ڇانوَ وارو
 print_head_dots	پرنٽ هيڊ جي ويڪر (ڊاٽ)
 print_head_dots_help	ٿرمل هيڊ جي آر پار ڊاٽن جو تعداد — اڪثر 58 mm پرنٽرن ۾ 384، اڪثر 80 mm ۾ 576، ڪجهه 104 mm ۾ 832 (ان جو مينوئل ڏسو). صرف ESC/POS لاءِ. ان کان وڏي پرچي هيڊ جي ڪنڊ تي ڪٽجي ٿي، ايندڙ سٽ ۾ نه ويڙهجي ٿي. خالي: جيئن ٺهيل آهي تيئن موڪلجي ٿي.
+settings_sec_sms	مقامي SMS
+sms_local_help	فون تي: SMS Gateway کوليو، نئين ايپ کي اجازت ڏيو، 6 انگن جو ڪوڊ لکو. ساڳيو Wi-Fi. فون نه ڳنڍيل هجي ته SMS قطار ۾ رهي، ڪائونٽر هلي.
+sms_local_code_ph	6 انگن جو اجازت ڪوڊ
+sms_local_pair	فون ڳنڍيو
+sms_local_forget	فون وساريو
+sms_local_unpaired	ڪو فون نه ڳنڍيل — SMS قطار ۾
+sms_local_paired	ڳنڍيو: {url}
+sms_local_server_only	دڪان جي ڊوائيس تي SMS فون ڳنڍيو
+sms_local_pairing	Wi-Fi تي فون ڳوليو پيو وڃي...
+sms_local_paired_ok	فون ڳنڍجي ويو. قطار جو SMS ويندو.
+sms_local_forgotten	SMS فون وسري ويو. نياپا قطار ۾ رهندا.
+sms_local_bad_code	SMS Gateway جو 6 انگن جو ڪوڊ لکو
+sms_local_busy	فون اڳ ۾ ئي ڳوليو پيو وڃي
+sms_local_not_allowed	SMS ڳنڍ تبديل ڪرڻ جي اجازت ناهي

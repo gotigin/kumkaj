@@ -827,6 +827,8 @@ virtual_width_mm	Virtualna širina (mm)
 virtual_length_mm	Virtualna duljina (mm)
 reported_width_mm	Prijavljena širina (mm)
 reported_length_mm	Prijavljena duljina (mm)
+print_head_dots	Širina glave za ispis (točke)
+print_head_dots_help	Točke preko termalne glave — 384 na većini pisača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun reže se na rubu glave i ne prelama se u sljedeći redak. Prazno: šalje se kako je nacrtan.
 reported_paper	Prijavljeno: {paper}
 virtual_paper	Virtualno: {paper}
 printer_paper_help	Prijavljeno je papir na koji je postavljen upravljački program ovog pisača; aplikacija ga samo čita, a N/D znači da nema upravljačkog programa koji bi se pitao. Virtualno je papir za koji vi kažete da je stvarno u pisaču, u mm; prazna duljina je rola. Pisač ispisuje na svoj papir; virtualni papir govori aplikaciji koliko je od toga stvarni papir, za pregled, duljinu stranice i mjesto računa. Pronađi pisače popunjava prazan virtualni papir i nikada ne mijenja onaj koji ste vi postavili.
@@ -944,6 +946,26 @@ duress_on	PIN za hitno otključavanje je uključen
 duress_off	PIN za hitno otključavanje je isključen
 duress_saved	PIN za hitno otključavanje spremljen
 duress_cleared	PIN za hitno otključavanje isključen
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Iznos UPI
 void	Storno
 write_off_ap	Otpiši AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Predlošci stavki
 items_tmpl_help	Jela, kategorije i fotografije za vaš jelovnik. Postavke trgovine i osoblje ostaju nepromijenjeni.
 public_tmpl_help	Početni jelovnici koje svatko može preuzeti. Internet je potreban jednom.
 private_tmpl_help	Klijentski jelovnici zaključani 12-znamenkastim kodom od vašeg Khaynjo kontakta.
-print_head_dots	Širina glave za ispis (točke)
-print_head_dots_help	Točke preko termalne glave — 384 na većini pisača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun reže se na rubu glave i ne prelama se u sljedeći redak. Prazno: šalje se kako je nacrtan.
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: otvorite SMS Gateway, dopustite novu aplikaciju, upišite 6-znamenkasti kod. Isti Wi-Fi. Bez telefona SMS ostaje u redu, a pult radi dalje.
+sms_local_code_ph	6-znamenkasti kod dopuštenja
+sms_local_pair	Upari telefon
+sms_local_forget	Zaboravi telefon
+sms_local_unpaired	Nema uparenog telefona — SMS ostaje u redu
+sms_local_paired	Upareno: {url}
+sms_local_server_only	Uparite SMS telefon na uređaju trgovine
+sms_local_pairing	Tražim telefon na Wi-Fi mreži...
+sms_local_paired_ok	Telefon je uparen. SMS iz reda će otići.
+sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
+sms_local_bad_code	Upišite 6-znamenkasti kod iz SMS Gateway
+sms_local_busy	Telefon se već traži
+sms_local_not_allowed	Nije dopušteno mijenjati SMS uparivanje

@@ -827,6 +827,8 @@ virtual_width_mm	Virtuaalinen leveys (mm)
 virtual_length_mm	Virtuaalinen pituus (mm)
 reported_width_mm	Ilmoitettu leveys (mm)
 reported_length_mm	Ilmoitettu pituus (mm)
+print_head_dots	Tulostuspään leveys (pistettä)
+print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.
 reported_paper	Ilmoitettu: {paper}
 virtual_paper	Virtuaalinen: {paper}
 printer_paper_help	Ilmoitettu on paperi, jolle tämän tulostimen ajuri on asetettu; sovellus vain lukee sen, ja “Ei ole” tarkoittaa, ettei ole ajuria, jolta kysyä. Virtuaalinen on paperi, jonka sanot olevan oikeasti tulostimessa, millimetreinä; tyhjä pituus tarkoittaa rullaa. Tulostin tulostaa omalle paperilleen; virtuaalinen paperi kertoo sovellukselle, kuinka suuri osa siitä on oikeaa paperia – esikatselua, sivun pituutta ja kuitin paikkaa varten. Etsi tulostimet täyttää tyhjän virtuaalisen paperin eikä koskaan muuta itse asettamaasi.
@@ -944,6 +946,26 @@ duress_on	Hätäavauksen PIN on päällä
 duress_off	Hätäavauksen PIN on pois
 duress_saved	Hätäavauksen PIN tallennettu
 duress_cleared	Hätäavauksen PIN poistettu käytöstä
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI-summa
 void	Mitätöi
 write_off_ap	Kirjaa AP pois
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Tuotemallit
 items_tmpl_help	Ruoat, kategoriat ja kuvat ruokalistallesi. Myymälän asetukset ja henkilökunta pysyvät ennallaan.
 public_tmpl_help	Aloitusruokalistat, jotka kuka tahansa voi ladata. Internet tarvitaan kerran.
 private_tmpl_help	Asiakasruokalistat, jotka avataan Khaynjo-yhteyshenkilösi 12-numeroisella koodilla.
-print_head_dots	Tulostuspään leveys (pistettä)
-print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.
+settings_sec_sms	Paikallinen SMS
+sms_local_help	Puhelimessa: avaa SMS Gateway, salli uusi sovellus ja kirjoita 6-numeroinen koodi. Sama Wi-Fi. Ilman puhelinta SMS jää jonoon ja tiski jatkaa.
+sms_local_code_ph	6-numeroinen sallimiskoodi
+sms_local_pair	Parita puhelin
+sms_local_forget	Unohda puhelin
+sms_local_unpaired	Ei paritettua puhelinta — SMS jää jonoon
+sms_local_paired	Paritettu: {url}
+sms_local_server_only	Parita SMS-puhelin myymälän laitteessa
+sms_local_pairing	Etsitään puhelinta Wi-Fi-verkosta...
+sms_local_paired_ok	Puhelin paritettu. Jonossa oleva SMS lähtee.
+sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
+sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
+sms_local_busy	Puhelinta etsitään jo
+sms_local_not_allowed	SMS-paritusta ei saa muuttaa

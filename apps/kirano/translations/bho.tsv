@@ -923,3 +923,17 @@ bill_logo_solid	ठोस
 bill_logo_shaded	छायादार
 print_head_dots	प्रिंट हेड के चौड़ाई (डॉट)
 print_head_dots_help	थर्मल हेड में आड़े डॉट के गिनती — जादातर 58 mm प्रिंटर में 384, जादातर 80 mm में 576, कुछ 104 mm में 832 (ओकर मैनुअल देखीं)। खाली ESC/POS खातिर। एकरा से चौड़ा पर्ची हेड के किनारे पर काट दिहल जाला, अगिला लाइन में लपेटल ना जाला। खाली: जइसन बनल तइसन भेजल जाला।
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फोन पर: SMS Gateway खोलीं, नया ऐप के अनुमति दीं, 6 अंक के कोड इहाँ लिखीं। एकही Wi-Fi। फोन ना जुड़ल रहे त SMS कतार में रही, काउंटर चलत रही।
+sms_local_code_ph	6 अंक के अनुमति कोड
+sms_local_pair	फोन जोड़ीं
+sms_local_forget	फोन भुलाईं
+sms_local_unpaired	कवनो फोन ना जुड़ल — SMS कतार में बा
+sms_local_paired	जुड़ गइल: {url}
+sms_local_server_only	दुकान के डिवाइस पर SMS फोन जोड़ीं
+sms_local_pairing	Wi-Fi पर फोन खोजत बानी...
+sms_local_paired_ok	फोन जुड़ गइल। कतार के SMS जाई।
+sms_local_forgotten	SMS फोन भुलाइल। संदेश कतार में रही।
+sms_local_bad_code	SMS Gateway के 6 अंक के कोड लिखीं
+sms_local_busy	फोन पहिले से खोजल जात बा
+sms_local_not_allowed	SMS जोड़ाई बदले के अधिकार नईखे

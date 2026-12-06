@@ -2270,6 +2270,17 @@ impl AppState {
         self.dish_picks_rev = self.dish_picks_rev.wrapping_add(1);
     }
 
+    /// The open shop was removed, or its setup wiped: nothing of it stays in
+    /// memory — not its cart or sign-in (`reset_for_other_books`), and not
+    /// its name or logo, which the header went on showing over the list of
+    /// the shops that are left.
+    fn forget_open_shop(&mut self) {
+        self.reset_for_other_books();
+        self.venue_title.clear();
+        self.venue_icon_key = None;
+        self.draft_venue_icon_path = None;
+    }
+
     fn display_venue_title(&self) -> String {
         let t = self.venue_title.trim();
         if t.is_empty() {

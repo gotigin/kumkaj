@@ -827,6 +827,8 @@ virtual_width_mm	Виртуалдык туурасы (mm)
 virtual_length_mm	Виртуалдык узундугу (mm)
 reported_width_mm	Кабарланган туурасы (mm)
 reported_length_mm	Кабарланган узундугу (mm)
+print_head_dots	Басып чыгаруучу баштын туурасы (чекит)
+print_head_dots_help	Термобаштын туурасындагы чекиттер — 58 мм принтерлердин көбүндө 384, 80 мм-дин көбүндө 576, кээ бир 104 мм-де 832 (нускамасын караңыз). Жалгыз ESC/POS үчүн. Андан кеңирээк чек баштын четинен кесилет, кийинки сапка жылбайт. Бош: тартылгандай жөнөтүлөт.
 reported_paper	Кабарланган: {paper}
 virtual_paper	Виртуалдык: {paper}
 printer_paper_help	Кабарланган — бул принтердин драйвери коюлган кагаз; колдонмо аны окуйт гана, ал эми «Жок» сурай турган драйвер жок дегенди билдирет. Виртуалдык — принтерде чындап эле турат деп сиз айткан кагаз, mm менен; бош узундук түрмөк дегенди билдирет. Принтер өз кагазына басат; виртуалдык кагаз колдонмого анын канчасы чыныгы кагаз экенин айтат: алдын ала көрүү, барактын узундугу жана чектин орду үчүн. Принтерлерди табыңыз бош виртуалдык кагазды толтурат жана сиз койгонду эч качан өзгөртпөйт.
@@ -944,6 +946,26 @@ duress_on	Шашылыш кулпуну ачуу PIN күйүк
 duress_off	Шашылыш кулпуну ачуу PIN өчүк
 duress_saved	Шашылыш кулпуну ачуу PIN сакталды
 duress_cleared	Шашылыш кулпуну ачуу PIN өчүрүлдү
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI сумма
 void	Жокко чыгар
 write_off_ap	AP өчүрүү
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Товар үлгүлөрү
 items_tmpl_help	Менюңуз үчүн тамактар, категориялар жана сүрөттөр. Дүкөн жөндөөлөрү жана кызматкерлер ошол бойдон калат.
 public_tmpl_help	Каалаган адам жүктөп ала турган баштапкы менюлар. Интернет бир жолу керек.
 private_tmpl_help	Ушул дүкөн үчүн жасалган меню.
-print_head_dots	Басып чыгаруучу баштын туурасы (чекит)
-print_head_dots_help	Термобаштын туурасындагы чекиттер — 58 мм принтерлердин көбүндө 384, 80 мм-дин көбүндө 576, кээ бир 104 мм-де 832 (нускамасын караңыз). Жалгыз ESC/POS үчүн. Андан кеңирээк чек баштын четинен кесилет, кийинки сапка жылбайт. Бош: тартылгандай жөнөтүлөт.
+settings_sec_sms	Жергиликтүү SMS
+sms_local_help	Телефондо: SMS Gateway ачыңыз, жаңы колдонмого уруксат бериңиз, 6 орундуу кодду жазыңыз. Ошол Wi-Fi. Телефон туташпаса SMS кезекте калат, касса иштей берет.
+sms_local_code_ph	6 орундуу уруксат коду
+sms_local_pair	Телефонду туташтыруу
+sms_local_forget	Телефонду унутуу
+sms_local_unpaired	Телефон туташкан жок — SMS кезекте
+sms_local_paired	Туташты: {url}
+sms_local_server_only	SMS телефонун дүкөндүн түзмөгүндө туташтырыңыз
+sms_local_pairing	Телефон Wi-Fiден изделүүдө...
+sms_local_paired_ok	Телефон туташты. Кезектеги SMS кетишет.
+sms_local_forgotten	SMS телефону унутулду. Билдирүүлөр кезекте калат.
+sms_local_bad_code	SMS Gatewayден 6 орундуу кодду жазыңыз
+sms_local_busy	Телефон изделып жатат
+sms_local_not_allowed	SMS туташуусун өзгөртүүгө болбойт

@@ -827,6 +827,8 @@ virtual_width_mm	Lebar maya (mm)
 virtual_length_mm	Panjang maya (mm)
 reported_width_mm	Lebar yang dilaporkan (mm)
 reported_length_mm	Panjang yang dilaporkan (mm)
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.
 reported_paper	Dilaporkan: {paper}
 virtual_paper	Maya: {paper}
 printer_paper_help	Dilaporkan ialah kertas yang ditetapkan pada pemacu pencetak ini; apl hanya membacanya, dan T/A bermaksud tiada pemacu untuk ditanya. Maya ialah kertas yang anda katakan benar-benar ada dalam pencetak, dalam mm; panjang kosong bermaksud gulung. Pencetak mencetak pada kertasnya sendiri; kertas maya memberitahu apl berapa banyak daripadanya ialah kertas sebenar, untuk pratonton, panjang halaman dan kedudukan slip. Cari pencetak mengisi kertas maya yang kosong dan tidak sekali-kali mengubah yang telah anda tetapkan.
@@ -944,6 +946,26 @@ duress_on	Buka kunci kecemasan PIN dihidupkan
 duress_off	Buka kunci kecemasan PIN dimatikan
 duress_saved	Buka kunci kecemasan PIN disimpan
 duress_cleared	Buka kunci kecemasan PIN dimatikan
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI jumlah
 void	Batal
 write_off_ap	Hapus kira AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Templat item
 items_tmpl_help	Hidangan, kategori dan foto untuk menu anda. Tetapan kedai dan kakitangan kekal seperti biasa.
 public_tmpl_help	Menu permulaan yang boleh dimuat turun oleh sesiapa. Perlu internet sekali.
 private_tmpl_help	Menu pelanggan yang dikunci dengan kod 12 digit daripada kenalan Khaynjo anda.
-print_head_dots	Lebar kepala cetak (titik)
-print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.
+settings_sec_sms	SMS tempatan
+sms_local_help	Pada telefon: buka SMS Gateway, benarkan apl baharu, taip kod 6 digit. Wi-Fi yang sama. Tanpa telefon, SMS kekal dalam barisan dan kaunter terus berjalan.
+sms_local_code_ph	Kod kebenaran 6 digit
+sms_local_pair	Pasangkan telefon
+sms_local_forget	Lupakan telefon
+sms_local_unpaired	Tiada telefon dipasangkan — SMS kekal dalam barisan
+sms_local_paired	Dipasangkan: {url}
+sms_local_server_only	Pasangkan telefon SMS pada peranti kedai
+sms_local_pairing	Mencari telefon pada Wi-Fi...
+sms_local_paired_ok	Telefon dipasangkan. SMS dalam barisan akan dihantar.
+sms_local_forgotten	Telefon SMS dilupakan. Mesej kekal dalam barisan.
+sms_local_bad_code	Taip kod 6 digit dari SMS Gateway
+sms_local_busy	Telefon sudah dicari
+sms_local_not_allowed	Tidak dibenarkan mengubah gandingan SMS

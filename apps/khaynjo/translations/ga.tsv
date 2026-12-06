@@ -827,6 +827,8 @@ virtual_width_mm	Leithead fíorúil (mm)
 virtual_length_mm	Fad fíorúil (mm)
 reported_width_mm	Leithead tuairiscithe (mm)
 reported_length_mm	Fad tuairiscithe (mm)
+print_head_dots	Leithead an chinn priontála (poncanna)
+print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.
 reported_paper	Tuairiscithe: {paper}
 virtual_paper	Fíorúil: {paper}
 printer_paper_help	Is é Tuairiscithe an páipéar a bhfuil tiománaí an phrintéara seo socraithe dó; ní dhéanann an aip ach é a léamh, agus ciallaíonn N/B nach bhfuil tiománaí ann le ceistiú. Is é Fíorúil an páipéar a deir tusa atá sa phrintéir dáiríre, i mm; is rolla é fad folamh. Priontálann an printéir ar a pháipéar féin; insíonn an páipéar fíorúil don aip cé mhéad de atá ina fhíorpháipéar, don réamhamharc, d'fhad an leathanaigh agus d'áit an duillín. Líonann Faigh priontálaithe páipéar fíorúil folamh agus ní athraíonn sé riamh ceann atá socraithe agat.
@@ -944,6 +946,26 @@ duress_on	Tá PIN díghlasáil éigeandála ar siúl
 duress_off	Tá díghlasáil éigeandála PIN as
 duress_saved	Éigeandála dhíghlasáil PIN sábháilte
 duress_cleared	Tá PIN díghlasáil éigeandála dífheistithe
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Méid UPI
 void	Neamhnithe
 write_off_ap	Scrios AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Teimpléid earraí
 items_tmpl_help	Miasa, catagóirí agus grianghraif do do bhiachlár. Fanann socruithe an tsiopa agus an fhoireann mar atá.
 public_tmpl_help	Biachláir tosaigh is féidir le duine ar bith a íoslódáil. Teastaíonn an t-idirlíon uair amháin.
 private_tmpl_help	Biachláir cliant faoi ghlas le cód 12 dhigit ó do theagmhálaí Khaynjo.
-print_head_dots	Leithead an chinn priontála (poncanna)
-print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.
+settings_sec_sms	SMS áitiúil
+sms_local_help	Ar an bhfón: oscail SMS Gateway, ceadaigh aip nua, clóscríobh an cód 6 dhigit. An Wi-Fi céanna. Gan fón, fanann an SMS sa scuaine agus leanann an cuntair.
+sms_local_code_ph	Cód ceada 6 dhigit
+sms_local_pair	Péireáil an fón
+sms_local_forget	Déan dearmad ar an bhfón
+sms_local_unpaired	Níl fón péireáilte — fanann an SMS sa scuaine
+sms_local_paired	Péireáilte: {url}
+sms_local_server_only	Péireáil fón SMS ar ghléas na siopa
+sms_local_pairing	Ag lorg an fhóin ar Wi-Fi...
+sms_local_paired_ok	Fón péireáilte. Rachaidh an SMS sa scuaine.
+sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
+sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
+sms_local_busy	Tá an fón á lorg cheana
+sms_local_not_allowed	Níl cead an phéireáil SMS a athrú

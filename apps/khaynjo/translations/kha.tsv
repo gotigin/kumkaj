@@ -827,6 +827,8 @@ virtual_width_mm	Ka jingshah virtual (mm)
 virtual_length_mm	Ka jingjrong virtual (mm)
 reported_width_mm	Ka jingshah ba la pyntip (mm)
 reported_length_mm	Ka jingjrong ba la pyntip (mm)
+print_head_dots	Ka jingshai ka print head (dot)
+print_head_dots_help	Ki dot ha ka jingshai ka thermal head — 384 ha ki bun ki printer 58 mm, 576 ha ki bun ki 80 mm, 832 ha ki lai ki 104 mm (kynmaw ia ka manual). Ha ESC/POS bad. Ka slip ba jait shai ka la pait ha ka shyntur ka head, em ka pynsngew ha ka line ba kiew. Suda: la pynkhreh kum ba la pynshai.
 reported_paper	La pyntip: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Ba la pyntip ka dei ka shla ba la buh ha ka driver jong kane ka nongpynmih kot; ka app ka pule tang ia ka, bad “Ym don” ka mut ba ym don driver ban kylli. Virtual ka dei ka shla ba phi ong ba ka don shisha ha ka nongpynmih kot, ha ka mm; ka jingjrong ba khlem don ka dei ka roll. Ka nongpynmih kot ka pynmih ha la ka jong ka shla; ka shla virtual ka iathuh ia ka app katno na ka ka dei ka shla shisha, na ka bynta ka jingpeit lypa, ka jingjrong ka sla bad ka jaka jong ka slip. Wad ia ki nongpynmih kot ka pynpura ia ka shla virtual ba khlem don bad kam ju pynkylla ia kaba phi la buh.
@@ -944,6 +946,26 @@ duress_on	Ka jingplie kyrkieh PIN ka la treikam
 duress_off	Ka jingplie kyrkieh PIN ka la khang
 duress_saved	Plie kyrkieh PIN la pynim
 duress_cleared	Ka jingplie kyrkieh PIN la pynlip
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ka jingbun
 void	Pynsangeh
 write_off_ap	Thoh noh ia ka AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Ki template jingkhaii
 items_tmpl_help	Ki jingbam, ki kynhun bad ki dur na ka menu jong phi. Ki setting jong ka dukan bad ki nongtrei ki sah kumba ki long.
 public_tmpl_help	Ki menu jingsdang ba uno uno lah ban download. Donkam ia ka internet shisien.
 private_tmpl_help	Ki menu jong ki nongthied ba la khar da ka code 12 dijit na u nongiadei Khaynjo jong phi.
-print_head_dots	Ka jingshai ka print head (dot)
-print_head_dots_help	Ki dot ha ka jingshai ka thermal head — 384 ha ki bun ki printer 58 mm, 576 ha ki bun ki 80 mm, 832 ha ki lai ki 104 mm (kynmaw ia ka manual). Ha ESC/POS bad. Ka slip ba jait shai ka la pait ha ka shyntur ka head, em ka pynsngew ha ka line ba kiew. Suda: la pynkhreh kum ba la pynshai.
+settings_sec_sms	SMS local
+sms_local_help	Ha ka phone: plie SMS Gateway, ai lad ka app bathymmai, thoh ia ka code 6 digit. Ka Wi-Fi iwei. Lada ym don phone, SMS sah ha ka line bad ka counter trei lut.
+sms_local_code_ph	Code ai lad 6 digit
+sms_local_pair	Don ka phone
+sms_local_forget	Klet ia ka phone
+sms_local_unpaired	Ym don phone ba la don — SMS sah ha ka line
+sms_local_paired	La don: {url}
+sms_local_server_only	Don ka phone SMS ha ka device jong ka dukan
+sms_local_pairing	Dang wad ka phone ha Wi-Fi...
+sms_local_paired_ok	Ka phone la don. SMS ha ka line yn leit.
+sms_local_forgotten	La klet ka phone SMS. Ki khubor sah ha ka line.
+sms_local_bad_code	Thoh ia ka code 6 digit na SMS Gateway
+sms_local_busy	La dang wad ka phone
+sms_local_not_allowed	Phim lah ban kylla ia ka don SMS

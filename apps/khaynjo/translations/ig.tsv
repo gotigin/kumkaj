@@ -827,6 +827,8 @@ virtual_width_mm	Obosara nke echiche (mm)
 virtual_length_mm	Ogologo nke echiche (mm)
 reported_width_mm	Obosara a kọrọ (mm)
 reported_length_mm	Ogologo a kọrọ (mm)
+print_head_dots	Obosara isi mbipụta (ntụpọ)
+print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.
 reported_paper	A kọrọ: {paper}
 virtual_paper	Nke echiche: {paper}
 printer_paper_help	A kọrọ bụ akwụkwọ nke e debere draịva nke igwe mbipụta a na ya; ngwa a na-agụ ya naanị, “Adịghị” pụtakwara na enweghị draịva a ga-ajụ. Nke echiche bụ akwụkwọ ị na-ekwu na ọ dị n'ezie n'ime igwe mbipụta, na mm; ogologo tọgbọ chakoo bụ mpịakọta. Igwe mbipụta na-ebipụta n'akwụkwọ nke ya; akwụkwọ nke echiche na-agwa ngwa a ole n'ime ya bụ ezigbo akwụkwọ, maka nlele, ogologo ibe na ebe akwụkwọ nnata ga-anọ. Chọta igwe mbipụta na-emeju akwụkwọ nke echiche tọgbọ chakoo, ọ dịghịkwa agbanwe nke ị debere.
@@ -944,6 +946,26 @@ duress_on	PIN mmepe mberede gbanyere
 duress_off	PIN mmepe mberede gbanyụrụ
 duress_saved	Echekwara PIN mmepe mberede
 duress_cleared	Agbanyụrụ PIN mmepe mberede
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Ego UPI
 void	Kagbuo
 write_off_ap	Kpochapụ AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Ndebiri ihe
 items_tmpl_help	Nri, ụdị na foto maka menu gị. Ntọala ụlọ ahịa na ndị ọrụ na-anọgide otú ha dị.
 public_tmpl_help	Menu mmalite onye ọ bụla nwere ike ibudata. Achọrọ ịntanetị otu ugboro.
 private_tmpl_help	Menu ndị ahịa ejiri koodu ọnụọgụ 12 sitere n'aka onye kọntaktị Khaynjo gị kpọchie.
-print_head_dots	Obosara isi mbipụta (ntụpọ)
-print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.
+settings_sec_sms	SMS mpaghara
+sms_local_help	Na ekwentị: mepee SMS Gateway, kwe ka ngwa ọhụrụ, dee koodu ọnụọgụgụ 6. Otu Wi-Fi. Ọ bụrụ na ekwentị ejighị, SMS nọ n'ahịrị, kaụnta na-aga n'ihu.
+sms_local_code_ph	Koodu ikike ọnụọgụgụ 6
+sms_local_pair	Jikọta ekwentị
+sms_local_forget	Chefuo ekwentị
+sms_local_unpaired	Onweghị ekwentị ejikọtara — SMS nọ n'ahịrị
+sms_local_paired	Ejikọtara: {url}
+sms_local_server_only	Jikọta ekwentị SMS na ngwaọrụ ụlọ ahịa
+sms_local_pairing	Na-achọ ekwentị na Wi-Fi...
+sms_local_paired_ok	Ekwentị ejikọtara. SMS n'ahịrị ga-aga.
+sms_local_forgotten	Echefuola ekwentị SMS. Ozi nọ n'ahịrị.
+sms_local_bad_code	Dee koodu ọnụọgụgụ 6 sitere na SMS Gateway
+sms_local_busy	A na-achọ ekwentị ugbu a
+sms_local_not_allowed	I nweghị ikike ịgbanwe njikọ SMS

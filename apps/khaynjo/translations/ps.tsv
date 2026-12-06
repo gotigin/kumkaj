@@ -827,6 +827,8 @@ virtual_width_mm	مجازي سور (mm)
 virtual_length_mm	مجازي اوږدوالی (mm)
 reported_width_mm	راپور شوی سور (mm)
 reported_length_mm	راپور شوی اوږدوالی (mm)
+print_head_dots	د چاپ سر پلنوالی (ټکي)
+print_head_dots_help	د تودوخې سر په اوږدو کې ټکي — په ډېرو 58 mm چاپګرونو کې 384، په ډېرو 80 mm کې 576، په ځینو 104 mm کې 832 (لارښود وګورئ). یوازې د ESC/POS لپاره. له دې پلنه رسید د سر په څنډه پرې کېږي، بلې کرښې ته نه ټاپل کېږي. تش: لکه څنګه چې رسم شوی لېږل کېږي.
 reported_paper	راپور شوی: {paper}
 virtual_paper	مجازي: {paper}
 printer_paper_help	راپور شوی هغه کاغذ دی چې د دې چاپګر ډرایور پرې تنظیم دی؛ اپلیکیشن یې یوازې لولي، او N/A مانا لري چې د پوښتلو لپاره ډرایور نشته. مجازي هغه کاغذ دی چې تاسو وایئ په رښتیا په چاپګر کې دی، په mm؛ خالي اوږدوالی رول دی. چاپګر په خپل کاغذ چاپ کوي؛ مجازي کاغذ اپلیکیشن ته وایي چې له هغه څخه څومره ریښتینی کاغذ دی، د مخکتنې، د پاڼې اوږدوالي او د رسید ځای لپاره. «چاپګر ومومئ» خالي مجازي کاغذ ډکوي او هېڅکله هغه نه بدلوي چې تاسو ټاکلی وي.
@@ -944,6 +946,26 @@ duress_on	د بیړني انالک PIN فعال دی
 duress_off	د بیړني انالک PIN بند دی
 duress_saved	عاجل خلاصول PIN خوندي شو
 duress_cleared	د بیړني انالک PIN بند شو
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	د UPI اندازه
 void	باطل
 write_off_ap	ولیکئ AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	د توکو کينډۍ
 items_tmpl_help	ستاسو د مینو لپاره خواړه، کټګورۍ او انځورونه. د هټۍ تنظیمات او کارکوونکي لکه څنګه چې دي پاتې کیږي.
 public_tmpl_help	پیل مینوګانې چې هر څوک یې ښکته کولی شي. یو ځل انټرنیټ ته اړتیا ده.
 private_tmpl_help	د پیرودونکو مینوګانې چې ستاسو د Khaynjo اړیکې له ۱۲ عددي کوډ سره خوندي دي.
-print_head_dots	د چاپ سر پلنوالی (ټکي)
-print_head_dots_help	د تودوخې سر په اوږدو کې ټکي — په ډېرو 58 mm چاپګرونو کې 384، په ډېرو 80 mm کې 576، په ځینو 104 mm کې 832 (لارښود وګورئ). یوازې د ESC/POS لپاره. له دې پلنه رسید د سر په څنډه پرې کېږي، بلې کرښې ته نه ټاپل کېږي. تش: لکه څنګه چې رسم شوی لېږل کېږي.
+settings_sec_sms	سيمه ييز SMS
+sms_local_help	په تلیفون کې: SMS Gateway پرانیزئ، نوې اپ ته اجازه ورکړئ، د ۶ عددي کوډ ولیکئ. هماغه Wi-Fi. که تلیفون نښلول شوی نه وي SMS په کتار کې پاتې کېږي او کاونټر روان وي.
+sms_local_code_ph	د ۶ عددونو د اجازې کوډ
+sms_local_pair	تلیفون ونښلوئ
+sms_local_forget	تلیفون هېر کړئ
+sms_local_unpaired	هیڅ تلیفون نښلول شوی نه دی — SMS په کتار کې دی
+sms_local_paired	ونښلول شو: {url}
+sms_local_server_only	د پلورنځي په وسیله کې د SMS تلیفون ونښلوئ
+sms_local_pairing	په Wi-Fi کې تلیفون لټول کېږي...
+sms_local_paired_ok	تلیفون ونښلول شو. د کتار SMS به ولاړ شي.
+sms_local_forgotten	د SMS تلیفون هېر شو. پیغامونه په کتار کې پاتې کېږي.
+sms_local_bad_code	د SMS Gateway ۶ عددي کوډ ولیکئ
+sms_local_busy	تلیفون له مخکې لټول کېږي
+sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري

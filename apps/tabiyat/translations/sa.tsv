@@ -935,3 +935,17 @@ bill_logo_solid	घनम्
 bill_logo_shaded	छायायुक्तम्
 print_head_dots	मुद्रणशीर्षस्य विस्तारः (बिन्दवः)
 print_head_dots_help	ऊष्मशीर्षे तिर्यग् बिन्दुसङ्ख्या — बहुषु 58 mm मुद्रकेषु 384, बहुषु 80 mm मध्ये 576, केषुचित् 104 mm मध्ये 832 (तस्य पुस्तिकां पश्यत)। ESC/POS इत्यस्यैव कृते। ततः विस्तीर्णा पर्चिका शीर्षस्य प्रान्ते छिद्यते, अग्रिमपङ्क्तौ न वेष्ट्यते। रिक्तम्: यथा लिखितं तथा प्रेष्यते।
+settings_sec_sms	स्थानिकम् SMS
+sms_local_help	दूरभाषे: SMS Gateway उद्घाटयतु, नूतनं अनुप्रयोक्तृकं अनुमन्यताम्, षडङ्ककोडं लिखतु। स एव Wi-Fi। दूरभाषः न युक्तश्चेत् SMS पङ्क्तौ तिष्ठति, काउण्टरं च चलति।
+sms_local_code_ph	षडङ्कस्य अनुमतिकोडः
+sms_local_pair	दूरभाषं योजयतु
+sms_local_forget	दूरभाषं विस्मरतु
+sms_local_unpaired	न कोऽपि दूरभाषः युक्तः — SMS पङ्क्तौ
+sms_local_paired	युक्तम्: {url}
+sms_local_server_only	आपणयन्त्रे SMS दूरभाषं योजयतु
+sms_local_pairing	Wi-Fi मध्ये दूरभाषः अन्विष्यते...
+sms_local_paired_ok	दूरभाषः युक्तः। पङ्क्तेः SMS गमिष्यति।
+sms_local_forgotten	SMS दूरभाषः विस्मृतः। सन्देशाः पङ्क्तौ तिष्ठन्ति।
+sms_local_bad_code	SMS Gateway इत्यस्मात् षडङ्ककोडं लिखतु
+sms_local_busy	दूरभाषः पूर्वमेव अन्विष्यते
+sms_local_not_allowed	SMS योगं परिवर्तयितुं अनुमतिः नास्ति

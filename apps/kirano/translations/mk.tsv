@@ -923,3 +923,17 @@ bill_logo_solid	Полно
 bill_logo_shaded	Засенчено
 print_head_dots	Ширина на главата за печатење (точки)
 print_head_dots_help	Точки по ширината на термоглавата — 384 кај повеќето печатачи од 58 mm, 576 кај повеќето од 80 mm, 832 кај некои од 104 mm (видете го упатството). Само за ESC/POS. Поширока сметка се сече на работ на главата, а не се пренесува во следниот ред. Празно: се испраќа како нацртано.
+settings_sec_sms	Локален SMS
+sms_local_help	На телефонот: отворете SMS Gateway, дозволете нова апликација, внесете 6-цифрен код. Иста Wi-Fi. Без телефон SMS останува во ред, а шалтерот работи.
+sms_local_code_ph	6-цифрен код за дозвола
+sms_local_pair	Спари го телефонот
+sms_local_forget	Заборави го телефонот
+sms_local_unpaired	Нема спарен телефон — SMS останува во ред
+sms_local_paired	Спарено: {url}
+sms_local_server_only	Спарете го SMS телефонот на уредот на продавницата
+sms_local_pairing	Се бара телефонот на Wi-Fi...
+sms_local_paired_ok	Телефонот е спарен. SMS од редот ќе тргне.
+sms_local_forgotten	SMS телефонот е заборавен. Пораките остануваат во ред.
+sms_local_bad_code	Внесете го 6-цифрениот код од SMS Gateway
+sms_local_busy	Телефонот веќе се бара
+sms_local_not_allowed	Не смее да се менува SMS спарувањето

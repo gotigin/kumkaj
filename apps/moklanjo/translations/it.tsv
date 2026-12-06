@@ -941,3 +941,17 @@ sel_copied	Copiato
 nav_loading	Caricamento…
 print_head_dots	Larghezza della testina di stampa (punti)
 print_head_dots_help	Punti sulla larghezza della testina termica: 384 sulla maggior parte delle stampanti da 58 mm, 576 su quelle da 80 mm, 832 su alcune da 104 mm (vedi il manuale). Solo per ESC/POS. Uno scontrino più largo viene tagliato al bordo della testina invece di andare a capo sulla riga successiva. Vuoto: inviato come disegnato.
+settings_sec_sms	SMS del negozio
+sms_local_help	Sul telefono: apri SMS Gateway, consenti una nuova app e scrivi il codice di 6 cifre. La stessa Wi-Fi. Senza telefono l'SMS resta in coda e il banco continua.
+sms_local_code_ph	Codice di permesso di 6 cifre
+sms_local_pair	Associa il telefono
+sms_local_forget	Dimentica il telefono
+sms_local_unpaired	Nessun telefono associato — l'SMS resta in coda
+sms_local_paired	Associato: {url}
+sms_local_server_only	Associa il telefono SMS sul dispositivo del negozio
+sms_local_pairing	Cerco il telefono sul Wi-Fi...
+sms_local_paired_ok	Telefono associato. L'SMS in coda partirà.
+sms_local_forgotten	Telefono SMS dimenticato. I messaggi restano in coda.
+sms_local_bad_code	Scrivi il codice di 6 cifre di SMS Gateway
+sms_local_busy	Il telefono è già in ricerca
+sms_local_not_allowed	Non puoi cambiare l'associazione SMS

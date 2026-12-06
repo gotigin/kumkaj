@@ -827,6 +827,8 @@ virtual_width_mm	Gjerësia virtuale (mm)
 virtual_length_mm	Gjatësia virtuale (mm)
 reported_width_mm	Gjerësia e raportuar (mm)
 reported_length_mm	Gjatësia e raportuar (mm)
+print_head_dots	Gjerësia e kokës së printimit (pika)
+print_head_dots_help	Pika përgjatë kokës termike — 384 në shumicën e printerëve 58 mm, 576 në shumicën e 80 mm, 832 në disa 104 mm (shih manualin). Vetëm për ESC/POS. Një faturë më e gjerë pritet në skajin e kokës dhe nuk kalon në rreshtin tjetër. Bosh: dërgohet siç është vizatuar.
 reported_paper	E raportuar: {paper}
 virtual_paper	Virtuale: {paper}
 printer_paper_help	E raportuar është letra për të cilën është vendosur drajveri i këtij printeri; aplikacioni vetëm e lexon, dhe “Nuk ka” do të thotë se nuk ka drajver për ta pyetur. Virtuale është letra që ju thoni se ndodhet vërtet në printer, në mm; gjatësia bosh është rrotull. Printeri printon në letrën e vet; letra virtuale i tregon aplikacionit sa prej saj është letër e vërtetë, për pamjen paraprake, gjatësinë e faqes dhe vendin e faturës. Gjej printerët plotëson një letër virtuale bosh dhe kurrë nuk ndryshon një që e keni vendosur ju.
@@ -944,6 +946,26 @@ duress_on	PIN-i i zhbllokimit të urgjencës është ndezur
 duress_off	PIN-i i zhbllokimit të urgjencës është fikur
 duress_saved	PIN-i i zhbllokimit të urgjencës u ruajt
 duress_cleared	PIN-i i zhbllokimit të urgjencës u fik
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Shuma UPI
 void	Anulo
 write_off_ap	Fshi AP nga bilanci
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Shabllone artikujsh
 items_tmpl_help	Pjata, kategori dhe foto për menunë tuaj. Cilësimet e dyqanit dhe stafi mbeten siç janë.
 public_tmpl_help	Menu fillestare që mund t'i shkarkojë kushdo. Nevojitet internet një herë.
 private_tmpl_help	Menu klientësh të kyçura me një kod 12-shifror nga kontakti juaj i Khaynjo.
-print_head_dots	Gjerësia e kokës së printimit (pika)
-print_head_dots_help	Pika përgjatë kokës termike — 384 në shumicën e printerëve 58 mm, 576 në shumicën e 80 mm, 832 në disa 104 mm (shih manualin). Vetëm për ESC/POS. Një faturë më e gjerë pritet në skajin e kokës dhe nuk kalon në rreshtin tjetër. Bosh: dërgohet siç është vizatuar.
+settings_sec_sms	SMS lokale
+sms_local_help	Në telefon: hapni SMS Gateway, lejoni një aplikacion të ri, shkruani kodin 6-shifror. I njëjti Wi-Fi. Pa telefon, SMS qëndron në radhë dhe banaku vazhdon.
+sms_local_code_ph	Kod lejeje 6-shifror
+sms_local_pair	Çifto telefonin
+sms_local_forget	Harro telefonin
+sms_local_unpaired	Asnjë telefon i çiftuar — SMS qëndron në radhë
+sms_local_paired	I çiftuar: {url}
+sms_local_server_only	Çiftoni telefonin SMS në pajisjen e dyqanit
+sms_local_pairing	Po kërkohet telefoni në Wi-Fi...
+sms_local_paired_ok	Telefoni u çiftua. SMS në radhë do të niset.
+sms_local_forgotten	Telefoni SMS u harrua. Mesazhet qëndrojnë në radhë.
+sms_local_bad_code	Shkruani kodin 6-shifror nga SMS Gateway
+sms_local_busy	Telefoni po kërkohet tashmë
+sms_local_not_allowed	Nuk lejohet ndryshimi i çiftimit SMS

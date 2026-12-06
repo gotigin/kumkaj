@@ -935,3 +935,17 @@ bill_logo_solid	Thabiti
 bill_logo_shaded	Yenye kivuli
 print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
 print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.
+settings_sec_sms	SMS ya karibu
+sms_local_help	Kwenye simu: fungua SMS Gateway, ruhusu programu mpya, andika msimbo wa tarakimu 6. Wi-Fi ile ile. Bila simu, SMS inabaki kwenye foleni na kaunta inaendelea.
+sms_local_code_ph	Msimbo wa ruhusa wa tarakimu 6
+sms_local_pair	Oanisha simu
+sms_local_forget	Sahau simu
+sms_local_unpaired	Hakuna simu iliyooanishwa — SMS inabaki kwenye foleni
+sms_local_paired	Imeoanishwa: {url}
+sms_local_server_only	Oanisha simu ya SMS kwenye kifaa cha duka
+sms_local_pairing	Inatafuta simu kwenye Wi-Fi...
+sms_local_paired_ok	Simu imeunganishwa. SMS iliyo kwenye foleni itatumwa.
+sms_local_forgotten	Simu ya SMS imesahaulika. Ujumbe unabaki kwenye foleni.
+sms_local_bad_code	Andika msimbo wa tarakimu 6 kutoka SMS Gateway
+sms_local_busy	Simu tayari inatafutwa
+sms_local_not_allowed	Hairuhusiwi kubadilisha uoanishaji wa SMS

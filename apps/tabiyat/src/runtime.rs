@@ -975,6 +975,8 @@ fn drop_store_before_delete(old: Option<Store>) {
 /// Point the automatic backup loop at the open books, or clear it so a
 /// removed pharmacy is not reopened.
 fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    // The SMS drain follows the open books too (never a removed shop's).
+    sms_gateway::watch(db_path.clone());
     auto_backup_target().lock().unwrap().0 = db_path;
 }
 
@@ -1175,6 +1177,7 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
+    sms_gateway::watch(Some(db_path.clone()));
     let mut slot = auto_backup_target().lock().unwrap();
     slot.0 = Some(db_path);
     if slot.1 {

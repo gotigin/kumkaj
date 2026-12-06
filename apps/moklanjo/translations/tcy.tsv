@@ -941,3 +941,17 @@ sel_copied	ನಕಲ್ ಆಂಡ್
 nav_loading	ಲೋಡ್ ಆವೊಂದುಂಡು…
 print_head_dots	ಪ್ರಿಂಟ್ ಹೆಡ್‌ದ ಅಗಲ (ಚುಕ್ಕಿಲು)
 print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ದ ಅಡ್ಡಟ್ ಚುಕ್ಕಿಲು — ಜಾಸ್ತಿ 58 mm ಮುದ್ರಕೊಲೆಡ್ 384, ಜಾಸ್ತಿ 80 mm ಡ್ 576, ಕೆಲವು 104 mm ಡ್ 832 (ಅವೆತ್ತ ಕೈಪಿಡಿ ತೂಲೆ). ESC/POS ಗ್ ಮಾತ್ರ. ಇಂದ್ ಅಗಲ ಜಾಸ್ತಿ ಇಪ್ಪುನ ರಸೀದಿ ಹೆಡ್‌ದ ಅಂಚ್‌ಡ್ ಕತ್ತರಿಸೊಂದು, ಮುಟ್ಟದ ಸಾಲ್‌ಗ್ ಸುತ್ತಂದ್. ಖಾಲಿ: ಬರೆತ್ತಿನಂಚೆ ಕಳುಹುಂಡು.
+settings_sec_sms	ಜಾಗದ SMS
+sms_local_help	ಫೋನ್‌ಡ್: SMS Gateway ದೆಪ್ಪುಲೆ, ಪೊಸ ಆಪ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಲೆ, 6 ಅಂಕೆದ ಕೋಡ್ ಬರೆಲೆ. ಅವೆ Wi-Fi. ಫೋನ್ ಸೇರ್ಪಾವಂದಿನ SMS ಸಾಲಿಡ್ ಉಂಡು, ಕೌಂಟರ್ ನಡಪುಂಡು.
+sms_local_code_ph	6 ಅಂಕೆದ ಅನುಮತಿ ಕೋಡ್
+sms_local_pair	ಫೋನ್ ಸೇರ್ಪಾಲೆ
+sms_local_forget	ಫೋನ್ ಮರಪುಲೆ
+sms_local_unpaired	ಒಂಜಿ ಫೋನ್‌ಲಾ ಸೇರ್ಪಾವಂದ್ — SMS ಸಾಲಿಡ್
+sms_local_paired	ಸೇರ್ಪಾಂಡ್: {url}
+sms_local_server_only	ಅಂಗಡಿದ ಸಾಧನೊಡು SMS ಫೋನ್ ಸೇರ್ಪಾಲೆ
+sms_local_pairing	Wi-Fi ಡ್ ಫೋನ್ ನಾಡೊಂದುಲ್ಲೆರ್...
+sms_local_paired_ok	ಫೋನ್ ಸೇರ್ಪಾಂಡ್. ಸಾಲಿದ SMS ಪೋಪುಂಡು.
+sms_local_forgotten	SMS ಫೋನ್ ಮರತ್ಂಡ್. ಸಂದೇಶೊಲು ಸಾಲಿಡ್ ಉಪ್ಪುಂಡು.
+sms_local_bad_code	SMS Gateway ದ 6 ಅಂಕೆದ ಕೋಡ್ ಬರೆಲೆ
+sms_local_busy	ಫೋನ್ ದುಂಬೇ ನಾಡೊಂದುಲ್ಲೆರ್
+sms_local_not_allowed	SMS ಸೇರ್ಪಾವುನೆನ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಅನುಮತಿ ಇಜ್ಜಿ

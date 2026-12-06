@@ -827,6 +827,8 @@ virtual_width_mm	רוחב וירטואלי (mm)
 virtual_length_mm	אורך וירטואלי (mm)
 reported_width_mm	רוחב מדווח (mm)
 reported_length_mm	אורך מדווח (mm)
+print_head_dots	רוחב ראש ההדפסה (נקודות)
+print_head_dots_help	מספר הנקודות לרוחב הראש התרמי — 384 ברוב המדפסות בנות 58 מ״מ, 576 ברוב בנות 80 מ״מ, 832 בחלק מבנות 104 מ״מ (ראו במדריך). ל-ESC/POS בלבד. קבלה רחבה יותר נחתכת בקצה הראש ואינה עוברת לשורה הבאה. ריק: נשלח כפי שצויר.
 reported_paper	מדווח: {paper}
 virtual_paper	וירטואלי: {paper}
 printer_paper_help	מדווח הוא הנייר שמנהל ההתקן של המדפסת הזו מוגדר אליו; היישום רק קורא אותו, ו־“לא רלוונטי” פירושו שאין מנהל התקן שאפשר לשאול. וירטואלי הוא הנייר שלדבריך נמצא באמת במדפסת, במ"מ; אורך ריק הוא גליל. המדפסת מדפיסה על הנייר שלה; הנייר הווירטואלי אומר ליישום כמה ממנו הוא נייר אמיתי, עבור התצוגה המקדימה, אורך העמוד ומיקום הקבלה. מצא מדפסות ממלא נייר וירטואלי ריק ולעולם אינו משנה נייר שהגדרת.
@@ -944,6 +946,26 @@ duress_on	PIN פתיחת החירום פועל
 duress_off	PIN פתיחת החירום כבוי
 duress_saved	PIN פתיחת החירום נשמר
 duress_cleared	PIN פתיחת החירום כובה
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	סכום UPI
 void	בטל
 write_off_ap	מחק AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	תבניות פריטים
 items_tmpl_help	מנות, קטגוריות ותמונות לתפריט שלך. הגדרות החנות והצוות נשארים כפי שהם.
 public_tmpl_help	תפריטי פתיחה שכל אחד יכול להוריד. נדרש אינטרנט פעם אחת.
 private_tmpl_help	תפריטי לקוח הנעולים בקוד בן 12 ספרות מאיש הקשר שלך ב-Khaynjo.
-print_head_dots	רוחב ראש ההדפסה (נקודות)
-print_head_dots_help	מספר הנקודות לרוחב הראש התרמי — 384 ברוב המדפסות בנות 58 מ״מ, 576 ברוב בנות 80 מ״מ, 832 בחלק מבנות 104 מ״מ (ראו במדריך). ל-ESC/POS בלבד. קבלה רחבה יותר נחתכת בקצה הראש ואינה עוברת לשורה הבאה. ריק: נשלח כפי שצויר.
+settings_sec_sms	SMS מקומי
+sms_local_help	בטלפון: פתחו את SMS Gateway, אשרו אפליקציה חדשה והקלידו קוד בן 6 ספרות. אותו Wi-Fi. בלי טלפון משויך ה-SMS נשאר בתור והקופה ממשיכה.
+sms_local_code_ph	קוד אישור בן 6 ספרות
+sms_local_pair	שייך טלפון
+sms_local_forget	שכח טלפון
+sms_local_unpaired	אין טלפון משויך — ה-SMS נשאר בתור
+sms_local_paired	משויך: {url}
+sms_local_server_only	שייכו את טלפון ה-SMS במכשיר החנות
+sms_local_pairing	מחפש את הטלפון ב-Wi-Fi...
+sms_local_paired_ok	הטלפון שויך. SMS בתור יישלח.
+sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בתור.
+sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
+sms_local_busy	הטלפון כבר בחיפוש
+sms_local_not_allowed	אין הרשאה לשנות שיוך SMS

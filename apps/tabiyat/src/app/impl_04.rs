@@ -775,6 +775,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(nav_x22), ids!(nav_x22_on)),
             (ids!(nav_x23), ids!(nav_x23_on)),
             (ids!(nav_x24), ids!(nav_x24_on)),
+            (ids!(nav_x25), ids!(nav_x25_on)),
         ]
     }
 
@@ -805,6 +806,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(rail_x22), ids!(rail_x22_on)),
             (ids!(rail_x23), ids!(rail_x23_on)),
             (ids!(rail_x24), ids!(rail_x24_on)),
+            (ids!(rail_x25), ids!(rail_x25_on)),
         ]
     }
 
@@ -835,6 +837,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(nav_x22_icon),
             ids!(nav_x23_icon),
             ids!(nav_x24_icon),
+            ids!(nav_x25_icon),
         ]
     }
 
@@ -865,6 +868,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(rail_x22_icon),
             ids!(rail_x23_icon),
             ids!(rail_x24_icon),
+            ids!(rail_x25_icon),
         ]
     }
 
@@ -935,6 +939,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(rail_x22_slot),
                 ids!(rail_x23_slot),
                 ids!(rail_x24_slot),
+                ids!(rail_x25_slot),
             ]
         } else {
             [
@@ -963,6 +968,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(nav_x22_slot),
                 ids!(nav_x23_slot),
                 ids!(nav_x24_slot),
+                ids!(nav_x25_slot),
             ]
         }
     }
@@ -1029,14 +1035,17 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 });
             // Short server id beside the restaurant name (smaller sibling label).
             // Client: the paired shop. Server: the open local books id.
+            // No books open (the open shop was just removed or wiped): no id —
+            // the registry's next shop is not the one on screen.
             let server_id_short = match st.device_role {
                 DeviceRole::Client => st
                     .store
                     .as_ref()
                     .and_then(|s| s.paired_server_id().ok().flatten()),
                 _ => st
-                    .data_base
+                    .store
                     .as_ref()
+                    .and(st.data_base.as_ref())
                     .and_then(|base| local_servers::active_server_id(base).ok().flatten()),
             }
             .map(|id| id.chars().take(8).collect::<String>())
@@ -1496,6 +1505,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_bill), "bill"),
             (ids!(settings_panel_selling), "selling"),
             (ids!(settings_panel_alerts), "alerts"),
+            (ids!(settings_panel_sms), "sms"),
             (ids!(settings_panel_backup), "backup"),
             (ids!(settings_panel_diag), "diag"),
         ];
@@ -1579,6 +1589,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 .button(cx, ids!(snack_secs_save))
                 .set_text(cx, &save);
         }
+        if panel == Some("sms") {
+            self.paint_sms_panel(cx);
+        }
         if panel == Some("diag") {
             self.sync_diag_panel(cx);
         }
@@ -1625,6 +1638,10 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("backup") {
             self.paint_backup_status(cx);
+        }
+        // Local SMS: opened — show whether a phone is paired.
+        if panel == Some("sms") {
+            self.paint_sms_panel(cx);
         }
         if panel == Some("units") {
             let units_rows = {

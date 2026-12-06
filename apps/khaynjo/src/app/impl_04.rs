@@ -854,6 +854,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(nav_x27), ids!(nav_x27_on)),
             (ids!(nav_x28), ids!(nav_x28_on)),
             (ids!(nav_x29), ids!(nav_x29_on)),
+            (ids!(nav_x30), ids!(nav_x30_on)),
         ]
     }
 
@@ -889,6 +890,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(rail_x27), ids!(rail_x27_on)),
             (ids!(rail_x28), ids!(rail_x28_on)),
             (ids!(rail_x29), ids!(rail_x29_on)),
+            (ids!(rail_x30), ids!(rail_x30_on)),
         ]
     }
 
@@ -924,6 +926,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(nav_x27_icon),
             ids!(nav_x28_icon),
             ids!(nav_x29_icon),
+            ids!(nav_x30_icon),
         ]
     }
 
@@ -959,6 +962,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(rail_x27_icon),
             ids!(rail_x28_icon),
             ids!(rail_x29_icon),
+            ids!(rail_x30_icon),
         ]
     }
 
@@ -1035,6 +1039,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(rail_x27_slot),
                 ids!(rail_x28_slot),
                 ids!(rail_x29_slot),
+                ids!(rail_x30_slot),
             ]
         } else {
             [
@@ -1068,6 +1073,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(nav_x27_slot),
                 ids!(nav_x28_slot),
                 ids!(nav_x29_slot),
+                ids!(nav_x30_slot),
             ]
         }
     }
@@ -1137,21 +1143,16 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             // paired with, the Server its own (it showed its books folder
             // id, so one shop read "(4f71d56e)" on the Server and
             // "(81e13dca)" on its tablets — owner rule 2026-11-14: devices
-            // differ only in connecting). Books folder id only before books.
+            // differ only in connecting). No books open — the open shop was
+            // just removed or wiped — means no id: the registry's next shop
+            // is not the one on screen (it read "Alpha Cafe (3983bd2a)", the
+            // wiped shop's name over a sibling's folder id).
             let server_id_short = match st.device_role {
                 DeviceRole::Client => st
                     .store
                     .as_ref()
                     .and_then(|s| s.paired_server_id().ok().flatten()),
-                _ => st
-                    .store
-                    .as_ref()
-                    .and_then(|s| s.lan_server_id().ok())
-                    .or_else(|| {
-                        st.data_base
-                            .as_ref()
-                            .and_then(|base| local_servers::active_server_id(base).ok().flatten())
-                    }),
+                _ => st.store.as_ref().and_then(|s| s.lan_server_id().ok()),
             }
             .map(|id| id.chars().take(8).collect::<String>())
             .filter(|id| !id.is_empty());
@@ -1653,6 +1654,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(settings_panel_selling), "selling"),
             (ids!(settings_panel_alerts), "alerts"),
             (ids!(settings_panel_whatsapp), "whatsapp"),
+            (ids!(settings_panel_sms), "sms"),
             (ids!(settings_panel_backup), "backup"),
             (ids!(settings_panel_diag), "diag"),
             (ids!(settings_panel_privacy), "privacy"),
@@ -1745,6 +1747,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         if panel == Some("whatsapp") {
             self.paint_whatsapp_panel(cx);
+        }
+        if panel == Some("sms") {
+            self.paint_sms_panel(cx);
         }
         if panel == Some("diag") {
             self.sync_diag_panel(cx);
@@ -1853,6 +1858,68 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             .set_visible(cx, editable);
     }
 
+    /// Settings → Local SMS: discover the shop phone and enter its Allow code.
+    /// The token is saved beside this shop's books. Pairing runs off the UI thread.
+    fn paint_sms_panel(&mut self, cx: &mut Cx) {
+        let (title, help, hint, unpaired, paired_tpl, code_ph, pair, forget, is_client, view, allowed) = {
+            let st = app_state().lock().unwrap();
+            let view = st
+                .store
+                .as_ref()
+                .map(|s| sms_gateway::view(s.db_path()))
+                .unwrap_or(sms_gateway::SmsGatewayView {
+                    paired: false,
+                    base_url: String::new(),
+                });
+            let allowed = st
+                .session
+                .as_ref()
+                .map(|m| m.is_owner() || m.can_access_settings())
+                .unwrap_or(false);
+            (
+                st.t("settings_sec_sms"),
+                st.t("sms_local_help"),
+                st.t("sms_local_server_only"),
+                st.t("sms_local_unpaired"),
+                st.t("sms_local_paired"),
+                st.t("sms_local_code_ph"),
+                st.t("sms_local_pair"),
+                st.t("sms_local_forget"),
+                st.device_role == DeviceRole::Client,
+                view,
+                allowed,
+            )
+        };
+        self.ui
+            .widget(cx, ids!(h_sms))
+            .set_text(cx, &plain_display_text(&title));
+        {
+            // On a Client the tip also says where pairing is done: an
+            // instruction belongs in the ℹ, never a line on the page.
+            let tip_text = if is_client { format!("{help}\n\n{hint}") } else { help };
+            let tip = self.ui.widget(cx, ids!(h_sms_help)).as_info_help();
+            tip.set_tip(&plain_display_text(&tip_text));
+        }
+        let status = if view.paired {
+            paired_tpl.replace("{url}", &view.base_url)
+        } else {
+            unpaired
+        };
+        self.ui
+            .widget(cx, ids!(sms_status_label))
+            .set_text(cx, &plain_display_text(&status));
+        let code = self.ui.text_input(cx, ids!(sms_code_input));
+        code.set_empty_text(cx, code_ph);
+        let editable = allowed && !is_client;
+        code.set_visible(cx, editable);
+        self.ui.button(cx, ids!(sms_pair_btn)).set_text(cx, &pair);
+        self.ui.button(cx, ids!(sms_pair_btn)).set_visible(cx, editable);
+        self.ui.button(cx, ids!(sms_forget_btn)).set_text(cx, &forget);
+        self.ui
+            .button(cx, ids!(sms_forget_btn))
+            .set_visible(cx, editable && view.paired);
+    }
+
     /// Settings → Privacy: same `PRIVACY.md` as the website, rendered as Markdown
     /// (WrapLabel → Makepad Markdown / pulldown-cmark), not raw source.
     fn paint_privacy_panel(&mut self, cx: &mut Cx) {
@@ -1925,6 +1992,9 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 }
             }
             self.paint_whatsapp_panel(cx);
+        }
+        if panel == Some("sms") {
+            self.paint_sms_panel(cx);
         }
         if panel == Some("units") {
             let units_rows = {

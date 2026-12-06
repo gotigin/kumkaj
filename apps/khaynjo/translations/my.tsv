@@ -827,6 +827,8 @@ virtual_width_mm	စိတ်ကူး အကျယ် (mm)
 virtual_length_mm	စိတ်ကူး အလျား (mm)
 reported_width_mm	အစီရင်ခံ​ထား​သော အကျယ် (mm)
 reported_length_mm	အစီရင်ခံ​ထား​သော အလျား (mm)
+print_head_dots	ပုံနှိပ်​ခေါင်း၏ အကျယ် (အစက်)
+print_head_dots_help	အပူ​ခေါင်း​တစ်လျှောက် အစက်​အရေအတွက် — 58 mm ပ​ရင်​တာ​အများ​စု​တွင် 384၊ 80 mm အများ​စု​တွင် 576၊ 104 mm အချို့​တွင် 832 (လက်စွဲ​ကို ကြည့်ပါ)။ ESC/POS အတွက်​သာ။ ထို​ထက်​ကျယ်သော ပြေစာ​ကို နောက်​တစ်​ကြောင်း​သို့ မ​ခေါက်​ဘဲ ခေါင်း​အစွန်း​တွင် ဖြတ်​ပစ်သည်။ ဗလာ- ရေးဆွဲ​ထား​သည့်​အတိုင်း ပို့သည်။
 reported_paper	အစီရင်ခံ​ထားသည်- {paper}
 virtual_paper	စိတ်ကူး- {paper}
 printer_paper_help	အစီရင်ခံ​ထားသည်​ဆိုသည်​မှာ ဤ​ပ​ရင်​တာ၏ ဒ​ရိုက်​ဗာ​တွင် သတ်မှတ်​ထား​သော စက္ကူ​ဖြစ်သည်။ အ​က်​ပ်​က ၎င်း​ကို ဖတ်​ရုံ​သာ​ဖြစ်​ပြီး N/A ဆိုသည်​မှာ မေး​စရာ ဒ​ရိုက်​ဗာ​မ​ရှိ​ဟု ဆိုလိုသည်။ စိတ်ကူး​ဆိုသည်​မှာ ပ​ရင်​တာ​ထဲ​တွင် တကယ်​ရှိ​သည်​ဟု သင်​ပြော​သော စက္ကူ​ဖြစ်သည်၊ mm ဖြင့်။ အလျား​အလွတ်​သည် လိပ်​ဖြစ်သည်။ ပ​ရင်​တာသည် ၎င်း၏ကိုယ်ပိုင်​စက္ကူ​ပေါ်​တွင် ပုံနှိပ်သည်။ စိတ်ကူး​စက္ကူ​က ၎င်း​ထဲ​မှ မည်​မျှသည် စက္ကူ​အစစ်​ဖြစ်ကြောင်း အ​က်​ပ်​ကို ပြော​ပြသည်၊ အစမ်း​ကြည့်၊ စာမျက်နှာ​အလျား​နှင့် ဘောက်ချာ၏နေရာ​အတွက်။ ပ​ရင်​တာ​တွေ​ကို ရှာဖွေ​ပါ သည် အလွတ်​ဖြစ်​နေ​သော စိတ်ကူး​စက္ကူ​ကို ဖြည့်​ပေး​ပြီး သင်​သတ်မှတ်​ထားသည်​ကို ဘယ်တော့​မှ မ​ပြောင်း​ပါ။
@@ -944,6 +946,26 @@ duress_on	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ဖ�
 duress_off	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ပိတ်​ထားသည်
 duress_saved	အရေး​ပေါ် ဖွင့်​ခြင်း PIN သိမ်းဆည်း​ပြီး
 duress_cleared	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ပိတ်​ခဲ့​သည်
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ပမာဏ
 void	ပယ်ဖျက်
 write_off_ap	AP မ​ရေး​မည်
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ပစ္စည်း​ပုံစံ​များ
 items_tmpl_help	သင့်​မီ​နူး​အတွက် ဟင်းလျာ​များ၊ အမျိုး​အစား​များ​နှင့် ဓာတ်ပုံ​များ။ ဆိုင်​ဆက်​တင်​များ​နှင့် ဝန်ထမ်း​များ ယခင်​အတိုင်း​ရှိ​နေ​မည်။
 public_tmpl_help	မည်သူမဆို ဒေါင်း​လု​ဒ်​လုပ်​နိုင်​သော စတင်​မီ​နူး​များ။ အင်​တာ​နက် တစ်​ကြိမ်​လိုအပ်​သည်။
 private_tmpl_help	သင်၏ Khaynjo ဆက်​သွယ်​သူ​ထံမှ ဂဏန်း ၁၂ လုံး​ကုဒ်​ဖြင့် ကာ​ကွယ်​ထား​သော ဖောက်သည်​မီ​နူး​များ။
-print_head_dots	ပုံနှိပ်​ခေါင်း၏ အကျယ် (အစက်)
-print_head_dots_help	အပူ​ခေါင်း​တစ်လျှောက် အစက်​အရေအတွက် — 58 mm ပ​ရင်​တာ​အများ​စု​တွင် 384၊ 80 mm အများ​စု​တွင် 576၊ 104 mm အချို့​တွင် 832 (လက်စွဲ​ကို ကြည့်ပါ)။ ESC/POS အတွက်​သာ။ ထို​ထက်​ကျယ်သော ပြေစာ​ကို နောက်​တစ်​ကြောင်း​သို့ မ​ခေါက်​ဘဲ ခေါင်း​အစွန်း​တွင် ဖြတ်​ပစ်သည်။ ဗလာ- ရေးဆွဲ​ထား​သည့်​အတိုင်း ပို့သည်။
+settings_sec_sms	ဆိုင်​တွင်း SMS
+sms_local_help	ဖုန်း​တွင် SMS Gateway ဖွင့်​ပြီး အ​က်​ပ်​အသစ်​ကို ခွင့်​ပြု​ကာ ဂဏန်း 6 လုံး​ကုဒ်​ထည့်​ပါ။ Wi-Fi တူညီ​သည်။ ဖုန်း​မ​ချိတ်​လျှင် SMS တန်း​စီ​နေ​ပြီး ကောင်တာ​ဆက်​လုပ်​သည်။
+sms_local_code_ph	ဂဏန်း 6 လုံး ခွင့်​ပြု​ကုဒ်
+sms_local_pair	ဖုန်း​ချိတ်​ရန်
+sms_local_forget	ဖုန်း​မေ့​ရန်
+sms_local_unpaired	ဖုန်း​မ​ချိတ်​ရ​သေး — SMS တန်း​စီ​နေသည်
+sms_local_paired	ချိတ်​ပြီး: {url}
+sms_local_server_only	ဆိုင်​စက်​တွင် SMS ဖုန်း​ချိတ်​ပါ
+sms_local_pairing	Wi-Fi တွင် ဖုန်း​ရှာ​နေသည်...
+sms_local_paired_ok	ဖုန်း​ချိတ်​ပြီး။ တန်း​စီ SMS ပို့​မည်။
+sms_local_forgotten	SMS ဖုန်း​မေ့​သွား​ပြီ။ မ​က်​ဆေ့​ချ်​တန်း​စီ​နေ​မည်။
+sms_local_bad_code	SMS Gateway မှ ဂဏန်း 6 လုံး​ကုဒ်​ထည့်​ပါ
+sms_local_busy	ဖုန်း​ကို ရှာ​နေ​ပြီး​ဖြစ်သည်
+sms_local_not_allowed	SMS ချိတ်​ခြင်း​ကို ပြောင်း​ခွင့်​မ​ရှိ

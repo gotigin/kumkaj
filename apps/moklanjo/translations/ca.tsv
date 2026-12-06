@@ -941,3 +941,17 @@ sel_copied	Copiat
 nav_loading	S'està carregant…
 print_head_dots	Amplada del capçal d'impressió (punts)
 print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.
+settings_sec_sms	SMS local
+sms_local_help	Al telèfon: obriu SMS Gateway, permeteu una app nova i escriviu el codi de 6 xifres. El mateix Wi-Fi. Sense telèfon, l'SMS queda a la cua i el taulell segueix.
+sms_local_code_ph	Codi de permís de 6 xifres
+sms_local_pair	Emparella el telèfon
+sms_local_forget	Oblida el telèfon
+sms_local_unpaired	Cap telèfon emparellat — l'SMS queda a la cua
+sms_local_paired	Emparellat: {url}
+sms_local_server_only	Emparelleu el telèfon SMS al dispositiu de la botiga
+sms_local_pairing	Cercant el telèfon a la Wi-Fi...
+sms_local_paired_ok	Telèfon emparellat. L'SMS en cua s'enviarà.
+sms_local_forgotten	Telèfon SMS oblidat. Els missatges queden a la cua.
+sms_local_bad_code	Escriviu el codi de 6 xifres de SMS Gateway
+sms_local_busy	Ja s'està cercant el telèfon
+sms_local_not_allowed	No podeu canviar l'emparellament SMS

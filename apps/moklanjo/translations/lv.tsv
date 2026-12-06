@@ -941,3 +941,17 @@ sel_copied	Nokopēts
 nav_loading	Ielādē…
 print_head_dots	Drukas galviņas platums (punkti)
 print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.
+settings_sec_sms	Vietējais SMS
+sms_local_help	Tālrunī: atveriet SMS Gateway, atļaujiet jaunu lietotni, ierakstiet 6 ciparu kodu. Tas pats Wi-Fi. Bez tālruņa SMS paliek rindā, un kase strādā tālāk.
+sms_local_code_ph	6 ciparu atļaujas kods
+sms_local_pair	Savienot tālruni
+sms_local_forget	Aizmirst tālruni
+sms_local_unpaired	Tālrunis nav savienots — SMS paliek rindā
+sms_local_paired	Savienots: {url}
+sms_local_server_only	Savienojiet SMS tālruni veikala ierīcē
+sms_local_pairing	Meklē tālruni Wi-Fi tīklā...
+sms_local_paired_ok	Tālrunis savienots. Rindas SMS aizies.
+sms_local_forgotten	SMS tālrunis aizmirsts. Ziņas paliek rindā.
+sms_local_bad_code	Ierakstiet 6 ciparu kodu no SMS Gateway
+sms_local_busy	Tālrunis jau tiek meklēts
+sms_local_not_allowed	SMS savienojumu nedrīkst mainīt

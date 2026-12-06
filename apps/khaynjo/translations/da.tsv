@@ -827,6 +827,8 @@ virtual_width_mm	Virtuel bredde (mm)
 virtual_length_mm	Virtuel længde (mm)
 reported_width_mm	Rapporteret bredde (mm)
 reported_length_mm	Rapporteret længde (mm)
+print_head_dots	Printhovedets bredde (prikker)
+print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
 reported_paper	Rapporteret: {paper}
 virtual_paper	Virtuelt: {paper}
 printer_paper_help	Rapporteret er det papir, som denne printers driver er indstillet til; appen læser det kun, og “—” betyder, at der ikke er nogen driver at spørge. Virtuelt er det papir, du siger faktisk ligger i printeren, i mm; en tom længde er en rulle. Printeren udskriver på sit eget papir; det virtuelle papir fortæller appen, hvor meget af det der er rigtigt papir, til forhåndsvisningen, sidelængden og bonens placering. Find printere udfylder et tomt virtuelt papir og ændrer aldrig et, du har indstillet.
@@ -944,6 +946,26 @@ duress_on	Nødoplåsnings-PIN er til
 duress_off	Nødoplåsnings-PIN er fra
 duress_saved	Nødoplåsnings-PIN gemt
 duress_cleared	Nødoplåsnings-PIN slået fra
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI-beløb
 void	Annuller
 write_off_ap	Afskriv AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Vareskabeloner
 items_tmpl_help	Retter, kategorier og billeder til dit menukort. Butiksindstillinger og personale forbliver som de er.
 public_tmpl_help	Startmenuer som alle kan hente. Kræver internet én gang.
 private_tmpl_help	Kundemenuer låst med en 12-cifret kode fra din Khaynjo-kontakt.
-print_head_dots	Printhovedets bredde (prikker)
-print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åbn SMS Gateway, tillad en ny app, skriv den 6-cifrede kode. Samme Wi-Fi. Uden telefon bliver SMS i køen, og disken kører videre.
+sms_local_code_ph	6-cifret tilladelseskode
+sms_local_pair	Par telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon parret — SMS bliver i køen
+sms_local_paired	Parret: {url}
+sms_local_server_only	Par SMS-telefonen på butikkens enhed
+sms_local_pairing	Leder efter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon parret. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Beskeder bliver i køen.
+sms_local_bad_code	Skriv den 6-cifrede kode fra SMS Gateway
+sms_local_busy	Telefonen søges allerede
+sms_local_not_allowed	Du må ikke ændre SMS-parring

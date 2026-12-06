@@ -827,6 +827,8 @@ virtual_width_mm	Virtuelle Breite (mm)
 virtual_length_mm	Virtuelle Länge (mm)
 reported_width_mm	Gemeldete Breite (mm)
 reported_length_mm	Gemeldete Länge (mm)
+print_head_dots	Breite des Druckkopfs (Punkte)
+print_head_dots_help	Punkte quer über den Thermokopf – 384 bei den meisten 58-mm-Druckern, 576 bei den meisten 80-mm-Druckern, 832 bei manchen 104-mm-Druckern (siehe Handbuch). Nur für ESC/POS. Ein breiterer Beleg wird am Kopfrand abgeschnitten statt in die nächste Zeile umgebrochen. Leer: wird wie gezeichnet gesendet.
 reported_paper	Gemeldet: {paper}
 virtual_paper	Virtuell: {paper}
 printer_paper_help	Gemeldet ist das Papier, auf das der Treiber dieses Druckers eingestellt ist; die App liest es nur, und k. A. bedeutet, dass es keinen Treiber gibt, den man fragen könnte. Virtuell ist das Papier, das nach Ihrer Angabe wirklich im Drucker liegt, in mm; eine leere Länge bedeutet eine Rolle. Der Drucker druckt auf sein eigenes Papier; das virtuelle Papier sagt der App, wie viel davon echtes Papier ist – für die Vorschau, die Seitenlänge und den Platz des Belegs. Drucker suchen füllt ein leeres virtuelles Papier aus und ändert nie eines, das Sie festgelegt haben.
@@ -944,6 +946,26 @@ duress_on	Notfall-PIN ist an
 duress_off	Notfall-PIN ist aus
 duress_saved	Notfall-PIN gespeichert
 duress_cleared	Notfall-PIN ausgeschaltet
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI-Betrag
 void	Stornieren
 write_off_ap	AP abschreiben
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Artikelvorlagen
 items_tmpl_help	Gerichte, Kategorien und Fotos für Ihre Speisekarte. Shop-Einstellungen und Personal bleiben unverändert.
 public_tmpl_help	Startmenüs, die jeder herunterladen kann. Einmal Internet nötig.
 private_tmpl_help	Kundenmenüs, geschützt durch einen 12-stelligen Code von Ihrem Khaynjo-Kontakt.
-print_head_dots	Breite des Druckkopfs (Punkte)
-print_head_dots_help	Punkte quer über den Thermokopf – 384 bei den meisten 58-mm-Druckern, 576 bei den meisten 80-mm-Druckern, 832 bei manchen 104-mm-Druckern (siehe Handbuch). Nur für ESC/POS. Ein breiterer Beleg wird am Kopfrand abgeschnitten statt in die nächste Zeile umgebrochen. Leer: wird wie gezeichnet gesendet.
+settings_sec_sms	Lokale SMS
+sms_local_help	Am Telefon: SMS Gateway öffnen, neue App zulassen, den 6-stelligen Code hier eingeben. Gleiches WLAN. Ohne Telefon bleibt die SMS in der Warteschlange, die Kasse arbeitet weiter.
+sms_local_code_ph	6-stelliger Freigabecode
+sms_local_pair	Telefon koppeln
+sms_local_forget	Telefon vergessen
+sms_local_unpaired	Kein Telefon gekoppelt — SMS bleibt in der Warteschlange
+sms_local_paired	Gekoppelt: {url}
+sms_local_server_only	SMS-Telefon am Gerät des Ladens koppeln
+sms_local_pairing	Suche das Telefon im WLAN...
+sms_local_paired_ok	Telefon gekoppelt. SMS in der Warteschlange wird gesendet.
+sms_local_forgotten	SMS-Telefon vergessen. Nachrichten bleiben in der Warteschlange.
+sms_local_bad_code	6-stelligen Code aus SMS Gateway eingeben
+sms_local_busy	Das Telefon wird schon gesucht
+sms_local_not_allowed	SMS-Kopplung darf nicht geändert werden

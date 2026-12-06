@@ -607,6 +607,16 @@ impl App {
         }
     }
 
+    /// A refusal (wrong or missing PIN, not the Owner) is an error whatever
+    /// its wording. The snack kind is otherwise guessed from English words,
+    /// and a line read as plain Info is not shown as a snack while locked —
+    /// so "Only the Owner can remove a server" appeared on the status line
+    /// under an older snack that still said the PIN was missing.
+    fn show_refusal(&mut self, cx: &mut Cx, msg: String) {
+        self.set_status_line_only(cx, &msg);
+        self.show_snack(cx, SnackKind::Error, msg);
+    }
+
     /// Wipe a local server from this device. Owner PIN of **that** shop
     /// required (vision §17) — not staff, not an unlocked non-owner session.
     fn delete_existing_server(&mut self, cx: &mut Cx, server_id: &str) -> Result<(), String> {
@@ -671,6 +681,8 @@ impl App {
             let old = {
                 let mut st = app_state().lock().unwrap();
                 let old = st.store.take();
+                // Its name, logo, cart and sign-in go with it.
+                st.forget_open_shop();
                 st.session = None;
                 st.clear_team_edit_selection();
                 st.onboarding_complete = false;
@@ -2821,6 +2833,8 @@ impl App {
             retarget_auto_backups(None);
             let mut st = app_state().lock().unwrap();
             st.store = None;
+            // Its name, logo, cart and sign-in go with it.
+            st.forget_open_shop();
             st.session = None;
             st.clear_team_edit_selection();
             st.onboarding_complete = false;

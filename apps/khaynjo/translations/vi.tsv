@@ -827,6 +827,8 @@ virtual_width_mm	Chiều rộng ảo (mm)
 virtual_length_mm	Chiều dài ảo (mm)
 reported_width_mm	Chiều rộng được báo (mm)
 reported_length_mm	Chiều dài được báo (mm)
+print_head_dots	Độ rộng đầu in (điểm)
+print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.
 reported_paper	Được báo: {paper}
 virtual_paper	Ảo: {paper}
 printer_paper_help	Được báo là giấy mà trình điều khiển của máy in này đang đặt; ứng dụng chỉ đọc nó, và “Không” nghĩa là không có trình điều khiển để hỏi. Ảo là giấy mà bạn cho biết thật sự đang nằm trong máy in, tính bằng mm; chiều dài để trống là cuộn. Máy in in trên giấy của chính nó; giấy ảo cho ứng dụng biết bao nhiêu phần trong đó là giấy thật, dùng cho bản xem trước, chiều dài trang và vị trí của phiếu. Tìm máy in điền giấy ảo còn trống và không bao giờ đổi giấy bạn đã đặt.
@@ -944,6 +946,26 @@ duress_on	PIN mở khóa khẩn đang bật
 duress_off	PIN mở khóa khẩn đang tắt
 duress_saved	Đã lưu PIN mở khóa khẩn
 duress_cleared	Đã tắt PIN mở khóa khẩn
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Số tiền UPI
 void	Hủy bỏ
 write_off_ap	Ghi xóa AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Mẫu món
 items_tmpl_help	Món ăn, danh mục và ảnh cho thực đơn của bạn. Cài đặt cửa hàng và nhân viên vẫn giữ nguyên.
 public_tmpl_help	Thực đơn khởi đầu mà ai cũng tải được. Cần internet một lần.
 private_tmpl_help	Thực đơn khách hàng được khóa bằng mã 12 chữ số từ người liên hệ Khaynjo của bạn.
-print_head_dots	Độ rộng đầu in (điểm)
-print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.
+settings_sec_sms	SMS tại quán
+sms_local_help	Trên điện thoại: mở SMS Gateway, cho phép ứng dụng mới, nhập mã 6 chữ số. Cùng Wi-Fi. Chưa ghép điện thoại thì SMS nằm trong hàng đợi và quầy vẫn bán.
+sms_local_code_ph	Mã cho phép 6 chữ số
+sms_local_pair	Ghép điện thoại
+sms_local_forget	Quên điện thoại
+sms_local_unpaired	Chưa ghép điện thoại — SMS nằm trong hàng đợi
+sms_local_paired	Đã ghép: {url}
+sms_local_server_only	Ghép điện thoại SMS trên máy của quán
+sms_local_pairing	Đang tìm điện thoại trên Wi-Fi...
+sms_local_paired_ok	Đã ghép điện thoại. SMS trong hàng sẽ được gửi.
+sms_local_forgotten	Đã quên điện thoại SMS. Tin vẫn nằm trong hàng.
+sms_local_bad_code	Nhập mã 6 chữ số từ SMS Gateway
+sms_local_busy	Điện thoại đang được tìm
+sms_local_not_allowed	Không được đổi ghép nối SMS

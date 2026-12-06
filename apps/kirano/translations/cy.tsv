@@ -923,3 +923,17 @@ bill_logo_solid	Solet
 bill_logo_shaded	Wedi'i liwio
 print_head_dots	Lled y pen argraffu (dotiau)
 print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.
+settings_sec_sms	SMS lleol
+sms_local_help	Ar y ffôn: agorwch SMS Gateway, caniatewch ap newydd, teipiwch y cod 6 digid. Yr un Wi-Fi. Heb ffôn, erys SMS yn y ciw ac mae'r cownter yn parhau.
+sms_local_code_ph	Cod caniatâd 6 digid
+sms_local_pair	Paru'r ffôn
+sms_local_forget	Anghofio'r ffôn
+sms_local_unpaired	Dim ffôn wedi'i baru — erys SMS yn y ciw
+sms_local_paired	Wedi paru: {url}
+sms_local_server_only	Parwch y ffôn SMS ar ddyfais y siop
+sms_local_pairing	Yn chwilio am y ffôn ar Wi-Fi...
+sms_local_paired_ok	Ffôn wedi'i baru. Bydd SMS yn y ciw yn mynd.
+sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
+sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
+sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
+sms_local_not_allowed	Ni chewch newid paru SMS

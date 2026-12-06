@@ -941,3 +941,17 @@ sel_copied	Kopiatuta
 nav_loading	Kargatzen…
 print_head_dots	Inprimatze-buruaren zabalera (puntuak)
 print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.
+settings_sec_sms	Tokiko SMS
+sms_local_help	Telefonoan: ireki SMS Gateway, baimendu app berria, idatzi 6 digituko kodea. Wi-Fi bera. Telefonorik gabe SMSa ilaran geratzen da eta mostradorea jarraitzen du.
+sms_local_code_ph	6 digituko baimen-kodea
+sms_local_pair	Parekatu telefonoa
+sms_local_forget	Ahaztu telefonoa
+sms_local_unpaired	Telefonorik ez dago parekatuta — SMSa ilaran dago
+sms_local_paired	Parekatuta: {url}
+sms_local_server_only	Parekatu SMS telefonoa dendako gailuan
+sms_local_pairing	Telefonoa Wi-Fi sarean bilatzen...
+sms_local_paired_ok	Telefonoa parekatuta. Ilarako SMSa bidaliko da.
+sms_local_forgotten	SMS telefonoa ahaztuta. Mezuak ilaran geratzen dira.
+sms_local_bad_code	Idatzi SMS Gatewayko 6 digituko kodea
+sms_local_busy	Telefonoa dagoeneko bilatzen ari da
+sms_local_not_allowed	Ezin da SMS parekatzea aldatu

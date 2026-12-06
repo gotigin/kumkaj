@@ -827,6 +827,8 @@ virtual_width_mm	Virtual zau (mm)
 virtual_length_mm	Virtual a sei zawng (mm)
 reported_width_mm	Hriattir zau (mm)
 reported_length_mm	Hriattir a sei zawng (mm)
+print_head_dots	Print head zauvah (dot)
+print_head_dots_help	Thermal head zauvah dot zat — 58 mm printer tam zawkah 384, 80 mm tam zawkah 576, 104 mm thenkhat ah 832 (a manual en rawh). ESC/POS atan chauh. Slip zau zawk chu head ri-ah tan a ni a, line dang lamah hen a ni lo. Ruak: an thawn angin a tir.
 reported_paper	Hriattir: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Hriattir chu he print na driver-in a set lehkha a ni; app hian a chhiar mai a ni a, “—” chuan zawh tur driver a awm lo tihna a ni. Virtual chu print na-ah a awm tak tak tia i sawi lehkha a ni, mm-in; a sei zawng a ruak chuan roll a ni. Print na chuan ama lehkhaah a chhuah a; lehkha virtual chuan chu mi zinga lehkha tak tak a nih zat app a hrilh a, a hmaa en lawk, phek sei zawng leh slip awmna tur atan. Print na zawng hian lehkha virtual ruak a dah khat a, i set tawh chu engtikah mah a thlak ngai lo.
@@ -944,6 +946,26 @@ duress_on	Hawngna PIN hlauhawm hawng
 duress_off	Hawngna PIN hlauhawm tih
 duress_saved	Hawngna PIN hlauhawm dah tha a ni
 duress_cleared	Hawngna PIN hlauhawm tih a ni
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI sum zat
 void	Tihbo
 write_off_ap	AP paih
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Item template-te
 items_tmpl_help	I menu atan chaw chi hrang hrang, category leh thlalak. Dawr setting leh hnathawktute chu an awm angin an awm reng ang.
 public_tmpl_help	Tu pawhin an download theih menu tirhna. Internet vawi khat a ngai.
 private_tmpl_help	I Khaynjo inbiakpawhna atanga code digit 12 hmanga humhalh customer menu-te.
-print_head_dots	Print head zauvah (dot)
-print_head_dots_help	Thermal head zauvah dot zat — 58 mm printer tam zawkah 384, 80 mm tam zawkah 576, 104 mm thenkhat ah 832 (a manual en rawh). ESC/POS atan chauh. Slip zau zawk chu head ri-ah tan a ni a, line dang lamah hen a ni lo. Ruak: an thawn angin a tir.
+settings_sec_sms	SMS local
+sms_local_help	Phone-ah: SMS Gateway hawng la, app thar phal la, code number 6 ziak rawh. Wi-Fi inang. Phone a awm loh chuan SMS a queue-ah a awm ang a, counter a kal zel ang.
+sms_local_code_ph	Phalna code number 6
+sms_local_pair	Phone zawm rawh
+sms_local_forget	Phone hreh rawh
+sms_local_unpaired	Phone zawm a awm lo — SMS queue-ah a awm
+sms_local_paired	Zawm a ni: {url}
+sms_local_server_only	Dukan device-ah SMS phone zawm rawh
+sms_local_pairing	Wi-Fi-ah phone zawn mek...
+sms_local_paired_ok	Phone zawm a ni. Queue SMS a chhuak ang.
+sms_local_forgotten	SMS phone hreh a ni. Message queue-ah a awm ang.
+sms_local_bad_code	SMS Gateway atanga code number 6 ziak rawh
+sms_local_busy	Phone zawn sa a ni
+sms_local_not_allowed	SMS zawmna thlak theih a ni lo

@@ -941,3 +941,17 @@ sel_copied	ተቀድቷል
 nav_loading	በመጫን ላይ…
 print_head_dots	የማተሚያ ራስ ስፋት (ነጥቦች)
 print_head_dots_help	በሙቀት ራሱ ላይ ያሉ ነጥቦች ብዛት — በአብዛኛዎቹ 58 mm ማተሚያዎች 384፣ በአብዛኛዎቹ 80 mm 576፣ በአንዳንድ 104 mm 832 (መመሪያውን ይመልከቱ)። ለ ESC/POS ብቻ። ከዚህ የሰፋ ደረሰኝ በራሱ ጠርዝ ላይ ይቆረጣል እንጂ ወደ ቀጣዩ መስመር አይታጠፍም። ባዶ፦ እንደተሳለ ይላካል።
+settings_sec_sms	የአካባቢ SMS
+sms_local_help	ስልኩ ላይ፡ SMS Gateway ክፈት፣ አዲስ መተግበሪያ ፍቀድ፣ ባለ 6 አሃዝ ኮዱን እዚህ ጻፍ። አንድ Wi-Fi። ስልክ ካልተጣመረ SMS በወረፋ ይቆያል፣ ቆጣሪውም ይቀጥላል።
+sms_local_code_ph	ባለ 6 አሃዝ ፍቃድ ኮድ
+sms_local_pair	ስልክ አጣምር
+sms_local_forget	ስልኩን እርሳ
+sms_local_unpaired	ስልክ አልተጣመረም — SMS በወረፋ ይቆያል
+sms_local_paired	ተጣምሯል፡ {url}
+sms_local_server_only	የ SMS ስልኩን በሱቁ መሣሪያ ላይ አጣምር
+sms_local_pairing	ስልኩን በ Wi-Fi ላይ በመፈለግ ላይ...
+sms_local_paired_ok	ስልኩ ተጣምሯል። የተጠበቀ SMS ይላካል።
+sms_local_forgotten	የ SMS ስልክ ተረስቷል። መልዕክቶች በወረፋ ይቆያሉ።
+sms_local_bad_code	ከ SMS Gateway የ 6 አሃዝ ኮድ አስገባ
+sms_local_busy	ስልኩን አስቀድሞ በመፈለግ ላይ ነው
+sms_local_not_allowed	የ SMS ጥምረትን መቀየር አይፈቀድም

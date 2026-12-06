@@ -1,10 +1,11 @@
-//! Outbound notify hook (WhatsApp / SMS / webhook) — local-first stub.
+//! Outbound notify hook (WhatsApp / SMS / webhook) — local-first.
 //!
 //! Records intent + payload on `notify_outbox` (order-ready, bill, CRM
 //! campaigns). WhatsApp share opens `wa.me` on the device (Net optional).
-//! SMS delivery is planned as: (1) a cloudless **Local SMS Gateway** sibling
-//! Android app (shop SIM over LAN/Bluetooth), and (2) optional paid
-//! **Cloud SMS** — see `docs/SMS_MESSAGING.md`. Never gates the counter.
+//! SMS to a paired shop phone goes through `sms_gateway` (LAN Allow code,
+//! off the UI thread). No phone paired, or the phone is unreachable: the
+//! row stays `queued`. Optional paid Cloud SMS is still planned — see
+//! `docs/SMS_MESSAGING.md`. Never gates the counter.
 
 use crate::domain::new_id;
 use chrono::Local;

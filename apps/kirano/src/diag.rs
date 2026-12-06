@@ -199,6 +199,7 @@ pub fn redact_text(raw: &str) -> String {
         || lower.contains("pin=")
         || lower.contains("pin:")
         || lower.contains("pairing code")
+        || lower.contains("sms_gateway.json")
         || lower.contains("bearer ")
         || lower.contains("authorization:")
     {

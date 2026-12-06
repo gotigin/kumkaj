@@ -27,6 +27,7 @@ pub mod lan_ws;
 pub mod locks;
 pub mod net;
 pub mod notify;
+pub mod sms_gateway;
 pub mod whatsapp_cloud;
 pub mod phone;
 pub mod privacy_policy;

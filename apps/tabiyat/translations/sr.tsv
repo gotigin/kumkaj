@@ -935,3 +935,17 @@ bill_logo_solid	Пуно
 bill_logo_shaded	Сенчено
 print_head_dots	Ширина главе за штампање (тачке)
 print_head_dots_help	Тачке преко термалне главе — 384 на већини штампача од 58 mm, 576 на већини од 80 mm, 832 на неким од 104 mm (погледајте упутство). Само за ESC/POS. Шири рачун се сече на ивици главе, а не прелама у следећи ред. Празно: шаље се како је нацртан.
+settings_sec_sms	Локални SMS
+sms_local_help	На телефону: отворите SMS Gateway, дозволите нову апликацију, унесите 6-цифрени код. Исти Wi-Fi. Без телефона SMS остаје у реду, а пулт ради даље.
+sms_local_code_ph	6-цифрени код дозволе
+sms_local_pair	Упари телефон
+sms_local_forget	Заборави телефон
+sms_local_unpaired	Нема упареног телефона — SMS остаје у реду
+sms_local_paired	Упарено: {url}
+sms_local_server_only	Упарите SMS телефон на уређају радње
+sms_local_pairing	Тражим телефон на Wi-Fi мрежи...
+sms_local_paired_ok	Телефон је упарен. SMS из реда ће отићи.
+sms_local_forgotten	SMS телефон је заборављен. Поруке остају у реду.
+sms_local_bad_code	Унесите 6-цифрени код из SMS Gateway
+sms_local_busy	Телефон се већ тражи
+sms_local_not_allowed	Није дозвољено мењати SMS упаривање

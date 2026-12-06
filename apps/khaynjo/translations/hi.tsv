@@ -827,6 +827,8 @@ virtual_width_mm	वर्चुअल चौड़ाई (mm)
 virtual_length_mm	वर्चुअल लंबाई (mm)
 reported_width_mm	बताई गई चौड़ाई (mm)
 reported_length_mm	बताई गई लंबाई (mm)
+print_head_dots	प्रिंट हेड की चौड़ाई (डॉट)
+print_head_dots_help	थर्मल हेड में आड़े डॉट की संख्या — ज़्यादातर 58 mm प्रिंटरों में 384, ज़्यादातर 80 mm में 576, कुछ 104 mm में 832 (उसका मैन्युअल देखें)। केवल ESC/POS के लिए। इससे चौड़ी पर्ची हेड के किनारे पर काट दी जाती है, अगली पंक्ति में लपेटी नहीं जाती। खाली: जैसी बनी वैसी भेजी जाती है।
 reported_paper	बताया गया: {paper}
 virtual_paper	वर्चुअल: {paper}
 printer_paper_help	बताया गया वह कागज़ है जिस पर इस प्रिंटर का ड्राइवर सेट है; ऐप उसे केवल पढ़ता है, और “उपलब्ध नहीं” का मतलब है कि पूछने के लिए कोई ड्राइवर नहीं है। वर्चुअल वह कागज़ है जो आप कहते हैं कि प्रिंटर में सचमुच लगा है, mm में; खाली लंबाई का मतलब रोल है। प्रिंटर अपने ही कागज़ पर छापता है; वर्चुअल कागज़ ऐप को बताता है कि उसमें से कितना असली कागज़ है, पूर्वावलोकन, पन्ने की लंबाई और पर्ची की जगह के लिए। प्रिंटर खोजें खाली वर्चुअल कागज़ भर देता है और आपका सेट किया हुआ कभी नहीं बदलता।
@@ -944,6 +946,26 @@ duress_on	आपातकालीन अनलॉक PIN चालू है
 duress_off	आपातकालीन अनलॉक PIN बंद है
 duress_saved	आपातकालीन अनलॉक PIN सहेजा गया
 duress_cleared	आपातकालीन अनलॉक PIN बंद कर दिया
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI राशि
 void	रद्द करें
 write_off_ap	AP माफ़ करें
@@ -1464,5 +1486,17 @@ items_tmpl_heading	आइटम टेम्पलेट
 items_tmpl_help	आपके मेनू के लिए व्यंजन, श्रेणियाँ और फ़ोटो। दुकान की सेटिंग्स और स्टाफ़ जैसे हैं वैसे ही रहते हैं।
 public_tmpl_help	शुरुआती मेनू जिन्हें कोई भी डाउनलोड कर सकता है। एक बार इंटरनेट चाहिए।
 private_tmpl_help	आपके Khaynjo संपर्क से मिले 12 अंकों के कोड से सुरक्षित ग्राहक मेनू।
-print_head_dots	प्रिंट हेड की चौड़ाई (डॉट)
-print_head_dots_help	थर्मल हेड में आड़े डॉट की संख्या — ज़्यादातर 58 mm प्रिंटरों में 384, ज़्यादातर 80 mm में 576, कुछ 104 mm में 832 (उसका मैन्युअल देखें)। केवल ESC/POS के लिए। इससे चौड़ी पर्ची हेड के किनारे पर काट दी जाती है, अगली पंक्ति में लपेटी नहीं जाती। खाली: जैसी बनी वैसी भेजी जाती है।
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फ़ोन पर: SMS Gateway खोलें, नए ऐप को अनुमति दें, 6 अंकों का कोड यहाँ लिखें। वही Wi-Fi। फ़ोन जोड़ा न हो तो SMS कतार में रहता है और काउंटर चलता रहता है।
+sms_local_code_ph	6 अंकों का अनुमति कोड
+sms_local_pair	फ़ोन जोड़ें
+sms_local_forget	फ़ोन भूलें
+sms_local_unpaired	कोई फ़ोन नहीं जुड़ा — SMS कतार में रहता है
+sms_local_paired	जुड़ा: {url}
+sms_local_server_only	दुकान के डिवाइस पर SMS फ़ोन जोड़ें
+sms_local_pairing	Wi-Fi पर फ़ोन खोजा जा रहा है...
+sms_local_paired_ok	फ़ोन जुड़ गया। कतार का SMS जाएगा।
+sms_local_forgotten	SMS फ़ोन भुला दिया गया। संदेश कतार में रहेंगे।
+sms_local_bad_code	SMS Gateway का 6 अंकों का कोड लिखें
+sms_local_busy	फ़ोन पहले से खोजा जा रहा है
+sms_local_not_allowed	SMS जोड़ी बदलने की अनुमति नहीं

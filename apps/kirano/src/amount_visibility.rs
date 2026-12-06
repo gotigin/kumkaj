@@ -222,6 +222,7 @@ fn nav_tab_permitted(tab: NavTab, caps: NavCaps) -> bool {
         | NavTab::SetBill
         | NavTab::SetSelling
         | NavTab::SetAlerts
+        | NavTab::SetSms
         | NavTab::SetBackup
         | NavTab::SetDiag => caps.shop_settings,
     }

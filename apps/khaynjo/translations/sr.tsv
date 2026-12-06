@@ -827,6 +827,8 @@ virtual_width_mm	Виртуелна ширина (mm)
 virtual_length_mm	Виртуелна дужина (mm)
 reported_width_mm	Пријављена ширина (mm)
 reported_length_mm	Пријављена дужина (mm)
+print_head_dots	Ширина главе за штампање (тачке)
+print_head_dots_help	Тачке преко термалне главе — 384 на већини штампача од 58 mm, 576 на већини од 80 mm, 832 на неким од 104 mm (погледајте упутство). Само за ESC/POS. Шири рачун се сече на ивици главе, а не прелама у следећи ред. Празно: шаље се како је нацртан.
 reported_paper	Пријављено: {paper}
 virtual_paper	Виртуелно: {paper}
 printer_paper_help	Пријављено је папир на који је подешен драјвер овог штампача; апликација га само чита, а Н/А значи да нема драјвера који би се питао. Виртуелно је папир за који ви кажете да је заиста у штампачу, у mm; празна дужина је ролна. Штампач штампа на свом папиру; виртуелни папир говори апликацији колики део тога је стварни папир, за преглед, дужину странице и место рачуна. „Пронађите штампаче“ попуњава празан виртуелни папир и никад не мења онај који сте ви поставили.
@@ -944,6 +946,26 @@ duress_on	Откључавање у хитним случајевима PIN је
 duress_off	Откључавање у хитним случајевима PIN је искључено
 duress_saved	Откључавање у хитним случајевима PIN је сачувано
 duress_cleared	Откључавање у хитним случајевима PIN искључено
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI износ
 void	Поништи
 write_off_ap	Отписати АП
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Шаблони ставки
 items_tmpl_help	Јела, категорије и фотографије за ваш мени. Подешавања радње и особље остају непромењени.
 public_tmpl_help	Почетни менији које свако може да преузме. Интернет је потребан једном.
 private_tmpl_help	Клијентски менији закључани 12-цифреним кодом од вашег Khaynjo контакта.
-print_head_dots	Ширина главе за штампање (тачке)
-print_head_dots_help	Тачке преко термалне главе — 384 на већини штампача од 58 mm, 576 на већини од 80 mm, 832 на неким од 104 mm (погледајте упутство). Само за ESC/POS. Шири рачун се сече на ивици главе, а не прелама у следећи ред. Празно: шаље се како је нацртан.
+settings_sec_sms	Локални SMS
+sms_local_help	На телефону: отворите SMS Gateway, дозволите нову апликацију, унесите 6-цифрени код. Исти Wi-Fi. Без телефона SMS остаје у реду, а пулт ради даље.
+sms_local_code_ph	6-цифрени код дозволе
+sms_local_pair	Упари телефон
+sms_local_forget	Заборави телефон
+sms_local_unpaired	Нема упареног телефона — SMS остаје у реду
+sms_local_paired	Упарено: {url}
+sms_local_server_only	Упарите SMS телефон на уређају радње
+sms_local_pairing	Тражим телефон на Wi-Fi мрежи...
+sms_local_paired_ok	Телефон је упарен. SMS из реда ће отићи.
+sms_local_forgotten	SMS телефон је заборављен. Поруке остају у реду.
+sms_local_bad_code	Унесите 6-цифрени код из SMS Gateway
+sms_local_busy	Телефон се већ тражи
+sms_local_not_allowed	Није дозвољено мењати SMS упаривање

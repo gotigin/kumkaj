@@ -935,3 +935,17 @@ bill_logo_solid	Vientisas
 bill_logo_shaded	Šešėliuotas
 print_head_dots	Spausdinimo galvutės plotis (taškai)
 print_head_dots_help	Taškai per terminės galvutės plotį — 384 daugumoje 58 mm spausdintuvų, 576 daugumoje 80 mm, 832 kai kuriuose 104 mm (žr. instrukciją). Tik ESC/POS. Platesnis čekis nukerpamas galvutės krašte, o ne perkeliamas į kitą eilutę. Tuščia: siunčiama taip, kaip nupiešta.
+settings_sec_sms	Vietinis SMS
+sms_local_help	Telefone: atidarykite SMS Gateway, leiskite naują programą, įrašykite 6 skaitmenų kodą. Tas pats Wi-Fi. Be telefono SMS lieka eilėje, o kasos darbas tęsiasi.
+sms_local_code_ph	6 skaitmenų leidimo kodas
+sms_local_pair	Susieti telefoną
+sms_local_forget	Pamiršti telefoną
+sms_local_unpaired	Telefonas nesusietas — SMS lieka eilėje
+sms_local_paired	Susieta: {url}
+sms_local_server_only	Susiekite SMS telefoną parduotuvės įrenginyje
+sms_local_pairing	Ieškoma telefono per Wi-Fi...
+sms_local_paired_ok	Telefonas susietas. Eilėje esanti SMS išeis.
+sms_local_forgotten	SMS telefonas pamirštas. Žinutės lieka eilėje.
+sms_local_bad_code	Įrašykite 6 skaitmenų kodą iš SMS Gateway
+sms_local_busy	Telefonas jau ieškomas
+sms_local_not_allowed	SMS susiejimo keisti negalima

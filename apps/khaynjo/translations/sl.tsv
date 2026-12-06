@@ -827,6 +827,8 @@ virtual_width_mm	Navidezna širina (mm)
 virtual_length_mm	Navidezna dolžina (mm)
 reported_width_mm	Sporočena širina (mm)
 reported_length_mm	Sporočena dolžina (mm)
+print_head_dots	Širina tiskalne glave (pike)
+print_head_dots_help	Pike čez toplotno glavo — 384 pri večini tiskalnikov 58 mm, 576 pri večini 80 mm, 832 pri nekaterih 104 mm (glejte priročnik). Samo za ESC/POS. Širši račun se odreže na robu glave in se ne prelomi v naslednjo vrstico. Prazno: pošlje se, kot je narisan.
 reported_paper	Sporočeno: {paper}
 virtual_paper	Navidezno: {paper}
 printer_paper_help	Sporočeno je papir, na katerega je nastavljen gonilnik tega tiskalnika; aplikacija ga samo prebere, »ni podatka« pa pomeni, da ni gonilnika, ki bi ga lahko vprašala. Navidezno je papir, za katerega vi pravite, da je res v tiskalniku, v mm; prazna dolžina je zvitek. Tiskalnik tiska na svoj papir; navidezni papir aplikaciji pove, koliko tega je pravi papir, za predogled, dolžino strani in mesto računa. Poišči tiskalnike izpolni prazen navidezni papir in nikoli ne spremeni tistega, ki ste ga nastavili.
@@ -944,6 +946,26 @@ duress_on	PIN za odklepanje v sili je vklopljen
 duress_off	PIN za odklepanje v sili je izklopljen
 duress_saved	PIN za odklepanje v sili shranjen
 duress_cleared	PIN za odklepanje v sili izklopljen
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Znesek UPI
 void	Razveljavi
 write_off_ap	Odpiši AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Predloge artiklov
 items_tmpl_help	Jedi, kategorije in fotografije za vaš jedilnik. Nastavitve trgovine in osebje ostanejo nespremenjeni.
 public_tmpl_help	Začetni jedilniki, ki jih lahko prenese vsakdo. Internet je potreben enkrat.
 private_tmpl_help	Jedilniki strank, zaklenjeni z 12-mestno kodo od vašega stika pri Khaynjo.
-print_head_dots	Širina tiskalne glave (pike)
-print_head_dots_help	Pike čez toplotno glavo — 384 pri večini tiskalnikov 58 mm, 576 pri večini 80 mm, 832 pri nekaterih 104 mm (glejte priročnik). Samo za ESC/POS. Širši račun se odreže na robu glave in se ne prelomi v naslednjo vrstico. Prazno: pošlje se, kot je narisan.
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: odprite SMS Gateway, dovolite novo aplikacijo in vpišite 6-mestno kodo. Isti Wi-Fi. Brez telefona SMS ostane v vrsti, pult pa dela naprej.
+sms_local_code_ph	6-mestna koda dovoljenja
+sms_local_pair	Seznani telefon
+sms_local_forget	Pozabi telefon
+sms_local_unpaired	Noben telefon ni seznanjen — SMS ostane v vrsti
+sms_local_paired	Seznanjeno: {url}
+sms_local_server_only	Seznanite SMS telefon na napravi trgovine
+sms_local_pairing	Iščem telefon v Wi-Fi...
+sms_local_paired_ok	Telefon je seznanjen. SMS iz vrste bo odšel.
+sms_local_forgotten	SMS telefon je pozabljen. Sporočila ostanejo v vrsti.
+sms_local_bad_code	Vpišite 6-mestno kodo iz SMS Gateway
+sms_local_busy	Telefon se že išče
+sms_local_not_allowed	SMS seznanitve ne smete spreminjati

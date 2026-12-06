@@ -130,7 +130,7 @@ fn wipe_trading_for_books(db: &Path) -> Result<(), String> {
 
 fn wipe_schema_for_books(base: &Path, db: &Path) -> Result<(), String> {
     if let Some(id) = local_servers::server_id_for_db(base, db)? {
-        // Registry row + `servers/{id}/`: books, backups, attachments.
+        // Registry row + `servers/{id}/`: books, backups, attachments, printers.
         return local_servers::delete_local_server(base, &id);
     }
     if db == local_servers::client_db_path(base) {

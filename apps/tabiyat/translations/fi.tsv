@@ -935,3 +935,17 @@ bill_logo_solid	Tasainen
 bill_logo_shaded	Varjostettu
 print_head_dots	Tulostuspään leveys (pistettä)
 print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.
+settings_sec_sms	Paikallinen SMS
+sms_local_help	Puhelimessa: avaa SMS Gateway, salli uusi sovellus ja kirjoita 6-numeroinen koodi. Sama Wi-Fi. Ilman puhelinta SMS jää jonoon ja tiski jatkaa.
+sms_local_code_ph	6-numeroinen sallimiskoodi
+sms_local_pair	Parita puhelin
+sms_local_forget	Unohda puhelin
+sms_local_unpaired	Ei paritettua puhelinta — SMS jää jonoon
+sms_local_paired	Paritettu: {url}
+sms_local_server_only	Parita SMS-puhelin myymälän laitteessa
+sms_local_pairing	Etsitään puhelinta Wi-Fi-verkosta...
+sms_local_paired_ok	Puhelin paritettu. Jonossa oleva SMS lähtee.
+sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
+sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
+sms_local_busy	Puhelinta etsitään jo
+sms_local_not_allowed	SMS-paritusta ei saa muuttaa

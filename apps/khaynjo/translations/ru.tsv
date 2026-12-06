@@ -827,6 +827,8 @@ virtual_width_mm	Виртуальная ширина (mm)
 virtual_length_mm	Виртуальная длина (mm)
 reported_width_mm	Сообщённая ширина (mm)
 reported_length_mm	Сообщённая длина (mm)
+print_head_dots	Ширина печатающей головки (точки)
+print_head_dots_help	Число точек по ширине термоголовки — 384 у большинства принтеров 58 мм, 576 у большинства 80 мм, 832 у некоторых 104 мм (см. инструкцию). Только для ESC/POS. Более широкий чек обрезается по краю головки, а не переносится на следующую строку. Пусто: отправляется как нарисован.
 reported_paper	Сообщено: {paper}
 virtual_paper	Виртуальная: {paper}
 printer_paper_help	Сообщённая — это бумага, на которую настроен драйвер этого принтера; приложение только читает её, а «нет» значит, что драйвера, который можно спросить, нет. Виртуальная — это бумага, которая, по вашим словам, действительно лежит в принтере, в мм; пустая длина — это рулон. Принтер печатает на своей бумаге; виртуальная бумага сообщает приложению, какая её часть — настоящая бумага: для предпросмотра, длины страницы и места чека. «Найти принтеры» заполняет пустую виртуальную бумагу и никогда не меняет заданную вами.
@@ -944,6 +946,26 @@ duress_on	Аварийный PIN включён
 duress_off	Аварийный PIN выключен
 duress_saved	Аварийный PIN сохранён
 duress_cleared	Аварийный PIN отключён
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Сумма UPI
 void	Аннулировать
 write_off_ap	Списать AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Шаблоны позиций
 items_tmpl_help	Блюда, категории и фото для вашего меню. Настройки магазина и персонал остаются без изменений.
 public_tmpl_help	Стартовые меню, которые может скачать любой. Интернет нужен один раз.
 private_tmpl_help	Меню клиентов, закрытые 12-значным кодом от вашего контакта Khaynjo.
-print_head_dots	Ширина печатающей головки (точки)
-print_head_dots_help	Число точек по ширине термоголовки — 384 у большинства принтеров 58 мм, 576 у большинства 80 мм, 832 у некоторых 104 мм (см. инструкцию). Только для ESC/POS. Более широкий чек обрезается по краю головки, а не переносится на следующую строку. Пусто: отправляется как нарисован.
+settings_sec_sms	Местная SMS
+sms_local_help	На телефоне: откройте SMS Gateway, разрешите новое приложение, введите 6-значный код. Та же Wi-Fi. Без телефона SMS остаётся в очереди, касса работает дальше.
+sms_local_code_ph	6-значный код разрешения
+sms_local_pair	Подключить телефон
+sms_local_forget	Забыть телефон
+sms_local_unpaired	Телефон не подключён — SMS в очереди
+sms_local_paired	Подключено: {url}
+sms_local_server_only	Подключите SMS-телефон на устройстве магазина
+sms_local_pairing	Ищем телефон в Wi-Fi...
+sms_local_paired_ok	Телефон подключён. SMS из очереди уйдёт.
+sms_local_forgotten	SMS-телефон забыт. Сообщения остаются в очереди.
+sms_local_bad_code	Введите 6-значный код из SMS Gateway
+sms_local_busy	Телефон уже ищется
+sms_local_not_allowed	Менять подключение SMS нельзя

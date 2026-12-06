@@ -827,6 +827,8 @@ virtual_width_mm	Виртуал өргөн (mm)
 virtual_length_mm	Виртуал урт (mm)
 reported_width_mm	Мэдээлсэн өргөн (mm)
 reported_length_mm	Мэдээлсэн урт (mm)
+print_head_dots	Хэвлэх толгойн өргөн (цэг)
+print_head_dots_help	Дулааны толгойн дагуух цэгийн тоо — ихэнх 58 мм принтерт 384, ихэнх 80 мм-д 576, зарим 104 мм-д 832 (гарын авлагыг үзнэ үү). Зөвхөн ESC/POS-д. Үүнээс өргөн баримт толгойн ирмэг дээр тасарч, дараагийн мөр рүү шилжихгүй. Хоосон: зурсан хэвээр нь илгээнэ.
 reported_paper	Мэдээлсэн: {paper}
 virtual_paper	Виртуал: {paper}
 printer_paper_help	Мэдээлсэн гэдэг нь энэ принтерийн драйвер тохируулагдсан цаас юм; апп үүнийг зөвхөн уншдаг бөгөөд «байхгүй» нь асуух драйвер байхгүй гэсэн үг. Виртуал гэдэг нь принтерт үнэхээр байгаа гэж таны хэлж буй цаас, mm-ээр; хоосон урт нь ороомог гэсэн үг. Принтер өөрийн цаасан дээр хэвлэнэ; виртуал цаас нь түүний хэдэн хэсэг нь жинхэнэ цаас болохыг аппад хэлдэг: урьдчилан харах, хуудасны урт, баримтын байрлалд зориулж. «Принтер олох» нь хоосон виртуал цаасыг бөглөх бөгөөд таны тохируулсныг хэзээ ч өөрчлөхгүй.
@@ -944,6 +946,26 @@ duress_on	Яаралтай түгжээ тайлах PIN асаалттай
 duress_off	Яаралтай түгжээ тайлах PIN унтраалттай
 duress_saved	Яаралтай түгжээ тайлах PIN хадгалагдлаа
 duress_cleared	Яаралтай түгжээ тайлах PIN унтраагдлаа
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI дүн
 void	Хүчингүй болгох
 write_off_ap	AP хасалт
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Барааны загварууд
 items_tmpl_help	Таны цэсэнд зориулсан хоол, ангилал, зураг. Дэлгүүрийн тохиргоо болон ажилтнууд хэвээр үлдэнэ.
 public_tmpl_help	Хэн ч татаж авах боломжтой эхлэлийн цэсүүд. Интернет нэг удаа хэрэгтэй.
 private_tmpl_help	Таны Khaynjo холбоо барих хүнээс ирсэн 12 оронтой кодоор хамгаалагдсан харилцагчийн цэсүүд.
-print_head_dots	Хэвлэх толгойн өргөн (цэг)
-print_head_dots_help	Дулааны толгойн дагуух цэгийн тоо — ихэнх 58 мм принтерт 384, ихэнх 80 мм-д 576, зарим 104 мм-д 832 (гарын авлагыг үзнэ үү). Зөвхөн ESC/POS-д. Үүнээс өргөн баримт толгойн ирмэг дээр тасарч, дараагийн мөр рүү шилжихгүй. Хоосон: зурсан хэвээр нь илгээнэ.
+settings_sec_sms	Орон нутгийн SMS
+sms_local_help	Утсан дээр: SMS Gateway нээгээд шинэ аппад зөвшөөрөл өгч 6 оронтой код оруулна. Нэг Wi-Fi. Утас холбоогүй бол SMS дараалалд үлдэнэ, касс үргэлжилнэ.
+sms_local_code_ph	6 оронтой зөвшөөрлийн код
+sms_local_pair	Утас холбох
+sms_local_forget	Утсыг мартах
+sms_local_unpaired	Утас холбоогүй — SMS дараалалд
+sms_local_paired	Холбогдсон: {url}
+sms_local_server_only	Дэлгүүрийн төхөөрөмж дээр SMS утсыг холбоно
+sms_local_pairing	Wi-Fi дээр утас хайж байна...
+sms_local_paired_ok	Утас холбогдлоо. Дарааллын SMS явна.
+sms_local_forgotten	SMS утсыг мартлаа. Зурвас дараалалд үлдэнэ.
+sms_local_bad_code	SMS Gateway-ийн 6 оронтой кодыг оруулна
+sms_local_busy	Утсыг аль хэдийн хайж байна
+sms_local_not_allowed	SMS холболтыг өөрчлөх эрхгүй

@@ -877,6 +877,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(nav_x25), ids!(nav_x25_on)),
             (ids!(nav_x26), ids!(nav_x26_on)),
             (ids!(nav_x27), ids!(nav_x27_on)),
+            (ids!(nav_x28), ids!(nav_x28_on)),
         ]
     }
 
@@ -911,6 +912,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             (ids!(rail_x25), ids!(rail_x25_on)),
             (ids!(rail_x26), ids!(rail_x26_on)),
             (ids!(rail_x27), ids!(rail_x27_on)),
+            (ids!(rail_x28), ids!(rail_x28_on)),
         ]
     }
 
@@ -945,6 +947,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(nav_x25_icon),
             ids!(nav_x26_icon),
             ids!(nav_x27_icon),
+            ids!(nav_x28_icon),
         ]
     }
 
@@ -979,6 +982,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
             ids!(rail_x25_icon),
             ids!(rail_x26_icon),
             ids!(rail_x27_icon),
+            ids!(rail_x28_icon),
         ]
     }
 
@@ -1047,6 +1051,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(rail_x25_slot),
                 ids!(rail_x26_slot),
                 ids!(rail_x27_slot),
+                ids!(rail_x28_slot),
             ]
         } else {
             [
@@ -1079,6 +1084,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                 ids!(nav_x25_slot),
                 ids!(nav_x26_slot),
                 ids!(nav_x27_slot),
+                ids!(nav_x28_slot),
             ]
         }
     }
@@ -1163,9 +1169,12 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     }
                 });
             // Short server id beside the shop name (smaller sibling label).
+            // No books open (the open shop was just removed or wiped): no id —
+            // the registry's next shop is not the one on screen.
             let server_id_short = st
-                .data_base
+                .store
                 .as_ref()
+                .and(st.data_base.as_ref())
                 .and_then(|base| local_servers::active_server_id(base).ok().flatten())
                 .map(|id| id.chars().take(8).collect::<String>())
                 .filter(|id| !id.is_empty());
@@ -1743,7 +1752,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         if let Some(em) = em {
             st.printer_draft.set_type_size(label, em);
         }
-        if let Some(base) = st.data_base.clone() {
+        if let Some(base) = st.printers_base() {
             print_share::save_device_printers(&base, &st.printer_draft)?;
         }
         print_share::configure(st.printer_draft.clone());
@@ -1760,7 +1769,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
         }
         let label = st.printer_route_key == "label";
         st.printer_draft.set_job_place(label, place);
-        if let Some(base) = st.data_base.clone() {
+        if let Some(base) = st.printers_base() {
             print_share::save_device_printers(&base, &st.printer_draft)?;
         }
         print_share::configure(st.printer_draft.clone());

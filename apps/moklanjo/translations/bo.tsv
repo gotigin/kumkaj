@@ -941,3 +941,17 @@ sel_copied	འདྲ་བཤུས་ཟིན།
 nav_loading	ནང་འཇུག་བྱེད་བཞིན་པ…
 print_head_dots	པར་འདེབས་མགོའི་ཞེང་ཚད། (ཚེག)
 print_head_dots_help	དྲོད་མགོ་ཐད་ཀྱི་ཚེག་གྲངས། — 58 mm པར་འཕྲུལ་མང་ཤོས་ལ་ 384, 80 mm མང་ཤོས་ལ་ 576, 104 mm ཁ་ཅིག་ལ་ 832 (ལག་དེབ་ལ་ལྟོས།) ESC/POS ལ་ཁོ་ན། འདི་ལས་ཞེང་ཆེ་བའི་ཤོག་བྱང་མགོའི་མཐའ་ལ་བཅད་ནས་ཐིག་རྗེས་མར་མི་འཁོར། ཁོང་པ། ཇི་ལྟར་བྲིས་པ་དེ་ལྟར་གཏོང་།
+settings_sec_sms	ཉེ་འཁོར་གྱི SMS
+sms_local_help	ཁ་པར་སྟེང་དུ། SMS Gatewayཁ་ཕྱེ། ཉེར་སྤྱོད་གསར་པར་ཆོག་མཆན། ཨང་གྲངས་ 6 ཡི་ཨང་རྟགས་འདིར་འཇུག ། Wi-Fi གཅིག་པ། ཁ་པར་མ་སྦྲེལ་ན SMS གྲལ་དུ་ལུས། ཚོང་ཁང་མུ་མཐུད།
+sms_local_code_ph	ཨང་ 6 ཡི་ཆོག་མཆན་ཨང་རྟགས
+sms_local_pair	ཁ་པར་སྦྲེལ
+sms_local_forget	ཁ་པར་བརྗེད
+sms_local_unpaired	ཁ་པར་མ་སྦྲེལ — SMS གྲལ་དུ་ལུས
+sms_local_paired	སྦྲེལ་ཟིན། {url}
+sms_local_server_only	ཚོང་ཁང་གི་སྒྲིག་ཆས་སྟེང་ SMS ཁ་པར་སྦྲེལ
+sms_local_pairing	Wi-Fi སྟེང་ཁ་པར་འཚོལ་བཞིན...
+sms_local_paired_ok	ཁ་པར་སྦྲེལ་ཟིན། གྲལ་གྱི SMS འགྲོ།
+sms_local_forgotten	SMS ཁ་པར་བརྗེད་ཟིན། འཕྲིན་ཡིག་གྲལ་དུ་ལུས།
+sms_local_bad_code	SMS Gateway ནས་ཨང་ 6 ཡི་ཨང་རྟགས་འཇུག
+sms_local_busy	ཁ་པར་སྔ་མོ་ནས་འཚོལ་བཞིན་ཡོད
+sms_local_not_allowed	SMS སྦྲེལ་མཐུད་བཟོ་བཅོས་ཆོག་མིན

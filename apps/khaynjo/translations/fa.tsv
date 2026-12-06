@@ -827,6 +827,8 @@ virtual_width_mm	پهنای مجازی (mm)
 virtual_length_mm	طول مجازی (mm)
 reported_width_mm	پهنای گزارش‌شده (mm)
 reported_length_mm	طول گزارش‌شده (mm)
+print_head_dots	پهنای هد چاپ (نقطه)
+print_head_dots_help	تعداد نقطه‌ها در عرض هد حرارتی — ۳۸۴ در بیشتر چاپگرهای ۵۸ میلی‌متری، ۵۷۶ در بیشتر چاپگرهای ۸۰ میلی‌متری، ۸۳۲ در برخی ۱۰۴ میلی‌متری (به دفترچه راهنما نگاه کنید). فقط برای ESC/POS. رسید پهن‌تر در لبهٔ هد بریده می‌شود و به خط بعد نمی‌رود. خالی: همان‌طور که کشیده شده ارسال می‌شود.
 reported_paper	گزارش‌شده: {paper}
 virtual_paper	مجازی: {paper}
 printer_paper_help	گزارش‌شده کاغذی است که درایور این چاپگر روی آن تنظیم شده است؛ برنامه فقط آن را می‌خواند، و «—» یعنی درایوری برای پرسیدن وجود ندارد. مجازی کاغذی است که شما می‌گویید واقعاً در چاپگر است، به میلی‌متر؛ طول خالی یعنی رول. چاپگر روی کاغذ خودش چاپ می‌کند؛ کاغذ مجازی به برنامه می‌گوید چه مقدار از آن کاغذ واقعی است، برای پیش‌نمایش، طول صفحه و جای رسید. پیدا کردن چاپگرها کاغذ مجازی خالی را پر می‌کند و هرگز کاغذی را که شما تنظیم کرده‌اید تغییر نمی‌دهد.
@@ -944,6 +946,26 @@ duress_on	PIN باز کردن اضطراری روشن است
 duress_off	PIN باز کردن اضطراری خاموش است
 duress_saved	PIN باز کردن اضطراری ذخیره شد
 duress_cleared	PIN باز کردن اضطراری خاموش شد
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	مبلغ UPI
 void	ابطال
 write_off_ap	سوخت AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	قالب‌های اقلام
 items_tmpl_help	غذاها، دسته‌ها و عکس‌ها برای منوی شما. تنظیمات فروشگاه و کارکنان همان‌طور که هستند می‌مانند.
 public_tmpl_help	منوهای آغازین که همه می‌توانند دانلود کنند. یک بار اینترنت لازم است.
 private_tmpl_help	منوهای مشتری که با کد ۱۲ رقمی از رابط Khaynjo شما قفل شده‌اند.
-print_head_dots	پهنای هد چاپ (نقطه)
-print_head_dots_help	تعداد نقطه‌ها در عرض هد حرارتی — ۳۸۴ در بیشتر چاپگرهای ۵۸ میلی‌متری، ۵۷۶ در بیشتر چاپگرهای ۸۰ میلی‌متری، ۸۳۲ در برخی ۱۰۴ میلی‌متری (به دفترچه راهنما نگاه کنید). فقط برای ESC/POS. رسید پهن‌تر در لبهٔ هد بریده می‌شود و به خط بعد نمی‌رود. خالی: همان‌طور که کشیده شده ارسال می‌شود.
+settings_sec_sms	پیامک محلی
+sms_local_help	در گوشی: SMS Gateway را باز کنید، به برنامه تازه اجازه دهید و کد ۶ رقمی را اینجا بنویسید. همان Wi-Fi. اگر گوشی جفت نشده باشد پیامک در صف می‌ماند و پیشخوان کار می‌کند.
+sms_local_code_ph	کد اجازه ۶ رقمی
+sms_local_pair	جفت کردن گوشی
+sms_local_forget	فراموش کردن گوشی
+sms_local_unpaired	گوشی جفت نشده — پیامک در صف می‌ماند
+sms_local_paired	جفت شد: {url}
+sms_local_server_only	گوشی پیامک را روی دستگاه فروشگاه جفت کنید
+sms_local_pairing	در حال یافتن گوشی در Wi-Fi...
+sms_local_paired_ok	گوشی جفت شد. پیامک صف فرستاده می‌شود.
+sms_local_forgotten	گوشی پیامک فراموش شد. پیام‌ها در صف می‌مانند.
+sms_local_bad_code	کد ۶ رقمی SMS Gateway را وارد کنید
+sms_local_busy	گوشی از پیش در حال یافتن است
+sms_local_not_allowed	تغییر جفت‌سازی پیامک مجاز نیست

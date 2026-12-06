@@ -935,3 +935,17 @@ bill_logo_solid	Rikomeye
 bill_logo_shaded	Rifite igicucu
 print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
 print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.
+settings_sec_sms	SMS yo hafi
+sms_local_help	Kuri telefoni: fungura SMS Gateway, emerera porogaramu nshya, andika kode y'imibare 6. Wi-Fi imwe. Nta telefoni ihujwe, SMS iguma mu murongo kandi counter ikomeza.
+sms_local_code_ph	Kode y'uruhushya y'imibare 6
+sms_local_pair	Huza telefoni
+sms_local_forget	Ibagirwe telefoni
+sms_local_unpaired	Nta telefoni ihujwe — SMS iguma mu murongo
+sms_local_paired	Yahujwe: {url}
+sms_local_server_only	Huza telefoni ya SMS ku gikoresho cy'iduka
+sms_local_pairing	Turashaka telefoni kuri Wi-Fi...
+sms_local_paired_ok	Telefoni yahujwe. SMS yo mu murongo izohereza.
+sms_local_forgotten	Telefoni ya SMS yibagiwe. Ubutumwa buguma mu murongo.
+sms_local_bad_code	Andika kode y'imibare 6 iva muri SMS Gateway
+sms_local_busy	Telefoni isanzwe irashakwa
+sms_local_not_allowed	Ntushobora guhindura guhuza SMS

@@ -827,6 +827,8 @@ virtual_width_mm	Virtuālais platums (mm)
 virtual_length_mm	Virtuālais garums (mm)
 reported_width_mm	Ziņotais platums (mm)
 reported_length_mm	Ziņotais garums (mm)
+print_head_dots	Drukas galviņas platums (punkti)
+print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.
 reported_paper	Ziņots: {paper}
 virtual_paper	Virtuāls: {paper}
 printer_paper_help	Ziņotais ir papīrs, uz kuru ir iestatīts šī printera draiveris; lietotne to tikai nolasa, un “Nav” nozīmē, ka nav draivera, kam jautāt. Virtuālais ir papīrs, kas pēc jūsu teiktā patiešām atrodas printerī, milimetros; tukšs garums nozīmē rulli. Printeris drukā uz sava papīra; virtuālais papīrs pasaka lietotnei, cik daudz no tā ir īsts papīrs – priekšskatījumam, lapas garumam un čeka vietai. Atrast printerus aizpilda tukšu virtuālo papīru un nekad nemaina jūsu iestatīto.
@@ -944,6 +946,26 @@ duress_on	Ārkārtas atbloķēšanas PIN ir ieslēgts
 duress_off	Ārkārtas atbloķēšanas PIN ir izslēgts
 duress_saved	Ārkārtas atbloķēšanas PIN saglabāts
 duress_cleared	Ārkārtas atbloķēšanas PIN izslēgts
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI summa
 void	Anulēt
 write_off_ap	Norakstīt AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Preču veidnes
 items_tmpl_help	Ēdieni, kategorijas un fotoattēli jūsu ēdienkartei. Veikala iestatījumi un darbinieki paliek nemainīgi.
 public_tmpl_help	Sākuma ēdienkartes, ko var lejupielādēt ikviens. Internets vajadzīgs vienreiz.
 private_tmpl_help	Klientu ēdienkartes, kas aizslēgtas ar 12 ciparu kodu no jūsu Khaynjo kontakta.
-print_head_dots	Drukas galviņas platums (punkti)
-print_head_dots_help	Punkti pāri termogalviņas platumam — 384 vairumā 58 mm printeru, 576 vairumā 80 mm printeru, 832 dažos 104 mm printeros (skatiet rokasgrāmatu). Tikai ESC/POS. Platāks čeks tiek nogriezts galviņas malā un netiek pārlikts uz nākamo rindu. Tukšs: tiek nosūtīts, kā zīmēts.
+settings_sec_sms	Vietējais SMS
+sms_local_help	Tālrunī: atveriet SMS Gateway, atļaujiet jaunu lietotni, ierakstiet 6 ciparu kodu. Tas pats Wi-Fi. Bez tālruņa SMS paliek rindā, un kase strādā tālāk.
+sms_local_code_ph	6 ciparu atļaujas kods
+sms_local_pair	Savienot tālruni
+sms_local_forget	Aizmirst tālruni
+sms_local_unpaired	Tālrunis nav savienots — SMS paliek rindā
+sms_local_paired	Savienots: {url}
+sms_local_server_only	Savienojiet SMS tālruni veikala ierīcē
+sms_local_pairing	Meklē tālruni Wi-Fi tīklā...
+sms_local_paired_ok	Tālrunis savienots. Rindas SMS aizies.
+sms_local_forgotten	SMS tālrunis aizmirsts. Ziņas paliek rindā.
+sms_local_bad_code	Ierakstiet 6 ciparu kodu no SMS Gateway
+sms_local_busy	Tālrunis jau tiek meklēts
+sms_local_not_allowed	SMS savienojumu nedrīkst mainīt

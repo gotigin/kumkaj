@@ -935,3 +935,17 @@ bill_logo_solid	Okuqinile
 bill_logo_shaded	Okunesithunzi
 print_head_dots	Ububanzi bekhanda lokuphrinta (amachashazi)
 print_head_dots_help	Amachashazi phezu kwekhanda lokushisa — 384 kuma-phrinta amaningi e-58 mm, 576 kwamaningi e-80 mm, 832 kwamanye e-104 mm (bheka incwadi yawo). Ye-ESC/POS kuphela. Isilipi esibanzi kakhulu sinqunywa onqenqemeni lekhanda, asigoqwa emgqeni olandelayo. Akunalutho: sithunyelwa njengoba sidwetshiwe.
+settings_sec_sms	I-SMS yendawo
+sms_local_help	Efounini: vula i-SMS Gateway, vumela uhlelo olusha, bhala ikhodi yezinombolo ezi-6. I-Wi-Fi efanayo. Ngaphandle kwefoni i-SMS ihlala emugqeni, ikhawunta iqhubeka.
+sms_local_code_ph	Ikhodi yemvume yezinombolo ezi-6
+sms_local_pair	Xhumanisa ifoni
+sms_local_forget	Khohlwa ifoni
+sms_local_unpaired	Ayikho ifoni exhunyiwe — i-SMS isemugqeni
+sms_local_paired	Ixhunyiwe: {url}
+sms_local_server_only	Xhumanisa ifoni ye-SMS kudivayisi yesitolo
+sms_local_pairing	Kufunwa ifoni ku-Wi-Fi...
+sms_local_paired_ok	Ifoni ixhunyiwe. I-SMS esemugqeni izohamba.
+sms_local_forgotten	Ifoni ye-SMS ikhohliwe. Imilayezo ihlala emugqeni.
+sms_local_bad_code	Bhala ikhodi yezinombolo ezi-6 evela ku-SMS Gateway
+sms_local_busy	Ifoni isivele iyafunwa
+sms_local_not_allowed	Awuvunyelwe ukushintsha ukuxhuma kwe-SMS

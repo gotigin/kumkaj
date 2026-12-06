@@ -127,6 +127,8 @@ mod service;
 mod reorder;
 #[path = "store_ops.rs"]
 mod ops;
+#[path = "store_sms.rs"]
+mod sms;
 pub use reorder::{LowStock, DEFAULT_REORDER_AT};
 pub use service::ShiftClose;
 pub use ops::{
@@ -8435,6 +8437,8 @@ impl Store {
             .map_err(|e| e.to_string())?;
         if let Some(dir) = self.path.parent() {
             let _ = std::fs::remove_file(dir.join("cloud_auth.secret"));
+            // The SMS phone's token (never in SQLite backups).
+            let _ = std::fs::remove_file(dir.join(crate::sms_gateway::PAIR_FILE));
         }
         let _ = self.conn.execute(
             "DELETE FROM meta WHERE key IN (

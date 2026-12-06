@@ -262,6 +262,7 @@ impl App {
             phone::set_notify(|| {
                 makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal()
             });
+            sms_gateway::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             print_share::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             // A printer's paper is read on a worker (CUPS / the Windows print API).
             os_paper::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
@@ -301,7 +302,7 @@ impl App {
                 if st.device_role != DeviceRole::Client
                     && st.printer_draft.take_driver_answers(&os_paper::answers(), false) > 0
                 {
-                    let saved = match st.data_base.clone() {
+                    let saved = match st.printers_base() {
                         Some(base) => print_share::save_device_printers(&base, &st.printer_draft),
                         None => Err("Storage not ready".to_string()),
                     };
@@ -330,6 +331,7 @@ impl App {
             self.ui.redraw(cx);
         }
         if matches!(event, Event::Signal) {
+            self.take_sms_pair_result(cx);
             if let Some(result) = backup_once().lock().unwrap().take() {
                 match result {
                     Ok(path) => {

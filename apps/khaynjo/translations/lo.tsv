@@ -827,6 +827,8 @@ virtual_width_mm	ຄວາມກວ້າງ​ສະ​ເໝືອນ (mm)
 virtual_length_mm	ຄວາມຍາວ​ສະ​ເໝືອນ (mm)
 reported_width_mm	ຄວາມກວ້າງ​ທີ່​ລາຍງານ (mm)
 reported_length_mm	ຄວາມຍາວ​ທີ່​ລາຍງານ (mm)
+print_head_dots	ຄວາມກວ້າງ​ຫົວ​ພິມ (ຈຸດ)
+print_head_dots_help	ຈຸດ​ຕາມ​ຄວາມກວ້າງ​ຫົວ​ຄວາມຮ້ອນ — 384 ໃນ​ເຄື່ອງ​ພິມ 58 mm ສ່ວນຫຼາຍ, 576 ໃນ 80 mm ສ່ວນຫຼາຍ, 832 ໃນ​ບາງ 104 mm (ເບິ່ງ​ຄູ່ມື). ສຳລັບ ESC/POS ເທົ່ານັ້ນ. ໃບ​ບິນ​ທີ່​ກວ້າງ​ກວ່າ​ນີ້​ຖືກ​ຕັດ​ທີ່​ຂອບ​ຫົວ ບໍ່ໄດ້​ມ້ວນ​ໄປ​ແຖວ​ຕໍ່ໄປ. ວ່າງ: ສົ່ງ​ຕາມ​ທີ່​ແຕ້ມ.
 reported_paper	ທີ່​ລາຍງານ: {paper}
 virtual_paper	ສະ​ເໝືອນ: {paper}
 printer_paper_help	ທີ່​ລາຍງານ ແມ່ນ​ເຈ້ຍ​ທີ່​ໄດຣ​ເວີ​ຂອງ​ເຄື່ອງ​ພິມ​ນີ້​ຖືກ​ຕັ້ງ​ໄວ້ ແອັບ​ພຽງແຕ່​ອ່ານ​ມັນ​ເທົ່ານັ້ນ ແລະ “ບໍ່ມີ” ໝາຍຄວາມ​ວ່າ​ບໍ່​ມີ​ໄດຣ​ເວີ​ໃຫ້​ຖາມ. ສະ​ເໝືອນ ແມ່ນ​ເຈ້ຍ​ທີ່​ທ່ານ​ບອກວ່າ​ຢູ່ໃນ​ເຄື່ອງ​ພິມ​ແທ້ໆ ເປັນ mm ຄວາມຍາວ​ຫວ່າງເປົ່າ​ໝາຍເຖິງ​ມ້ວນ. ເຄື່ອງ​ພິມ​ພິມ​ລົງ​ເຈ້ຍ​ຂອງ​ມັນ​ເອງ ເຈ້ຍ​ສະ​ເໝືອນ​ບອກ​ແອັບ​ວ່າ​ສ່ວນ​ໃດ​ຂອງ​ມັນ​ເປັນ​ເຈ້ຍ​ແທ້ ສຳລັບ​ຕົວຢ່າງ ຄວາມຍາວ​ຂອງ​ໜ້າ ແລະ​ຕຳແໜ່ງ​ຂອງ​ໃບ​ບິນ. ຊອກຫາ​ເຄື່ອງ​ພິມ ຕື່ມ​ເຈ້ຍ​ສະ​ເໝືອນ​ທີ່​ຫວ່າງເປົ່າ ແລະ​ບໍ່ເຄີຍ​ປ່ຽນ​ອັນ​ທີ່​ທ່ານ​ຕັ້ງ​ໄວ້.
@@ -944,6 +946,26 @@ duress_on	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ເ�
 duress_off	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ປິດ​ຢູ່
 duress_saved	ບັນທຶກ​ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN
 duress_cleared	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ປິດ
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ຈຳນວນ
 void	ຍົກເລີກ
 write_off_ap	ຂຽນ​ອອກ AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ແມ່​ແບບ​ລາຍການ
 items_tmpl_help	ອາຫານ, ໝວດໝູ່ ແລະ ຮູບພາບ​ສຳ​ລັບ​ເມ​ນູ​ຂອງ​ທ່ານ. ການຕັ້ງ​ຄ່າ​ຮ້ານ ແລະ ພະນັກງານ​ຍັງ​ຄື​ເກົ່າ.
 public_tmpl_help	ເມ​ນູ​ເລີ່ມຕົ້ນ​ທີ່​ທຸກຄົນ​ດາວ​ໂຫຼດໄດ້. ຕ້ອງ​ໃຊ້​ອິນ​ເຕີ​ເນັດ​ເທື່ອ​ດຽວ.
 private_tmpl_help	ເມ​ນູ​ລູກ​ຄ້າ​ທີ່​ລັອກ​ດ້ວຍ​ລະຫັດ 12 ຕົວ​ເລກ​ຈາກ​ຜູ້ຕິດຕໍ່ Khaynjo ຂອງ​ທ່ານ.
-print_head_dots	ຄວາມກວ້າງ​ຫົວ​ພິມ (ຈຸດ)
-print_head_dots_help	ຈຸດ​ຕາມ​ຄວາມກວ້າງ​ຫົວ​ຄວາມຮ້ອນ — 384 ໃນ​ເຄື່ອງ​ພິມ 58 mm ສ່ວນຫຼາຍ, 576 ໃນ 80 mm ສ່ວນຫຼາຍ, 832 ໃນ​ບາງ 104 mm (ເບິ່ງ​ຄູ່ມື). ສຳລັບ ESC/POS ເທົ່ານັ້ນ. ໃບ​ບິນ​ທີ່​ກວ້າງ​ກວ່າ​ນີ້​ຖືກ​ຕັດ​ທີ່​ຂອບ​ຫົວ ບໍ່ໄດ້​ມ້ວນ​ໄປ​ແຖວ​ຕໍ່ໄປ. ວ່າງ: ສົ່ງ​ຕາມ​ທີ່​ແຕ້ມ.
+settings_sec_sms	SMS ໃນ​ຮ້ານ
+sms_local_help	ໃນ​ໂທລະສັບ: ເປີດ SMS Gateway, ອະນຸ​ຍາດ​ແອັບ​ໃໝ່, ພິມ​ລະຫັດ 6 ຕົວ. Wi-Fi ດຽວກັນ. ບໍ່ມີ​ໂທລະສັບ SMS ຄ້າງ​ແຖວ ແລະ​ເຄົາ​ເຕີ​ທຳ​ງານ​ຕໍ່.
+sms_local_code_ph	ລະຫັດ​ອະນຸຍາດ 6 ຕົວ
+sms_local_pair	ຈັບ​ຄູ່​ໂທລະສັບ
+sms_local_forget	ລືມ​ໂທລະສັບ
+sms_local_unpaired	ຍັງ​ບໍ່​ຈັບ​ຄູ່​ໂທລະສັບ — SMS ຄ້າງ​ແຖວ
+sms_local_paired	ຈັບ​ຄູ່​ແລ້ວ: {url}
+sms_local_server_only	ຈັບ​ຄູ່​ໂທລະສັບ SMS ບົນ​ອຸປະກອນ​ຮ້ານ
+sms_local_pairing	ກຳລັງ​ຫາ​ໂທລະສັບ​ໃນ Wi-Fi...
+sms_local_paired_ok	ຈັບ​ຄູ່​ໂທລະສັບ​ແລ້ວ. SMS ໃນ​ແຖວ​ຈະ​ສົ່ງ.
+sms_local_forgotten	ລືມ​ໂທລະສັບ SMS ແລ້ວ. ຂໍ້ຄວາມ​ຄ້າງ​ແຖວ.
+sms_local_bad_code	ພິມ​ລະຫັດ 6 ຕົວ​ຈາກ SMS Gateway
+sms_local_busy	ກຳລັງ​ຫາ​ໂທລະສັບ​ຢູ່ແລ້ວ
+sms_local_not_allowed	ບໍ່​ອະນຸຍາດ​ໃຫ້​ປ່ຽນ​ການ​ຈັບ​ຄູ່ SMS

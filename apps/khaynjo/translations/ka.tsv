@@ -827,6 +827,8 @@ virtual_width_mm	ვირტუალური სიგანე (mm)
 virtual_length_mm	ვირტუალური სიგრძე (mm)
 reported_width_mm	შეტყობინებული სიგანე (mm)
 reported_length_mm	შეტყობინებული სიგრძე (mm)
+print_head_dots	ბეჭდვის თავაკის სიგანე (წერტილები)
+print_head_dots_help	წერტილების რაოდენობა თერმული თავაკის სიგანეზე — 384 უმეტეს 58 მმ პრინტერზე, 576 უმეტეს 80 მმ-ზე, 832 ზოგ 104 მმ-ზე (იხილეთ ინსტრუქცია). მხოლოდ ESC/POS-ისთვის. უფრო განიერი ქვითარი თავაკის კიდეზე იჭრება და შემდეგ ხაზზე არ გადადის. ცარიელი: იგზავნება ისე, როგორც დახატულია.
 reported_paper	შეტყობინებული: {paper}
 virtual_paper	ვირტუალური: {paper}
 printer_paper_help	შეტყობინებული არის ქაღალდი, რომელზეც ამ პრინტერის დრაივერია დაყენებული; აპი მას მხოლოდ კითხულობს, ხოლო „არ არის“ ნიშნავს, რომ არ არსებობს დრაივერი, რომელსაც ჰკითხავდა. ვირტუალური არის ქაღალდი, რომელიც, თქვენი თქმით, ნამდვილად დევს პრინტერში, მმ-ში; ცარიელი სიგრძე რულონს ნიშნავს. პრინტერი თავის ქაღალდზე ბეჭდავს; ვირტუალური ქაღალდი აპს ეუბნება, მისი რა ნაწილია ნამდვილი ქაღალდი — გადახედვისთვის, გვერდის სიგრძისთვის და ჩეკის ადგილისთვის. „იპოვნეთ პრინტერები“ ავსებს ცარიელ ვირტუალურ ქაღალდს და არასოდეს ცვლის თქვენ მიერ დაყენებულს.
@@ -944,6 +946,26 @@ duress_on	გადაუდებელი განბლოკვა PIN ჩ�
 duress_off	გადაუდებელი განბლოკვა PIN გამორთულია
 duress_saved	გადაუდებელი განბლოკვა PIN შენახულია
 duress_cleared	გადაუდებელი განბლოკვა PIN გამორთულია
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI თანხა
 void	გაუქმება
 write_off_ap	ჩამოწერეთ AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ნივთების შაბლონები
 items_tmpl_help	კერძები, კატეგორიები და ფოტოები თქვენი მენიუსთვის. მაღაზიის პარამეტრები და პერსონალი უცვლელი რჩება.
 public_tmpl_help	საწყისი მენიუები, რომელთა ჩამოტვირთვაც ყველას შეუძლია. ინტერნეტი ერთხელ არის საჭირო.
 private_tmpl_help	კლიენტის მენიუები, დაცული თქვენი Khaynjo კონტაქტის 12-ნიშნა კოდით.
-print_head_dots	ბეჭდვის თავაკის სიგანე (წერტილები)
-print_head_dots_help	წერტილების რაოდენობა თერმული თავაკის სიგანეზე — 384 უმეტეს 58 მმ პრინტერზე, 576 უმეტეს 80 მმ-ზე, 832 ზოგ 104 მმ-ზე (იხილეთ ინსტრუქცია). მხოლოდ ESC/POS-ისთვის. უფრო განიერი ქვითარი თავაკის კიდეზე იჭრება და შემდეგ ხაზზე არ გადადის. ცარიელი: იგზავნება ისე, როგორც დახატულია.
+settings_sec_sms	ადგილობრივი SMS
+sms_local_help	ტელეფონზე: გახსენით SMS Gateway, დაუშვით ახალი აპი, ჩაწერეთ 6-ნიშნა კოდი. იგივე Wi-Fi. ტელეფონის გარეშე SMS რიგში რჩება და სალარო გრძელდება.
+sms_local_code_ph	6-ნიშნა დაშვების კოდი
+sms_local_pair	ტელეფონის დაკავშირება
+sms_local_forget	ტელეფონის დავიწყება
+sms_local_unpaired	ტელეფონი არ არის დაკავშირებული — SMS რიგშია
+sms_local_paired	დაკავშირებულია: {url}
+sms_local_server_only	დააკავშირეთ SMS ტელეფონი მაღაზიის მოწყობილობაზე
+sms_local_pairing	ტელეფონის ძებნა Wi-Fi-ზე...
+sms_local_paired_ok	ტელეფონი დაკავშირდა. რიგის SMS წავა.
+sms_local_forgotten	SMS ტელეფონი დავიწყებულია. შეტყობინებები რიგში რჩება.
+sms_local_bad_code	ჩაწერეთ SMS Gateway-ის 6-ნიშნა კოდი
+sms_local_busy	ტელეფონი უკვე იძებნება
+sms_local_not_allowed	SMS კავშირის შეცვლა არ შეიძლება

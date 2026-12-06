@@ -827,6 +827,8 @@ virtual_width_mm	Larghezza virtuale (mm)
 virtual_length_mm	Lunghezza virtuale (mm)
 reported_width_mm	Larghezza dichiarata (mm)
 reported_length_mm	Lunghezza dichiarata (mm)
+print_head_dots	Larghezza della testina di stampa (punti)
+print_head_dots_help	Punti sulla larghezza della testina termica: 384 sulla maggior parte delle stampanti da 58 mm, 576 su quelle da 80 mm, 832 su alcune da 104 mm (vedi il manuale). Solo per ESC/POS. Uno scontrino più largo viene tagliato al bordo della testina invece di andare a capo sulla riga successiva. Vuoto: inviato come disegnato.
 reported_paper	Dichiarata: {paper}
 virtual_paper	Virtuale: {paper}
 printer_paper_help	Dichiarata è la carta su cui è impostato il driver di questa stampante; l'app la legge soltanto, e N/D significa che non c'è un driver a cui chiedere. Virtuale è la carta che tu dici essere davvero nella stampante, in mm; una lunghezza vuota è un rotolo. La stampante stampa sulla propria carta; la carta virtuale dice all'app quanta di essa è carta reale, per l'anteprima, la lunghezza della pagina e la posizione dello scontrino. Trova stampanti compila una carta virtuale vuota e non cambia mai quella che hai impostato tu.
@@ -944,6 +946,26 @@ duress_on	PIN di emergenza attivo
 duress_off	PIN di emergenza disattivo
 duress_saved	PIN di emergenza salvato
 duress_cleared	PIN di emergenza disattivato
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Importo UPI
 void	Annulla
 write_off_ap	Storna AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Modelli di articoli
 items_tmpl_help	Piatti, categorie e foto per il tuo menu. Impostazioni del negozio e personale restano invariati.
 public_tmpl_help	Menu iniziali che chiunque può scaricare. Serve internet una volta.
 private_tmpl_help	Menu cliente protetti da un codice di 12 cifre del tuo contatto Khaynjo.
-print_head_dots	Larghezza della testina di stampa (punti)
-print_head_dots_help	Punti sulla larghezza della testina termica: 384 sulla maggior parte delle stampanti da 58 mm, 576 su quelle da 80 mm, 832 su alcune da 104 mm (vedi il manuale). Solo per ESC/POS. Uno scontrino più largo viene tagliato al bordo della testina invece di andare a capo sulla riga successiva. Vuoto: inviato come disegnato.
+settings_sec_sms	SMS del negozio
+sms_local_help	Sul telefono: apri SMS Gateway, consenti una nuova app e scrivi il codice di 6 cifre. La stessa Wi-Fi. Senza telefono l'SMS resta in coda e il banco continua.
+sms_local_code_ph	Codice di permesso di 6 cifre
+sms_local_pair	Associa il telefono
+sms_local_forget	Dimentica il telefono
+sms_local_unpaired	Nessun telefono associato — l'SMS resta in coda
+sms_local_paired	Associato: {url}
+sms_local_server_only	Associa il telefono SMS sul dispositivo del negozio
+sms_local_pairing	Cerco il telefono sul Wi-Fi...
+sms_local_paired_ok	Telefono associato. L'SMS in coda partirà.
+sms_local_forgotten	Telefono SMS dimenticato. I messaggi restano in coda.
+sms_local_bad_code	Scrivi il codice di 6 cifre di SMS Gateway
+sms_local_busy	Il telefono è già in ricerca
+sms_local_not_allowed	Non puoi cambiare l'associazione SMS

@@ -941,3 +941,17 @@ sel_copied	कॉपी होइ गा
 nav_loading	लोड होत अहै…
 print_head_dots	प्रिंट हेड की चौड़ाई (डॉट)
 print_head_dots_help	थर्मल हेड मा आड़े डॉट कै गिनती — जादातर 58 mm प्रिंटर मा 384, जादातर 80 mm मा 576, कुछ 104 mm मा 832 (ओकर मैनुअल देखौ)। खाली ESC/POS खातिर। एसे चौड़ी पर्ची हेड के किनारे पर काटि दीन जाथी, अगली लाइन मा लपेटी नाहीं जाथी। खाली: जइसन बनी तइसन भेजी जाथी।
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फोन पर: SMS Gateway खोलौ, नया ऐप के अनुमति दौ, 6 अंक के कोड इहाँ लिखौ। एके Wi-Fi। फोन ना जुड़ल रहे त SMS कतार में रही, काउंटर चलत रही।
+sms_local_code_ph	6 अंक के अनुमति कोड
+sms_local_pair	फोन जोड़ौ
+sms_local_forget	फोन भुलाइ जाव
+sms_local_unpaired	कउनो फोन ना जुड़ल — SMS कतार में रही
+sms_local_paired	जुड़ गवा: {url}
+sms_local_server_only	दुकान के डिवाइस पर SMS फोन जोड़ौ
+sms_local_pairing	Wi-Fi पर फोन खोजत बानी...
+sms_local_paired_ok	फोन जुड़ गवा। कतार के SMS जई।
+sms_local_forgotten	SMS फोन भुलाइ गवा। संदेश कतार में रही।
+sms_local_bad_code	SMS Gateway के 6 अंक के कोड लिखौ
+sms_local_busy	फोन पहिले से खोजत बानी
+sms_local_not_allowed	SMS जोड़ाई बदले के इजाजत नईखे

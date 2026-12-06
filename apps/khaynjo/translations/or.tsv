@@ -827,6 +827,8 @@ virtual_width_mm	ଭର୍ଚୁଆଲ୍ ପ୍ରସ୍ଥ (mm)
 virtual_length_mm	ଭର୍ଚୁଆଲ୍ ଲମ୍ବ (mm)
 reported_width_mm	ରିପୋର୍ଟ ହୋଇଥିବା ପ୍ରସ୍ଥ (mm)
 reported_length_mm	ରିପୋର୍ଟ ହୋଇଥିବା ଲମ୍ବ (mm)
+print_head_dots	ପ୍ରିଣ୍ଟ ହେଡର ପ୍ରସ୍ଥ (ଡଟ୍)
+print_head_dots_help	ଥର୍ମାଲ୍ ହେଡ୍‌ର ଆଡ଼କୁ ଡଟ୍ ସଂଖ୍ୟା — ଅଧିକାଂଶ 58 mm ପ୍ରିଣ୍ଟରରେ 384, ଅଧିକାଂଶ 80 mm ରେ 576, କିଛି 104 mm ରେ 832 (ମାନୁଆଲ୍ ଦେଖନ୍ତୁ)। କେବଳ ESC/POS ପାଇଁ। ଏହାଠାରୁ ଚଉଡା ରସିଦ ହେଡ୍‌ର ଧାରରେ କଟାଯାଏ, ପରବର୍ତ୍ତୀ ଧାଡ଼ିକୁ ଗୁଡ଼ାଯାଏ ନାହିଁ। ଖାଲି: ଅଙ୍କିତ ଭାବେ ପଠାଯାଏ।
 reported_paper	ରିପୋର୍ଟ ହୋଇଛି: {paper}
 virtual_paper	ଭର୍ଚୁଆଲ୍: {paper}
 printer_paper_help	ରିପୋର୍ଟ ହୋଇଥିବା ହେଉଛି ଏହି ପ୍ରିଣ୍ଟରର ଡ୍ରାଇଭର ଯେଉଁ କାଗଜରେ ସେଟ୍ ହୋଇଛି; ଆପ୍ ତାହାକୁ କେବଳ ପଢ଼େ, ଏବଂ “ନାହିଁ” ଅର୍ଥ ପଚାରିବାକୁ କୌଣସି ଡ୍ରାଇଭର ନାହିଁ। ଭର୍ଚୁଆଲ୍ ହେଉଛି ପ୍ରିଣ୍ଟରରେ ପ୍ରକୃତରେ ଅଛି ବୋଲି ଆପଣ କହୁଥିବା କାଗଜ, mm ରେ; ଖାଲି ଲମ୍ବ ଅର୍ଥ ରୋଲ। ପ୍ରିଣ୍ଟର ନିଜ କାଗଜ ଉପରେ ଛାପେ; ଭର୍ଚୁଆଲ୍ କାଗଜ ଆପ୍ କୁ କହେ ତା ମଧ୍ୟରୁ କେତେ ପ୍ରକୃତ କାଗଜ, ପୂର୍ବାବଲୋକନ, ପୃଷ୍ଠାର ଲମ୍ବ ଏବଂ ସ୍ଲିପ୍ ର ସ୍ଥାନ ପାଇଁ। ପ୍ରିଣ୍ଟର ଖୋଜନ୍ତୁ ଖାଲି ଭର୍ଚୁଆଲ୍ କାଗଜକୁ ଭରେ ଏବଂ ଆପଣ ସ୍ଥିର କରିଥିବା କାଗଜକୁ କେବେ ବଦଳାଏ ନାହିଁ।
@@ -944,6 +946,26 @@ duress_on	ଜରୁରୀ ଅନଲକ୍ PIN ଚାଲୁ ଅଛି
 duress_off	ଜରୁରୀ ଅନଲକ୍ PIN ବନ୍ଦ ଅଛି
 duress_saved	ଜରୁରୀ ଅନଲକ୍ PIN ସେଭ୍ ହେଲା
 duress_cleared	ଜରୁରୀ ଅନଲକ୍ PIN ବନ୍ଦ କରାଗଲା
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ରାଶି
 void	ବାତିଲ
 write_off_ap	AP ଛାଡ଼ କରନ୍ତୁ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ଆଇଟମ୍ ଟେମ୍ପଲେଟ୍
 items_tmpl_help	ଆପଣଙ୍କ ମେନୁ ପାଇଁ ବ୍ୟଞ୍ଜନ, ବର୍ଗ ଓ ଫଟୋ। ଦୋକାନ ସେଟିଂସ୍ ଓ କର୍ମଚାରୀ ଯେମିତି ଅଛନ୍ତି ସେମିତି ରହନ୍ତି।
 public_tmpl_help	ଯେକେହି ଡାଉନଲୋଡ୍ କରିପାରୁଥିବା ଆରମ୍ଭ ମେନୁ। ଥରେ ଇଣ୍ଟରନେଟ୍ ଦରକାର।
 private_tmpl_help	ଆପଣଙ୍କ Khaynjo ଯୋଗାଯୋଗଙ୍କଠାରୁ ମିଳିଥିବା 12-ଅଙ୍କ କୋଡ୍ ଦ୍ୱାରା ସୁରକ୍ଷିତ ଗ୍ରାହକ ମେନୁ।
-print_head_dots	ପ୍ରିଣ୍ଟ ହେଡର ପ୍ରସ୍ଥ (ଡଟ୍)
-print_head_dots_help	ଥର୍ମାଲ୍ ହେଡ୍‌ର ଆଡ଼କୁ ଡଟ୍ ସଂଖ୍ୟା — ଅଧିକାଂଶ 58 mm ପ୍ରିଣ୍ଟରରେ 384, ଅଧିକାଂଶ 80 mm ରେ 576, କିଛି 104 mm ରେ 832 (ମାନୁଆଲ୍ ଦେଖନ୍ତୁ)। କେବଳ ESC/POS ପାଇଁ। ଏହାଠାରୁ ଚଉଡା ରସିଦ ହେଡ୍‌ର ଧାରରେ କଟାଯାଏ, ପରବର୍ତ୍ତୀ ଧାଡ଼ିକୁ ଗୁଡ଼ାଯାଏ ନାହିଁ। ଖାଲି: ଅଙ୍କିତ ଭାବେ ପଠାଯାଏ।
+settings_sec_sms	ସ୍ଥାନୀୟ SMS
+sms_local_help	ଫୋନରେ: SMS Gateway ଖୋଲନ୍ତୁ, ନୂଆ ଆପକୁ ଅନୁମତି ଦିଅନ୍ତୁ, 6 ଅଙ୍କର କୋଡ ଲେଖନ୍ତୁ। ସେହି Wi-Fi। ଫୋନ ଯୋଡ଼ା ନଥିଲେ SMS ଧାଡ଼ିରେ ରହେ, କାଉଣ୍ଟର ଚାଲେ।
+sms_local_code_ph	6 ଅଙ୍କର ଅନୁମତି କୋଡ
+sms_local_pair	ଫୋନ ଯୋଡ଼ନ୍ତୁ
+sms_local_forget	ଫୋନ ଭୁଲନ୍ତୁ
+sms_local_unpaired	କୌଣସି ଫୋନ ଯୋଡ଼ା ନାହିଁ — SMS ଧାଡ଼ିରେ
+sms_local_paired	ଯୋଡ଼ାଗଲା: {url}
+sms_local_server_only	ଦୋକାନ ଡିଭାଇସରେ SMS ଫୋନ ଯୋଡ଼ନ୍ତୁ
+sms_local_pairing	Wi-Fiରେ ଫୋନ ଖୋଜାଯାଉଛି...
+sms_local_paired_ok	ଫୋନ ଯୋଡ଼ାଗଲା। ଧାଡ଼ିର SMS ଯିବ।
+sms_local_forgotten	SMS ଫୋନ ଭୁଲାଗଲା। ସନ୍ଦେଶ ଧାଡ଼ିରେ ରହିବ।
+sms_local_bad_code	SMS Gatewayର 6 ଅଙ୍କର କୋଡ ଲେଖନ୍ତୁ
+sms_local_busy	ଫୋନ ପୂର୍ବରୁ ଖୋଜାଯାଉଛି
+sms_local_not_allowed	SMS ଯୋଡ଼ି ବଦଳାଇବାକୁ ଅନୁମତି ନାହିଁ

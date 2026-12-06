@@ -923,3 +923,17 @@ bill_logo_solid	Padat
 bill_logo_shaded	Berbayang
 print_head_dots	Lebar kepala cetak (titik)
 print_head_dots_help	Titik di sepanjang lebar kepala termal — 384 pada kebanyakan printer 58 mm, 576 pada kebanyakan printer 80 mm, 832 pada beberapa printer 104 mm (lihat manualnya). Hanya untuk ESC/POS. Struk yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris berikutnya. Kosong: dikirim apa adanya.
+settings_sec_sms	SMS lokal
+sms_local_help	Di ponsel: buka SMS Gateway, izinkan aplikasi baru, ketik kode 6 digit. Wi-Fi yang sama. Tanpa ponsel, SMS tetap antre dan meja kasir jalan terus.
+sms_local_code_ph	Kode izin 6 digit
+sms_local_pair	Pasangkan ponsel
+sms_local_forget	Lupakan ponsel
+sms_local_unpaired	Belum ada ponsel terpasang — SMS tetap antre
+sms_local_paired	Terpasang: {url}
+sms_local_server_only	Pasangkan ponsel SMS di perangkat toko
+sms_local_pairing	Mencari ponsel di Wi-Fi...
+sms_local_paired_ok	Ponsel terpasang. SMS dalam antrean akan terkirim.
+sms_local_forgotten	Ponsel SMS dilupakan. Pesan tetap antre.
+sms_local_bad_code	Ketik kode 6 digit dari SMS Gateway
+sms_local_busy	Ponsel sudah sedang dicari
+sms_local_not_allowed	Tidak boleh mengubah pemasangan SMS

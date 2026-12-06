@@ -827,6 +827,8 @@ virtual_width_mm	Virtual en (mm)
 virtual_length_mm	Virtual uzunluq (mm)
 reported_width_mm	Bildirilən en (mm)
 reported_length_mm	Bildirilən uzunluq (mm)
+print_head_dots	Çap başlığının eni (nöqtə)
+print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.
 reported_paper	Bildirilən: {paper}
 virtual_paper	Virtual kağız: {paper}
 printer_paper_help	Bildirilən bu printerin sürücüsünün qurulduğu kağızdır; tətbiq onu yalnız oxuyur, «Yoxdur» isə soruşulacaq sürücünün olmadığını bildirir. Virtual printerdə həqiqətən olduğunu dediyiniz kağızdır, mm ilə; boş uzunluq rulon deməkdir. Printer öz kağızına çap edir; virtual kağız tətbiqə onun nə qədərinin həqiqi kağız olduğunu bildirir: önizləmə, səhifə uzunluğu və çekin yeri üçün. Printerləri tap boş virtual kağızı doldurur və sizin təyin etdiyinizi heç vaxt dəyişmir.
@@ -944,6 +946,26 @@ duress_on	Fövqəladə kilid PIN-i açıqdır
 duress_off	Fövqəladə kilid PIN-i bağlıdır
 duress_saved	Fövqəladə kilid PIN-i saxlandı
 duress_cleared	Fövqəladə kilid PIN-i söndürüldü
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI məbləği
 void	Etibarsız et
 write_off_ap	AP-ni hesabdan sil
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Məhsul şablonları
 items_tmpl_help	Menyunuz üçün yeməklər, kateqoriyalar və şəkillər. Mağaza ayarları və işçilər olduğu kimi qalır.
 public_tmpl_help	Hər kəsin endirə biləcəyi başlanğıc menyular. Bir dəfə internet lazımdır.
 private_tmpl_help	Khaynjo əlaqənizdən gələn 12 rəqəmli kodla qorunan müştəri menyuları.
-print_head_dots	Çap başlığının eni (nöqtə)
-print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.
+settings_sec_sms	Yerli SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni tətbiqə icazə verin, 6 rəqəmli kodu bura yazın. Eyni Wi-Fi. Telefon qoşulmayıbsa SMS növbədə qalır, kassa işləyir.
+sms_local_code_ph	6 rəqəmli icazə kodu
+sms_local_pair	Telefonu qoş
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Telefon qoşulmayıb — SMS növbədə qalır
+sms_local_paired	Qoşulub: {url}
+sms_local_server_only	SMS telefonunu mağaza cihazında qoşun
+sms_local_pairing	Telefon Wi-Fi-də axtarılır...
+sms_local_paired_ok	Telefon qoşuldu. Növbədəki SMS gedəcək.
+sms_local_forgotten	SMS telefonu unuduldu. Mesajlar növbədə qalır.
+sms_local_bad_code	SMS Gateway-dən 6 rəqəmli kodu yazın
+sms_local_busy	Telefon artıq axtarılır
+sms_local_not_allowed	SMS qoşulmasını dəyişmək olmaz

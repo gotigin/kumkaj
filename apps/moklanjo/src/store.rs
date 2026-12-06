@@ -140,6 +140,8 @@ mod store_local_extras;
 mod store_adjustment_notes;
 #[path = "store_booking_drafts.rs"]
 mod store_booking_drafts;
+#[path = "store_sms.rs"]
+mod sms;
 #[path = "store_service.rs"]
 mod service;
 
@@ -8106,6 +8108,8 @@ impl Store {
             .map_err(|e| e.to_string())?;
         if let Some(dir) = self.path.parent() {
             let _ = std::fs::remove_file(dir.join("cloud_auth.secret"));
+            // The SMS phone's token (never in SQLite backups).
+            let _ = std::fs::remove_file(dir.join(crate::sms_gateway::PAIR_FILE));
         }
         let _ = self.conn.execute(
             "DELETE FROM meta WHERE key IN (

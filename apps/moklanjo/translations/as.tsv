@@ -941,3 +941,17 @@ sel_copied	কপি কৰা হ'ল
 nav_loading	ল'ড হৈ আছে…
 print_head_dots	প্ৰিণ্ট হেডৰ প্ৰস্থ (ডট)
 print_head_dots_help	তাপীয় হেডৰ আড়াআড়ি ডটৰ সংখ্যা — বেছিভাগ 58 mm প্ৰিণ্টাৰত 384, বেছিভাগ 80 mm ত 576, কিছু 104 mm ত 832 (ইয়াৰ মেনুৱেল চাওক)। কেৱল ESC/POS ৰ বাবে। ইয়াতকৈ বহল ৰচিদ হেডৰ কিনাৰাত কাটি দিয়া হয়, পিছৰ শাৰীলৈ মেৰিয়াই দিয়া নহয়। খালী: অঁকাৰ দৰেই পঠোৱা হয়।
+settings_sec_sms	স্থানীয় SMS
+sms_local_help	ফোনত: SMS Gateway খুলক, নতুন এপক অনুমতি দিয়ক, ৬টা সংখ্যাৰ ক'ড ইয়াত দিয়ক। একে Wi-Fi। ফোন নুমিলিলে SMS শাৰীত থাকে, কাউণ্টাৰ চলি থাকে।
+sms_local_code_ph	৬টা সংখ্যাৰ অনুমতি ক'ড
+sms_local_pair	ফোন যোৰা লাগাওক
+sms_local_forget	ফোন পাহৰক
+sms_local_unpaired	কোনো ফোন যোৰা হোৱা নাই — SMS শাৰীত থাকে
+sms_local_paired	যোৰা হ'ল: {url}
+sms_local_server_only	দোকানৰ ডিভাইচত SMS ফোন যোৰা লাগাওক
+sms_local_pairing	Wi-Fiত ফোন বিচাৰি আছে...
+sms_local_paired_ok	ফোন যোৰা হ'ল। শাৰীৰ SMS যাব।
+sms_local_forgotten	SMS ফোন পাহৰিলে। বাৰ্তা শাৰীত থাকিব।
+sms_local_bad_code	SMS Gatewayৰ ৬টা সংখ্যাৰ ক'ড দিয়ক
+sms_local_busy	ফোন ইতিমধ্যে বিচাৰি আছে
+sms_local_not_allowed	SMS যোৰা সলনি কৰিব নোৱাৰি

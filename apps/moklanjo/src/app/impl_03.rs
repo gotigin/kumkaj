@@ -817,7 +817,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
         let filled = st.printer_draft.take_driver_answers(&os_paper::answers(), true);
         ask_drivers(&st.printer_draft.printers);
         if added > 0 || filled > 0 {
-            let base = st.data_base.clone().ok_or("No store path to save printers")?;
+            let base = st.printers_base().ok_or("No store path to save printers")?;
             print_share::save_device_printers(&base, &st.printer_draft)?;
         }
         Ok(added)
@@ -924,7 +924,7 @@ fn fit_inside_system_bars(&mut self, cx: &mut Cx) {
             if !list.iter().any(|id| id == &pid) {
                 list.push(pid);
             }
-            match st.data_base.clone() {
+            match st.printers_base() {
                 Some(base) => print_share::save_device_printers(&base, &st.printer_draft)
                     .map(|()| st.t("printers_saved")),
                 None => Err("No store path to save printers".into()),

@@ -935,3 +935,17 @@ bill_logo_solid	ഉറച്ചത്
 bill_logo_shaded	നിഴലുള്ളത്
 print_head_dots	പ്രിന്റ് ഹെഡിന്റെ വീതി (ഡോട്ട്)
 print_head_dots_help	തെർമൽ ഹെഡിന് കുറുകെയുള്ള ഡോട്ടുകൾ — മിക്ക 58 mm പ്രിന്ററുകളിലും 384, മിക്ക 80 mm ലും 576, ചില 104 mm ലും 832 (മാനുവൽ കാണുക). ESC/POS-ന് മാത്രം. ഇതിലും വീതിയുള്ള രസീത് ഹെഡിന്റെ അരികിൽ മുറിക്കപ്പെടും, അടുത്ത വരിയിലേക്ക് മടങ്ങില്ല. ശൂന്യം: വരച്ചതുപോലെ അയയ്ക്കും.
+settings_sec_sms	പ്രാദേശിക SMS
+sms_local_help	ഫോണിൽ: SMS Gateway തുറക്കുക, പുതിയ ആപ്പിന് അനുവാദം നൽകുക, 6 അക്ക കോഡ് എഴുതുക. അതേ Wi-Fi. ഫോൺ ജോടിയാക്കിയിട്ടില്ലെങ്കിൽ SMS വരിയിൽ നിൽക്കും, കൗണ്ടർ തുടരും.
+sms_local_code_ph	6 അക്ക അനുവാദ കോഡ്
+sms_local_pair	ഫോൺ ജോടിയാക്കുക
+sms_local_forget	ഫോൺ മറക്കുക
+sms_local_unpaired	ഫോൺ ജോടിയാക്കിയിട്ടില്ല — SMS വരിയിൽ
+sms_local_paired	ജോടിയായി: {url}
+sms_local_server_only	കടയുടെ ഉപകരണത്തിൽ SMS ഫോൺ ജോടിയാക്കുക
+sms_local_pairing	Wi-Fi-യിൽ ഫോൺ തിരയുന്നു...
+sms_local_paired_ok	ഫോൺ ജോടിയായി. വരിയിലെ SMS പോകും.
+sms_local_forgotten	SMS ഫോൺ മറന്നു. സന്ദേശങ്ങൾ വരിയിൽ നിൽക്കും.
+sms_local_bad_code	SMS Gateway-യിലെ 6 അക്ക കോഡ് എഴുതുക
+sms_local_busy	ഫോൺ നേരത്തേ തിരയുന്നു
+sms_local_not_allowed	SMS ജോടി മാറ്റാൻ അനുവാദമില്ല

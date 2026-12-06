@@ -923,3 +923,17 @@ bill_logo_solid	ٹھوس
 bill_logo_shaded	سایہ دار
 print_head_dots	پرنٹ ہیڈ کی چوڑائی (ڈاٹ)
 print_head_dots_help	تھرمل ہیڈ کے آر پار ڈاٹس کی تعداد — زیادہ تر 58 mm پرنٹرز میں 384، زیادہ تر 80 mm میں 576، کچھ 104 mm میں 832 (اس کا مینول دیکھیں)۔ صرف ESC/POS کے لیے۔ اس سے چوڑی پرچی ہیڈ کے کنارے پر کٹ جاتی ہے، اگلی لائن میں نہیں لپیٹی جاتی۔ خالی: جیسی بنی ویسی بھیجی جاتی ہے۔
+settings_sec_sms	مقامی SMS
+sms_local_help	فون پر: SMS Gateway کھولیں، نئی ایپ کو اجازت دیں، 6 ہندسوں کا کوڈ لکھیں۔ وہی Wi-Fi۔ فون جڑا نہ ہو تو SMS قطار میں رہتا ہے اور کاؤنٹر چلتا رہتا ہے۔
+sms_local_code_ph	6 ہندسوں کا اجازت کوڈ
+sms_local_pair	فون جوڑیں
+sms_local_forget	فون بھول جائیں
+sms_local_unpaired	کوئی فون نہیں جڑا — SMS قطار میں ہے
+sms_local_paired	جڑ گیا: {url}
+sms_local_server_only	دکان کے آلے پر SMS فون جوڑیں
+sms_local_pairing	Wi-Fi پر فون ڈھونڈا جا رہا ہے...
+sms_local_paired_ok	فون جڑ گیا۔ قطار کا SMS جائے گا۔
+sms_local_forgotten	SMS فون بھلا دیا گیا۔ پیغام قطار میں رہیں گے۔
+sms_local_bad_code	SMS Gateway کا 6 ہندسوں کا کوڈ لکھیں
+sms_local_busy	فون پہلے سے ڈھونڈا جا رہا ہے
+sms_local_not_allowed	SMS جوڑی بدلنے کی اجازت نہیں

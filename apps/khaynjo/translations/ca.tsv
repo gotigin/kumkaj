@@ -827,6 +827,8 @@ virtual_width_mm	Amplada virtual (mm)
 virtual_length_mm	Llargada virtual (mm)
 reported_width_mm	Amplada informada (mm)
 reported_length_mm	Llargada informada (mm)
+print_head_dots	Amplada del capçal d'impressió (punts)
+print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.
 reported_paper	Informat: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Informat és el paper al qual està ajustat el controlador d'aquesta impressora; l'app només el llegeix, i N/D vol dir que no hi ha cap controlador a qui preguntar. Virtual és el paper que tu dius que hi ha realment a la impressora, en mm; una llargada en blanc és un rotlle. La impressora imprimeix en el seu propi paper; el paper virtual diu a l'app quina part és paper real, per a la previsualització, la llargada de la pàgina i el lloc del tiquet. Troba impressores omple un paper virtual en blanc i no canvia mai el que has definit.
@@ -944,6 +946,26 @@ duress_on	El PIN de desbloqueig d'emergència està activat
 duress_off	El PIN de desbloqueig d'emergència està desactivat
 duress_saved	PIN de desbloqueig d'emergència desat
 duress_cleared	PIN de desbloqueig d'emergència desactivat
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Import UPI
 void	Anul·la
 write_off_ap	Dona de baixa l'AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Plantilles d'articles
 items_tmpl_help	Plats, categories i fotos per al teu menú. La configuració de la botiga i el personal es mantenen igual.
 public_tmpl_help	Menús inicials que tothom pot baixar. Cal internet una vegada.
 private_tmpl_help	Menús de client protegits amb un codi de 12 dígits del teu contacte de Khaynjo.
-print_head_dots	Amplada del capçal d'impressió (punts)
-print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.
+settings_sec_sms	SMS local
+sms_local_help	Al telèfon: obriu SMS Gateway, permeteu una app nova i escriviu el codi de 6 xifres. El mateix Wi-Fi. Sense telèfon, l'SMS queda a la cua i el taulell segueix.
+sms_local_code_ph	Codi de permís de 6 xifres
+sms_local_pair	Emparella el telèfon
+sms_local_forget	Oblida el telèfon
+sms_local_unpaired	Cap telèfon emparellat — l'SMS queda a la cua
+sms_local_paired	Emparellat: {url}
+sms_local_server_only	Emparelleu el telèfon SMS al dispositiu de la botiga
+sms_local_pairing	Cercant el telèfon a la Wi-Fi...
+sms_local_paired_ok	Telèfon emparellat. L'SMS en cua s'enviarà.
+sms_local_forgotten	Telèfon SMS oblidat. Els missatges queden a la cua.
+sms_local_bad_code	Escriviu el codi de 6 xifres de SMS Gateway
+sms_local_busy	Ja s'està cercant el telèfon
+sms_local_not_allowed	No podeu canviar l'emparellament SMS

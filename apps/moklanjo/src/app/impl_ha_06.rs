@@ -506,7 +506,7 @@ impl App {
                         let mut st = app_state().lock().unwrap();
                         let key = parse_courier_route_key(&st.printer_route_key);
                         st.printer_draft.set_route_format(key, format_id);
-                        if let Some(base) = st.data_base.clone() {
+                        if let Some(base) = st.printers_base() {
                             print_share::save_device_printers(&base, &st.printer_draft)?;
                         }
                         Ok(())
@@ -530,7 +530,7 @@ impl App {
                     let label = st.t("printer_format_custom_label");
                     let id = st.printer_draft.add_format_from(&from, &label);
                     st.printer_draft.set_route_format(key, &id);
-                    if let Some(base) = st.data_base.clone() {
+                    if let Some(base) = st.printers_base() {
                         print_share::save_device_printers(&base, &st.printer_draft)?;
                     }
                     Ok(st.t("printer_format_custom_added"))
@@ -562,7 +562,7 @@ impl App {
                 let result = {
                     let mut st = app_state().lock().unwrap();
                     st.printer_draft.add_printer(&label, &target);
-                    match st.data_base.as_ref() {
+                    match st.printers_base().as_deref() {
                         Some(base) => print_share::save_device_printers(base, &st.printer_draft)
                             .map(|()| st.t("printers_saved")),
                         None => Err("No store path to save printers".into()),
@@ -590,7 +590,7 @@ impl App {
                     if let Some(id) = id {
                         st.printer_draft.remove_printer(&id);
                     }
-                    match st.data_base.as_ref() {
+                    match st.printers_base().as_deref() {
                         Some(base) => print_share::save_device_printers(base, &st.printer_draft)
                             .map(|()| st.t("printers_saved")),
                         None => Err("No store path to save printers".into()),
@@ -652,7 +652,7 @@ impl App {
                     } else if down && route.len() >= 2 {
                         route.swap(0, 1);
                     }
-                    if let Some(base) = st.data_base.clone() {
+                    if let Some(base) = st.printers_base() {
                         print_share::save_device_printers(&base, &st.printer_draft)?;
                     }
                     Ok(())
@@ -827,7 +827,7 @@ impl App {
                         if st.device_role != DeviceRole::Client
                             && st.printer_draft.set_printer_paper_mm(&id, w, l) =>
                     {
-                        match st.data_base.clone() {
+                        match st.printers_base() {
                             Some(base) => print_share::save_device_printers(&base, &st.printer_draft)
                                 .map(|()| true),
                             None => Err("Storage not ready".to_string()),
@@ -871,7 +871,7 @@ impl App {
                             if st.device_role != DeviceRole::Client
                                 && st.printer_draft.set_printer_head_dots(&id, dots) =>
                         {
-                            match st.data_base.clone() {
+                            match st.printers_base() {
                                 Some(base) => print_share::save_device_printers(&base, &st.printer_draft)
                                     .map(|()| true),
                                 None => Err("Storage not ready".to_string()),
@@ -904,7 +904,7 @@ impl App {
                 let result = {
                     let st = app_state().lock().unwrap();
                     let printers = st.printer_draft.clone();
-                    match st.data_base.as_ref() {
+                    match st.printers_base().as_deref() {
                         Some(base) => print_share::save_device_printers(base, &printers)
                             .map(|()| st.t("printers_saved")),
                         None => Err("Storage not ready".to_string()),
@@ -1265,8 +1265,12 @@ impl App {
         }
         if self.ui.button(cx, ids!(wipe_data_btn)).clicked(actions) {
             match self.apply_owner_local_wipe(cx) {
-                Ok(msg) => self.set_status(cx, msg),
-                Err(e) => self.set_status(cx, e),
+                Ok(msg) => {
+                    // A refusal shown a moment ago (wrong / missing PIN) is answered.
+                    self.clear_snack(cx);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.show_refusal(cx, e),
             }
         }
     }
@@ -1298,7 +1302,7 @@ impl App {
         if !route.iter().any(|id| id == &pid) {
             route.push(pid);
         }
-        if let Some(base) = st.data_base.clone() {
+        if let Some(base) = st.printers_base() {
             print_share::save_device_printers(&base, &st.printer_draft)?;
         }
         Ok(st.t("printers_saved"))

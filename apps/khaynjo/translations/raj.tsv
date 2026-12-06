@@ -827,6 +827,8 @@ virtual_width_mm	वर्चुअल चौड़ाई (mm)
 virtual_length_mm	वर्चुअल लंबाई (mm)
 reported_width_mm	बतायोड़ी चौड़ाई (mm)
 reported_length_mm	बतायोड़ी लंबाई (mm)
+print_head_dots	प्रिंट हेड री चौड़ाई (डॉट)
+print_head_dots_help	थर्मल हेड में आड़ा डॉट री गिणती — घणकरा 58 mm प्रिंटरां में 384, घणकरा 80 mm में 576, कीं 104 mm में 832 (उणरो मैनुअल देखो)। फगत ESC/POS खातर। इणसूं चौड़ी पर्ची हेड रै किनारै माथै काट दी जावै, अगली लैण में लपेटी नीं जावै। खाली: जियां बणी उयां भेजी जावै।
 reported_paper	बतायोड़ो: {paper}
 virtual_paper	वर्चुअल: {paper}
 printer_paper_help	बतायोड़ो बो कागद है जिण माथै इण प्रिंटर रो ड्राइवर सेट है; ऐप उणनै फगत पढ़ै, अर N/A रो मतलब है कै पूछण सारू कोई ड्राइवर कोनी। वर्चुअल बो कागद है जिको थे कैवो कै साचाणी प्रिंटर में है, mm में; खाली लंबाई रो मतलब रोल। प्रिंटर आपरै कागद माथै छापै; वर्चुअल कागद ऐप नै बतावै कै उण में सूं कितरो असली कागद है, पूर्वावलोकन, पानै री लंबाई अर पर्ची री जगां सारू। प्रिंटर ढूंढो खाली वर्चुअल कागद भरै अर थांरो तय करियोड़ो कदैई कोनी बदळै।
@@ -944,6 +946,26 @@ duress_on	आपातकालीन अनलॉक PIN चालू है
 duress_off	आपातकालीन अनलॉक PIN बंद है
 duress_saved	आपातकालीन अनलॉक PIN बचायो गयो
 duress_cleared	आपातकालीन अनलॉक PIN बंद कर दियो गयो
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI रकम
 void	रद्द करो
 write_off_ap	एपी नै बंद कर दो
@@ -1464,5 +1486,17 @@ items_tmpl_heading	आइटम टेम्पलेट
 items_tmpl_help	थांरै मेनू सारू पकवान, श्रेणियां अर फोटो। दुकान री सेटिंग अर स्टाफ जियां है बियां ई रैवै।
 public_tmpl_help	सरुआती मेनू जिका कोई भी डाउनलोड कर सकै। एक बार इंटरनेट चाईजै।
 private_tmpl_help	थांरै Khaynjo संपर्क सूं मिल्योड़ै 12 अंकां रै कोड सूं सुरक्षित ग्राहक मेनू।
-print_head_dots	प्रिंट हेड री चौड़ाई (डॉट)
-print_head_dots_help	थर्मल हेड में आड़ा डॉट री गिणती — घणकरा 58 mm प्रिंटरां में 384, घणकरा 80 mm में 576, कीं 104 mm में 832 (उणरो मैनुअल देखो)। फगत ESC/POS खातर। इणसूं चौड़ी पर्ची हेड रै किनारै माथै काट दी जावै, अगली लैण में लपेटी नीं जावै। खाली: जियां बणी उयां भेजी जावै।
+settings_sec_sms	थानीक SMS
+sms_local_help	फोन माथै: SMS Gateway खोलो, नुवीं ऐप नै अनुमति दो, 6 आंकड़ा रो कोड अठै लिखो। ईज Wi-Fi। फोन नीं जुड़्यो होवै तो SMS कतार में रहै, काउंटर चालै रहै।
+sms_local_code_ph	6 आंकड़ा रो अनुमति कोड
+sms_local_pair	फोन जोड़ो
+sms_local_forget	फोन भूलो
+sms_local_unpaired	कोई फोन नीं जुड़्यो — SMS कतार में है
+sms_local_paired	जुड़ गयो: {url}
+sms_local_server_only	दुकान रै डिवाइस माथै SMS फोन जोड़ो
+sms_local_pairing	Wi-Fi माथै फोन खोज्यो जा रियो है...
+sms_local_paired_ok	फोन जुड़ गयो। कतार रो SMS जावैगो।
+sms_local_forgotten	SMS फोन भूल गयो। संदेश कतार में रहैगा।
+sms_local_bad_code	SMS Gateway रो 6 आंकड़ा रो कोड लिखो
+sms_local_busy	फोन पैलां सूं खोज्यो जा रियो है
+sms_local_not_allowed	SMS जोड़ाई बदलण री अनुमति कोनी

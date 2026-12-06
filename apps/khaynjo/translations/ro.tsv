@@ -827,6 +827,8 @@ virtual_width_mm	Lățime virtuală (mm)
 virtual_length_mm	Lungime virtuală (mm)
 reported_width_mm	Lățime raportată (mm)
 reported_length_mm	Lungime raportată (mm)
+print_head_dots	Lățimea capului de imprimare (puncte)
+print_head_dots_help	Puncte pe lățimea capului termic — 384 la majoritatea imprimantelor de 58 mm, 576 la majoritatea celor de 80 mm, 832 la unele de 104 mm (vezi manualul). Doar pentru ESC/POS. O bonă mai lată este tăiată la marginea capului în loc să treacă pe rândul următor. Gol: se trimite așa cum a fost desenată.
 reported_paper	Raportat: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Raportat este hârtia pe care este setat driverul acestei imprimante; aplicația doar o citește, iar N/A înseamnă că nu există un driver care să fie întrebat. Virtual este hârtia despre care spuneți că se află cu adevărat în imprimantă, în mm; o lungime goală înseamnă rolă. Imprimanta tipărește pe propria hârtie; hârtia virtuală îi spune aplicației cât din ea este hârtie reală, pentru previzualizare, lungimea paginii și locul bonului. Găsește imprimante completează o hârtie virtuală goală și nu schimbă niciodată una setată de dvs.
@@ -944,6 +946,26 @@ duress_on	PIN-ul de deblocare de urgență e pornit
 duress_off	PIN-ul de deblocare de urgență e oprit
 duress_saved	PIN de deblocare de urgență salvat
 duress_cleared	PIN de deblocare de urgență oprit
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Sumă UPI
 void	Anulează
 write_off_ap	Trece AP la pierdere
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Șabloane de articole
 items_tmpl_help	Preparate, categorii și fotografii pentru meniul tău. Setările magazinului și personalul rămân la fel.
 public_tmpl_help	Meniuri de început pe care le poate descărca oricine. Necesită internet o dată.
 private_tmpl_help	Meniuri de client protejate cu un cod de 12 cifre de la contactul tău Khaynjo.
-print_head_dots	Lățimea capului de imprimare (puncte)
-print_head_dots_help	Puncte pe lățimea capului termic — 384 la majoritatea imprimantelor de 58 mm, 576 la majoritatea celor de 80 mm, 832 la unele de 104 mm (vezi manualul). Doar pentru ESC/POS. O bonă mai lată este tăiată la marginea capului în loc să treacă pe rândul următor. Gol: se trimite așa cum a fost desenată.
+settings_sec_sms	SMS local
+sms_local_help	Pe telefon: deschideți SMS Gateway, permiteți o aplicație nouă și scrieți codul de 6 cifre. Același Wi-Fi. Fără telefon, SMS rămâne la coadă și tejgheaua merge mai departe.
+sms_local_code_ph	Cod de permisiune de 6 cifre
+sms_local_pair	Asociază telefonul
+sms_local_forget	Uită telefonul
+sms_local_unpaired	Niciun telefon asociat — SMS rămâne la coadă
+sms_local_paired	Asociat: {url}
+sms_local_server_only	Asociați telefonul SMS pe aparatul magazinului
+sms_local_pairing	Caut telefonul pe Wi-Fi...
+sms_local_paired_ok	Telefon asociat. SMS din coadă va pleca.
+sms_local_forgotten	Telefonul SMS a fost uitat. Mesajele rămân la coadă.
+sms_local_bad_code	Scrieți codul de 6 cifre din SMS Gateway
+sms_local_busy	Telefonul este deja căutat
+sms_local_not_allowed	Nu puteți schimba asocierea SMS

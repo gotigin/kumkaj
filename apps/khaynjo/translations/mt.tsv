@@ -827,6 +827,8 @@ virtual_width_mm	Wisa’ virtwali (mm)
 virtual_length_mm	Tul virtwali (mm)
 reported_width_mm	Wisa’ rrappurtat (mm)
 reported_length_mm	Tul rrappurtat (mm)
+print_head_dots	Wisa' tar-ras tal-istampar (ponot)
+print_head_dots_help	Ponot tul wisa' tar-ras termiku — 384 fil-biċċa l-kbira tal-istampaturi ta' 58 mm, 576 f'dawk ta' 80 mm, 832 f'xi wħud ta' 104 mm (ara l-manwal). Għal ESC/POS biss. Irċevuta usa' tinqata' fit-tarf tar-ras minflok ma titgħawweġ fil-linja li jmiss. Vojt: jintbagħat kif tpinġa.
 reported_paper	Irrappurtat: {paper}
 virtual_paper	Virtwali: {paper}
 printer_paper_help	Irrappurtat hija l-karta li d-driver ta' dan l-istampatur huwa ssettjat għaliha; l-app taqraha biss, u M/A tfisser li m'hemmx driver li tista' tistaqsi. Virtwali hija l-karta li inti tgħid li verament tinsab fl-istampatur, f'mm; tul vojt ifisser romblu. L-istampatur jistampa fuq il-karta tiegħu stess; il-karta virtwali tgħid lill-app kemm minnha hija karta vera, għall-previżjoni, it-tul tal-paġna u l-post tar-riċevuta. Sib stampaturi jimla karta virtwali vojta u qatt ma jbiddel waħda li ssettjajt inti.
@@ -944,6 +946,26 @@ duress_on	Il-PIN tal-isblokk ta' emerġenza huwa mixgħul
 duress_off	Il-PIN tal-isblokk ta' emerġenza huwa mitfi
 duress_saved	PIN ta' sblokk ta' emerġenza salvat
 duress_cleared	PIN ta' sblokk ta' emerġenza mitfi
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Ammont UPI
 void	Annulla
 write_off_ap	Ikteb lil AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Mudelli tal-oġġetti
 items_tmpl_help	Platti, kategoriji u ritratti għall-menu tiegħek. Is-settings tal-ħanut u l-persunal jibqgħu kif inhuma.
 public_tmpl_help	Menus tal-bidu li kulħadd jista' jniżżel. Jeħtieġ l-internet darba.
 private_tmpl_help	Menus tal-klijenti msakkra b'kodiċi ta' 12-il ċifra mill-kuntatt Khaynjo tiegħek.
-print_head_dots	Wisa' tar-ras tal-istampar (ponot)
-print_head_dots_help	Ponot tul wisa' tar-ras termiku — 384 fil-biċċa l-kbira tal-istampaturi ta' 58 mm, 576 f'dawk ta' 80 mm, 832 f'xi wħud ta' 104 mm (ara l-manwal). Għal ESC/POS biss. Irċevuta usa' tinqata' fit-tarf tar-ras minflok ma titgħawweġ fil-linja li jmiss. Vojt: jintbagħat kif tpinġa.
+settings_sec_sms	SMS lokali
+sms_local_help	Fit-telefon: iftaħ SMS Gateway, ħalli app ġdida, ikteb il-kodiċi ta' 6 ċifri. L-istess Wi-Fi. Mingħajr telefon l-SMS jibqa' fil-kju u l-bank jibqa' jaħdem.
+sms_local_code_ph	Kodiċi ta' permess ta' 6 ċifri
+sms_local_pair	Qabbad it-telefon
+sms_local_forget	Insa t-telefon
+sms_local_unpaired	L-ebda telefon imqabbad — l-SMS jibqa' fil-kju
+sms_local_paired	Imqabbad: {url}
+sms_local_server_only	Qabbad it-telefon SMS fuq l-apparat tal-ħanut
+sms_local_pairing	Qed infittex it-telefon fuq il-Wi-Fi...
+sms_local_paired_ok	It-telefon imqabbad. L-SMS fil-kju se jintbagħat.
+sms_local_forgotten	It-telefon SMS ntesa. Il-messaġġi jibqgħu fil-kju.
+sms_local_bad_code	Ikteb il-kodiċi ta' 6 ċifri minn SMS Gateway
+sms_local_busy	It-telefon diġà qed jiġi mfittx
+sms_local_not_allowed	Ma tistax tbiddel it-tqabbid tal-SMS

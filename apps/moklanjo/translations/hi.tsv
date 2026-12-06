@@ -941,3 +941,17 @@ sel_copied	कॉपी हो गया
 nav_loading	लोड हो रहा है…
 print_head_dots	प्रिंट हेड की चौड़ाई (डॉट)
 print_head_dots_help	थर्मल हेड में आड़े डॉट की संख्या — ज़्यादातर 58 mm प्रिंटरों में 384, ज़्यादातर 80 mm में 576, कुछ 104 mm में 832 (उसका मैन्युअल देखें)। केवल ESC/POS के लिए। इससे चौड़ी पर्ची हेड के किनारे पर काट दी जाती है, अगली पंक्ति में लपेटी नहीं जाती। खाली: जैसी बनी वैसी भेजी जाती है।
+settings_sec_sms	स्थानीय SMS
+sms_local_help	फ़ोन पर: SMS Gateway खोलें, नए ऐप को अनुमति दें, 6 अंकों का कोड यहाँ लिखें। वही Wi-Fi। फ़ोन जोड़ा न हो तो SMS कतार में रहता है और काउंटर चलता रहता है।
+sms_local_code_ph	6 अंकों का अनुमति कोड
+sms_local_pair	फ़ोन जोड़ें
+sms_local_forget	फ़ोन भूलें
+sms_local_unpaired	कोई फ़ोन नहीं जुड़ा — SMS कतार में रहता है
+sms_local_paired	जुड़ा: {url}
+sms_local_server_only	दुकान के डिवाइस पर SMS फ़ोन जोड़ें
+sms_local_pairing	Wi-Fi पर फ़ोन खोजा जा रहा है...
+sms_local_paired_ok	फ़ोन जुड़ गया। कतार का SMS जाएगा।
+sms_local_forgotten	SMS फ़ोन भुला दिया गया। संदेश कतार में रहेंगे।
+sms_local_bad_code	SMS Gateway का 6 अंकों का कोड लिखें
+sms_local_busy	फ़ोन पहले से खोजा जा रहा है
+sms_local_not_allowed	SMS जोड़ी बदलने की अनुमति नहीं

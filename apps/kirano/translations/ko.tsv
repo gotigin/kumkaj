@@ -923,3 +923,17 @@ bill_logo_solid	단색
 bill_logo_shaded	음영
 print_head_dots	프린트 헤드 너비(도트)
 print_head_dots_help	열전사 헤드의 가로 도트 수 — 대부분의 58mm 프린터는 384, 대부분의 80mm는 576, 일부 104mm는 832입니다(설명서 참조). ESC/POS 전용입니다. 이보다 넓은 영수증은 다음 줄로 넘어가지 않고 헤드 가장자리에서 잘립니다. 비움: 그린 그대로 보냅니다.
+settings_sec_sms	매장 SMS
+sms_local_help	휴대전화에서 SMS Gateway를 열고 새 앱을 허용한 뒤 6자리 코드를 입력하세요. 같은 Wi-Fi. 전화가 연결되지 않으면 SMS는 대기열에 남고 계산대는 계속됩니다.
+sms_local_code_ph	6자리 허용 코드
+sms_local_pair	전화 연결
+sms_local_forget	전화 잊기
+sms_local_unpaired	연결된 전화 없음 — SMS는 대기열에 남음
+sms_local_paired	연결됨: {url}
+sms_local_server_only	매장 기기에서 SMS 전화를 연결
+sms_local_pairing	Wi-Fi에서 전화를 찾는 중...
+sms_local_paired_ok	전화가 연결되었습니다. 대기 SMS를 보냅니다.
+sms_local_forgotten	SMS 전화를 잊었습니다. 메시지는 대기열에 남습니다.
+sms_local_bad_code	SMS Gateway의 6자리 코드를 입력
+sms_local_busy	이미 전화를 찾는 중입니다
+sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다

@@ -827,6 +827,8 @@ virtual_width_mm	आभासीयः विस्तारः (mm)
 virtual_length_mm	आभासीयं दैर्घ्यम् (mm)
 reported_width_mm	निवेदितः विस्तारः (mm)
 reported_length_mm	निवेदितं दैर्घ्यम् (mm)
+print_head_dots	मुद्रणशीर्षस्य विस्तारः (बिन्दवः)
+print_head_dots_help	ऊष्मशीर्षे तिर्यग् बिन्दुसङ्ख्या — बहुषु 58 mm मुद्रकेषु 384, बहुषु 80 mm मध्ये 576, केषुचित् 104 mm मध्ये 832 (तस्य पुस्तिकां पश्यत)। ESC/POS इत्यस्यैव कृते। ततः विस्तीर्णा पर्चिका शीर्षस्य प्रान्ते छिद्यते, अग्रिमपङ्क्तौ न वेष्ट्यते। रिक्तम्: यथा लिखितं तथा प्रेष्यते।
 reported_paper	निवेदितम्: {paper}
 virtual_paper	आभासीयम्: {paper}
 printer_paper_help	निवेदितं नाम तत् पत्रं यस्मिन् अस्य मुद्रकस्य चालकः स्थापितः; एप् तत् केवलं पठति, न/अ इत्यस्य अर्थः प्रष्टुं चालकः नास्ति इति। आभासीयं नाम तत् पत्रं यत् मुद्रके वस्तुतः अस्ति इति भवान् वदति, mm मध्ये; रिक्तं दैर्घ्यं वेष्टनम्। मुद्रकः स्वपत्रे एव मुद्रयति; आभासीयं पत्रम् एप् प्रति वदति यत् तस्य कियत् वास्तविकं पत्रम् अस्ति, पूर्वावलोकनाय, पृष्ठदैर्घ्याय, पत्रकस्य स्थानाय च। मुद्रकान् अन्वेष्टुम् रिक्तम् आभासीयं पत्रं पूरयति, भवता निश्चितं च कदापि न परिवर्तयति।
@@ -944,6 +946,26 @@ duress_on	आपत्कालीन अनलॉक PIN चालू अस्
 duress_off	आपत्कालीन अनलॉक PIN निष्क्रिय अस्ति
 duress_saved	आपत्कालीन अनलॉक PIN रक्षितम्
 duress_cleared	आपत्कालीन अनलॉक PIN निष्क्रिय
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI राशि
 void	रद्दम्
 write_off_ap	ए.पी
@@ -1464,5 +1486,17 @@ items_tmpl_heading	वस्तु-प्रतिरूपाणि
 items_tmpl_help	भवतः मेनूकृते व्यञ्जनानि, वर्गाः चित्राणि च। आपणस्य विन्यासाः कर्मचारिणः च यथावत् तिष्ठन्ति।
 public_tmpl_help	आरम्भ-मेनूनि यानि कोऽपि अवतारयितुं शक्नोति। एकवारं अन्तर्जालम् आवश्यकम्।
 private_tmpl_help	भवतः Khaynjo-सम्पर्कात् प्राप्तेन 12-अङ्क-कूटेन रक्षितानि ग्राहक-मेनूनि।
-print_head_dots	मुद्रणशीर्षस्य विस्तारः (बिन्दवः)
-print_head_dots_help	ऊष्मशीर्षे तिर्यग् बिन्दुसङ्ख्या — बहुषु 58 mm मुद्रकेषु 384, बहुषु 80 mm मध्ये 576, केषुचित् 104 mm मध्ये 832 (तस्य पुस्तिकां पश्यत)। ESC/POS इत्यस्यैव कृते। ततः विस्तीर्णा पर्चिका शीर्षस्य प्रान्ते छिद्यते, अग्रिमपङ्क्तौ न वेष्ट्यते। रिक्तम्: यथा लिखितं तथा प्रेष्यते।
+settings_sec_sms	स्थानिकम् SMS
+sms_local_help	दूरभाषे: SMS Gateway उद्घाटयतु, नूतनं अनुप्रयोक्तृकं अनुमन्यताम्, षडङ्ककोडं लिखतु। स एव Wi-Fi। दूरभाषः न युक्तश्चेत् SMS पङ्क्तौ तिष्ठति, काउण्टरं च चलति।
+sms_local_code_ph	षडङ्कस्य अनुमतिकोडः
+sms_local_pair	दूरभाषं योजयतु
+sms_local_forget	दूरभाषं विस्मरतु
+sms_local_unpaired	न कोऽपि दूरभाषः युक्तः — SMS पङ्क्तौ
+sms_local_paired	युक्तम्: {url}
+sms_local_server_only	आपणयन्त्रे SMS दूरभाषं योजयतु
+sms_local_pairing	Wi-Fi मध्ये दूरभाषः अन्विष्यते...
+sms_local_paired_ok	दूरभाषः युक्तः। पङ्क्तेः SMS गमिष्यति।
+sms_local_forgotten	SMS दूरभाषः विस्मृतः। सन्देशाः पङ्क्तौ तिष्ठन्ति।
+sms_local_bad_code	SMS Gateway इत्यस्मात् षडङ्ककोडं लिखतु
+sms_local_busy	दूरभाषः पूर्वमेव अन्विष्यते
+sms_local_not_allowed	SMS योगं परिवर्तयितुं अनुमतिः नास्ति

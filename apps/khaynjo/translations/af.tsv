@@ -827,6 +827,8 @@ virtual_width_mm	Virtuele breedte (mm)
 virtual_length_mm	Virtuele lengte (mm)
 reported_width_mm	Gerapporteerde breedte (mm)
 reported_length_mm	Gerapporteerde lengte (mm)
+print_head_dots	Drukkop-breedte (kolletjies)
+print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.
 reported_paper	Gerapporteer: {paper}
 virtual_paper	Virtueel: {paper}
 printer_paper_help	Gerapporteer is die papier waarop hierdie drukker se drywer gestel is; die app lees dit net, en N/V beteken daar is geen drywer om te vra nie. Virtueel is die papier wat volgens jou werklik in die drukker is, in mm; 'n leë lengte is 'n rol. Die drukker druk op sy eie papier; die virtuele papier sê vir die app hoeveel daarvan werklike papier is, vir die voorskou, die bladsylengte en die plek van die strokie. Soek drukkers vul 'n leë virtuele papier in en verander nooit een wat jy gestel het nie.
@@ -944,6 +946,26 @@ duress_on	Noodontgrendelings-PIN is aan
 duress_off	Noodontgrendelings-PIN is uit
 duress_saved	Noodontgrendelings-PIN gestoor
 duress_cleared	Noodontgrendelings-PIN geskakel af
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI bedrag
 void	Kanselleer
 write_off_ap	Skryf AP af
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Itemsjablone
 items_tmpl_help	Geregte, kategorieë en foto's vir jou spyskaart. Winkelinstellings en personeel bly soos hulle is.
 public_tmpl_help	Beginspyskaarte wat enigiemand kan aflaai. Benodig een keer internet.
 private_tmpl_help	Kliëntspyskaarte agter 'n 12-syferkode van jou Khaynjo-kontak.
-print_head_dots	Drukkop-breedte (kolletjies)
-print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.
+settings_sec_sms	Plaaslike SMS
+sms_local_help	Op die foon: SMS Gateway, laat 'n nuwe app toe, tik die 6-syferkode hier. Dieselfde Wi-Fi. Sonder 'n foon bly SMS in die ry en die toonbank werk aan.
+sms_local_code_ph	6-syfer Toelaat-kode
+sms_local_pair	Koppel foon
+sms_local_forget	Vergeet foon
+sms_local_unpaired	Geen foon gekoppel nie — SMS bly in die ry
+sms_local_paired	Gekoppel: {url}
+sms_local_server_only	Koppel die SMS-foon op die winkeltoestel
+sms_local_pairing	Soek die foon op Wi-Fi...
+sms_local_paired_ok	Foon gekoppel. SMS in die ry sal uitgaan.
+sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
+sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
+sms_local_busy	Die foon word reeds gesoek
+sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie

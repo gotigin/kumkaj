@@ -935,3 +935,17 @@ bill_logo_solid	Sólido
 bill_logo_shaded	Sombreado
 print_head_dots	Ancho del cabezal de impresión (puntos)
 print_head_dots_help	Puntos a lo ancho del cabezal térmico: 384 en la mayoría de las impresoras de 58 mm, 576 en la mayoría de las de 80 mm, 832 en algunas de 104 mm (consulte su manual). Solo para ESC/POS. Un recibo más ancho se corta en el borde del cabezal en lugar de pasar a la línea siguiente. En blanco: se envía tal como se dibuja.
+settings_sec_sms	SMS del local
+sms_local_help	En el teléfono: abra SMS Gateway, permita una app nueva y escriba el código de 6 dígitos. La misma Wi-Fi. Sin teléfono, el SMS sigue en la cola y el mostrador no se detiene.
+sms_local_code_ph	Código de permiso de 6 dígitos
+sms_local_pair	Emparejar teléfono
+sms_local_forget	Olvidar teléfono
+sms_local_unpaired	Ningún teléfono emparejado — el SMS sigue en la cola
+sms_local_paired	Emparejado: {url}
+sms_local_server_only	Empareje el teléfono SMS en el dispositivo de la tienda
+sms_local_pairing	Buscando el teléfono en la Wi-Fi...
+sms_local_paired_ok	Teléfono emparejado. El SMS en cola se enviará.
+sms_local_forgotten	Teléfono SMS olvidado. Los mensajes siguen en la cola.
+sms_local_bad_code	Escriba el código de 6 dígitos de SMS Gateway
+sms_local_busy	Ya se busca el teléfono
+sms_local_not_allowed	No puede cambiar el emparejamiento SMS

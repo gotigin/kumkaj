@@ -6,9 +6,33 @@ is planned across several complementary approaches below. None of them
 gates the counter or books: the shop keeps working with messages waiting
 in the outbox.
 
-**Status (2026-11-05):** queue + CRM segments + one-tap WhatsApp
-(`wa.me`) / Copy SMS are **Have** in the apps. Every send path below is
-**Planned** — not shipped yet.
+**Status (2026-12-06):** queue + CRM segments + one-tap WhatsApp
+(`wa.me`) / Copy SMS are **Have**. **Local SMS** on the shop Wi-Fi is
+**Have in all four apps** (Khaynjo, Moklanjo, Kirano, Tabiyat — each its
+own copy: `sms_gateway.rs`, `store_sms.rs`): Settings → Local SMS finds
+the phone, pairs with the 6-digit Allow code, and a background worker
+drains `notify_outbox` (`sms` and `whatsapp_or_sms`) through
+`wadhu-sms-client`. No phone paired, or the phone does not answer: rows
+stay `queued` and the counter does not wait. The pairing is kept beside
+that shop's books (`sms_gateway.json`), so each shop on an install pairs
+its own phone. When several gateways answer on the Wi-Fi, the Allow code
+picks the phone — only the one showing it accepts.
+
+What the drain picks up today includes: Khaynjo, Kirano and Tabiyat — the bill
+text of a sale with a customer phone, and CRM messages; Moklanjo — the
+booking alert of a consignment booked with a notify phone. Moklanjo's
+alert text still ends with the LAN-only path `Track: /track/<awb>`, which
+a customer cannot open — the wording / a public tracking address is an
+open owner decision before a desk pairs a phone for real.
+
+Checked 2026-12-06 in each of the four apps against the SMS Gateway
+service itself running on a desktop (no SIM): pair with a wrong and a
+right code, accept with the outbox row id as the idempotency key, status
+written back to the outbox, a row with no text failed locally, an email
+row left alone, Forget phone (new SMS stays queued). **Not yet checked:**
+a message leaving a real phone with a SIM (the delivered status has unit
+tests only); the Android builds. USB modem,
+Bluetooth send, and hosted Cloud SMS are still **Planned** everywhere.
 
 Group by whether the shop needs the **public internet / a hosted SMS
 API** to actually place the message on the mobile network.
@@ -68,7 +92,7 @@ paired.
 |---|---|---|
 | Compose / queue | **Have** — bill SMS, CRM segment campaigns, order alerts → `notify_outbox` | Same |
 | One-tap WhatsApp | **Have** — `wa.me` on the device (Net optional on that phone) | Same |
-| Local SIM / modem drain | Stub / Copy SMS | **Planned** — Android phone gateway, USB GSM/LTE modem, or supported multi-SIM / SMS device |
+| Local SIM / modem drain | **Have in all four apps** for an Android phone on the shop Wi-Fi (Allow code + outbox drain). USB modem / Bluetooth send still open | USB GSM/LTE modem or supported multi-SIM device, same outbox |
 | Hosted send | Not built | **Planned** — third-party SMS gateway via Cloud SMS Service |
 
 App-specific UI:

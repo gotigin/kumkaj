@@ -935,3 +935,17 @@ bill_logo_solid	Voll
 bill_logo_shaded	Schattiert
 print_head_dots	Breite des Druckkopfs (Punkte)
 print_head_dots_help	Punkte quer über den Thermokopf – 384 bei den meisten 58-mm-Druckern, 576 bei den meisten 80-mm-Druckern, 832 bei manchen 104-mm-Druckern (siehe Handbuch). Nur für ESC/POS. Ein breiterer Beleg wird am Kopfrand abgeschnitten statt in die nächste Zeile umgebrochen. Leer: wird wie gezeichnet gesendet.
+settings_sec_sms	Lokale SMS
+sms_local_help	Am Telefon: SMS Gateway öffnen, neue App zulassen, den 6-stelligen Code hier eingeben. Gleiches WLAN. Ohne Telefon bleibt die SMS in der Warteschlange, die Kasse arbeitet weiter.
+sms_local_code_ph	6-stelliger Freigabecode
+sms_local_pair	Telefon koppeln
+sms_local_forget	Telefon vergessen
+sms_local_unpaired	Kein Telefon gekoppelt — SMS bleibt in der Warteschlange
+sms_local_paired	Gekoppelt: {url}
+sms_local_server_only	SMS-Telefon am Gerät des Ladens koppeln
+sms_local_pairing	Suche das Telefon im WLAN...
+sms_local_paired_ok	Telefon gekoppelt. SMS in der Warteschlange wird gesendet.
+sms_local_forgotten	SMS-Telefon vergessen. Nachrichten bleiben in der Warteschlange.
+sms_local_bad_code	6-stelligen Code aus SMS Gateway eingeben
+sms_local_busy	Das Telefon wird schon gesucht
+sms_local_not_allowed	SMS-Kopplung darf nicht geändert werden

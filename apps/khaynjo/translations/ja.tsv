@@ -827,6 +827,8 @@ virtual_width_mm	仮想の幅 (mm)
 virtual_length_mm	仮想の長さ (mm)
 reported_width_mm	報告された幅 (mm)
 reported_length_mm	報告された長さ (mm)
+print_head_dots	印字ヘッドの幅（ドット）
+print_head_dots_help	サーマルヘッドの横方向のドット数。58 mm のプリンターの多くは 384、80 mm の多くは 576、104 mm の一部は 832（取扱説明書を参照）。ESC/POS のみ。これより幅の広い伝票は、次の行に折り返されず、ヘッドの端で切り落とされます。空欄：描いたとおりに送信します。
 reported_paper	報告: {paper}
 virtual_paper	仮想: {paper}
 printer_paper_help	「報告」は、このプリンターのドライバーに設定されている用紙です。アプリは読み取るだけで、「なし」は問い合わせるドライバーがないことを意味します。「仮想」は、プリンターに実際に入っているとあなたが指定する用紙で、単位は mm です。長さが空欄ならロール紙です。プリンターは自分の用紙に印刷します。仮想用紙は、そのうちどこまでが実際の紙かをアプリに伝え、プレビュー、ページの長さ、伝票の位置に使われます。「プリンターを探す」は空欄の仮想用紙を埋めますが、あなたが設定したものは決して変更しません。
@@ -944,6 +946,26 @@ duress_on	緊急ロック解除PINはオン
 duress_off	緊急ロック解除PINはオフ
 duress_saved	緊急ロック解除PINを保存しました
 duress_cleared	緊急ロック解除PINをオフにしました
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI金額
 void	取消
 write_off_ap	APを償却
@@ -1464,5 +1486,17 @@ items_tmpl_heading	商品テンプレート
 items_tmpl_help	メニュー用の料理・カテゴリー・写真。店舗の設定とスタッフはそのままです。
 public_tmpl_help	誰でもダウンロードできるスターターメニュー。インターネットが一度必要です。
 private_tmpl_help	Khaynjo担当者から届く12桁のコードで保護された顧客用メニュー。
-print_head_dots	印字ヘッドの幅（ドット）
-print_head_dots_help	サーマルヘッドの横方向のドット数。58 mm のプリンターの多くは 384、80 mm の多くは 576、104 mm の一部は 832（取扱説明書を参照）。ESC/POS のみ。これより幅の広い伝票は、次の行に折り返されず、ヘッドの端で切り落とされます。空欄：描いたとおりに送信します。
+settings_sec_sms	店内SMS
+sms_local_help	電話で SMS Gateway を開き、新しいアプリを許可し、6桁のコードを入力します。同じ Wi-Fi。電話が未接続なら SMS は待ち行列のまま、レジは続きます。
+sms_local_code_ph	6桁の許可コード
+sms_local_pair	電話を接続
+sms_local_forget	電話を忘れる
+sms_local_unpaired	電話は未接続 — SMS は待ち行列のまま
+sms_local_paired	接続済み: {url}
+sms_local_server_only	店の機器で SMS の電話を接続
+sms_local_pairing	Wi-Fi で電話を探しています...
+sms_local_paired_ok	電話を接続しました。待ちの SMS を送ります。
+sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち行列のままです。
+sms_local_bad_code	SMS Gateway の6桁コードを入力
+sms_local_busy	すでに電話を探しています
+sms_local_not_allowed	SMS の接続を変更できません

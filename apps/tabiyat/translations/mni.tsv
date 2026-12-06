@@ -935,3 +935,17 @@ bill_logo_solid	ꯀꯟꯕꯥ
 bill_logo_shaded	ꯑꯃꯝꯕꯥ ꯌꯥꯎꯕꯥ
 print_head_dots	ꯄ꯭ꯔꯤꯟꯇ ꯍꯦꯗꯀꯤ ꯄꯥꯛ (ꯗꯣꯠ)
 print_head_dots_help	ꯊꯔꯃꯦꯜ ꯍꯦꯗꯀꯤ ꯄꯥꯛꯇꯥ ꯗꯣꯠꯀꯤ ꯃꯁꯤꯡ — 58 mm ꯄ꯭ꯔꯤꯟꯇꯔ ꯀꯌꯥꯗꯥ 384, 80 mm ꯀꯌꯥꯗꯥ 576, 104 mm ꯈꯔꯗꯥ 832 (ꯃꯦꯅꯨꯑꯦꯜ ꯌꯦꯡꯕꯤꯌꯨ)꯫ ESC/POS ꯒꯤꯗꯃꯛ ꯈꯛꯇꯅꯤ꯫ ꯃꯁꯤꯗꯒꯤ ꯄꯥꯛꯀꯥꯎꯕ ꯔꯁꯤꯗ ꯍꯦꯗꯀꯤ ꯃꯃꯥꯡꯗꯥ ꯀꯅꯤ, ꯃꯇꯨꯡꯒꯤ ꯂꯥꯏꯅꯗꯥ ꯆꯨꯝꯕꯥ ꯇꯧꯗꯦ꯫ ꯑꯁꯦꯡꯕ: ꯂꯥꯛꯄꯥ ꯃꯇꯨꯡꯗꯥ ꯊꯥꯗꯣꯛꯀꯅꯤ꯫
+settings_sec_sms	ꯂꯣꯀꯦꯜ SMS
+sms_local_help	ꯐꯣꯟꯗ: SMS Gateway ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ, ꯑꯦꯞ ꯑꯅꯕꯨ ꯌꯥꯖꯩ, ꯈꯨꯠꯁꯥ 6 ꯒꯤ ꯀꯣꯗ ꯏꯕꯤꯌꯨ. ꯑꯗꯨꯃꯛ Wi-Fi. ꯐꯣꯟ ꯁꯝꯅꯕ ꯉꯝꯗ꯭ꯔꯕꯗꯤ SMS ꯂꯥꯏꯟꯗ ꯂꯩ, ꯀꯥꯎꯟꯇꯔ ꯆꯠꯂꯤ.
+sms_local_code_ph	ꯈꯨꯠꯁꯥ 6 ꯒꯤ ꯌꯥꯕ ꯀꯣꯗ
+sms_local_pair	ꯐꯣꯟ ꯁꯝꯅꯕꯤꯌꯨ
+sms_local_forget	ꯐꯣꯟ ꯀꯥꯎꯈ꯭ꯔꯕꯤꯌꯨ
+sms_local_unpaired	ꯐꯣꯟ ꯁꯝꯅꯕ ꯉꯝꯗ꯭ꯔꯦ — SMS ꯂꯥꯏꯟꯗ ꯂꯩ
+sms_local_paired	ꯁꯝꯅꯕ ꯇꯧꯔꯦ: {url}
+sms_local_server_only	ꯗꯨꯀꯥꯟꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ SMS ꯐꯣꯟ ꯁꯝꯅꯕꯤꯌꯨ
+sms_local_pairing	Wi-Fi ꯗ ꯐꯣꯟ ꯊꯤꯕꯤ...
+sms_local_paired_ok	ꯐꯣꯟ ꯁꯝꯅꯕ ꯇꯧꯔꯦ. ꯂꯥꯏꯟꯒꯤ SMS ꯆꯠꯀꯅꯤ.
+sms_local_forgotten	SMS ꯐꯣꯟ ꯀꯥꯎꯈ꯭ꯔꯦ. ꯄꯥꯎ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ.
+sms_local_bad_code	SMS Gateway ꯒꯤ ꯈꯨꯠꯁꯥ 6 ꯀꯣꯗ ꯏꯕꯤꯌꯨ
+sms_local_busy	ꯐꯣꯟ ꯍꯥꯟꯅ ꯊꯤꯔꯤ
+sms_local_not_allowed	SMS ꯁꯝꯅꯕ ꯍꯣꯡꯗꯣꯛꯄ ꯌꯥꯗꯦ

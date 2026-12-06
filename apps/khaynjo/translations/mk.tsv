@@ -827,6 +827,8 @@ virtual_width_mm	Виртуелна ширина (mm)
 virtual_length_mm	Виртуелна должина (mm)
 reported_width_mm	Пријавена ширина (mm)
 reported_length_mm	Пријавена должина (mm)
+print_head_dots	Ширина на главата за печатење (точки)
+print_head_dots_help	Точки по ширината на термоглавата — 384 кај повеќето печатачи од 58 mm, 576 кај повеќето од 80 mm, 832 кај некои од 104 mm (видете го упатството). Само за ESC/POS. Поширока сметка се сече на работ на главата, а не се пренесува во следниот ред. Празно: се испраќа како нацртано.
 reported_paper	Пријавено: {paper}
 virtual_paper	Виртуелно: {paper}
 printer_paper_help	Пријавено е хартијата на која е поставен драјверот на овој печатач; апликацијата само ја чита, а Н/П значи дека нема драјвер што може да се праша. Виртуелно е хартијата за која вие велите дека навистина е во печатачот, во mm; празна должина значи ролна. Печатачот печати на својата хартија; виртуелната хартија ѝ кажува на апликацијата колку од неа е вистинска хартија, за прегледот, должината на страницата и местото на сметката. Најдете печатачи пополнува празна виртуелна хартија и никогаш не ја менува онаа што сте ја поставиле.
@@ -944,6 +946,26 @@ duress_on	Отклучувањето за итни случаи PIN е вклу�
 duress_off	Отклучувањето за итни случаи PIN е исклучено
 duress_saved	Отклучувањето за итни случаи PIN е зачувано
 duress_cleared	Отклучувањето за итни случаи PIN е исклучено
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI износ
 void	Неважечка продажба
 write_off_ap	Отпиши AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Шаблони за артикли
 items_tmpl_help	Јадења, категории и фотографии за вашето мени. Поставките на продавницата и персоналот остануваат исти.
 public_tmpl_help	Почетни менија што секој може да ги преземе. Потребен е интернет еднаш.
 private_tmpl_help	Клиентски менија заклучени со 12-цифрен код од вашиот контакт во Khaynjo.
-print_head_dots	Ширина на главата за печатење (точки)
-print_head_dots_help	Точки по ширината на термоглавата — 384 кај повеќето печатачи од 58 mm, 576 кај повеќето од 80 mm, 832 кај некои од 104 mm (видете го упатството). Само за ESC/POS. Поширока сметка се сече на работ на главата, а не се пренесува во следниот ред. Празно: се испраќа како нацртано.
+settings_sec_sms	Локален SMS
+sms_local_help	На телефонот: отворете SMS Gateway, дозволете нова апликација, внесете 6-цифрен код. Иста Wi-Fi. Без телефон SMS останува во ред, а шалтерот работи.
+sms_local_code_ph	6-цифрен код за дозвола
+sms_local_pair	Спари го телефонот
+sms_local_forget	Заборави го телефонот
+sms_local_unpaired	Нема спарен телефон — SMS останува во ред
+sms_local_paired	Спарено: {url}
+sms_local_server_only	Спарете го SMS телефонот на уредот на продавницата
+sms_local_pairing	Се бара телефонот на Wi-Fi...
+sms_local_paired_ok	Телефонот е спарен. SMS од редот ќе тргне.
+sms_local_forgotten	SMS телефонот е заборавен. Пораките остануваат во ред.
+sms_local_bad_code	Внесете го 6-цифрениот код од SMS Gateway
+sms_local_busy	Телефонот веќе се бара
+sms_local_not_allowed	Не смее да се менува SMS спарувањето

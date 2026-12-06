@@ -827,6 +827,8 @@ virtual_width_mm	අතථ්‍ය පළල (mm)
 virtual_length_mm	අතථ්‍ය දිග (mm)
 reported_width_mm	වාර්තා කළ පළල (mm)
 reported_length_mm	වාර්තා කළ දිග (mm)
+print_head_dots	මුද්‍රණ හිසෙහි පළල (තිත්)
+print_head_dots_help	තාප හිස හරහා තිත් ගණන — බොහෝ 58 mm මුද්‍රණ යන්ත්‍රවල 384, බොහෝ 80 mm වල 576, සමහර 104 mm වල 832 (අත්පොත බලන්න). ESC/POS සඳහා පමණි. මීට වඩා පළල රිසිට්පත හිසේ අද්දරින් කපනු ලැබේ, ඊළඟ පේළියට නොතබයි. හිස්: ඇඳි ලෙසම යවයි.
 reported_paper	වාර්තා කළ: {paper}
 virtual_paper	අතථ්‍ය: {paper}
 printer_paper_help	වාර්තා කළ යනු මෙම මුද්‍රණ යන්ත්‍රයේ ධාවකය සකසා ඇති කඩදාසියයි; යෙදුම එය කියවීම පමණක් කරයි, “නැත” යනු විමසීමට ධාවකයක් නැති බවයි. අතථ්‍ය යනු මුද්‍රණ යන්ත්‍රයේ සැබවින්ම ඇතැයි ඔබ කියන කඩදාසියයි, mm වලින්; හිස් දිග යනු රෝලයකි. මුද්‍රණ යන්ත්‍රය එහිම කඩදාසිය මත මුද්‍රණය කරයි; අතථ්‍ය කඩදාසිය යෙදුමට කියන්නේ එයින් කොපමණ සැබෑ කඩදාසිද යන්නයි, පෙරදසුන, පිටුවේ දිග සහ පත්‍රිකාවේ ස්ථානය සඳහා. මුද්‍රණ යන්ත්‍ර සොයන්න හිස් අතථ්‍ය කඩදාසියක් පුරවයි, ඔබ සැකසූ එකක් කිසිදා වෙනස් නොකරයි.
@@ -944,6 +946,26 @@ duress_on	හදිසි අගුලු හැරීම PIN ක්‍රිය
 duress_off	හදිසි අගුලු හැරීම PIN ක්‍රියාවිරහිතයි
 duress_saved	හදිසි අගුලු හැරීම PIN සුරකින ලදී
 duress_cleared	හදිසි අගුලු හැරීම PIN ක්‍රියාවිරහිතයි
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI මුදල
 void	අවලංගු
 write_off_ap	AP ඉවත් කරන්න
@@ -1464,5 +1486,17 @@ items_tmpl_heading	අයිතම අච්චු
 items_tmpl_help	ඔබේ මෙනුව සඳහා කෑම, කාණ්ඩ සහ ඡායාරූප. වෙළඳසැල් සැකසුම් සහ කාර්ය මණ්ඩලය එලෙසම පවතී.
 public_tmpl_help	ඕනෑම කෙනෙකුට බාගත කළ හැකි ආරම්භක මෙනු. වරක් අන්තර්ජාලය අවශ්‍යයි.
 private_tmpl_help	මෙම වෙළඳසැල සඳහාම සාදන ලද මෙනුවක්.
-print_head_dots	මුද්‍රණ හිසෙහි පළල (තිත්)
-print_head_dots_help	තාප හිස හරහා තිත් ගණන — බොහෝ 58 mm මුද්‍රණ යන්ත්‍රවල 384, බොහෝ 80 mm වල 576, සමහර 104 mm වල 832 (අත්පොත බලන්න). ESC/POS සඳහා පමණි. මීට වඩා පළල රිසිට්පත හිසේ අද්දරින් කපනු ලැබේ, ඊළඟ පේළියට නොතබයි. හිස්: ඇඳි ලෙසම යවයි.
+settings_sec_sms	ස්ථානීය SMS
+sms_local_help	දුරකථනයේ: SMS Gateway අරින්න, නව යෙදුමට ඉඩ දෙන්න, ඉලක්කම් 6 කේතය ලියන්න. එකම Wi-Fi. දුරකථනය නොබැඳුණහොත් SMS පෝලිමේ රැඳේ, කවුන්ටරය දිගටම යයි.
+sms_local_code_ph	ඉලක්කම් 6 අවසර කේතය
+sms_local_pair	දුරකථනය බඳින්න
+sms_local_forget	දුරකථනය අමතක කරන්න
+sms_local_unpaired	දුරකථනයක් බැඳී නැත — SMS පෝලිමේ
+sms_local_paired	බැඳුණි: {url}
+sms_local_server_only	කඩයේ උපාංගයේ SMS දුරකථනය බඳින්න
+sms_local_pairing	Wi-Fi හි දුරකථනය සොයමින්...
+sms_local_paired_ok	දුරකථනය බැඳුණි. පෝලිමේ SMS යයි.
+sms_local_forgotten	SMS දුරකථනය අමතකයි. පණිවිඩ පෝලිමේ රැඳේ.
+sms_local_bad_code	SMS Gateway හි ඉලක්කම් 6 කේතය ලියන්න
+sms_local_busy	දුරකථනය දැනටමත් සොයමින්
+sms_local_not_allowed	SMS බැඳීම වෙනස් කළ නොහැක

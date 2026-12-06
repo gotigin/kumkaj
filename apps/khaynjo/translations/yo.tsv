@@ -827,6 +827,8 @@ virtual_width_mm	Fífẹ̀ foju (mm)
 virtual_length_mm	Gígùn foju (mm)
 reported_width_mm	Fífẹ̀ tí a ròyìn (mm)
 reported_length_mm	Gígùn tí a ròyìn (mm)
+print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
+print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.
 reported_paper	Tí a ròyìn: {paper}
 virtual_paper	Foju: {paper}
 printer_paper_help	Tí a ròyìn ni ìwé tí a ṣètò awakọ̀ atẹwe yìí sí; ohun elo náà ń kà á nìkan, N/A sì túmọ̀ sí pé kò sí awakọ̀ láti bi. Foju ni ìwé tí o sọ pé ó wà nínú atẹwe ní tòótọ́, ní mm; gígùn òfo jẹ́ ìyípo. Atẹwe ń tẹ̀ sórí ìwé tirẹ̀; ìwé foju ń sọ fún ohun elo náà iye rẹ̀ tó jẹ́ ìwé gidi, fún àwòtẹ́lẹ̀, gígùn ojú-ìwé àti ibi tí rísíìtì wà. Wa awọn atẹwe ń kún ìwé foju òfo kò sì ní yí èyí tí o ṣètò padà láéláé.
@@ -944,6 +946,26 @@ duress_on	Ṣii silẹ pajawiri PIN wa ni titan
 duress_off	Ṣii silẹ pajawiri PIN wa ni pipa
 duress_saved	Ṣii silẹ pajawiri PIN ti fipamọ
 duress_cleared	Ṣii silẹ pajawiri PIN paa
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Iye UPI
 void	Fagilee
 write_off_ap	Kọ AP bí òfo
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Àwọn àdàkọ ohun kan
 items_tmpl_help	Oúnjẹ, ẹ̀ka àti àwòrán fún mẹ́nù rẹ. Ètò ṣọ́ọ̀bù àti òṣìṣẹ́ máa wà bí wọ́n ṣe wà.
 public_tmpl_help	Mẹ́nù ìbẹ̀rẹ̀ tí ẹnikẹ́ni lè gbà sílẹ̀. Ó nílò íńtánẹ́ẹ̀tì lẹ́ẹ̀kan.
 private_tmpl_help	Mẹ́nù oníbàárà tí a tì pa pẹ̀lú kóòdù oní-nọ́ńbà 12 láti ọ̀dọ̀ alábàáṣepọ̀ Khaynjo rẹ.
-print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
-print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.
+settings_sec_sms	SMS agbegbe
+sms_local_help	Lori foonu: ṣi SMS Gateway, gba app tuntun laaye, kọ koodu oni-nọmba 6. Wi-Fi kanna. Ti foonu ko ba so pọ, SMS duro ni ila, kaunta si n tẹsiwaju.
+sms_local_code_ph	Koodu igbanilaaye oni-nọmba 6
+sms_local_pair	So foonu pọ
+sms_local_forget	Gbagbe foonu
+sms_local_unpaired	Ko si foonu ti a so pọ — SMS wa ni ila
+sms_local_paired	Ti so pọ: {url}
+sms_local_server_only	So foonu SMS pọ lori ẹrọ ile itaja
+sms_local_pairing	N wa foonu lori Wi-Fi...
+sms_local_paired_ok	Foonu ti so pọ. SMS ninu ila yoo lọ.
+sms_local_forgotten	Foonu SMS ti gbàgbé. Awọn ifiranṣẹ duro ni ila.
+sms_local_bad_code	Kọ koodu oni-nọmba 6 lati SMS Gateway
+sms_local_busy	Foonu ti n wa tẹlẹ
+sms_local_not_allowed	Ko gba ọ laaye lati yi asopọ SMS pada

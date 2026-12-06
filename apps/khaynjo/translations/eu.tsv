@@ -827,6 +827,8 @@ virtual_width_mm	Zabalera birtuala (mm)
 virtual_length_mm	Luzera birtuala (mm)
 reported_width_mm	Jakinarazitako zabalera (mm)
 reported_length_mm	Jakinarazitako luzera (mm)
+print_head_dots	Inprimatze-buruaren zabalera (puntuak)
+print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.
 reported_paper	Jakinarazia: {paper}
 virtual_paper	Birtuala: {paper}
 printer_paper_help	Jakinarazia inprimagailu honen kontrolatzailea ezarrita dagoen papera da; aplikazioak irakurri besterik ez du egiten, eta E/A horrek esan nahi du ez dagoela galdetzeko kontrolatzailerik. Birtuala zuk inprimagailuan benetan dagoela diozun papera da, mm-tan; luzera hutsa erroilua da. Inprimagailuak bere paperean inprimatzen du; paper birtualak aplikazioari esaten dio horretatik zenbat den benetako papera, aurrebistarako, orriaren luzerarako eta tiketaren lekurako. Aurkitu inprimagailuak aukerak paper birtual hutsa betetzen du eta ez du inoiz aldatzen zuk ezarritakoa.
@@ -944,6 +946,26 @@ duress_on	Larrialdi-desblokeo PINa piztuta dago
 duress_off	Larrialdi-desblokeo PINa itzalita dago
 duress_saved	Larrialdi-desblokeo PINa gordeta
 duress_cleared	Larrialdi-desblokeo PINa itzalita
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI zenbatekoa
 void	Baliogabetu
 write_off_ap	Ezabatu AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Elementu txantiloiak
 items_tmpl_help	Platerak, kategoriak eta argazkiak zure menurako. Dendaren ezarpenak eta langileak dauden bezala geratzen dira.
 public_tmpl_help	Edonork deskarga ditzakeen hasierako menuak. Behin internet behar da.
 private_tmpl_help	Zure Khaynjo kontaktuaren 12 digituko kode batekin babestutako bezero-menuak.
-print_head_dots	Inprimatze-buruaren zabalera (puntuak)
-print_head_dots_help	Buru termikoaren zabalerako puntuak: 384 58 mm-ko inprimagailu gehienetan, 576 80 mm-koetan, 832 104 mm-ko batzuetan (ikusi eskuliburua). ESC/POS-rako soilik. Tiket zabalago bat burua amaitzen den lekuan mozten da, hurrengo lerrora igaro beharrean. Hutsik: marraztu bezala bidaltzen da.
+settings_sec_sms	Tokiko SMS
+sms_local_help	Telefonoan: ireki SMS Gateway, baimendu app berria, idatzi 6 digituko kodea. Wi-Fi bera. Telefonorik gabe SMSa ilaran geratzen da eta mostradorea jarraitzen du.
+sms_local_code_ph	6 digituko baimen-kodea
+sms_local_pair	Parekatu telefonoa
+sms_local_forget	Ahaztu telefonoa
+sms_local_unpaired	Telefonorik ez dago parekatuta — SMSa ilaran dago
+sms_local_paired	Parekatuta: {url}
+sms_local_server_only	Parekatu SMS telefonoa dendako gailuan
+sms_local_pairing	Telefonoa Wi-Fi sarean bilatzen...
+sms_local_paired_ok	Telefonoa parekatuta. Ilarako SMSa bidaliko da.
+sms_local_forgotten	SMS telefonoa ahaztuta. Mezuak ilaran geratzen dira.
+sms_local_bad_code	Idatzi SMS Gatewayko 6 digituko kodea
+sms_local_busy	Telefonoa dagoeneko bilatzen ari da
+sms_local_not_allowed	Ezin da SMS parekatzea aldatu

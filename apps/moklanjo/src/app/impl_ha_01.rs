@@ -1148,14 +1148,14 @@ impl App {
                 if item.button(cx, ids!(pick)).clicked(actions) {
                     if let Some(id) = id.clone() {
                         if let Err(e) = self.activate_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }
                 if item.button(cx, ids!(remove)).clicked(actions) {
                     if let Some(id) = id {
                         if let Err(e) = self.delete_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }

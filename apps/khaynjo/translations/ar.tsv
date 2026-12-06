@@ -827,6 +827,8 @@ virtual_width_mm	العرض الافتراضي (mm)
 virtual_length_mm	الطول الافتراضي (mm)
 reported_width_mm	العرض المُبلَّغ (mm)
 reported_length_mm	الطول المُبلَّغ (mm)
+print_head_dots	عرض رأس الطباعة (نقاط)
+print_head_dots_help	عدد النقاط عبر الرأس الحراري — 384 في معظم طابعات 58 مم، و576 في معظم طابعات 80 مم، و832 في بعض طابعات 104 مم (راجع دليلها). لـ ESC/POS فقط. يُقصّ الإيصال الأعرض عند حافة الرأس ولا يُلفّ إلى السطر التالي. فارغ: يُرسل كما رُسم.
 reported_paper	المُبلَّغ: {paper}
 virtual_paper	الافتراضي: {paper}
 printer_paper_help	المُبلَّغ هو الورق المضبوط عليه برنامج تشغيل هذه الطابعة؛ التطبيق يقرؤه فقط، و«غير متاح» تعني أنه لا يوجد برنامج تشغيل يُسأل. الافتراضي هو الورق الذي تقول إنه موجود فعلاً في الطابعة، بالمليمتر؛ الطول الفارغ يعني لفة. الطابعة تطبع على ورقها هي؛ والورق الافتراضي يخبر التطبيق كم من ذلك ورق حقيقي، للمعاينة وطول الصفحة وموضع الإيصال. «ابحث عن الطابعات» يملأ الورق الافتراضي الفارغ ولا يغيّر أبداً ما ضبطته أنت.
@@ -944,6 +946,26 @@ duress_on	رمز الطوارئ مفعّل
 duress_off	رمز الطوارئ متوقف
 duress_saved	تم حفظ رمز الطوارئ
 duress_cleared	تم إيقاف رمز الطوارئ
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	مبلغ UPI
 void	إلغاء
 write_off_ap	اشطب AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	قوالب الأصناف
 items_tmpl_help	أطباق وفئات وصور لقائمتك. تبقى إعدادات المتجر والموظفون كما هم.
 public_tmpl_help	قوائم بداية يمكن لأي شخص تنزيلها. تحتاج إلى الإنترنت مرة واحدة.
 private_tmpl_help	قوائم عملاء محمية برمز من 12 رقمًا من جهة اتصالك في Khaynjo.
-print_head_dots	عرض رأس الطباعة (نقاط)
-print_head_dots_help	عدد النقاط عبر الرأس الحراري — 384 في معظم طابعات 58 مم، و576 في معظم طابعات 80 مم، و832 في بعض طابعات 104 مم (راجع دليلها). لـ ESC/POS فقط. يُقصّ الإيصال الأعرض عند حافة الرأس ولا يُلفّ إلى السطر التالي. فارغ: يُرسل كما رُسم.
+settings_sec_sms	رسائل SMS المحلية
+sms_local_help	على الهاتف: افتح SMS Gateway، اسمح لتطبيق جديد، ثم اكتب الرمز من 6 أرقام هنا. نفس شبكة Wi-Fi. بلا هاتف مقترن تبقى الرسائل في الانتظار ويستمر الصندوق.
+sms_local_code_ph	رمز السماح من 6 أرقام
+sms_local_pair	إقران الهاتف
+sms_local_forget	نسيان الهاتف
+sms_local_unpaired	لا هاتف مقترن — تبقى الرسائل في الانتظار
+sms_local_paired	مقترن: {url}
+sms_local_server_only	أقرن هاتف الرسائل على جهاز المتجر
+sms_local_pairing	جارٍ البحث عن الهاتف على Wi-Fi...
+sms_local_paired_ok	تم إقران الهاتف. ستُرسل الرسائل المنتظرة.
+sms_local_forgotten	نُسي هاتف الرسائل. تبقى الرسائل في الانتظار.
+sms_local_bad_code	أدخل الرمز من 6 أرقام من SMS Gateway
+sms_local_busy	البحث عن الهاتف جارٍ بالفعل
+sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل

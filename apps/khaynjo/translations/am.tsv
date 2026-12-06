@@ -827,6 +827,8 @@ virtual_width_mm	ምናባዊ ስፋት (mm)
 virtual_length_mm	ምናባዊ ርዝመት (mm)
 reported_width_mm	የተዘገበ ስፋት (mm)
 reported_length_mm	የተዘገበ ርዝመት (mm)
+print_head_dots	የማተሚያ ራስ ስፋት (ነጥቦች)
+print_head_dots_help	በሙቀት ራሱ ላይ ያሉ ነጥቦች ብዛት — በአብዛኛዎቹ 58 mm ማተሚያዎች 384፣ በአብዛኛዎቹ 80 mm 576፣ በአንዳንድ 104 mm 832 (መመሪያውን ይመልከቱ)። ለ ESC/POS ብቻ። ከዚህ የሰፋ ደረሰኝ በራሱ ጠርዝ ላይ ይቆረጣል እንጂ ወደ ቀጣዩ መስመር አይታጠፍም። ባዶ፦ እንደተሳለ ይላካል።
 reported_paper	የተዘገበ፦ {paper}
 virtual_paper	ምናባዊ፦ {paper}
 printer_paper_help	የተዘገበ ማለት የዚህ ማተሚያ ድራይቨር የተቀናበረበት ወረቀት ነው፤ መተግበሪያው ያነበዋል ብቻ፣ “የለም” ማለት የሚጠየቅ ድራይቨር የለም ማለት ነው። ምናባዊ ማለት በማተሚያው ውስጥ በእርግጥ አለ የምትለው ወረቀት ነው፣ በ mm፤ ባዶ ርዝመት ጥቅል ነው። ማተሚያው በራሱ ወረቀት ላይ ያትማል፤ ምናባዊው ወረቀት ከዚያ ውስጥ ምን ያህሉ እውነተኛ ወረቀት እንደሆነ ለመተግበሪያው ይነግረዋል፣ ለቅድመ እይታ፣ ለገጽ ርዝመት እና ለደረሰኙ ቦታ። ማተሚያዎችን ፈልግ ባዶ ምናባዊ ወረቀትን ይሞላል፣ አንተ ያቀናበርከውን ግን ፈጽሞ አይቀይርም።
@@ -944,6 +946,26 @@ duress_on	የአደጋ ጊዜ መክፈቻ ፒን በርቷል
 duress_off	የአደጋ ጊዜ መክፈቻ ፒን ጠፍቷል
 duress_saved	የአደጋ ጊዜ መክፈቻ ፒን ተቀምጧል
 duress_cleared	የአደጋ ጊዜ መክፈቻ ፒን ጠፍቷል
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	የ UPI መጠን
 void	ሰርዝ
 write_off_ap	AP ሰርዝ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	የዕቃ አብነቶች
 items_tmpl_help	ለምናሌዎ ምግቦች፣ ምድቦች እና ፎቶዎች። የሱቅ ቅንብሮች እና ሰራተኞች እንዳሉ ይቆያሉ።
 public_tmpl_help	ማንም ሊያወርዳቸው የሚችሉ መነሻ ምናሌዎች። አንድ ጊዜ ኢንተርኔት ያስፈልጋል።
 private_tmpl_help	ከKhaynjo አገናኝዎ በሚመጣ ባለ 12 አሃዝ ኮድ የተቆለፉ የደንበኛ ምናሌዎች።
-print_head_dots	የማተሚያ ራስ ስፋት (ነጥቦች)
-print_head_dots_help	በሙቀት ራሱ ላይ ያሉ ነጥቦች ብዛት — በአብዛኛዎቹ 58 mm ማተሚያዎች 384፣ በአብዛኛዎቹ 80 mm 576፣ በአንዳንድ 104 mm 832 (መመሪያውን ይመልከቱ)። ለ ESC/POS ብቻ። ከዚህ የሰፋ ደረሰኝ በራሱ ጠርዝ ላይ ይቆረጣል እንጂ ወደ ቀጣዩ መስመር አይታጠፍም። ባዶ፦ እንደተሳለ ይላካል።
+settings_sec_sms	የአካባቢ SMS
+sms_local_help	ስልኩ ላይ፡ SMS Gateway ክፈት፣ አዲስ መተግበሪያ ፍቀድ፣ ባለ 6 አሃዝ ኮዱን እዚህ ጻፍ። አንድ Wi-Fi። ስልክ ካልተጣመረ SMS በወረፋ ይቆያል፣ ቆጣሪውም ይቀጥላል።
+sms_local_code_ph	ባለ 6 አሃዝ ፍቃድ ኮድ
+sms_local_pair	ስልክ አጣምር
+sms_local_forget	ስልኩን እርሳ
+sms_local_unpaired	ስልክ አልተጣመረም — SMS በወረፋ ይቆያል
+sms_local_paired	ተጣምሯል፡ {url}
+sms_local_server_only	የ SMS ስልኩን በሱቁ መሣሪያ ላይ አጣምር
+sms_local_pairing	ስልኩን በ Wi-Fi ላይ በመፈለግ ላይ...
+sms_local_paired_ok	ስልኩ ተጣምሯል። የተጠበቀ SMS ይላካል።
+sms_local_forgotten	የ SMS ስልክ ተረስቷል። መልዕክቶች በወረፋ ይቆያሉ።
+sms_local_bad_code	ከ SMS Gateway የ 6 አሃዝ ኮድ አስገባ
+sms_local_busy	ስልኩን አስቀድሞ በመፈለግ ላይ ነው
+sms_local_not_allowed	የ SMS ጥምረትን መቀየር አይፈቀድም

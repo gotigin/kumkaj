@@ -827,6 +827,8 @@ virtual_width_mm	Virtual na lapad (mm)
 virtual_length_mm	Virtual na haba (mm)
 reported_width_mm	Iniulat na lapad (mm)
 reported_length_mm	Iniulat na haba (mm)
+print_head_dots	Lapad ng print head (tuldok)
+print_head_dots_help	Mga tuldok sa lapad ng thermal head — 384 sa karamihan ng 58 mm na printer, 576 sa karamihan ng 80 mm, 832 sa ilang 104 mm (tingnan ang manual). Para lang sa ESC/POS. Ang mas malapad na resibo ay pinuputol sa gilid ng head sa halip na ibalot sa susunod na linya. Blangko: ipapadala ayon sa guhit.
 reported_paper	Iniulat: {paper}
 virtual_paper	Virtual na papel: {paper}
 printer_paper_help	Ang iniulat ay ang papel kung saan nakatakda ang driver ng printer na ito; binabasa lang ito ng app, at ang N/A ay nangangahulugang walang driver na matatanong. Ang virtual ay ang papel na sinasabi mong talagang nasa printer, sa mm; ang blangkong haba ay rolyo. Nagpi-print ang printer sa sarili nitong papel; sinasabi ng virtual na papel sa app kung gaano karami roon ang totoong papel, para sa preview, haba ng pahina at puwesto ng resibo. Pinupunan ng Maghanap ng mga printer ang blangkong virtual na papel at hindi kailanman binabago ang itinakda mo.
@@ -944,6 +946,26 @@ duress_on	Naka-on ang emergency unlock PIN
 duress_off	Naka-off ang emergency unlock PIN
 duress_saved	Na-save ang emergency unlock PIN
 duress_cleared	Naka-off ang emergency unlock PIN
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI halaga
 void	Kanselahin
 write_off_ap	Isulat ang AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Mga template ng item
 items_tmpl_help	Mga putahe, kategorya at larawan para sa menu mo. Mananatili ang settings ng tindahan at ang staff.
 public_tmpl_help	Mga panimulang menu na puwedeng i-download ng kahit sino. Kailangan ng internet nang isang beses.
 private_tmpl_help	Mga menu ng kliyente na naka-lock sa 12-digit na code mula sa iyong Khaynjo contact.
-print_head_dots	Lapad ng print head (tuldok)
-print_head_dots_help	Mga tuldok sa lapad ng thermal head — 384 sa karamihan ng 58 mm na printer, 576 sa karamihan ng 80 mm, 832 sa ilang 104 mm (tingnan ang manual). Para lang sa ESC/POS. Ang mas malapad na resibo ay pinuputol sa gilid ng head sa halip na ibalot sa susunod na linya. Blangko: ipapadala ayon sa guhit.
+settings_sec_sms	Lokal na SMS
+sms_local_help	Sa telepono: buksan ang SMS Gateway, payagan ang bagong app, ilagay ang 6 na digit na code. Parehong Wi-Fi. Kung walang telepono, nananatili ang SMS sa pila at tuloy ang counter.
+sms_local_code_ph	6 na digit na code ng pahintulot
+sms_local_pair	Ipares ang telepono
+sms_local_forget	Kalimutan ang telepono
+sms_local_unpaired	Walang nakapares na telepono — nananatili ang SMS sa pila
+sms_local_paired	Naka-pares: {url}
+sms_local_server_only	Ipares ang SMS telepono sa device ng tindahan
+sms_local_pairing	Hinahanap ang telepono sa Wi-Fi...
+sms_local_paired_ok	Naka-pares ang telepono. Papadala ang SMS sa pila.
+sms_local_forgotten	Nakalimutan ang SMS telepono. Mananatili ang mensahe sa pila.
+sms_local_bad_code	Ilagay ang 6 na digit na code mula sa SMS Gateway
+sms_local_busy	Hinahanap na ang telepono
+sms_local_not_allowed	Hindi puwedeng baguhin ang pagpares ng SMS

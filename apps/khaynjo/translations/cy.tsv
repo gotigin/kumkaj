@@ -827,6 +827,8 @@ virtual_width_mm	Lled rhithwir (mm)
 virtual_length_mm	Hyd rhithwir (mm)
 reported_width_mm	Lled a adroddwyd (mm)
 reported_length_mm	Hyd a adroddwyd (mm)
+print_head_dots	Lled y pen argraffu (dotiau)
+print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.
 reported_paper	Adroddwyd: {paper}
 virtual_paper	Rhithwir: {paper}
 printer_paper_help	Adroddwyd yw'r papur y mae gyrrwr yr argraffydd hwn wedi'i osod iddo; dim ond ei ddarllen y mae'r ap, ac mae “Amh.” yn golygu nad oes gyrrwr i'w holi. Rhithwir yw'r papur rydych chi'n dweud sydd yn yr argraffydd mewn gwirionedd, mewn mm; rholyn yw hyd gwag. Mae'r argraffydd yn argraffu ar ei bapur ei hun; mae'r papur rhithwir yn dweud wrth yr ap faint ohono sy'n bapur go iawn, ar gyfer y rhagolwg, hyd y dudalen a lle'r slip. Mae Dewch o hyd i argraffwyr yn llenwi papur rhithwir gwag a byth yn newid un rydych chi wedi'i osod.
@@ -944,6 +946,26 @@ duress_on	Mae PIN datgloi argyfwng ymlaen
 duress_off	Mae PIN datgloi argyfwng i ffwrdd
 duress_saved	PIN datgloi argyfwng wedi'i gadw
 duress_cleared	PIN datgloi argyfwng wedi'i ddiffodd
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Swm UPI
 void	Diddymu
 write_off_ap	Diddymu AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Templedi eitemau
 items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
 public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
 private_tmpl_help	Bwydlenni cleientiaid wedi'u cloi â chod 12 digid gan eich cyswllt Khaynjo.
-print_head_dots	Lled y pen argraffu (dotiau)
-print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.
+settings_sec_sms	SMS lleol
+sms_local_help	Ar y ffôn: agorwch SMS Gateway, caniatewch ap newydd, teipiwch y cod 6 digid. Yr un Wi-Fi. Heb ffôn, erys SMS yn y ciw ac mae'r cownter yn parhau.
+sms_local_code_ph	Cod caniatâd 6 digid
+sms_local_pair	Paru'r ffôn
+sms_local_forget	Anghofio'r ffôn
+sms_local_unpaired	Dim ffôn wedi'i baru — erys SMS yn y ciw
+sms_local_paired	Wedi paru: {url}
+sms_local_server_only	Parwch y ffôn SMS ar ddyfais y siop
+sms_local_pairing	Yn chwilio am y ffôn ar Wi-Fi...
+sms_local_paired_ok	Ffôn wedi'i baru. Bydd SMS yn y ciw yn mynd.
+sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
+sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
+sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
+sms_local_not_allowed	Ni chewch newid paru SMS

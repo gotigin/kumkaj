@@ -827,6 +827,8 @@ virtual_width_mm	ವರ್ಚುವಲ್ ಅಗಲ (mm)
 virtual_length_mm	ವರ್ಚುವಲ್ ಉದ್ದ (mm)
 reported_width_mm	ವರದಿ ಆಯಿನ ಅಗಲ (mm)
 reported_length_mm	ವರದಿ ಆಯಿನ ಉದ್ದ (mm)
+print_head_dots	ಪ್ರಿಂಟ್ ಹೆಡ್‌ದ ಅಗಲ (ಚುಕ್ಕಿಲು)
+print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ದ ಅಡ್ಡಟ್ ಚುಕ್ಕಿಲು — ಜಾಸ್ತಿ 58 mm ಮುದ್ರಕೊಲೆಡ್ 384, ಜಾಸ್ತಿ 80 mm ಡ್ 576, ಕೆಲವು 104 mm ಡ್ 832 (ಅವೆತ್ತ ಕೈಪಿಡಿ ತೂಲೆ). ESC/POS ಗ್ ಮಾತ್ರ. ಇಂದ್ ಅಗಲ ಜಾಸ್ತಿ ಇಪ್ಪುನ ರಸೀದಿ ಹೆಡ್‌ದ ಅಂಚ್‌ಡ್ ಕತ್ತರಿಸೊಂದು, ಮುಟ್ಟದ ಸಾಲ್‌ಗ್ ಸುತ್ತಂದ್. ಖಾಲಿ: ಬರೆತ್ತಿನಂಚೆ ಕಳುಹುಂಡು.
 reported_paper	ವರದಿ ಆಯಿನವು: {paper}
 virtual_paper	ವರ್ಚುವಲ್: {paper}
 printer_paper_help	ವರದಿ ಆಯಿನವು ಪಂಡ ಈ ಮುದ್ರಕೊದ ಡ್ರೈವರ್ ಸೆಟ್ ಆಯಿನ ಕಾಗದ; ಅಪ್ಲಿಕೇಶನ್ ಅವೆನ್ ಓದುನ ಮಾತ್ರ, ಬುಕ್ಕ “ಇಜ್ಜಿ” ಪಂಡ ಕೇನರೆ ಡ್ರೈವರ್ ಇಜ್ಜಿ ಪನ್ಪಿ ಅರ್ಥ. ವರ್ಚುವಲ್ ಪಂಡ ಮುದ್ರಕೊಡು ನಿಜವಾದ್ ಉಂಡು ಪಂದ್ ಈರ್ ಪನ್ಪಿ ಕಾಗದ, mm ಡ್; ಖಾಲಿ ಉದ್ದ ಪಂಡ ರೋಲ್. ಮುದ್ರಕ ಅಯಿತ ಸ್ವಂತ ಕಾಗದೊದ ಮಿತ್ತ್ ಮುದ್ರಣ ಮಲ್ಪುಂಡು; ವರ್ಚುವಲ್ ಕಾಗದ ಅಯಿಟ್ ಏತ್ ನಿಜ ಕಾಗದ ಪಂದ್ ಅಪ್ಲಿಕೇಶನ್ ಗ್ ಪನ್ಪುಂಡು, ಮುನ್ನೋಟ, ಪುಟೊದ ಉದ್ದ ಬುಕ್ಕ ಚೀಟಿದ ಜಾಗೆಗಾದ್. ಮುದ್ರಕೊಲೆನ್ ತೂಲೆ ಖಾಲಿ ವರ್ಚುವಲ್ ಕಾಗದೊನು ಭರ್ತಿ ಮಲ್ಪುಂಡು ಬುಕ್ಕ ಈರ್ ದೀತಿನ ಕಾಗದೊನು ಒರಾಯಿಲಾ ಬದಲ್ ಮಲ್ಪುಜಿ.
@@ -944,6 +946,26 @@ duress_on	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆನ್ ಆತ್ಂಡ
 duress_off	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆಫ್ ಆತ್ಂಡ್
 duress_saved	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಉಳಿತಾಯ ಆತ್ಂಡ್
 duress_cleared	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆಫ್ ಆತ್ಂಡ್
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ಮೊತ್ತ
 void	ರದ್ದು
 write_off_ap	ಎಪಿನ್ ಬರೆಲೆ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ಐಟಂ ಟೆಂಪ್ಲೇಟ್ಲು
 items_tmpl_help	ಇರೆನ ಮೆನುಗು ವನಸ್, ವರ್ಗೊಲು ಬೊಕ್ಕ ಫೋಟೊಲು. ಅಂಗಡಿದ ಸೆಟ್ಟಿಂಗ್ಲು ಬೊಕ್ಕ ಕೆಲಸದಕುಲು ಇತ್ತಿಲೆಕ್ಕನೇ ಉಪ್ಪುವೆರ್.
 public_tmpl_help	ಏರ್ ಬೇಕಾಂಡಲ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪೊಲಿ ಸುರುತ ಮೆನುಲು. ಒರ ಇಂಟರ್ನೆಟ್ ಬೋಡು.
 private_tmpl_help	ಇರೆನ Khaynjo ಸಂಪರ್ಕೊಡ್ದ್ ಬರ್ಪಿನ 12 ಅಂಕೆದ ಕೋಡ್‌ಡ್ ರಕ್ಷಣೆ ಆಯಿನ ಗಿರಾಕಿ ಮೆನುಲು.
-print_head_dots	ಪ್ರಿಂಟ್ ಹೆಡ್‌ದ ಅಗಲ (ಚುಕ್ಕಿಲು)
-print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ದ ಅಡ್ಡಟ್ ಚುಕ್ಕಿಲು — ಜಾಸ್ತಿ 58 mm ಮುದ್ರಕೊಲೆಡ್ 384, ಜಾಸ್ತಿ 80 mm ಡ್ 576, ಕೆಲವು 104 mm ಡ್ 832 (ಅವೆತ್ತ ಕೈಪಿಡಿ ತೂಲೆ). ESC/POS ಗ್ ಮಾತ್ರ. ಇಂದ್ ಅಗಲ ಜಾಸ್ತಿ ಇಪ್ಪುನ ರಸೀದಿ ಹೆಡ್‌ದ ಅಂಚ್‌ಡ್ ಕತ್ತರಿಸೊಂದು, ಮುಟ್ಟದ ಸಾಲ್‌ಗ್ ಸುತ್ತಂದ್. ಖಾಲಿ: ಬರೆತ್ತಿನಂಚೆ ಕಳುಹುಂಡು.
+settings_sec_sms	ಜಾಗದ SMS
+sms_local_help	ಫೋನ್‌ಡ್: SMS Gateway ದೆಪ್ಪುಲೆ, ಪೊಸ ಆಪ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಲೆ, 6 ಅಂಕೆದ ಕೋಡ್ ಬರೆಲೆ. ಅವೆ Wi-Fi. ಫೋನ್ ಸೇರ್ಪಾವಂದಿನ SMS ಸಾಲಿಡ್ ಉಂಡು, ಕೌಂಟರ್ ನಡಪುಂಡು.
+sms_local_code_ph	6 ಅಂಕೆದ ಅನುಮತಿ ಕೋಡ್
+sms_local_pair	ಫೋನ್ ಸೇರ್ಪಾಲೆ
+sms_local_forget	ಫೋನ್ ಮರಪುಲೆ
+sms_local_unpaired	ಒಂಜಿ ಫೋನ್‌ಲಾ ಸೇರ್ಪಾವಂದ್ — SMS ಸಾಲಿಡ್
+sms_local_paired	ಸೇರ್ಪಾಂಡ್: {url}
+sms_local_server_only	ಅಂಗಡಿದ ಸಾಧನೊಡು SMS ಫೋನ್ ಸೇರ್ಪಾಲೆ
+sms_local_pairing	Wi-Fi ಡ್ ಫೋನ್ ನಾಡೊಂದುಲ್ಲೆರ್...
+sms_local_paired_ok	ಫೋನ್ ಸೇರ್ಪಾಂಡ್. ಸಾಲಿದ SMS ಪೋಪುಂಡು.
+sms_local_forgotten	SMS ಫೋನ್ ಮರತ್ಂಡ್. ಸಂದೇಶೊಲು ಸಾಲಿಡ್ ಉಪ್ಪುಂಡು.
+sms_local_bad_code	SMS Gateway ದ 6 ಅಂಕೆದ ಕೋಡ್ ಬರೆಲೆ
+sms_local_busy	ಫೋನ್ ದುಂಬೇ ನಾಡೊಂದುಲ್ಲೆರ್
+sms_local_not_allowed	SMS ಸೇರ್ಪಾವುನೆನ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಅನುಮತಿ ಇಜ್ಜಿ

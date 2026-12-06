@@ -827,6 +827,8 @@ virtual_width_mm	Wirtual ini (mm)
 virtual_length_mm	Wirtual uzynlyk (mm)
 reported_width_mm	Habar berlen ini (mm)
 reported_length_mm	Habar berlen uzynlyk (mm)
+print_head_dots	Çap kellesiniň ini (nokat)
+print_head_dots_help	Termo kellesiniň ini boýunça nokatlar — 58 mm printerleriň köpüsinde 384, 80 mm-iň köpüsinde 576, käbir 104 mm-de 832 (gollanmasyna serediň). Diňe ESC/POS üçin. Has giň çek kellesiniň gyrasynda kesilýär, indiki setire geçirilmeýär. Boş: çekilişi ýaly iberilýär.
 reported_paper	Habar berlen: {paper}
 virtual_paper	Wirtual: {paper}
 printer_paper_help	Habar berlen — bu printeriň draýweriniň sazlanan kagyzy; programma ony diňe okaýar, “N / A.” bolsa soralmaly draýweriň ýokdugyny aňladýar. Wirtual — printerde hakykatdan bar diýip siziň aýdýan kagyzyňyz, mm-de; boş uzynlyk rulondyr. Printer öz kagyzyna çap edýär; wirtual kagyz programma onuň näçesiniň hakyky kagyzdygyny aýdýar: deslapky görnüş, sahypanyň uzynlygy we çegiň ýeri üçin. Printerleri tapyň boş wirtual kagyzy doldurýar we siziň bellän kagyzyňyzy hiç haçan üýtgetmeýär.
@@ -944,6 +946,26 @@ duress_on	Gyssagly gulpy PIN açyk
 duress_off	Gyssagly gulpy PIN öçürildi
 duress_saved	Gyssagly gulpy açmak PIN ýatda saklandy
 duress_cleared	Gyssagly gulpy PIN öçürdi
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI mukdary
 void	Ýatyr
 write_off_ap	AP ýazyň
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Haryt şablonlary
 items_tmpl_help	Menýuňyz üçin naharlar, kategoriýalar we suratlar. Dükan sazlamalary we işgärler bolşy ýaly galýar.
 public_tmpl_help	Islendik adamyň ýükläp bilýän başlangyç menýulary. Internet bir gezek gerek.
 private_tmpl_help	Khaynjo aragatnaşygyňyzdan gelen 12 sanly kod bilen goralýan müşderi menýulary.
-print_head_dots	Çap kellesiniň ini (nokat)
-print_head_dots_help	Termo kellesiniň ini boýunça nokatlar — 58 mm printerleriň köpüsinde 384, 80 mm-iň köpüsinde 576, käbir 104 mm-de 832 (gollanmasyna serediň). Diňe ESC/POS üçin. Has giň çek kellesiniň gyrasynda kesilýär, indiki setire geçirilmeýär. Boş: çekilişi ýaly iberilýär.
+settings_sec_sms	Ýerli SMS
+sms_local_help	Telefonda: SMS Gateway açyň, täze programma rugsat beriň, 6 sanly kody ýazyň. Şol bir Wi-Fi. Telefon birikdirilmedik bolsa SMS nobatda galýar, kassa dowam edýär.
+sms_local_code_ph	6 sanly rugsat kody
+sms_local_pair	Telefony birikdir
+sms_local_forget	Telefony ýatdan çykar
+sms_local_unpaired	Telefon birikdirilmedi — SMS nobatda
+sms_local_paired	Birikdirildi: {url}
+sms_local_server_only	SMS telefonyny dükan enjamynda birikdiriň
+sms_local_pairing	Telefon Wi-Fi-de gözlenýär...
+sms_local_paired_ok	Telefon birikdirildi. Nobatdaky SMS gider.
+sms_local_forgotten	SMS telefony ýatdan çykaryldy. Habarlar nobatda galýar.
+sms_local_bad_code	SMS Gateway-den 6 sanly kody ýazyň
+sms_local_busy	Telefon eýýäm gözlenýär
+sms_local_not_allowed	SMS birikmesini üýtgetmäge rugsat ýok

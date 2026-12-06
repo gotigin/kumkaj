@@ -10,8 +10,7 @@
 //!
 //! `servers.json` holds the list and which server was opened last (`active_id`).
 //!
-//! Printers stay in the install-level `printers.json` for now (see
-//! `print_share`). Several shops on one install currently share that file.
+//! Printers are per desk too: `servers/{id}/printers.json` (see `print_share`).
 
 use crate::domain::new_id;
 use crate::store::{self, Store};
@@ -130,6 +129,9 @@ pub fn create_local_server(base: &Path, name: &str) -> Result<(LocalServerInfo, 
     }
     let store = Store::open_path(&db)?;
     let _ = store.set_device_role("server");
+    // A new desk starts with printers of its own (none yet) — never the
+    // install folder's old shared file.
+    crate::print_share::start_own_printers(&db);
     let label = {
         let trimmed = name.trim();
         if trimmed.is_empty() {

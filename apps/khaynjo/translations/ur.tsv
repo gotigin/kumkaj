@@ -827,6 +827,8 @@ virtual_width_mm	ورچوئل چوڑائی (mm)
 virtual_length_mm	ورچوئل لمبائی (mm)
 reported_width_mm	بتائی گئی چوڑائی (mm)
 reported_length_mm	بتائی گئی لمبائی (mm)
+print_head_dots	پرنٹ ہیڈ کی چوڑائی (ڈاٹ)
+print_head_dots_help	تھرمل ہیڈ کے آر پار ڈاٹس کی تعداد — زیادہ تر 58 mm پرنٹرز میں 384، زیادہ تر 80 mm میں 576، کچھ 104 mm میں 832 (اس کا مینول دیکھیں)۔ صرف ESC/POS کے لیے۔ اس سے چوڑی پرچی ہیڈ کے کنارے پر کٹ جاتی ہے، اگلی لائن میں نہیں لپیٹی جاتی۔ خالی: جیسی بنی ویسی بھیجی جاتی ہے۔
 reported_paper	بتایا گیا: {paper}
 virtual_paper	ورچوئل: {paper}
 printer_paper_help	بتایا گیا وہ کاغذ ہے جس پر اس پرنٹر کا ڈرائیور سیٹ ہے؛ ایپ اسے صرف پڑھتی ہے، اور “نہیں” کا مطلب ہے کہ پوچھنے کے لیے کوئی ڈرائیور نہیں ہے۔ ورچوئل وہ کاغذ ہے جو آپ کہتے ہیں کہ واقعی پرنٹر میں ہے، mm میں؛ خالی لمبائی کا مطلب رول ہے۔ پرنٹر اپنے کاغذ پر چھاپتا ہے؛ ورچوئل کاغذ ایپ کو بتاتا ہے کہ اس میں سے کتنا اصل کاغذ ہے، پیش منظر، صفحے کی لمبائی اور پرچی کی جگہ کے لیے۔ پرنٹر تلاش کریں خالی ورچوئل کاغذ بھرتا ہے اور آپ کا طے کیا ہوا کاغذ کبھی نہیں بدلتا۔
@@ -944,6 +946,26 @@ duress_on	ہنگامی ان لاک PIN آن ہے
 duress_off	ہنگامی ان لاک PIN آف ہے
 duress_saved	ہنگامی ان لاک PIN محفوظ ہو گیا
 duress_cleared	ہنگامی ان لاک PIN بند کر دیا
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI رقم
 void	منسوخ کریں
 write_off_ap	AP معاف کریں
@@ -1464,5 +1486,17 @@ items_tmpl_heading	آئٹم ٹیمپلیٹس
 items_tmpl_help	آپ کے مینو کے لیے پکوان، زمرے اور تصاویر۔ دکان کی ترتیبات اور عملہ جیسے ہیں ویسے ہی رہتے ہیں۔
 public_tmpl_help	ابتدائی مینو جنہیں کوئی بھی ڈاؤن لوڈ کر سکتا ہے۔ ایک بار انٹرنیٹ چاہیے۔
 private_tmpl_help	آپ کے Khaynjo رابطے سے ملنے والے 12 ہندسوں کے کوڈ سے محفوظ گاہک مینو۔
-print_head_dots	پرنٹ ہیڈ کی چوڑائی (ڈاٹ)
-print_head_dots_help	تھرمل ہیڈ کے آر پار ڈاٹس کی تعداد — زیادہ تر 58 mm پرنٹرز میں 384، زیادہ تر 80 mm میں 576، کچھ 104 mm میں 832 (اس کا مینول دیکھیں)۔ صرف ESC/POS کے لیے۔ اس سے چوڑی پرچی ہیڈ کے کنارے پر کٹ جاتی ہے، اگلی لائن میں نہیں لپیٹی جاتی۔ خالی: جیسی بنی ویسی بھیجی جاتی ہے۔
+settings_sec_sms	مقامی SMS
+sms_local_help	فون پر: SMS Gateway کھولیں، نئی ایپ کو اجازت دیں، 6 ہندسوں کا کوڈ لکھیں۔ وہی Wi-Fi۔ فون جڑا نہ ہو تو SMS قطار میں رہتا ہے اور کاؤنٹر چلتا رہتا ہے۔
+sms_local_code_ph	6 ہندسوں کا اجازت کوڈ
+sms_local_pair	فون جوڑیں
+sms_local_forget	فون بھول جائیں
+sms_local_unpaired	کوئی فون نہیں جڑا — SMS قطار میں ہے
+sms_local_paired	جڑ گیا: {url}
+sms_local_server_only	دکان کے آلے پر SMS فون جوڑیں
+sms_local_pairing	Wi-Fi پر فون ڈھونڈا جا رہا ہے...
+sms_local_paired_ok	فون جڑ گیا۔ قطار کا SMS جائے گا۔
+sms_local_forgotten	SMS فون بھلا دیا گیا۔ پیغام قطار میں رہیں گے۔
+sms_local_bad_code	SMS Gateway کا 6 ہندسوں کا کوڈ لکھیں
+sms_local_busy	فون پہلے سے ڈھونڈا جا رہا ہے
+sms_local_not_allowed	SMS جوڑی بدلنے کی اجازت نہیں

@@ -935,3 +935,17 @@ bill_logo_solid	Soladach
 bill_logo_shaded	Scáthaithe
 print_head_dots	Leithead an chinn priontála (poncanna)
 print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.
+settings_sec_sms	SMS áitiúil
+sms_local_help	Ar an bhfón: oscail SMS Gateway, ceadaigh aip nua, clóscríobh an cód 6 dhigit. An Wi-Fi céanna. Gan fón, fanann an SMS sa scuaine agus leanann an cuntair.
+sms_local_code_ph	Cód ceada 6 dhigit
+sms_local_pair	Péireáil an fón
+sms_local_forget	Déan dearmad ar an bhfón
+sms_local_unpaired	Níl fón péireáilte — fanann an SMS sa scuaine
+sms_local_paired	Péireáilte: {url}
+sms_local_server_only	Péireáil fón SMS ar ghléas na siopa
+sms_local_pairing	Ag lorg an fhóin ar Wi-Fi...
+sms_local_paired_ok	Fón péireáilte. Rachaidh an SMS sa scuaine.
+sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
+sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
+sms_local_busy	Tá an fón á lorg cheana
+sms_local_not_allowed	Níl cead an phéireáil SMS a athrú

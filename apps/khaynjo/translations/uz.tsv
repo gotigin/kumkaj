@@ -827,6 +827,8 @@ virtual_width_mm	Virtual kenglik (mm)
 virtual_length_mm	Virtual uzunlik (mm)
 reported_width_mm	Xabar qilingan kenglik (mm)
 reported_length_mm	Xabar qilingan uzunlik (mm)
+print_head_dots	Chop etish kallagining kengligi (nuqta)
+print_head_dots_help	Termokallak bo'ylab nuqtalar soni — 58 mm printerlarning ko'pida 384, 80 mm ning ko'pida 576, ba'zi 104 mm da 832 (qo'llanmaga qarang). Faqat ESC/POS uchun. Kengroq chek kallak chetida kesiladi, keyingi qatorga o'tmaydi. Bo'sh: chizilganidek yuboriladi.
 reported_paper	Xabar qilingan: {paper}
 virtual_paper	Virtual qogʻoz: {paper}
 printer_paper_help	Xabar qilingan — bu printer drayveri sozlangan qogʻoz; ilova uni faqat oʻqiydi, „yoʻq“ esa soʻraladigan drayver yoʻqligini bildiradi. Virtual — printerda haqiqatan bor deb siz aytgan qogʻoz, mm da; boʻsh uzunlik — rulon. Printer oʻz qogʻoziga chop etadi; virtual qogʻoz ilovaga uning qancha qismi haqiqiy qogʻoz ekanini aytadi: oldindan koʻrish, sahifa uzunligi va chek joyi uchun. Printerlarni topish boʻsh virtual qogʻozni toʻldiradi va siz belgilaganini hech qachon oʻzgartirmaydi.
@@ -944,6 +946,26 @@ duress_on	Favqulodda qulf ochish PIN yoniq
 duress_off	Favqulodda qulf ochish PIN oʻchiq
 duress_saved	Favqulodda qulf ochish PIN saqlandi
 duress_cleared	Favqulodda qulf ochish PIN oʻchirildi
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI summasi
 void	Bekor qilish
 write_off_ap	AP ni hisobdan chiqarish
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Mahsulot shablonlari
 items_tmpl_help	Menyungiz uchun taomlar, toifalar va rasmlar. Do'kon sozlamalari va xodimlar o'z holicha qoladi.
 public_tmpl_help	Har kim yuklab olishi mumkin bo'lgan boshlang'ich menyular. Internet bir marta kerak.
 private_tmpl_help	Khaynjo kontaktingizdan kelgan 12 xonali kod bilan himoyalangan mijoz menyulari.
-print_head_dots	Chop etish kallagining kengligi (nuqta)
-print_head_dots_help	Termokallak bo'ylab nuqtalar soni — 58 mm printerlarning ko'pida 384, 80 mm ning ko'pida 576, ba'zi 104 mm da 832 (qo'llanmaga qarang). Faqat ESC/POS uchun. Kengroq chek kallak chetida kesiladi, keyingi qatorga o'tmaydi. Bo'sh: chizilganidek yuboriladi.
+settings_sec_sms	Mahalliy SMS
+sms_local_help	Telefonda: SMS Gateway ni oching, yangi ilovaga ruxsat bering, 6 raqamli kodni yozing. Shu Wi-Fi. Telefon ulanmasa SMS navbatda qoladi, kassa ishlayveradi.
+sms_local_code_ph	6 raqamli ruxsat kodi
+sms_local_pair	Telefonni ulash
+sms_local_forget	Telefonni unutish
+sms_local_unpaired	Telefon ulanmagan — SMS navbatda
+sms_local_paired	Ulandi: {url}
+sms_local_server_only	SMS telefonini do'kon qurilmasida ulang
+sms_local_pairing	Telefon Wi-Fi da qidirilmoqda...
+sms_local_paired_ok	Telefon ulandi. Navbatdagi SMS ketadi.
+sms_local_forgotten	SMS telefoni unutildi. Xabarlar navbatda qoladi.
+sms_local_bad_code	SMS Gateway dagi 6 raqamli kodni yozing
+sms_local_busy	Telefon allaqachon qidirilmoqda
+sms_local_not_allowed	SMS ulanishini o'zgartirish mumkin emas

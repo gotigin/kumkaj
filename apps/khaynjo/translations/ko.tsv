@@ -827,6 +827,8 @@ virtual_width_mm	가상 너비 (mm)
 virtual_length_mm	가상 길이 (mm)
 reported_width_mm	보고된 너비 (mm)
 reported_length_mm	보고된 길이 (mm)
+print_head_dots	프린트 헤드 너비(도트)
+print_head_dots_help	열전사 헤드의 가로 도트 수 — 대부분의 58mm 프린터는 384, 대부분의 80mm는 576, 일부 104mm는 832입니다(설명서 참조). ESC/POS 전용입니다. 이보다 넓은 영수증은 다음 줄로 넘어가지 않고 헤드 가장자리에서 잘립니다. 비움: 그린 그대로 보냅니다.
 reported_paper	보고됨: {paper}
 virtual_paper	가상: {paper}
 printer_paper_help	보고됨은 이 프린터의 드라이버에 설정된 용지입니다. 앱은 이를 읽기만 하며, “없음”은(는) 물어볼 드라이버가 없다는 뜻입니다. 가상은 프린터에 실제로 들어 있다고 직접 지정하는 용지이며 단위는 mm입니다. 길이를 비워 두면 롤 용지입니다. 프린터는 자기 용지에 인쇄합니다. 가상 용지는 그중 어디까지가 실제 종이인지 앱에 알려 주며, 미리보기, 페이지 길이, 전표 위치에 쓰입니다. 프린터 찾기은(는) 비어 있는 가상 용지를 채우고, 직접 설정한 용지는 절대 바꾸지 않습니다.
@@ -944,6 +946,26 @@ duress_on	긴급 잠금 해제 PIN 켜짐
 duress_off	긴급 잠금 해제 PIN 꺼짐
 duress_saved	긴급 잠금 해제 PIN 저장됨
 duress_cleared	긴급 잠금 해제 PIN 꺼짐
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI 금액
 void	취소
 write_off_ap	AP 상각
@@ -1464,5 +1486,17 @@ items_tmpl_heading	품목 템플릿
 items_tmpl_help	메뉴에 넣을 요리, 카테고리, 사진. 매장 설정과 직원은 그대로 유지됩니다.
 public_tmpl_help	누구나 내려받을 수 있는 시작 메뉴. 인터넷이 한 번 필요합니다.
 private_tmpl_help	Khaynjo 담당자가 준 12자리 코드로 잠긴 고객 메뉴.
-print_head_dots	프린트 헤드 너비(도트)
-print_head_dots_help	열전사 헤드의 가로 도트 수 — 대부분의 58mm 프린터는 384, 대부분의 80mm는 576, 일부 104mm는 832입니다(설명서 참조). ESC/POS 전용입니다. 이보다 넓은 영수증은 다음 줄로 넘어가지 않고 헤드 가장자리에서 잘립니다. 비움: 그린 그대로 보냅니다.
+settings_sec_sms	매장 SMS
+sms_local_help	휴대전화에서 SMS Gateway를 열고 새 앱을 허용한 뒤 6자리 코드를 입력하세요. 같은 Wi-Fi. 전화가 연결되지 않으면 SMS는 대기열에 남고 계산대는 계속됩니다.
+sms_local_code_ph	6자리 허용 코드
+sms_local_pair	전화 연결
+sms_local_forget	전화 잊기
+sms_local_unpaired	연결된 전화 없음 — SMS는 대기열에 남음
+sms_local_paired	연결됨: {url}
+sms_local_server_only	매장 기기에서 SMS 전화를 연결
+sms_local_pairing	Wi-Fi에서 전화를 찾는 중...
+sms_local_paired_ok	전화가 연결되었습니다. 대기 SMS를 보냅니다.
+sms_local_forgotten	SMS 전화를 잊었습니다. 메시지는 대기열에 남습니다.
+sms_local_bad_code	SMS Gateway의 6자리 코드를 입력
+sms_local_busy	이미 전화를 찾는 중입니다
+sms_local_not_allowed	SMS 연결을 바꿀 수 없습니다

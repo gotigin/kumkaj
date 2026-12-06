@@ -827,6 +827,8 @@ virtual_width_mm	Virtualus plotis (mm)
 virtual_length_mm	Virtualus ilgis (mm)
 reported_width_mm	Praneštas plotis (mm)
 reported_length_mm	Praneštas ilgis (mm)
+print_head_dots	Spausdinimo galvutės plotis (taškai)
+print_head_dots_help	Taškai per terminės galvutės plotį — 384 daugumoje 58 mm spausdintuvų, 576 daugumoje 80 mm, 832 kai kuriuose 104 mm (žr. instrukciją). Tik ESC/POS. Platesnis čekis nukerpamas galvutės krašte, o ne perkeliamas į kitą eilutę. Tuščia: siunčiama taip, kaip nupiešta.
 reported_paper	Pranešta: {paper}
 virtual_paper	Virtualus: {paper}
 printer_paper_help	Praneštas – tai popierius, kuriam nustatyta šio spausdintuvo tvarkyklė; programa jį tik nuskaito, o „nėra“ reiškia, kad nėra tvarkyklės, kurios būtų galima paklausti. Virtualus – tai popierius, kuris, jūsų teigimu, iš tikrųjų yra spausdintuve, milimetrais; tuščias ilgis reiškia ritinį. Spausdintuvas spausdina ant savo popieriaus; virtualus popierius pasako programai, kiek jo yra tikras popierius – peržiūrai, puslapio ilgiui ir kvito vietai. Rasti spausdintuvus užpildo tuščią virtualų popierių ir niekada nekeičia jūsų nustatyto.
@@ -944,6 +946,26 @@ duress_on	Avarinis atrakinimo PIN įjungtas
 duress_off	Avarinis atrakinimo PIN išjungtas
 duress_saved	Avarinis atrakinimo PIN išsaugotas
 duress_cleared	Avarinis atrakinimo PIN išjungtas
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI suma
 void	Anuliuoti
 write_off_ap	Nurašyti AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Prekių šablonai
 items_tmpl_help	Patiekalai, kategorijos ir nuotraukos jūsų meniu. Parduotuvės nustatymai ir darbuotojai lieka tokie patys.
 public_tmpl_help	Pradiniai meniu, kuriuos gali atsisiųsti bet kas. Internetas reikalingas kartą.
 private_tmpl_help	Klientų meniu, užrakinti 12 skaitmenų kodu iš jūsų Khaynjo kontakto.
-print_head_dots	Spausdinimo galvutės plotis (taškai)
-print_head_dots_help	Taškai per terminės galvutės plotį — 384 daugumoje 58 mm spausdintuvų, 576 daugumoje 80 mm, 832 kai kuriuose 104 mm (žr. instrukciją). Tik ESC/POS. Platesnis čekis nukerpamas galvutės krašte, o ne perkeliamas į kitą eilutę. Tuščia: siunčiama taip, kaip nupiešta.
+settings_sec_sms	Vietinis SMS
+sms_local_help	Telefone: atidarykite SMS Gateway, leiskite naują programą, įrašykite 6 skaitmenų kodą. Tas pats Wi-Fi. Be telefono SMS lieka eilėje, o kasos darbas tęsiasi.
+sms_local_code_ph	6 skaitmenų leidimo kodas
+sms_local_pair	Susieti telefoną
+sms_local_forget	Pamiršti telefoną
+sms_local_unpaired	Telefonas nesusietas — SMS lieka eilėje
+sms_local_paired	Susieta: {url}
+sms_local_server_only	Susiekite SMS telefoną parduotuvės įrenginyje
+sms_local_pairing	Ieškoma telefono per Wi-Fi...
+sms_local_paired_ok	Telefonas susietas. Eilėje esanti SMS išeis.
+sms_local_forgotten	SMS telefonas pamirštas. Žinutės lieka eilėje.
+sms_local_bad_code	Įrašykite 6 skaitmenų kodą iš SMS Gateway
+sms_local_busy	Telefonas jau ieškomas
+sms_local_not_allowed	SMS susiejimo keisti negalima

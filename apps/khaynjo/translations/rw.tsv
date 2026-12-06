@@ -827,6 +827,8 @@ virtual_width_mm	Ubugari virtual (mm)
 virtual_length_mm	Uburebure virtual (mm)
 reported_width_mm	Ubugari bwatangajwe (mm)
 reported_length_mm	Uburebure bwatangajwe (mm)
+print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
+print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.
 reported_paper	Ibyatangajwe: {paper}
 virtual_paper	Ipapiro virtual: {paper}
 printer_paper_help	Ibyatangajwe ni impapuro porogaramu (driver) y'iyi mucapyi yashyizweho; iyi porogaramu irazisoma gusa, kandi N/A bivuga ko nta driver ihari yo kubaza. Virtual ni impapuro uvuga ko ziri muri mucapyi koko, muri mm; uburebure butanditse ni umuzingo. Mucapyi icapa ku mpapuro zayo bwite; impapuro virtual zibwira iyi porogaramu ingano yazo iriho impapuro nyazo, ku bw'igaragaza, uburebure bw'urupapuro n'aho agapapuro kajya. Shaka amacapyi yuzuza impapuro virtual zitanditse kandi ntijya ihindura izo washyizeho.
@@ -944,6 +946,26 @@ duress_on	PIN yo gufungura mu bihe by'ihutirwa irakora
 duress_off	PIN yo gufungura mu bihe by'ihutirwa irazimye
 duress_saved	PIN yo gufungura mu bihe by'ihutirwa yabitswe
 duress_cleared	PIN yo gufungura mu bihe by'ihutirwa yazimye
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Amafaranga ya UPI
 void	Siba
 write_off_ap	Siba AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Inyandikorugero z'ibintu
 items_tmpl_help	Amafunguro, ibyiciro n'amafoto bya menu yawe. Igenamiterere ry'iduka n'abakozi bigumaho uko biri.
 public_tmpl_help	Menu zo gutangiriraho umuntu wese ashobora gukuramo. Bisaba interineti rimwe.
 private_tmpl_help	Menu yakorewe iri duka.
-print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
-print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.
+settings_sec_sms	SMS yo hafi
+sms_local_help	Kuri telefoni: fungura SMS Gateway, emerera porogaramu nshya, andika kode y'imibare 6. Wi-Fi imwe. Nta telefoni ihujwe, SMS iguma mu murongo kandi counter ikomeza.
+sms_local_code_ph	Kode y'uruhushya y'imibare 6
+sms_local_pair	Huza telefoni
+sms_local_forget	Ibagirwe telefoni
+sms_local_unpaired	Nta telefoni ihujwe — SMS iguma mu murongo
+sms_local_paired	Yahujwe: {url}
+sms_local_server_only	Huza telefoni ya SMS ku gikoresho cy'iduka
+sms_local_pairing	Turashaka telefoni kuri Wi-Fi...
+sms_local_paired_ok	Telefoni yahujwe. SMS yo mu murongo izohereza.
+sms_local_forgotten	Telefoni ya SMS yibagiwe. Ubutumwa buguma mu murongo.
+sms_local_bad_code	Andika kode y'imibare 6 iva muri SMS Gateway
+sms_local_busy	Telefoni isanzwe irashakwa
+sms_local_not_allowed	Ntushobora guhindura guhuza SMS

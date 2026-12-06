@@ -941,3 +941,17 @@ sel_copied	A ti daakọ
 nav_loading	Ń gbé e wọlé…
 print_head_dots	Fífẹ̀ orí atẹ̀wé (àwọn ṣóńṣó)
 print_head_dots_help	Àwọn ṣóńṣó káàkiri orí ooru — 384 lórí ọ̀pọ̀lọpọ̀ ẹ̀rọ atẹ̀wé 58 mm, 576 lórí ọ̀pọ̀lọpọ̀ 80 mm, 832 lórí àwọn 104 mm kan (wo ìwé ìtọ́sọ́nà rẹ̀). Fún ESC/POS nìkan. Ìwé ìrajà tó fẹ̀ jù ni a gé ní etí orí dípò kí ó lọ sí ìlà tó tẹ̀lé. Òfo: a fi ránṣẹ́ bí a ṣe fà á.
+settings_sec_sms	SMS agbegbe
+sms_local_help	Lori foonu: ṣi SMS Gateway, gba app tuntun laaye, kọ koodu oni-nọmba 6. Wi-Fi kanna. Ti foonu ko ba so pọ, SMS duro ni ila, kaunta si n tẹsiwaju.
+sms_local_code_ph	Koodu igbanilaaye oni-nọmba 6
+sms_local_pair	So foonu pọ
+sms_local_forget	Gbagbe foonu
+sms_local_unpaired	Ko si foonu ti a so pọ — SMS wa ni ila
+sms_local_paired	Ti so pọ: {url}
+sms_local_server_only	So foonu SMS pọ lori ẹrọ ile itaja
+sms_local_pairing	N wa foonu lori Wi-Fi...
+sms_local_paired_ok	Foonu ti so pọ. SMS ninu ila yoo lọ.
+sms_local_forgotten	Foonu SMS ti gbàgbé. Awọn ifiranṣẹ duro ni ila.
+sms_local_bad_code	Kọ koodu oni-nọmba 6 lati SMS Gateway
+sms_local_busy	Foonu ti n wa tẹlẹ
+sms_local_not_allowed	Ko gba ọ laaye lati yi asopọ SMS pada

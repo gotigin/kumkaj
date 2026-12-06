@@ -147,6 +147,8 @@ mod recipes;
 mod ops;
 #[path = "store_whatsapp.rs"]
 mod whatsapp;
+#[path = "store_sms.rs"]
+mod sms;
 #[path = "store_template.rs"]
 mod template;
 #[path = "store_counter_drafts.rs"]
@@ -11305,6 +11307,7 @@ impl Store {
             let _ = std::fs::remove_file(dir.join("whatsapp_cloud.secret"));
             let _ = std::fs::remove_file(dir.join("whatsapp_cloud.key"));
             let _ = std::fs::remove_file(dir.join("cloud_auth.secret"));
+            let _ = std::fs::remove_file(dir.join(crate::sms_gateway::PAIR_FILE));
         }
         let _ = self.conn.execute(
             "DELETE FROM meta WHERE key = 'whatsapp_cloud_public' OR key LIKE 'whatsapp_ok:%'",

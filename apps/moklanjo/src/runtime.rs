@@ -952,6 +952,8 @@ fn drop_store_before_delete(old: Option<Store>) {
 /// Point the automatic backup loop at the open books, or clear it so a
 /// removed shop is not reopened. No cloud sync loop on Moklanjo.
 fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    // The SMS drain follows the open books too (never a removed desk's).
+    sms_gateway::watch(db_path.clone());
     match db_path {
         Some(path) => start_auto_backups(path),
         None => {
@@ -1124,6 +1126,7 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
+    sms_gateway::watch(Some(db_path.clone()));
     let mut slot = auto_backup_target().lock().unwrap();
     slot.0 = Some(db_path);
     if slot.1 {

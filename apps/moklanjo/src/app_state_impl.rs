@@ -281,10 +281,30 @@ impl AppState {
             .or_else(|| store::data_dir().ok())
             .ok_or_else(|| "No data directory".to_string())?;
         self.data_base = Some(base.clone());
-        print_share::use_device_dir(&base);
-        self.printer_draft = print_share::printers();
+        self.use_open_desk_printers();
         self.local_servers = local_servers::list_local_servers(&base)?;
         Ok(())
+    }
+
+    /// Folder that owns the open desk's `printers.json` (beside its books);
+    /// the install folder only while no books are open.
+    fn printers_base(&self) -> Option<PathBuf> {
+        match self.store.as_ref() {
+            Some(store) => Some(print_share::printers_dir_for_books(store.db_path())),
+            None => self.data_base.clone(),
+        }
+    }
+
+    /// Put the open desk's own printers in force and in the Settings draft.
+    /// Call whenever other books are opened or closed: a desk must never
+    /// print on, or save into, another desk's printers.
+    fn use_open_desk_printers(&mut self) {
+        match (self.store.as_ref(), self.data_base.as_deref()) {
+            (Some(store), base) => print_share::use_books_printers(store.db_path(), base),
+            (None, Some(base)) => print_share::use_device_dir(base),
+            (None, None) => return,
+        }
+        self.printer_draft = print_share::printers();
     }
 
     fn reload_all(&mut self) -> Result<(), String> {
@@ -984,6 +1004,17 @@ impl AppState {
         }
         self.branches_text = lines.join("\n");
         Ok(())
+    }
+
+    /// The open shop was removed, or its setup wiped: nothing of it stays in
+    /// memory — not its cart or sign-in (`reset_for_other_books`), and not
+    /// its name or logo, which the header went on showing over the list of
+    /// the shops that are left.
+    fn forget_open_shop(&mut self) {
+        self.reset_for_other_books();
+        self.venue_title.clear();
+        self.venue_icon_key = None;
+        self.draft_venue_icon_path = None;
     }
 
     fn display_venue_title(&self) -> String {

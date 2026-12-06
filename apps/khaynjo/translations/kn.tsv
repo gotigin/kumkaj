@@ -827,6 +827,8 @@ virtual_width_mm	ವರ್ಚುವಲ್ ಅಗಲ (mm)
 virtual_length_mm	ವರ್ಚುವಲ್ ಉದ್ದ (mm)
 reported_width_mm	ವರದಿಯಾದ ಅಗಲ (mm)
 reported_length_mm	ವರದಿಯಾದ ಉದ್ದ (mm)
+print_head_dots	ಮುದ್ರಣ ಹೆಡ್‌ನ ಅಗಲ (ಚುಕ್ಕೆಗಳು)
+print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ನ ಅಡ್ಡಕ್ಕೆ ಚುಕ್ಕೆಗಳು — ಹೆಚ್ಚಿನ 58 mm ಮುದ್ರಕಗಳಲ್ಲಿ 384, ಹೆಚ್ಚಿನ 80 mm ನಲ್ಲಿ 576, ಕೆಲವು 104 mm ನಲ್ಲಿ 832 (ಅದರ ಕೈಪಿಡಿ ನೋಡಿ). ESC/POS ಗೆ ಮಾತ್ರ. ಇದಕ್ಕಿಂತ ಅಗಲವಾದ ರಸೀದಿಯನ್ನು ಹೆಡ್‌ನ ಅಂಚಿನಲ್ಲಿ ಕತ್ತರಿಸಲಾಗುತ್ತದೆ, ಮುಂದಿನ ಸಾಲಿಗೆ ಸುತ್ತಲಾಗುವುದಿಲ್ಲ. ಖಾಲಿ: ಬರೆದಂತೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
 reported_paper	ವರದಿಯಾದದ್ದು: {paper}
 virtual_paper	ವರ್ಚುವಲ್: {paper}
 printer_paper_help	ವರದಿಯಾದದ್ದು ಎಂದರೆ ಈ ಮುದ್ರಕದ ಡ್ರೈವರ್ ಹೊಂದಿಸಲಾಗಿರುವ ಕಾಗದ; ಆ್ಯಪ್ ಅದನ್ನು ಓದುತ್ತದೆ ಅಷ್ಟೇ, ಮತ್ತು “ಇಲ್ಲ” ಎಂದರೆ ಕೇಳಲು ಯಾವುದೇ ಡ್ರೈವರ್ ಇಲ್ಲ. ವರ್ಚುವಲ್ ಎಂದರೆ ಮುದ್ರಕದಲ್ಲಿ ನಿಜವಾಗಿ ಇದೆ ಎಂದು ನೀವು ಹೇಳುವ ಕಾಗದ, mm ನಲ್ಲಿ; ಖಾಲಿ ಉದ್ದ ಎಂದರೆ ರೋಲ್. ಮುದ್ರಕ ತನ್ನದೇ ಕಾಗದದ ಮೇಲೆ ಮುದ್ರಿಸುತ್ತದೆ; ಅದರಲ್ಲಿ ಎಷ್ಟು ನಿಜವಾದ ಕಾಗದ ಎಂಬುದನ್ನು ವರ್ಚುವಲ್ ಕಾಗದ ಆ್ಯಪ್‌ಗೆ ತಿಳಿಸುತ್ತದೆ, ಮುನ್ನೋಟ, ಪುಟದ ಉದ್ದ ಮತ್ತು ಚೀಟಿಯ ಸ್ಥಾನಕ್ಕಾಗಿ. ಮುದ್ರಕಗಳನ್ನು ಹುಡುಕಿ ಖಾಲಿ ವರ್ಚುವಲ್ ಕಾಗದವನ್ನು ತುಂಬುತ್ತದೆ ಮತ್ತು ನೀವು ಹೊಂದಿಸಿದ್ದನ್ನು ಎಂದಿಗೂ ಬದಲಿಸುವುದಿಲ್ಲ.
@@ -944,6 +946,26 @@ duress_on	ತುರ್ತು ಅನ್‌ಲಾಕ್ PIN ಆನ್ ಆಗಿದ
 duress_off	ತುರ್ತು ಅನ್‌ಲಾಕ್ PIN ಆಫ್ ಆಗಿದೆ
 duress_saved	ತುರ್ತು ಅನ್‌ಲಾಕ್ PIN ಉಳಿಸಲಾಗಿದೆ
 duress_cleared	ತುರ್ತು ಅನ್‌ಲಾಕ್ PIN ಆಫ್ ಮಾಡಲಾಗಿದೆ
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI ಮೊತ್ತ
 void	ರದ್ದುಮಾಡಿ
 write_off_ap	AP ಮನ್ನಿಸಿ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ಐಟಂ ಟೆಂಪ್ಲೇಟ್‌ಗಳು
 items_tmpl_help	ನಿಮ್ಮ ಮೆನುಗಾಗಿ ಖಾದ್ಯಗಳು, ವರ್ಗಗಳು ಮತ್ತು ಫೋಟೋಗಳು. ಅಂಗಡಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಸಿಬ್ಬಂದಿ ಹಾಗೆಯೇ ಇರುತ್ತಾರೆ.
 public_tmpl_help	ಯಾರು ಬೇಕಾದರೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಆರಂಭಿಕ ಮೆನುಗಳು. ಒಮ್ಮೆ ಇಂಟರ್ನೆಟ್ ಬೇಕು.
 private_tmpl_help	ನಿಮ್ಮ Khaynjo ಸಂಪರ್ಕದಿಂದ ಬರುವ 12-ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಸುರಕ್ಷಿತ ಗ್ರಾಹಕ ಮೆನುಗಳು.
-print_head_dots	ಮುದ್ರಣ ಹೆಡ್‌ನ ಅಗಲ (ಚುಕ್ಕೆಗಳು)
-print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ನ ಅಡ್ಡಕ್ಕೆ ಚುಕ್ಕೆಗಳು — ಹೆಚ್ಚಿನ 58 mm ಮುದ್ರಕಗಳಲ್ಲಿ 384, ಹೆಚ್ಚಿನ 80 mm ನಲ್ಲಿ 576, ಕೆಲವು 104 mm ನಲ್ಲಿ 832 (ಅದರ ಕೈಪಿಡಿ ನೋಡಿ). ESC/POS ಗೆ ಮಾತ್ರ. ಇದಕ್ಕಿಂತ ಅಗಲವಾದ ರಸೀದಿಯನ್ನು ಹೆಡ್‌ನ ಅಂಚಿನಲ್ಲಿ ಕತ್ತರಿಸಲಾಗುತ್ತದೆ, ಮುಂದಿನ ಸಾಲಿಗೆ ಸುತ್ತಲಾಗುವುದಿಲ್ಲ. ಖಾಲಿ: ಬರೆದಂತೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+settings_sec_sms	ಸ್ಥಳೀಯ SMS
+sms_local_help	ಫೋನಿನಲ್ಲಿ: SMS Gateway ತೆರೆಯಿರಿ, ಹೊಸ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ, 6 ಅಂಕೆಯ ಕೋಡ್ ಬರೆಯಿರಿ. ಅದೇ Wi-Fi. ಫೋನ್ ಜೋಡಿಸದಿದ್ದರೆ SMS ಸಾಲಿನಲ್ಲೇ ಇರುತ್ತದೆ, ಕೌಂಟರ್ ನಡೆಯುತ್ತದೆ.
+sms_local_code_ph	6 ಅಂಕೆಯ ಅನುಮತಿ ಕೋಡ್
+sms_local_pair	ಫೋನ್ ಜೋಡಿಸಿ
+sms_local_forget	ಫೋನ್ ಮರೆತಿರಿ
+sms_local_unpaired	ಯಾವ ಫೋನೂ ಜೋಡಿಸಿಲ್ಲ — SMS ಸಾಲಿನಲ್ಲಿದೆ
+sms_local_paired	ಜೋಡಿಸಲಾಗಿದೆ: {url}
+sms_local_server_only	ಅಂಗಡಿಯ ಸಾಧನದಲ್ಲಿ SMS ಫೋನ್ ಜೋಡಿಸಿ
+sms_local_pairing	Wi-Fi ನಲ್ಲಿ ಫೋನ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ...
+sms_local_paired_ok	ಫೋನ್ ಜೋಡಿಸಲಾಗಿದೆ. ಸಾಲಿನ SMS ಹೋಗುತ್ತದೆ.
+sms_local_forgotten	SMS ಫೋನ್ ಮರೆತುಹೋಯಿತು. ಸಂದೇಶಗಳು ಸಾಲಿನಲ್ಲೇ ಇರುತ್ತವೆ.
+sms_local_bad_code	SMS Gateway ನ 6 ಅಂಕೆಯ ಕೋಡ್ ಬರೆಯಿರಿ
+sms_local_busy	ಫೋನ್ ಈಗಾಗಲೇ ಹುಡುಕಲಾಗುತ್ತಿದೆ
+sms_local_not_allowed	SMS ಜೋಡಣೆ ಬದಲಿಸಲು ಅನುಮತಿ ಇಲ್ಲ

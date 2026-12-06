@@ -583,6 +583,71 @@ impl MatchEvent for App {
             }
             self.paint_whatsapp_panel(cx);
         }
+        if self.ui.button(cx, ids!(sms_pair_btn)).clicked(actions) {
+            let typed = self.ui.text_input(cx, ids!(sms_code_input)).text();
+            let ready = (|| -> Result<(PathBuf, String), String> {
+                let code = sms_gateway::normalize_allow_code(&typed)
+                    .ok_or_else(|| app_t("sms_local_bad_code"))?;
+                let st = app_state().lock().unwrap();
+                if st.device_role == DeviceRole::Client {
+                    return Err(st.t("sms_local_server_only"));
+                }
+                let allowed = st
+                    .session
+                    .as_ref()
+                    .map(|m| m.is_owner() || m.can_access_settings())
+                    .unwrap_or(false);
+                if !allowed {
+                    return Err(st.t("sms_local_not_allowed"));
+                }
+                let path = st
+                    .store
+                    .as_ref()
+                    .map(|s| s.db_path().to_path_buf())
+                    .ok_or_else(|| "No store".to_string())?;
+                Ok((path, code))
+            })();
+            match ready {
+                Ok((path, code)) => {
+                    if sms_gateway::begin_pair(path, code) {
+                        self.show_work_status(cx, app_t("sms_local_pairing"));
+                    } else {
+                        self.set_status(cx, app_t("sms_local_busy"));
+                    }
+                }
+                // A refusal reads as an error whatever its wording.
+                Err(e) => self.show_refusal(cx, e),
+            }
+        }
+        if self.ui.button(cx, ids!(sms_forget_btn)).clicked(actions) {
+            let result = (|| -> Result<String, String> {
+                let st = app_state().lock().unwrap();
+                if st.device_role == DeviceRole::Client {
+                    return Err(st.t("sms_local_server_only"));
+                }
+                let allowed = st
+                    .session
+                    .as_ref()
+                    .map(|m| m.is_owner() || m.can_access_settings())
+                    .unwrap_or(false);
+                if !allowed {
+                    return Err(st.t("sms_local_not_allowed"));
+                }
+                let path = st
+                    .store
+                    .as_ref()
+                    .map(|s| s.db_path().to_path_buf())
+                    .ok_or_else(|| "No store".to_string())?;
+                sms_gateway::clear_pair(&path);
+                Ok(st.t("sms_local_forgotten"))
+            })();
+            match result {
+                Ok(msg) => self.set_status(cx, msg),
+                // A refusal reads as an error whatever its wording.
+                Err(e) => self.show_refusal(cx, e),
+            }
+            self.paint_sms_panel(cx);
+        }
         if self.ui.button(cx, ids!(party_wa_ok_on)).clicked(actions)
             || self.ui.button(cx, ids!(party_wa_ok_on_on)).clicked(actions)
         {
@@ -1300,14 +1365,14 @@ impl MatchEvent for App {
                 if item.button(cx, ids!(pick)).clicked(actions) {
                     if let Some(id) = id.clone() {
                         if let Err(e) = self.activate_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }
                 if item.button(cx, ids!(remove)).clicked(actions) {
                     if let Some(id) = id {
                         if let Err(e) = self.delete_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }
@@ -2414,13 +2479,19 @@ impl MatchEvent for App {
                         store::CrmSegment::InactiveDays(days) => ("inactive", days, 0),
                         store::CrmSegment::TopSpenders(n) => ("top", 0, n),
                     };
-                    st.books_op(BooksOp::CrmCampaign {
+                    let msg = st.books_op(BooksOp::CrmCampaign {
                         kind: kind.to_string(),
                         inactive_days,
                         top_n,
                         body,
                         channel: channel.to_string(),
-                    })
+                    })?;
+                    if channel == "sms" {
+                        if let Some(path) = st.store.as_ref().map(|s| s.db_path().to_path_buf()) {
+                            sms_gateway::poke(&path);
+                        }
+                    }
+                    Ok(msg)
                 })();
                 match result {
                     Ok(msg) => self.set_status(cx, msg),
@@ -8693,6 +8764,8 @@ impl MatchEvent for App {
                     .unwrap_or_default();
                 let sms = notify::queue_sms_bill(&phone, &text);
                 let _ = store.queue_notify(&sms);
+                let books = store.db_path().to_path_buf();
+                sms_gateway::poke(&books);
                 Ok(url)
             })();
             match result {
@@ -10406,8 +10479,12 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(wipe_data_btn)).clicked(actions) {
             match self.apply_owner_local_wipe(cx) {
-                Ok(msg) => self.set_status(cx, msg),
-                Err(e) => self.set_status(cx, e),
+                Ok(msg) => {
+                    // A refusal shown a moment ago (wrong / missing PIN) is answered.
+                    self.clear_snack(cx);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.show_refusal(cx, e),
             }
         }
     }

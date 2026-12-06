@@ -827,6 +827,8 @@ virtual_width_mm	ᱵᱷᱟᱨᱪᱩᱣᱟᱞ ᱚᱥᱟᱨ (mm)
 virtual_length_mm	ᱵᱷᱟᱨᱪᱩᱣᱟᱞ ᱡᱮᱞᱮᱧ (mm)
 reported_width_mm	ᱨᱤᱯᱚᱨᱴ ᱟᱠᱟᱱ ᱚᱥᱟᱨ (mm)
 reported_length_mm	ᱨᱤᱯᱚᱨᱴ ᱟᱠᱟᱱ ᱡᱮᱞᱮᱧ (mm)
+print_head_dots	ᱯᱨᱤᱱᱴ ᱦᱮᱰ ᱚᱥᱟᱨ (ᱰᱚᱴ)
+print_head_dots_help	ᱛᱷᱟᱨᱢᱟᱞ ᱦᱮᱰ ᱨᱮ ᱰᱚᱴ ᱨᱮᱭᱟᱜ ᱞᱮᱠᱷᱟ — ᱡᱟᱹᱥᱛᱤ 58 mm ᱯᱨᱤᱱᱴᱟᱨ ᱨᱮ 384, ᱡᱟᱹᱥᱛᱤ 80 mm ᱨᱮ 576, ᱪᱟᱹᱞᱩ 104 mm ᱨᱮ 832 (ᱢᱮᱱᱩᱣᱟᱞ ᱧᱮᱞᱢᱮ)᱾ ESC/POS ᱦᱚᱸ ᱠᱚᱛᱷᱟ᱾ ᱱᱚᱶᱟ ᱠᱷᱚᱱ ᱚᱥᱟᱨ ᱨᱚᱥᱤᱫ ᱦᱮᱰ ᱨᱮᱭᱟᱜ ᱵᱟᱨᱥᱤ ᱨᱮ ᱠᱟᱴᱤᱭᱟ, ᱞᱟᱛᱟᱨ ᱞᱟᱭᱤᱱ ᱨᱮ ᱵᱟᱝ ᱜᱩᱱᱩᱡ ᱠᱟᱱᱟ᱾ ᱡᱷᱟᱞᱟᱹᱝ: ᱟᱹᱨᱥᱤ ᱞᱮᱠᱟᱛᱮ ᱪᱷᱚᱜᱟᱭᱟ᱾
 reported_paper	ᱨᱤᱯᱚᱨᱴ ᱟᱠᱟᱱ: {paper}
 virtual_paper	ᱵᱷᱟᱨᱪᱩᱣᱟᱞ: {paper}
 printer_paper_help	ᱨᱤᱯᱚᱨᱴ ᱟᱠᱟᱱ ᱫᱚ ᱚᱱᱟ ᱠᱟᱜᱚᱡ ᱠᱟᱱᱟ ᱡᱟᱦᱟᱸ ᱨᱮ ᱱᱚᱶᱟ ᱯᱨᱤᱱᱴᱟᱨ ᱨᱮᱭᱟᱜ ᱰᱨᱟᱭᱣᱟᱨ ᱛᱷᱤᱠ ᱢᱮᱱᱟᱜᱼᱟ; ᱮᱯ ᱫᱚ ᱚᱱᱟ ᱮᱠᱮᱱ ᱯᱟᱲᱦᱟᱣᱟ, ᱟᱨ N/A ᱨᱮᱭᱟᱜ ᱢᱮᱱᱮᱛ ᱫᱚ ᱠᱩᱞᱤ ᱞᱟᱹᱜᱤᱫ ᱰᱨᱟᱭᱣᱟᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱷᱟᱨᱪᱩᱣᱟᱞ ᱫᱚ ᱚᱱᱟ ᱠᱟᱜᱚᱡ ᱠᱟᱱᱟ ᱡᱟᱦᱟᱸ ᱫᱚ ᱯᱨᱤᱱᱴᱟᱨ ᱨᱮ ᱥᱟᱹᱨᱤ ᱜᱮ ᱢᱮᱱᱟᱜᱼᱟ ᱢᱮᱱᱛᱮ ᱟᱢ ᱮᱢ ᱞᱟᱹᱭᱟ, mm ᱨᱮ; ᱠᱷᱟᱞᱤ ᱡᱮᱞᱮᱧ ᱫᱚ ᱨᱚᱞ ᱠᱟᱱᱟ᱾ ᱯᱨᱤᱱᱴᱟᱨ ᱫᱚ ᱟᱡᱟᱜ ᱠᱟᱜᱚᱡ ᱨᱮ ᱪᱷᱟᱯᱟᱭᱟ; ᱵᱷᱟᱨᱪᱩᱣᱟᱞ ᱠᱟᱜᱚᱡ ᱫᱚ ᱮᱯ ᱞᱟᱹᱭᱟᱭ ᱚᱱᱟ ᱠᱷᱚᱱ ᱛᱤᱱᱟᱹᱜ ᱥᱟᱹᱨᱤ ᱠᱟᱜᱚᱡ ᱠᱟᱱᱟ, ᱢᱟᱲᱟᱝ ᱧᱮᱞ, ᱥᱟᱦᱴᱟ ᱨᱮᱭᱟᱜ ᱡᱮᱞᱮᱧ ᱟᱨ ᱯᱚᱨᱪᱤ ᱨᱮᱭᱟᱜ ᱡᱟᱭᱜᱟ ᱞᱟᱹᱜᱤᱫ᱾ ᱯᱨᱤᱱᱴᱟᱨ ᱯᱟᱱᱛᱮ ᱢᱮ ᱠᱷᱟᱞᱤ ᱵᱷᱟᱨᱪᱩᱣᱟᱞ ᱠᱟᱜᱚᱡ ᱯᱮᱨᱮᱡ ᱟ ᱟᱨ ᱟᱢᱟᱜ ᱛᱷᱤᱠ ᱟᱠᱟᱱ ᱠᱟᱜᱚᱡ ᱫᱚ ᱡᱟᱦᱟᱸ ᱚᱠᱛᱚ ᱵᱟᱝ ᱵᱚᱫᱚᱞᱟ᱾
@@ -944,6 +946,26 @@ duress_on	ᱤᱢᱟᱨᱡᱮᱱᱥᱤ ᱩᱱᱞᱚᱠ ᱯᱤᱱ ᱪᱟᱹᱞᱩ 
 duress_off	ᱤᱢᱟᱨᱡᱮᱱᱥᱤ ᱩᱱᱞᱚᱠ ᱯᱤᱱ ᱵᱚᱱᱫᱚ ᱜᱮᱭᱟ
 duress_saved	ᱤᱢᱟᱨᱡᱮᱱᱥᱤ ᱩᱱᱞᱚᱠ ᱯᱤᱱ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱᱟ
 duress_cleared	ᱤᱢᱟᱨᱡᱮᱱᱥᱤ ᱩᱱᱞᱚᱠ ᱯᱤᱱ ᱵᱚᱱᱫᱚ ᱮᱱᱟ
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	ᱭᱩᱯᱤᱟᱭ ᱴᱟᱠᱟ
 void	ᱵᱟᱹᱛᱤᱞ
 write_off_ap	AP ᱚᱞ ᱵᱚᱱᱫᱚᱭ ᱢᱮ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ᱡᱤᱱᱤᱥ ᱴᱮᱢᱯᱞᱮᱴ
 items_tmpl_help	ᱟᱢᱟᱜ ᱢᱮᱱᱩ ᱞᱟᱹᱜᱤᱫ ᱡᱚᱢᱟᱜ, ᱛᱷᱚᱠ ᱟᱨ ᱪᱤᱛᱟᱹᱨ᱾ ᱫᱚᱠᱟᱱ ᱥᱮᱴᱤᱝ ᱟᱨ ᱠᱟᱹᱢᱤᱭᱟᱹ ᱡᱮᱞᱮᱠᱟ ᱢᱮᱱᱟᱜᱼᱟ ᱚᱱᱠᱟ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
 public_tmpl_help	ᱡᱟᱦᱟᱸᱭ ᱦᱚᱸ ᱰᱟᱣᱱᱞᱚᱰ ᱫᱟᱲᱮᱭᱟᱜ ᱮᱛᱚᱦᱚᱵ ᱢᱮᱱᱩ᱾ ᱢᱤᱫᱴᱟᱹᱝ ᱡᱷᱚᱜ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾
 private_tmpl_help	ᱟᱢᱟᱜ Khaynjo ᱥᱟᱹᱜᱟᱹᱭ ᱠᱷᱚᱱ ᱧᱟᱢ 12 ᱮᱞ ᱠᱳᱰ ᱛᱮ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱜᱟᱦᱟᱠ ᱢᱮᱱᱩ᱾
-print_head_dots	ᱯᱨᱤᱱᱴ ᱦᱮᱰ ᱚᱥᱟᱨ (ᱰᱚᱴ)
-print_head_dots_help	ᱛᱷᱟᱨᱢᱟᱞ ᱦᱮᱰ ᱨᱮ ᱰᱚᱴ ᱨᱮᱭᱟᱜ ᱞᱮᱠᱷᱟ — ᱡᱟᱹᱥᱛᱤ 58 mm ᱯᱨᱤᱱᱴᱟᱨ ᱨᱮ 384, ᱡᱟᱹᱥᱛᱤ 80 mm ᱨᱮ 576, ᱪᱟᱹᱞᱩ 104 mm ᱨᱮ 832 (ᱢᱮᱱᱩᱣᱟᱞ ᱧᱮᱞᱢᱮ)᱾ ESC/POS ᱦᱚᱸ ᱠᱚᱛᱷᱟ᱾ ᱱᱚᱶᱟ ᱠᱷᱚᱱ ᱚᱥᱟᱨ ᱨᱚᱥᱤᱫ ᱦᱮᱰ ᱨᱮᱭᱟᱜ ᱵᱟᱨᱥᱤ ᱨᱮ ᱠᱟᱴᱤᱭᱟ, ᱞᱟᱛᱟᱨ ᱞᱟᱭᱤᱱ ᱨᱮ ᱵᱟᱝ ᱜᱩᱱᱩᱡ ᱠᱟᱱᱟ᱾ ᱡᱷᱟᱞᱟᱹᱝ: ᱟᱹᱨᱥᱤ ᱞᱮᱠᱟᱛᱮ ᱪᱷᱚᱜᱟᱭᱟ᱾
+settings_sec_sms	ᱞᱚᱠᱟᱞ SMS
+sms_local_help	ᱯᱷᱚᱱ ᱨᱮ: SMS Gateway ᱡᱷᱤᱡ ᱢᱮ, ᱱᱟᱶᱟ ᱮᱯ ᱪᱷᱩᱴᱟᱹᱣ ᱢᱮ, 6 ᱮᱞ ᱠᱳᱰ ᱚᱞ ᱢᱮ. ᱢᱤᱫ Wi-Fi. ᱯᱷᱚᱱ ᱵᱟᱝ ᱡᱚᱲᱟᱣ ᱞᱮᱱ ᱠᱷᱟᱱ SMS ᱛᱟᱹᱞᱤᱠᱟ ᱨᱮ ᱛᱟᱦᱮᱱᱟ, ᱠᱟᱣᱩᱱᱴᱚᱨ ᱪᱟᱞᱟᱜ ᱜᱮᱭᱟ.
+sms_local_code_ph	6 ᱮᱞ ᱪᱷᱩᱴᱟᱹᱣ ᱠᱳᱰ
+sms_local_pair	ᱯᱷᱚᱱ ᱡᱚᱲᱟᱣ ᱢᱮ
+sms_local_forget	ᱯᱷᱚᱱ ᱦᱤᱲᱤᱧ ᱢᱮ
+sms_local_unpaired	ᱯᱷᱚᱱ ᱵᱟᱝ ᱡᱚᱲᱟᱣ — SMS ᱛᱟᱹᱞᱤᱠᱟ ᱨᱮ
+sms_local_paired	ᱡᱚᱲᱟᱣ ᱮᱱᱟ: {url}
+sms_local_server_only	ᱫᱩᱠᱟᱱ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ SMS ᱯᱷᱚᱱ ᱡᱚᱲᱟᱣ ᱢᱮ
+sms_local_pairing	Wi-Fi ᱨᱮ ᱯᱷᱚᱱ ᱥᱮᱸᱫᱽᱨᱟ...
+sms_local_paired_ok	ᱯᱷᱚᱱ ᱡᱚᱲᱟᱣ ᱮᱱᱟ. ᱛᱟᱹᱞᱤᱠᱟ SMS ᱪᱟᱞᱟᱜᱼᱟ.
+sms_local_forgotten	SMS ᱯᱷᱚᱱ ᱦᱤᱲᱤᱧ ᱮᱱᱟ. ᱠᱷᱚᱵᱚᱨ ᱛᱟᱹᱞᱤᱠᱟ ᱨᱮ ᱛᱟᱦᱮᱱᱟ.
+sms_local_bad_code	SMS Gateway ᱠᱷᱚᱱ 6 ᱮᱞ ᱠᱳᱰ ᱚᱞ ᱢᱮ
+sms_local_busy	ᱯᱷᱚᱱ ᱢᱟᱬᱟᱝ ᱠᱷᱚᱱ ᱥᱮᱸᱫᱽᱨᱟᱜ ᱠᱟᱱᱟ
+sms_local_not_allowed	SMS ᱡᱚᱲᱟᱣ ᱵᱚᱫᱚᱞ ᱵᱟᱝ ᱜᱟᱱᱚᱜᱼᱟ

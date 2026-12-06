@@ -827,6 +827,8 @@ virtual_width_mm	ভাৰ্চুৱেল প্ৰস্থ (mm)
 virtual_length_mm	ভাৰ্চুৱেল দৈৰ্ঘ্য (mm)
 reported_width_mm	জনোৱা প্ৰস্থ (mm)
 reported_length_mm	জনোৱা দৈৰ্ঘ্য (mm)
+print_head_dots	প্ৰিণ্ট হেডৰ প্ৰস্থ (ডট)
+print_head_dots_help	তাপীয় হেডৰ আড়াআড়ি ডটৰ সংখ্যা — বেছিভাগ 58 mm প্ৰিণ্টাৰত 384, বেছিভাগ 80 mm ত 576, কিছু 104 mm ত 832 (ইয়াৰ মেনুৱেল চাওক)। কেৱল ESC/POS ৰ বাবে। ইয়াতকৈ বহল ৰচিদ হেডৰ কিনাৰাত কাটি দিয়া হয়, পিছৰ শাৰীলৈ মেৰিয়াই দিয়া নহয়। খালী: অঁকাৰ দৰেই পঠোৱা হয়।
 reported_paper	জনোৱা: {paper}
 virtual_paper	ভাৰ্চুৱেল: {paper}
 printer_paper_help	জনোৱা মানে এই প্ৰিণ্টাৰৰ ড্ৰাইভাৰ যি কাগজত ছেট কৰা আছে; এপে সেয়া কেৱল পঢ়ে, আৰু “নাই” মানে সুধিবলৈ কোনো ড্ৰাইভাৰ নাই। ভাৰ্চুৱেল মানে প্ৰিণ্টাৰত সঁচাকৈ থকা বুলি আপুনি কোৱা কাগজ, mm ত; খালী দৈৰ্ঘ্য মানে ৰোল। প্ৰিণ্টাৰে নিজৰ কাগজতে ছপায়; ভাৰ্চুৱেল কাগজে এপক কয় তাৰ কিমানখিনি সঁচা কাগজ, পূৰ্বদৰ্শন, পৃষ্ঠাৰ দৈৰ্ঘ্য আৰু ৰচিদৰ স্থানৰ বাবে। প্ৰিণ্টাৰ বিচাৰক য়ে খালী ভাৰ্চুৱেল কাগজ পূৰায় আৰু আপুনি ছেট কৰাটো কেতিয়াও সলনি নকৰে।
@@ -944,6 +946,26 @@ duress_on	জৰুৰী আনলক PIN চলি আছে
 duress_off	জৰুৰী আনলক PIN বন্ধ আছে
 duress_saved	জৰুৰী আনলক PIN ছেভ হ’ল
 duress_cleared	জৰুৰী আনলক PIN বন্ধ কৰা হ’ল
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI পৰিমাণ
 void	বাতিল কৰক
 write_off_ap	AP মাফ কৰক
@@ -1464,5 +1486,17 @@ items_tmpl_heading	সামগ্ৰী টেমপ্লেট
 items_tmpl_help	আপোনাৰ মেনুৰ বাবে ব্যঞ্জন, শ্ৰেণী আৰু ফটো। দোকানৰ ছেটিং আৰু কৰ্মচাৰী যিদৰে আছে তেনেদৰেই থাকে।
 public_tmpl_help	যিকোনো লোকে ডাউনলোড কৰিব পৰা আৰম্ভণি মেনু। এবাৰ ইণ্টাৰনেট লাগে।
 private_tmpl_help	আপোনাৰ Khaynjo যোগাযোগৰ পৰা পোৱা ১২-অংকৰ ক'ডেৰে সুৰক্ষিত গ্ৰাহক মেনু।
-print_head_dots	প্ৰিণ্ট হেডৰ প্ৰস্থ (ডট)
-print_head_dots_help	তাপীয় হেডৰ আড়াআড়ি ডটৰ সংখ্যা — বেছিভাগ 58 mm প্ৰিণ্টাৰত 384, বেছিভাগ 80 mm ত 576, কিছু 104 mm ত 832 (ইয়াৰ মেনুৱেল চাওক)। কেৱল ESC/POS ৰ বাবে। ইয়াতকৈ বহল ৰচিদ হেডৰ কিনাৰাত কাটি দিয়া হয়, পিছৰ শাৰীলৈ মেৰিয়াই দিয়া নহয়। খালী: অঁকাৰ দৰেই পঠোৱা হয়।
+settings_sec_sms	স্থানীয় SMS
+sms_local_help	ফোনত: SMS Gateway খুলক, নতুন এপক অনুমতি দিয়ক, ৬টা সংখ্যাৰ ক'ড ইয়াত দিয়ক। একে Wi-Fi। ফোন নুমিলিলে SMS শাৰীত থাকে, কাউণ্টাৰ চলি থাকে।
+sms_local_code_ph	৬টা সংখ্যাৰ অনুমতি ক'ড
+sms_local_pair	ফোন যোৰা লাগাওক
+sms_local_forget	ফোন পাহৰক
+sms_local_unpaired	কোনো ফোন যোৰা হোৱা নাই — SMS শাৰীত থাকে
+sms_local_paired	যোৰা হ'ল: {url}
+sms_local_server_only	দোকানৰ ডিভাইচত SMS ফোন যোৰা লাগাওক
+sms_local_pairing	Wi-Fiত ফোন বিচাৰি আছে...
+sms_local_paired_ok	ফোন যোৰা হ'ল। শাৰীৰ SMS যাব।
+sms_local_forgotten	SMS ফোন পাহৰিলে। বাৰ্তা শাৰীত থাকিব।
+sms_local_bad_code	SMS Gatewayৰ ৬টা সংখ্যাৰ ক'ড দিয়ক
+sms_local_busy	ফোন ইতিমধ্যে বিচাৰি আছে
+sms_local_not_allowed	SMS যোৰা সলনি কৰিব নোৱাৰি

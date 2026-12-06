@@ -941,3 +941,17 @@ sel_copied	Copiado
 nav_loading	Carregando…
 print_head_dots	Largura da cabeça de impressão (pontos)
 print_head_dots_help	Pontos ao longo da cabeça térmica: 384 na maioria das impressoras de 58 mm, 576 na maioria das de 80 mm, 832 em algumas de 104 mm (consulte o manual). Apenas para ESC/POS. Um recibo mais largo é cortado na borda da cabeça em vez de passar para a linha seguinte. Vazio: enviado como desenhado.
+settings_sec_sms	SMS da loja
+sms_local_help	No telemóvel: abra o SMS Gateway, permita uma app nova e escreva o código de 6 dígitos. O mesmo Wi-Fi. Sem telemóvel, o SMS fica na fila e o balcão continua.
+sms_local_code_ph	Código de permissão de 6 dígitos
+sms_local_pair	Emparelhar telemóvel
+sms_local_forget	Esquecer telemóvel
+sms_local_unpaired	Nenhum telemóvel emparelhado — o SMS fica na fila
+sms_local_paired	Emparelhado: {url}
+sms_local_server_only	Emparelhe o telemóvel SMS no aparelho da loja
+sms_local_pairing	A procurar o telemóvel no Wi-Fi...
+sms_local_paired_ok	Telemóvel emparelhado. O SMS na fila será enviado.
+sms_local_forgotten	Telemóvel SMS esquecido. As mensagens ficam na fila.
+sms_local_bad_code	Escreva o código de 6 dígitos do SMS Gateway
+sms_local_busy	O telemóvel já está a ser procurado
+sms_local_not_allowed	Não pode alterar o emparelhamento SMS

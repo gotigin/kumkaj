@@ -923,3 +923,17 @@ bill_logo_solid	Sinchi
 bill_logo_shaded	Llanthuyuq
 print_head_dots	Printana umaq anchuynin (ñit'ikuna)
 print_head_dots_help	Ñit'ikuna thermal uma anchuypi — achka 58 mm impresorakunapi 384, achka 80 mm-pi 576, wakin 104 mm-pi 832 (manualta qhaway). ESC/POS-llapaq. Aswan anchu qillqa umap k'uchunpi ñitisqa kan, qatiq siqipi mana tinkuchisqachu. Ch'usaq: imayna siq'isqa chhaynata kachasqa.
+settings_sec_sms	Kay llaqtapi SMS
+sms_local_help	Telefonoqpi: SMS Gateway kichay, musuq app huñichiy, 6 yupay codigo qillqay. Ka Wi-Fi. Telefonoyuq mana kashaqtinqa SMS siqipi qipan, mostradorqa purinmi.
+sms_local_code_ph	6 yupay huñi codigo
+sms_local_pair	Telefonota tinkuchiy
+sms_local_forget	Telefonota qunqay
+sms_local_unpaired	Mana telefonoyuq tinkusqa — SMS siqipi
+sms_local_paired	Tinkusqa: {url}
+sms_local_server_only	Tiyana aparatopi SMS telefonota tinkuchiy
+sms_local_pairing	Wi-Fipi telefonota maskachkan...
+sms_local_paired_ok	Telefono tinkusqa. Siqipi SMS rinqa.
+sms_local_forgotten	SMS telefono qunqasqa. Willakuykuna siqipi qipan.
+sms_local_bad_code	SMS Gatewaymanta 6 yupay codigo qillqay
+sms_local_busy	Telefonotaña maskachkan
+sms_local_not_allowed	SMS tinkuchiyta tikrayta manam atiychu

@@ -923,3 +923,17 @@ bill_logo_solid	Heilt
 bill_logo_shaded	Skyggt
 print_head_dots	Breidd prenthauss (punktar)
 print_head_dots_help	Punktar þvert yfir hitahausinn — 384 í flestum 58 mm prenturum, 576 í flestum 80 mm, 832 í sumum 104 mm (sjá handbók). Aðeins fyrir ESC/POS. Breiðari kvittun er skorin við brún haussins í stað þess að brotna yfir á næstu línu. Autt: sent eins og teiknað.
+settings_sec_sms	Staðbundin SMS
+sms_local_help	Í símanum: opnaðu SMS Gateway, leyfðu nýju forriti, sláðu inn 6 stafa kóða. Sama Wi-Fi. Án síma situr SMS í biðröð og afgreiðslan heldur áfram.
+sms_local_code_ph	6 stafa heimildarkóði
+sms_local_pair	Para síma
+sms_local_forget	Gleyma síma
+sms_local_unpaired	Enginn sími paraður — SMS situr í biðröð
+sms_local_paired	Parað: {url}
+sms_local_server_only	Paraðu SMS-símann á tæki verslunarinnar
+sms_local_pairing	Leita að símanum á Wi-Fi...
+sms_local_paired_ok	Sími paraður. SMS í biðröð fer.
+sms_local_forgotten	SMS-síma gleymt. Skilaboð sitja í biðröð.
+sms_local_bad_code	Sláðu inn 6 stafa kóðann úr SMS Gateway
+sms_local_busy	Verið er þegar að leita að símanum
+sms_local_not_allowed	Ekki má breyta SMS-pörun

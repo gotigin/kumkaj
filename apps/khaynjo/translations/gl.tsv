@@ -827,6 +827,8 @@ virtual_width_mm	Ancho virtual (mm)
 virtual_length_mm	Longo virtual (mm)
 reported_width_mm	Ancho informado (mm)
 reported_length_mm	Longo informado (mm)
+print_head_dots	Ancho do cabezal de impresión (puntos)
+print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.
 reported_paper	Informado: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Informado é o papel ao que está axustado o controlador desta impresora; a app só o le, e N/D significa que non hai controlador ao que preguntar. Virtual é o papel que ti dis que hai realmente na impresora, en mm; un longo baleiro é un rolo. A impresora imprime no seu propio papel; o papel virtual dille á app canto del é papel real, para a vista previa, o longo da páxina e o lugar do tíquet. Atopar impresoras enche un papel virtual baleiro e nunca cambia o que ti definiches.
@@ -944,6 +946,26 @@ duress_on	O PIN de desbloqueo de emerxencia está activado
 duress_off	O PIN de desbloqueo de emerxencia está desactivado
 duress_saved	PIN de desbloqueo de emerxencia gardado
 duress_cleared	PIN de desbloqueo de emerxencia desactivado
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Importe UPI
 void	Anular
 write_off_ap	Dar de baixa o AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Modelos de artigos
 items_tmpl_help	Pratos, categorías e fotos para o teu menú. A configuración da tenda e o persoal quedan igual.
 public_tmpl_help	Menús iniciais que calquera pode descargar. Precisa internet unha vez.
 private_tmpl_help	Menús de cliente protexidos cun código de 12 díxitos do teu contacto de Khaynjo.
-print_head_dots	Ancho do cabezal de impresión (puntos)
-print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.
+settings_sec_sms	SMS do local
+sms_local_help	No teléfono: abra SMS Gateway, permita unha app nova e escriba o código de 6 díxitos. A mesma Wi-Fi. Sen teléfono, o SMS fica na fila e o mostrador segue.
+sms_local_code_ph	Código de permiso de 6 díxitos
+sms_local_pair	Emparellar o teléfono
+sms_local_forget	Esquecer o teléfono
+sms_local_unpaired	Ningún teléfono emparellado — o SMS fica na fila
+sms_local_paired	Emparellado: {url}
+sms_local_server_only	Emparelle o teléfono SMS no dispositivo da tenda
+sms_local_pairing	Buscando o teléfono na Wi-Fi...
+sms_local_paired_ok	Teléfono emparellado. O SMS na fila sairá.
+sms_local_forgotten	Teléfono SMS esquecido. As mensaxes fican na fila.
+sms_local_bad_code	Escriba o código de 6 díxitos de SMS Gateway
+sms_local_busy	Xa se busca o teléfono
+sms_local_not_allowed	Non pode cambiar o emparellamento SMS

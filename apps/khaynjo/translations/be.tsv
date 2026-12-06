@@ -827,6 +827,8 @@ virtual_width_mm	Віртуальная шырыня (mm)
 virtual_length_mm	Віртуальная даўжыня (mm)
 reported_width_mm	Паведамленая шырыня (mm)
 reported_length_mm	Паведамленая даўжыня (mm)
+print_head_dots	Шырыня друкавальнай галоўкі (кропкі)
+print_head_dots_help	Колькасць кропак упоперак тэрмагалоўкі — 384 у большасці прынтэраў 58 мм, 576 у большасці 80 мм, 832 у некаторых 104 мм (гл. інструкцыю). Толькі для ESC/POS. Шырэйшы чэк абрэзаецца па краі галоўкі і не пераносіцца на наступны радок. Пуста: адпраўляецца як намаляваны.
 reported_paper	Паведамлена: {paper}
 virtual_paper	Віртуальная: {paper}
 printer_paper_help	Паведамленая — гэта папера, на якую настроены драйвер гэтага прынтара; праграма толькі чытае яе, а Н/Д азначае, што драйвера, які можна спытаць, няма. Віртуальная — гэта папера, якая, паводле вашых слоў, сапраўды ляжыць у прынтары, у mm; пустая даўжыня азначае рулон. Прынтар друкуе на сваёй паперы; віртуальная папера паведамляе праграме, якая яе частка — сапраўдная папера: для папярэдняга прагляду, даўжыні старонкі і месца чэка. Знайдзіце прынтэры запаўняе пустую віртуальную паперу і ніколі не мяняе зададзеную вамі.
@@ -944,6 +946,26 @@ duress_on	Уключана экстранная разблакіроўка PIN
 duress_off	Экстраная разблакіроўка PIN выключана
 duress_saved	Экстраная разблакіроўка PIN захавана
 duress_cleared	Экстраная разблакіроўка PIN выключана
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	UPI сума
 void	Ануляваць
 write_off_ap	Спісаць АП
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Шаблоны пазіцый
 items_tmpl_help	Стравы, катэгорыі і фота для вашага меню. Налады крамы і персанал застаюцца як ёсць.
 public_tmpl_help	Стартавыя меню, якія можа спампаваць кожны. Інтэрнэт патрэбны адзін раз.
 private_tmpl_help	Меню кліентаў, закрытыя 12-значным кодам ад вашага кантакту Khaynjo.
-print_head_dots	Шырыня друкавальнай галоўкі (кропкі)
-print_head_dots_help	Колькасць кропак упоперак тэрмагалоўкі — 384 у большасці прынтэраў 58 мм, 576 у большасці 80 мм, 832 у некаторых 104 мм (гл. інструкцыю). Толькі для ESC/POS. Шырэйшы чэк абрэзаецца па краі галоўкі і не пераносіцца на наступны радок. Пуста: адпраўляецца як намаляваны.
+settings_sec_sms	Мясцовы SMS
+sms_local_help	На тэлефоне: адкрыйце SMS Gateway, дазвольце новую праграму, увядзіце 6-значны код. Той самы Wi-Fi. Без тэлефона SMS застаецца ў чарзе, каўнтар працуе.
+sms_local_code_ph	6-значны код дазволу
+sms_local_pair	Звязаць тэлефон
+sms_local_forget	Забыць тэлефон
+sms_local_unpaired	Тэлефон не звязаны — SMS у чарзе
+sms_local_paired	Звязана: {url}
+sms_local_server_only	Звяжыце SMS-тэлефон на прыладзе крамы
+sms_local_pairing	Шукаем тэлефон у Wi-Fi...
+sms_local_paired_ok	Тэлефон звязаны. SMS з чаргі пойдзе.
+sms_local_forgotten	SMS-тэлефон забыты. Паведамленні ў чарзе.
+sms_local_bad_code	Увядзіце 6-значны код з SMS Gateway
+sms_local_busy	Тэлефон ужо шукаецца
+sms_local_not_allowed	Нельга змяняць звязку SMS

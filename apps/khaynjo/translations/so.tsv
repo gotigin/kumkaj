@@ -827,6 +827,8 @@ virtual_width_mm	Ballac virtual ah (mm)
 virtual_length_mm	Dherer virtual ah (mm)
 reported_width_mm	Ballaca la soo sheegay (mm)
 reported_length_mm	Dhererka la soo sheegay (mm)
+print_head_dots	Ballaca madaxa daabacaadda (dhibco)
+print_head_dots_help	Dhibcaha ku yaal ballaca madaxa kulaylka — 384 inta badan daabacayaasha 58 mm, 576 kuwa 80 mm inta badan, 832 qaar ka mid ah 104 mm (eeg buuggiisa). ESC/POS oo keliya. Rasiidh ballaca weyn ayaa laga gooyaa gees madaxa, lagumana duubo safka xiga. Madhan: waxaa loo diraa sida loo sawiray.
 reported_paper	La soo sheegay: {paper}
 virtual_paper	Waraaq virtual: {paper}
 printer_paper_help	La soo sheegay waa warqadda darawalka daabacahan loo dejiyay; app-ku wuu akhriyaa oo keliya, “—” waxay ka dhigan tahay inaanu jirin darawal la weydiiyo. Virtual waa warqadda aad adigu sheegto inay dhab ahaan ku jirto daabacaha, oo mm ah; dherer bannaan waa duub. Daabacuhu wuxuu ku daabacaa warqaddiisa; warqadda virtual-ka ahi waxay app-ka u sheegtaa inta ka mid ah ee warqad dhab ah, si loogu isticmaalo hordhaca, dhererka bogga iyo booska rasiidka. Raadi daabacayaasha waxay buuxisaa warqad virtual ah oo bannaan, weligeedna ma beddesho mid aad adigu dejisay.
@@ -944,6 +946,26 @@ duress_on	PIN-ka furitaanka degdegga ah waa shidan
 duress_off	PIN-ka furitaanka degdegga ah waa dansan
 duress_saved	PIN-ka furitaanka degdegga ah waa la kaydiyay
 duress_cleared	PIN-ka furitaanka degdegga ah waa la damiyay
+duress_cloud_heading	Emergency server login (Owner only)
+duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
+duress_cloud_user_ph	Emergency username or email
+duress_cloud_password_ph	Emergency password (6+)
+duress_cloud_confirm_ph	Type password again
+save_duress_cloud	Save emergency server login
+clear_duress_cloud	Turn off emergency server login
+duress_cloud_on	Emergency server login is on
+duress_cloud_off	Emergency server login is off
+duress_cloud_saved	Emergency server login saved
+duress_cloud_cleared	Emergency server login turned off
+cloud_wipe_policy_heading	Cloud after Backup wipe
+cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
+cloud_wipe_pause	Keep cloud · ask
+cloud_wipe_auto	Keep cloud · restore
+cloud_wipe_delete	Delete cloud too
+cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
+cloud_restore_btn	Restore from cloud
+cloud_fresh_btn	Start fresh shop
+cloud_wipe_policy_saved	Cloud wipe policy saved
 upi_amount_ph	Qaddarka UPI
 void	Burin
 write_off_ap	Ka tirtir AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Qaababka alaabta
 items_tmpl_help	Cuntooyin, qaybo iyo sawirro loogu talagalay menu-gaaga. Dejinta dukaanka iyo shaqaaluhu sidooda ayay ahaanayaan.
 public_tmpl_help	Menu bilow ah oo qof walba soo dejin karo. Internet ayaa loo baahan yahay hal mar.
 private_tmpl_help	Menu macaamiil oo lagu xiray koodh 12 god ah oo ka yimid xiriirkaaga Khaynjo.
-print_head_dots	Ballaca madaxa daabacaadda (dhibco)
-print_head_dots_help	Dhibcaha ku yaal ballaca madaxa kulaylka — 384 inta badan daabacayaasha 58 mm, 576 kuwa 80 mm inta badan, 832 qaar ka mid ah 104 mm (eeg buuggiisa). ESC/POS oo keliya. Rasiidh ballaca weyn ayaa laga gooyaa gees madaxa, lagumana duubo safka xiga. Madhan: waxaa loo diraa sida loo sawiray.
+settings_sec_sms	SMS deegaanka
+sms_local_help	Telefoonka: fur SMS Gateway, oggolow app cusub, qor koodhka 6 lambar. Wi-Fi isku mid ah. Haddii aan telefoon la isku xirin, SMS safka ayuu ku sii jiraa, miiska ayaana socda.
+sms_local_code_ph	Koodhka oggolaanshaha 6 lambar
+sms_local_pair	Isku xir telefoonka
+sms_local_forget	Ilaawi telefoonka
+sms_local_unpaired	Telefoon lama xirin — SMS safka ayuu ku jiraa
+sms_local_paired	Waa la xiray: {url}
+sms_local_server_only	Ku xir telefoonka SMS qalabka dukaanka
+sms_local_pairing	Telefoonka ayaa laga raadinayaa Wi-Fi...
+sms_local_paired_ok	Telefoonka waa la xiray. SMS safka ku jira ayaa baxaysa.
+sms_local_forgotten	Telefoonka SMS waa la illaaway. Farriimuhu safka ayay ku sii jiraan.
+sms_local_bad_code	Qor koodhka 6 lambar ee SMS Gateway
+sms_local_busy	Telefoonka horay ayaa loo raadinayaa
+sms_local_not_allowed	Lama oggola in la beddelo isku xirka SMS

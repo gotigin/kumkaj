@@ -207,6 +207,7 @@ fn retarget_auto_backups(db_path: Option<PathBuf>) {
 /// After a books switch / Remove: workers must not keep opening the previous
 /// shop. Cloud sync only runs when this path still has a session.
 fn retarget_background_workers_for_books(db_path: Option<PathBuf>) {
+    sms_gateway::watch(db_path.clone());
     match db_path {
         Some(path) if cloud_auth::load_session(&path).is_some() => {
             ensure_cloud_sync_loop(path.clone());
@@ -1527,7 +1528,8 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
-    retarget_auto_backups(Some(db_path));
+    retarget_auto_backups(Some(db_path.clone()));
+    sms_gateway::watch(Some(db_path));
     let mut slot = auto_backup_target().lock().unwrap();
     if slot.1 {
         return;
