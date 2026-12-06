@@ -250,8 +250,13 @@ copies the link.
   two short looks under a gate that `watch()` also takes (so a removed shop is
   never opened again), and never re-aims itself from a late `poke`. Unit tests:
   among them `sent_rows_never_hold_up_new_ones` (fifty queued, all fifty
-  handed over once) — verdicts in § Test verdicts. **Not yet:** a look on
-  screen with more than 20 messages against the lab gateway; a real SIM.
+  handed over once) — verdicts in § Test verdicts. Seen on a private display
+  in all four apps: 26 queued SMS, all 26 handed to the lab gateway in
+  order, each with its row id as the key. The lab has no radio, so each
+  ended `failed` with the gateway's own reason ("Android-first app — run
+  on a phone/tablet with a SIM"); the case of a real phone — sent messages
+  that stay `submitted` — is proven by the unit test only. **Not yet:** a
+  real SIM.
 - **Cloud service hardening (items 11–17)** — begun 2026-12-06, one small
   commit per fix, each test first: the price overflow (11), destroy keeps
   the paid term (14), the transaction id and the writer lease (17), payment
@@ -323,8 +328,8 @@ server's reason.
 
 In this order:
 
-1. Local SMS: a look on screen with 25 messages against the lab gateway (the
-   code and the suites are done in all four apps).
+1. ~~Local SMS: fix, port, suites, on-screen check~~ — done 2026-12-06 (a real
+   SIM is the owner's test).
 2. Lock-screen sign-in (item 4) in all four apps.
 3. Cloud service hardening (items 11–17), then the smoke on the isolated
    stack.
@@ -440,6 +445,13 @@ After the fix was ported to the other three (same day, logs in
   passed; 0 failed; 8 ignored"; on a fresh throwaway Postgres, `-- --ignored
   pg_`: "test result: ok. 8 passed; 0 failed".
 
+- khaynjo, full suite after its fix: library "test result: FAILED. 538
+  passed; 1 failed; 5 ignored; 0 measured; 0 filtered out; finished in
+  204.36s" — the one failure is again
+  `locale::tests::no_text_is_left_in_english_in_most_packs` (the same 20
+  older English cloud texts, none of them SMS); shell "ok. 82 passed; 0
+  failed"; integration "ok. 9 passed; 0 failed"; "no-print check clean".
+
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
 test capture).
@@ -509,9 +521,8 @@ Commit and push to this branch after each verified slice and update the
 tracker in the same commit; never amend or force-push; never deploy.
 
 Do next, in the tracker's order (§ "Left — an agent can do it"):
-1. Local SMS is fixed in all four apps (suites green). Still to do: the
-   on-screen check with 25 messages against the lab gateway (tracker
-   § In progress).
+1. Local SMS is fixed in all four apps (suites green, seen on screen with
+   26 messages). Nothing left there for an agent.
 2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
    apps (fix shape in the tracker).
 3. Cloud service hardening — items 15, 16 and the rest of 17 are
