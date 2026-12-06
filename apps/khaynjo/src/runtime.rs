@@ -163,6 +163,11 @@ fn cloud_sync_wake_now() -> &'static std::sync::atomic::AtomicBool {
 
 const CLOUD_SYNC_INTERVAL_SECS: u64 = 20;
 
+/// A shop the cloud will not sync (no plan, ended, support only, or only
+/// fetchable) is asked again every quarter of an hour, not every 20 seconds.
+/// Another shop being opened or a forced catch-up cuts any wait short.
+const CLOUD_SYNC_NOT_ENTITLED_SECS: u64 = 900;
+
 /// Keep a long-lived sync loop while this install has a cloud session.
 /// Push/pull + lease renew every ~20s (not only on UI Signals).
 fn ensure_cloud_sync_loop(db_path: PathBuf) {
@@ -176,11 +181,14 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
         .name("khaynjo-cloud-sync".into())
         .spawn(|| loop {
             let path = cloud_sync_loop_target().lock().unwrap().0.clone();
+            let mut wait = CLOUD_SYNC_INTERVAL_SECS;
             if let Some(path) = path {
-                let _ = run_cloud_sync_round(&path);
+                if run_cloud_sync_round(&path) == Ok(true) {
+                    wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
+                }
             }
             // Sleep in 1s slices so `force` / wake can shorten the wait.
-            for _ in 0..CLOUD_SYNC_INTERVAL_SECS {
+            for _ in 0..wait {
                 if cloud_sync_wake_now().swap(false, std::sync::atomic::Ordering::SeqCst) {
                     break;
                 }
@@ -193,8 +201,12 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
 /// path (switch to a shop with no cloud session / Remove the open shop).
 fn retarget_cloud_sync_loop(db_path: Option<PathBuf>) {
     let mut slot = cloud_sync_loop_target().lock().unwrap();
+    // Wake the loop only when it is aimed somewhere else. This runs on
+    // almost every UI signal for the open shop; waking each time made a
+    // sync round about every second on a busy counter.
+    let changed = slot.0 != db_path;
     slot.0 = db_path;
-    if slot.1 {
+    if slot.1 && changed {
         cloud_sync_wake_now().store(true, std::sync::atomic::Ordering::SeqCst);
     }
 }
@@ -241,17 +253,31 @@ fn drop_store_before_delete(old: Option<Store>) {
     }
 }
 
-fn run_cloud_sync_round(path: &PathBuf) -> Result<(), String> {
+/// One sync round for the shop at `path`. `Ok(true)`: the cloud will not
+/// sync this shop (see `cloud_sync::NotEntitled`) — ask again much later.
+fn run_cloud_sync_round(path: &PathBuf) -> Result<bool, String> {
     let Some(session) = cloud_auth::load_session(path) else {
-        return Ok(());
+        return Ok(false);
     };
-    let session = cloud_auth::ensure_fresh_id_token(&session)?;
+    let fresh = cloud_auth::ensure_fresh_id_token(&session)?;
+    if fresh.id_token != session.id_token {
+        // Keep the renewed token (and a rotated refresh token): it was
+        // thrown away, so an hour after sign-in every round renewed it
+        // again, and a rotated refresh token ended the sync for good.
+        // (Not for a shop that was removed while this round ran: saving
+        // would bring its folder back.)
+        if path.is_file() {
+            let _ = cloud_auth::save_session(path, &fresh);
+        }
+    }
+    let session = fresh;
     let store = Store::open_path(path)?;
     if store.cloud_sync_paused()? && store.cloud_sync_pause_reason()? == "duress" {
         // Tip-off safe: stay connected-idle, do not pull.
-        return Ok(());
+        return Ok(false);
     }
     let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    let not_entitled = report.not_entitled.is_some();
     let msg = if let Some(reason) = report.blocked_reason {
         Some(reason)
     } else if report.pushed > 0 || report.pulled > 0 || report.applied > 0 {
@@ -274,7 +300,7 @@ fn run_cloud_sync_round(path: &PathBuf) -> Result<(), String> {
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
         }
     }
-    Ok(())
+    Ok(not_entitled)
 }
 
 /// Ensure the continuous cloud sync loop is running for the open books.

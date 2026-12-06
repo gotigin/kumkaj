@@ -8065,7 +8065,7 @@ impl Store {
         let mut stmt = self
             .conn
             .prepare(
-                "SELECT event_id, event_type, schema_ver, payload_json FROM sync_inbox
+                "SELECT event_id, event_type, schema_ver, payload_json, device_id FROM sync_inbox
                  WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
             )
             .map_err(|e| e.to_string())?;
@@ -8076,6 +8076,7 @@ impl Store {
                     row.get::<_, String>(1)?,
                     row.get::<_, i32>(2)?,
                     row.get::<_, String>(3)?,
+                    row.get::<_, String>(4)?,
                 ))
             })
             .map_err(|e| e.to_string())?;
@@ -8083,8 +8084,9 @@ impl Store {
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| e.to_string())?;
 
+        let this_device = self.device_id()?;
         let mut applied = 0usize;
-        for (event_id, event_type, schema_ver, payload) in pending {
+        for (event_id, event_type, schema_ver, payload, device_id) in pending {
             if schema_ver != 1 {
                 // Unknown schema: leave unapplied so we never skip past it.
                 break;
@@ -8094,7 +8096,7 @@ impl Store {
                     self.import_sale_finalize_if_absent(&payload)?;
                 }
                 "product.upsert" => {
-                    self.import_product_upsert_if_absent(&payload)?;
+                    self.import_product_upsert(&payload, device_id == this_device)?;
                 }
                 "stock.move" => {
                     self.import_stock_move_if_absent(&payload)?;
@@ -8115,9 +8117,35 @@ impl Store {
         Ok(applied)
     }
 
-    fn import_product_upsert_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let product: Product = serde_json::from_str(payload_json)
+    /// Apply a pulled `product.upsert`.
+    ///
+    /// - The product is not here (a restore): take the row whole.
+    /// - It is here and the event is this device's own change coming back:
+    ///   nothing to do — the row here is as new or newer.
+    /// - It is here and another device changed it: take everything but the
+    ///   count on hand, which only moves by stock events and sales
+    ///   (`docs/KHAYNJO_SYNC_SPEC.md`: "never sync absolute qty as truth").
+    ///
+    /// Until 2026-12-06 every pulled upsert rewrote the whole row, own echoes
+    /// included: rename an item, sell two of it, and the next sync put the
+    /// stock back to what it was at the rename.
+    fn import_product_upsert(&self, payload_json: &str, own_echo: bool) -> Result<(), String> {
+        let mut product: Product = serde_json::from_str(payload_json)
             .map_err(|e| format!("product.upsert payload: {e}"))?;
+        let on_hand: Option<i64> = self
+            .conn
+            .query_row(
+                "SELECT stock_qty FROM products WHERE id = ?1",
+                params![product.id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?;
+        match on_hand {
+            None => {}
+            Some(_) if own_echo => return Ok(()),
+            Some(qty) => product.stock_qty = qty,
+        }
         // write_product_row is idempotent; do not re-enqueue (that would loop).
         self.write_product_row(&product)
     }
@@ -8412,6 +8440,9 @@ impl Store {
                 Ok(BackupWipeFollowUp::PausedAskRestore)
             }
             CloudWipePolicy::AutoRestore => {
+                // The history was just cleared: the pull starts from the
+                // beginning again, or there is nothing to restore from.
+                self.set_cloud_pull_cursor(0)?;
                 self.set_cloud_sync_paused(false, "")?;
                 Ok(BackupWipeFollowUp::WillAutoRestore)
             }
@@ -8599,6 +8630,14 @@ impl Store {
             let _ = self.enqueue_outbox("product.upsert", &json);
         }
         Ok(())
+    }
+
+    /// Tests only: a product's count on hand, as sales would leave it.
+    #[cfg(test)]
+    pub(crate) fn set_stock_for_tests(&self, product_id: &str, qty: i64) {
+        self.conn
+            .execute("UPDATE products SET stock_qty = ?1 WHERE id = ?2", params![qty, product_id])
+            .unwrap();
     }
 
     fn write_product_row(&self, product: &Product) -> Result<(), String> {
@@ -16846,6 +16885,85 @@ mod tests {
         // Duress always pauses cloud pull — never Settings wipe policy.
         assert!(store.cloud_sync_paused().unwrap());
         assert_eq!(store.cloud_sync_pause_reason().unwrap(), "duress");
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// A pulled product change never rewrites the count on hand of a product
+    /// that is here: not the device's own change coming back (rename an item,
+    /// sell two, and the next sync used to put the stock back), and not
+    /// another device's change (its payload carries that device's count).
+    #[test]
+    fn a_pulled_product_change_never_rewrites_stock_on_hand() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let mut tea = test_product("Tea", 10);
+        tea.stock_qty = 10;
+        store.upsert_product(&tea).unwrap();
+        let tea = store.list_products(false).unwrap().remove(0);
+        let this_device = store.device_id().unwrap();
+        let inbox = |event: &str, seq: i64, device: &str, product: &Product| {
+            store
+                .upsert_sync_inbox(
+                    event,
+                    seq,
+                    "books",
+                    device,
+                    "",
+                    "product.upsert",
+                    1,
+                    "",
+                    &serde_json::to_string(product).unwrap(),
+                    "2026-12-06T10:00:00Z",
+                )
+                .unwrap();
+            store.apply_pending_sync_inbox(10).unwrap()
+        };
+        let on_hand = |name: &str| {
+            store
+                .list_products(false)
+                .unwrap()
+                .into_iter()
+                .find(|p| p.name == name)
+                .map(|p| p.stock_qty)
+        };
+
+        // Two are sold after the change that is on its way back.
+        store
+            .conn
+            .execute("UPDATE products SET stock_qty = 8 WHERE id = ?1", params![tea.id])
+            .unwrap();
+        assert_eq!(inbox("e-own", 1, &this_device, &tea), 1);
+        assert_eq!(on_hand("Tea"), Some(8), "the device's own change coming back reset the stock");
+
+        // Another device renames it; the count stays this device's.
+        let mut theirs = tea.clone();
+        theirs.name = "Masala tea".into();
+        theirs.stock_qty = 99;
+        inbox("e-other", 2, "another-device", &theirs);
+        assert_eq!(on_hand("Masala tea"), Some(8), "another device's change rewrote the count on hand");
+
+        // A product that is not here (a restore) is taken whole.
+        let mut coffee = test_product("Coffee", 20);
+        coffee.id = "coffee-from-cloud".into();
+        coffee.stock_qty = 5;
+        inbox("e-new", 3, "another-device", &coffee);
+        assert_eq!(on_hand("Coffee"), Some(5));
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// Wipe policy 2, "Keep cloud · restore": after the history is cleared
+    /// the pull starts from the beginning again. The cursor used to stay at
+    /// the old head, so the next sync fetched nothing and nothing came back.
+    #[test]
+    fn wipe_policy_two_pulls_from_the_start_again() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        store.set_cloud_wipe_policy(CloudWipePolicy::AutoRestore).unwrap();
+        store.set_cloud_pull_cursor(57).unwrap();
+        let next = store.apply_cloud_follow_up_after_trading_wipe(None).unwrap();
+        assert!(matches!(next, BackupWipeFollowUp::WillAutoRestore));
+        assert_eq!(store.cloud_pull_cursor().unwrap(), 0, "the pull would start after the old head");
+        assert!(!store.cloud_sync_paused().unwrap());
         let _ = std::fs::remove_file(path);
     }
 

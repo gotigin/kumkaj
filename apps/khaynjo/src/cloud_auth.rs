@@ -355,6 +355,21 @@ pub fn open_shop_in_browser() -> Result<(), String> {
     open_url(SHOP_WEB_URL)
 }
 
+/// The shop page with this shop's id in the link (`?books=`), so the buyer
+/// does not have to find and type it: a plan is bought for one shop.
+pub fn shop_url_for_books(books_id: &str) -> String {
+    let id: String = books_id
+        .trim()
+        .chars()
+        .filter(|c| c.is_ascii_hexdigit() || *c == '-')
+        .collect();
+    if id.is_empty() {
+        SHOP_WEB_URL.to_string()
+    } else {
+        format!("{SHOP_WEB_URL}?books={id}")
+    }
+}
+
 pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {

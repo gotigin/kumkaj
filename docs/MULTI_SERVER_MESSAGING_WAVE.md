@@ -157,24 +157,42 @@ cloud code)**
    rule, the full suites and by reading; **not** exercised on screen — the
    apps sign in against Google's real Firebase Auth, which this work may not
    call.
-5. Khaynjo: a pulled `product.upsert` overwrites on-hand stock, including the
-   device's own echo (the spec says "never sync absolute qty as truth").
-6. Khaynjo: wipe policy 2 "Keep cloud · restore" does not restore (the pull
-   cursor is not reset); after a duress wipe the pause cannot be lifted from
-   the screen.
-7. Khaynjo: the app handles no status code — "not entitled" (402 / 403) reads
+5. ~~Khaynjo: a pulled `product.upsert` overwrites on-hand stock, including the
+   device's own echo (the spec says "never sync absolute qty as truth").~~
+   **Fixed 2026-12-06:** a product that is here keeps its count on hand; the
+   device's own change coming back is skipped; a product that is not here (a
+   restore) is taken whole. Test
+   `a_pulled_product_change_never_rewrites_stock_on_hand` (failed first).
+6. ~~Khaynjo: wipe policy 2 "Keep cloud · restore" does not restore (the pull
+   cursor is not reset)~~ — **fixed 2026-12-06**, test
+   `wipe_policy_two_pulls_from_the_start_again` (failed first). Still open:
+   after a duress wipe the pause cannot be lifted from the screen (showing
+   the Restore buttons then could tip off — owner decision).
+7. ~~Khaynjo: the app handles no status code — "not entitled" (402 / 403) reads
    "Cloud HTTP 402", is retried every ~20 s for ever, and in the
    retrieve-only month a till that still has books cannot pull (it asks for
-   the lease first and stops at the refusal).
-8. Khaynjo: the sync loop is woken by almost every UI signal (a round about
-   every second on a busy counter); a refreshed token is never saved.
-9. Khaynjo: opening Client Mode leaves the cloud / backup / SMS workers on
+   the lease first and stops at the refusal).~~ **Fixed 2026-12-06:** the app
+   reads the cloud's codes (and an older server's bare 402): "this shop has
+   no live cloud" is a state said once, asked again every 15 minutes, never
+   an error; in the retrieve-only month the till pulls and sends nothing.
+   The four new status lines are English, like the other sync lines.
+8. ~~Khaynjo: the sync loop is woken by almost every UI signal (a round about
+   every second on a busy counter); a refreshed token is never saved.~~
+   **Fixed 2026-12-06:** the loop wakes only when it is re-aimed; a renewed
+   token is kept.
+9. ~~Khaynjo: opening Client Mode leaves the cloud / backup / SMS workers on
    the Server shop that was open; a Client till can sign in and becomes a
-   phantom cloud shop.
+   phantom cloud shop.~~ **Fixed 2026-12-06 in all four apps** (the workers are
+   pointed away; the three siblings also drop what was in memory for the
+   shop, as Khaynjo did); seen on a private display in Kirano and Moklanjo
+   (Server shop → Client Mode → back, own PIN). A Client's sign-in links
+   nothing (item 4).
 10. Khaynjo: nothing on screen says whether the open shop is signed in, as
     whom, which cloud shop it is, whether that shop is paid, or when it last
     synced; the shop id the website asks for is shown nowhere; the app's own
-    checkout sends no shop id.
+    synced (needs words — not built). **Done 2026-12-06:** the shop's name is
+    sent to the cloud, the "Cloud plans / shop" link carries the shop's id
+    (`?books=`), and the app's own checkout call can name the shop.
 
 **Khaynjo cloud service** (`services/khaynjo-cloud`)
 
@@ -370,7 +388,11 @@ In this order:
 2. ~~Lock-screen sign-in (item 4) in all four apps~~ — done 2026-12-06.
 3. Cloud service hardening (items 11–17), then the smoke on the isolated
    stack.
-4. Khaynjo app cloud fixes (items 5–10) against the hardened service.
+4. Khaynjo app cloud fixes — items 5–9 done 2026-12-06; of item 10 the on-
+   screen link state is left (needs words). To do once the service work has
+   landed: run the end-to-end test of the app's sync round against the
+   isolated API (`cargo test -p kumkaj-khaynjo --lib -- --ignored
+   against_a_local_cloud`, with `KHAYNJO_CLOUD_API_BASE` set to it).
 5. Khaynjo site (items 18–19), in a headless browser against the isolated
    stack.
 6. Words, once they are final: translate the new app and site texts (and, if
@@ -503,6 +525,14 @@ After the lock-screen sign-in fix (same day, logs in `target/ms-wave/r11/`):
   "ok. 44 passed; 0 failed"; integration "ok. 9 passed; 0 failed".
 - "no-print check clean" and "lock-guard scan clean" in all four; all four
   binaries build with no warnings.
+
+After the app-side cloud fixes and the Client Mode fix (same day, logs in
+`target/ms-wave/r12/`): khaynjo library "test result: FAILED. 548 passed; 1
+failed; 6 ignored" (the same one locale test), shell "ok. 82 passed",
+integration "ok. 9 passed"; kirano "ok. 359 passed; 0 failed; 3 ignored",
+shell 59, integration 13; tabiyat "ok. 360 passed", shell 59, integration
+13; moklanjo "ok. 349 passed", shell 44, integration 9; "no-print check
+clean" and "lock-guard scan clean" in all four.
 
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the

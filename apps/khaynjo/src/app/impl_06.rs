@@ -1037,6 +1037,11 @@ impl App {
         }
         // Busy chrome still on ("Preparing desk…") from role_open_finish.
         self.paint_role_open_busy_chrome(cx);
+        // The device is an extra till from here on: the workers that follow a
+        // shop's own books (backups, the SMS phone, cloud sync) are pointed
+        // away from the shop that was open. They kept running on it, and a
+        // later Remove of that shop did not stop them first.
+        retarget_background_workers_for_books(None);
         let resume = store.client_resume_ok().unwrap_or(false);
         let phone_path = resume.then(|| store.db_path().to_path_buf());
         let (old, msg, screen) = {

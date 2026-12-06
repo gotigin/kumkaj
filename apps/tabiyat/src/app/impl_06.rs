@@ -788,10 +788,20 @@ impl App {
         }
         // Busy chrome still on ("Preparing desk…") from role_open_finish.
         self.paint_role_open_busy_chrome(cx);
+        // The device is an extra till from here on: the workers that follow a
+        // shop's own books (backups, the SMS phone, cloud sync) are pointed
+        // away from the shop that was open. They kept running on it, and a
+        // later Remove of that shop did not stop them first.
+        retarget_auto_backups(None);
         let client_paired = store_client_paired(Some(&store));
         let status_msg = {
             let mut st = app_state().lock().unwrap();
             let old = st.store.take();
+            // From a shop's own books to the extra-till cache: nothing punched
+            // or picked in that shop may ride along.
+            if Self::is_other_books(old.as_ref(), &store) {
+                st.reset_for_other_books();
+            }
             st.store = Some(store);
             st.picking_server = false;
             let chosen = (st.language_follow_platform, st.locale.language.clone());

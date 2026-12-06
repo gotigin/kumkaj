@@ -59,7 +59,69 @@ pub struct CatchUpReport {
     pub applied: usize,
     pub head_seq: i64,
     pub blocked_reason: Option<String>,
+    /// Set when the cloud refused because this shop has no live cloud.
+    pub not_entitled: Option<NotEntitled>,
     pub freshness: Option<SyncFreshness>,
+}
+
+/// Why the cloud will not sync this shop, read from its refusal. Not an
+/// error: the till works as before. It is a state to say once, and a reason
+/// to ask the cloud much less often.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NotEntitled {
+    /// No live cloud bought for this shop.
+    NoPlan,
+    /// The paid term and its two months after are over.
+    Ended,
+    /// The shop's plan is support only.
+    SupportOnly,
+    /// The term is over; the cloud copy can still be fetched for a while,
+    /// nothing new is taken.
+    RetrieveOnly,
+}
+
+impl NotEntitled {
+    /// One line for the status bar (English, like the other sync lines).
+    pub fn note(self) -> &'static str {
+        match self {
+            Self::NoPlan => "This shop has no live cloud plan — nothing is backed up to the cloud. The till works as before.",
+            Self::Ended => "This shop's cloud plan has ended — nothing is backed up to the cloud. The till works as before.",
+            Self::SupportOnly => "This shop's plan is support only — cloud backup is not part of it.",
+            Self::RetrieveOnly => "This shop's cloud plan has ended. Its cloud copy can still be fetched; new changes are not backed up.",
+        }
+    }
+}
+
+/// Read a cloud refusal. The server names the reason by a stable code; an
+/// older server sends none, and only its 402 is unambiguous (its 403 is also
+/// "device revoked", so that one is not guessed).
+pub fn not_entitled(err: &cloud_api::CloudError) -> Option<NotEntitled> {
+    match err.code.as_str() {
+        "no_entitlement" => Some(NotEntitled::NoPlan),
+        "ended" => Some(NotEntitled::Ended),
+        "no_live_sync" => Some(NotEntitled::SupportOnly),
+        "retrieve_only" => Some(NotEntitled::RetrieveOnly),
+        "" if err.http == 402 => Some(NotEntitled::NoPlan),
+        _ => None,
+    }
+}
+
+/// End a round on a cloud refusal: "this shop has no live cloud" is a report
+/// with nothing sent; anything else is the error it was.
+fn refused(
+    store: &Store,
+    mut report: CatchUpReport,
+    err: cloud_api::CloudError,
+) -> Result<CatchUpReport, String> {
+    match not_entitled(&err) {
+        Some(why) => {
+            report.not_entitled = Some(why);
+            report.blocked_reason = Some(why.note().into());
+            report.freshness = Some(store.sync_freshness()?);
+            Ok(report)
+        }
+        None => Err(err.into()),
+    }
 }
 
 /// Ensure cloud book + device row, then bilateral push/pull per orientation.
@@ -92,11 +154,19 @@ pub fn bilateral_catch_up(
     let local = store.local_books_fingerprint()?;
 
     // Register lineage on the hub.
-    let ensured = cloud_api::sync_ensure_book(id_token, &books_id, None)?;
+    // The shop's name goes along, so the account's list of shops is not a
+    // list of bare ids.
+    let name = store.org_name().unwrap_or_default();
+    let name = Some(name.trim()).filter(|n| !n.is_empty());
+    let ensured = cloud_api::sync_ensure_book(id_token, &books_id, name)?;
     let books_id = ensured.books_id;
     cloud_api::sync_register_device(id_token, &books_id, &device_id, None)?;
 
-    let fp = cloud_api::sync_fingerprint(id_token, &books_id)?;
+    // The first gated call: an unpaid shop is refused here.
+    let fp = match cloud_api::sync_fingerprint(id_token, &books_id) {
+        Ok(fp) => fp,
+        Err(e) => return refused(store, report, e),
+    };
     let decision = orient(&local, &fp);
 
     match decision.action {
@@ -115,7 +185,20 @@ pub fn bilateral_catch_up(
         OrientAction::SeedCloudNeedsConfirm
         | OrientAction::BilateralCatchUp
         | OrientAction::BilateralUnion => {
-            let lease = cloud_api::sync_acquire_lease(id_token, &books_id, &device_id, steal_lease)?;
+            let lease = match cloud_api::sync_acquire_lease(id_token, &books_id, &device_id, steal_lease) {
+                Ok(lease) => lease,
+                // The term is over but the cloud copy may still be fetched: a
+                // till that has its books pulls, and sends nothing. (It used
+                // to stop at this refusal and never pull.)
+                Err(e) if not_entitled(&e) == Some(NotEntitled::RetrieveOnly) => {
+                    report.not_entitled = Some(NotEntitled::RetrieveOnly);
+                    report.blocked_reason = Some(NotEntitled::RetrieveOnly.note().into());
+                    pull_and_apply(store, id_token, &books_id, &mut report)?;
+                    report.freshness = Some(store.sync_freshness()?);
+                    return Ok(report);
+                }
+                Err(e) => return refused(store, report, e),
+            };
             if !lease.ok {
                 // Fork / dual-writer guard: never auto-steal; never pick live.
                 report.blocked_reason = Some(format!(
@@ -338,5 +421,160 @@ mod tests {
             orient(&local, &cloud).action,
             OrientAction::SeedCloudNeedsConfirm
         );
+    }
+}
+
+#[cfg(test)]
+mod not_entitled_tests {
+    use super::*;
+    use crate::cloud_api::cloud_error_from_status;
+
+    /// The cloud names why it will not sync a shop; the app reads the code,
+    /// not the sentence. "Not paid" is a state, never an error that stops
+    /// the till or is retried every few seconds.
+    #[test]
+    fn the_clouds_refusal_codes_are_read() {
+        let refusal = |http: u16, code: &str| {
+            cloud_error_from_status(http, &format!(r#"{{"error":"some sentence","code":"{code}"}}"#))
+        };
+        assert_eq!(not_entitled(&refusal(402, "no_entitlement")), Some(NotEntitled::NoPlan));
+        assert_eq!(not_entitled(&refusal(402, "ended")), Some(NotEntitled::Ended));
+        assert_eq!(not_entitled(&refusal(403, "no_live_sync")), Some(NotEntitled::SupportOnly));
+        assert_eq!(not_entitled(&refusal(402, "retrieve_only")), Some(NotEntitled::RetrieveOnly));
+        // Other refusals stay errors.
+        for (http, code) in [(403, "device_revoked"), (409, "books_other_account"), (404, "books_not_found"), (500, "internal")] {
+            assert_eq!(not_entitled(&refusal(http, code)), None, "{code}");
+        }
+    }
+
+    /// A server from before the codes answers plain text. Its 402 can only
+    /// mean "no plan"; its 403 may also be a revoked device and is not guessed.
+    #[test]
+    fn an_older_server_without_codes_is_still_understood() {
+        let plain = cloud_error_from_status(402, "shop has no live cloud entitlement");
+        assert_eq!(plain.code, "");
+        assert_eq!(plain.message, "Cloud HTTP 402");
+        assert_eq!(not_entitled(&plain), Some(NotEntitled::NoPlan));
+        assert_eq!(not_entitled(&cloud_error_from_status(403, "device revoked")), None);
+    }
+
+    #[test]
+    fn a_json_refusal_keeps_the_servers_sentence_and_code() {
+        let e = cloud_error_from_status(409, r#"{"error":"books_id owned by another account","code":"books_other_account"}"#);
+        assert_eq!((e.http, e.code.as_str()), (409, "books_other_account"));
+        assert_eq!(String::from(e), "books_id owned by another account");
+        // An older JSON body without a code still gives its sentence.
+        let e = cloud_error_from_status(400, r#"{"error":"invalid books_id"}"#);
+        assert_eq!((e.code.as_str(), e.message.as_str()), ("", "invalid books_id"));
+    }
+
+    #[test]
+    fn the_shop_link_names_the_shop() {
+        use crate::cloud_auth::{shop_url_for_books, SHOP_WEB_URL};
+        assert_eq!(
+            shop_url_for_books(" 3f2c9a10-1111-4222-8333-abcdefabcdef "),
+            format!("{SHOP_WEB_URL}?books=3f2c9a10-1111-4222-8333-abcdefabcdef")
+        );
+        assert_eq!(shop_url_for_books(""), SHOP_WEB_URL);
+        // Nothing but an id's own letters reaches the link.
+        assert_eq!(shop_url_for_books("abc&x=1#frag"), format!("{SHOP_WEB_URL}?books=abc1fa"));
+    }
+}
+
+/// The app's sync round against a real (local) cloud API — the two ends
+/// talking over HTTP, not each against its own idea of the other.
+///
+/// Needs an isolated API on this machine (`docs/MULTI_SERVER_MESSAGING_WAVE.md`
+/// § How to continue: throwaway Postgres, debug build, mock billing,
+/// `DEV_AUTH_BYPASS=1`) and its address in `KHAYNJO_CLOUD_API_BASE`, for
+/// example `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:18180 cargo test -p
+/// kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`. It refuses any
+/// address that is not on this machine.
+#[cfg(test)]
+mod local_cloud_tests {
+    use super::*;
+    use crate::domain::{Money, Product};
+
+    fn local_api() -> String {
+        let base = cloud_api::api_base();
+        assert!(
+            base.starts_with("http://127.0.0.1:") || base.starts_with("http://localhost:"),
+            "set KHAYNJO_CLOUD_API_BASE to an isolated API on this machine (got {base})"
+        );
+        base
+    }
+
+    fn nanos() -> u128 {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    }
+
+    fn on_hand(store: &Store, name: &str) -> Option<i64> {
+        store
+            .list_products(false)
+            .unwrap()
+            .into_iter()
+            .find(|p| p.name == name)
+            .map(|p| p.stock_qty)
+    }
+
+    #[test]
+    #[ignore = "needs an isolated cloud API: KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>"]
+    fn the_sync_round_against_a_local_cloud() {
+        local_api();
+        let n = nanos();
+        // A dev token (the API runs with DEV_AUTH_BYPASS=1): one new account.
+        let token = format!("dev:app-{n}:app-{n}@example.test");
+        let path = crate::test_dirs::run_root().join(format!("khaynjo-cloud-round-{n}.sqlite3"));
+        let store = Store::open_path(&path).unwrap();
+        let mut tea = Product::new_basic(format!("tea-{n}"), "Tea", Money::from_rupees(10));
+        tea.stock_qty = 10;
+        store.upsert_product(&tea).unwrap();
+        let books_id = store.books_id().unwrap();
+
+        // 1. Not paid: a state, not an error — and nothing leaves the till.
+        let unpaid = bilateral_catch_up(&store, &token, true, false).expect("an unpaid shop is not an error");
+        assert_eq!(unpaid.not_entitled, Some(NotEntitled::NoPlan));
+        assert_eq!(unpaid.pushed, 0);
+        assert!(store.sync_freshness().unwrap().unsent_outbox > 0);
+
+        // 2. The shop is known to the cloud now, so it can be bought for:
+        //    the checkout names it.
+        let checkout = cloud_api::start_checkout_configure(
+            &token,
+            "live_cloud",
+            "mock",
+            Some(10),
+            Some(2.5),
+            Some(&books_id),
+        )
+        .expect("a checkout for this shop");
+        cloud_api::sandbox_complete(&token, &checkout.checkout_id).expect("mock payment");
+
+        // 3. Paid: the round sends what waited and is caught up.
+        let paid = bilateral_catch_up(&store, &token, true, false).expect("a paid shop syncs");
+        assert_eq!(paid.not_entitled, None);
+        assert!(paid.pushed >= 1, "nothing was sent: {paid:?}");
+        assert_eq!(store.sync_freshness().unwrap().unsent_outbox, 0);
+
+        // 4. Rename the item, then two are sold. The next rounds push the
+        //    rename and pull it back: the count on hand must stay 8.
+        let mut renamed = store.list_products(false).unwrap().remove(0);
+        renamed.name = "Masala tea".into();
+        store.upsert_product(&renamed).unwrap();
+        store.set_stock_for_tests(&renamed.id, 8);
+        for _ in 0..2 {
+            bilateral_catch_up(&store, &token, true, false).expect("a later round");
+        }
+        assert_eq!(on_hand(&store, "Masala tea"), Some(8), "the echo of the rename reset the stock");
+        assert_eq!(store.sync_freshness().unwrap().unapplied_inbox, 0);
+
+        // 5. Another account cannot use this shop's id.
+        let stranger = format!("dev:stranger-{n}:stranger-{n}@example.test");
+        let err = cloud_api::sync_ensure_book(&stranger, &books_id, None).expect_err("another account took the shop");
+        assert_eq!(err.http, 409);
+        let _ = std::fs::remove_file(path);
     }
 }
