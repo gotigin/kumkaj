@@ -24,19 +24,34 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from "firebase/auth";
-// The checkout's rules (what an address asks for, the body sent, the cart)
-// are pure functions shared with the shop page (catalog.test.mjs).
+// The checkout's rules (what an address asks for, whether it may start, the
+// body sent, the cart, the marks other tabs read, the payments kept until the
+// cloud confirms them, where a sign-in goes back to) are pure functions shared
+// with the shop page (catalog.test.mjs); this file only calls them.
 import {
   CHECKOUT_PARAMS,
+  addPendingConfirm,
   addressWithout,
+  autoCheckoutStep,
+  checkoutAnswerRefuses,
   checkoutAnswerSettles,
   checkoutPayload,
   checkoutRequestFromSearch,
+  clearCheckoutMark,
+  lineOfPayload,
+  markCheckoutLine,
+  parseCheckoutMarks,
+  parsePendingConfirms,
   parseStoredCart,
-  removeCartLine,
+  pendingConfirmsFor,
+  removePaidCartLine,
+  returnPathAfterSignIn,
   serializeCart,
+  serializeCheckoutMarks,
+  serializePendingConfirms,
+  withoutPendingConfirm,
 } from "../../_shared/shop/catalog.js";
-import { cartKey } from "./shop-catalog.js";
+import { cartKey, checkoutMarksKey, pendingConfirmsKey } from "./shop-catalog.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -214,23 +229,43 @@ function pendingCheckout() {
 }
 
 /** The checkout this page was opened for, read once. A visitor who came to
- * pay stays here after signing in — the payment starts on this page — and it
- * is started once, however often the session is painted. */
+ * pay stays here after signing in — the payment starts on this page. The
+ * address is looked at once per page load, at the first signed-in render
+ * (`syncCloudAccount`), however often the session is painted afterwards. */
 const openedForCheckout = pendingCheckout();
 let autoCheckoutTried = false;
-/** The cart line of the checkout that is open: offer + shop. */
+/** The checkout in the open Paddle overlay: its line (offer, shop, and the
+ * quota and speed sent) and the account that started it — the one paying. */
 let checkoutLine = null;
+let checkoutPayer = "";
 
-/** Same-origin relative path only — never open redirect. */
+/** A path of this site only, as the browser will read it — never an open
+ * redirect (`returnPathAfterSignIn`: `/\evil…`, a tab or newline, another
+ * origin and the account page itself are refused). Checked before the value
+ * is kept and before it is used. */
 function safeNext(raw) {
-  if (!raw || typeof raw !== "string") return null;
-  const path = raw.trim();
-  if (!path.startsWith("/") || path.startsWith("//")) return null;
-  if (path === "/account" || path.startsWith("/account?") || path.startsWith("/account/")) {
-    return null;
-  }
-  return path;
+  return returnPathAfterSignIn(raw, window.location.origin);
 }
+
+/** This tab, as the checkout marks name it. Kept for the tab
+ * (sessionStorage): a reload is the same tab and may ask again; another tab
+ * is another tab. */
+const TAB_KEY = "kumkaj.cloud.tab";
+const TAB_ID = (() => {
+  const fresh = () =>
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  try {
+    const kept = sessionStorage.getItem(TAB_KEY);
+    if (kept && kept.length <= 100) return kept;
+    const id = fresh();
+    sessionStorage.setItem(TAB_KEY, id);
+    return id;
+  } catch {
+    return fresh();
+  }
+})();
 
 function captureReturnTo() {
   if (openedForCheckout) {
@@ -284,7 +319,7 @@ function markHomeWarm() {
 
 /** Prefer history.back() to home so bfcache restores the page — no boot replay. */
 function goAfterAuth() {
-  // Came to pay: stay, the checkout starts here (maybeAutoCheckout).
+  // Came to pay: stay, the checkout starts here (autoCheckout).
   if (openedForCheckout) return false;
   const next = consumeReturnTo();
   if (!next) return false;
@@ -490,26 +525,149 @@ function clearCheckoutAddress() {
   } catch { /* ignore */ }
 }
 
+/** The shop's cart as this page reads it (`parseStoredCart`). */
+function readCart() {
+  try {
+    return parseStoredCart(localStorage.getItem(cartKey()));
+  } catch {
+    return [];
+  }
+}
+
 /** The shop's cart lives in this browser: once a line is paid it leaves the
- * cart, so the shop's next Checkout pays the next line, not this one again. */
+ * cart, so the shop's next Checkout pays the next line, not this one again —
+ * and only as it was paid (`removePaidCartLine`): a line another tab changed
+ * meanwhile stays, to be paid as it now is. */
 function forgetPaidCartLine(line) {
   if (!line) return;
   try {
     const key = cartKey();
     const lines = parseStoredCart(localStorage.getItem(key));
-    const left = removeCartLine(lines, line);
+    const left = removePaidCartLine(lines, line);
     if (left.length !== lines.length) localStorage.setItem(key, serializeCart(left));
   } catch (err) {
     console.warn("cart:", err?.name || err);
   }
 }
 
-async function maybeAutoCheckout(user) {
-  const pending = openedForCheckout;
-  if (!user || !pending || autoCheckoutTried) return;
-  // One try per page load. Until the cloud has answered the checkout call the
-  // request stays in the address, so a reload tries again.
-  autoCheckoutTried = true;
+/** The lines some tab is checking out (`parseCheckoutMarks`). */
+function readCheckoutMarks() {
+  try {
+    return parseCheckoutMarks(localStorage.getItem(checkoutMarksKey()), Date.now());
+  } catch {
+    return [];
+  }
+}
+
+function writeCheckoutMarks(marks) {
+  try {
+    localStorage.setItem(checkoutMarksKey(), serializeCheckoutMarks(marks));
+  } catch (err) {
+    console.warn("checkout mark:", err?.name || err);
+  }
+}
+
+/** This tab checks `line` out: the other tabs do not start it by themselves
+ * for ten minutes (`markCheckoutLine`). */
+function markCheckoutOpen(line) {
+  if (!line) return;
+  writeCheckoutMarks(markCheckoutLine(readCheckoutMarks(), line, TAB_ID, Date.now()));
+}
+
+/** `line` was paid, or the cloud refused its checkout. */
+function forgetCheckoutMark(line) {
+  if (!line) return;
+  writeCheckoutMarks(clearCheckoutMark(readCheckoutMarks(), line, Date.now()));
+}
+
+/** Payments the gateway took that the cloud has not confirmed yet. */
+function readPendingConfirms() {
+  try {
+    return parsePendingConfirms(localStorage.getItem(pendingConfirmsKey()));
+  } catch {
+    return [];
+  }
+}
+
+function writePendingConfirms(list) {
+  try {
+    localStorage.setItem(pendingConfirmsKey(), serializePendingConfirms(list));
+  } catch (err) {
+    console.warn("pending confirm:", err?.name || err);
+  }
+}
+
+/** The page's words for a confirm / complete answer ("{plan} · until {date}"). */
+function planUntilText(done, fallbackPlan) {
+  return T("acct_plan_until", "{plan} · until {date}")
+    .replace("{plan}", String(done?.plan_id || fallbackPlan || "plan"))
+    .replace("{date}", String(done?.ends_at || "").slice(0, 10));
+}
+
+function confirmFailedText() {
+  return T(
+    "acct_pay_confirm_failed",
+    "Payment went through, but activating the plan failed. Refresh in a moment or try again."
+  );
+}
+
+/** Send a kept confirm as `user` (the account that paid); once the cloud has
+ * answered 2xx it is no longer kept. Throws when it failed: it stays kept. */
+async function sendPendingConfirm(user, pending) {
+  const done = await confirmPaddlePayment(user, pending.transactionId);
+  writePendingConfirms(withoutPendingConfirm(readPendingConfirms(), pending.transactionId));
+  return done;
+}
+
+/** Accounts whose kept confirms this page load has sent: once per load. */
+const confirmsSentFor = new Set();
+
+/** At an account's first render on this page load, send the payments it
+ * made that the cloud has not confirmed (a confirm that failed or was cut
+ * off: the money was taken and the line has left the cart). */
+async function sendKeptConfirms(user) {
+  const uid = user?.uid;
+  if (!uid || confirmsSentFor.has(uid)) return;
+  confirmsSentFor.add(uid);
+  for (const pending of pendingConfirmsFor(readPendingConfirms(), uid)) {
+    try {
+      showOk(planUntilText(await sendPendingConfirm(user, pending)));
+    } catch (err) {
+      console.warn("confirm payment:", err?.message || err);
+      showError(confirmFailedText());
+    }
+  }
+}
+
+/**
+ * The checkout the address asks for, judged now against the cart and the
+ * other tabs (`autoCheckoutStep`). A request the cart no longer holds leaves
+ * the address and starts nothing; a line this tab will start is marked at
+ * once, so a tab that hears of the same sign-in later leaves it alone.
+ * `accountRead`: undefined before `/v1/me`, then true or false.
+ */
+function judgeAutoCheckout(accountRead) {
+  const step = autoCheckoutStep({
+    request: openedForCheckout,
+    accountRead,
+    lines: readCart(),
+    marks: readCheckoutMarks(),
+    tab: TAB_ID,
+    now: Date.now(),
+  });
+  if (step.action === "drop") clearCheckoutAddress();
+  if (step.action === "start") markCheckoutOpen(step.line);
+  return step;
+}
+
+/** Start the checkout the address asks for: judged once more right before
+ * (the cart or another tab may have changed while the account was read).
+ * Until the cloud has answered the checkout call the request stays in the
+ * address, so a reload asks again. */
+async function autoCheckout(user) {
+  const step = judgeAutoCheckout(true);
+  if (step.action !== "start") return;
+  const { line } = step;
   try {
     const cfgRes = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
       headers: { Authorization: `Bearer ${await user.getIdToken()}` },
@@ -530,10 +688,10 @@ async function maybeAutoCheckout(user) {
       showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
-    await startCheckout(user, pending.offer, provider, {
-      quotaGb: pending.quotaGb,
-      speedMbps: pending.speedMbps,
-      booksId: pending.booksId,
+    await startCheckout(user, line.offer, provider, {
+      quotaGb: line.quotaGb,
+      speedMbps: line.speedMbps,
+      booksId: line.booksId,
       onAnswered: clearCheckoutAddress,
     });
   } catch (err) {
@@ -587,8 +745,45 @@ async function confirmPaddlePayment(user, transactionId) {
   return body;
 }
 
-/** Paddle.js overlay — keeps the account page; no full navigation. */
-async function openPaddleOverlay(user, transactionId, billingCfg) {
+/**
+ * Paddle said "completed": the money is taken. The line leaves the cart at
+ * once and the payment is kept until the cloud confirms it — a confirm that
+ * fails or is cut off is sent again at the next load of this page by the
+ * same account. The account signed in now confirms it (never the one
+ * captured when the overlay opened), and only when it is the account that
+ * paid; with another account or none, it waits for the one that paid.
+ */
+function onPaddleCompleted(ev) {
+  window.__kumkajCheckoutPaid = true;
+  showError("");
+  showOk(T("acct_pay_received", "Payment received — refreshing your plan…"));
+  const paid = {
+    transactionId: String(ev?.data?.transaction_id || ev?.data?.id || window.__kumkajCheckoutTxn || ""),
+    uid: checkoutPayer,
+    line: checkoutLine,
+  };
+  forgetPaidCartLine(paid.line);
+  forgetCheckoutMark(paid.line);
+  writePendingConfirms(addPendingConfirm(readPendingConfirms(), paid));
+  const user = auth.currentUser;
+  void (async () => {
+    try {
+      if (!pendingConfirmsFor([paid], user?.uid).length) return;
+      showOk(planUntilText(await sendPendingConfirm(user, paid)));
+      await syncCloudAccount(user);
+    } catch (err) {
+      console.warn("confirm payment:", err?.message || err);
+      showError(confirmFailedText());
+      void syncCloudAccount(user);
+    } finally {
+      setBusy(false);
+    }
+  })();
+}
+
+/** Paddle.js overlay — keeps the account page; no full navigation. Paddle is
+ * set up once per page: its callback reads who is signed in at the event. */
+async function openPaddleOverlay(transactionId, billingCfg) {
   const token = billingCfg?.paddle_client_token;
   if (!token) throw new Error("Paddle client token missing from billing config");
   await loadScriptOnce("https://cdn.paddle.com/paddle/v2/paddle.js");
@@ -605,42 +800,7 @@ async function openPaddleOverlay(user, transactionId, billingCfg) {
       token,
       eventCallback(ev) {
         const name = ev?.name || ev?.type || "";
-        if (name === "checkout.completed") {
-          window.__kumkajCheckoutPaid = true;
-          showError("");
-          showOk(T("acct_pay_received", "Payment received — refreshing your plan…"));
-          const txn =
-            ev?.data?.transaction_id ||
-            ev?.data?.id ||
-            window.__kumkajCheckoutTxn ||
-            "";
-          const paidLine = checkoutLine;
-          void (async () => {
-            try {
-              if (txn) {
-                const done = await confirmPaddlePayment(user, txn);
-                forgetPaidCartLine(paidLine);
-                showOk(
-                  T("acct_plan_until", "{plan} · until {date}")
-                    .replace("{plan}", String(done.plan_id || "plan"))
-                    .replace("{date}", String(done.ends_at || "").slice(0, 10))
-                );
-              }
-              await syncCloudAccount(user);
-            } catch (err) {
-              console.warn("confirm payment:", err?.message || err);
-              showError(
-                T(
-                  "acct_pay_confirm_failed",
-                  "Payment went through, but activating the plan failed. Refresh in a moment or try again."
-                )
-              );
-              void syncCloudAccount(user);
-            } finally {
-              setBusy(false);
-            }
-          })();
-        }
+        if (name === "checkout.completed") onPaddleCompleted(ev);
         if (
           name === "checkout.error" ||
           name === "checkout.payment.failed" ||
@@ -690,8 +850,15 @@ async function startCheckout(user, planId, provider, opts = {}) {
       },
       provider
     );
-    // What is being paid, as the shop's cart names it (offer + shop).
-    const paying = { offer: planId, booksId: payload.books_id || "" };
+    // A shop id in a spelling that is not one is never sent (the cloud would
+    // read it as a shop, the cart as none).
+    if (!payload) throw new Error("Checkout names a shop id that is not one");
+    // What is being paid, as the shop's cart names it: offer, shop, and for
+    // live cloud the quota and speed sent (a paid line leaves the cart only
+    // as it was paid).
+    const paying = lineOfPayload(payload);
+    // The other tabs leave this line alone while it is being paid.
+    markCheckoutOpen(paying);
     const [cfgRes, res] = await Promise.all([
       fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
         headers: { Authorization: `Bearer ${idToken}` },
@@ -706,6 +873,8 @@ async function startCheckout(user, planId, provider, opts = {}) {
       }).then((answer) => {
         // Started or refused: the address stops asking for this checkout.
         if (checkoutAnswerSettles(answer.status)) opts.onAnswered?.();
+        // Refused: no tab is paying this line any more.
+        if (checkoutAnswerRefuses(answer.status)) forgetCheckoutMark(paying);
         return answer;
       }),
     ]);
@@ -737,13 +906,13 @@ async function startCheckout(user, planId, provider, opts = {}) {
         body: JSON.stringify({ checkout_id: body.checkout_id }),
       });
       const doneBody = await done.json().catch(() => ({}));
-      if (!done.ok) throw new Error(doneBody.error || `Complete HTTP ${done.status}`);
+      if (!done.ok) {
+        if (checkoutAnswerRefuses(done.status)) forgetCheckoutMark(paying);
+        throw new Error(doneBody.error || `Complete HTTP ${done.status}`);
+      }
       forgetPaidCartLine(paying);
-      showOk(
-        T("acct_plan_until", "{plan} · until {date}")
-          .replace("{plan}", String(doneBody.plan_id || planId))
-          .replace("{date}", String(doneBody.ends_at || "").slice(0, 10))
-      );
+      forgetCheckoutMark(paying);
+      showOk(planUntilText(doneBody, planId));
       await syncCloudAccount(user);
       return;
     }
@@ -754,8 +923,10 @@ async function startCheckout(user, planId, provider, opts = {}) {
           ? new URL(body.url, window.location.origin).searchParams.get("_ptxn")
           : null);
       if (!txn) throw new Error("Checkout missing Paddle transaction id");
+      // Who pays what: read when Paddle says "completed".
       checkoutLine = paying;
-      await openPaddleOverlay(user, txn, billingCfg);
+      checkoutPayer = user.uid;
+      await openPaddleOverlay(txn, billingCfg);
       return;
     }
     throw new Error("Checkout did not return a usable payment session");
@@ -892,8 +1063,18 @@ async function paintBillingPlans(user, idToken, currentPlanId) {
 
 async function syncCloudAccount(user) {
   if (!user || !els.cloudUser) return;
+  // The checkout the address asks for is looked at once per page load, at
+  // the first signed-in render: judged now against the cart and the other
+  // tabs (the line is marked at once), started once the account is read —
+  // never later by itself.
+  let auto = null;
+  if (openedForCheckout && !autoCheckoutTried) {
+    autoCheckoutTried = true;
+    auto = judgeAutoCheckout(undefined);
+  }
   try {
     const idToken = await user.getIdToken();
+    await sendKeptConfirms(user);
     const meRes = await fetch(`${CLOUD_API_BASE}/v1/me`, {
       headers: { Authorization: `Bearer ${idToken}` },
     });
@@ -927,13 +1108,18 @@ async function syncCloudAccount(user) {
       els.cloudPlan.textContent = T("plan_free_title", "Free forever");
     }
     await paintBillingPlans(user, idToken, currentPlanId);
-    await maybeAutoCheckout(user);
+    if (auto?.action === "start") await autoCheckout(user);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
     if (els.cloudPlan) els.cloudPlan.textContent = "—";
     if (els.cardCloudPlans) els.cardCloudPlans.hidden = true;
     // Soft-fail: Auth still works if the API host is down or CORS-blocked.
     console.warn("cloud sync:", err?.message || err);
+    // Came to pay and the account could not be read: say so. Nothing starts
+    // later by itself; the request stays, a reload asks again.
+    if (auto?.action === "start" && judgeAutoCheckout(false).action === "failed") {
+      showError(T("acct_checkout_failed", "Checkout failed"));
+    }
   }
 }
 

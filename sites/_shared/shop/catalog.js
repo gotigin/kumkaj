@@ -115,7 +115,11 @@ export function snapSpeedMbps(value, pricing = PRICING) {
 function snapToStep(value, min, step, max) {
   const n = typeof value === "string" && !value.trim() ? NaN : Number(value);
   if (!Number.isFinite(n)) return min;
-  let snapped = Math.max(min, Math.round(n / step) * step);
+  const stepped = Math.round(n / step) * step;
+  // A number so large that the step overflows (`1e308 / 0.5`) is no number
+  // either: never Infinity (JSON would send it as null).
+  if (!Number.isFinite(stepped)) return min;
+  let snapped = Math.max(min, stepped);
   if (Number.isFinite(max)) snapped = Math.min(max, snapped);
   return snapped;
 }
@@ -135,11 +139,17 @@ export function shopBooksStorageKey(product) {
 
 /**
  * What a cart line is, whatever its quota or price: the offer and the shop.
- * A support line with no shop ("unscoped") is its own line.
+ * A support line with no shop ("unscoped") is its own line. Only the
+ * hyphenated id is a shop id: any other spelling (`aaaa…` without hyphens,
+ * braced, `urn:uuid:`, garbage) names no line at all — "", which no cart line
+ * has — and never the unscoped one.
  */
 export function cartLineKey(line) {
   if (!line || typeof line !== "object") return "";
-  return `${String(line.offer || "")}|${validBooksId(line.booksId)}`;
+  const typed = normalizeBooksId(line.booksId);
+  const booksId = validBooksId(typed);
+  if (typed && !booksId) return "";
+  return `${String(line.offer || "")}|${booksId}`;
 }
 
 const isAmount = (v) => typeof v === "number" && Number.isFinite(v);
@@ -230,6 +240,62 @@ export function lineToPay(lines, identity) {
   return findCartLine(current, identity);
 }
 
+/** Two live lines buy the same when quota and speed are the same once snapped. */
+function sameLiveConfig(a, b, pricing) {
+  return (
+    snapQuotaGb(a.quotaGb, pricing) === snapQuotaGb(b.quotaGb, pricing) &&
+    snapSpeedMbps(a.speedMbps, pricing) === snapSpeedMbps(b.speedMbps, pricing)
+  );
+}
+
+/**
+ * The cart line a checkout request (or a paid line) is, when the cart still
+ * holds exactly that line: the same offer and shop (`cartLineKey`) and, for
+ * live cloud, the same quota and speed once snapped. Else null — the line was
+ * paid, removed or changed meanwhile, or the request names no shop a cart can
+ * hold. The account page starts a checkout by itself only for such a line.
+ */
+export function cartLineForRequest(lines, request, pricing = PRICING) {
+  if (!request || typeof request !== "object" || !CART_OFFERS.includes(request.offer)) return null;
+  const key = cartLineKey(request);
+  if (!key) return null;
+  const line = cleanCartLines(lines).find((l) => cartLineKey(l) === key);
+  if (!line) return null;
+  if (line.offer === "live_cloud" && !sameLiveConfig(line, request, pricing)) return null;
+  return line;
+}
+
+/**
+ * The line a checkout body pays, as the cart names it: offer, shop, and for
+ * live cloud the quota and speed that were sent. Null for a body that names
+ * no line (an offer the cart does not hold, a shop id that is not one).
+ */
+export function lineOfPayload(payload) {
+  if (!payload || typeof payload !== "object" || !CART_OFFERS.includes(payload.plan_id)) return null;
+  const typed = normalizeBooksId(payload.books_id);
+  const booksId = validBooksId(typed);
+  if (typed && !booksId) return null;
+  const line = { offer: payload.plan_id, booksId };
+  if (line.offer === "live_cloud") {
+    line.quotaGb = payload.quota_gb;
+    line.speedMbps = payload.speed_mbps;
+  }
+  return line;
+}
+
+/**
+ * The cart once `paid` is paid: its line leaves only while the cart holds it
+ * as it was paid (`cartLineForRequest`). A line another tab reconfigured
+ * meanwhile stays, to be paid as it now is.
+ */
+export function removePaidCartLine(lines, paid, pricing = PRICING) {
+  const current = cleanCartLines(lines);
+  const hit = cartLineForRequest(current, paid, pricing);
+  if (!hit) return current;
+  const key = cartLineKey(hit);
+  return current.filter((l) => cartLineKey(l) !== key);
+}
+
 /** The address parameters that ask the account page for a checkout. */
 export const CHECKOUT_PARAMS = ["checkout", "gb", "mbps", "books"];
 
@@ -247,8 +313,9 @@ export function checkoutParamsForLine(line) {
 /**
  * The checkout an address asks for (`?checkout=…&gb=…&mbps=…&books=…`), or
  * null when it asks for none the site sells. Quota and speed are snapped the
- * way the shop sliders snap them; the id is normalised but not judged here —
- * the cloud answers for an id it does not accept.
+ * way the shop sliders snap them; the id is normalised, not judged here: a
+ * spelling that is not a whole id names no cart line (`cartLineKey`), so the
+ * account page starts nothing for it, and it is never sent (`checkoutPayload`).
  */
 export function checkoutRequestFromSearch(search, pricing = PRICING) {
   const params = new URLSearchParams(String(search || ""));
@@ -264,15 +331,19 @@ export function checkoutRequestFromSearch(search, pricing = PRICING) {
 
 /**
  * The body of `POST /v1/billing/checkout`. `books_id` only when there is one
- * (a cloud that knows nothing of shops ignores it).
+ * (a cloud that knows nothing of shops ignores it). Null when the request
+ * names its shop in a spelling that is not a whole id: the cloud would read
+ * `aaaa…` without hyphens as a shop, the cart as no shop — nothing is sent.
  */
 export function checkoutPayload(request, provider, pricing = PRICING) {
+  const typed = normalizeBooksId(request.booksId);
+  const booksId = validBooksId(typed);
+  if (typed && !booksId) return null;
   const payload = { plan_id: request.offer, provider };
   if (request.offer === "live_cloud") {
     payload.quota_gb = snapQuotaGb(request.quotaGb, pricing);
     payload.speed_mbps = snapSpeedMbps(request.speedMbps, pricing);
   }
-  const booksId = normalizeBooksId(request.booksId);
   if (booksId) payload.books_id = booksId;
   return payload;
 }
@@ -288,6 +359,202 @@ export function checkoutAnswerSettles(httpStatus) {
   if (status >= 200 && status < 300) return true;
   if (status === 401 || status === 408 || status === 429) return false;
   return status >= 400 && status < 500;
+}
+
+/** The cloud refused the checkout (a 4xx other than 401 / 408 / 429). */
+export function checkoutAnswerRefuses(httpStatus) {
+  const status = Number(httpStatus);
+  return checkoutAnswerSettles(status) && !(status >= 200 && status < 300);
+}
+
+/** How long a line being checked out stays marked for the other tabs. */
+export const CHECKOUT_MARK_MS = 10 * 60 * 1000;
+
+/** Where the lines being checked out are marked (localStorage: every tab of
+ * the site reads it). */
+export function checkoutMarkStorageKey(product) {
+  return `kumkaj.cloud.checkout.${product}.v1`;
+}
+
+const isShortText = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
+
+/** A `cartLineKey` as these pages write it: offer `|` normalised id or none. */
+function isLineKey(key) {
+  if (!isShortText(key, 100)) return false;
+  const [offer, booksId, ...rest] = key.split("|");
+  if (rest.length || booksId === undefined || !CART_OFFERS.includes(offer)) return false;
+  return booksId === "" || validBooksId(booksId) === booksId;
+}
+
+/**
+ * The marks in force at `now`, from anything a store holds. A mark is a line
+ * (`cartLineKey`), the tab that started its checkout, and when it ends — never
+ * more than ten minutes ahead (a mark claiming more was not written by these
+ * pages). Of two marks for one line the later stays.
+ */
+export function activeCheckoutMarks(value, now) {
+  if (!Array.isArray(value)) return [];
+  const out = [];
+  for (const m of value) {
+    if (!m || typeof m !== "object" || Array.isArray(m)) continue;
+    if (!isLineKey(m.key) || !isShortText(m.tab, 100)) continue;
+    if (!isAmount(m.until) || m.until <= now || m.until > now + CHECKOUT_MARK_MS) continue;
+    const at = out.findIndex((o) => o.key === m.key);
+    if (at >= 0) out.splice(at, 1);
+    out.push({ key: m.key, tab: m.tab, until: m.until });
+  }
+  return out;
+}
+
+/** The stored marks text → the marks in force at `now`; never throws. */
+export function parseCheckoutMarks(raw, now) {
+  if (typeof raw !== "string" || !raw) return [];
+  try {
+    return activeCheckoutMarks(JSON.parse(raw), now);
+  } catch {
+    return [];
+  }
+}
+
+/** Marks → the text that is stored. */
+export function serializeCheckoutMarks(marks) {
+  const list = Array.isArray(marks) ? marks : [];
+  return JSON.stringify(
+    list
+      .filter((m) => m && isLineKey(m.key) && isShortText(m.tab, 100) && isAmount(m.until))
+      .map((m) => ({ key: m.key, tab: m.tab, until: m.until }))
+  );
+}
+
+/** The marks once this tab (`tab`) starts the checkout of `line` (its offer
+ * and shop): marked until ten minutes from `now`. */
+export function markCheckoutLine(marks, line, tab, now) {
+  const current = activeCheckoutMarks(marks, now);
+  const key = cartLineKey(line);
+  if (!key || !isShortText(tab, 100)) return current;
+  return [...current.filter((m) => m.key !== key), { key, tab, until: now + CHECKOUT_MARK_MS }];
+}
+
+/** The marks once `line` is paid or the cloud refused its checkout. */
+export function clearCheckoutMark(marks, line, now) {
+  const key = cartLineKey(line);
+  return activeCheckoutMarks(marks, now).filter((m) => m.key !== key);
+}
+
+/**
+ * Whether another tab is checking `line` out (a mark in force that `tab` did
+ * not set). The account page then does not start it by itself. The tab that
+ * set the mark is not "another tab": its reload asks again.
+ */
+export function checkoutOpenElsewhere(marks, line, tab, now) {
+  const key = cartLineKey(line);
+  if (!key) return false;
+  return activeCheckoutMarks(marks, now).some((m) => m.key === key && m.tab !== tab);
+}
+
+/**
+ * What the account page does with the checkout its address asks for, at the
+ * first signed-in render of a page load (tried once, never later by itself):
+ *  - "none": nothing is asked;
+ *  - "drop": the cart no longer holds exactly that line (paid, removed or
+ *    changed meanwhile, or a shop the cart cannot hold) — start nothing and
+ *    take the request out of the address;
+ *  - "elsewhere": another tab is checking that line out — start nothing;
+ *  - "failed": the account could not be read (`accountRead` false: `/v1/me`
+ *    failed) — say "Checkout failed" and start nothing; the request stays, a
+ *    reload asks again;
+ *  - "start": start it; `line` is the cart's line.
+ * `accountRead` undefined = not read yet (the first look, before `/v1/me`):
+ * judged on the cart and the other tabs only.
+ */
+export function autoCheckoutStep({ request, accountRead, lines, marks, tab, now, pricing = PRICING } = {}) {
+  if (!request) return { action: "none" };
+  const line = cartLineForRequest(lines, request, pricing);
+  if (!line) return { action: "drop" };
+  if (checkoutOpenElsewhere(marks, line, tab, now)) return { action: "elsewhere" };
+  if (accountRead === false) return { action: "failed" };
+  return { action: "start", line };
+}
+
+/** Where a payment the gateway took, but the cloud has not yet confirmed, is
+ * kept (localStorage) until `POST /v1/billing/confirm` answers 2xx. */
+export function pendingConfirmStorageKey(product) {
+  return `kumkaj.cloud.confirm.${product}.v1`;
+}
+
+/** A paid line as `lineOfPayload` gives it, from anything a store holds. */
+function cleanPaidLine(line) {
+  if (!line || typeof line !== "object" || Array.isArray(line)) return null;
+  if (!CART_OFFERS.includes(line.offer)) return null;
+  const typed = line.booksId == null ? "" : line.booksId;
+  if (typeof typed !== "string") return null;
+  const booksId = validBooksId(typed);
+  if (normalizeBooksId(typed) && !booksId) return null;
+  if (line.offer === "live_cloud") {
+    if (!booksId || !isAmount(line.quotaGb) || !isAmount(line.speedMbps)) return null;
+    return { offer: "live_cloud", booksId, quotaGb: line.quotaGb, speedMbps: line.speedMbps };
+  }
+  return { offer: "support_only", booksId };
+}
+
+/** A kept confirm: the gateway's transaction (any printable id it gives, so
+ * none is skipped for its spelling), the account that paid (its uid) and
+ * the paid line (null when not known — the payment is kept anyway). */
+function cleanPendingConfirm(entry) {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+  const { transactionId, uid } = entry;
+  if (typeof transactionId !== "string" || !/^[\x21-\x7e]{1,200}$/.test(transactionId)) return null;
+  if (!isShortText(uid, 128) || /[\u0000-\u001f\u007f]/.test(uid)) return null;
+  return { transactionId, uid, line: cleanPaidLine(entry.line) };
+}
+
+/** Kept confirms the page can trust; one per transaction (the later stays). */
+export function cleanPendingConfirms(value) {
+  if (!Array.isArray(value)) return [];
+  const out = [];
+  for (const entry of value) {
+    const p = cleanPendingConfirm(entry);
+    if (!p) continue;
+    const at = out.findIndex((o) => o.transactionId === p.transactionId);
+    if (at >= 0) out.splice(at, 1);
+    out.push(p);
+  }
+  return out;
+}
+
+/** The stored text → kept confirms; never throws. */
+export function parsePendingConfirms(raw) {
+  if (typeof raw !== "string" || !raw) return [];
+  try {
+    return cleanPendingConfirms(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+/** Kept confirms → the text that is stored. */
+export function serializePendingConfirms(list) {
+  return JSON.stringify(cleanPendingConfirms(list));
+}
+
+/** The kept confirms once the gateway said `entry` was paid. */
+export function addPendingConfirm(list, entry) {
+  const current = cleanPendingConfirms(list);
+  const p = cleanPendingConfirm(entry);
+  if (!p) return current;
+  return [...current.filter((o) => o.transactionId !== p.transactionId), p];
+}
+
+/** The kept confirms that account `uid` sends — only the account that paid;
+ * with nobody signed in, nothing. */
+export function pendingConfirmsFor(list, uid) {
+  if (!isShortText(uid, 128)) return [];
+  return cleanPendingConfirms(list).filter((p) => p.uid === uid);
+}
+
+/** The kept confirms once the cloud confirmed `transactionId` (2xx). */
+export function withoutPendingConfirm(list, transactionId) {
+  return cleanPendingConfirms(list).filter((p) => p.transactionId !== transactionId);
 }
 
 /** The shop the address names (`/shop?books=<id>`, as the app opens it), else "". */
@@ -320,6 +587,37 @@ export function addressWithout(href, names) {
   const u = new URL(String(href || "/"), "http://localhost");
   for (const name of names) u.searchParams.delete(name);
   return u.pathname + u.search + u.hash;
+}
+
+/**
+ * Where a visitor is sent back to after signing in — a page of this site
+ * only. `raw` (the `next` parameter, the tab's kept value, the referrer's
+ * path) is read the way the browser will read it, `new URL(raw, origin)`,
+ * and taken only when it stays on `origin`. Refused: anything that does not
+ * start with one "/", a backslash or a control character anywhere (the URL
+ * parser reads "\" as "/" and drops tab and newline: `/\evil.example`), a path
+ * that resolves to "//…" (`/.//evil.example`: another site once used as a
+ * path), and the account page itself. Returns path + query + hash as
+ * resolved, or null. Checked before the value is kept and before it is used.
+ */
+export function returnPathAfterSignIn(raw, origin) {
+  if (typeof raw !== "string") return null;
+  const text = raw.trim();
+  if (!text.startsWith("/") || text.startsWith("//")) return null;
+  if (/[\\\u0000-\u001f\u007f-\u009f]/.test(text)) return null;
+  let site;
+  let url;
+  try {
+    site = new URL(String(origin || "")).origin;
+    url = new URL(text, site);
+  } catch {
+    return null;
+  }
+  if (!site || site === "null" || url.origin !== site) return null;
+  const path = url.pathname + url.search + url.hash;
+  if (!path.startsWith("/") || path.startsWith("//")) return null;
+  if (url.pathname === "/account" || url.pathname.startsWith("/account/")) return null;
+  return path;
 }
 
 /**

@@ -2,7 +2,12 @@
  * Khaynjo Cloud shop catalog — docs/CLOUD_PLANS.md (2026-12-03).
  * Configure: floor + quota + speed + obligatory support. Tax exclusive INR.
  */
-import { cartStorageKey, shopBooksStorageKey } from "../../_shared/shop/catalog.js";
+import {
+  cartStorageKey,
+  checkoutMarkStorageKey,
+  pendingConfirmStorageKey,
+  shopBooksStorageKey,
+} from "../../_shared/shop/catalog.js";
 
 /** The product this site sells (a page may name another before its scripts). */
 export function siteProduct() {
@@ -18,6 +23,18 @@ export function cartKey() {
 /** The Books id field's place in sessionStorage (this tab only). */
 export function booksFieldKey() {
   return shopBooksStorageKey(siteProduct());
+}
+
+/** Where the lines being checked out are marked for the other tabs
+ * (localStorage; `markCheckoutLine` / `checkoutOpenElsewhere`). */
+export function checkoutMarksKey() {
+  return checkoutMarkStorageKey(siteProduct());
+}
+
+/** Where payments the gateway took are kept until the cloud confirms them
+ * (localStorage; `addPendingConfirm` / `pendingConfirmsFor`). */
+export function pendingConfirmsKey() {
+  return pendingConfirmStorageKey(siteProduct());
 }
 
 export const PRICING = {

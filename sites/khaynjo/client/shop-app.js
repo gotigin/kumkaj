@@ -372,7 +372,9 @@ function paintCart() {
 /**
  * Pay one line on the account page. A line's own control passes that line;
  * the cart's one control passes none and pays the first line. The account
- * page takes the line out of the cart once its payment is confirmed.
+ * page starts only a line the cart still holds as it was sent, and takes it
+ * out of the cart once it is paid (Paddle: at once, the cloud's confirm may
+ * follow on a later visit).
  */
 function goCheckout(wanted) {
   const lines = loadCart();

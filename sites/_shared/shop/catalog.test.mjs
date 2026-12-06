@@ -1,34 +1,54 @@
 import assert from "node:assert/strict";
 import {
+  CHECKOUT_MARK_MS,
   CHECKOUT_PARAMS,
   CLOUD_CATALOG,
+  activeCheckoutMarks,
+  addPendingConfirm,
   addressWithout,
+  autoCheckoutStep,
   booksIdAtOpen,
   booksIdFromSearch,
   booksIdToKeep,
+  cartLineForRequest,
   cartLineKey,
   cartStorageKey,
+  checkoutAnswerRefuses,
   checkoutAnswerSettles,
+  checkoutMarkStorageKey,
+  checkoutOpenElsewhere,
   checkoutParamsForLine,
   checkoutPayload,
   checkoutRequestFromSearch,
+  clearCheckoutMark,
   cleanCartLines,
   findCartLine,
   formatInrPaise,
   isBooksId,
+  lineOfPayload,
   lineToPay,
   liveCloudPaise,
+  markCheckoutLine,
   mergeShopCartLine,
   minLivePaise,
   normalizeBooksId,
+  parseCheckoutMarks,
+  parsePendingConfirms,
+  pendingConfirmsFor,
+  pendingConfirmStorageKey,
   parseStoredCart,
   PRICING,
   removeCartLine,
+  removePaidCartLine,
+  returnPathAfterSignIn,
   serializeCart,
+  serializeCheckoutMarks,
+  serializePendingConfirms,
   shopBooksStorageKey,
   snapQuotaGb,
   snapSpeedMbps,
   validBooksId,
+  withoutPendingConfirm,
 } from "./catalog.js";
 
 assert.equal(CLOUD_CATALOG.length, 4);
@@ -208,6 +228,17 @@ for (const mbps of [2.5, 3, 7.5, 50]) {
 for (const gb of [10, 11, 250, 500]) {
   assert.equal(snapQuotaGb(gb, SLIDER_PRICING), gb, "a slider value stays as it is");
 }
+// A finite number so large that the step overflows is not a number either:
+// never Infinity (JSON would send null and the cloud buy its minimum).
+assert.equal(snapSpeedMbps(1e308), 2.5, "mbps=1e308 overflows the half step: the minimum, not Infinity");
+assert.equal(snapSpeedMbps("1e308"), 2.5);
+assert.equal(snapSpeedMbps(Number.MAX_VALUE, SLIDER_PRICING), 2.5);
+assert.equal(snapSpeedMbps(-1e308), 2.5);
+assert.ok(Number.isFinite(snapQuotaGb(Number.MAX_VALUE)), "a quota that large stays finite (the cloud refuses it)");
+assert.equal(
+  JSON.stringify(checkoutPayload(checkoutRequestFromSearch("?checkout=live_cloud&gb=10&mbps=1e308"), "mock")),
+  '{"plan_id":"live_cloud","provider":"mock","quota_gb":10,"speed_mbps":2.5}'
+);
 
 // --- One cart key, one cart format, for both pages (W-3) ------------------
 assert.equal(cartStorageKey("khaynjo"), "kumkaj.cloud.cart.khaynjo.v4");
@@ -390,6 +421,338 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
   provider: "paddle",
   books_id: shopC,
 });
+
+// --- The account page starts only a line the cart still holds (F1) --------
+{
+  const held = [liveA, liveB, supportC, supportAny];
+  // The address the shop builds for a line finds exactly that line.
+  for (const line of held) {
+    const asked = checkoutRequestFromSearch(`?${new URLSearchParams(checkoutParamsForLine(line))}`);
+    assert.deepEqual(cartLineForRequest(held, asked), line, "the line the shop sent is the line found");
+  }
+  const askedA = checkoutRequestFromSearch(`?checkout=live_cloud&gb=20&mbps=3&books=${shopA}`);
+  // Paid (it left the cart), removed in the shop, or never there: nothing.
+  assert.equal(cartLineForRequest([liveB, supportC], askedA), null, "Back + reload after paying A starts nothing");
+  assert.equal(cartLineForRequest([], askedA), null);
+  assert.equal(cartLineForRequest("[null]", askedA), null);
+  assert.equal(cartLineForRequest(null, askedA), null);
+  // The same shop with another quota or speed is not that line.
+  assert.equal(cartLineForRequest([{ ...liveA, quotaGb: 100 }], askedA), null, "another quota");
+  assert.equal(cartLineForRequest([{ ...liveA, speedMbps: 3.5 }], askedA), null, "another speed");
+  // Compared after snapping, on both sides.
+  const handMade = checkoutRequestFromSearch(`?checkout=live_cloud&gb=10.6&mbps=2.7&books=${shopAUpper}`);
+  const snappedA = { ...liveA, quotaGb: 11, speedMbps: 2.5 };
+  assert.deepEqual(cartLineForRequest([snappedA], handMade), snappedA, "gb=10.6&mbps=2.7 is the 11 GB · 2.5 Mbps line");
+  assert.equal(cartLineForRequest([liveA, supportC], handMade), null, "a hand-made link for a line not in the cart");
+  assert.deepEqual(cartLineForRequest([{ ...liveA, quotaGb: 20.2 }], askedA), { ...liveA, quotaGb: 20.2 });
+  // Support: the offer and the shop (or none).
+  assert.equal(cartLineForRequest([supportAny], { offer: "support_only", booksId: shopC }), null);
+  assert.equal(cartLineForRequest([supportC], { offer: "support_only", booksId: "" }), null);
+  assert.equal(cartLineForRequest([liveA], { offer: "support_only", booksId: shopA }), null);
+  assert.deepEqual(cartLineForRequest([supportC, supportAny], { offer: "support_only" }), supportAny);
+  // No request, or none the site sells.
+  assert.equal(cartLineForRequest(held, null), null);
+  assert.equal(cartLineForRequest(held, { offer: "custom" }), null);
+  // A shop id spelled another way names no line (F6).
+  assert.equal(
+    cartLineForRequest([supportAny, supportC], { offer: "support_only", booksId: shopC.replace(/-/g, "") }),
+    null
+  );
+}
+
+// --- A paid line leaves the cart only as it was paid (F7) -----------------
+{
+  const sent = checkoutPayload(checkoutRequestFromSearch(`?checkout=live_cloud&gb=20&mbps=3&books=${shopA}`), "paddle");
+  const paid = lineOfPayload(sent);
+  assert.deepEqual(paid, { offer: "live_cloud", booksId: shopA, quotaGb: 20, speedMbps: 3 }, "what was sent is what is paid");
+  assert.deepEqual(removePaidCartLine([liveA, liveB], paid), [liveB]);
+  // Another tab changed A to 100 GB while 20 GB was being paid: it stays.
+  const upgraded = { ...liveA, quotaGb: 100, priceInrPaise: 3_630_000 };
+  assert.deepEqual(removePaidCartLine([upgraded, liveB], paid), [upgraded, liveB], "the 100 GB line is still to pay");
+  assert.deepEqual(removePaidCartLine([{ ...liveA, speedMbps: 5 }], paid), [{ ...liveA, speedMbps: 5 }]);
+  assert.deepEqual(removePaidCartLine([liveB], paid), [liveB], "a line already gone removes nothing");
+  assert.deepEqual(removePaidCartLine([liveA], null), [liveA]);
+  assert.deepEqual(removePaidCartLine("[null]", paid), []);
+  // Support: the offer and the shop.
+  const anySupport = lineOfPayload({ plan_id: "support_only", provider: "mock" });
+  assert.deepEqual(anySupport, { offer: "support_only", booksId: "" });
+  assert.deepEqual(removePaidCartLine([supportC, supportAny], anySupport), [supportC]);
+  assert.deepEqual(
+    removePaidCartLine([supportC, supportAny], lineOfPayload({ plan_id: "support_only", provider: "mock", books_id: shopC })),
+    [supportAny]
+  );
+  assert.equal(lineOfPayload(null), null);
+  assert.equal(lineOfPayload({ plan_id: "custom" }), null);
+  assert.equal(lineOfPayload({ plan_id: "support_only", books_id: "garbage" }), null, "never the unscoped line");
+}
+
+// --- A line being checked out is marked for the other tabs (F4) ----------
+{
+  const t0 = 1_700_000_000_000;
+  const MIN = 60_000;
+  assert.equal(CHECKOUT_MARK_MS, 10 * MIN);
+  assert.equal(checkoutMarkStorageKey("khaynjo"), "kumkaj.cloud.checkout.khaynjo.v1");
+  assert.notEqual(checkoutMarkStorageKey("khaynjo"), cartStorageKey("khaynjo"));
+  // Tab 2 starts A's checkout: A is marked for ten minutes.
+  const marks = markCheckoutLine([], liveA, "tab-2", t0);
+  assert.deepEqual(marks, [{ key: cartLineKey(liveA), tab: "tab-2", until: t0 + 10 * MIN }]);
+  // Tab 1, signed in by that same sign-in, does not start A by itself ...
+  assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-1", t0 + MIN), true, "another tab is paying A");
+  assert.equal(
+    checkoutOpenElsewhere(marks, { offer: "live_cloud", booksId: shopAUpper, quotaGb: 10 }, "tab-1", t0),
+    true,
+    "A in any letter case, any configuration"
+  );
+  // ... but B is not marked, and support for A is another line.
+  assert.equal(checkoutOpenElsewhere(marks, liveB, "tab-1", t0), false);
+  assert.equal(checkoutOpenElsewhere(marks, { offer: "support_only", booksId: shopA }, "tab-1", t0), false);
+  // The tab that marked it is not "another tab": its reload asks again (W-7).
+  assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-2", t0 + MIN), false);
+  // Ten minutes on, the mark is gone.
+  assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-1", t0 + 10 * MIN), false);
+  assert.deepEqual(activeCheckoutMarks(marks, t0 + 10 * MIN), []);
+  // Paid, or refused by the cloud: the mark is cleared.
+  assert.deepEqual(clearCheckoutMark(marks, liveA, t0 + MIN), []);
+  assert.equal(checkoutOpenElsewhere(clearCheckoutMark(marks, liveA, t0), liveA, "tab-1", t0), false);
+  // Marking again renews the mark; two lines are two marks; clearing one keeps the other.
+  const both = markCheckoutLine(markCheckoutLine(marks, liveB, "tab-1", t0 + MIN), liveA, "tab-2", t0 + 2 * MIN);
+  assert.deepEqual(
+    both.map((m) => [m.key, m.tab, m.until]),
+    [
+      [cartLineKey(liveB), "tab-1", t0 + 11 * MIN],
+      [cartLineKey(liveA), "tab-2", t0 + 12 * MIN],
+    ]
+  );
+  assert.deepEqual(clearCheckoutMark(both, liveB, t0 + 2 * MIN).map((m) => m.key), [cartLineKey(liveA)]);
+  // The unscoped support line is a line of its own.
+  const anyMark = markCheckoutLine([], supportAny, "tab-2", t0);
+  assert.equal(checkoutOpenElsewhere(anyMark, { offer: "support_only" }, "tab-1", t0), true);
+  assert.equal(checkoutOpenElsewhere(anyMark, supportC, "tab-1", t0), false);
+  // No tab, no line, an id that is not one: nothing is marked.
+  assert.deepEqual(markCheckoutLine([], liveA, "", t0), []);
+  assert.deepEqual(markCheckoutLine([], { offer: "support_only", booksId: "garbage" }, "tab-1", t0), []);
+  assert.deepEqual(markCheckoutLine([], null, "tab-1", t0), []);
+  assert.equal(checkoutOpenElsewhere(anyMark, { offer: "support_only", booksId: "garbage" }, "tab-1", t0), false);
+  // The stored text: a round trip; anything odd in the store marks nothing.
+  assert.deepEqual(parseCheckoutMarks(serializeCheckoutMarks(both), t0 + 2 * MIN), both);
+  const markA = { key: cartLineKey(liveA), tab: "x", until: t0 + MIN };
+  for (const raw of [
+    null,
+    "",
+    "nope",
+    "{}",
+    "[null]",
+    JSON.stringify([7, "x", [markA]]),
+    JSON.stringify([{ ...markA, tab: "" }]),
+    JSON.stringify([{ ...markA, tab: 3 }]),
+    JSON.stringify([{ ...markA, key: "steady|" }]),
+    JSON.stringify([{ ...markA, key: `live_cloud|${shopAUpper}` }]),
+    JSON.stringify([{ ...markA, key: "live_cloud|nope" }]),
+    JSON.stringify([{ ...markA, until: "later" }]),
+    JSON.stringify([{ ...markA, until: t0 - 1 }]),
+    JSON.stringify([{ ...markA, until: t0 + 11 * MIN }]),
+  ]) {
+    assert.deepEqual(parseCheckoutMarks(raw, t0), [], `not a mark: ${raw}`);
+  }
+  assert.deepEqual(parseCheckoutMarks(JSON.stringify([markA, { ...markA, tab: "y" }]), t0), [{ ...markA, tab: "y" }]);
+}
+// The cloud refused the checkout — the mark is cleared: 4xx other than 401 / 408 / 429.
+for (const status of [400, 403, 404, 409, 422]) {
+  assert.equal(checkoutAnswerRefuses(status), true, `HTTP ${status}: refused`);
+}
+for (const status of [200, 201, 0, 401, 408, 429, 500, 502, 503, NaN, undefined]) {
+  assert.equal(checkoutAnswerRefuses(status), false, `HTTP ${status}: not a refusal`);
+}
+
+// --- A payment Paddle took is kept until the cloud confirms it (F2, F5) ---
+{
+  assert.equal(pendingConfirmStorageKey("khaynjo"), "kumkaj.cloud.confirm.khaynjo.v1");
+  assert.notEqual(pendingConfirmStorageKey("khaynjo"), checkoutMarkStorageKey("khaynjo"));
+  const paidA = lineOfPayload({ plan_id: "live_cloud", provider: "paddle", quota_gb: 20, speed_mbps: 3, books_id: shopA });
+  const p1 = { transactionId: "txn_01aaa", uid: "uid-buyer", line: paidA };
+  let kept = addPendingConfirm([], p1);
+  assert.deepEqual(kept, [p1]);
+  assert.deepEqual(parsePendingConfirms(serializePendingConfirms(kept)), [p1], "kept as text, read back");
+  // Only the account that paid sends it; another account, or nobody, sends nothing.
+  assert.deepEqual(pendingConfirmsFor(kept, "uid-buyer"), [p1]);
+  assert.deepEqual(pendingConfirmsFor(kept, "uid-other"), [], "another account signed in: nothing is confirmed");
+  for (const nobody of ["", undefined, null]) assert.deepEqual(pendingConfirmsFor(kept, nobody), []);
+  // A second payment is kept beside the first; one transaction is kept once.
+  const p2 = { transactionId: "txn_02bbb", uid: "uid-buyer", line: { offer: "support_only", booksId: "" } };
+  kept = addPendingConfirm(addPendingConfirm(kept, p2), { ...p1 });
+  assert.deepEqual(kept.map((p) => p.transactionId), ["txn_02bbb", "txn_01aaa"]);
+  assert.deepEqual(pendingConfirmsFor([...kept, { ...p2, transactionId: "txn_05", uid: "uid-other" }], "uid-buyer"), kept);
+  // The cloud confirmed it (2xx): no longer kept; the other stays.
+  assert.deepEqual(withoutPendingConfirm(kept, "txn_01aaa"), [p2]);
+  assert.deepEqual(withoutPendingConfirm(kept, "txn_nope"), kept);
+  assert.deepEqual(withoutPendingConfirm("[null]", "txn_01aaa"), []);
+  // The money was taken: a payment whose line is not known is still kept.
+  assert.deepEqual(addPendingConfirm([], { transactionId: "txn_03", uid: "u", line: null }), [
+    { transactionId: "txn_03", uid: "u", line: null },
+  ]);
+  // No transaction id, or no account: nothing could be sent, nothing is kept.
+  assert.deepEqual(addPendingConfirm([], { transactionId: "", uid: "u", line: paidA }), []);
+  assert.deepEqual(addPendingConfirm([], { transactionId: "txn_04", uid: "", line: paidA }), []);
+  assert.deepEqual(addPendingConfirm([p1], null), [p1]);
+  // Whatever the store holds is checked when read.
+  for (const raw of [
+    null,
+    "",
+    "nope",
+    "{}",
+    "[null]",
+    JSON.stringify([7, "txn", [p1]]),
+    JSON.stringify([{ ...p1, transactionId: "txn bad" }]),
+    JSON.stringify([{ ...p1, transactionId: 12 }]),
+    JSON.stringify([{ ...p1, transactionId: "x".repeat(201) }]),
+    JSON.stringify([{ ...p1, uid: 5 }]),
+    JSON.stringify([{ ...p1, uid: "u\n1" }]),
+  ]) {
+    assert.deepEqual(parsePendingConfirms(raw), [], `not a pending confirm: ${raw}`);
+  }
+  assert.deepEqual(
+    parsePendingConfirms(JSON.stringify([{ ...p1, line: { offer: "live_cloud", booksId: "nope" } }])),
+    [{ ...p1, line: null }],
+    "a line that is not one is dropped, the payment kept"
+  );
+  assert.deepEqual(parsePendingConfirms(JSON.stringify([{ ...p1, extra: "<b>" }])), [p1]);
+  // Whatever printable id the gateway gives is kept (and confirmed): never skipped for its spelling.
+  for (const txn of ["txn_01hv8wptq8987qeep44fyrkf8d", "che_01H.ABC:9", "x".repeat(200)]) {
+    assert.deepEqual(addPendingConfirm([], { transactionId: txn, uid: "u", line: null }).map((p) => p.transactionId), [txn]);
+  }
+}
+
+// --- The first signed-in render and the address's checkout (F1, F4, F8) ---
+{
+  const t0 = 1_700_000_000_000;
+  const askedA = checkoutRequestFromSearch(`?checkout=live_cloud&gb=20&mbps=3&books=${shopA}`);
+  const step = (over = {}) =>
+    autoCheckoutStep({ request: askedA, accountRead: true, lines: [liveA, liveB], marks: [], tab: "tab-1", now: t0, ...over });
+  assert.deepEqual(step(), { action: "start", line: liveA });
+  assert.deepEqual(step({ request: null }), { action: "none" }, "no checkout asked");
+  // F1: the cart no longer holds exactly that line — start nothing, take the request out.
+  assert.deepEqual(step({ lines: [liveB] }), { action: "drop" }, "paid or removed meanwhile");
+  assert.deepEqual(step({ lines: [{ ...liveA, quotaGb: 100 }] }), { action: "drop" }, "changed meanwhile");
+  assert.deepEqual(step({ lines: "[null]" }), { action: "drop" });
+  assert.deepEqual(
+    step({ request: { offer: "support_only", booksId: shopC.replace(/-/g, "") }, lines: [supportAny, supportC] }),
+    { action: "drop" },
+    "a shop id spelled without hyphens starts nothing (F6)"
+  );
+  // F4: another tab is paying that line — start nothing.
+  const otherTab = markCheckoutLine([], liveA, "tab-2", t0 - 60_000);
+  assert.deepEqual(step({ marks: otherTab }), { action: "elsewhere" });
+  assert.deepEqual(step({ marks: otherTab, request: checkoutRequestFromSearch(`?checkout=live_cloud&gb=10&mbps=2.5&books=${shopB}`) }), {
+    action: "start",
+    line: liveB,
+  });
+  assert.deepEqual(
+    step({ marks: markCheckoutLine([], liveA, "tab-1", t0 - 60_000) }),
+    { action: "start", line: liveA },
+    "this tab's own mark: its reload asks again"
+  );
+  assert.deepEqual(step({ marks: otherTab, now: t0 + 9 * 60_000 }), { action: "start", line: liveA }, "ten minutes on");
+  // F8: the account could not be read — "Checkout failed", start nothing.
+  assert.deepEqual(step({ accountRead: false }), { action: "failed" });
+  // Not read yet (the first look, before /v1/me): judged on the cart and the other tabs.
+  assert.deepEqual(step({ accountRead: undefined }), { action: "start", line: liveA }, "not read yet is not failed");
+  assert.deepEqual(step({ accountRead: undefined, lines: [] }), { action: "drop" });
+  assert.deepEqual(step({ accountRead: undefined, marks: otherTab }), { action: "elsewhere" });
+  assert.deepEqual(step({ accountRead: false, lines: [] }), { action: "drop" }, "a stale request is still only dropped");
+  assert.deepEqual(step({ accountRead: false, marks: otherTab }), { action: "elsewhere" });
+  assert.deepEqual(autoCheckoutStep(), { action: "none" });
+}
+
+// --- After sign-in, back to a page of this site only (F3) -----------------
+{
+  const site = "https://khaynjo.com";
+  // A path of this site comes back as the browser will read it.
+  assert.equal(returnPathAfterSignIn("/shop", site), "/shop");
+  assert.equal(returnPathAfterSignIn("/shop?lang=hi#cart", site), "/shop?lang=hi#cart");
+  assert.equal(returnPathAfterSignIn("  /privacy  ", site), "/privacy");
+  assert.equal(returnPathAfterSignIn("/", site), "/");
+  assert.equal(returnPathAfterSignIn("/a/../shop", site), "/shop");
+  assert.equal(returnPathAfterSignIn("/%2F%2Fevil.example", site), "/%2F%2Fevil.example", "an escaped slash stays a path here");
+  assert.equal(returnPathAfterSignIn("/accounts", site), "/accounts");
+  assert.equal(returnPathAfterSignIn("/shop", "http://127.0.0.1:8080"), "/shop", "the local preview is its own site");
+  // Another site, however it is spelled: refused.
+  for (const raw of [
+    "/\\evil.example/pay", // the URL parser reads "\" as "/"
+    "/\\/evil.example",
+    "/\t/evil.example", // and drops tab and newline anywhere
+    "/\n/evil.example",
+    "/\r/evil.example",
+    "/.//evil.example", // resolves to "//evil.example" — another site once used as a path
+    "/..//evil.example",
+    "/x/..//evil.example",
+    "//evil.example",
+    "https://evil.example/",
+    "javascript:alert(1)",
+    "evil.example",
+    "shop",
+    "",
+    "   ",
+    "/shop\u0000",
+    "/shop\u007f",
+    "/shop\u0085",
+  ]) {
+    assert.equal(returnPathAfterSignIn(raw, site), null, `refused: ${JSON.stringify(raw)}`);
+  }
+  for (const value of [null, undefined, 7, {}, ["/shop"]]) {
+    assert.equal(returnPathAfterSignIn(value, site), null);
+  }
+  // The account page itself is not a page to go back to.
+  for (const raw of ["/account", "/account?x=1", "/account#auth=AB", "/account/", "/./account", "/x/../account?checkout=live_cloud"]) {
+    assert.equal(returnPathAfterSignIn(raw, site), null, `${raw}: this page itself`);
+  }
+  // Without an origin to compare with, nothing is taken.
+  for (const origin of ["", null, "not a url", "data:text/html,x"]) {
+    assert.equal(returnPathAfterSignIn("/shop", origin), null, `origin ${origin}`);
+  }
+}
+
+// --- Only the hyphenated id is a shop id, on both pages and when sent (F6) -
+{
+  // The cloud also reads these spellings as a shop; the pages must not take
+  // them for "no shop" (the unscoped support line) nor send them.
+  const spellings = [
+    shopA.replace(/-/g, ""),
+    `{${shopA}}`,
+    `urn:uuid:${shopA}`,
+    shopC.replace(/-/g, "").toUpperCase(),
+  ];
+  for (const other of spellings) {
+    assert.equal(validBooksId(other), "", `${other} is not a shop id`);
+    assert.equal(booksIdFromSearch(`?books=${encodeURIComponent(other)}`), "", `/shop?books=${other} is ignored`);
+    assert.equal(cartLineKey({ offer: "support_only", booksId: other }), "", `${other} names no cart line`);
+    assert.notEqual(
+      cartLineKey({ offer: "support_only", booksId: other }),
+      cartLineKey(supportAny),
+      "a spelling that is not a shop id is not the unscoped support line"
+    );
+    assert.deepEqual(
+      removeCartLine([supportAny, supportC], { offer: "support_only", booksId: other }),
+      [supportAny, supportC],
+      "paying such an id removes no line"
+    );
+    assert.equal(findCartLine([supportAny, supportC, liveA], { offer: "support_only", booksId: other }), null);
+    assert.equal(findCartLine([liveA], { offer: "live_cloud", booksId: other }), null);
+    assert.equal(checkoutPayload({ offer: "support_only", booksId: other }, "paddle"), null, `${other} is never sent`);
+    assert.equal(
+      checkoutPayload({ offer: "live_cloud", booksId: other, quotaGb: 20, speedMbps: 3 }, "mock"),
+      null
+    );
+  }
+  // Garbage is the same: no line, nothing sent.
+  assert.equal(cartLineKey({ offer: "support_only", booksId: "garbage" }), "");
+  assert.equal(checkoutPayload({ offer: "support_only", booksId: "garbage" }, "paddle"), null);
+  // The address still asked for a checkout: the page was opened to pay (it
+  // stays after sign-in and takes the request out of the address).
+  assert.deepEqual(checkoutRequestFromSearch(`?checkout=support_only&books=${spellings[0]}`), {
+    offer: "support_only",
+    booksId: spellings[0],
+  });
+}
 
 // --- The request leaves the address once the cloud has answered (W-7) -----
 for (const status of [200, 201, 400, 403, 404, 409, 422]) {
