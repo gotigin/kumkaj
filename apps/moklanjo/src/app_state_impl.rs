@@ -444,6 +444,13 @@ impl AppState {
         self.lock_cloud_password_stale = true;
     }
 
+    /// Cancel has something to drop: a request is still waited for
+    /// (`waiting`), or a sign-in's ticket is outstanding — its answer may
+    /// already be here (the wait is 0) while the screen still shows Cancel.
+    fn cloud_cancel_has_work(&self, waiting: bool) -> bool {
+        waiting || self.cloud_sign_in.is_some()
+    }
+
     /// Sign-in `ticket` was answered. Whatever the answer, the typed password
     /// goes. True only when the answer may still be decided: it is the
     /// sign-in the screen waits for (the latest, not cancelled, not decided

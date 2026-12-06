@@ -1476,7 +1476,10 @@ impl App {
     /// dropped by its worker, or by `take_cloud_sign_in` if it is already
     /// here), and the typed password goes.
     fn abandon_cloud_auth(&mut self, cx: &mut Cx) {
-        if !cloud_auth_busy() {
+        // The answer may already be here (the wait is 0) with Cancel still
+        // showing: the ticket is dropped all the same.
+        let has_work = app_state().lock().unwrap().cloud_cancel_has_work(cloud_auth_busy());
+        if !has_work {
             return;
         }
         cloud_auth_waiting().store(0, std::sync::atomic::Ordering::SeqCst);

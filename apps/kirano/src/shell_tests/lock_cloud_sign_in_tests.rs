@@ -136,6 +136,26 @@ mod lock_cloud_sign_in_tests {
         assert!(shop.st.take_cloud_sign_in(&newer));
     }
 
+    /// Review N1. The answer has arrived (the wait is already 0) but the UI
+    /// has not handled it yet, so Cancel still shows. Cancel then has the
+    /// ticket to drop: afterwards the answer is not decided.
+    #[test]
+    fn a_cancel_just_after_the_answer_arrived_drops_the_ticket() {
+        let mut shop = LockedShop::new();
+        assert!(!shop.st.cloud_cancel_has_work(false), "work with nothing outstanding");
+        assert!(shop.st.cloud_cancel_has_work(true), "no work while a request is waited for");
+        let ticket = shop.st.start_cloud_sign_in(1).unwrap();
+        // The wait is 0 (answer delivered): `waiting` is false.
+        assert!(
+            shop.st.cloud_cancel_has_work(false),
+            "Cancel returned at once with the ticket outstanding"
+        );
+        shop.st.cancel_cloud_sign_in();
+        assert!(shop.st.cloud_sign_in.is_none(), "the ticket was kept");
+        assert!(!shop.st.cloud_cancel_has_work(false), "work after the ticket was dropped");
+        assert!(!shop.st.take_cloud_sign_in(&ticket), "the answer was decided after Cancel");
+    }
+
     /// Item 52, the worker's side. Only the request the screen waits for
     /// hands its answer over: a cancelled or older request's answer never
     /// takes the place of the newer one's (which was lost before), nor ends
