@@ -1873,6 +1873,7 @@ impl App {
                 Ok(()) => {
                     log!("Kumkaj owner setup ok");
                     self.schedule_deferred_reload_all(cx);
+                    self.settle_pending_cloud_link(cx);
                 }
                 Err(ref e) => {
                     log!("Kumkaj owner setup failed: {e}");
@@ -1910,6 +1911,7 @@ impl App {
                 Ok(()) => {
                     log!("Kumkaj owner PIN reset ok");
                     self.schedule_deferred_reload_all(cx);
+                    self.settle_pending_cloud_link(cx);
                 }
                 Err(ref e) => {
                     log!("Kumkaj owner PIN reset failed: {e}");
@@ -2007,11 +2009,13 @@ impl App {
 
         // Auth runs without holding the app mutex (PIN verify must not freeze the UI).
         // Emergency unlock PIN is checked first (wipe + open as Owner, looks normal).
+        let mut emergency = false;
         let auth = {
             let st = app_state().lock().unwrap();
             match st.store.as_ref() {
                 Some(store) => {
                     if let Ok(Some(owner)) = store.try_duress_unlock(&pin) {
+                        emergency = true;
                         Ok(Some(owner))
                     } else if lock_as_owner {
                         store.authenticate_owner_pin(&pin)
@@ -2025,6 +2029,11 @@ impl App {
                 None => Err("No store".into()),
             }
         };
+        // An emergency unlock links nothing: a cloud sign-in that was waiting
+        // for the Owner's PIN is dropped, unseen.
+        if emergency {
+            app_state().lock().unwrap().pending_cloud_link = None;
+        }
         self.finish_unlock(cx, auth, lock_as_owner, None);
     }
 
@@ -2194,6 +2203,7 @@ impl App {
                 if defer_books {
                     self.schedule_deferred_books_overview(cx);
                 }
+                self.settle_pending_cloud_link(cx);
             }
             Err(e) => self.set_status(cx, e),
         }
@@ -2211,7 +2221,9 @@ impl App {
             }
             let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
             // Emergency PIN may be typed in the password field (same digits).
+            let mut emergency = false;
             let member = if let Some(owner) = store.try_duress_unlock(&password)? {
+                emergency = true;
                 owner
             } else {
                 store
@@ -2220,6 +2232,9 @@ impl App {
             };
             let _ = store.set_active_session_staff_id(Some(&member.id));
             st.session = Some(member.clone());
+            if emergency {
+                st.pending_cloud_link = None;
+            }
             st.reload_amount_visibility();
             st.screen = if st.device_role.is_host() && !st.onboarding_complete {
                 Screen::Onboard
@@ -2233,8 +2248,9 @@ impl App {
             }
             Ok(())
         })();
-        if let Err(e) = result {
-            self.set_status(cx, e);
+        match result {
+            Ok(()) => self.settle_pending_cloud_link(cx),
+            Err(e) => self.set_status(cx, e),
         }
         self.sync_chrome(cx);
     }
@@ -2307,6 +2323,7 @@ impl App {
                     let _ = store.set_active_session_staff_id(Some(&owner.id));
                 }
                 st.session = Some(owner.clone());
+                st.pending_cloud_link = None;
                 st.reload_amount_visibility();
                 st.screen = if st.device_role.is_host() && !st.onboarding_complete {
                     Screen::Onboard
@@ -2331,6 +2348,10 @@ impl App {
             return;
         }
         cloud_auth_cancel().store(false, std::sync::atomic::Ordering::SeqCst);
+        {
+            let mut st = app_state().lock().unwrap();
+            st.cloud_sign_in_books = st.store.as_ref().map(|s| s.db_path().to_path_buf());
+        }
         let name = self.ui.text_input(cx, ids!(lock_cloud_name)).text();
         let progress = app_t("cloud_signing_in");
         *cloud_auth_progress().lock().unwrap() = progress.clone();
@@ -2454,7 +2475,7 @@ impl App {
             ),
             _ => String::new(),
         };
-        let status_msg = {
+        let (welcome_line, status_msg) = {
             let st = app_state().lock().unwrap();
             let base = st
                 .t("cloud_welcome")
@@ -2465,14 +2486,118 @@ impl App {
             } else {
                 base
             };
+            // The line for the lock screen, without the plan list.
+            let welcome = msg.clone();
             if !catalog.is_empty() {
                 msg.push_str(&format!(" | Plans: {catalog}"));
             }
             if !billing_note.is_empty() {
                 msg.push_str(&billing_note);
             }
-            msg
+            (welcome, msg)
         };
+        // The fields are shared by every shop on this install: the typed
+        // password does not stay for the next shop's lock screen.
+        self.ui.text_input(cx, ids!(lock_cloud_password)).set_text(cx, "");
+        // What this sign-in may do here (`cloud_auth::LockSignIn`): signing in
+        // proves who the person is, not that this shop is theirs.
+        let decided = (|| -> Result<Option<(cloud_auth::LockSignIn, PathBuf)>, String> {
+            let mut st = app_state().lock().unwrap();
+            if st.pin_reset_required {
+                return Err("Owner must set a new PIN first".into());
+            }
+            let started_for = st.cloud_sign_in_books.take();
+            let store = st.store.as_ref().ok_or_else(|| "No store".to_string())?;
+            let books = store.db_path().to_path_buf();
+            // Another shop was opened while the cloud was answering: this
+            // answer is not for it.
+            if started_for.as_deref() != Some(books.as_path()) {
+                return Ok(None);
+            }
+            let linked = store.cloud_firebase_uid().ok().flatten().unwrap_or_default();
+            let owner_unlocked = st.session.as_ref().is_some_and(|m| m.is_owner());
+            Ok(Some((
+                cloud_auth::lock_sign_in(
+                    st.device_role == DeviceRole::Client,
+                    &linked,
+                    &bootstrap.session.local_id,
+                    owner_unlocked,
+                ),
+                books,
+            )))
+        })();
+        match decided {
+            Err(e) => self.set_status(cx, e),
+            Ok(None) => {}
+            // A Client till: the account is checked; a shop is linked on the
+            // shop device.
+            Ok(Some((cloud_auth::LockSignIn::AccountOnly, _))) => self.set_status(cx, status_msg),
+            Ok(Some((cloud_auth::LockSignIn::WaitForOwnerPin, books))) => {
+                // Signed in — and that alone opens nothing. The Owner's PIN
+                // links this shop to the account (`settle_pending_cloud_link`).
+                let line = {
+                    let mut st = app_state().lock().unwrap();
+                    let line = format!("{welcome_line} — {}", st.t("enter_owner_passcode"));
+                    st.pending_cloud_link = Some(PendingCloudLink {
+                        books,
+                        bootstrap,
+                        status_msg,
+                        at: std::time::Instant::now(),
+                    });
+                    st.lock_as_owner = true;
+                    st.pin_buffer.clear();
+                    st.pin_visible = false;
+                    line
+                };
+                self.set_status(cx, line);
+            }
+            Ok(Some((cloud_auth::LockSignIn::OpenAsOwner, _))) => {
+                self.apply_cloud_link(cx, bootstrap, status_msg, true)
+            }
+            Ok(Some((cloud_auth::LockSignIn::LinkNow, _))) => {
+                self.apply_cloud_link(cx, bootstrap, status_msg, false)
+            }
+        }
+        self.sync_chrome(cx);
+    }
+
+    /// Someone just unlocked. A cloud sign-in that was waiting for the Owner's
+    /// PIN (`LockSignIn::WaitForOwnerPin`) now links the shop to that account —
+    /// only for the Owner, on the shop device, for the shop it was made for,
+    /// within ten minutes. Anyone else unlocking drops it; an emergency unlock
+    /// drops it where it is detected (the till must look normal, and nothing
+    /// may be linked from it).
+    fn settle_pending_cloud_link(&mut self, cx: &mut Cx) {
+        let link = {
+            let mut st = app_state().lock().unwrap();
+            let Some(pending) = st.pending_cloud_link.take() else {
+                return;
+            };
+            let owner = st.session.as_ref().is_some_and(|m| m.is_owner());
+            let same_shop = st
+                .store
+                .as_ref()
+                .is_some_and(|s| s.db_path() == pending.books.as_path());
+            let fresh = pending.at.elapsed() < std::time::Duration::from_secs(600);
+            (owner && same_shop && fresh && st.device_role != DeviceRole::Client)
+                .then_some(pending)
+        };
+        if let Some(pending) = link {
+            self.apply_cloud_link(cx, pending.bootstrap, pending.status_msg, false);
+        }
+    }
+
+    /// Link the open shop to the signed-in account: keep the session beside
+    /// its books, note the account in the books, start the sync loop and a
+    /// first catch-up. `open_as_owner`: also unlock as Owner — only for the
+    /// account the shop was already linked to (`LockSignIn::OpenAsOwner`).
+    fn apply_cloud_link(
+        &mut self,
+        cx: &mut Cx,
+        bootstrap: cloud_api::CloudBootstrap,
+        status_msg: String,
+        open_as_owner: bool,
+    ) {
         let apply = (|| -> Result<(), String> {
             let mut st = app_state().lock().unwrap();
             if st.pin_reset_required {
@@ -2498,12 +2623,14 @@ impl App {
                         .or(bootstrap.session.email.as_deref()),
                 )?;
             }
-            // Cloud account unlocks as Owner when the shop already has one.
-            let owner = st
-                .store
-                .as_ref()
-                .and_then(|s| s.list_staff().ok())
-                .and_then(|staff| staff.into_iter().find(|m| m.is_owner()));
+            let owner = if open_as_owner {
+                st.store
+                    .as_ref()
+                    .and_then(|s| s.list_staff().ok())
+                    .and_then(|staff| staff.into_iter().find(|m| m.is_owner()))
+            } else {
+                None
+            };
             if let Some(member) = owner {
                 if let Some(store) = st.store.as_ref() {
                     let _ = store.set_active_session_staff_id(Some(&member.id));
@@ -2557,7 +2684,6 @@ impl App {
             }
             Err(e) => self.set_status(cx, e),
         }
-        self.sync_chrome(cx);
     }
 
     /// Fill Lock → Choose staff modal slots from non-owner people (max 12).

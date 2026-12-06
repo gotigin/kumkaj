@@ -8159,6 +8159,11 @@ impl Store {
         self.meta_get("cloud_username")
     }
 
+    /// The Firebase user id of the account this shop was linked to (empty: never linked).
+    pub fn cloud_firebase_uid(&self) -> Result<Option<String>, String> {
+        self.meta_get("cloud_firebase_uid")
+    }
+
     pub fn authenticate_owner_pin(&self, pin: &str) -> Result<Option<StaffMember>, String> {
         for member in self.list_staff()? {
             if member.is_owner() && verify_pin(pin, &member.pin_hash)? {

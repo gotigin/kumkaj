@@ -5,7 +5,23 @@ pub(crate) enum AppTemplateImportPending {
     PackDir { dir: std::path::PathBuf, title: String },
 }
 
+/// A cloud sign-in made on the lock screen by an account this shop is not
+/// linked to. Kept in memory only: the Owner's PIN turns it into the shop's
+/// link, anyone else unlocking drops it.
+struct PendingCloudLink {
+    /// The shop it was made for.
+    books: PathBuf,
+    bootstrap: cloud_api::CloudBootstrap,
+    status_msg: String,
+    at: std::time::Instant,
+}
+
 struct AppState {
+    /// See [`PendingCloudLink`].
+    pending_cloud_link: Option<PendingCloudLink>,
+    /// The shop a lock-screen cloud sign-in was started for: its answer is
+    /// dropped when another shop is open by the time it arrives.
+    cloud_sign_in_books: Option<PathBuf>,
     store: Option<Store>,
     products: Vec<Product>,
     cart: Cart,

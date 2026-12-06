@@ -142,6 +142,8 @@ impl AppState {
             snack_kind: SnackKind::Info,
             snack_timer: Timer::empty(),
             snack_secs: SnackKind::DEFAULT_SECS,
+            pending_cloud_link: None,
+            cloud_sign_in_books: None,
             live_timer: Timer::empty(),
             pin_buffer: String::new(),
             pin_visible: false,
@@ -1545,6 +1547,8 @@ impl AppState {
     /// would point at nothing — or at another item — in the pharmacy now open.
     /// The wrong-PIN wait is kept: switching pharmacies is not a way around it.
     fn reset_for_other_books(&mut self) {
+        self.pending_cloud_link = None;
+        self.cloud_sign_in_books = None;
         self.session = None;
         self.lock_staff_id = None;
         self.lock_as_owner = true;

@@ -389,6 +389,55 @@ pub fn open_url(url: &str) -> Result<(), String> {
     Err("Cannot open a browser on this device.".into())
 }
 
+
+/// What a cloud sign-in on the lock screen may do for the open shop.
+///
+/// Signing in proves to the cloud who the person is. It does not prove the
+/// shop is theirs: anyone can register an account in a moment. Until
+/// 2026-12-06 every successful sign-in opened the shop as Owner and became
+/// its linked account — a way past the Owner PIN for whoever stood at a
+/// locked till.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LockSignIn {
+    /// The account this shop is already linked to: opens the shop as Owner
+    /// (the way back in when the PIN is forgotten).
+    OpenAsOwner,
+    /// The Owner is unlocked on this device already: link the shop to the
+    /// account now.
+    LinkNow,
+    /// Any other account — the shop is not linked yet, or is linked to
+    /// another account: nothing is saved, nothing is uploaded and the shop
+    /// stays locked until the Owner's PIN is entered. The PIN then links the
+    /// shop to this account.
+    WaitForOwnerPin,
+    /// A Client till: the account is checked and nothing else happens here
+    /// (a shop is linked on the shop device; a till's own cache of the books
+    /// is not a shop).
+    AccountOnly,
+}
+
+/// Decide [`LockSignIn`]. `linked_uid`: the Firebase user id kept in the
+/// shop's books when it was linked (`cloud_firebase_uid`), empty when it
+/// never was. `owner_unlocked`: an Owner session is active on this device.
+pub fn lock_sign_in(
+    is_client: bool,
+    linked_uid: &str,
+    signed_in_uid: &str,
+    owner_unlocked: bool,
+) -> LockSignIn {
+    let (linked, uid) = (linked_uid.trim(), signed_in_uid.trim());
+    if is_client {
+        LockSignIn::AccountOnly
+    } else if !uid.is_empty() && linked == uid {
+        LockSignIn::OpenAsOwner
+    } else if owner_unlocked {
+        LockSignIn::LinkNow
+    } else {
+        LockSignIn::WaitForOwnerPin
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -418,5 +467,40 @@ mod tests {
         assert_eq!(loaded.local_id, "uid1");
         clear_session(&db);
         assert!(load_session(&db).is_none());
+    }
+}
+#[cfg(test)]
+mod lock_sign_in_tests {
+    use super::*;
+
+    /// At a locked shop, an account that is not the shop's own opens nothing:
+    /// not a brand-new one on a shop that was never linked, and not somebody
+    /// else's on a shop that is.
+    #[test]
+    fn a_sign_in_alone_never_opens_a_shop_that_is_not_linked_to_it() {
+        assert_eq!(lock_sign_in(false, "", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "owner-uid", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
+        // No id at all never "matches" a shop that has none either.
+        assert_eq!(lock_sign_in(false, "", "", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "  ", " ", false), LockSignIn::WaitForOwnerPin);
+    }
+
+    #[test]
+    fn the_shops_own_account_opens_it() {
+        assert_eq!(lock_sign_in(false, "owner-uid", "owner-uid", false), LockSignIn::OpenAsOwner);
+        assert_eq!(lock_sign_in(false, " owner-uid ", "owner-uid", false), LockSignIn::OpenAsOwner);
+    }
+
+    #[test]
+    fn an_unlocked_owner_may_link_or_relink_at_once() {
+        assert_eq!(lock_sign_in(false, "", "new-uid", true), LockSignIn::LinkNow);
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true), LockSignIn::LinkNow);
+    }
+
+    #[test]
+    fn a_client_till_links_nothing_and_opens_nothing() {
+        for (linked, owner) in [("", false), ("owner-uid", false), ("owner-uid", true)] {
+            assert_eq!(lock_sign_in(true, linked, "owner-uid", owner), LockSignIn::AccountOnly);
+        }
     }
 }

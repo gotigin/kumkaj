@@ -140,6 +140,8 @@ impl AppState {
             nav_hidden: parse_nav_layout(None, None, "en").1,
             amounts_screen_hidden: false,
             snack_secs: SnackKind::DEFAULT_SECS,
+            pending_cloud_link: None,
+            cloud_sign_in_books: None,
             settings_panel: None,
             settings_panel_after_go: None,
             nav_tab_after_unlock: None,
@@ -399,6 +401,8 @@ impl AppState {
     /// would point at nothing — or at another rate — in the shop now open.
     /// The wrong-PIN wait is kept: switching shops is not a way around it.
     fn reset_for_other_books(&mut self) {
+        self.pending_cloud_link = None;
+        self.cloud_sign_in_books = None;
         self.session = None;
         self.lock_staff_id = None;
         self.lock_as_owner = true;

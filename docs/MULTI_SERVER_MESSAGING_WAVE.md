@@ -149,11 +149,14 @@ reported; an item is not "confirmed" until a failing test shows it.
 **Apps — cloud sign-in and sync (older than this wave, all in the app-side
 cloud code)**
 
-4. **A cloud sign-in on the lock screen opens the shop as Owner (all four
+4. ~~**A cloud sign-in on the lock screen opens the shop as Owner (all four
    apps).** Any account — even one registered that moment — unlocks the till
    without the Owner PIN, becomes the shop's linked account, and (Khaynjo)
-   starts uploading the shop's diary to it. `finish_cloud_continue`,
-   "Cloud account unlocks as Owner when the shop already has one".
+   starts uploading the shop's diary to it.~~ **Fixed 2026-12-06 in all four**
+   (`cloud_auth::lock_sign_in`, § Fix shapes). Checked by unit tests of the
+   rule, the full suites and by reading; **not** exercised on screen — the
+   apps sign in against Google's real Firebase Auth, which this work may not
+   call.
 5. Khaynjo: a pulled `product.upsert` overwrites on-hand stock, including the
    device's own echo (the spec says "never sync absolute qty as truth").
 6. Khaynjo: wipe policy 2 "Keep cloud · restore" does not restore (the pull
@@ -287,8 +290,15 @@ product decision.
   (replacing an older one). Anyone else unlocking, a shop switch or a lock
   drops the held sign-in.
 - On a Client the block does not link or sync at all (the shop device does).
-- Needs one or two new texts in 110 packs × 4 apps — settle the words, then
-  translate once.
+- An emergency unlock (duress PIN, or the PIN typed as a login password)
+  drops a held sign-in and links nothing.
+- The answer of a sign-in is dropped when another shop is open by the time
+  it arrives; the typed password is cleared once the cloud has answered.
+- No new text was needed: the line shown is the translated "Signed in as
+  …" followed by the translated "ENTER OWNER PIN".
+- Done 2026-12-06 in all four apps. Still open there: what was typed but
+  never sent stays in the fields when another shop is opened; nothing on
+  screen says a sign-in is waiting once the status line is gone.
 
 **Cloud service (items 11–17)** — test first; schema changes only as a new
 migration `0010`
@@ -337,7 +347,7 @@ In this order:
 
 1. ~~Local SMS: fix, port, suites, on-screen check~~ — done 2026-12-06 (a real
    SIM is the owner's test).
-2. Lock-screen sign-in (item 4) in all four apps.
+2. ~~Lock-screen sign-in (item 4) in all four apps~~ — done 2026-12-06.
 3. Cloud service hardening (items 11–17), then the smoke on the isolated
    stack.
 4. Khaynjo app cloud fixes (items 5–10) against the hardened service.
@@ -459,6 +469,20 @@ After the fix was ported to the other three (same day, logs in
   older English cloud texts, none of them SMS); shell "ok. 82 passed; 0
   failed"; integration "ok. 9 passed; 0 failed"; "no-print check clean".
 
+After the lock-screen sign-in fix (same day, logs in `target/ms-wave/r11/`):
+
+- khaynjo: library "test result: FAILED. 542 passed; 1 failed; 5 ignored" —
+  the same one locale test; shell "ok. 82 passed; 0 failed"; integration
+  "ok. 9 passed; 0 failed".
+- kirano: library "test result: ok. 359 passed; 0 failed; 3 ignored"; shell
+  "ok. 59 passed; 0 failed"; integration "ok. 13 passed; 0 failed".
+- tabiyat: library "test result: ok. 360 passed; 0 failed; 3 ignored"; shell
+  "ok. 59 passed; 0 failed"; integration "ok. 13 passed; 0 failed".
+- moklanjo: library "test result: ok. 349 passed; 0 failed; 3 ignored"; shell
+  "ok. 44 passed; 0 failed"; integration "ok. 9 passed; 0 failed".
+- "no-print check clean" and "lock-guard scan clean" in all four; all four
+  binaries build with no warnings.
+
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
 test capture).
@@ -530,8 +554,8 @@ tracker in the same commit; never amend or force-push; never deploy.
 Do next, in the tracker's order (§ "Left — an agent can do it"):
 1. Local SMS is fixed in all four apps (suites green, seen on screen with
    26 messages). Nothing left there for an agent.
-2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
-   apps (fix shape in the tracker).
+2. The lock-screen cloud sign-in no longer opens a shop without its PIN (all
+   four apps; tracker § Fix shapes). Nothing left there for an agent.
 3. Cloud service hardening — item 16 and the rest of 17 are
    open (11–15 and parts of 17 are done) — test first, then the HTTP smoke
    on the isolated stack.
