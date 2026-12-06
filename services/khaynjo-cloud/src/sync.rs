@@ -343,56 +343,34 @@ async fn acquire_lease(
     let device_id = Uuid::parse_str(body.device_id.trim())
         .map_err(|_| (StatusCode::BAD_REQUEST, "invalid device_id").into_response())?;
 
-    let active: Option<(Uuid, chrono::DateTime<Utc>)> =
-        sqlx::query("SELECT device_id, expires_at FROM writer_leases WHERE books_id = $1")
-            .bind(books_id)
-            .fetch_optional(&state.pool)
-            .await
-            .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?
-            .map(|r| (r.get("device_id"), r.get("expires_at")));
-
-    let now = Utc::now();
-    let steal = body.steal.unwrap_or(false);
-    let mut stolen = false;
-
-    if let Some((holder, expires)) = active {
-        if holder != device_id && expires > now && !steal {
-            return Ok(Json(LeaseOut {
-                ok: false,
-                holder_device_id: holder.to_string(),
-                expires_at: expires.to_rfc3339(),
-                stolen: false,
-            }));
-        }
-        if holder != device_id && expires > now && steal {
-            stolen = true;
-        }
-    }
-
-    let expires = now + Duration::seconds(LEASE_TTL_SECS);
-    sqlx::query(
-        r#"
-        INSERT INTO writer_leases (books_id, device_id, expires_at, updated_at)
-        VALUES ($1, $2, $3, now())
-        ON CONFLICT (books_id) DO UPDATE SET
-            device_id = EXCLUDED.device_id,
-            expires_at = EXCLUDED.expires_at,
-            updated_at = now()
-        "#,
+    let take = db::take_lease(
+        &state.pool,
+        books_id,
+        device_id,
+        body.steal.unwrap_or(false),
+        LEASE_TTL_SECS,
     )
-    .bind(books_id)
-    .bind(device_id)
-    .bind(expires)
-    .execute(&state.pool)
     .await
     .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
-
-    Ok(Json(LeaseOut {
-        ok: true,
-        holder_device_id: device_id.to_string(),
-        expires_at: expires.to_rfc3339(),
-        stolen,
-    }))
+    match take {
+        db::LeaseTake::Held { expires_at, stolen } => Ok(Json(LeaseOut {
+            ok: true,
+            holder_device_id: device_id.to_string(),
+            expires_at: expires_at.to_rfc3339(),
+            stolen,
+        })),
+        db::LeaseTake::HeldByOther { holder, expires_at } => Ok(Json(LeaseOut {
+            ok: false,
+            holder_device_id: holder.to_string(),
+            expires_at: expires_at.to_rfc3339(),
+            stolen: false,
+        })),
+        db::LeaseTake::DeviceNotRegistered => Err((
+            StatusCode::BAD_REQUEST,
+            "device is not registered for this shop",
+        )
+            .into_response()),
+    }
 }
 
 #[derive(Deserialize)]

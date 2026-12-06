@@ -508,6 +508,92 @@ pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<(), sqlx
     tx.commit().await
 }
 
+/// What asking for a shop's writer lease came to.
+#[derive(Debug, Clone, PartialEq)]
+pub enum LeaseTake {
+    /// This device holds the lease until `expires_at`. `stolen`: another
+    /// device held an unexpired lease and `steal` took it.
+    Held { expires_at: DateTime<Utc>, stolen: bool },
+    /// Another device holds it until `expires_at`.
+    HeldByOther { holder: Uuid, expires_at: DateTime<Utc> },
+    /// The device was never registered (`POST …/devices` comes first).
+    DeviceNotRegistered,
+}
+
+/// Take (or renew) the writer lease of `books_id` for `device_id`. One
+/// statement decides, so of two devices asking at the same moment exactly one
+/// is given it (a read followed by a write let both be told "yours").
+pub async fn take_lease(
+    pool: &PgPool,
+    books_id: Uuid,
+    device_id: Uuid,
+    steal: bool,
+    ttl_secs: i64,
+) -> Result<LeaseTake, sqlx::Error> {
+    // The lease row points at a device row: without one the insert fails on
+    // the foreign key — a 500 carrying the database's own words.
+    let registered: bool =
+        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM devices WHERE device_id = $1)")
+            .bind(device_id)
+            .fetch_one(pool)
+            .await?;
+    if !registered {
+        return Ok(LeaseTake::DeviceNotRegistered);
+    }
+    // Twice at most: the holder's row can vanish between the refusal and the
+    // look at who holds it (the shop's cloud copy was destroyed just then).
+    for _ in 0..2 {
+        let taken = sqlx::query(
+            r#"
+            WITH old AS (
+                -- as it was when the statement began (no row lock here: a lock
+                -- would skip the row once the upsert below has touched it)
+                SELECT device_id, expires_at FROM writer_leases WHERE books_id = $1
+            ), taken AS (
+                INSERT INTO writer_leases (books_id, device_id, expires_at, updated_at)
+                VALUES ($1, $2, now() + make_interval(secs => $3), now())
+                ON CONFLICT (books_id) DO UPDATE SET
+                    device_id = EXCLUDED.device_id,
+                    expires_at = EXCLUDED.expires_at,
+                    updated_at = now()
+                WHERE writer_leases.device_id = EXCLUDED.device_id
+                   OR writer_leases.expires_at <= now()
+                   OR $4
+                RETURNING expires_at
+            )
+            SELECT taken.expires_at,
+                   EXISTS(
+                       SELECT 1 FROM old WHERE old.device_id <> $2 AND old.expires_at > now()
+                   ) AS stolen
+            FROM taken
+            "#,
+        )
+        .bind(books_id)
+        .bind(device_id)
+        .bind(ttl_secs as f64)
+        .bind(steal)
+        .fetch_optional(pool)
+        .await?;
+        if let Some(row) = taken {
+            return Ok(LeaseTake::Held {
+                expires_at: row.get("expires_at"),
+                stolen: row.get("stolen"),
+            });
+        }
+        let holder = sqlx::query("SELECT device_id, expires_at FROM writer_leases WHERE books_id = $1")
+            .bind(books_id)
+            .fetch_optional(pool)
+            .await?;
+        if let Some(row) = holder {
+            return Ok(LeaseTake::HeldByOther {
+                holder: row.get("device_id"),
+                expires_at: row.get("expires_at"),
+            });
+        }
+    }
+    Err(sqlx::Error::RowNotFound)
+}
+
 pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, sqlx::Error> {
     sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1")
         .bind(books_id)
@@ -826,6 +912,83 @@ mod pg_tests {
             SyncGate::Allow,
             "the paid term went with the diary"
         );
+    }
+
+    async fn device(pool: &PgPool, account_id: Uuid, books_id: Uuid) -> Uuid {
+        let id = Uuid::new_v4();
+        sqlx::query("INSERT INTO devices (device_id, account_id, books_id) VALUES ($1, $2, $3)")
+            .bind(id)
+            .bind(account_id)
+            .bind(books_id)
+            .execute(pool)
+            .await
+            .unwrap();
+        id
+    }
+
+    /// One device uploads at a time. A device that never registered used to
+    /// break the lease insert (a 500 with the database's own words); and the
+    /// lease was read, then written, so two devices asking at the same moment
+    /// could both be told "yours".
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_the_writer_lease_goes_to_exactly_one_device() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+
+        // Never registered: a plain answer, not a database error.
+        let shop = book(&pool, owner).await;
+        assert_eq!(
+            take_lease(&pool, shop, Uuid::new_v4(), false, 90).await.unwrap(),
+            LeaseTake::DeviceNotRegistered
+        );
+
+        // Held, renewed by the holder, refused to another, then stolen.
+        let till = device(&pool, owner, shop).await;
+        let other = device(&pool, owner, shop).await;
+        assert!(matches!(
+            take_lease(&pool, shop, till, false, 90).await.unwrap(),
+            LeaseTake::Held { stolen: false, .. }
+        ));
+        assert!(matches!(
+            take_lease(&pool, shop, till, false, 90).await.unwrap(),
+            LeaseTake::Held { stolen: false, .. }
+        ));
+        match take_lease(&pool, shop, other, false, 90).await.unwrap() {
+            LeaseTake::HeldByOther { holder, .. } => assert_eq!(holder, till),
+            got => panic!("the second device was given the lease: {got:?}"),
+        }
+        assert!(matches!(
+            take_lease(&pool, shop, other, true, 90).await.unwrap(),
+            LeaseTake::Held { stolen: true, .. }
+        ));
+
+        // An expired lease is free: taking it is not a steal.
+        sqlx::query("UPDATE writer_leases SET expires_at = now() - interval '1 second' WHERE books_id = $1")
+            .bind(shop)
+            .execute(&pool)
+            .await
+            .unwrap();
+        assert!(matches!(
+            take_lease(&pool, shop, till, false, 90).await.unwrap(),
+            LeaseTake::Held { stolen: false, .. }
+        ));
+
+        // Two devices ask at the same moment, many times over: one winner each time.
+        for _ in 0..40 {
+            let shop = book(&pool, owner).await;
+            let a = device(&pool, owner, shop).await;
+            let b = device(&pool, owner, shop).await;
+            let (ra, rb) = tokio::join!(
+                take_lease(&pool, shop, a, false, 90),
+                take_lease(&pool, shop, b, false, 90)
+            );
+            let held = [ra.unwrap(), rb.unwrap()]
+                .iter()
+                .filter(|r| matches!(r, LeaseTake::Held { .. }))
+                .count();
+            assert_eq!(held, 1, "two devices asked at once and {held} hold the lease");
+        }
     }
 
     fn deny(http_status: u16, message: &'static str) -> SyncGate {

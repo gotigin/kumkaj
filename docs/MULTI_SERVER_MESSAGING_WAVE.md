@@ -204,7 +204,10 @@ cloud code)**
     errors reach the client; sync errors are plain text, so the app cannot
     read them; no route returns a shop's entitlement; `local-smoke.sh` still
     buys the removed `steady` plan; several "plan is active" mails per
-    purchase; a lease for an unregistered device is a 500.
+    purchase; ~~a lease for an unregistered device is a 500, and two devices
+    asking at once could both get the lease~~ (**fixed 2026-12-06**,
+    `db::take_lease`: one statement, test
+    `pg_the_writer_lease_goes_to_exactly_one_device`).
 
 **Khaynjo site**
 
