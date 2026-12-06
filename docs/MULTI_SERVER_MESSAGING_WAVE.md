@@ -177,8 +177,12 @@ cloud code)**
 
 **Khaynjo cloud service** (`services/khaynjo-cloud`)
 
-11. The price formula has no upper bound on speed / quota: a crafted checkout
-    can come out under the minimum, or at zero.
+11. ~~The price formula has no upper bound on speed / quota: a crafted checkout
+    can come out under the minimum, or at zero.~~ **Fixed 2026-12-06:** sanity
+    ceilings and checked sums in `pricing.rs`; the test
+    `absurd_numbers_are_refused_not_priced` first failed with "attempt to
+    multiply with overflow". `cargo test`: "test result: ok. 14 passed; 0
+    failed; 3 ignored".
 12. An older, unpaid checkout that completes later overwrites the shop's newer
     entitlement; one payment can activate up to four times (confirm + three
     webhook types), each moving the dates.
