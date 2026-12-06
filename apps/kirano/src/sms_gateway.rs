@@ -522,14 +522,30 @@ pub fn note_outcome(summary: &mut DrainSummary, status: &str, via_poll: bool) {
     }
 }
 
+/// What a pass finds when it looks again just before handing a row to the
+/// phone (`drain_rows`): the list it works from was read at its start.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Handoff {
+    /// The same phone is paired and the row still waits: hand it over.
+    Go,
+    /// The row was handed over, settled or removed since the pass read it
+    /// (another pass, a wipe): it is left alone.
+    SkipRow,
+    /// The phone was forgotten or another one paired, or the shop is no
+    /// longer the open one: the pass ends here.
+    EndPass,
+}
+
 /// One pass over `rows`: plan each, call the phone, hand the answer to
 /// `write` (which returns `false` when the shop is no longer the open one —
-/// the pass ends there). The pass also ends at the first call the phone does
-/// not answer; every row keeps its place for the next pass.
+/// the pass ends there). Before each handoff `before_handoff` looks again
+/// ([`Handoff`]). The pass also ends at the first call the phone does not
+/// answer; every row keeps its place for the next pass.
 pub fn drain_rows(
     rows: Vec<NotifyOutboxRow>,
     transport: &dyn SmsTransport,
     now: i64,
+    mut before_handoff: impl FnMut(&NotifyOutboxRow) -> Result<Handoff, String>,
     mut write: impl FnMut(&str, &OutboxWrite) -> Result<bool, String>,
 ) -> Result<DrainSummary, String> {
     let mut summary = DrainSummary::default();
@@ -546,6 +562,11 @@ pub fn drain_rows(
                 false,
             ),
             Plan::Accept { to, body, key } => {
+                match before_handoff(&row)? {
+                    Handoff::Go => {}
+                    Handoff::SkipRow => continue,
+                    Handoff::EndPass => break,
+                }
                 let answer = transport.accept(&to, &body, &key);
                 let silent = matches!(answer, Err(SmsSendError::Transient(_)));
                 (after_accept(&row, answer, now), Some(false), silent)
@@ -579,17 +600,38 @@ pub fn drain_path(path: &Path) -> Result<DrainSummary, String> {
         return Ok(DrainSummary::default());
     };
     let gw = LanGateway::from_saved(&pair);
-    drain_open_shop(path, &gw, unix_now())
+    drain_open_shop(path, &pair, &gw, unix_now())
 }
 
-/// [`drain_path`] with the phone and the clock given (tests).
-pub fn drain_open_shop(path: &Path, transport: &dyn SmsTransport, now: i64) -> Result<DrainSummary, String> {
+/// [`drain_path`] with the phone and the clock given (tests). `pair`: the
+/// pairing read at the start of the pass — before each handoff, under the
+/// gate, the pass checks it is still the saved one (Forget phone, or another
+/// phone paired, ends the pass) and that the row still waits in the books
+/// (a row a wipe removed, or another pass handed over, is left).
+pub fn drain_open_shop(
+    path: &Path,
+    pair: &GatewayPair,
+    transport: &dyn SmsTransport,
+    now: i64,
+) -> Result<DrainSummary, String> {
     let Some(rows) = with_open_shop(path, |store| store.list_sms_work())? else {
         return Ok(DrainSummary::default());
     };
-    drain_rows(rows, transport, now, |id, wrote| {
-        Ok(with_open_shop(path, |store| store.write_sms_row(id, wrote))?.is_some())
-    })
+    drain_rows(
+        rows,
+        transport,
+        now,
+        |row| {
+            let look = with_open_shop(path, |store| {
+                if load_pair(path).as_ref() != Some(pair) {
+                    return Ok(Handoff::EndPass);
+                }
+                Ok(if store.sms_row_still_to_hand(&row.id)? { Handoff::Go } else { Handoff::SkipRow })
+            })?;
+            Ok(look.unwrap_or(Handoff::EndPass))
+        },
+        |id, wrote| Ok(with_open_shop(path, |store| store.write_sms_row(id, wrote))?.is_some()),
+    )
 }
 
 fn target_slot() -> &'static Mutex<Option<PathBuf>> {
@@ -1038,6 +1080,69 @@ mod tests {
         assert_eq!(view(&db).base_url, loaded.base_url);
         clear_pair(&db);
         assert!(load_pair(&db).is_none());
+    }
+
+    /// Forget phone while a pass is handing messages over: the pass hands
+    /// over nothing more (it looks at the pairing again before each handoff);
+    /// the rest stay queued for whichever phone is paired next.
+    #[test]
+    fn a_forgotten_phone_gets_nothing_more_from_a_pass_under_way() {
+        struct Phone {
+            db: PathBuf,
+            accepts: Mutex<Vec<String>>,
+        }
+        impl SmsTransport for Phone {
+            fn accept(&self, _to: &str, _body: &str, key: &str) -> Result<GatewayMessage, SmsSendError> {
+                self.accepts.lock().unwrap().push(key.to_string());
+                // The Owner taps Forget phone while this one goes out.
+                clear_pair(&self.db);
+                Ok(GatewayMessage { id: format!("gw-{key}"), status: "submitted".into(), error: None })
+            }
+            fn poll(&self, id: &str) -> Result<GatewayMessage, SmsSendError> {
+                Ok(GatewayMessage { id: id.into(), status: "submitted".into(), error: None })
+            }
+        }
+        let dir = crate::test_dirs::run_root().join(format!(
+            "sms-forget-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("kirano.sqlite3");
+        let store = crate::store::Store::open_path(&db).unwrap();
+        for n in 1..=3 {
+            store
+                .queue_notify(&NotifyOutboxRow {
+                    id: format!("row-{n}"),
+                    created_at: format!("2026-12-06T10:00:0{n}+05:30"),
+                    ..row("sms", "queued", "919800000000", &format!(r#"{{"message":"Bill {n}"}}"#))
+                })
+                .unwrap();
+        }
+        let pair = GatewayPair { base_url: "http://192.168.1.40:18765".into(), token: "app-token".into() };
+        save_pair(&db, &pair).unwrap();
+        // Aim the books gate at this shop without starting the worker.
+        {
+            let _gate = books_gate().lock().unwrap();
+            *target_slot().lock().unwrap() = Some(db.clone());
+        }
+        let phone = Phone { db: db.clone(), accepts: Mutex::new(Vec::new()) };
+        let pass = drain_open_shop(&db, &pair, &phone, NOW);
+        {
+            let _gate = books_gate().lock().unwrap();
+            *target_slot().lock().unwrap() = None;
+        }
+        pass.unwrap();
+        assert_eq!(phone.accepts.lock().unwrap().as_slice(), ["row-1"]);
+        let queued_left = store
+            .list_notify_outbox(10)
+            .unwrap()
+            .into_iter()
+            .filter(|r| r.status == "queued" && gateway_id(&r.payload_json).is_none())
+            .count();
+        assert_eq!(queued_left, 2, "the rest wait for the next phone");
     }
 
     /// A pairing is never written into a folder that is not there: a shop

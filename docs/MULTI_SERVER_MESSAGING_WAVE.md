@@ -501,6 +501,19 @@ copies the link.
   shapes, then an adversarial check of Khaynjo and one of the three
   siblings, each running the full suites. Uncommitted changes under `apps/`
   are that run's. Reports: `target/ms-wave/repair/apps-*.md`.
+  - **Siblings (Kirano, Tabiyat, Moklanjo) — verified and committed
+    2026-12-07.** Items 42, 43, 44, 48, 49, 50, 52 in all three. The
+    verifier (`target/ms-wave/repair/apps-siblings-verify.md`) ran each app's
+    full suite green, the lock-guard scan, and the translation check. Two
+    low findings, same in all four apps, not yet fixed: a Cancel tapped in the
+    instant after a cloud answer is ignored (N1), and the sent-lot query parses
+    JSON for every sent row (N2).
+  - **Khaynjo (42–50, 52, and 45–47) — its full suite is red on one test
+    that predates this round:** `no_text_is_left_in_english_in_most_packs`
+    lists 20 `duress_cloud_*` / cloud-wipe keys whose English stand-in sits in
+    all 110 packs (`apps/khaynjo/translations/*.tsv`). Translating them is
+    the next slice. Khaynjo's own change is not committed until that test is
+    green.
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of

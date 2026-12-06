@@ -3268,7 +3268,7 @@ fn paint_chrome(&mut self, cx: &mut Cx) {
                     if let Some(store) = st.store.as_ref() {
                         let _ = store.set_active_session_staff_id(None);
                     }
-                    st.session = None;
+                    st.set_session(None);
                     st.clear_team_edit_selection();
                     st.pin_buffer.clear();
                     st.status = "Locked".into();

@@ -6,6 +6,7 @@
 # Heuristic: brace-depth tracking over rustfmt-formatted UI code — every
 # file the shell lives in (main.rs, app/, widgets/), not main.rs alone:
 # since the shell was split into src/app/ a main.rs-only scan saw nothing.
+# runtime.rs too: the worker helpers live there.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 awk '
@@ -28,6 +29,13 @@ FNR == 1 { depth=0; guard=0; guarddepth=0; guardline=0 }
   if (guard && line ~ /(^|[^_.a-z])app_t\(/ && depth >= guarddepth) {
     printf "FLAG %s:%d (guard from %d): %s\n", FILENAME, FNR, guardline, line; flags++
   }
+  # Re-aiming the SMS worker waits for its look at the books to end (up to
+  # half a second while SQLite is busy): under a live guard every thread that
+  # wants app_state() waits with it (unlock, review 2026-12-06 item 48).
+  # sms_gateway::watch directly or through the backup / worker helpers.
+  if (guard && line ~ /(sms_gateway::watch|start_auto_backups|retarget_auto_backups|retarget_background_workers_for_books)\(/ && depth >= guarddepth) {
+    printf "FLAG %s:%d (guard from %d): %s\n", FILENAME, FNR, guardline, line; flags++
+  }
   if (line ~ /let (mut )?st = app_state\(\)\.lock\(\)/) {
     guard=1; guardline=FNR; guarddepth=depth + opens - closes
   }
@@ -35,5 +43,5 @@ FNR == 1 { depth=0; guard=0; guarddepth=0; guardline=0 }
   if (guard && depth < guarddepth) guard=0
 }
 END { if (flags > 0) exit 1 }
-' src/main.rs src/app/*.rs src/widgets/*.rs
+' src/main.rs src/runtime.rs src/app/*.rs src/widgets/*.rs
 echo "lock-guard scan clean"

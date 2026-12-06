@@ -139,3 +139,4 @@ include!("shell_tests/settings_hub_tests.rs");
 include!("shell_tests/booking_desk_tests.rs");
 include!("shell_tests/info_help_layout_tests.rs");
 include!("shell_tests/ops_board_tests.rs");
+include!("shell_tests/lock_cloud_sign_in_tests.rs");

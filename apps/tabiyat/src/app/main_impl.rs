@@ -309,14 +309,22 @@ impl App {
             // Started with the computer: devices and backups don't wait for
             // someone to unlock the screen.
             if startup::launched_at_boot() {
-                let st = app_state().lock().unwrap();
-                if let Some(store) = st.store.as_ref()
-                    && store.device_role().ok().flatten().as_deref() == Some("server")
-                {
-                    let path = store.db_path().to_path_buf();
-                    if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
-                        firewall_job(|| Ok(net::firewall_allows_phones()));
+                let server_books = {
+                    let st = app_state().lock().unwrap();
+                    match st.store.as_ref() {
+                        Some(store) if store.device_role().ok().flatten().as_deref() == Some("server") => {
+                            let path = store.db_path().to_path_buf();
+                            if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
+                                firewall_job(|| Ok(net::firewall_allows_phones()));
+                            }
+                            Some(path)
+                        }
+                        _ => None,
                     }
+                };
+                // The workers are aimed once the guard is gone: re-aiming the SMS
+                // worker waits for its look at the books to end.
+                if let Some(path) = server_books {
                     start_auto_backups(path);
                 }
             }
