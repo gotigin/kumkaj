@@ -5,8 +5,11 @@
 mod auth;
 mod billing;
 mod db;
+mod entitlement;
 mod mail;
+mod pricing;
 mod routes;
+mod sync;
 
 use std::net::SocketAddr;
 use std::sync::Arc;
@@ -31,7 +34,9 @@ pub struct AppState {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt()
-        .with_env_filter(EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")))
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
+        )
         .init();
 
     let database_url = std::env::var("DATABASE_URL")
@@ -78,6 +83,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let app = Router::new()
         .merge(routes::router())
+        .merge(sync::router())
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
         .with_state(state);

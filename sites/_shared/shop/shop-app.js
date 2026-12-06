@@ -18,11 +18,8 @@ function priceText(paise) {
   return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", (paise / 100).toLocaleString("en-IN"));
 }
 
-/** Free forever and Custom are words; Steady, Swift and Priority are names. */
-const planTitle = (item) =>
-  item.id === "free" || item.id === "custom"
-    ? T(`plan_${item.id}_title`, item.title)
-    : item.title;
+/** Titles/blurbs: prefer site i18n keys; fall back to catalog English. */
+const planTitle = (item) => T(`plan_${item.id}_title`, item.title);
 const planBlurb = (item) => T(`plan_${item.id}_blurb`, item.blurb);
 
 const PRODUCT =

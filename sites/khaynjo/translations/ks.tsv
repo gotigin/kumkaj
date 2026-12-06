@@ -207,6 +207,20 @@ shop_clear	صاف کٔرِو
 shop_checkout_hint	چیک آؤٹ چھُ تۄہہِ اکاؤنٹس منٛز سائن اِن کران، پتہٕ ادائیگی شروع کران۔
 acct_billing_hint	سالانہ پلان — چیک آؤٹس پیٹھ چھُ گیٹ وے ٹیکس شٲمِل کران۔ مُقٲمی استعمال چھُ ہمیشہ مُفت روزان۔ کسٹم چھُ اکھ کوٹیشن (Steady کھوتہٕ کم یا Priority کھوتہٕ زیادٕ ہیٚکہِ آسِتھ)۔
 shop_cloud_plans	کلاؤڈ پلان
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	فیڈریٹڈ سائن اِن
 acct_err_invalid_email	صحیح ای میل پتہٕ دِیِو۔
 acct_err_weak_password	کم از کم 6 حرفن ہُند پاس ورڈ استعمال کٔرِو۔
@@ -235,6 +249,7 @@ acct_billing_off	کلاؤڈ API پیٹھ چھُنہٕ بِلنگ وۄنہِ تا
 price_quote	کوٹیشن
 price_per_year	₹{amount}/سال، ٹیکس ورٲے
 acct_pay_received	ادائیگی مِلیہِ — تُہُند پلان چھُ تازٕ گژھان…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	ادائیگی گیہِ نامنظوٗر یا ناکام
 acct_pay_failed_detail	{detail}۔ تُہُند پلان آو نہٕ بدلاونہٕ۔
 acct_checkout_closed	چیک آؤٹ گوو بند — کانٛہہ ادائیگی گیہِ نہٕ مکمل۔ تُہُند پلان چھُ سُے۔
@@ -274,9 +289,10 @@ shop_prices_unpublished	یَتھ پراڈکٹس خٲطرٕ چھےٚ نہٕ وۄ�
 shop_cart_cleared	کارٹ گوو صاف۔
 plan_free_title	ہمیشہ مُفت
 plan_free_blurb	تُہٕندِس ڈیوائسس پیٹھ پوٗرٕ مُقٲمی پراڈکٹ۔ کلاؤڈ فیس چھےٚ نہٕ۔
-plan_steady_blurb	لائیو کلاؤڈ · 10 GB · کم بینڈ وِڈتھ
-plan_swift_blurb	لائیو کلاؤڈ · 25 GB · درمیانہٕ بینڈ وِڈتھ
-plan_priority_blurb	لائیو کلاؤڈ · 50 GB · سارِوٕے کھوتہٕ زیادٕ معیاری بینڈ وِڈتھ
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	کسٹم
 plan_custom_blurb	طے شُدہ کوٹا تہٕ بینڈ وِڈتھ۔ کوٹیشن ہیٚکہِ Steady کھوتہٕ کم یا Priority کھوتہٕ زیادٕ آسِتھ۔
 lang_search_placeholder	{n} زبانن منٛز ژھارِو…

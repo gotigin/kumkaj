@@ -26,13 +26,32 @@ Rare: turn hosted API back on → `./khaynjo-dev aws-up`
 First-time only: copy `.env.example` → `.env.development` with sandbox Paddle keys.  
 If `sites/khaynjo/public/` is missing once: `./sites/khaynjo/scripts/preview-web.sh --no-serve`.
 
+### Tests
+
+`cargo test` runs the rules that need no database (sync gate, pricing). The
+per-shop entitlement rows are tested against a real Postgres and are skipped
+unless asked for — give them an **empty local** database (never the dev
+volume, never a hosted one):
+
+```bash
+docker run --rm -d --name khaynjo-cloud-test-pg -e POSTGRES_PASSWORD=t -p 127.0.0.1:5439:5432 postgres:16-alpine
+KHAYNJO_TEST_DATABASE_URL=postgres://postgres:t@127.0.0.1:5439/postgres cargo test -- --ignored pg_
+docker stop khaynjo-cloud-test-pg
+```
+
+They apply every migration from scratch, then check that one account's shops
+are entitled separately (buying or renewing one never changes another), that
+another account cannot entitle a shop, and the grace → retrieve-only → closed
+windows after a term ends.
+
 ## API surface
 
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/healthz` | liveness |
 | GET | `/v1/me` | ensure account |
-| GET | `/v1/plans` | plan catalog |
+| GET | `/v1/plans` | offer catalog (free / live_cloud / support_only / custom) |
+| GET | `/v1/pricing` | configure rates (floor, ₹/GB, ₹/Mbps, support, steps) |
 | GET | `/v1/me/subscription` | current plan |
 | GET | `/v1/billing/config` | sandbox/live + providers |
 | POST | `/v1/billing/checkout` | start Paddle (or mock) |

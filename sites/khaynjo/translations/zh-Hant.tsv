@@ -207,6 +207,20 @@ shop_clear	清除
 shop_checkout_hint	結帳會先在「帳戶」頁為您登入，然後開始付款。
 acct_billing_hint	年度方案——結帳時由金流閘道計稅。本機使用永久免費。客製方案需報價（可能低於 Steady，也可能高於 Priority）。
 shop_cloud_plans	雲端方案
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	聯合登入
 acct_err_invalid_email	請輸入有效的電子郵件地址。
 acct_err_weak_password	密碼至少需要 6 個字元。
@@ -235,6 +249,7 @@ acct_billing_off	雲端 API 尚未啟用計費。
 price_quote	報價
 price_per_year	₹{amount}/年（未稅）
 acct_pay_received	已收到付款——正在更新您的方案…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	付款遭拒或失敗
 acct_pay_failed_detail	{detail}。您的方案沒有變更。
 acct_checkout_closed	結帳已關閉——沒有完成付款。您的方案維持不變。
@@ -274,9 +289,10 @@ shop_prices_unpublished	這項產品尚未公佈自助購買價格。請索取�
 shop_cart_cleared	購物車已清除。
 plan_free_title	永久免費
 plan_free_blurb	您裝置上的完整本機產品。沒有雲端費用。
-plan_steady_blurb	即時雲端 · 10 GB · 較低頻寬
-plan_swift_blurb	即時雲端 · 25 GB · 中等頻寬
-plan_priority_blurb	即時雲端 · 50 GB · 最高標準頻寬
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	客製
 plan_custom_blurb	依約定的配額和頻寬。報價可能低於 Steady，也可能高於 Priority。
 lang_search_placeholder	搜尋 {n} 種語言…

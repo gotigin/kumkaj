@@ -207,6 +207,20 @@ shop_clear	Vyprázdniť
 shop_checkout_hint	Pokladňa vás najprv prihlási do účtu a potom spustí platbu.
 acct_billing_hint	Ročné tarify — daň pripočíta platobná brána pri platbe. Miestne používanie zostáva navždy zadarmo. Na mieru je ponuka (môže byť pod Steady aj nad Priority).
 shop_cloud_plans	Cloudové tarify
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Federované prihlásenie
 acct_err_invalid_email	Zadajte platnú e-mailovú adresu.
 acct_err_weak_password	Použite heslo s aspoň 6 znakmi.
@@ -235,6 +249,7 @@ acct_billing_off	Účtovanie v cloudovom API zatiaľ nie je zapnuté.
 price_quote	Ponuka
 price_per_year	₹{amount}/rok bez dane
 acct_pay_received	Platba prijatá — obnovujeme vašu tarifu…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Platba bola zamietnutá alebo zlyhala
 acct_pay_failed_detail	{detail}. Vaša tarifa sa nezmenila.
 acct_checkout_closed	Pokladňa zatvorená — žiadna platba nebola dokončená. Tarifa bez zmeny.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Samoobslužné ceny tohto produktu zatiaľ nie sú zvere
 shop_cart_cleared	Košík vyprázdnený.
 plan_free_title	Navždy zadarmo
 plan_free_blurb	Plný lokálny produkt na vašich zariadeniach. Žiadny poplatok za cloud.
-plan_steady_blurb	Živý cloud · 10 GB · nižšia priepustnosť
-plan_swift_blurb	Živý cloud · 25 GB · stredná priepustnosť
-plan_priority_blurb	Živý cloud · 50 GB · najvyššia štandardná priepustnosť
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Na mieru
 plan_custom_blurb	Dohodnutá kvóta a priepustnosť. Ponuka môže byť pod Steady aj nad Priority.
 lang_search_placeholder	Hľadajte medzi {n} jazykmi…

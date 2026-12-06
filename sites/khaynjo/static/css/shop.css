@@ -62,6 +62,34 @@
   margin: 0 0 0.75rem;
   font-weight: 600;
 }
+.shop-configure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.75rem;
+}
+.shop-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: #6b4a3f;
+}
+.shop-configure input[type="range"] {
+  width: 100%;
+  accent-color: #9a0e10;
+}
+.shop-configure input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #e8dcd6;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #260b08;
+}
 .shop-card-actions {
   display: flex;
   flex-wrap: wrap;

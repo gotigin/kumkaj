@@ -207,6 +207,20 @@ shop_clear	གཙང་སེལ།
 shop_checkout_hint	རིན་སྤྲོད་ཀྱིས་ཁྱེད་ཐོ་ཁོངས་སུ་ནང་འཛུལ་བྱེད་དུ་བཅུག་རྗེས་རིན་སྤྲོད་འགོ་འཛུགས།
 acct_billing_hint	ལོ་རེའི་འཆར་གཞི། — རིན་སྤྲོད་སྐབས་སྒོ་ལམ་གྱིས་ཁྲལ་སྣོན། ས་གནས་བེད་སྤྱོད་རྟག་ཏུ་རིན་མེད། སྒེར་བཟོ་ནི་རིན་ཐོ་ཞིག་ཡིན། (Steady ལས་དམའ་བའམ་ Priority ལས་མཐོ་བ་ཡོང་སྲིད།)
 shop_cloud_plans	སྤྲིན་འཆར་གཞི།
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	མཉམ་འབྲེལ་ནང་འཛུལ།
 acct_err_invalid_email	གློག་འཕྲིན་ཁ་བྱང་ཏག་ཏག་འབྲི་རོགས།
 acct_err_weak_password	ཉུང་མཐར་ཡིག་འབྲུ་ 6 ཡོད་པའི་གསང་གྲངས་བེད་སྤྱོད་རོགས།
@@ -235,6 +249,7 @@ acct_billing_off	སྤྲིན་གྱི་ API སྟེང་རིན་�
 price_quote	རིན་ཐོ།
 price_per_year	₹{amount}/ལོ། ཁྲལ་མ་ཚུད།
 acct_pay_received	རིན་སྤྲོད་འབྱོར་སོང་། — ཁྱེད་ཀྱི་འཆར་གཞི་གསར་བསྐྱར་བྱེད་བཞིན་པ…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	རིན་སྤྲོད་ཁས་མ་བླངས་སམ་ཕམ་སོང་།
 acct_pay_failed_detail	{detail}། ཁྱེད་ཀྱི་འཆར་གཞི་བསྒྱུར་མེད།
 acct_checkout_closed	རིན་སྤྲོད་ཁ་བརྒྱབ་སོང་། — རིན་སྤྲོད་ལེགས་འགྲུབ་མ་བྱུང་། ཁྱེད་ཀྱི་འཆར་གཞི་མ་འགྱུར།
@@ -274,9 +289,10 @@ shop_prices_unpublished	ཐོན་རྫས་འདིའི་རང་ཉ�
 shop_cart_cleared	ཉོ་སྒམ་གཙང་སེལ་བྱས་ཟིན།
 plan_free_title	རྟག་ཏུ་རིན་མེད།
 plan_free_blurb	ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་ས་གནས་ཐོན་རྫས་ཆ་ཚང་། སྤྲིན་གྱི་གླ་ཆ་མེད།
-plan_steady_blurb	དུས་ཐོག་སྤྲིན། · 10 GB · དྲ་ཞེང་དམའ་བ།
-plan_swift_blurb	དུས་ཐོག་སྤྲིན། · 25 GB · དྲ་ཞེང་འབྲིང་།
-plan_priority_blurb	དུས་ཐོག་སྤྲིན། · 50 GB · ཚད་ལྡན་དྲ་ཞེང་མཐོ་ཤོས།
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	སྒེར་བཟོ།
 plan_custom_blurb	གྲོས་མཐུན་བྱས་པའི་ཚད་དང་དྲ་ཞེང་། རིན་ཐོ་ Steady ལས་དམའ་བའམ་ Priority ལས་མཐོ་བ་ཡོང་སྲིད།
 lang_search_placeholder	སྐད་ཡིག {n} ནང་ནས་འཚོལ་རོགས…

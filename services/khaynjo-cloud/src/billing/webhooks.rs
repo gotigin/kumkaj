@@ -27,9 +27,7 @@ async fn send_activation_mail(
     let plan = db::plan_by_id(&state.pool, plan_id)
         .await
         .map_err(|e| e.to_string())?;
-    let title = plan
-        .map(|p| p.title)
-        .unwrap_or_else(|| plan_id.to_string());
+    let title = plan.map(|p| p.title).unwrap_or_else(|| plan_id.to_string());
     let ends = (chrono::Utc::now() + chrono::Duration::days(365)).to_rfc3339();
     mail::send_plan_activated(&state.mail, &email, &title, &ends).await
 }
@@ -47,7 +45,12 @@ pub async fn handle_paddle_webhook(
     }
     let secret = match cfg.paddle_webhook_secret.as_deref() {
         Some(s) => s,
-        None => return err(StatusCode::SERVICE_UNAVAILABLE, "paddle webhook not configured"),
+        None => {
+            return err(
+                StatusCode::SERVICE_UNAVAILABLE,
+                "paddle webhook not configured",
+            )
+        }
     };
     let sig = match headers
         .get("Paddle-Signature")
@@ -102,7 +105,10 @@ pub async fn handle_paddle_webhook(
             .or_else(|| data.get("id").and_then(|v| v.as_str()))
             .map(str::to_string);
         if plan_id == "free" || plan_id == "custom" {
-            return err(StatusCode::BAD_REQUEST, "refusing webhook activation for free/custom");
+            return err(
+                StatusCode::BAD_REQUEST,
+                "refusing webhook activation for free/custom",
+            );
         }
         if let (Some(account_id), true) = (account_id, !plan_id.is_empty()) {
             if let Err(e) = activate_subscription(

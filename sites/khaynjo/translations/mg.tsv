@@ -207,6 +207,20 @@ shop_clear	Fafao
 shop_checkout_hint	Ampidirina ao amin’ny Kaonty aloha ianao rehefa mandoa, avy eo manomboka ny fandoavana.
 acct_billing_hint	Tolotra isan-taona — ampian’ny vavahady fandoavana ny hetra rehefa mandoa. Mijanona ho maimaim-poana mandrakizay ny fampiasana eo an-toerana. Araka ny tolo-bidy ny tolotra manokana (mety ho ambanin’ny Steady na ambonin’ny Priority).
 shop_cloud_plans	Tolotra rahona
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Fidirana mitambatra
 acct_err_invalid_email	Ampidiro adiresy mailaka manan-kery.
 acct_err_weak_password	Ampiasao tenimiafina misy tarehin-tsoratra 6 farafahakeliny.
@@ -235,6 +249,7 @@ acct_billing_off	Mbola tsy alefa ao amin’ny API rahona ny faktiora.
 price_quote	Tolo-bidy
 price_per_year	₹{amount}/taona tsy misy hetra
 acct_pay_received	Voaray ny fandoavana — havaozina ny tolotrao…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Nolavina na tsy nahomby ny fandoavana
 acct_pay_failed_detail	{detail}. Tsy niova ny tolotrao.
 acct_checkout_closed	Nakatona ny fandoavana — tsy nisy fandoavana vita. Tsy niova ny tolotrao.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Mbola tsy navoaka ny vidiny fividianana mivantana ho an�
 shop_cart_cleared	Nofoanana ny harona.
 plan_free_title	Maimaim-poana mandrakizay
 plan_free_blurb	Ny vokatra eo an-toerana manontolo amin’ny fitaovanao. Tsy misy sarany rahona.
-plan_steady_blurb	Rahona mivantana · 10 GB · fantsona kely kokoa
-plan_swift_blurb	Rahona mivantana · 25 GB · fantsona antonony
-plan_priority_blurb	Rahona mivantana · 50 GB · fantsona mahazatra lehibe indrindra
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Manokana
 plan_custom_blurb	Fetra sy fantsona nifanarahana. Mety ho ambanin’ny Steady na ambonin’ny Priority ny tolo-bidy.
 lang_search_placeholder	Karohy amin’ny fiteny {n}…

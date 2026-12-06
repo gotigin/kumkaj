@@ -437,23 +437,31 @@ function paintCloudPlaceholders() {
 }
 
 
-function pendingCheckoutPlan() {
+function pendingCheckout() {
   try {
     const u = new URL(window.location.href);
-    return (u.searchParams.get("checkout") || "").trim().toLowerCase();
+    const offer = (u.searchParams.get("checkout") || "").trim().toLowerCase();
+    if (!offer) return null;
+    const gb = Number(u.searchParams.get("gb") || "10");
+    const mbps = Number(u.searchParams.get("mbps") || "2.5");
+    const booksId = (u.searchParams.get("books") || "").trim();
+    return { offer, gb, mbps, booksId };
   } catch {
-    return "";
+    return null;
   }
 }
 
 async function maybeAutoCheckout(user) {
   try {
-    const plan = pendingCheckoutPlan();
-    if (!user || !plan || !["steady", "swift", "priority"].includes(plan)) return;
+    const pending = pendingCheckout();
+    if (!user || !pending || !["live_cloud", "support_only"].includes(pending.offer)) return;
     // Clear query so refresh does not loop.
     try {
       const u = new URL(window.location.href);
       u.searchParams.delete("checkout");
+      u.searchParams.delete("gb");
+      u.searchParams.delete("mbps");
+      u.searchParams.delete("books");
       window.history.replaceState({}, "", u.pathname + u.search + u.hash);
     } catch { /* ignore */ }
     const cfgRes = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
@@ -475,7 +483,11 @@ async function maybeAutoCheckout(user) {
       showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
-    await startCheckout(user, plan, provider);
+    await startCheckout(user, pending.offer, provider, {
+      quotaGb: pending.gb,
+      speedMbps: pending.mbps,
+      booksId: pending.booksId,
+    });
   } catch (err) {
     // The raw error is for developers (console); the customer reads it in
     // their language.
@@ -613,12 +625,18 @@ async function openPaddleOverlay(user, transactionId, billingCfg) {
   });
 }
 
-async function startCheckout(user, planId, provider) {
+async function startCheckout(user, planId, provider, opts = {}) {
   if (!user) return;
   setBusy(true);
   showError("");
   try {
     const idToken = await user.getIdToken();
+    const payload = { plan_id: planId, provider };
+    if (planId === "live_cloud") {
+      payload.quota_gb = Math.max(10, Math.round(Number(opts.quotaGb) || 10));
+      payload.speed_mbps = Math.max(2.5, Number(opts.speedMbps) || 2.5);
+    }
+    if (opts.booksId) payload.books_id = String(opts.booksId).trim();
     const [cfgRes, res] = await Promise.all([
       fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
         headers: { Authorization: `Bearer ${idToken}` },
@@ -629,12 +647,26 @@ async function startCheckout(user, planId, provider) {
           Authorization: `Bearer ${idToken}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ plan_id: planId, provider }),
+        body: JSON.stringify(payload),
       }),
     ]);
     const billingCfg = await cfgRes.json().catch(() => ({}));
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || `Checkout HTTP ${res.status}`);
+    // Live cloud after standalone support: API already reduced price_inr_paise
+    // to the remaining amount (full list minus unused support already paid).
+    if (
+      planId === "live_cloud" &&
+      Number(body.support_credit_paise || 0) > 0 &&
+      body.price_inr_paise != null
+    ) {
+      showOk(
+        T(
+          "acct_remaining_after_support",
+          "Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in)."
+        ).replace("{amount}", formatInrPaise(Number(body.price_inr_paise)))
+      );
+    }
     if (provider === "mock" && body.checkout_id) {
       // Unpaid mock activate is local-only; API must advertise mock in providers.
       const done = await fetch(`${CLOUD_API_BASE}/v1/billing/sandbox/complete`, {
@@ -694,7 +726,7 @@ function providerName(id) {
   return { paddle: "Paddle", stripe: "Stripe", razorpay: "Razorpay" }[id] || id;
 }
 
-async function paintBillingPlans(user, idToken) {
+async function paintBillingPlans(user, idToken, currentPlanId) {
   if (!els.cardCloudPlans || !els.planList) return;
   try {
     const [cfgRes, plansRes] = await Promise.all([
@@ -716,25 +748,24 @@ async function paintBillingPlans(user, idToken) {
       return;
     }
     els.cardCloudPlans.hidden = false;
-    // Billing mode / providers is developer detail: shown on a local
-    // preview only, never to customers.
+    // Never put sandbox card numbers / provider mode on the account face —
+    // that belongs in BILLING_SANDBOX.md, not the customer UI.
     if (els.billingStatus) {
-      const local = isLocalPreview();
-      if (!local) {
-        els.billingStatus.textContent = "";
-        els.billingStatus.hidden = true;
-      } else if ((cfg.default_provider || "") === "paddle" || (cfg.providers || []).includes("paddle")) {
-        els.billingStatus.textContent =
-          "Paddle sandbox — success 4242 4242 4242 4242 · decline 4000 0000 0000 0002 · close overlay = cancel";
-        els.billingStatus.hidden = false;
-      } else {
-        els.billingStatus.textContent = `Local billing: ${(cfg.providers || []).join(", ") || "none"} (default ${cfg.default_provider || "—"})`;
-        els.billingStatus.hidden = false;
-      }
+      els.billingStatus.textContent = "";
+      els.billingStatus.hidden = true;
     }
-    const sellable = (plans || []).filter(
-      (p) => p.includes_live_cloud && p.plan_id !== "custom" && p.checkout_ready
-    );
+    // Standalone support: at most one, and only when no live cloud / custom.
+    // If support_only is already active, do not offer a second buy.
+    const canBuyStandaloneSupport =
+      currentPlanId !== "live_cloud" &&
+      currentPlanId !== "custom" &&
+      currentPlanId !== "support_only";
+    const sellable = (plans || []).filter((p) => {
+      if (!p.checkout_ready) return false;
+      if (p.plan_id === "live_cloud") return true;
+      if (p.plan_id === "support_only") return canBuyStandaloneSupport;
+      return false;
+    });
     els.planList.innerHTML = "";
     if (!sellable.length) {
       planListHint(
@@ -758,12 +789,36 @@ async function paintBillingPlans(user, idToken) {
       const row = document.createElement("div");
       row.className = "plan-row";
       const meta = document.createElement("div");
-      meta.innerHTML = `<strong>${plan.title}</strong><span>${formatInrPaise(plan.price_inr_paise)} · ${plan.quota_gb || "—"} GB</span>`;
+      let title = plan.title;
+      let detail = formatInrPaise(plan.price_inr_paise);
+      if (plan.plan_id === "live_cloud") {
+        title = T("acct_live_title", "Live cloud");
+        detail = T(
+          "acct_live_min",
+          "from {price} · dedicated support included · configure on Shop"
+        ).replace("{price}", formatInrPaise(plan.price_inr_paise));
+      } else if (plan.plan_id === "support_only") {
+        title = T("acct_support_only_title", "Dedicated support only");
+        detail = T(
+          "acct_support_only_detail",
+          "{price} · standalone — no live sync (not the live cloud plan)"
+        ).replace("{price}", formatInrPaise(plan.price_inr_paise));
+      }
+      meta.innerHTML = `<strong>${title}</strong><span>${detail}</span>`;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn btn-primary";
-      btn.textContent = provider === "mock" ? `Sandbox activate ${plan.title}` : T("acct_pay_with", "Pay with {provider}").replace("{provider}", providerName(provider));
-      btn.addEventListener("click", () => void startCheckout(user, plan.plan_id, provider));
+      if (plan.plan_id === "live_cloud") {
+        btn.className = "btn btn-primary";
+        btn.textContent = T("acct_open_shop", "Open shop to configure");
+        btn.addEventListener("click", () => {
+          window.location.href = "/shop";
+        });
+      } else {
+        // Ghost so it does not read as the main cloud checkout next to Live cloud.
+        btn.className = "btn btn-ghost";
+        btn.textContent = T("acct_buy_support_only", "Buy support only");
+        btn.addEventListener("click", () => void startCheckout(user, plan.plan_id, provider));
+      }
       row.appendChild(meta);
       row.appendChild(btn);
       els.planList.appendChild(row);
@@ -790,10 +845,17 @@ async function syncCloudAccount(user) {
     const subRes = await fetch(`${CLOUD_API_BASE}/v1/me/subscription`, {
       headers: { Authorization: `Bearer ${idToken}` },
     });
+    let currentPlanId = "free";
     if (subRes.ok) {
       const sub = await subRes.json();
+      currentPlanId = sub.plan_id || "free";
       if (els.cloudPlan) {
-        const planName = sub.title || sub.plan_id || "—";
+        let planName = sub.title || sub.plan_id || "—";
+        if (sub.plan_id === "live_cloud" && sub.quota_gb != null) {
+          planName = T("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps")
+            .replace("{gb}", String(sub.quota_gb))
+            .replace("{mbps}", String(sub.speed_mbps != null ? sub.speed_mbps : "—"));
+        }
         els.cloudPlan.textContent = sub.ends_at
           ? T("acct_plan_until", "{plan} · until {date}")
               .replace("{plan}", planName)
@@ -803,7 +865,7 @@ async function syncCloudAccount(user) {
     } else if (els.cloudPlan) {
       els.cloudPlan.textContent = T("plan_free_title", "Free forever");
     }
-    await paintBillingPlans(user, idToken);
+    await paintBillingPlans(user, idToken, currentPlanId);
     await maybeAutoCheckout(user);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");

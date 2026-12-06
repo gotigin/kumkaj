@@ -16,7 +16,8 @@ devices where you install Khaynjo**.
 
 - You do **not** need a Kumkaj account to use the app locally.
 - We do **not** require cloud sync for billing or day-to-day till use.
-- Optional Kumkaj Cloud (if offered later) will be separate and opt-in.
+- Optional Khaynjo Cloud (configure quota + speed + support, or support-only /
+  Custom — see [`CLOUD.md`](CLOUD.md)) is separate and opt-in.
 
 ## What the app stores
 

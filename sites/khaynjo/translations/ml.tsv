@@ -207,6 +207,20 @@ shop_clear	മായ്ക്കൂ
 shop_checkout_hint	ചെക്കൗട്ട് നിങ്ങളെ അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യിക്കുന്നു, പിന്നെ പണമടയ്ക്കൽ തുടങ്ങുന്നു.
 acct_billing_hint	വാർഷിക പ്ലാനുകൾ — ചെക്കൗട്ടിൽ ഗേറ്റ്‌വേ നികുതി ചേർക്കുന്നു. ലോക്കൽ ഉപയോഗം എന്നും സൗജന്യം. കസ്റ്റത്തിന് ക്വട്ടേഷൻ (Steady-യേക്കാൾ കുറവോ Priority-യേക്കാൾ കൂടുതലോ ആകാം).
 shop_cloud_plans	ക്ലൗഡ് പ്ലാനുകൾ
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	ഫെഡറേറ്റഡ് സൈൻ-ഇൻ
 acct_err_invalid_email	ശരിയായ ഇമെയിൽ വിലാസം നൽകൂ.
 acct_err_weak_password	കുറഞ്ഞത് 6 അക്ഷരങ്ങളുള്ള പാസ്‌വേഡ് ഉപയോഗിക്കൂ.
@@ -235,6 +249,7 @@ acct_billing_off	ക്ലൗഡ് API-യിൽ ബില്ലിംഗ് �
 price_quote	ക്വട്ടേഷൻ
 price_per_year	₹{amount}/വർഷം, നികുതി ഒഴികെ
 acct_pay_received	പണം ലഭിച്ചു — നിങ്ങളുടെ പ്ലാൻ പുതുക്കുന്നു…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	പണമടയ്ക്കൽ നിരസിക്കപ്പെട്ടു അല്ലെങ്കിൽ പരാജയപ്പെട്ടു
 acct_pay_failed_detail	{detail}. നിങ്ങളുടെ പ്ലാൻ മാറിയിട്ടില്ല.
 acct_checkout_closed	ചെക്കൗട്ട് അടച്ചു — ഒരു പണമടയ്ക്കലും പൂർത്തിയായില്ല. നിങ്ങളുടെ പ്ലാൻ മാറ്റമില്ലാതെ തുടരുന്നു.
@@ -274,9 +289,10 @@ shop_prices_unpublished	ഈ ഉൽപ്പന്നത്തിന്റെ സ
 shop_cart_cleared	കാർട്ട് മായ്ച്ചു.
 plan_free_title	എന്നും സൗജന്യം
 plan_free_blurb	നിങ്ങളുടെ ഉപകരണങ്ങളിൽ പൂർണ്ണ ലോക്കൽ ഉൽപ്പന്നം. ക്ലൗഡ് ഫീസ് ഇല്ല.
-plan_steady_blurb	ലൈവ് ക്ലൗഡ് · 10 GB · കുറഞ്ഞ ബാൻഡ്‌വിഡ്ത്ത്
-plan_swift_blurb	ലൈവ് ക്ലൗഡ് · 25 GB · ഇടത്തരം ബാൻഡ്‌വിഡ്ത്ത്
-plan_priority_blurb	ലൈവ് ക്ലൗഡ് · 50 GB · ഏറ്റവും ഉയർന്ന സ്റ്റാൻഡേർഡ് ബാൻഡ്‌വിഡ്ത്ത്
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	കസ്റ്റം
 plan_custom_blurb	അംഗീകരിച്ച ക്വാട്ടയും ബാൻഡ്‌വിഡ്ത്തും. ക്വട്ടേഷൻ Steady-യേക്കാൾ കുറവോ Priority-യേക്കാൾ കൂടുതലോ ആകാം.
 lang_search_placeholder	{n} ഭാഷകളിൽ തിരയൂ…

@@ -207,6 +207,20 @@ shop_clear	مسح
 shop_checkout_hint	تسجّل خطوة الدفع دخولك في الحساب، ثم تبدأ عملية الدفع.
 acct_billing_hint	خطط سنوية — تضيف بوابة الدفع الضريبة عند الدفع. يبقى الاستخدام المحلي مجانيًا للأبد. المخصّص بعرض سعر (قد يكون أقل من Steady أو أعلى من Priority).
 shop_cloud_plans	الخطط السحابية
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	تسجيل الدخول الموحّد
 acct_err_invalid_email	أدخل بريدًا إلكترونيًا صالحًا.
 acct_err_weak_password	استخدم كلمة مرور من 6 أحرف على الأقل.
@@ -235,6 +249,7 @@ acct_billing_off	الفوترة غير مفعّلة على واجهة السحا
 price_quote	عرض سعر
 price_per_year	₹{amount}/سنة دون الضريبة
 acct_pay_received	تم استلام الدفعة — جارٍ تحديث خطتك…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	رُفضت الدفعة أو فشلت
 acct_pay_failed_detail	{detail}. لم تتغير خطتك.
 acct_checkout_closed	أُغلقت صفحة الدفع — لم تكتمل أي دفعة. خطتك كما هي.
@@ -274,9 +289,10 @@ shop_prices_unpublished	لم تُنشر أسعار الشراء الذاتي ل�
 shop_cart_cleared	أُفرغت السلة.
 plan_free_title	مجاني للأبد
 plan_free_blurb	المنتج المحلي كاملًا على أجهزتك. لا رسوم سحابة.
-plan_steady_blurb	سحابة مباشرة · 10 GB · نطاق ترددي أقل
-plan_swift_blurb	سحابة مباشرة · 25 GB · نطاق ترددي متوسط
-plan_priority_blurb	سحابة مباشرة · 50 GB · أعلى نطاق ترددي قياسي
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	مخصّص
 plan_custom_blurb	حصة ونطاق ترددي متفق عليهما. قد يكون عرض السعر أقل من Steady أو أعلى من Priority.
 lang_search_placeholder	ابحث في {n} لغة…

@@ -58,7 +58,7 @@ MODE_LABEL="paddle-sandbox"
 [[ "$PADDLE" -eq 0 ]] && MODE_LABEL="mock"
 khaynjo_print_banner "$LAN_IP" "$MODE_LABEL"
 if [[ "$PADDLE" -eq 1 ]]; then
-  echo " Checkout: /shop → Steady → Pay with Paddle (sandbox overlay)"
+  echo " Checkout: /shop → Live cloud (configure) or support → Pay with Paddle (sandbox overlay)"
   echo " Cards: 4242… success · 4000…0002 decline · close overlay = cancel"
   echo " Activation: overlay pay → /v1/billing/confirm (no ngrok required)"
 else

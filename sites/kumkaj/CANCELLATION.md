@@ -23,7 +23,7 @@ Support: [support@gotigin.com](mailto:support@gotigin.com)
 | | |
 | --- | --- |
 | **Local / free forever use** of a Kumkaj app on your devices | You may stop using or uninstall at any time. There is no Gotigin cloud fee to refund for pure local free use. |
-| **Paid cloud plans** (Steady, Swift, Priority, Custom, and similar) | Sold as a **prepaid term** (typically a paid year). That term stands; see below. |
+| **Paid cloud** (configured live cloud, support-only, Custom, and similar) | Sold as a **prepaid term** (typically a paid year). That term stands; see below. Same commercial sheet for Khaynjo / Moklanjo / Kirano / Tabiyat — [`CLOUD_PLANS.md`](../../docs/CLOUD_PLANS.md). |
 
 Plan catalogues, quotas, and end-of-term grace / retrieval behaviour are
 described in product cloud documentation and the product site; they explain

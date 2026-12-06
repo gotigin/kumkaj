@@ -61,7 +61,7 @@ answer on the home page:
 | `/tools/volumetric-weight-calculator` | §4 | Search magnet (Phase 5); the toy already runs in chapter 2 |
 | `/download` | Android (Play when listed, APK), Windows MSI, Linux; SHA-256; system needs; first-run steps (Owner PIN set-up lives here, not on the home page) | Reads `releases.toml` |
 | `/guide` | Getting started, from [`MOKLANJO_APP_TUTORIAL.md`](MOKLANJO_APP_TUTORIAL.md) (rush-desk demo) and `docs/LAN_QUICK_START.md` | Screenshots from the real app |
-| `/pricing` | Free forever on your devices; Kumkaj Cloud planned, usage-based | Links kumkaj.com/principles |
+| `/pricing` | Free forever on your devices; Moklanjo Cloud same configure model as other Kumkaj products (min ₹9k/yr ex-tax) — [`CLOUD.md`](CLOUD.md) | Links kumkaj.com/principles |
 | `/present` | Presenter mode, works offline after one visit | The native build is the presenter today (`run-desktop.sh`, PgDn / clicker); offline web presenter Phase 4 |
 | `/privacy`, `/terms`, `/contact` | Legal + WhatsApp / email | Privacy first — Play needs it |
 

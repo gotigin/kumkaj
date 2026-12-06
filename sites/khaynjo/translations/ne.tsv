@@ -207,6 +207,20 @@ shop_clear	हटाउनुहोस्
 shop_checkout_hint	चेकआउटले तपाईंलाई खातामा साइन इन गराउँछ, अनि भुक्तानी सुरु गर्छ।
 acct_billing_hint	वार्षिक प्लान — चेकआउटमा गेटवेले कर थप्छ। स्थानीय प्रयोग सधैं निःशुल्क रहन्छ। कस्टम एउटा कोटेसन हो (Steady भन्दा कम वा Priority भन्दा बढी हुन सक्छ)।
 shop_cloud_plans	क्लाउड प्लान
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	फेडेरेटेड साइन-इन
 acct_err_invalid_email	सही इमेल ठेगाना लेख्नुहोस्।
 acct_err_weak_password	कम्तीमा 6 अक्षरको पासवर्ड प्रयोग गर्नुहोस्।
@@ -235,6 +249,7 @@ acct_billing_off	क्लाउड API मा बिलिङ अझै सक�
 price_quote	कोटेसन
 price_per_year	₹{amount}/वर्ष, कर बाहेक
 acct_pay_received	भुक्तानी प्राप्त भयो — तपाईंको प्लान ताजा हुँदैछ…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	भुक्तानी अस्वीकृत वा असफल भयो
 acct_pay_failed_detail	{detail}। तपाईंको प्लान परिवर्तन भएन।
 acct_checkout_closed	चेकआउट बन्द भयो — कुनै भुक्तानी पूरा भएन। तपाईंको प्लान उस्तै छ।
@@ -274,9 +289,10 @@ shop_prices_unpublished	यो उत्पादनका लागि आफ�
 shop_cart_cleared	कार्ट खाली गरियो।
 plan_free_title	सधैं निःशुल्क
 plan_free_blurb	तपाईंको उपकरणमा पूरा स्थानीय उत्पादन। क्लाउड शुल्क छैन।
-plan_steady_blurb	लाइभ क्लाउड · 10 GB · कम ब्यान्डविथ
-plan_swift_blurb	लाइभ क्लाउड · 25 GB · मध्यम ब्यान्डविथ
-plan_priority_blurb	लाइभ क्लाउड · 50 GB · सबैभन्दा उच्च मानक ब्यान्डविथ
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	कस्टम
 plan_custom_blurb	सहमत कोटा र ब्यान्डविथ। कोटेसन Steady भन्दा कम वा Priority भन्दा बढी हुन सक्छ।
 lang_search_placeholder	{n} भाषामा खोज्नुहोस्…

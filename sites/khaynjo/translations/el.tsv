@@ -207,6 +207,20 @@ shop_clear	Εκκαθάριση
 shop_checkout_hint	Η ολοκλήρωση αγοράς σας συνδέει πρώτα στον Λογαριασμό και μετά ξεκινά την πληρωμή.
 acct_billing_hint	Ετήσια πακέτα — οι φόροι προστίθενται από την πύλη πληρωμών κατά την πληρωμή. Η τοπική χρήση μένει δωρεάν για πάντα. Το εξατομικευμένο πακέτο δίνεται με προσφορά (μπορεί να είναι κάτω από το Steady ή πάνω από το Priority).
 shop_cloud_plans	Πακέτα cloud
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Ομοσπονδιακή σύνδεση
 acct_err_invalid_email	Εισαγάγετε έγκυρη διεύθυνση e-mail.
 acct_err_weak_password	Χρησιμοποιήστε κωδικό με τουλάχιστον 6 χαρακτήρες.
@@ -235,6 +249,7 @@ acct_billing_off	Η χρέωση δεν έχει ενεργοποιηθεί ακ
 price_quote	Προσφορά
 price_per_year	₹{amount}/έτος χωρίς φόρους
 acct_pay_received	Η πληρωμή ελήφθη — ανανεώνουμε το πακέτο σας…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Η πληρωμή απορρίφθηκε ή απέτυχε
 acct_pay_failed_detail	{detail}. Το πακέτο σας δεν άλλαξε.
 acct_checkout_closed	Η ολοκλήρωση αγοράς έκλεισε — δεν έγινε πληρωμή. Το πακέτο σας παραμένει ίδιο.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Οι τιμές αυτοεξυπηρέτησης για 
 shop_cart_cleared	Το καλάθι αδειάστηκε.
 plan_free_title	Δωρεάν για πάντα
 plan_free_blurb	Το πλήρες τοπικό προϊόν στις συσκευές σας. Χωρίς χρέωση cloud.
-plan_steady_blurb	Ενεργό cloud · 10 GB · χαμηλότερο εύρος ζώνης
-plan_swift_blurb	Ενεργό cloud · 25 GB · μεσαίο εύρος ζώνης
-plan_priority_blurb	Ενεργό cloud · 50 GB · το υψηλότερο τυπικό εύρος ζώνης
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Εξατομικευμένο
 plan_custom_blurb	Συμφωνημένο όριο και εύρος ζώνης. Η προσφορά μπορεί να είναι κάτω από το Steady ή πάνω από το Priority.
 lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…

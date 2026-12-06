@@ -207,6 +207,20 @@ shop_clear	សម្អាត
 shop_checkout_hint	ការ​ទូទាត់​នឹង​ឲ្យ​អ្នក​ចូល​នៅ​គណនី រួច​ចាប់ផ្ដើម​ការ​បង់ប្រាក់។
 acct_billing_hint	គម្រោង​ប្រចាំឆ្នាំ — ច្រក​ទូទាត់​បន្ថែម​ពន្ធ​ពេល​ទូទាត់។ ការប្រើ​លើ​ម៉ាស៊ីន​នៅតែ​ឥតគិតថ្លៃ​ជា​រៀង​រហូត។ តាម​តម្រូវការ​គឺជា​សម្រង់​តម្លៃ (អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority)។
 shop_cloud_plans	គម្រោងក្លោដ
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	ការ​ចូល​តាម​អ្នកផ្ដល់​សេវា​ខាងក្រៅ
 acct_err_invalid_email	បញ្ចូល​អាសយដ្ឋាន​អ៊ីមែល​ត្រឹមត្រូវ។
 acct_err_weak_password	ប្រើពាក្យ​សម្ងាត់​យ៉ាងតិច 6 តួអក្សរ។
@@ -235,6 +249,7 @@ acct_billing_off	ការ​ចេញ​វិក្កយបត្រ​មិ
 price_quote	សម្រង់​តម្លៃ
 price_per_year	₹{amount}/ឆ្នាំ មិន​រួម​ពន្ធ
 acct_pay_received	បាន​ទទួលការ​បង់ប្រាក់ — កំពុង​ធ្វើ​បច្ចុប្បន្នភាព​គម្រោង​របស់​អ្នក…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	ការ​បង់ប្រាក់​ត្រូវ​បាន​បដិសេធ ឬ​បរាជ័យ
 acct_pay_failed_detail	{detail}។ គម្រោង​របស់​អ្នក​មិនបាន​ផ្លាស់ប្ដូរ​ទេ។
 acct_checkout_closed	ការ​ទូទាត់​បាន​បិទ — គ្មាន​ការ​បង់ប្រាក់​បាន​បញ្ចប់​ទេ។ គម្រោង​របស់​អ្នក​នៅ​ដដែល។
@@ -274,9 +289,10 @@ shop_prices_unpublished	តម្លៃ​ទិញ​ដោយខ្លួន�
 shop_cart_cleared	បាន​សម្អាត​រទេះ។
 plan_free_title	ឥតគិតថ្លៃ​ជា​រៀង​រហូត
 plan_free_blurb	ផលិតផល​លើ​ម៉ាស៊ីន​ពេញលេញ​នៅ​លើ​ឧបករណ៍​របស់​អ្នក។ គ្មាន​ថ្លៃ​ក្លោដ។
-plan_steady_blurb	ក្លោដ​ផ្ទាល់ · 10 GB · កម្រិត​បញ្ជូន​ទាប
-plan_swift_blurb	ក្លោដ​ផ្ទាល់ · 25 GB · កម្រិត​បញ្ជូន​មធ្យម
-plan_priority_blurb	ក្លោដ​ផ្ទាល់ · 50 GB · កម្រិត​បញ្ជូន​ស្តង់ដារ​ខ្ពស់​បំផុត
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	តាម​តម្រូវការ
 plan_custom_blurb	ទំហំ​ផ្ទុក និង​កម្រិត​បញ្ជូន​តាម​ការព្រមព្រៀង។ សម្រង់​តម្លៃ​អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority។
 lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…

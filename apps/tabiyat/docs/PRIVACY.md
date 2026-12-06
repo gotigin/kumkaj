@@ -16,7 +16,8 @@ settings — are stored **on the devices where you install Tabiyat**.
 
 - You do **not** need a Kumkaj account to use the app locally.
 - We do **not** require cloud sync for billing or day-to-day till use.
-- Optional Kumkaj Cloud (Steady / Swift / Priority / Custom via the product shop site) is separate and opt-in.
+- Optional Tabiyat Cloud (configure quota + speed + support, or support-only /
+  Custom via the product shop — see [`CLOUD.md`](CLOUD.md)) is separate and opt-in.
 
 ## What the app stores
 

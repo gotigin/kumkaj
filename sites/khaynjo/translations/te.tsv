@@ -207,6 +207,20 @@ shop_clear	తుడిచేయండి
 shop_checkout_hint	చెక్అవుట్ మిమ్మల్ని ఖాతాలో సైన్ ఇన్ చేయిస్తుంది, తర్వాత చెల్లింపు మొదలుపెడుతుంది.
 acct_billing_hint	వార్షిక ప్లాన్లు — చెక్అవుట్‌లో గేట్‌వే పన్ను కలుపుతుంది. లోకల్ వాడకం ఎప్పటికీ ఉచితం. కస్టమ్‌కు కొటేషన్ (Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు).
 shop_cloud_plans	క్లౌడ్ ప్లాన్లు
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	ఫెడరేటెడ్ సైన్-ఇన్
 acct_err_invalid_email	సరైన ఇమెయిల్ చిరునామా ఇవ్వండి.
 acct_err_weak_password	కనీసం 6 అక్షరాల పాస్‌వర్డ్ వాడండి.
@@ -235,6 +249,7 @@ acct_billing_off	క్లౌడ్ APIలో బిల్లింగ్ ఇం
 price_quote	కొటేషన్
 price_per_year	₹{amount}/సంవత్సరం, పన్ను కాకుండా
 acct_pay_received	చెల్లింపు అందింది — మీ ప్లాన్ రిఫ్రెష్ అవుతోంది…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	చెల్లింపు తిరస్కరించబడింది లేదా విఫలమైంది
 acct_pay_failed_detail	{detail}. మీ ప్లాన్ మారలేదు.
 acct_checkout_closed	చెక్అవుట్ మూసివేయబడింది — ఏ చెల్లింపూ పూర్తి కాలేదు. మీ ప్లాన్ మారలేదు.
@@ -274,9 +289,10 @@ shop_prices_unpublished	ఈ ప్రోడక్ట్‌కు సెల్ఫ
 shop_cart_cleared	కార్ట్ ఖాళీ చేయబడింది.
 plan_free_title	ఎప్పటికీ ఉచితం
 plan_free_blurb	మీ పరికరాల్లో పూర్తి లోకల్ ప్రోడక్ట్. క్లౌడ్ ఫీజు లేదు.
-plan_steady_blurb	లైవ్ క్లౌడ్ · 10 GB · తక్కువ బ్యాండ్‌విడ్త్
-plan_swift_blurb	లైవ్ క్లౌడ్ · 25 GB · మధ్యస్థ బ్యాండ్‌విడ్త్
-plan_priority_blurb	లైవ్ క్లౌడ్ · 50 GB · అత్యధిక ప్రామాణిక బ్యాండ్‌విడ్త్
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	కస్టమ్
 plan_custom_blurb	అంగీకరించిన కోటా & బ్యాండ్‌విడ్త్. కొటేషన్ Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు.
 lang_search_placeholder	{n} భాషల్లో వెతకండి…

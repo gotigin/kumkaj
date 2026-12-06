@@ -207,6 +207,20 @@ shop_clear	Մաքրել
 shop_checkout_hint	Վճարումը նախ մուտք է գործում «Հաշիվ»-ում, ապա սկսում վճարումը։
 acct_billing_hint	Տարեկան պլաններ՝ հարկն ավելացնում է վճարային համակարգը վճարման պահին։ Տեղային օգտագործումը մնում է ընդմիշտ անվճար։ Անհատական պլանը գնային առաջարկ է (կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր)։
 shop_cloud_plans	Ամպային պլաններ
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Մուտք այլ հաշվով
 acct_err_invalid_email	Մուտքագրեք վավեր էլ. փոստի հասցե։
 acct_err_weak_password	Օգտագործեք առնվազն 6 նիշից բաղկացած գաղտնաբառ։
@@ -235,6 +249,7 @@ acct_billing_off	Ամպային API-ում վճարումները դեռ միա�
 price_quote	Գնային առաջարկ
 price_per_year	₹{amount}/տարի առանց հարկի
 acct_pay_received	Վճարումը ստացվեց՝ ձեր պլանը թարմացվում է…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Վճարումը մերժվեց կամ ձախողվեց
 acct_pay_failed_detail	{detail}։ Ձեր պլանը չի փոխվել։
 acct_checkout_closed	Վճարումը փակվեց՝ ոչ մի վճարում չի ավարտվել։ Ձեր պլանը չի փոխվել։
@@ -274,9 +289,10 @@ shop_prices_unpublished	Այս ապրանքի ինքնասպասարկման գ�
 shop_cart_cleared	Զամբյուղը մաքրվեց։
 plan_free_title	Ընդմիշտ անվճար
 plan_free_blurb	Ամբողջական տեղային արտադրանք ձեր սարքերում։ Առանց ամպային վճարի։
-plan_steady_blurb	Կենդանի ամպ · 10 GB · ցածր թողունակություն
-plan_swift_blurb	Կենդանի ամպ · 25 GB · միջին թողունակություն
-plan_priority_blurb	Կենդանի ամպ · 50 GB · ամենաբարձր ստանդարտ թողունակություն
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Անհատական
 plan_custom_blurb	Համաձայնեցված քվոտա և թողունակություն։ Առաջարկը կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր։
 lang_search_placeholder	Որոնել {n} լեզուների մեջ…

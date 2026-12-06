@@ -16,11 +16,22 @@ use serde::Serialize;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use crate::db::{self, Account};
+use crate::db::{self, Account, CheckoutConfig};
+use crate::pricing::{self, LiveConfig};
 
 pub struct CreatedCheckout {
     pub external_id: String,
     pub url: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct CheckoutRequest {
+    pub plan_id: String,
+    pub quota_gb: Option<i32>,
+    pub speed_mbps: Option<f64>,
+    /// Live cloud attaches to this shop. Required for `live_cloud` so one
+    /// account can buy several shops without overwriting a sibling.
+    pub books_id: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -40,6 +51,12 @@ pub struct CheckoutResponse {
     pub mode: &'static str,
     pub url: String,
     pub plan_id: String,
+    pub price_inr_paise: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quota_gb: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed_mbps: Option<f64>,
+    pub support_credit_paise: i64,
     /// Paddle transaction id (`txn_…`) for Paddle.js overlay — not a page redirect.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transaction_id: Option<String>,
@@ -97,7 +114,7 @@ pub async fn start_checkout(
     pool: &PgPool,
     cfg: &BillingConfig,
     account: &Account,
-    plan_id: &str,
+    req: &CheckoutRequest,
     provider: Provider,
 ) -> Result<CheckoutResponse, BillingError> {
     if !cfg.enabled {
@@ -105,9 +122,10 @@ pub async fn start_checkout(
             "billing is disabled on this API (set BILLING_ENABLED=1)".into(),
         ));
     }
-    if plan_id == "free" || plan_id == "custom" {
+    let plan_id = req.plan_id.as_str();
+    if !pricing::is_self_serve_offer(plan_id) {
         return Err(BillingError::BadRequest(format!(
-            "plan `{plan_id}` is not sold via self-serve checkout"
+            "offer `{plan_id}` is not sold via self-serve checkout"
         )));
     }
     if !cfg.provider_enabled(provider) {
@@ -119,20 +137,59 @@ pub async fn start_checkout(
 
     let plan = db::plan_by_id(pool, plan_id)
         .await?
-        .ok_or_else(|| BillingError::BadRequest(format!("unknown plan `{plan_id}`")))?;
-    if !plan.includes_live_cloud {
+        .ok_or_else(|| BillingError::BadRequest(format!("unknown offer `{plan_id}`")))?;
+
+    let books_id = parse_checkout_books_id(plan_id, req.books_id.as_deref())?;
+    if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
         return Err(BillingError::BadRequest(
-            "that plan does not include live cloud".into(),
+            "live_cloud checkout needs books_id (which shop this purchase is for)".into(),
+        ));
+    }
+    if let Some(bid) = books_id {
+        require_owned_book(pool, account.account_id, bid).await?;
+    }
+
+    let (quota_gb, speed_mbps, list_paise, support_credit) =
+        resolve_checkout_price(pool, account.account_id, books_id, req).await?;
+
+    if matches!(provider, Provider::Paddle)
+        && plan_id == pricing::OFFER_LIVE_CLOUD
+        && cfg
+            .paddle_product_id
+            .as_ref()
+            .map(|s| s.is_empty())
+            .unwrap_or(true)
+        && plan.paddle_price_id.is_none()
+    {
+        return Err(BillingError::BadRequest(
+            "live_cloud Paddle checkout needs PADDLE_PRODUCT_ID (ad-hoc yearly amount) or a paddle_price_id on the offer row"
+                .into(),
         ));
     }
 
+    let checkout_cfg = CheckoutConfig {
+        quota_gb,
+        speed_mbps,
+        price_inr_paise: list_paise,
+        support_credit_paise: support_credit,
+    };
+
     let checkout_id = Uuid::new_v4();
     let created = match provider {
-        Provider::Mock => {
-            mock::create_checkout(cfg, checkout_id, account, &plan).await?
-        }
+        Provider::Mock => mock::create_checkout(cfg, checkout_id, account, &plan).await?,
         Provider::Paddle => {
-            paddle::create_checkout(cfg, checkout_id, account, &plan).await?
+            paddle::create_checkout(
+                cfg,
+                checkout_id,
+                account,
+                &plan,
+                list_paise,
+                quota_gb,
+                speed_mbps,
+                support_credit,
+                books_id,
+            )
+            .await?
         }
     };
 
@@ -144,6 +201,8 @@ pub async fn start_checkout(
         provider.as_str(),
         &created.external_id,
         &created.url,
+        &checkout_cfg,
+        books_id,
     )
     .await?;
 
@@ -158,8 +217,175 @@ pub async fn start_checkout(
         mode: cfg.mode.as_str(),
         url: created.url,
         plan_id: plan_id.to_string(),
+        price_inr_paise: list_paise,
+        quota_gb,
+        speed_mbps,
+        support_credit_paise: support_credit,
         transaction_id,
     })
+}
+
+async fn require_owned_book(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Uuid,
+) -> Result<(), BillingError> {
+    match db::book_owner(pool, books_id).await? {
+        Some(owner) if owner == account_id => Ok(()),
+        Some(_) => Err(BillingError::BadRequest(
+            "books_id belongs to another account".into(),
+        )),
+        None => Err(BillingError::BadRequest(
+            "books_id is not registered — open/sync the shop once before buying cloud".into(),
+        )),
+    }
+}
+
+async fn resolve_checkout_price(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Option<Uuid>,
+    req: &CheckoutRequest,
+) -> Result<(Option<i32>, Option<f64>, i64, i64), BillingError> {
+    match req.plan_id.as_str() {
+        pricing::OFFER_SUPPORT_ONLY => {
+            // Standalone support is per shop when books_id is set. Another
+            // shop's live cloud does not block this shop, and this shop's
+            // live cloud already includes support.
+            if let Some(bid) = books_id {
+                if let Some(ent) = db::shop_entitlement_for(pool, bid).await? {
+                    if ent.account_id == account_id
+                        && ent.status == "active"
+                        && ent_still_covering(ent.ends_at, ent.includes_live_cloud)
+                    {
+                        if ent.plan_id == pricing::OFFER_SUPPORT_ONLY {
+                            return Err(BillingError::BadRequest(
+                                "dedicated support is already active for this shop".into(),
+                            ));
+                        }
+                        if ent.includes_live_cloud {
+                            return Err(BillingError::BadRequest(
+                                "dedicated support is already included in this shop's live cloud"
+                                    .into(),
+                            ));
+                        }
+                    }
+                }
+            } else if let Some(sub) = db::subscription_for(pool, account_id).await? {
+                // Unscoped support stays an account template. It does not
+                // rewrite a sibling shop row (no books_id → no shop write).
+                if sub.status == "active" && sub_still_covering(&sub) {
+                    if sub.plan_id == pricing::OFFER_SUPPORT_ONLY {
+                        return Err(BillingError::BadRequest(
+                            "dedicated support is already active — only one standalone support at a time"
+                                .into(),
+                        ));
+                    }
+                    if sub.plan_id == pricing::OFFER_LIVE_CLOUD
+                        || sub.includes_live_cloud
+                        || sub.support_included
+                    {
+                        return Err(BillingError::BadRequest(
+                            "dedicated support is already included in your live cloud plan".into(),
+                        ));
+                    }
+                }
+            }
+            Ok((None, None, pricing::support_only_paise(), 0))
+        }
+        pricing::OFFER_LIVE_CLOUD => {
+            let live = pricing::normalize_live_config(
+                req.quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
+                req.speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS),
+            )
+            .map_err(BillingError::BadRequest)?;
+            let breakdown = pricing::live_cloud_breakdown(LiveConfig {
+                quota_gb: live.quota_gb,
+                speed_mbps: live.speed_mbps,
+            })
+            .map_err(BillingError::BadRequest)?;
+            // Credit only this shop's unused support-only year (or an
+            // unattached account template when no shop row exists yet).
+            let already_paid_support =
+                unused_support_already_paid(pool, account_id, books_id).await?;
+            let charge = (breakdown.total_paise - already_paid_support).max(0);
+            Ok((
+                Some(live.quota_gb),
+                Some(live.speed_mbps),
+                charge,
+                already_paid_support,
+            ))
+        }
+        other => Err(BillingError::BadRequest(format!(
+            "offer `{other}` is not self-serve"
+        ))),
+    }
+}
+
+fn ent_still_covering(ends_at: Option<chrono::DateTime<Utc>>, includes_live_cloud: bool) -> bool {
+    if includes_live_cloud {
+        matches!(
+            crate::entitlement::coverage(Utc::now(), ends_at),
+            crate::entitlement::Coverage::Live
+        )
+    } else {
+        match ends_at {
+            None => true,
+            Some(ends) => Utc::now() <= ends,
+        }
+    }
+}
+
+fn sub_still_covering(sub: &db::SubscriptionRow) -> bool {
+    ent_still_covering(sub.ends_at, sub.includes_live_cloud)
+}
+
+/// Unused portion of this shop's standalone support-only year, in paise.
+/// Never takes credit from a sibling shop.
+async fn unused_support_already_paid(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Option<Uuid>,
+) -> Result<i64, BillingError> {
+    let shop_rows = db::active_shop_books(pool, account_id).await?;
+    let this_plan = match books_id {
+        Some(bid) => db::shop_entitlement_for(pool, bid)
+            .await?
+            .filter(|e| e.account_id == account_id && e.status == "active")
+            .map(|e| e.plan_id),
+        None => None,
+    };
+    let account_support = db::subscription_for(pool, account_id)
+        .await?
+        .is_some_and(|s| {
+            s.plan_id == pricing::OFFER_SUPPORT_ONLY
+                && s.status == "active"
+                && sub_still_covering(&s)
+        });
+    if !crate::entitlement::support_credit_applies(
+        this_plan.as_deref(),
+        account_support,
+        shop_rows.len(),
+    ) {
+        return Ok(0);
+    }
+    let ends = if this_plan.as_deref() == Some(pricing::OFFER_SUPPORT_ONLY) {
+        let Some(bid) = books_id else {
+            return Ok(0);
+        };
+        db::shop_entitlement_for(pool, bid)
+            .await?
+            .and_then(|e| e.ends_at)
+    } else {
+        db::subscription_for(pool, account_id)
+            .await?
+            .and_then(|s| s.ends_at)
+    };
+    let Some(ends) = ends else {
+        return Ok(0);
+    };
+    let days_left = (ends - Utc::now()).num_days();
+    Ok(pricing::support_credit_paise(days_left))
 }
 
 /// After Paddle.js `checkout.completed`, confirm the paid transaction with
@@ -208,7 +434,7 @@ pub async fn confirm_paddle_transaction(
         .and_then(|v| v.as_str())
         .unwrap_or("")
         .to_string();
-    if plan_id.is_empty() || plan_id == "free" || plan_id == "custom" {
+    if !pricing::is_self_serve_offer(&plan_id) {
         return Err(BillingError::BadRequest(
             "transaction missing a sellable plan_id".into(),
         ));
@@ -263,7 +489,9 @@ pub async fn complete_mock_checkout(
         .await?
         .ok_or_else(|| BillingError::BadRequest("unknown checkout_id".into()))?;
     if checkout.account_id != account.account_id {
-        return Err(BillingError::BadRequest("checkout belongs to another account".into()));
+        return Err(BillingError::BadRequest(
+            "checkout belongs to another account".into(),
+        ));
     }
     if checkout.provider != Provider::Mock.as_str() {
         return Err(BillingError::BadRequest(
@@ -301,7 +529,7 @@ pub async fn activate_subscription(
     event_id: &str,
     payload: serde_json::Value,
 ) -> Result<(), BillingError> {
-    if plan_id == "free" || plan_id == "custom" {
+    if !pricing::is_self_serve_offer(plan_id) {
         return Err(BillingError::BadRequest(
             "refusing to activate free/custom via billing event".into(),
         ));
@@ -309,6 +537,32 @@ pub async fn activate_subscription(
     if event_id.is_empty() || event_id.ends_with("_unknown") {
         return Err(BillingError::BadRequest("missing billing event id".into()));
     }
+    if db::billing_event_processed(pool, provider.as_str(), event_id).await? {
+        return Ok(());
+    }
+
+    // Resolve the shop before recording the event so a missing books_id does
+    // not burn the webhook id. The write, when there is one, names this
+    // books_id only.
+    let checkout = match checkout_id {
+        Some(cid) => db::checkout_by_id(pool, cid).await?,
+        None => None,
+    };
+    let books_id = checkout
+        .as_ref()
+        .and_then(|c| c.books_id)
+        .or_else(|| books_id_from_payload(&payload));
+    if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
+        return Err(BillingError::BadRequest(
+            "live_cloud activation needs books_id on the checkout".into(),
+        ));
+    }
+    if let Some(bid) = books_id {
+        require_owned_book(pool, account_id, bid).await?;
+        crate::entitlement::assert_shop_write_isolated(bid, &[bid])
+            .map_err(|m| BillingError::BadRequest(m.to_string()))?;
+    }
+
     let inserted = db::record_billing_event(pool, provider.as_str(), event_id, &payload).await?;
     if !inserted {
         // Idempotent replay only after a prior successful process.
@@ -320,8 +574,79 @@ pub async fn activate_subscription(
         ));
     }
 
+    let (quota_gb, speed_mbps, support_included, configured_price) = match plan_id {
+        pricing::OFFER_SUPPORT_ONLY => (
+            None,
+            None,
+            true,
+            Some(
+                checkout
+                    .as_ref()
+                    .and_then(|c| c.price_inr_paise)
+                    .unwrap_or_else(pricing::support_only_paise),
+            ),
+        ),
+        pricing::OFFER_LIVE_CLOUD => {
+            let gb = checkout
+                .as_ref()
+                .and_then(|c| c.quota_gb)
+                .or_else(|| {
+                    payload_field(&payload, "quota_gb")
+                        .and_then(|v| v.as_i64())
+                        .map(|v| v as i32)
+                })
+                .unwrap_or(pricing::MIN_QUOTA_GB);
+            let mbps = checkout
+                .as_ref()
+                .and_then(|c| c.speed_mbps)
+                .or_else(|| payload_field(&payload, "speed_mbps").and_then(|v| v.as_f64()))
+                .unwrap_or(pricing::MIN_SPEED_MBPS);
+            let live = pricing::normalize_live_config(gb, mbps).unwrap_or(LiveConfig {
+                quota_gb: pricing::MIN_QUOTA_GB,
+                speed_mbps: pricing::MIN_SPEED_MBPS,
+            });
+            let price = checkout
+                .as_ref()
+                .and_then(|c| c.price_inr_paise)
+                .or_else(|| payload_field(&payload, "price_inr_paise").and_then(|v| v.as_i64()))
+                .unwrap_or_else(|| {
+                    pricing::live_cloud_breakdown(live)
+                        .map(|b| b.total_paise)
+                        .unwrap_or_else(|_| pricing::min_live_total_paise())
+                });
+            (
+                Some(live.quota_gb),
+                Some(live.speed_mbps),
+                true,
+                Some(price),
+            )
+        }
+        _ => (None, None, false, None),
+    };
+
     let now = Utc::now();
     let ends_at = now + Duration::days(365);
+    // Shop row first. Account subscription is only the latest checkout
+    // template and must not be the thing that moves a sibling's entitlement.
+    if let Some(bid) = books_id {
+        db::upsert_shop_entitlement(
+            pool,
+            bid,
+            account_id,
+            plan_id,
+            provider.as_str(),
+            external_subscription_id,
+            checkout_id,
+            now,
+            ends_at,
+            quota_gb,
+            speed_mbps,
+            support_included,
+            configured_price,
+        )
+        .await
+        .map_err(shop_write_err)?;
+    }
     db::upsert_paid_subscription(
         pool,
         account_id,
@@ -331,6 +656,10 @@ pub async fn activate_subscription(
         checkout_id,
         now,
         ends_at,
+        quota_gb,
+        speed_mbps,
+        support_included,
+        configured_price,
     )
     .await?;
     if let Some(cid) = checkout_id {
@@ -338,6 +667,42 @@ pub async fn activate_subscription(
     }
     db::mark_billing_event_processed(pool, provider.as_str(), event_id).await?;
     Ok(())
+}
+
+fn parse_checkout_books_id(
+    _plan_id: &str,
+    raw: Option<&str>,
+) -> Result<Option<Uuid>, BillingError> {
+    let Some(s) = raw.map(str::trim).filter(|s| !s.is_empty()) else {
+        return Ok(None);
+    };
+    Uuid::parse_str(s)
+        .map(Some)
+        .map_err(|_| BillingError::BadRequest("invalid books_id".into()))
+}
+
+fn payload_field<'a>(payload: &'a serde_json::Value, key: &str) -> Option<&'a serde_json::Value> {
+    let top = format!("/custom_data/{key}");
+    let nested = format!("/data/custom_data/{key}");
+    payload.pointer(&top).or_else(|| payload.pointer(&nested))
+}
+
+fn books_id_from_payload(payload: &serde_json::Value) -> Option<Uuid> {
+    payload_field(payload, "books_id")
+        .and_then(|v| v.as_str())
+        .and_then(|s| Uuid::parse_str(s).ok())
+}
+
+fn shop_write_err(err: sqlx::Error) -> BillingError {
+    let msg = err.to_string();
+    if msg.contains(crate::entitlement::MSG_SIBLING_OVERWRITE)
+        || msg.contains("another account")
+        || msg.contains("not registered")
+    {
+        BillingError::BadRequest(msg)
+    } else {
+        BillingError::Upstream(msg)
+    }
 }
 
 #[cfg(test)]
@@ -354,10 +719,8 @@ mod tests {
 
     #[test]
     fn mock_requires_explicit_allow() {
-        let cfg = BillingConfig::from_env_map([
-            ("BILLING_ENABLED", "1"),
-            ("BILLING_MODE", "sandbox"),
-        ]);
+        let cfg =
+            BillingConfig::from_env_map([("BILLING_ENABLED", "1"), ("BILLING_MODE", "sandbox")]);
         assert!(cfg.enabled);
         assert!(!cfg.provider_enabled(Provider::Mock));
         let cfg = BillingConfig::from_env_map([

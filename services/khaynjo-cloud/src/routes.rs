@@ -9,8 +9,9 @@ use serde::Deserialize;
 use serde::Serialize;
 use uuid::Uuid;
 
-use crate::billing::{self, Provider};
+use crate::billing::{self, CheckoutRequest, Provider};
 use crate::db;
+use crate::pricing;
 use crate::AppState;
 
 pub fn router() -> Router<Arc<AppState>> {
@@ -18,11 +19,15 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/healthz", get(healthz))
         .route("/v1/me", get(me))
         .route("/v1/plans", get(plans))
+        .route("/v1/pricing", get(pricing_rules))
         .route("/v1/me/subscription", get(subscription))
         .route("/v1/billing/config", get(billing_config))
         .route("/v1/billing/checkout", post(billing_checkout))
         .route("/v1/billing/confirm", post(billing_confirm))
-        .route("/v1/billing/sandbox/complete", post(billing_sandbox_complete))
+        .route(
+            "/v1/billing/sandbox/complete",
+            post(billing_sandbox_complete),
+        )
         .route(
             "/v1/billing/webhooks/paddle",
             post(billing::handle_paddle_webhook),
@@ -63,6 +68,10 @@ struct PlanResponse {
     bandwidth_band: String,
     price_inr_paise: Option<i64>,
     includes_live_cloud: bool,
+    /// Dedicated support bundled or sold alone.
+    includes_support: bool,
+    /// Buyer configures GB + Mbps at checkout.
+    configure: bool,
     checkout_ready: bool,
 }
 
@@ -74,14 +83,23 @@ struct SubscriptionResponse {
     ends_at: Option<String>,
     title: String,
     quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
     bandwidth_band: String,
     price_inr_paise: Option<i64>,
     includes_live_cloud: bool,
+    support_included: bool,
 }
 
 #[derive(Deserialize)]
 struct CheckoutBody {
     plan_id: String,
+    #[serde(default)]
+    quota_gb: Option<i32>,
+    #[serde(default)]
+    speed_mbps: Option<f64>,
+    /// Which shop this live_cloud purchase is for (required for live_cloud).
+    #[serde(default)]
+    books_id: Option<String>,
     #[serde(default)]
     provider: Option<String>,
 }
@@ -112,6 +130,14 @@ async fn me(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response 
     }
 }
 
+async fn pricing_rules(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    // Same auth gate as /v1/plans so anonymous scrapers do not pull rates.
+    if let Err(resp) = require_bearer(&state, &headers).await {
+        return resp;
+    }
+    Json(pricing::pricing_public_json()).into_response()
+}
+
 async fn plans(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     if let Err(resp) = require_bearer(&state, &headers).await {
         return resp;
@@ -122,13 +148,21 @@ async fn plans(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Respon
             let body: Vec<PlanResponse> = rows
                 .into_iter()
                 .map(|p| {
+                    let configure = p.plan_id == pricing::OFFER_LIVE_CLOUD;
+                    let includes_support = matches!(
+                        p.plan_id.as_str(),
+                        pricing::OFFER_LIVE_CLOUD | pricing::OFFER_SUPPORT_ONLY | "custom"
+                    ) || (p.includes_live_cloud
+                        && p.plan_id != pricing::OFFER_FREE);
                     let checkout_ready = billing.is_some_and(|b| {
                         b.enabled
-                            && p.includes_live_cloud
-                            && p.plan_id != "custom"
+                            && pricing::is_self_serve_offer(&p.plan_id)
                             && (b.provider_enabled(Provider::Mock)
                                 || (b.provider_enabled(Provider::Paddle)
-                                    && p.paddle_price_id.is_some()))
+                                    && (p.paddle_price_id.is_some()
+                                        || b.paddle_product_id
+                                            .as_ref()
+                                            .is_some_and(|s| !s.is_empty()))))
                     });
                     PlanResponse {
                         plan_id: p.plan_id,
@@ -138,6 +172,8 @@ async fn plans(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Respon
                         bandwidth_band: p.bandwidth_band,
                         price_inr_paise: p.price_inr_paise,
                         includes_live_cloud: p.includes_live_cloud,
+                        includes_support,
+                        configure,
                         checkout_ready,
                     }
                 })
@@ -161,9 +197,11 @@ async fn subscription(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
             ends_at: s.ends_at.map(|t| t.to_rfc3339()),
             title: s.title,
             quota_gb: s.quota_gb,
+            speed_mbps: s.speed_mbps,
             bandwidth_band: s.bandwidth_band,
             price_inr_paise: s.price_inr_paise,
             includes_live_cloud: s.includes_live_cloud,
+            support_included: s.support_included,
         })
         .into_response(),
         Ok(None) => api_err(StatusCode::NOT_FOUND, "no subscription"),
@@ -206,7 +244,13 @@ async fn billing_checkout(
         },
         None => cfg.default_provider,
     };
-    match billing::start_checkout(&state.pool, cfg, &account, &body.plan_id, provider).await {
+    let req = CheckoutRequest {
+        plan_id: body.plan_id,
+        quota_gb: body.quota_gb,
+        speed_mbps: body.speed_mbps,
+        books_id: body.books_id,
+    };
+    match billing::start_checkout(&state.pool, cfg, &account, &req, provider).await {
         Ok(out) => Json(out).into_response(),
         Err(e) => api_err(e.status(), e.message()),
     }
@@ -303,7 +347,10 @@ async fn billing_sandbox_complete(
                     "ends_at": s.ends_at.map(|t| t.to_rfc3339()),
                 }))
                 .into_response(),
-                Ok(None) => api_err(StatusCode::INTERNAL_SERVER_ERROR, "subscription missing after complete"),
+                Ok(None) => api_err(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "subscription missing after complete",
+                ),
                 Err(e) => api_err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
             }
         }
@@ -328,10 +375,7 @@ async fn require_bearer(
         .map_err(|e| api_err(StatusCode::UNAUTHORIZED, e))
 }
 
-async fn authed_account(
-    state: &AppState,
-    headers: &HeaderMap,
-) -> Result<db::Account, Response> {
+async fn authed_account(state: &AppState, headers: &HeaderMap) -> Result<db::Account, Response> {
     let claims = require_bearer(state, headers).await?;
     db::ensure_account(
         &state.pool,

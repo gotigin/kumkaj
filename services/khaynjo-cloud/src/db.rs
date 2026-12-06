@@ -45,6 +45,27 @@ pub struct CheckoutRow {
     pub provider: String,
     pub status: String,
     pub external_id: Option<String>,
+    pub quota_gb: Option<i32>,
+    pub speed_mbps: Option<f64>,
+    pub price_inr_paise: Option<i64>,
+    pub support_credit_paise: i64,
+    /// Shop this live_cloud checkout attaches to (optional for support_only).
+    pub books_id: Option<Uuid>,
+}
+
+#[derive(Debug, Clone)]
+#[allow(dead_code)]
+pub struct ShopEntitlementRow {
+    pub books_id: Uuid,
+    pub account_id: Uuid,
+    pub plan_id: String,
+    pub status: String,
+    pub started_at: DateTime<Utc>,
+    pub ends_at: Option<DateTime<Utc>>,
+    pub quota_gb: Option<i32>,
+    pub speed_mbps: Option<f64>,
+    pub support_included: bool,
+    pub includes_live_cloud: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -58,6 +79,17 @@ pub struct SubscriptionRow {
     pub bandwidth_band: String,
     pub price_inr_paise: Option<i64>,
     pub includes_live_cloud: bool,
+    pub speed_mbps: Option<f64>,
+    pub support_included: bool,
+    pub configured_price_inr_paise: Option<i64>,
+}
+
+#[derive(Debug, Clone)]
+pub struct CheckoutConfig {
+    pub quota_gb: Option<i32>,
+    pub speed_mbps: Option<f64>,
+    pub price_inr_paise: i64,
+    pub support_credit_paise: i64,
 }
 
 pub async fn ensure_account(
@@ -135,7 +167,10 @@ async fn find_by_firebase_uid(
     Ok(row.map(map_account_row))
 }
 
-pub async fn account_by_id(pool: &PgPool, account_id: Uuid) -> Result<Option<Account>, sqlx::Error> {
+pub async fn account_by_id(
+    pool: &PgPool,
+    account_id: Uuid,
+) -> Result<Option<Account>, sqlx::Error> {
     let row = sqlx::query(
         r#"
         SELECT account_id, username, email, phone, display_name
@@ -167,10 +202,11 @@ async fn unique_username(pool: &PgPool, claims: &FirebaseClaims) -> Result<Strin
         } else {
             format!("{base}{n}")
         };
-        let taken: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM accounts WHERE username = $1)")
-            .bind(&candidate)
-            .fetch_one(pool)
-            .await?;
+        let taken: bool =
+            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM accounts WHERE username = $1)")
+                .bind(&candidate)
+                .fetch_one(pool)
+                .await?;
         if !taken {
             return Ok(candidate);
         }
@@ -259,12 +295,15 @@ pub async fn insert_checkout(
     provider: &str,
     external_id: &str,
     checkout_url: &str,
+    cfg: &CheckoutConfig,
+    books_id: Option<Uuid>,
 ) -> Result<(), sqlx::Error> {
     sqlx::query(
         r#"
         INSERT INTO billing_checkouts (
-            checkout_id, account_id, plan_id, provider, status, external_id, checkout_url
-        ) VALUES ($1, $2, $3, $4, 'pending', $5, $6)
+            checkout_id, account_id, plan_id, provider, status, external_id, checkout_url,
+            quota_gb, speed_mbps, price_inr_paise, support_credit_paise, books_id
+        ) VALUES ($1, $2, $3, $4, 'pending', $5, $6, $7, $8, $9, $10, $11)
         "#,
     )
     .bind(checkout_id)
@@ -273,6 +312,11 @@ pub async fn insert_checkout(
     .bind(provider)
     .bind(external_id)
     .bind(checkout_url)
+    .bind(cfg.quota_gb)
+    .bind(cfg.speed_mbps)
+    .bind(cfg.price_inr_paise)
+    .bind(cfg.support_credit_paise)
+    .bind(books_id)
     .execute(pool)
     .await?;
     Ok(())
@@ -284,7 +328,8 @@ pub async fn checkout_by_id(
 ) -> Result<Option<CheckoutRow>, sqlx::Error> {
     let row = sqlx::query(
         r#"
-        SELECT checkout_id, account_id, plan_id, provider, status, external_id
+        SELECT checkout_id, account_id, plan_id, provider, status, external_id,
+               quota_gb, speed_mbps, price_inr_paise, support_credit_paise, books_id
         FROM billing_checkouts WHERE checkout_id = $1
         "#,
     )
@@ -298,6 +343,11 @@ pub async fn checkout_by_id(
         provider: r.get("provider"),
         status: r.get("status"),
         external_id: r.get("external_id"),
+        quota_gb: r.try_get("quota_gb").ok().flatten(),
+        speed_mbps: r.try_get("speed_mbps").ok().flatten(),
+        price_inr_paise: r.try_get("price_inr_paise").ok().flatten(),
+        support_credit_paise: r.try_get("support_credit_paise").unwrap_or(0),
+        books_id: r.try_get("books_id").ok().flatten(),
     }))
 }
 
@@ -382,13 +432,20 @@ pub async fn upsert_paid_subscription(
     checkout_id: Option<Uuid>,
     started_at: DateTime<Utc>,
     ends_at: DateTime<Utc>,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+    support_included: bool,
+    configured_price_inr_paise: Option<i64>,
 ) -> Result<(), sqlx::Error> {
+    // Account checkout template only. Does not write shop_entitlements, so a
+    // second shop's purchase cannot replace a sibling shop's paid row.
     sqlx::query(
         r#"
         INSERT INTO subscriptions (
             account_id, plan_id, status, started_at, ends_at,
-            provider, external_subscription_id, last_checkout_id
-        ) VALUES ($1, $2, 'active', $3, $4, $5, $6, $7)
+            provider, external_subscription_id, last_checkout_id,
+            quota_gb, speed_mbps, support_included, configured_price_inr_paise
+        ) VALUES ($1, $2, 'active', $3, $4, $5, $6, $7, $8, $9, $10, $11)
         ON CONFLICT (account_id) DO UPDATE SET
             plan_id = EXCLUDED.plan_id,
             status = 'active',
@@ -396,7 +453,11 @@ pub async fn upsert_paid_subscription(
             ends_at = EXCLUDED.ends_at,
             provider = EXCLUDED.provider,
             external_subscription_id = EXCLUDED.external_subscription_id,
-            last_checkout_id = EXCLUDED.last_checkout_id
+            last_checkout_id = EXCLUDED.last_checkout_id,
+            quota_gb = EXCLUDED.quota_gb,
+            speed_mbps = EXCLUDED.speed_mbps,
+            support_included = EXCLUDED.support_included,
+            configured_price_inr_paise = EXCLUDED.configured_price_inr_paise
         "#,
     )
     .bind(account_id)
@@ -406,9 +467,188 @@ pub async fn upsert_paid_subscription(
     .bind(provider)
     .bind(external_subscription_id)
     .bind(checkout_id)
+    .bind(quota_gb)
+    .bind(speed_mbps)
+    .bind(support_included)
+    .bind(configured_price_inr_paise)
     .execute(pool)
     .await?;
     Ok(())
+}
+
+/// Books ids that already have a non-free entitlement for this account.
+pub async fn active_shop_books(pool: &PgPool, account_id: Uuid) -> Result<Vec<Uuid>, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"
+        SELECT books_id FROM shop_entitlements
+        WHERE account_id = $1 AND status = 'active' AND plan_id <> 'free'
+        ORDER BY books_id
+        "#,
+    )
+    .bind(account_id)
+    .fetch_all(pool)
+    .await
+}
+
+pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, sqlx::Error> {
+    sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1")
+        .bind(books_id)
+        .fetch_optional(pool)
+        .await
+}
+
+/// Attach or refresh entitlement for one shop. The write set is that
+/// `books_id` only — a sibling shop's paid row is not updated.
+pub async fn upsert_shop_entitlement(
+    pool: &PgPool,
+    books_id: Uuid,
+    account_id: Uuid,
+    plan_id: &str,
+    provider: &str,
+    external_subscription_id: Option<&str>,
+    checkout_id: Option<Uuid>,
+    started_at: DateTime<Utc>,
+    ends_at: DateTime<Utc>,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+    support_included: bool,
+    configured_price_inr_paise: Option<i64>,
+) -> Result<(), sqlx::Error> {
+    let siblings: Vec<Uuid> = sqlx::query_scalar(
+        r#"
+        SELECT books_id FROM shop_entitlements
+        WHERE account_id = $1 AND books_id <> $2 AND plan_id <> 'free'
+        "#,
+    )
+    .bind(account_id)
+    .bind(books_id)
+    .fetch_all(pool)
+    .await?;
+    let touched = [books_id];
+    if siblings.iter().any(|id| touched.contains(id)) {
+        return Err(sqlx::Error::Protocol(
+            crate::entitlement::MSG_SIBLING_OVERWRITE.into(),
+        ));
+    }
+    crate::entitlement::assert_shop_write_isolated(books_id, &touched)
+        .map_err(|m| sqlx::Error::Protocol(m.into()))?;
+
+    // Guard: another account must not overwrite this books_id.
+    let existing_owner: Option<Uuid> =
+        sqlx::query_scalar("SELECT account_id FROM shop_entitlements WHERE books_id = $1")
+            .bind(books_id)
+            .fetch_optional(pool)
+            .await?;
+    if let Some(owner) = existing_owner {
+        if owner != account_id {
+            return Err(sqlx::Error::Protocol(
+                "shop_entitlement owned by another account".into(),
+            ));
+        }
+    }
+    let book_owner: Option<Uuid> =
+        sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1")
+            .bind(books_id)
+            .fetch_optional(pool)
+            .await?;
+    match book_owner {
+        Some(owner) if owner == account_id => {}
+        Some(_) => {
+            return Err(sqlx::Error::Protocol(
+                "books_id owned by another account".into(),
+            ));
+        }
+        None => {
+            return Err(sqlx::Error::Protocol(
+                "books_id not registered — ensure the shop before checkout".into(),
+            ));
+        }
+    }
+
+    sqlx::query(
+        r#"
+        INSERT INTO shop_entitlements (
+            books_id, account_id, plan_id, status, started_at, ends_at,
+            provider, external_subscription_id, last_checkout_id,
+            quota_gb, speed_mbps, support_included, configured_price_inr_paise
+        ) VALUES ($1, $2, $3, 'active', $4, $5, $6, $7, $8, $9, $10, $11, $12)
+        ON CONFLICT (books_id) DO UPDATE SET
+            plan_id = EXCLUDED.plan_id,
+            status = 'active',
+            started_at = EXCLUDED.started_at,
+            ends_at = EXCLUDED.ends_at,
+            provider = EXCLUDED.provider,
+            external_subscription_id = EXCLUDED.external_subscription_id,
+            last_checkout_id = EXCLUDED.last_checkout_id,
+            quota_gb = EXCLUDED.quota_gb,
+            speed_mbps = EXCLUDED.speed_mbps,
+            support_included = EXCLUDED.support_included,
+            configured_price_inr_paise = EXCLUDED.configured_price_inr_paise
+        WHERE shop_entitlements.account_id = EXCLUDED.account_id
+        "#,
+    )
+    .bind(books_id)
+    .bind(account_id)
+    .bind(plan_id)
+    .bind(started_at)
+    .bind(ends_at)
+    .bind(provider)
+    .bind(external_subscription_id)
+    .bind(checkout_id)
+    .bind(quota_gb)
+    .bind(speed_mbps)
+    .bind(support_included)
+    .bind(configured_price_inr_paise)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+/// Shop entitlement row, including expired and support-only, so the sync
+/// gate can tell "missing" from "grace" / "retrieve" / "ended".
+pub async fn shop_entitlement_for(
+    pool: &PgPool,
+    books_id: Uuid,
+) -> Result<Option<ShopEntitlementRow>, sqlx::Error> {
+    let row = sqlx::query(
+        r#"
+        SELECT e.books_id, e.account_id, e.plan_id, e.status, e.started_at, e.ends_at,
+               e.quota_gb, e.speed_mbps, e.support_included,
+               p.includes_live_cloud
+        FROM shop_entitlements e
+        JOIN plans p ON p.plan_id = e.plan_id
+        WHERE e.books_id = $1
+        "#,
+    )
+    .bind(books_id)
+    .fetch_optional(pool)
+    .await?;
+    Ok(row.map(|r| ShopEntitlementRow {
+        books_id: r.get("books_id"),
+        account_id: r.get("account_id"),
+        plan_id: r.get("plan_id"),
+        status: r.get("status"),
+        started_at: r.get("started_at"),
+        ends_at: r.get("ends_at"),
+        quota_gb: r.get("quota_gb"),
+        speed_mbps: r.try_get("speed_mbps").ok().flatten(),
+        support_included: r.try_get("support_included").unwrap_or(false),
+        includes_live_cloud: r.get("includes_live_cloud"),
+    }))
+}
+
+pub async fn sync_decision(
+    pool: &PgPool,
+    books_id: Uuid,
+    op: crate::entitlement::SyncOp,
+) -> Result<crate::entitlement::SyncGate, sqlx::Error> {
+    let row = shop_entitlement_for(pool, books_id).await?;
+    let snap = row.as_ref().map(|r| crate::entitlement::EntitlementSnap {
+        includes_live_cloud: r.includes_live_cloud,
+        status: r.status.clone(),
+        ends_at: r.ends_at,
+    });
+    Ok(crate::entitlement::gate_sync(Utc::now(), snap.as_ref(), op))
 }
 
 pub async fn subscription_for(
@@ -418,7 +658,12 @@ pub async fn subscription_for(
     let row = sqlx::query(
         r#"
         SELECT s.plan_id, s.status, s.started_at, s.ends_at,
-               p.title, p.quota_gb, p.bandwidth_band, p.price_inr_paise, p.includes_live_cloud
+               p.title, p.bandwidth_band, p.includes_live_cloud,
+               COALESCE(s.quota_gb, p.quota_gb) AS quota_gb,
+               s.speed_mbps,
+               s.support_included,
+               COALESCE(s.configured_price_inr_paise, p.price_inr_paise) AS price_inr_paise,
+               s.configured_price_inr_paise
         FROM subscriptions s
         JOIN plans p ON p.plan_id = s.plan_id
         WHERE s.account_id = $1
@@ -438,5 +683,187 @@ pub async fn subscription_for(
         bandwidth_band: r.get("bandwidth_band"),
         price_inr_paise: r.get("price_inr_paise"),
         includes_live_cloud: r.get("includes_live_cloud"),
+        speed_mbps: r.try_get("speed_mbps").ok().flatten(),
+        support_included: r.try_get("support_included").unwrap_or(false),
+        configured_price_inr_paise: r.try_get("configured_price_inr_paise").ok().flatten(),
     }))
+}
+
+/// Per-shop entitlement against a real Postgres (the gate's own rules have
+/// unit tests in `entitlement.rs`; these prove the rows behind it).
+///
+/// Not part of a plain `cargo test`: it needs an empty local database.
+///
+/// ```text
+/// KHAYNJO_TEST_DATABASE_URL=postgres://… cargo test -- --ignored pg_
+/// ```
+#[cfg(test)]
+mod pg_tests {
+    use super::*;
+    use crate::entitlement::{
+        MSG_ENDED, MSG_NO_ENTITLEMENT, MSG_NO_LIVE_SYNC, MSG_RETRIEVE_ONLY, SyncGate, SyncOp,
+    };
+    use chrono::Duration;
+
+    async fn pool() -> PgPool {
+        let url = std::env::var("KHAYNJO_TEST_DATABASE_URL")
+            .expect("set KHAYNJO_TEST_DATABASE_URL to an empty local Postgres database");
+        connect_and_migrate(&url).await.expect("connect + migrate")
+    }
+
+    async fn account(pool: &PgPool) -> Uuid {
+        let id = Uuid::new_v4();
+        sqlx::query(
+            "INSERT INTO accounts (account_id, firebase_uid, username, auth_issuer) VALUES ($1, $2, $3, 'test')",
+        )
+        .bind(id)
+        .bind(format!("uid-{id}"))
+        .bind(format!("user-{id}"))
+        .execute(pool)
+        .await
+        .unwrap();
+        id
+    }
+
+    async fn book(pool: &PgPool, account_id: Uuid) -> Uuid {
+        let id = Uuid::new_v4();
+        sqlx::query("INSERT INTO books (books_id, account_id, display_name) VALUES ($1, $2, 'shop')")
+            .bind(id)
+            .bind(account_id)
+            .execute(pool)
+            .await
+            .unwrap();
+        id
+    }
+
+    async fn entitle(
+        pool: &PgPool,
+        books_id: Uuid,
+        account_id: Uuid,
+        plan: &str,
+        ends_at: DateTime<Utc>,
+    ) -> Result<(), sqlx::Error> {
+        upsert_shop_entitlement(
+            pool,
+            books_id,
+            account_id,
+            plan,
+            "mock",
+            None,
+            None,
+            Utc::now(),
+            ends_at,
+            Some(10),
+            Some(2.5),
+            plan == "support_only",
+            None,
+        )
+        .await
+    }
+
+    fn deny(http_status: u16, message: &'static str) -> SyncGate {
+        SyncGate::Deny {
+            http_status,
+            message,
+        }
+    }
+
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_one_account_two_shops_are_entitled_separately() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop_a = book(&pool, owner).await;
+        let shop_b = book(&pool, owner).await;
+        let year = Utc::now() + Duration::days(300);
+
+        // Nothing bought: neither shop syncs.
+        for shop in [shop_a, shop_b] {
+            assert_eq!(
+                sync_decision(&pool, shop, SyncOp::Push).await.unwrap(),
+                deny(402, MSG_NO_ENTITLEMENT)
+            );
+        }
+
+        // Shop A buys live cloud: A syncs, B still does not.
+        entitle(&pool, shop_a, owner, "live_cloud", year).await.unwrap();
+        for op in [SyncOp::Push, SyncOp::Pull, SyncOp::Lease] {
+            assert_eq!(sync_decision(&pool, shop_a, op).await.unwrap(), SyncGate::Allow);
+        }
+        assert_eq!(
+            sync_decision(&pool, shop_b, SyncOp::Pull).await.unwrap(),
+            deny(402, MSG_NO_ENTITLEMENT)
+        );
+        assert_eq!(active_shop_books(&pool, owner).await.unwrap(), vec![shop_a]);
+
+        // Shop B takes support only: no live sync for B, and A's row is untouched.
+        let a_before = shop_entitlement_for(&pool, shop_a).await.unwrap().unwrap();
+        entitle(&pool, shop_b, owner, "support_only", year).await.unwrap();
+        assert_eq!(
+            sync_decision(&pool, shop_b, SyncOp::Push).await.unwrap(),
+            deny(403, MSG_NO_LIVE_SYNC)
+        );
+        // ... then B upgrades with another term; A keeps its own plan and end.
+        let b_term = Utc::now() + Duration::days(30);
+        entitle(&pool, shop_b, owner, "live_cloud", b_term).await.unwrap();
+        assert_eq!(sync_decision(&pool, shop_b, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+        let a_after = shop_entitlement_for(&pool, shop_a).await.unwrap().unwrap();
+        assert_eq!(a_after.plan_id, a_before.plan_id);
+        assert_eq!(a_after.ends_at, a_before.ends_at);
+        assert_eq!(a_after.started_at, a_before.started_at);
+        let mut both = vec![shop_a, shop_b];
+        both.sort();
+        assert_eq!(active_shop_books(&pool, owner).await.unwrap(), both);
+    }
+
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_shop_is_entitled_only_by_its_own_account() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let stranger = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        let year = Utc::now() + Duration::days(300);
+
+        // Another account cannot buy for (or take over) this shop.
+        assert!(entitle(&pool, shop, stranger, "live_cloud", year).await.is_err());
+        assert!(shop_entitlement_for(&pool, shop).await.unwrap().is_none());
+        entitle(&pool, shop, owner, "live_cloud", year).await.unwrap();
+        assert!(entitle(&pool, shop, stranger, "support_only", year).await.is_err());
+        let row = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        assert_eq!((row.account_id, row.plan_id.as_str()), (owner, "live_cloud"));
+
+        // A shop the cloud has never seen cannot be entitled.
+        assert!(entitle(&pool, Uuid::new_v4(), owner, "live_cloud", year).await.is_err());
+    }
+
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_after_the_term_grace_then_retrieve_only_then_closed() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        let ended = |days: i64| Utc::now() - Duration::days(days);
+
+        // Inside the one-month grace: still live.
+        entitle(&pool, shop, owner, "live_cloud", ended(20)).await.unwrap();
+        assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+        // Second month: the books can be fetched, nothing new goes up.
+        entitle(&pool, shop, owner, "live_cloud", ended(45)).await.unwrap();
+        assert_eq!(sync_decision(&pool, shop, SyncOp::Pull).await.unwrap(), SyncGate::Allow);
+        assert_eq!(
+            sync_decision(&pool, shop, SyncOp::Push).await.unwrap(),
+            deny(402, MSG_RETRIEVE_ONLY)
+        );
+        assert_eq!(
+            sync_decision(&pool, shop, SyncOp::Lease).await.unwrap(),
+            deny(402, MSG_RETRIEVE_ONLY)
+        );
+        // After that: closed.
+        entitle(&pool, shop, owner, "live_cloud", ended(70)).await.unwrap();
+        assert_eq!(
+            sync_decision(&pool, shop, SyncOp::Pull).await.unwrap(),
+            deny(402, MSG_ENDED)
+        );
+    }
 }

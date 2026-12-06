@@ -13,8 +13,9 @@
 | --- | --- |
 | Mock local smoke (`./scripts/local-smoke.sh`) | Green (mock-only) |
 | Local/LAN full stack (`./khaynjo-dev`) | **Default** — Auth Emulator + Docker DB + Mailpit + **Paddle sandbox** checkout |
-| `/account` plan checkout UI | Done — Paddle overlay (pay / cancel / decline); LAN uses same-host API/emulator |
-| Paddle sandbox Prices + keys + webhooks | Done (sandbox; Chrome MEARAJ/Gotigin) |
+| `/shop` configure UI | Done — quota (1 GB steps) + speed (0.5 Mbps steps); support-only; Custom quote |
+| `/account` checkout | Done — shop deep-link `?checkout=live_cloud&gb=&mbps=` or support_only; Paddle overlay / mock |
+| Paddle sandbox | Fixed Price ids optional; **configure amounts** need `PADDLE_PRODUCT_ID` for ad-hoc yearly INR |
 | Live mode | Only after owner approval |
 | Day-to-day AWS | **Off** — `./scripts/aws-dev-cost-stop.sh` (scale ECS to 0). Do not burn Fargate for local tests. |
 
@@ -163,9 +164,9 @@ Sandbox catalog (active):
 | Company | Gotigin Software & Hardware Private Limited (Paddle seller) |
 | Brand | Kumkaj (first half of product name) |
 | Product | Khaynjo / Moklanjo / Kirano / Tabiyat |
-| Plan | Steady / Swift / Priority (price name) |
+| Catalog | Configure live cloud (floor + quota + speed + support) / support-only / Custom — [`CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md) |
 
-Product entity name format: `Kumkaj · {Product}`. Price name: `{Plan}`.
-Do **not** use `Kumkaj Cloud — Steady` (that treated the brand as the product).
+Product entity name format: `Kumkaj · {Product}`. Line names follow configure components or a configured total — not legacy Steady/Swift/Priority.
+Do **not** use `Kumkaj Cloud — Steady` (brand-as-product naming).
 
 Each cloud API uses **its own** Price ids (migration `0005_paddle_product_prices.sql`).

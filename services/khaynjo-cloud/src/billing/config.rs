@@ -74,6 +74,8 @@ pub struct BillingConfig {
     pub paddle_api_key: Option<String>,
     pub paddle_webhook_secret: Option<String>,
     pub paddle_client_token: Option<String>,
+    /// Optional Paddle Product id for ad-hoc yearly amounts (configure live cloud).
+    pub paddle_product_id: Option<String>,
 }
 
 impl BillingConfig {
@@ -196,5 +198,6 @@ fn build_config(map: Option<HashMap<String, String>>) -> BillingConfig {
         paddle_api_key,
         paddle_webhook_secret,
         paddle_client_token,
+        paddle_product_id: lookup("PADDLE_PRODUCT_ID"),
     }
 }

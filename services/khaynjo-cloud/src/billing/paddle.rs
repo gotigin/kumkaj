@@ -6,6 +6,7 @@ use sha2::Sha256;
 use uuid::Uuid;
 
 use crate::db::{Account, PlanRow};
+use crate::pricing;
 
 use super::config::BillingConfig;
 use super::{BillingError, CreatedCheckout};
@@ -17,26 +18,71 @@ pub async fn create_checkout(
     checkout_id: Uuid,
     account: &Account,
     plan: &PlanRow,
+    price_inr_paise: i64,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+    support_credit_paise: i64,
+    books_id: Option<Uuid>,
 ) -> Result<CreatedCheckout, BillingError> {
     let api_key = cfg
         .paddle_api_key
         .as_deref()
         .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
-    let price_id = plan.paddle_price_id.as_deref().ok_or_else(|| {
-        BillingError::BadRequest(format!(
-            "plan `{}` has no paddle_price_id — create a yearly Price in Paddle sandbox and set it on the plans row",
-            plan.plan_id
-        ))
-    })?;
+
+    let custom_data = serde_json::json!({
+        "account_id": account.account_id.to_string(),
+        "plan_id": plan.plan_id,
+        "checkout_id": checkout_id.to_string(),
+        "product": "khaynjo",
+        "quota_gb": quota_gb,
+        "speed_mbps": speed_mbps,
+        "price_inr_paise": price_inr_paise,
+        "support_credit_paise": support_credit_paise,
+        "books_id": books_id.map(|id| id.to_string()),
+    });
+
+    // Prefer fixed Price id when present (e.g. support_only). Otherwise build an
+    // ad-hoc yearly INR price against PADDLE_PRODUCT_ID for configure amounts.
+    let items = if let Some(price_id) = plan.paddle_price_id.as_deref().filter(|s| !s.is_empty()) {
+        serde_json::json!([{ "price_id": price_id, "quantity": 1 }])
+    } else {
+        let product_id = cfg
+            .paddle_product_id
+            .as_deref()
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| {
+                BillingError::BadRequest(
+                    "PADDLE_PRODUCT_ID required for configure/ad-hoc Paddle amounts".into(),
+                )
+            })?;
+        let name = match plan.plan_id.as_str() {
+            pricing::OFFER_LIVE_CLOUD => format!(
+                "Live cloud · {} GB · {} Mbps",
+                quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
+                speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
+            ),
+            pricing::OFFER_SUPPORT_ONLY => "Dedicated support only".into(),
+            other => other.to_string(),
+        };
+        serde_json::json!([{
+            "quantity": 1,
+            "price": {
+                "name": name,
+                "description": "Khaynjo Cloud yearly (tax exclusive list; gateway adds tax)",
+                "product_id": product_id,
+                "unit_price": {
+                    "amount": price_inr_paise.to_string(),
+                    "currency_code": "INR"
+                },
+                "billing_cycle": { "interval": "year", "frequency": 1 },
+                "tax_mode": "account_setting"
+            }
+        }])
+    };
 
     let body = serde_json::json!({
-        "items": [{ "price_id": price_id, "quantity": 1 }],
-        "custom_data": {
-            "account_id": account.account_id.to_string(),
-            "plan_id": plan.plan_id,
-            "checkout_id": checkout_id.to_string(),
-            "product": "khaynjo",
-        },
+        "items": items,
+        "custom_data": custom_data,
         "collection_mode": "automatic",
     });
 
@@ -92,7 +138,9 @@ pub async fn fetch_transaction(
         .as_deref()
         .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
     if transaction_id.is_empty() || !transaction_id.starts_with("txn_") {
-        return Err(BillingError::BadRequest("invalid Paddle transaction id".into()));
+        return Err(BillingError::BadRequest(
+            "invalid Paddle transaction id".into(),
+        ));
     }
     let client = reqwest::Client::new();
     let res = client
@@ -147,8 +195,8 @@ pub fn verify_signature(secret: &str, signature_header: &str, body: &[u8]) -> Re
         return Err("Paddle-Signature timestamp outside tolerance".into());
     }
     let signed = format!("{ts}:{}", String::from_utf8_lossy(body));
-    let mut mac =
-        HmacSha256::new_from_slice(secret.as_bytes()).map_err(|_| "invalid paddle webhook secret")?;
+    let mut mac = HmacSha256::new_from_slice(secret.as_bytes())
+        .map_err(|_| "invalid paddle webhook secret")?;
     mac.update(signed.as_bytes());
     let expected = hex::encode(mac.finalize().into_bytes());
     if !constant_time_eq(expected.as_bytes(), h1.as_bytes()) {

@@ -207,6 +207,20 @@ shop_clear	Clirio
 shop_checkout_hint	Mae talu’n eich mewngofnodi ar Cyfrif yn gyntaf, yna’n dechrau’r taliad.
 acct_billing_hint	Cynlluniau blynyddol — y porth talu sy’n ychwanegu treth wrth dalu. Mae defnydd lleol yn aros am ddim am byth. Dyfynbris yw’r cynllun pwrpasol (gall fod yn is na Steady neu’n uwch na Priority).
 shop_cloud_plans	Cynlluniau cwmwl
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Mewngofnodi ffederal
 acct_err_invalid_email	Rhowch gyfeiriad e-bost dilys.
 acct_err_weak_password	Defnyddiwch gyfrinair gydag o leiaf 6 nod.
@@ -235,6 +249,7 @@ acct_billing_off	Nid yw bilio wedi’i alluogi ar API y cwmwl eto.
 price_quote	Dyfynbris
 price_per_year	₹{amount}/blwyddyn heb dreth
 acct_pay_received	Taliad wedi’i dderbyn — yn adnewyddu eich cynllun…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Gwrthodwyd y taliad neu fe fethodd
 acct_pay_failed_detail	{detail}. Ni newidiwyd eich cynllun.
 acct_checkout_closed	Caewyd y talu — ni chwblhawyd unrhyw daliad. Mae eich cynllun heb newid.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Nid yw prisiau hunanwasanaeth wedi’u cyhoeddi ar gyfer
 shop_cart_cleared	Basged wedi’i chlirio.
 plan_free_title	Am ddim am byth
 plan_free_blurb	Y cynnyrch lleol llawn ar eich dyfeisiau. Dim ffi cwmwl.
-plan_steady_blurb	Cwmwl byw · 10 GB · lled band is
-plan_swift_blurb	Cwmwl byw · 25 GB · lled band canolig
-plan_priority_blurb	Cwmwl byw · 50 GB · y lled band safonol uchaf
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Pwrpasol
 plan_custom_blurb	Cwota a lled band wedi’u cytuno. Gall y dyfynbris fod yn is na Steady neu’n uwch na Priority.
 lang_search_placeholder	Chwilio drwy {n} o ieithoedd…

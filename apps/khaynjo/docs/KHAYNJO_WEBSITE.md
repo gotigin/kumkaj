@@ -7,7 +7,7 @@
 > world parade) → **How a service runs** (5 steps with Example props in the
 > visit colours) → **Features** (app's own sidebar icons) → starter menu /
 > photo-shelf cards → **Offline** (red band) → **Pricing** (₹0 forever;
-> Kumkaj Cloud planned, usage-based) → **FAQ** → closing CTA + footer
+> Khaynjo Cloud configure — [`CLOUD.md`](CLOUD.md)) → **FAQ** → closing CTA + footer
 > (Privacy · Terms · Google Play · kumkaj.com). Why: the deck clipped every
 > chapter to one screen (phones and short laptops lost content) and flipped
 > a whole chapter per wheel tick. Deep links: `#how`, `#features`, `#menus`,
@@ -83,7 +83,7 @@ The home story answers them in that order.
 | `/tools/gst-bill-calculator` | §4 | Search magnet (Phase 5) |
 | `/download` | Android (Play when listed, APK), Windows MSI, Linux; SHA-256; system needs; first-run steps | Reads `releases.toml` |
 | `/guide` | Getting started: first menu, tables, a waiter tablet, first service, day close | Screenshots from the real app |
-| `/pricing` | Free forever on your devices; Kumkaj Cloud planned, usage-based | Links kumkaj.com/principles |
+| `/pricing` | Free forever on your devices; Khaynjo Cloud configure model (min ₹9k/yr ex-tax) — [`CLOUD.md`](CLOUD.md) | Links kumkaj.com/principles |
 | `/present` | Presenter mode, works offline after one visit | The native build is the presenter today (`run-desktop.sh`, PgDn / clicker); offline web presenter Phase 4 |
 | `/privacy`, `/terms`, `/contact` | Legal + WhatsApp / email | |
 

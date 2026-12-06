@@ -16,8 +16,9 @@ settings — are stored **on the devices where you install Moklanjo**.
 
 - You do **not** need a Kumkaj account to use the app locally.
 - We do **not** require cloud sync for booking or day-to-day desk use.
-- Optional Kumkaj Cloud at [moklanjo.com/shop](https://moklanjo.com/shop) is
-  separate and opt-in; local books stay on your devices unless you choose it.
+- Optional Moklanjo Cloud at [moklanjo.com/shop](https://moklanjo.com/shop)
+  (same configure model as other Kumkaj products — see [`CLOUD.md`](CLOUD.md))
+  is separate and opt-in; local books stay on your devices unless you choose it.
 
 ## What the app stores
 
