@@ -199,10 +199,16 @@ cloud code)**
     entitlement (`db::destroy_book_copy`); the Postgres test
     `pg_destroying_the_cloud_copy_keeps_the_shop_and_its_paid_term` failed
     first, then "test result: ok. 4 passed; 0 failed".
-15. An event id is unique across all shops, so a copied shop cannot hold an
+15. ~~An event id is unique across all shops, so a copied shop cannot hold an
     event its original already pushed; one device row per device id breaks
     "destroy" when a copied books file shares the device id, and a device row
-    is updated without checking the account.
+    is updated without checking the account.~~ **Fixed 2026-12-06:** migration
+    `0010_per_shop_keys.sql` — events unique per (shop, event id), one device
+    row per (shop, device), leases point at that pair; tests
+    `pg_two_shops_can_hold_the_same_event_id`,
+    `pg_a_device_id_on_two_shops_is_registered_for_each` (both failed first).
+    The migration was also applied by hand to a database that already held
+    a re-pointed device and a stale lease.
 16. A support-only credit can be used by two checkouts made before either is
     paid.
 17. Smaller: ~~the Paddle transaction id goes into a URL unescaped~~ (**fixed
@@ -260,8 +266,9 @@ copies the link.
 - **Cloud service hardening (items 11–17)** — begun 2026-12-06, one small
   commit per fix, each test first: the price overflow (11), destroy keeps
   the paid term (14), the transaction id and the writer lease (17), payment
-  activation in one transaction and once per checkout (12, 13). Open:
-  15, 16 and the rest of 17. The agreed shape of each
+  activation in one transaction and once per checkout (12, 13), per-shop
+  event and device keys (15). Open:
+  16 and the rest of 17. The agreed shape of each
   fix is in § Fix shapes below.
 
 ## Fix shapes already worked out
@@ -442,8 +449,8 @@ After the fix was ported to the other three (same day, logs in
 - "no-print check clean" in the three; "lock-guard scan clean" in all four;
   the binaries of all four build.
 - khaynjo-cloud after its fixes: `cargo test` "test result: ok. 15
-  passed; 0 failed; 8 ignored"; on a fresh throwaway Postgres, `-- --ignored
-  pg_`: "test result: ok. 8 passed; 0 failed".
+  passed; 0 failed; 10 ignored"; on a fresh throwaway Postgres, `-- --ignored
+  pg_`: "test result: ok. 10 passed; 0 failed".
 
 - khaynjo, full suite after its fix: library "test result: FAILED. 538
   passed; 1 failed; 5 ignored; 0 measured; 0 filtered out; finished in
@@ -476,8 +483,8 @@ docs named above.
   been touched by the Claude sessions. The API applies pending migrations at
   every start, so whichever of 0007–0009 that volume has not seen yet runs at
   the next `./khaynjo-dev`. Because a database remembers a checksum of each
-  migration it applied, **never edit 0007–0009** — a schema fix is a new
-  migration (0010 and up).
+  migration it applied, **never edit 0007–0010** — a schema fix is a new
+  migration (0011 and up).
 - **An isolated stack for tests** (no AWS call, no provider call, nothing of
   the owner's stack touched): a throwaway Postgres container on its own name
   and port with no volume, a copy of the debug API binary under another name
@@ -525,8 +532,8 @@ Do next, in the tracker's order (§ "Left — an agent can do it"):
    26 messages). Nothing left there for an agent.
 2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
    apps (fix shape in the tracker).
-3. Cloud service hardening — items 15, 16 and the rest of 17 are
-   open (11–14 and parts of 17 are done) — test first, then the HTTP smoke
+3. Cloud service hardening — item 16 and the rest of 17 are
+   open (11–15 and parts of 17 are done) — test first, then the HTTP smoke
    on the isolated stack.
 4. Khaynjo app cloud fixes, then the Khaynjo site.
 Report test verdicts verbatim and say what was not run. When everything an

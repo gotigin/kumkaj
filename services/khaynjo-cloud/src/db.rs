@@ -610,7 +610,8 @@ pub async fn take_lease(
     // The lease row points at a device row: without one the insert fails on
     // the foreign key — a 500 carrying the database's own words.
     let registered: bool =
-        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM devices WHERE device_id = $1)")
+        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM devices WHERE books_id = $1 AND device_id = $2)")
+            .bind(books_id)
             .bind(device_id)
             .fetch_one(pool)
             .await?;
@@ -669,6 +670,65 @@ pub async fn take_lease(
         }
     }
     Err(sqlx::Error::RowNotFound)
+}
+
+/// What registering a device for a shop came to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DeviceRegistration {
+    Registered,
+    /// The device was revoked for this shop.
+    Revoked,
+}
+
+/// Register (or touch) a device for a shop — that shop's own row for the
+/// device id, never another shop's. The caller has checked that the
+/// account owns the shop.
+pub async fn register_device(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Uuid,
+    device_id: Uuid,
+    label: Option<&str>,
+) -> Result<DeviceRegistration, sqlx::Error> {
+    let revoked: Option<DateTime<Utc>> =
+        sqlx::query_scalar("SELECT revoked_at FROM devices WHERE books_id = $1 AND device_id = $2")
+            .bind(books_id)
+            .bind(device_id)
+            .fetch_optional(pool)
+            .await?
+            .flatten();
+    if revoked.is_some() {
+        return Ok(DeviceRegistration::Revoked);
+    }
+    sqlx::query(
+        r#"
+        INSERT INTO devices (device_id, account_id, books_id, label, last_seen_at)
+        VALUES ($1, $2, $3, $4, now())
+        ON CONFLICT (books_id, device_id) DO UPDATE SET
+            last_seen_at = now(),
+            label = COALESCE(EXCLUDED.label, devices.label)
+        "#,
+    )
+    .bind(device_id)
+    .bind(account_id)
+    .bind(books_id)
+    .bind(label)
+    .execute(pool)
+    .await?;
+    Ok(DeviceRegistration::Registered)
+}
+
+/// The payload this shop's diary already holds for an event id, if any.
+pub async fn event_payload(
+    pool: &PgPool,
+    books_id: Uuid,
+    event_id: Uuid,
+) -> Result<Option<serde_json::Value>, sqlx::Error> {
+    sqlx::query_scalar("SELECT payload_json FROM book_events WHERE books_id = $1 AND event_id = $2")
+        .bind(books_id)
+        .bind(event_id)
+        .fetch_optional(pool)
+        .await
 }
 
 pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, sqlx::Error> {
@@ -1213,6 +1273,105 @@ mod pg_tests {
         assert_eq!(retried, crate::billing::Activation::Activated);
         assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
         assert_eq!(checkout_by_id(&pool, paid).await.unwrap().unwrap().status, "completed");
+    }
+
+    async fn push_event(pool: &PgPool, books_id: Uuid, device_id: Uuid, event_id: Uuid) -> Result<(), sqlx::Error> {
+        sqlx::query(
+            "INSERT INTO book_events (event_id, books_id, device_id, event_type, payload_json) VALUES ($1, $2, $3, 'sale.finalize', '{\"n\":1}'::jsonb)",
+        )
+        .bind(event_id)
+        .bind(books_id)
+        .bind(device_id)
+        .execute(pool)
+        .await
+        .map(|_| ())
+    }
+
+    /// A copied shop (new books id, same outbox ids) pushes events its
+    /// original pushed too. The event id was unique across ALL shops and the
+    /// "seen before?" lookup did not name the shop: the copy was told
+    /// "duplicate", marked its rows as sent, and its cloud diary never had them.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_two_shops_can_hold_the_same_event_id() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let original = book(&pool, owner).await;
+        let copy = book(&pool, owner).await;
+        let till = Uuid::new_v4();
+        for shop in [original, copy] {
+            assert_eq!(
+                register_device(&pool, owner, shop, till, None).await.unwrap(),
+                DeviceRegistration::Registered
+            );
+        }
+        let event = Uuid::new_v4();
+        push_event(&pool, original, till, event).await.unwrap();
+        assert!(event_payload(&pool, original, event).await.unwrap().is_some());
+        assert!(
+            event_payload(&pool, copy, event).await.unwrap().is_none(),
+            "the copy was told it already holds an event only the original has"
+        );
+        push_event(&pool, copy, till, event)
+            .await
+            .expect("the copy keeps its own row for the same event id");
+        // Within one shop the id is still unique (a retry is a duplicate).
+        assert!(push_event(&pool, copy, till, event).await.is_err());
+    }
+
+    /// A copied books file carries its device id to the copy. There was one
+    /// device row per device id, re-pointed at whichever shop registered
+    /// last: the first shop's lease then pointed at a row that said "the
+    /// other shop", and destroying the copy's cloud data failed on it.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_device_id_on_two_shops_is_registered_for_each() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let original = book(&pool, owner).await;
+        let copy = book(&pool, owner).await;
+        let till = Uuid::new_v4();
+        register_device(&pool, owner, original, till, Some("Counter")).await.unwrap();
+        assert!(matches!(
+            take_lease(&pool, original, till, false, 90).await.unwrap(),
+            LeaseTake::Held { .. }
+        ));
+        register_device(&pool, owner, copy, till, None).await.unwrap();
+
+        let rows: i64 = sqlx::query_scalar("SELECT count(*) FROM devices WHERE device_id = $1")
+            .bind(till)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(rows, 2, "one row per shop for the same device id");
+
+        destroy_book_copy(&pool, copy).await.expect("destroying the copy's cloud data");
+        // The original keeps its device and its lease.
+        assert!(matches!(
+            take_lease(&pool, original, till, false, 90).await.unwrap(),
+            LeaseTake::Held { .. }
+        ));
+        // And a device registered for one shop holds no lease on another.
+        let third = book(&pool, owner).await;
+        assert_eq!(
+            take_lease(&pool, third, till, false, 90).await.unwrap(),
+            LeaseTake::DeviceNotRegistered
+        );
+
+        // Another account presenting the same device id for its own shop
+        // does not touch this account's row.
+        let stranger = account(&pool).await;
+        let theirs = book(&pool, stranger).await;
+        register_device(&pool, stranger, theirs, till, Some("Theirs")).await.unwrap();
+        let (acct, label): (Uuid, Option<String>) =
+            sqlx::query_as("SELECT account_id, label FROM devices WHERE device_id = $1 AND books_id = $2")
+                .bind(till)
+                .bind(original)
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+        assert_eq!(acct, owner);
+        assert_eq!(label.as_deref(), Some("Counter"));
     }
 
     fn deny(http_status: u16, message: &'static str) -> SyncGate {

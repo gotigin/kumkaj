@@ -278,34 +278,18 @@ async fn register_device(
     let device_id = Uuid::parse_str(body.device_id.trim())
         .map_err(|_| (StatusCode::BAD_REQUEST, "invalid device_id").into_response())?;
 
-    let revoked: Option<chrono::DateTime<Utc>> =
-        sqlx::query_scalar("SELECT revoked_at FROM devices WHERE device_id = $1")
-            .bind(device_id)
-            .fetch_optional(&state.pool)
-            .await
-            .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?
-            .flatten();
-    if revoked.is_some() {
-        return Err((StatusCode::FORBIDDEN, "device revoked").into_response());
-    }
-
-    sqlx::query(
-        r#"
-        INSERT INTO devices (device_id, account_id, books_id, label, last_seen_at)
-        VALUES ($1, $2, $3, $4, now())
-        ON CONFLICT (device_id) DO UPDATE SET
-            last_seen_at = now(),
-            label = COALESCE(EXCLUDED.label, devices.label),
-            books_id = EXCLUDED.books_id
-        "#,
+    let registered = db::register_device(
+        &state.pool,
+        account.account_id,
+        books_id,
+        device_id,
+        body.label.as_deref(),
     )
-    .bind(device_id)
-    .bind(account.account_id)
-    .bind(books_id)
-    .bind(body.label.as_deref())
-    .execute(&state.pool)
     .await
     .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
+    if registered == db::DeviceRegistration::Revoked {
+        return Err((StatusCode::FORBIDDEN, "device revoked").into_response());
+    }
 
     Ok(Json(serde_json::json!({
         "device_id": device_id.to_string(),
@@ -496,21 +480,14 @@ async fn push_events(
             continue;
         }
 
-        let exists: bool =
-            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM book_events WHERE event_id = $1)")
-                .bind(event_id)
-                .fetch_one(&state.pool)
-                .await
-                .unwrap_or(false);
-        if exists {
+        // Seen before in THIS shop's diary? (Another shop may hold the same
+        // event id: a copied books file keeps its outbox ids.)
+        let existing = db::event_payload(&state.pool, books_id, event_id)
+            .await
+            .unwrap_or(None);
+        if let Some(existing) = existing {
             // Idempotent: same event_id again is a duplicate (safe).
             // Payload mismatch → quarantine a copy for ops, keep first write.
-            let existing: Value =
-                sqlx::query_scalar("SELECT payload_json FROM book_events WHERE event_id = $1")
-                    .bind(event_id)
-                    .fetch_one(&state.pool)
-                    .await
-                    .unwrap_or(Value::Null);
             if existing != ev.payload {
                 quarantine(
                     &state.pool,
@@ -566,7 +543,8 @@ async fn push_events(
     }
 
     // Touch device + extend lease on successful drain.
-    let _ = sqlx::query("UPDATE devices SET last_seen_at = now() WHERE device_id = $1")
+    let _ = sqlx::query("UPDATE devices SET last_seen_at = now() WHERE books_id = $1 AND device_id = $2")
+        .bind(books_id)
         .bind(device_id)
         .execute(&state.pool)
         .await;
