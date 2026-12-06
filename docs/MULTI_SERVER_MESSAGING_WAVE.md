@@ -493,7 +493,14 @@ tests in the binary, integration), verbatim:
   ignored"; with a throwaway Postgres, `-- --ignored pg_`: "test result: ok. 3
   passed; 0 failed".
 
-Not run: journey / visual-baseline / cert tiers, `ui-text-inventory.sh`,
+`ui-text-inventory.sh` (2026-12-06, on a copy of an empty test shop): Khaynjo
+exit 1 with three texts outside an ℹ that are not in its allowlist —
+`sms_status_label` "No phone paired — SMS stays queued" (this wave: shorten
+it or allow it; the words are in 110 packs), and two older empty-state lines
+an empty shop shows (`drafts_empty`, `stock_empty`). Kirano exit 0 (it has
+no allowlist yet).
+
+Not run: journey / visual-baseline / cert tiers,
 Android, Windows, `dist/` packages (not rebuilt), the sites, anything hosted.
 
 After the Khaynjo Local SMS fix (same day): `cargo test -p kumkaj-khaynjo --lib
