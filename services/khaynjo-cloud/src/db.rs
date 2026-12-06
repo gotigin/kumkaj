@@ -351,7 +351,7 @@ pub async fn checkout_by_id(
     }))
 }
 
-pub async fn mark_checkout_completed(pool: &PgPool, checkout_id: Uuid) -> Result<(), sqlx::Error> {
+pub async fn mark_checkout_completed(conn: &mut sqlx::PgConnection, checkout_id: Uuid) -> Result<(), sqlx::Error> {
     sqlx::query(
         r#"
         UPDATE billing_checkouts
@@ -360,14 +360,91 @@ pub async fn mark_checkout_completed(pool: &PgPool, checkout_id: Uuid) -> Result
         "#,
     )
     .bind(checkout_id)
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
     Ok(())
 }
 
+/// Lock a checkout row for the rest of the transaction: its status and when
+/// it was made. A second event for the same checkout waits here and then
+/// sees it completed.
+pub async fn lock_checkout(
+    conn: &mut sqlx::PgConnection,
+    checkout_id: Uuid,
+) -> Result<Option<(String, DateTime<Utc>)>, sqlx::Error> {
+    let row = sqlx::query(
+        "SELECT status, created_at FROM billing_checkouts WHERE checkout_id = $1 FOR UPDATE",
+    )
+    .bind(checkout_id)
+    .fetch_optional(&mut *conn)
+    .await?;
+    Ok(row.map(|r| (r.get("status"), r.get("created_at"))))
+}
+
+/// Whether this billing event was processed to the end before (asked inside
+/// the activation's transaction).
+pub async fn billing_event_done(
+    conn: &mut sqlx::PgConnection,
+    provider: &str,
+    event_id: &str,
+) -> Result<bool, sqlx::Error> {
+    let row: Option<(bool,)> =
+        sqlx::query_as("SELECT processed FROM billing_events WHERE provider = $1 AND event_id = $2")
+            .bind(provider)
+            .bind(event_id)
+            .fetch_optional(&mut *conn)
+            .await?;
+    Ok(row.map(|r| r.0).unwrap_or(false))
+}
+
+/// When the checkout behind a shop's current entitlement was made (the row's
+/// own start when it came from none). `None`: the shop has no entitlement
+/// yet. Locks the shop (its `books` row, which exists before any entitlement)
+/// for the rest of the transaction, so two payments for one shop are decided
+/// one after the other.
+pub async fn shop_entitlement_origin(
+    conn: &mut sqlx::PgConnection,
+    books_id: Uuid,
+) -> Result<Option<DateTime<Utc>>, sqlx::Error> {
+    sqlx::query("SELECT 1 FROM books WHERE books_id = $1 FOR UPDATE")
+        .bind(books_id)
+        .execute(&mut *conn)
+        .await?;
+    sqlx::query_scalar::<_, DateTime<Utc>>(
+        r#"
+        SELECT COALESCE(c.created_at, e.started_at)
+        FROM shop_entitlements e
+        LEFT JOIN billing_checkouts c ON c.checkout_id = e.last_checkout_id
+        WHERE e.books_id = $1
+        "#,
+    )
+    .bind(books_id)
+    .fetch_optional(&mut *conn)
+    .await
+}
+
+/// The same for the account's checkout template row (locks that row).
+pub async fn template_origin(
+    conn: &mut sqlx::PgConnection,
+    account_id: Uuid,
+) -> Result<Option<DateTime<Utc>>, sqlx::Error> {
+    sqlx::query_scalar::<_, DateTime<Utc>>(
+        r#"
+        SELECT COALESCE(c.created_at, s.started_at)
+        FROM subscriptions s
+        LEFT JOIN billing_checkouts c ON c.checkout_id = s.last_checkout_id
+        WHERE s.account_id = $1
+        FOR UPDATE OF s
+        "#,
+    )
+    .bind(account_id)
+    .fetch_optional(&mut *conn)
+    .await
+}
+
 /// Returns true if this event was newly inserted (false = already seen).
 pub async fn record_billing_event(
-    pool: &PgPool,
+    conn: &mut sqlx::PgConnection,
     provider: &str,
     event_id: &str,
     payload: &serde_json::Value,
@@ -382,13 +459,13 @@ pub async fn record_billing_event(
     .bind(provider)
     .bind(event_id)
     .bind(payload)
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
     Ok(result.rows_affected() > 0)
 }
 
 pub async fn mark_billing_event_processed(
-    pool: &PgPool,
+    conn: &mut sqlx::PgConnection,
     provider: &str,
     event_id: &str,
 ) -> Result<(), sqlx::Error> {
@@ -400,7 +477,7 @@ pub async fn mark_billing_event_processed(
     )
     .bind(provider)
     .bind(event_id)
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
     Ok(())
 }
@@ -424,7 +501,7 @@ pub async fn billing_event_processed(
 }
 
 pub async fn upsert_paid_subscription(
-    pool: &PgPool,
+    conn: &mut sqlx::PgConnection,
     account_id: Uuid,
     plan_id: &str,
     provider: &str,
@@ -471,7 +548,7 @@ pub async fn upsert_paid_subscription(
     .bind(speed_mbps)
     .bind(support_included)
     .bind(configured_price_inr_paise)
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
     Ok(())
 }
@@ -604,7 +681,7 @@ pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, s
 /// Attach or refresh entitlement for one shop. The write set is that
 /// `books_id` only — a sibling shop's paid row is not updated.
 pub async fn upsert_shop_entitlement(
-    pool: &PgPool,
+    conn: &mut sqlx::PgConnection,
     books_id: Uuid,
     account_id: Uuid,
     plan_id: &str,
@@ -626,7 +703,7 @@ pub async fn upsert_shop_entitlement(
     )
     .bind(account_id)
     .bind(books_id)
-    .fetch_all(pool)
+    .fetch_all(&mut *conn)
     .await?;
     let touched = [books_id];
     if siblings.iter().any(|id| touched.contains(id)) {
@@ -641,7 +718,7 @@ pub async fn upsert_shop_entitlement(
     let existing_owner: Option<Uuid> =
         sqlx::query_scalar("SELECT account_id FROM shop_entitlements WHERE books_id = $1")
             .bind(books_id)
-            .fetch_optional(pool)
+            .fetch_optional(&mut *conn)
             .await?;
     if let Some(owner) = existing_owner {
         if owner != account_id {
@@ -653,7 +730,7 @@ pub async fn upsert_shop_entitlement(
     let book_owner: Option<Uuid> =
         sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1")
             .bind(books_id)
-            .fetch_optional(pool)
+            .fetch_optional(&mut *conn)
             .await?;
     match book_owner {
         Some(owner) if owner == account_id => {}
@@ -703,7 +780,7 @@ pub async fn upsert_shop_entitlement(
     .bind(speed_mbps)
     .bind(support_included)
     .bind(configured_price_inr_paise)
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
     Ok(())
 }
@@ -847,8 +924,9 @@ mod pg_tests {
         plan: &str,
         ends_at: DateTime<Utc>,
     ) -> Result<(), sqlx::Error> {
+        let mut conn = pool.acquire().await?;
         upsert_shop_entitlement(
-            pool,
+            &mut conn,
             books_id,
             account_id,
             plan,
@@ -989,6 +1067,152 @@ mod pg_tests {
                 .count();
             assert_eq!(held, 1, "two devices asked at once and {held} hold the lease");
         }
+    }
+
+    /// A checkout row as `start_checkout` leaves it (mock provider).
+    async fn checkout(pool: &PgPool, account_id: Uuid, plan: &str, books_id: Option<Uuid>) -> Uuid {
+        let id = Uuid::new_v4();
+        let live = plan == "live_cloud";
+        insert_checkout(
+            pool,
+            id,
+            account_id,
+            plan,
+            "mock",
+            &format!("mock_{id}"),
+            "http://127.0.0.1/none",
+            &CheckoutConfig {
+                quota_gb: live.then_some(10),
+                speed_mbps: live.then_some(2.5),
+                price_inr_paise: if live { 900_000 } else { 300_000 },
+                support_credit_paise: 0,
+            },
+            books_id,
+        )
+        .await
+        .unwrap();
+        id
+    }
+
+    async fn activate(
+        pool: &PgPool,
+        account_id: Uuid,
+        plan: &str,
+        checkout_id: Uuid,
+        event_id: &str,
+    ) -> Result<crate::billing::Activation, crate::billing::BillingError> {
+        crate::billing::activate_subscription(
+            pool,
+            account_id,
+            plan,
+            crate::billing::Provider::Mock,
+            None,
+            Some(checkout_id),
+            event_id,
+            serde_json::json!({ "checkout_id": checkout_id }),
+        )
+        .await
+    }
+
+    /// One payment reaches the service several times: the confirm call, and a
+    /// webhook for each of three event types — four different event ids for
+    /// one checkout. Each used to activate again and move the year's dates.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_checkout_activates_once_whatever_arrives_for_it() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        let paid = checkout(&pool, owner, "live_cloud", Some(shop)).await;
+
+        let first_call = activate(&pool, owner, "live_cloud", paid, &format!("confirm.{paid}")).await.unwrap();
+        assert_eq!(first_call, crate::billing::Activation::Activated);
+        let first = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        assert_eq!(first.plan_id, "live_cloud");
+
+        for event in ["transaction.completed", "subscription.created", "subscription.activated", "confirm"] {
+            let again = activate(&pool, owner, "live_cloud", paid, &format!("{event}.{paid}")).await.unwrap();
+            assert_eq!(again, crate::billing::Activation::AlreadyActive, "{event}: only the first call may say it activated (it sends the mail)");
+        }
+        let after = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        assert_eq!(after.started_at, first.started_at, "a second event for the same checkout moved the start");
+        assert_eq!(after.ends_at, first.ends_at, "a second event for the same checkout moved the end");
+    }
+
+    /// A checkout made earlier and paid (or reported) later must not replace
+    /// what the shop bought since: support-only arriving after live cloud
+    /// used to turn the shop's row into support-only — sync refused, year paid.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_an_older_checkout_never_replaces_a_newer_entitlement() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        let older = checkout(&pool, owner, "support_only", Some(shop)).await;
+        let newer = checkout(&pool, owner, "live_cloud", Some(shop)).await;
+
+        activate(&pool, owner, "live_cloud", newer, &format!("pay.{newer}")).await.unwrap();
+        assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+
+        let late = activate(&pool, owner, "support_only", older, &format!("pay.{older}")).await.unwrap();
+        assert_eq!(late, crate::billing::Activation::Superseded);
+        let row = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        assert_eq!(row.plan_id, "live_cloud", "the older checkout replaced the newer entitlement");
+        assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+        // The late payment is on record as completed (a person credits or refunds it).
+        assert_eq!(checkout_by_id(&pool, older).await.unwrap().unwrap().status, "completed");
+
+        // A checkout made after the current term began does replace it (a renewal).
+        let renewal = checkout(&pool, owner, "live_cloud", Some(shop)).await;
+        activate(&pool, owner, "live_cloud", renewal, &format!("pay.{renewal}")).await.unwrap();
+        let renewed = shop_entitlement_for(&pool, shop).await.unwrap().unwrap();
+        assert!(renewed.started_at > row.started_at, "a newer checkout did not take effect");
+    }
+
+    /// The payment event and the entitlement are written together or not at
+    /// all. A failure after the event row was in used to block that payment
+    /// for good: every retry met "seen but not processed yet".
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_failed_activation_leaves_nothing_and_a_retry_works() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        let paid = checkout(&pool, owner, "live_cloud", Some(shop)).await;
+        let event = format!("pay.{paid}");
+
+        // Make the shop write fail for this shop only.
+        let tag = shop.simple().to_string();
+        sqlx::query(&format!(
+            "CREATE FUNCTION fail_{tag}() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'disk full'; END $$ LANGUAGE plpgsql"
+        ))
+        .execute(&pool)
+        .await
+        .unwrap();
+        sqlx::query(&format!(
+            "CREATE TRIGGER fail_{tag} BEFORE INSERT ON shop_entitlements FOR EACH ROW WHEN (NEW.books_id = '{shop}') EXECUTE FUNCTION fail_{tag}()"
+        ))
+        .execute(&pool)
+        .await
+        .unwrap();
+
+        assert!(activate(&pool, owner, "live_cloud", paid, &event).await.is_err());
+        let seen: i64 = sqlx::query_scalar("SELECT count(*) FROM billing_events WHERE event_id = $1")
+            .bind(&event)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(seen, 0, "the event stayed on record although nothing was activated");
+        assert_eq!(checkout_by_id(&pool, paid).await.unwrap().unwrap().status, "pending");
+        assert!(shop_entitlement_for(&pool, shop).await.unwrap().is_none());
+
+        sqlx::query(&format!("DROP TRIGGER fail_{tag} ON shop_entitlements")).execute(&pool).await.unwrap();
+        sqlx::query(&format!("DROP FUNCTION fail_{tag}()")).execute(&pool).await.unwrap();
+
+        let retried = activate(&pool, owner, "live_cloud", paid, &event).await.expect("the retry of the same event");
+        assert_eq!(retried, crate::billing::Activation::Activated);
+        assert_eq!(sync_decision(&pool, shop, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+        assert_eq!(checkout_by_id(&pool, paid).await.unwrap().unwrap().status, "completed");
     }
 
     fn deny(http_status: u16, message: &'static str) -> SyncGate {

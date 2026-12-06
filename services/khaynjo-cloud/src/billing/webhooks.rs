@@ -111,7 +111,7 @@ pub async fn handle_paddle_webhook(
             );
         }
         if let (Some(account_id), true) = (account_id, !plan_id.is_empty()) {
-            if let Err(e) = activate_subscription(
+            let outcome = match activate_subscription(
                 &state.pool,
                 account_id,
                 &plan_id,
@@ -123,11 +123,17 @@ pub async fn handle_paddle_webhook(
             )
             .await
             {
-                return billing_err(e);
-            }
-            // Best-effort Khaynjo confirmation (SES). Do not fail the webhook on mail errors.
-            if let Err(e) = send_activation_mail(state.as_ref(), account_id, &plan_id).await {
-                tracing::warn!(%account_id, error = %e, "plan confirmation email failed");
+                Ok(outcome) => outcome,
+                Err(e) => return billing_err(e),
+            };
+            // Best-effort Khaynjo confirmation (SES), once per purchase: only the
+            // call that activated it mails — not a replay, not each of the three
+            // event types Paddle sends for one payment. Never fail the webhook
+            // on a mail error.
+            if outcome == super::Activation::Activated {
+                if let Err(e) = send_activation_mail(state.as_ref(), account_id, &plan_id).await {
+                    tracing::warn!(%account_id, error = %e, "plan confirmation email failed");
+                }
             }
         }
     }

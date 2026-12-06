@@ -395,7 +395,7 @@ pub async fn confirm_paddle_transaction(
     cfg: &BillingConfig,
     account: &Account,
     transaction_id: &str,
-) -> Result<(String, Option<String>), BillingError> {
+) -> Result<(String, Option<String>, Activation), BillingError> {
     if !cfg.enabled {
         return Err(BillingError::Unavailable("billing is disabled".into()));
     }
@@ -448,7 +448,7 @@ pub async fn confirm_paddle_transaction(
         .and_then(|v| v.as_str())
         .map(str::to_string);
     let event_id = format!("paddle.confirm.{transaction_id}");
-    activate_subscription(
+    let outcome = activate_subscription(
         pool,
         account_id,
         &plan_id,
@@ -459,10 +459,23 @@ pub async fn confirm_paddle_transaction(
         data.clone(),
     )
     .await?;
-    let ends_at = db::subscription_for(pool, account_id)
-        .await?
-        .and_then(|s| s.ends_at.map(|t| t.to_rfc3339()));
-    Ok((plan_id, ends_at))
+    // The end date of the shop this payment was for; the account's template
+    // row may by now describe another shop's purchase.
+    let shop = match checkout_id {
+        Some(cid) => db::checkout_by_id(pool, cid).await?.and_then(|c| c.books_id),
+        None => None,
+    };
+    let shop_end = match shop {
+        Some(bid) => db::shop_entitlement_for(pool, bid).await?.and_then(|e| e.ends_at),
+        None => None,
+    };
+    let ends_at = match shop_end {
+        Some(end) => Some(end.to_rfc3339()),
+        None => db::subscription_for(pool, account_id)
+            .await?
+            .and_then(|s| s.ends_at.map(|t| t.to_rfc3339())),
+    };
+    Ok((plan_id, ends_at, outcome))
 }
 
 /// Sandbox-only completion for mock checkouts (local E2E without Paddle UI).
@@ -471,7 +484,7 @@ pub async fn complete_mock_checkout(
     cfg: &BillingConfig,
     account: &Account,
     checkout_id: Uuid,
-) -> Result<(), BillingError> {
+) -> Result<Activation, BillingError> {
     if !cfg.enabled {
         return Err(BillingError::Unavailable("billing is disabled".into()));
     }
@@ -500,7 +513,7 @@ pub async fn complete_mock_checkout(
         ));
     }
     if checkout.status == "completed" {
-        return Ok(());
+        return Ok(Activation::AlreadyActive);
     }
     // Event id must be unique per checkout — a global id made every later
     // sandbox complete a no-op (plans stayed Free forever).
@@ -515,10 +528,28 @@ pub async fn complete_mock_checkout(
         &event_id,
         serde_json::json!({ "checkout_id": checkout_id }),
     )
-    .await?;
-    Ok(())
+    .await
 }
 
+/// What an activation call came to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Activation {
+    /// This call activated the checkout: the entitlement was written.
+    Activated,
+    /// The checkout (or this very event) was activated before; nothing
+    /// changed. One payment arrives several times — the confirm call and a
+    /// webhook per event type — and only the first may write.
+    AlreadyActive,
+    /// A payment for a checkout made before the shop's current entitlement
+    /// began: recorded as completed, the entitlement left as it is. A person
+    /// has to credit or refund it (see the warning in the log).
+    Superseded,
+}
+
+/// Turn a paid checkout into the shop's entitlement. Everything is written
+/// in one transaction — the event row, the shop row, the account's template
+/// row and the checkout row — so a failure leaves nothing behind and the same
+/// event can simply be sent again.
 pub async fn activate_subscription(
     pool: &PgPool,
     account_id: Uuid,
@@ -528,7 +559,7 @@ pub async fn activate_subscription(
     checkout_id: Option<Uuid>,
     event_id: &str,
     payload: serde_json::Value,
-) -> Result<(), BillingError> {
+) -> Result<Activation, BillingError> {
     if !pricing::is_self_serve_offer(plan_id) {
         return Err(BillingError::BadRequest(
             "refusing to activate free/custom via billing event".into(),
@@ -538,12 +569,11 @@ pub async fn activate_subscription(
         return Err(BillingError::BadRequest("missing billing event id".into()));
     }
     if db::billing_event_processed(pool, provider.as_str(), event_id).await? {
-        return Ok(());
+        return Ok(Activation::AlreadyActive);
     }
 
-    // Resolve the shop before recording the event so a missing books_id does
-    // not burn the webhook id. The write, when there is one, names this
-    // books_id only.
+    // Resolve the shop before anything is written. The write, when there is
+    // one, names this books_id only.
     let checkout = match checkout_id {
         Some(cid) => db::checkout_by_id(pool, cid).await?,
         None => None,
@@ -561,17 +591,6 @@ pub async fn activate_subscription(
         require_owned_book(pool, account_id, bid).await?;
         crate::entitlement::assert_shop_write_isolated(bid, &[bid])
             .map_err(|m| BillingError::BadRequest(m.to_string()))?;
-    }
-
-    let inserted = db::record_billing_event(pool, provider.as_str(), event_id, &payload).await?;
-    if !inserted {
-        // Idempotent replay only after a prior successful process.
-        if db::billing_event_processed(pool, provider.as_str(), event_id).await? {
-            return Ok(());
-        }
-        return Err(BillingError::Upstream(
-            "billing event seen but not processed yet — retry".into(),
-        ));
     }
 
     let (quota_gb, speed_mbps, support_included, configured_price) = match plan_id {
@@ -624,13 +643,57 @@ pub async fn activate_subscription(
         _ => (None, None, false, None),
     };
 
+    // From here on: together or not at all. An early return or an error
+    // drops the transaction, which rolls everything back.
+    let mut tx = pool.begin().await?;
+    // One activation at a time per checkout.
+    let locked = match checkout_id {
+        Some(cid) => db::lock_checkout(&mut tx, cid).await?,
+        None => None,
+    };
+    let inserted =
+        db::record_billing_event(&mut tx, provider.as_str(), event_id, &payload).await?;
+    if !inserted && db::billing_event_done(&mut tx, provider.as_str(), event_id).await? {
+        return Ok(Activation::AlreadyActive);
+    }
+    // (`!inserted` and not processed: an activation an older build left half
+    // written. It is finished now instead of being refused for ever.)
+    if locked.as_ref().is_some_and(|(status, _)| status == "completed") {
+        db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
+        tx.commit().await?;
+        return Ok(Activation::AlreadyActive);
+    }
+    let made_at = locked.as_ref().map(|(_, created_at)| *created_at);
+
+    // A checkout made before the shop's current entitlement began must not
+    // replace it (support-only paid after live cloud turned the shop's row
+    // into support-only).
+    if let (Some(bid), Some(made_at)) = (books_id, made_at) {
+        let origin = db::shop_entitlement_origin(&mut tx, bid).await?;
+        if origin.is_some_and(|origin| origin > made_at) {
+            if let Some(cid) = checkout_id {
+                db::mark_checkout_completed(&mut tx, cid).await?;
+            }
+            db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
+            tx.commit().await?;
+            tracing::warn!(
+                %account_id,
+                books_id = %bid,
+                checkout_id = ?checkout_id,
+                plan_id,
+                "payment for a checkout older than the shop's current entitlement: nothing changed — credit or refund it by hand"
+            );
+            return Ok(Activation::Superseded);
+        }
+    }
+
     let now = Utc::now();
     let ends_at = now + Duration::days(365);
     // Shop row first. Account subscription is only the latest checkout
     // template and must not be the thing that moves a sibling's entitlement.
     if let Some(bid) = books_id {
         db::upsert_shop_entitlement(
-            pool,
+            &mut tx,
             bid,
             account_id,
             plan_id,
@@ -647,26 +710,36 @@ pub async fn activate_subscription(
         .await
         .map_err(shop_write_err)?;
     }
-    db::upsert_paid_subscription(
-        pool,
-        account_id,
-        plan_id,
-        provider.as_str(),
-        external_subscription_id,
-        checkout_id,
-        now,
-        ends_at,
-        quota_gb,
-        speed_mbps,
-        support_included,
-        configured_price,
-    )
-    .await?;
-    if let Some(cid) = checkout_id {
-        db::mark_checkout_completed(pool, cid).await?;
+    // The template follows the latest checkout made, not the latest paid.
+    let template_is_newer = match made_at {
+        Some(made_at) => db::template_origin(&mut tx, account_id)
+            .await?
+            .is_some_and(|origin| origin > made_at),
+        None => false,
+    };
+    if !template_is_newer {
+        db::upsert_paid_subscription(
+            &mut tx,
+            account_id,
+            plan_id,
+            provider.as_str(),
+            external_subscription_id,
+            checkout_id,
+            now,
+            ends_at,
+            quota_gb,
+            speed_mbps,
+            support_included,
+            configured_price,
+        )
+        .await?;
     }
-    db::mark_billing_event_processed(pool, provider.as_str(), event_id).await?;
-    Ok(())
+    if let Some(cid) = checkout_id {
+        db::mark_checkout_completed(&mut tx, cid).await?;
+    }
+    db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
+    tx.commit().await?;
+    Ok(Activation::Activated)
 }
 
 fn parse_checkout_books_id(

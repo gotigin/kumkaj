@@ -276,7 +276,7 @@ async fn billing_confirm(
     )
     .await
     {
-        Ok((plan_id, ends_at)) => {
+        Ok((plan_id, ends_at, outcome)) => {
             let title = db::plan_by_id(&state.pool, &plan_id)
                 .await
                 .ok()
@@ -284,7 +284,8 @@ async fn billing_confirm(
                 .map(|p| p.title)
                 .unwrap_or_else(|| plan_id.clone());
             let ends = ends_at.unwrap_or_else(|| chrono::Utc::now().to_rfc3339());
-            if let Some(ref email) = account.email {
+            // One mail per purchase: only the call that activated it.
+            if let (billing::Activation::Activated, Some(email)) = (outcome, account.email.as_ref()) {
                 if let Err(e) =
                     crate::mail::send_plan_activated(&state.mail, email, &title, &ends).await
                 {
@@ -319,8 +320,14 @@ async fn billing_sandbox_complete(
         Err(_) => return api_err(StatusCode::BAD_REQUEST, "invalid checkout_id"),
     };
     match billing::complete_mock_checkout(&state.pool, cfg, &account, checkout_id).await {
-        Ok(()) => {
-            if let Ok(Some(sub)) = db::subscription_for(&state.pool, account.account_id).await {
+        Ok(outcome) => {
+            // One mail per purchase: only the call that activated it.
+            let activated_now = outcome == billing::Activation::Activated;
+            if !activated_now {
+                // a repeat of an already completed checkout: nothing to announce
+            } else if let Ok(Some(sub)) =
+                db::subscription_for(&state.pool, account.account_id).await
+            {
                 let title = db::plan_by_id(&state.pool, &sub.plan_id)
                     .await
                     .ok()

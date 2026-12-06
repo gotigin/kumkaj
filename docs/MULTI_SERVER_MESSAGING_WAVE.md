@@ -181,11 +181,19 @@ cloud code)**
     `absurd_numbers_are_refused_not_priced` first failed with "attempt to
     multiply with overflow". `cargo test`: "test result: ok. 14 passed; 0
     failed; 3 ignored".
-12. An older, unpaid checkout that completes later overwrites the shop's newer
+12. ~~An older, unpaid checkout that completes later overwrites the shop's newer
     entitlement; one payment can activate up to four times (confirm + three
-    webhook types), each moving the dates.
-13. A failure between "payment event recorded" and "entitlement written"
-    blocks that payment for good (no transaction).
+    webhook types), each moving the dates.~~ **Fixed 2026-12-06:** activation
+    is idempotent per checkout, and a checkout made before the shop's current
+    entitlement began is recorded as paid and changes nothing (a warning is
+    logged so a person can credit or refund it).
+13. ~~A failure between "payment event recorded" and "entitlement written"
+    blocks that payment for good (no transaction).~~ **Fixed 2026-12-06:** one
+    transaction around the event, the shop row, the account template and the
+    checkout. Tests for 12 and 13 (each failed on the old code first):
+    `pg_a_checkout_activates_once_whatever_arrives_for_it`,
+    `pg_an_older_checkout_never_replaces_a_newer_entitlement`,
+    `pg_a_failed_activation_leaves_nothing_and_a_retry_works`.
 14. ~~Destroying a shop's cloud copy also deletes its paid entitlement.~~ **Fixed
     2026-12-06:** destroy empties the copy and keeps the shop's row and its
     entitlement (`db::destroy_book_copy`); the Postgres test
@@ -201,8 +209,8 @@ cloud code)**
     2026-12-06**, `paddle::is_transaction_id`); raw database
     errors reach the client; sync errors are plain text, so the app cannot
     read them; no route returns a shop's entitlement; `local-smoke.sh` still
-    buys the removed `steady` plan; several "plan is active" mails per
-    purchase; ~~a lease for an unregistered device is a 500, and two devices
+    buys the removed `steady` plan; ~~several "plan is active" mails per
+    purchase~~ (**fixed 2026-12-06**: only the call that activated mails); ~~a lease for an unregistered device is a 500, and two devices
     asking at once could both get the lease~~ (**fixed 2026-12-06**,
     `db::take_lease`: one statement, test
     `pg_the_writer_lease_goes_to_exactly_one_device`).
@@ -246,8 +254,9 @@ copies the link.
   screen with more than 20 messages against the lab gateway; a real SIM.
 - **Cloud service hardening (items 11–17)** — begun 2026-12-06, one small
   commit per fix, each test first: the price overflow (11), destroy keeps
-  the paid term (14), the transaction id and the writer lease (17). Open:
-  12, 13, 15, 16 and the rest of 17. The agreed shape of each
+  the paid term (14), the transaction id and the writer lease (17), payment
+  activation in one transaction and once per checkout (12, 13). Open:
+  15, 16 and the rest of 17. The agreed shape of each
   fix is in § Fix shapes below.
 
 ## Fix shapes already worked out
@@ -427,9 +436,9 @@ After the fix was ported to the other three (same day, logs in
   "ok. 44 passed; 0 failed"; integration "ok. 9 passed; 0 failed".
 - "no-print check clean" in the three; "lock-guard scan clean" in all four;
   the binaries of all four build.
-- khaynjo-cloud after its four fixes: `cargo test` "test result: ok. 15
-  passed; 0 failed; 5 ignored"; on a fresh throwaway Postgres, `-- --ignored
-  pg_`: "test result: ok. 5 passed; 0 failed".
+- khaynjo-cloud after its fixes: `cargo test` "test result: ok. 15
+  passed; 0 failed; 8 ignored"; on a fresh throwaway Postgres, `-- --ignored
+  pg_`: "test result: ok. 8 passed; 0 failed".
 
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
@@ -505,8 +514,8 @@ Do next, in the tracker's order (§ "Left — an agent can do it"):
    § In progress).
 2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
    apps (fix shape in the tracker).
-3. Cloud service hardening — items 12, 13, 15, 16 and the rest of 17 are
-   open (11, 14 and parts of 17 are done) — test first, then the HTTP smoke
+3. Cloud service hardening — items 15, 16 and the rest of 17 are
+   open (11–14 and parts of 17 are done) — test first, then the HTTP smoke
    on the isolated stack.
 4. Khaynjo app cloud fixes, then the Khaynjo site.
 Report test verdicts verbatim and say what was not run. When everything an
