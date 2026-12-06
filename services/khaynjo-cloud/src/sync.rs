@@ -35,6 +35,7 @@ const MAX_SHOP_NAME_CHARS: usize = 120;
 const MSG_INVALID_BOOKS_ID: &str = "books_id is not a shop id";
 const MSG_INVALID_DEVICE_ID: &str = "device_id is not a device id";
 const MSG_DEVICE_REVOKED: &str = "this device was revoked for this shop";
+const MSG_DEVICE_NOT_REGISTERED: &str = "device is not registered for this shop";
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
@@ -408,7 +409,7 @@ async fn acquire_lease(
         db::LeaseTake::DeviceNotRegistered => Err(api::refuse(
             StatusCode::BAD_REQUEST,
             code::DEVICE_NOT_REGISTERED,
-            "device is not registered for this shop",
+            MSG_DEVICE_NOT_REGISTERED,
         )),
     }
 }
@@ -460,16 +461,29 @@ async fn push_events(
     // Safety: refuse push from empty-feeling clients that somehow send wipe markers.
     // (Client orientation handles empty DB; this is belt-and-braces.)
 
-    let revoked: Option<chrono::DateTime<Utc>> =
+    // The device must be registered for this shop — as for the lease — and
+    // not revoked. (A push from a device the shop never saw used to be
+    // stored, and its lease renewal below then failed on the (shop, device)
+    // key.)
+    let device: Option<Option<chrono::DateTime<Utc>>> =
         sqlx::query_scalar("SELECT revoked_at FROM devices WHERE device_id = $1 AND books_id = $2")
             .bind(device_id)
             .bind(books_id)
             .fetch_optional(&state.pool)
             .await
-            .map_err(|e| api::internal("look the device up", e))?
-            .flatten();
-    if revoked.is_some() {
-        return Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED));
+            .map_err(|e| api::internal("look the device up", e))?;
+    match device {
+        None => {
+            return Err(api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::DEVICE_NOT_REGISTERED,
+                MSG_DEVICE_NOT_REGISTERED,
+            ))
+        }
+        Some(Some(_revoked_at)) => {
+            return Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED))
+        }
+        Some(None) => {}
     }
 
     // Soft lease check: prefer holder, but allow push if lease expired / missing
@@ -608,7 +622,7 @@ async fn push_events(
         .execute(&state.pool)
         .await;
     let expires = Utc::now() + Duration::seconds(LEASE_TTL_SECS);
-    let _ = sqlx::query(
+    let renewed = sqlx::query(
         r#"
         INSERT INTO writer_leases (books_id, device_id, expires_at, updated_at)
         VALUES ($1, $2, $3, now())
@@ -623,6 +637,10 @@ async fn push_events(
     .bind(expires)
     .execute(&state.pool)
     .await;
+    if let Err(e) = renewed {
+        // The events are stored; only the lease was not extended.
+        tracing::warn!(error = %e, %books_id, %device_id, "push: the writer lease was not renewed");
+    }
 
     let head_seq: i64 =
         sqlx::query_scalar("SELECT COALESCE(MAX(seq), 0) FROM book_events WHERE books_id = $1")

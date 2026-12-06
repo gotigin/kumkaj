@@ -783,3 +783,59 @@ async fn pg_fingerprint_is_gated_like_pull() {
     api.ok("GET", &format!("{b}/status"), owner, None).await;
     api.device(owner, shop).await;
 }
+
+/// A push is the device's work, so the device must be registered for **this**
+/// shop (the lease already asks that). A push from a device id the shop has
+/// never seen used to be stored, and its lease renewal then failed silently
+/// on the (shop, device) key.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_push_from_an_unregistered_device_is_refused() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let shop = api.shop(owner, Some("Shop")).await;
+    let other_shop = api.shop(owner, Some("Other shop")).await;
+    api.entitle(owner, shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    api.entitle(owner, other_shop, "live_cloud", Utc::now() + Duration::days(300)).await;
+    let push = format!("/v1/sync/books/{shop}/push");
+    let one_event = |device: Uuid| {
+        json!({ "device_id": device, "events": [
+            { "event_id": Uuid::new_v4(), "event_type": "sale.finalize", "payload": { "n": 1 } }
+        ] })
+    };
+    let events_held = || async {
+        let fp = api.ok("GET", &format!("/v1/sync/books/{shop}/fingerprint"), owner, None).await;
+        fp["event_count"].as_i64().unwrap()
+    };
+
+    // Never registered anywhere.
+    let stranger = Uuid::new_v4();
+    refused(
+        "push from a device never registered",
+        api.send("POST", &push, Some(owner), Some(one_event(stranger))).await,
+        400,
+        "device_not_registered",
+    );
+    // Registered for another shop of the same account only.
+    let elsewhere = api.device(owner, other_shop).await;
+    refused(
+        "push from a device registered for another shop",
+        api.send("POST", &push, Some(owner), Some(one_event(elsewhere))).await,
+        400,
+        "device_not_registered",
+    );
+    assert_eq!(events_held().await, 0, "a refused push stored nothing");
+
+    // Registered here: stored, and the push renews this device's lease.
+    let till = api.device(owner, shop).await;
+    let pushed = api.ok("POST", &push, owner, Some(one_event(till))).await;
+    assert_eq!(pushed["accepted"], json!(1));
+    assert_eq!(events_held().await, 1);
+    let holder: Uuid = sqlx::query_scalar("SELECT device_id FROM writer_leases WHERE books_id = $1")
+        .bind(shop)
+        .fetch_one(&api.pool)
+        .await
+        .unwrap();
+    assert_eq!(holder, till, "the push renewed the lease for the device that pushed");
+}

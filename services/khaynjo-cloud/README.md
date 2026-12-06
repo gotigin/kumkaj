@@ -175,7 +175,7 @@ the client gets `internal` or `gateway`.
 | `books_not_found` | 404 | no such shop on this account (unknown, or another account's) |
 | `books_other_account` | 409 on `POST /v1/sync/books`, 400 in billing | the shop is registered to another account |
 | `device_revoked` | 403 | the device was revoked for this shop |
-| `device_not_registered` | 400 | lease asked for a device that never registered (`…/devices` comes first) |
+| `device_not_registered` | 400 | lease or push for a device not registered for this shop (`…/devices` comes first) |
 | `lease_held` | 409 | push while another device holds the writer lease |
 | `batch_too_large` | 400 | more than 200 events in one push |
 | `billing_disabled` | 503 | billing is switched off on this API |

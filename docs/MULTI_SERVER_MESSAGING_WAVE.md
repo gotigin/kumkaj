@@ -269,10 +269,12 @@ cloud code)**
     `ended` (no grace window, as checkout already treats it); three codes
     beyond the brief (`not_found`, `method_not_allowed`, `no_subscription`);
     a database failure while a paid shop row is written stays 502
-    `gateway`. Found while checking it, not fixed yet: a push from a device
-    that is not registered for the shop is accepted (only "not revoked" is
-    checked), and the lease renewal at its end then fails silently — the app
-    always registers first, so the route can refuse it.
+    `gateway`. Found while checking it and ~~fixed 2026-12-06~~: a push
+    from a device not registered for the shop was stored (only "not revoked"
+    was checked) and its lease renewal then failed silently; it is now
+    refused like the lease (400 `device_not_registered`; the app always
+    registers first). Test `pg_a_push_from_an_unregistered_device_is_refused`
+    (failed first: "was not refused (200 …)").
 
 **Khaynjo site**
 
@@ -355,8 +357,8 @@ copies the link.
   event and device keys (15), the support credit (16), the error bodies,
   the readable entitlement and the HTTP smoke (the rest of 17). The
   agreed shape of each fix is in § Fix shapes below. Open: an independent
-  review of the whole service change, and the push from an unregistered
-  device (end of item 17).
+  review of the whole service change (running 2026-12-06; reports go to
+  `target/ms-wave/review/`).
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of
@@ -613,6 +615,10 @@ throwaway Postgres, `-- --ignored pg_ --test-threads=1`: "test result: ok.
 API on its own port and its own fresh database (mock billing, dev tokens,
 mail off, `PSQL` set): "checks: 88 passed, 0 failed, 0 skipped" — "SHOP
 SMOKE PASSED (mock billing + dev tokens — proves this harness only)".
+After the push from an unregistered device was refused (same day): `cargo
+test` "test result: ok. 28 passed; 0 failed; 18 ignored"; Postgres "test
+result: ok. 18 passed; 0 failed"; shop-smoke again "checks: 88 passed, 0
+failed, 0 skipped".
 
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
@@ -687,22 +693,22 @@ the lock-screen sign-in (item 4); Khaynjo's app-side cloud fixes (items
 5–9, 10 in its first wordless form); the cloud service hardening (items
 11–17, smoke 88/88 on an isolated stack); the site's checkout fixes
 without new texts (items 18–19; a headless run of the real pages against a
-stand-in API, 63 checks).
+stand-in API, 63 checks); a push from an unregistered device refused.
 
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
-1. Cloud: a push from a device not registered for the shop must be refused
-   (`device_not_registered`, end of item 17) — test first.
-2. Independent reviews (fresh agents, given the diff, not conclusions): the
+1. Independent reviews (fresh agents, given the diff, not conclusions): the
    cloud service change since `e9a364d8`; the site change; the app-side
-   changes (SMS worker, lock-screen sign-in, sync fixes). Repair what is
+   changes (SMS worker, lock-screen sign-in, sync fixes). Three were started
+   2026-12-06 and write to target/ms-wave/review/{cloud,apps,site}.md — if
+   those files exist, read them instead of reviewing again. Repair what is
    confirmed, each with a failing test first.
-3. Khaynjo's sync round against an isolated API: start the API (tracker §
+2. Khaynjo's sync round against an isolated API: start the API (tracker §
    How to continue), then `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
    cargo test -p kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`.
-4. The site in a headless browser against the isolated API instead of the
+3. The site in a headless browser against the isolated API instead of the
    stand-in (scratch script of the site stage: target/ms-wave/site/smoke/run.mjs).
-5. Full suites of all four apps (the last full run is r12; the two
+4. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
