@@ -54,7 +54,9 @@ readable by its owner only, `ensure` keeps a changed shop name, what the
 entitlement gates, that one shop's pushes take turns (holding no connection
 while they wait, refused at once when they would be refused, busy after
 5 s) and what a push quarantines, and what confirm and the Paddle webhook
-activate (and what they leave alone).
+activate (and what they leave alone). The tests do not depend on each
+other's rows, logs or lock waits, so they also pass run side by side
+(without `--test-threads=1`).
 
 `scripts/shop-smoke.sh` asks an API that is **already running** the same
 per-shop contract with curl: two accounts, three shops, mock checkout, each

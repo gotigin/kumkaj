@@ -1792,10 +1792,12 @@ mod pg_tests {
         assert_eq!(checkout_by_id(&pool, older).await.unwrap().unwrap().status, "superseded");
 
         // Reported again (another event, or the same one): superseded again,
-        // and nothing is written.
+        // and nothing is written. (The events counted are this checkout's —
+        // every event id here ends with its id — so a test running beside
+        // this one cannot change the count.)
         let snapshot = |pool: PgPool| async move {
             sqlx::query_as::<_, (String, Option<DateTime<Utc>>, i64)>(
-                "SELECT status, completed_at, (SELECT count(*) FROM billing_events) FROM billing_checkouts WHERE checkout_id = $1",
+                "SELECT status, completed_at, (SELECT count(*) FROM billing_events WHERE event_id LIKE '%' || $1::text) FROM billing_checkouts WHERE checkout_id = $1",
             )
             .bind(older)
             .fetch_one(&pool)
@@ -2261,21 +2263,29 @@ mod pg_tests {
         id
     }
 
-    /// Waits until a session of this database waits for a lock.
-    async fn until_someone_waits_for_a_lock(pool: &PgPool) {
+    /// The session `conn` is (for `until_blocked_by`).
+    async fn backend_pid(conn: &mut sqlx::PgConnection) -> i32 {
+        sqlx::query_scalar("SELECT pg_backend_pid()").fetch_one(conn).await.unwrap()
+    }
+
+    /// Waits until a session waits for a lock that session `holder` holds
+    /// (`pg_blocking_pids`). Any session waiting for any lock used to do: a
+    /// test running beside this one could end the wait before this test's
+    /// own session waited, and the checks after it then tested nothing.
+    async fn until_blocked_by(pool: &PgPool, holder: i32) {
         for _ in 0..200 {
-            let waiting: i64 = sqlx::query_scalar(
-                "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'",
-            )
-            .fetch_one(pool)
-            .await
-            .unwrap();
+            let waiting: i64 =
+                sqlx::query_scalar("SELECT count(*) FROM pg_stat_activity WHERE $1 = ANY(pg_blocking_pids(pid))")
+                    .bind(holder)
+                    .fetch_one(pool)
+                    .await
+                    .unwrap();
             if waiting > 0 {
                 return;
             }
             tokio::time::sleep(std::time::Duration::from_millis(25)).await;
         }
-        panic!("no session waited for a lock within 5 seconds");
+        panic!("no session waited for a lock of session {holder} within 5 seconds");
     }
 
     /// Confirm after Paddle was asked — the transaction is made up here, so
@@ -2516,11 +2526,12 @@ mod pg_tests {
             .execute(&mut *reserving)
             .await
             .unwrap();
+        let holder = backend_pid(&mut reserving).await;
         let activation = tokio::spawn({
             let pool = pool.clone();
             async move { activate(&pool, owner, "live_cloud", paid, &format!("pay.{paid}")).await }
         });
-        until_someone_waits_for_a_lock(&pool).await;
+        until_blocked_by(&pool, holder).await;
 
         // The activation waits for the account's row holding neither the checkout nor the shop.
         for (what, sql, id) in [
@@ -2584,13 +2595,14 @@ mod pg_tests {
         .await
         .unwrap();
         mark_checkout_completed(&mut activation, a_id).await.unwrap();
+        let holder = backend_pid(&mut activation).await;
 
         // B's checkout starts meanwhile and reaches the lock.
         let b = tokio::spawn({
             let pool = pool.clone();
             async move { start(&pool, owner, "live_cloud", Some(shop_b)).await }
         });
-        until_someone_waits_for_a_lock(&pool).await;
+        until_blocked_by(&pool, holder).await;
         activation.commit().await.unwrap();
         let b = b.await.unwrap();
         assert_eq!(b.support_credit_paise, 0, "the support year was credited to A and again to B: {b:?}");

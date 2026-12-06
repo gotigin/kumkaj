@@ -8,7 +8,7 @@
 //! ```
 
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, Once};
+use std::sync::{Arc, Mutex, Once, OnceLock};
 
 use chrono::{DateTime, Duration, Utc};
 use hmac::{Hmac, Mac};
@@ -276,9 +276,13 @@ async fn fake_paddle(transaction: Value) -> (String, Arc<AtomicUsize>) {
     (base, asked)
 }
 
-/// What the service logs at warning level and above, from now until the
-/// guard is dropped (this thread only — a `#[tokio::test]` runs the API on
-/// it).
+/// What the service logs at warning level and above, from every thread of
+/// this test binary: one global subscriber, set by the first test that asks.
+/// A test finds its own lines by an id no other test uses. (A subscriber for
+/// the test's own thread missed lines when tests ran side by side: with it
+/// the only subscriber, tracing settles whether a log line is on by asking
+/// the thread that reaches the line first — another test's thread, which has
+/// none, so the line stayed off for good.)
 struct Logs(Arc<Mutex<Vec<u8>>>);
 
 struct LogsWriter(Arc<Mutex<Vec<u8>>>);
@@ -295,15 +299,20 @@ impl std::io::Write for LogsWriter {
 }
 
 impl Logs {
-    fn capture() -> (Logs, tracing::subscriber::DefaultGuard) {
-        let kept = Arc::new(Mutex::new(Vec::new()));
-        let writer = kept.clone();
-        let subscriber = tracing_subscriber::fmt()
-            .with_ansi(false)
-            .with_max_level(tracing::Level::WARN)
-            .with_writer(move || LogsWriter(writer.clone()))
-            .finish();
-        (Logs(kept), tracing::subscriber::set_default(subscriber))
+    fn capture() -> Logs {
+        static KEPT: OnceLock<Arc<Mutex<Vec<u8>>>> = OnceLock::new();
+        let kept = KEPT.get_or_init(|| {
+            let kept = Arc::new(Mutex::new(Vec::new()));
+            let writer = kept.clone();
+            let subscriber = tracing_subscriber::fmt()
+                .with_ansi(false)
+                .with_max_level(tracing::Level::WARN)
+                .with_writer(move || LogsWriter(writer.clone()))
+                .finish();
+            tracing::subscriber::set_global_default(subscriber).expect("no other global subscriber in these tests");
+            kept
+        });
+        Logs(kept.clone())
     }
 
     /// The line that mentions `needle`.
@@ -1494,7 +1503,7 @@ async fn pg_another_apps_payment_is_not_ours() {
 #[tokio::test]
 #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
 async fn pg_a_renewal_is_logged_and_not_applied() {
-    let (logs, _logging) = Logs::capture();
+    let logs = Logs::capture();
     let secret = "pdl_ntfsec_test";
     let api = &Api::start(&paddle_webhook_only(secret)).await;
     let owner = someone("owner");
