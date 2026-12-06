@@ -590,8 +590,24 @@ tests in the binary, integration), verbatim:
 exit 1 with three texts outside an ℹ that are not in its allowlist —
 `sms_status_label` "No phone paired — SMS stays queued" (this wave: shorten
 it or allow it; the words are in 110 packs), and two older empty-state lines
-an empty shop shows (`drafts_empty`, `stock_empty`). Kirano exit 0 (it has
-no allowlist yet).
+an empty shop shows (`drafts_empty`, `stock_empty`). ~~Kirano exit 0~~ — that
+run, like every run of the script in Kirano, Tabiyat and Moklanjo before
+2026-12-06, walked **no screen**: the unlock clicked a fixed point that
+missed their PIN field (a text field carries `"val"`, not `"t"`, so it could
+not be clicked by id), and an empty walk still exited 0. Fixed in the script
+(the PIN field is clicked by its id; an empty walk exits 2). Rerun the same
+day on a copy of a new empty shop per app (logs `target/ms-wave/r15/inv/`):
+Khaynjo exit 1, 23 screens, the same three lines; Kirano exit 0, 18
+screens; Tabiyat exit 0, 19 screens; Moklanjo exit 0, 22 screens (these
+three have no allowlist, so they cannot fail — their lists were read by
+hand). This wave's only text outside an ℹ is `sms_status_label` (Kirano and
+Tabiyat as in Khaynjo; Moklanjo's walk stops after Settings → Backup, so its
+Local SMS row was not reached — same words). Older lines seen, not this
+wave: `stock_empty` (Kirano, Tabiyat), `template_info` and
+`client_template_info` (Kirano, Tabiyat), `country_hint` and the "type a
+name and tap Start tracking" line in Moklanjo's inventory, and Moklanjo's
+day close shows a raw value: "Business day: until_day_close · continues
+until Record day close".
 
 Not run: journey / visual-baseline / cert tiers,
 Android, Windows, `dist/` packages (not rebuilt), the sites, anything hosted.

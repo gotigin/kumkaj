@@ -57,10 +57,13 @@ widgets() { # id<TAB>type<TAB>x<TAB>y<TAB>w<TAB>h<TAB>text
     sed -E 's/"i":"([^"]*)","ty":"([^"]*)","r":\[([^,]*),([^,]*),([^,]*),([^]]*)\],"w":[0-9]*,"t":"(.*)"$/\1\t\2\t\3\t\4\t\5\t\6\t\7/'
 }
 clk() { # click the first visible widget with this id
+  # By its rect alone: a text field carries "val", not "t", so `widgets`
+  # never lists it (the PIN field could not be clicked).
   local line x y w h
-  line=$(widgets | awk -F'\t' -v id="$1" '$1 == id {print; exit}')
+  line=$(r snap | tr '}' '\n' | grep -o "\"i\":\"$1\",\"ty\":\"[^\"]*\",\"r\":\[[^]]*\]" | head -1 |
+    sed -E 's/.*"r":\[([^,]*),([^,]*),([^,]*),([^]]*)\]$/\1\t\2\t\3\t\4/')
   [[ -z "$line" ]] && return 1
-  IFS=$'\t' read -r _ _ x y w h _ <<<"$line"
+  IFS=$'\t' read -r x y w h <<<"$line"
   r "click?x=$(( ${x%.*} + ${w%.*} / 2 ))&y=$(( ${y%.*} + ${h%.*} / 2 ))&wait=1" >/dev/null
 }
 long() { widgets | awk -F'\t' -v n="$MIN" '$2 != "InfoHelp" && $2 != "Button" && length($7) >= n {print $1 "\t" $2 "\t" $7}'; }
@@ -76,7 +79,10 @@ done
 sleep 3
 clk device_role_server_on || clk device_role_server
 sleep 3
-r "click?x=600&y=284&wait=1" >/dev/null; r "t?t=$PIN" >/dev/null; sleep 0.3; clk pin_ok; sleep 4
+# The PIN field by its id: the fixed point (600, 284) missed it in Kirano,
+# Tabiyat and Moklanjo, so they stayed locked and the walk found no screen.
+clk lock_pin_input || r "click?x=600&y=284&wait=1" >/dev/null
+r "t?t=$PIN" >/dev/null; sleep 0.3; clk pin_ok; sleep 4
 {
   rails=$(widgets | awk -F'\t' '$1 ~ /^rail_/ && $2 == "Button" {print $1 "\t" $7}')
   while IFS=$'\t' read -r id label; do
@@ -109,6 +115,13 @@ r "click?x=600&y=284&wait=1" >/dev/null; r "t?t=$PIN" >/dev/null; sleep 0.3; clk
     fi
   done <<<"$rails"
 } | tee "$OUT/inventory.txt"
+
+# A walk that saw no screen proves nothing (until 2026-12-06 three apps
+# "passed" that way: the unlock had missed the PIN field).
+if ! grep -q "^## " "$OUT/inventory.txt"; then
+  echo "walked no screen — the unlock or the sidebar was not found (see $OUT/app.log)" >&2
+  exit 2
+fi
 
 allow="$ROOT/apps/$APP/cert/ui-text-allowlist.txt"
 if [[ -f "$allow" ]]; then
