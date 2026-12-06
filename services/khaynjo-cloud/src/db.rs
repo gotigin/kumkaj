@@ -68,6 +68,46 @@ pub struct ShopEntitlementRow {
     pub includes_live_cloud: bool,
 }
 
+impl ShopEntitlementRow {
+    /// What the entitlement rules look at.
+    pub fn snap(&self) -> crate::entitlement::EntitlementSnap {
+        crate::entitlement::EntitlementSnap {
+            includes_live_cloud: self.includes_live_cloud,
+            status: self.status.clone(),
+            ends_at: self.ends_at,
+        }
+    }
+}
+
+/// A shop as its owner reads it: how much its cloud diary holds, and its
+/// entitlement row if it has one.
+#[derive(Debug, Clone)]
+pub struct BookOverview {
+    pub books_id: Uuid,
+    pub display_name: Option<String>,
+    pub event_count: i64,
+    pub head_seq: i64,
+    pub entitlement: Option<ShopEntitlementRow>,
+}
+
+/// Why a shop's entitlement was not written.
+#[derive(Debug)]
+pub enum ShopWriteError {
+    /// The shop, or the row it already has, belongs to another account.
+    OtherAccount,
+    /// The cloud has never seen this shop (no `books` row).
+    NotRegistered,
+    /// The write would have reached another shop's row.
+    SiblingOverwrite,
+    Db(sqlx::Error),
+}
+
+impl From<sqlx::Error> for ShopWriteError {
+    fn from(value: sqlx::Error) -> Self {
+        Self::Db(value)
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct SubscriptionRow {
     pub plan_id: String,
@@ -861,7 +901,7 @@ pub async fn upsert_shop_entitlement(
     speed_mbps: Option<f64>,
     support_included: bool,
     configured_price_inr_paise: Option<i64>,
-) -> Result<(), sqlx::Error> {
+) -> Result<(), ShopWriteError> {
     let siblings: Vec<Uuid> = sqlx::query_scalar(
         r#"
         SELECT books_id FROM shop_entitlements
@@ -874,12 +914,10 @@ pub async fn upsert_shop_entitlement(
     .await?;
     let touched = [books_id];
     if siblings.iter().any(|id| touched.contains(id)) {
-        return Err(sqlx::Error::Protocol(
-            crate::entitlement::MSG_SIBLING_OVERWRITE.into(),
-        ));
+        return Err(ShopWriteError::SiblingOverwrite);
     }
     crate::entitlement::assert_shop_write_isolated(books_id, &touched)
-        .map_err(|m| sqlx::Error::Protocol(m.into()))?;
+        .map_err(|_| ShopWriteError::SiblingOverwrite)?;
 
     // Guard: another account must not overwrite this books_id.
     let existing_owner: Option<Uuid> =
@@ -889,9 +927,7 @@ pub async fn upsert_shop_entitlement(
             .await?;
     if let Some(owner) = existing_owner {
         if owner != account_id {
-            return Err(sqlx::Error::Protocol(
-                "shop_entitlement owned by another account".into(),
-            ));
+            return Err(ShopWriteError::OtherAccount);
         }
     }
     let book_owner: Option<Uuid> =
@@ -901,16 +937,8 @@ pub async fn upsert_shop_entitlement(
             .await?;
     match book_owner {
         Some(owner) if owner == account_id => {}
-        Some(_) => {
-            return Err(sqlx::Error::Protocol(
-                "books_id owned by another account".into(),
-            ));
-        }
-        None => {
-            return Err(sqlx::Error::Protocol(
-                "books_id not registered — ensure the shop before checkout".into(),
-            ));
-        }
+        Some(_) => return Err(ShopWriteError::OtherAccount),
+        None => return Err(ShopWriteError::NotRegistered),
     }
 
     sqlx::query(
@@ -991,12 +1019,124 @@ pub async fn sync_decision(
     op: crate::entitlement::SyncOp,
 ) -> Result<crate::entitlement::SyncGate, sqlx::Error> {
     let row = shop_entitlement_for(pool, books_id).await?;
-    let snap = row.as_ref().map(|r| crate::entitlement::EntitlementSnap {
-        includes_live_cloud: r.includes_live_cloud,
-        status: r.status.clone(),
-        ends_at: r.ends_at,
-    });
+    let snap = row.as_ref().map(ShopEntitlementRow::snap);
     Ok(crate::entitlement::gate_sync(Utc::now(), snap.as_ref(), op))
+}
+
+/// The shops of one account, oldest first, each with its entitlement row —
+/// or only `only`, when that shop is this account's. Another account's shop
+/// is never in the result: the list and the status of a shop are both read
+/// through here, so neither can show a shop to someone who does not own it.
+pub async fn books_overview(
+    pool: &PgPool,
+    account_id: Uuid,
+    only: Option<Uuid>,
+) -> Result<Vec<BookOverview>, sqlx::Error> {
+    let rows = sqlx::query(
+        r#"
+        SELECT b.books_id, b.display_name,
+               COALESCE((SELECT COUNT(*) FROM book_events ev WHERE ev.books_id = b.books_id), 0) AS event_count,
+               COALESCE((SELECT MAX(seq) FROM book_events ev WHERE ev.books_id = b.books_id), 0) AS head_seq,
+               e.account_id AS ent_account_id, e.plan_id, e.status, e.started_at, e.ends_at,
+               e.quota_gb, e.speed_mbps, e.support_included,
+               p.includes_live_cloud
+        FROM books b
+        LEFT JOIN shop_entitlements e ON e.books_id = b.books_id
+        LEFT JOIN plans p ON p.plan_id = e.plan_id
+        WHERE b.account_id = $1 AND ($2::uuid IS NULL OR b.books_id = $2)
+        ORDER BY b.created_at, b.books_id
+        "#,
+    )
+    .bind(account_id)
+    .bind(only)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| {
+            let books_id: Uuid = r.get("books_id");
+            // No entitlement row: every column of the join is NULL.
+            let entitlement = r.get::<Option<String>, _>("plan_id").map(|plan_id| ShopEntitlementRow {
+                books_id,
+                account_id: r.get("ent_account_id"),
+                plan_id,
+                status: r.get("status"),
+                started_at: r.get("started_at"),
+                ends_at: r.get("ends_at"),
+                quota_gb: r.get("quota_gb"),
+                speed_mbps: r.get("speed_mbps"),
+                support_included: r.get("support_included"),
+                includes_live_cloud: r.get("includes_live_cloud"),
+            });
+            BookOverview {
+                books_id,
+                display_name: r.get("display_name"),
+                event_count: r.get("event_count"),
+                head_seq: r.get("head_seq"),
+                entitlement,
+            }
+        })
+        .collect())
+}
+
+/// What registering a shop came to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BookEnsured {
+    Created,
+    /// Already this account's shop.
+    Existing,
+    /// Another account registered this id first: it stays theirs.
+    OtherAccount,
+}
+
+/// Register a shop for an account, or meet it again. The first account to
+/// present an id owns it (one statement decides, so two first calls at the
+/// same moment cannot both insert). `display_name` — already cleaned by the
+/// caller — is kept for a new shop, and for a known one when it is given and
+/// differs from the stored name; a name that did not change leaves the row
+/// alone.
+pub async fn ensure_book(
+    pool: &PgPool,
+    account_id: Uuid,
+    books_id: Uuid,
+    display_name: Option<&str>,
+) -> Result<BookEnsured, sqlx::Error> {
+    // No conflict target: the table has two unique keys (the id, and the
+    // id with its account) and a second caller may meet either.
+    let created = sqlx::query(
+        r#"
+        INSERT INTO books (books_id, account_id, display_name)
+        VALUES ($1, $2, $3)
+        ON CONFLICT DO NOTHING
+        "#,
+    )
+    .bind(books_id)
+    .bind(account_id)
+    .bind(display_name)
+    .execute(pool)
+    .await?
+    .rows_affected()
+        > 0;
+    if created {
+        return Ok(BookEnsured::Created);
+    }
+    if book_owner(pool, books_id).await? != Some(account_id) {
+        return Ok(BookEnsured::OtherAccount);
+    }
+    if let Some(name) = display_name {
+        sqlx::query(
+            r#"
+            UPDATE books SET display_name = $3, updated_at = now()
+            WHERE books_id = $1 AND account_id = $2 AND display_name IS DISTINCT FROM $3
+            "#,
+        )
+        .bind(books_id)
+        .bind(account_id)
+        .bind(name)
+        .execute(pool)
+        .await?;
+    }
+    Ok(BookEnsured::Existing)
 }
 
 pub async fn subscription_for(
@@ -1090,7 +1230,7 @@ mod pg_tests {
         account_id: Uuid,
         plan: &str,
         ends_at: DateTime<Utc>,
-    ) -> Result<(), sqlx::Error> {
+    ) -> Result<(), ShopWriteError> {
         let mut conn = pool.acquire().await?;
         upsert_shop_entitlement(
             &mut conn,
@@ -1532,11 +1672,15 @@ mod pg_tests {
         assert_eq!(got, (650_000, 250_000));
     }
 
+    /// The denial the tests name by its status and sentence.
     fn deny(http_status: u16, message: &'static str) -> SyncGate {
-        SyncGate::Deny {
-            http_status,
-            message,
-        }
+        use crate::entitlement::{ENDED, NO_ENTITLEMENT, NO_LIVE_SYNC, RETRIEVE_ONLY};
+        let denial = [NO_ENTITLEMENT, ENDED, NO_LIVE_SYNC, RETRIEVE_ONLY]
+            .into_iter()
+            .find(|d| d.message == message)
+            .expect("a denial the gate makes");
+        assert_eq!(denial.http_status, http_status, "{message}");
+        SyncGate::Deny(denial)
     }
 
     #[tokio::test]
@@ -1636,5 +1780,148 @@ mod pg_tests {
             sync_decision(&pool, shop, SyncOp::Pull).await.unwrap(),
             deny(402, MSG_ENDED)
         );
+    }
+
+    /// What an owner reads (`GET /v1/sync/books`, and `…/status` for one
+    /// shop): each shop of the account with its own entitlement row, a shop
+    /// nothing was bought for with none — and nothing at all of them for
+    /// another account. No route returned a shop's entitlement before.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_the_shop_list_carries_each_shops_own_entitlement() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let stranger = account(&pool).await;
+        let paid = book(&pool, owner).await;
+        let unpaid = book(&pool, owner).await;
+        let ends = Utc::now() + Duration::days(300);
+        entitle(&pool, paid, owner, "live_cloud", ends).await.unwrap();
+        let till = device(&pool, owner, paid).await;
+        for _ in 0..2 {
+            push_event(&pool, paid, till, Uuid::new_v4()).await.unwrap();
+        }
+
+        let list = books_overview(&pool, owner, None).await.unwrap();
+        assert_eq!(
+            list.iter().map(|b| b.books_id).collect::<Vec<_>>(),
+            vec![paid, unpaid],
+            "the account's shops, oldest first"
+        );
+        let (first, second) = (&list[0], &list[1]);
+        assert_eq!(first.display_name.as_deref(), Some("shop"));
+        assert_eq!(first.event_count, 2);
+        assert!(first.head_seq > 0);
+        let row = first.entitlement.as_ref().expect("the paid shop's row");
+        assert_eq!((row.books_id, row.account_id), (paid, owner));
+        assert_eq!((row.plan_id.as_str(), row.status.as_str()), ("live_cloud", "active"));
+        assert!(row.includes_live_cloud);
+        assert_eq!((row.quota_gb, row.speed_mbps), (Some(10), Some(2.5)));
+        let end = row.ends_at.expect("an end date");
+        assert!((end - ends).num_milliseconds().abs() < 1, "{end} is not {ends}");
+        // What the list says is what the gate does, and what messaging may do.
+        let now = Utc::now();
+        assert_eq!(crate::entitlement::term_state(now, &row.snap()).as_str(), "live");
+        assert_eq!(sync_decision(&pool, paid, SyncOp::Push).await.unwrap(), SyncGate::Allow);
+        assert!(crate::entitlement::messaging_allowed(now, Some(&row.snap())));
+
+        assert!(second.entitlement.is_none(), "a shop nothing was bought for has no entitlement");
+        assert_eq!((second.event_count, second.head_seq), (0, 0));
+        assert!(!crate::entitlement::messaging_allowed(now, None));
+
+        // One shop (the status route): the same row, and only for its owner.
+        let one = books_overview(&pool, owner, Some(paid)).await.unwrap();
+        assert_eq!(one.len(), 1);
+        assert_eq!(one[0].books_id, paid);
+        assert_eq!(one[0].entitlement.as_ref().map(|e| e.plan_id.as_str()), Some("live_cloud"));
+
+        // Another account sees neither shop — in its list, or asked for by id.
+        assert!(books_overview(&pool, stranger, None).await.unwrap().is_empty());
+        for shop in [paid, unpaid] {
+            assert!(
+                books_overview(&pool, stranger, Some(shop)).await.unwrap().is_empty(),
+                "another account was shown a shop it does not own"
+            );
+        }
+        let theirs = book(&pool, stranger).await;
+        let list = books_overview(&pool, stranger, None).await.unwrap();
+        assert_eq!(list.iter().map(|b| b.books_id).collect::<Vec<_>>(), vec![theirs]);
+        assert!(list[0].entitlement.is_none());
+
+        // Support only shows as what it is: a row without live cloud.
+        entitle(&pool, unpaid, owner, "support_only", ends).await.unwrap();
+        let list = books_overview(&pool, owner, None).await.unwrap();
+        let row = list[1].entitlement.as_ref().expect("the support-only row");
+        assert_eq!(row.plan_id, "support_only");
+        assert!(!row.includes_live_cloud && row.support_included);
+        assert!(!crate::entitlement::messaging_allowed(now, Some(&row.snap())));
+        // ... and the first shop's row is still its own.
+        assert_eq!(list[0].entitlement.as_ref().map(|e| e.plan_id.as_str()), Some("live_cloud"));
+    }
+
+    /// `POST /v1/sync/books`: the first account to present an id owns the
+    /// shop; its name is kept when it is given and differs. The name used to
+    /// be written on every call (an empty one blanked it), and the shop was
+    /// looked up and then inserted, so two first calls could collide.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_ensuring_a_shop_keeps_its_owner_and_a_changed_name() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let stranger = account(&pool).await;
+        let shop = Uuid::new_v4();
+        let stored = |pool: PgPool| async move {
+            sqlx::query_as::<_, (Uuid, Option<String>, DateTime<Utc>)>(
+                "SELECT account_id, display_name, updated_at FROM books WHERE books_id = $1",
+            )
+            .bind(shop)
+            .fetch_one(&pool)
+            .await
+            .unwrap()
+        };
+
+        assert_eq!(ensure_book(&pool, owner, shop, Some("Tea Stall")).await.unwrap(), BookEnsured::Created);
+        let first = stored(pool.clone()).await;
+        assert_eq!((first.0, first.1.as_deref()), (owner, Some("Tea Stall")));
+
+        // No name, or the same name: the row is left alone.
+        for name in [None, Some("Tea Stall")] {
+            assert_eq!(ensure_book(&pool, owner, shop, name).await.unwrap(), BookEnsured::Existing);
+            assert_eq!(stored(pool.clone()).await, first, "ensure with {name:?} touched the row");
+        }
+        // A changed name is stored.
+        assert_eq!(
+            ensure_book(&pool, owner, shop, Some("Tea Stall & Snacks")).await.unwrap(),
+            BookEnsured::Existing
+        );
+        let renamed = stored(pool.clone()).await;
+        assert_eq!(renamed.1.as_deref(), Some("Tea Stall & Snacks"));
+        assert!(renamed.2 > first.2);
+
+        // Another account: refused, and nothing of the shop changes.
+        assert_eq!(
+            ensure_book(&pool, stranger, shop, Some("Mine now")).await.unwrap(),
+            BookEnsured::OtherAccount
+        );
+        assert_eq!(stored(pool.clone()).await, renamed);
+
+        // Two first calls at the same moment: one creates, the other meets
+        // the shop — whether it is the same account or another.
+        for _ in 0..20 {
+            let id = Uuid::new_v4();
+            let (a, b) = tokio::join!(ensure_book(&pool, owner, id, None), ensure_book(&pool, owner, id, None));
+            let mut got = [a.unwrap(), b.unwrap()];
+            got.sort_by_key(|g| *g != BookEnsured::Created);
+            assert_eq!(got, [BookEnsured::Created, BookEnsured::Existing]);
+
+            let id = Uuid::new_v4();
+            let (a, b) = tokio::join!(ensure_book(&pool, owner, id, None), ensure_book(&pool, stranger, id, None));
+            let (a, b) = (a.unwrap(), b.unwrap());
+            let winner = match (a, b) {
+                (BookEnsured::Created, BookEnsured::OtherAccount) => owner,
+                (BookEnsured::OtherAccount, BookEnsured::Created) => stranger,
+                other => panic!("two accounts asked for one new shop id: {other:?}"),
+            };
+            assert_eq!(book_owner(&pool, id).await.unwrap(), Some(winner));
+        }
     }
 }

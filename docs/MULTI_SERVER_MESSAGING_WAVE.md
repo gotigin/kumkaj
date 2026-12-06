@@ -48,7 +48,7 @@ is `multi-server-messaging-wave`; nothing of it is deployed anywhere.
 |---|---|---|
 | 0 | Docs and rule say "several shops per install" | **Done** |
 | 1 | Several shops per install, all four apps; printers per shop | **Done**, seen working on a desktop screen in all four. Not yet on Android or Windows |
-| 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written and unit-tested; a first review found defects (list below). **Not yet run end to end**; the app does not yet say which cloud shop a local shop is linked to; the three sibling clouds are untouched |
+| 2 | Cloud per shop (Khaynjo's cloud first) | Server rules written, the review's defects 11–17 fixed with tests first, and the per-shop contract asked over HTTP on an isolated stack (88 checks). **The app's sync round against it not yet run**; the three sibling clouds are untouched |
 | 3b | Local SMS, all four apps | **Built**, seen working against the real SMS Gateway service with no SIM. Defects found afterwards (list below). Not yet with a real SIM |
 | 3a | WhatsApp through Wadhu Connect | **Not started** on the Kumkaj side. A real send is blocked until Wadhu ships per-client connections |
 | 3c | Cloud SMS | **Not started.** Price, provider and the rules are not decided |
@@ -245,15 +245,34 @@ cloud code)**
     time; a retry for the same shop closes the older attempt; a checkout the
     gateway could not start frees it. Test
     `pg_a_support_credit_is_promised_to_one_pending_checkout` (failed first).
-17. Smaller: ~~the Paddle transaction id goes into a URL unescaped~~ (**fixed
-    2026-12-06**, `paddle::is_transaction_id`); raw database
-    errors reach the client; sync errors are plain text, so the app cannot
-    read them; no route returns a shop's entitlement; `local-smoke.sh` still
-    buys the removed `steady` plan; ~~several "plan is active" mails per
-    purchase~~ (**fixed 2026-12-06**: only the call that activated mails); ~~a lease for an unregistered device is a 500, and two devices
-    asking at once could both get the lease~~ (**fixed 2026-12-06**,
-    `db::take_lease`: one statement, test
-    `pg_the_writer_lease_goes_to_exactly_one_device`).
+17. ~~Smaller: the Paddle transaction id goes into a URL unescaped; raw
+    database errors reach the client; sync errors are plain text, so the app
+    cannot read them; no route returns a shop's entitlement; `local-smoke.sh`
+    still buys the removed `steady` plan; several "plan is active" mails per
+    purchase; a lease for an unregistered device is a 500, and two devices
+    asking at once could both get the lease.~~ **All fixed 2026-12-06.**
+    The transaction id: `paddle::is_transaction_id`. One mail per purchase:
+    only the call that activated mails. The lease: `db::take_lease`, one
+    statement (`pg_the_writer_lease_goes_to_exactly_one_device`). The rest:
+    every refusal of every route is JSON `{"error", "code"}` with a stable
+    code (README § Error codes; a test keeps that table and the code list
+    equal); database and gateway text goes to the log only; `GET
+    /v1/sync/books` and `…/status` carry each shop's `entitlement` (plan,
+    state live / grace / retrieve_only / ended, end, quota, speed) and
+    `messaging_allowed` (live cloud or Custom, in term or grace — the rule
+    only, no send route); `ensure` stores a changed shop name; `fingerprint`
+    is gated like pull; `scripts/shop-smoke.sh` asks a running API the
+    per-shop contract over HTTP and `local-smoke.sh` calls it instead of
+    buying `steady`. The HTTP tests (`http_tests.rs`) were written against
+    the old service and failed there first. Taken by the agent, say if you
+    want them otherwise: a support-only term reads `live` until its end, then
+    `ended` (no grace window, as checkout already treats it); three codes
+    beyond the brief (`not_found`, `method_not_allowed`, `no_subscription`);
+    a database failure while a paid shop row is written stays 502
+    `gateway`. Found while checking it, not fixed yet: a push from a device
+    that is not registered for the shop is accepted (only "not revoked" is
+    checked), and the lease renewal at its end then fails silently — the app
+    always registers first, so the route can refuse it.
 
 **Khaynjo site**
 
@@ -297,13 +316,15 @@ copies the link.
   on a phone/tablet with a SIM"); the case of a real phone — sent messages
   that stay `submitted` — is proven by the unit test only. **Not yet:** a
   real SIM.
-- **Cloud service hardening (items 11–17)** — begun 2026-12-06, one small
+- **Cloud service hardening (items 11–17)** — done 2026-12-06, one small
   commit per fix, each test first: the price overflow (11), destroy keeps
   the paid term (14), the transaction id and the writer lease (17), payment
   activation in one transaction and once per checkout (12, 13), per-shop
-  event and device keys (15), the support credit (16). Open:
-  the rest of 17. The agreed shape of each
-  fix is in § Fix shapes below.
+  event and device keys (15), the support credit (16), the error bodies,
+  the readable entitlement and the HTTP smoke (the rest of 17). The
+  agreed shape of each fix is in § Fix shapes below. Open: an independent
+  review of the whole service change, and the push from an unregistered
+  device (end of item 17).
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of
@@ -312,10 +333,11 @@ copies the link.
      refusal codes, pulled product changes keep the stock, wipe policy 2
      restores, the sync loop wakes less, the shop link names the shop) and,
      in all four apps, the workers pointed away when Client Mode opens.
-  2. `services/khaynjo-cloud/` — the rest of item 17 (error bodies with
-     codes, a readable per-shop entitlement, the HTTP smoke script). Its
-     reports are `target/ms-wave/cloud/{contract,smoke,repair}.md`; with no
-     `repair.md` the run did not finish.
+  2. ~~`services/khaynjo-cloud/` — the rest of item 17~~ — landed
+     2026-12-06 (item 17). Report of that run:
+     `target/ms-wave/cloud/contract.md`; its smoke stage stopped at a
+     usage limit before writing a report, and the script it left was
+     checked and run again by hand (§ Test verdicts).
   3. `sites/khaynjo/client`, `sites/_shared/shop`, `sites/khaynjo/static/js`
      — items 18–19 without new texts. Reports:
      `target/ms-wave/site/{site,repair}.md`.
@@ -397,8 +419,8 @@ In this order:
 1. ~~Local SMS: fix, port, suites, on-screen check~~ — done 2026-12-06 (a real
    SIM is the owner's test).
 2. ~~Lock-screen sign-in (item 4) in all four apps~~ — done 2026-12-06.
-3. Cloud service hardening (items 11–17), then the smoke on the isolated
-   stack.
+3. ~~Cloud service hardening (items 11–17), then the smoke on the isolated
+   stack~~ — done 2026-12-06; an independent review of it is still to run.
 4. Khaynjo app cloud fixes — items 5–9 done 2026-12-06; of item 10 the on-
    screen link state is left (needs words). To do once the service work has
    landed: run the end-to-end test of the app's sync round against the
@@ -552,6 +574,15 @@ shell 59, integration 13; tabiyat "ok. 360 passed", shell 59, integration
 13; moklanjo "ok. 349 passed", shell 44, integration 9; "no-print check
 clean" and "lock-guard scan clean" in all four.
 
+khaynjo-cloud after the rest of item 17 (same day, logs in
+`target/ms-wave/cloud/verify/`): `cargo test` "test result: ok. 28 passed;
+0 failed; 17 ignored" (the two old warnings, no new one); on a fresh
+throwaway Postgres, `-- --ignored pg_ --test-threads=1`: "test result: ok.
+17 passed; 0 failed"; `scripts/shop-smoke.sh` against a copy of the debug
+API on its own port and its own fresh database (mock billing, dev tokens,
+mail off, `PSQL` set): "checks: 88 passed, 0 failed, 0 skipped" — "SHOP
+SMOKE PASSED (mock billing + dev tokens — proves this harness only)".
+
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
 test capture).
@@ -620,17 +651,36 @@ all 110 packs (settle the words first, translate once).
 Commit and push to this branch after each verified slice and update the
 tracker in the same commit; never amend or force-push; never deploy.
 
-Do next, in the tracker's order (§ "Left — an agent can do it"):
-1. Local SMS is fixed in all four apps (suites green, seen on screen with
-   26 messages). Nothing left there for an agent.
-2. The lock-screen cloud sign-in no longer opens a shop without its PIN (all
-   four apps; tracker § Fix shapes). Nothing left there for an agent.
-3. Cloud service hardening — the rest of item 17 is open (error bodies
-   with codes, a readable per-shop entitlement, the gate on fingerprint,
-   the messaging rule, the HTTP smoke script; 11–16 are done) — test first,
-   then the HTTP smoke
-   on the isolated stack.
-4. Khaynjo app cloud fixes, then the Khaynjo site.
+Done, nothing left for an agent: Local SMS in all four apps (items 1–3);
+the lock-screen sign-in (item 4); Khaynjo's app-side cloud fixes (items
+5–9, 10 in its first wordless form); the cloud service hardening (items
+11–17, smoke 88/88 on an isolated stack).
+
+Do next, in this order — check `git status` and `git log` first, a step may
+have landed since this was written:
+1. Site (items 18–19). If `git status` shows changes under `sites/`, they
+   are a finished but unreviewed agent stage (report:
+   target/ms-wave/site/site.md): run `node sites/_shared/shop/catalog.test.mjs`
+   and `scripts/check-shop-static.sh`, rebuild the bundles
+   (`npm run build:shop`, `build:account`, `build:firebase` in sites/khaynjo)
+   and check git shows no further change, then commit.
+2. Cloud: a push from a device not registered for the shop must be refused
+   (`device_not_registered`, end of item 17) — test first.
+3. Independent reviews (fresh agents, given the diff, not conclusions): the
+   cloud service change since `e9a364d8`; the site change; the app-side
+   changes (SMS worker, lock-screen sign-in, sync fixes). Repair what is
+   confirmed, each with a failing test first.
+4. Khaynjo's sync round against an isolated API: start the API (tracker §
+   How to continue), then `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
+   cargo test -p kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`.
+5. The site in a headless browser against the isolated stack (a scratch
+   script from the site stage: target/ms-wave/site/smoke/run.mjs).
+6. Full suites of all four apps (the last full run is r12; the two
+   lock-screen commits after it were checked by their own tests and the
+   shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
-agent can do is done, stop and list what the owner must decide and test.
+agent can do is done, stop and list what the owner must decide (tracker §
+Left — needs the owner, the choices the agents took in item 17 and in
+target/ms-wave/site/site.md, and Khaynjo's `sms_status_label`) and propose
+the owner's own test round.
 ```

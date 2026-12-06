@@ -2,6 +2,7 @@
 //! Own Postgres; clients never talk to the DB. Firebase Auth: `khaynjo-2b2a2`.
 //! Paddle ops: Chrome profile **MEARAJ (Gotigin)**.
 
+mod api;
 mod auth;
 mod billing;
 mod db;
@@ -10,6 +11,9 @@ mod mail;
 mod pricing;
 mod routes;
 mod sync;
+
+#[cfg(test)]
+mod http_tests;
 
 use std::net::SocketAddr;
 use std::sync::Arc;
@@ -81,12 +85,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         mail,
     });
 
-    let app = Router::new()
-        .merge(routes::router())
-        .merge(sync::router())
-        .layer(TraceLayer::new_for_http())
-        .layer(CorsLayer::permissive())
-        .with_state(state);
+    let app = app(state);
 
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
     tracing::info!(%addr, product = "khaynjo", "khaynjo-cloud listening");
@@ -95,6 +94,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())
+}
+
+/// The whole API. `main` serves it; the HTTP tests serve the same router on a
+/// loopback port.
+fn app(state: Arc<AppState>) -> Router {
+    Router::new()
+        .merge(routes::router())
+        .merge(sync::router())
+        // Even "no such route" answers in the contract's refusal body.
+        .fallback(api::no_such_route)
+        .method_not_allowed_fallback(api::method_not_allowed)
+        .layer(TraceLayer::new_for_http())
+        .layer(CorsLayer::permissive())
+        .with_state(state)
 }
 
 async fn shutdown_signal() {

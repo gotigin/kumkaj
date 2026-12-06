@@ -11,11 +11,13 @@ mod webhooks;
 pub use config::{BillingConfig, BillingMode, Provider};
 pub use webhooks::handle_paddle_webhook;
 
+use axum::response::{IntoResponse, Response};
 use chrono::{Duration, Utc};
 use serde::Serialize;
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use crate::api::{self, code};
 use crate::db::{self, Account, CheckoutConfig};
 use crate::pricing::{self, LiveConfig};
 
@@ -62,30 +64,72 @@ pub struct CheckoutResponse {
     pub transaction_id: Option<String>,
 }
 
+pub const MSG_BILLING_DISABLED: &str = "billing is switched off on this API";
+const MSG_UNKNOWN_OFFER: &str = "this offer is not sold through self-serve checkout";
+const MSG_BOOKS_OTHER_ACCOUNT: &str = "this shop belongs to another account";
+const MSG_BOOKS_NOT_REGISTERED: &str =
+    "this shop is not registered with the cloud yet: open it in the app and sign in once, then buy";
+const MSG_BOOKS_ID_REQUIRED: &str = "live cloud is bought for one shop: send that shop's books_id";
+
+/// Why a billing call was refused. Whoever makes one names its stable code
+/// there and then (`crate::api::code`); the status follows from the kind.
 #[derive(Debug)]
 pub enum BillingError {
-    BadRequest(String),
-    Unavailable(String),
+    /// The request is refused (400): its code and a fixed sentence.
+    BadRequest(&'static str, String),
+    /// Not on offer on this API as it is set up (503).
+    Unavailable(&'static str, &'static str),
+    /// The gateway failed, or answered something unusable (502). The text is
+    /// for the log; the client is told `gateway`.
     Upstream(String),
+    /// The database failed (500). Logged; the client is told `internal`.
     Db(sqlx::Error),
 }
 
 impl BillingError {
+    /// A 400 with its code.
+    pub fn refused(code: &'static str, message: impl Into<String>) -> Self {
+        Self::BadRequest(code, message.into())
+    }
+
     pub fn status(&self) -> axum::http::StatusCode {
         use axum::http::StatusCode;
         match self {
-            Self::BadRequest(_) => StatusCode::BAD_REQUEST,
-            Self::Unavailable(_) => StatusCode::SERVICE_UNAVAILABLE,
+            Self::BadRequest(..) => StatusCode::BAD_REQUEST,
+            Self::Unavailable(..) => StatusCode::SERVICE_UNAVAILABLE,
             Self::Upstream(_) => StatusCode::BAD_GATEWAY,
             Self::Db(_) => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
 
-    pub fn message(&self) -> String {
+    pub fn code(&self) -> &'static str {
         match self {
-            Self::BadRequest(m) | Self::Unavailable(m) | Self::Upstream(m) => m.clone(),
-            Self::Db(e) => e.to_string(),
+            Self::BadRequest(code, _) | Self::Unavailable(code, _) => code,
+            Self::Upstream(_) => code::GATEWAY,
+            Self::Db(_) => code::INTERNAL,
         }
+    }
+
+    /// The sentence the client is given — never what a gateway or the
+    /// database said.
+    pub fn message(&self) -> &str {
+        match self {
+            Self::BadRequest(_, message) => message,
+            Self::Unavailable(_, message) => message,
+            Self::Upstream(_) => api::MSG_GATEWAY,
+            Self::Db(_) => api::MSG_INTERNAL,
+        }
+    }
+}
+
+impl IntoResponse for BillingError {
+    fn into_response(self) -> Response {
+        match &self {
+            Self::Upstream(detail) => tracing::error!(%detail, "billing: gateway error"),
+            Self::Db(e) => tracing::error!(error = %e, "billing: database error"),
+            Self::BadRequest(..) | Self::Unavailable(..) => {}
+        }
+        api::refuse(self.status(), self.code(), self.message())
     }
 }
 
@@ -118,32 +162,26 @@ pub async fn start_checkout(
     provider: Provider,
 ) -> Result<CheckoutResponse, BillingError> {
     if !cfg.enabled {
-        return Err(BillingError::Unavailable(
-            "billing is disabled on this API (set BILLING_ENABLED=1)".into(),
-        ));
+        return Err(BillingError::Unavailable(code::BILLING_DISABLED, MSG_BILLING_DISABLED));
     }
     let plan_id = req.plan_id.as_str();
     if !pricing::is_self_serve_offer(plan_id) {
-        return Err(BillingError::BadRequest(format!(
-            "offer `{plan_id}` is not sold via self-serve checkout"
-        )));
+        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
     }
     if !cfg.provider_enabled(provider) {
-        return Err(BillingError::BadRequest(format!(
-            "provider `{}` is not configured for this API",
-            provider.as_str()
-        )));
+        return Err(BillingError::refused(
+            code::PROVIDER_UNAVAILABLE,
+            "this payment provider is not set up on this API",
+        ));
     }
 
     let plan = db::plan_by_id(pool, plan_id)
         .await?
-        .ok_or_else(|| BillingError::BadRequest(format!("unknown offer `{plan_id}`")))?;
+        .ok_or_else(|| BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER))?;
 
     let books_id = parse_checkout_books_id(plan_id, req.books_id.as_deref())?;
     if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
-        return Err(BillingError::BadRequest(
-            "live_cloud checkout needs books_id (which shop this purchase is for)".into(),
-        ));
+        return Err(BillingError::refused(code::BOOKS_ID_REQUIRED, MSG_BOOKS_ID_REQUIRED));
     }
     if let Some(bid) = books_id {
         require_owned_book(pool, account.account_id, bid).await?;
@@ -161,9 +199,11 @@ pub async fn start_checkout(
             .unwrap_or(true)
         && plan.paddle_price_id.is_none()
     {
-        return Err(BillingError::BadRequest(
-            "live_cloud Paddle checkout needs PADDLE_PRODUCT_ID (ad-hoc yearly amount) or a paddle_price_id on the offer row"
-                .into(),
+        // (needs PADDLE_PRODUCT_ID for the ad-hoc yearly amount, or a
+        // paddle_price_id on the offer row)
+        return Err(BillingError::refused(
+            code::PROVIDER_UNAVAILABLE,
+            "Paddle is not set up to sell live cloud on this API",
         ));
     }
 
@@ -238,11 +278,13 @@ async fn require_owned_book(
 ) -> Result<(), BillingError> {
     match db::book_owner(pool, books_id).await? {
         Some(owner) if owner == account_id => Ok(()),
-        Some(_) => Err(BillingError::BadRequest(
-            "books_id belongs to another account".into(),
+        Some(_) => Err(BillingError::refused(
+            code::BOOKS_OTHER_ACCOUNT,
+            MSG_BOOKS_OTHER_ACCOUNT,
         )),
-        None => Err(BillingError::BadRequest(
-            "books_id is not registered — open/sync the shop once before buying cloud".into(),
+        None => Err(BillingError::refused(
+            code::BOOKS_NOT_REGISTERED,
+            MSG_BOOKS_NOT_REGISTERED,
         )),
     }
 }
@@ -265,14 +307,15 @@ async fn resolve_checkout_price(
                         && ent_still_covering(ent.ends_at, ent.includes_live_cloud)
                     {
                         if ent.plan_id == pricing::OFFER_SUPPORT_ONLY {
-                            return Err(BillingError::BadRequest(
-                                "dedicated support is already active for this shop".into(),
+                            return Err(BillingError::refused(
+                                code::SUPPORT_ALREADY_ACTIVE,
+                                "dedicated support is already active for this shop",
                             ));
                         }
                         if ent.includes_live_cloud {
-                            return Err(BillingError::BadRequest(
-                                "dedicated support is already included in this shop's live cloud"
-                                    .into(),
+                            return Err(BillingError::refused(
+                                code::SUPPORT_INCLUDED,
+                                "dedicated support is already included in this shop's live cloud",
                             ));
                         }
                     }
@@ -282,17 +325,18 @@ async fn resolve_checkout_price(
                 // rewrite a sibling shop row (no books_id → no shop write).
                 if sub.status == "active" && sub_still_covering(&sub) {
                     if sub.plan_id == pricing::OFFER_SUPPORT_ONLY {
-                        return Err(BillingError::BadRequest(
-                            "dedicated support is already active — only one standalone support at a time"
-                                .into(),
+                        return Err(BillingError::refused(
+                            code::SUPPORT_ALREADY_ACTIVE,
+                            "dedicated support is already active — only one standalone support at a time",
                         ));
                     }
                     if sub.plan_id == pricing::OFFER_LIVE_CLOUD
                         || sub.includes_live_cloud
                         || sub.support_included
                     {
-                        return Err(BillingError::BadRequest(
-                            "dedicated support is already included in your live cloud plan".into(),
+                        return Err(BillingError::refused(
+                            code::SUPPORT_INCLUDED,
+                            "dedicated support is already included in your live cloud plan",
                         ));
                     }
                 }
@@ -304,12 +348,12 @@ async fn resolve_checkout_price(
                 req.quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
                 req.speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS),
             )
-            .map_err(BillingError::BadRequest)?;
+            .map_err(out_of_range)?;
             let breakdown = pricing::live_cloud_breakdown(LiveConfig {
                 quota_gb: live.quota_gb,
                 speed_mbps: live.speed_mbps,
             })
-            .map_err(BillingError::BadRequest)?;
+            .map_err(out_of_range)?;
             // Credit only this shop's unused support-only year (or an
             // unattached account template when no shop row exists yet).
             let already_paid_support =
@@ -322,22 +366,33 @@ async fn resolve_checkout_price(
                 already_paid_support,
             ))
         }
-        other => Err(BillingError::BadRequest(format!(
-            "offer `{other}` is not self-serve"
-        ))),
+        _ => Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER)),
     }
 }
 
+/// A quota or speed that cannot be ordered. The sentence is the pricing
+/// rule's own (its limits are constants).
+fn out_of_range(rule: String) -> BillingError {
+    BillingError::refused(code::PRICE_OUT_OF_RANGE, rule)
+}
+
 fn ent_still_covering(ends_at: Option<chrono::DateTime<Utc>>, includes_live_cloud: bool) -> bool {
+    still_covering(Utc::now(), ends_at, includes_live_cloud)
+}
+
+/// Whether a paid row still covers what it was bought for: live cloud
+/// through its grace month, support until its end.
+fn still_covering(
+    now: chrono::DateTime<Utc>,
+    ends_at: Option<chrono::DateTime<Utc>>,
+    includes_live_cloud: bool,
+) -> bool {
     if includes_live_cloud {
-        matches!(
-            crate::entitlement::coverage(Utc::now(), ends_at),
-            crate::entitlement::Coverage::Live
-        )
+        crate::entitlement::coverage(now, ends_at).is_covered()
     } else {
         match ends_at {
             None => true,
-            Some(ends) => Utc::now() <= ends,
+            Some(ends) => now <= ends,
         }
     }
 }
@@ -403,11 +458,12 @@ pub async fn confirm_paddle_transaction(
     transaction_id: &str,
 ) -> Result<(String, Option<String>, Activation), BillingError> {
     if !cfg.enabled {
-        return Err(BillingError::Unavailable("billing is disabled".into()));
+        return Err(BillingError::Unavailable(code::BILLING_DISABLED, MSG_BILLING_DISABLED));
     }
     if !cfg.provider_enabled(Provider::Paddle) {
         return Err(BillingError::Unavailable(
-            "Paddle is not configured on this API".into(),
+            code::PROVIDER_UNAVAILABLE,
+            "Paddle is not set up on this API",
         ));
     }
     let data = paddle::fetch_transaction(cfg, transaction_id).await?;
@@ -417,9 +473,12 @@ pub async fn confirm_paddle_transaction(
         .unwrap_or("")
         .to_ascii_lowercase();
     if status != "completed" && status != "paid" {
-        return Err(BillingError::BadRequest(format!(
-            "Paddle transaction is `{status}` — not paid yet"
-        )));
+        // The gateway's own word for where the payment stands is for the log.
+        tracing::info!(transaction_id, %status, "confirm: transaction not paid yet");
+        return Err(BillingError::refused(
+            code::PAYMENT_NOT_COMPLETED,
+            "this payment is not completed yet",
+        ));
     }
     let custom = data
         .get("custom_data")
@@ -429,10 +488,16 @@ pub async fn confirm_paddle_transaction(
         .get("account_id")
         .and_then(|v| v.as_str())
         .and_then(|s| Uuid::parse_str(s).ok())
-        .ok_or_else(|| BillingError::BadRequest("transaction missing account_id".into()))?;
+        .ok_or_else(|| {
+            BillingError::refused(
+                code::BAD_REQUEST,
+                "this transaction was not started by this service",
+            )
+        })?;
     if account_id != account.account_id {
-        return Err(BillingError::BadRequest(
-            "transaction belongs to another account".into(),
+        return Err(BillingError::refused(
+            code::TRANSACTION_OTHER_ACCOUNT,
+            "this transaction belongs to another account",
         ));
     }
     let plan_id = custom
@@ -441,9 +506,7 @@ pub async fn confirm_paddle_transaction(
         .unwrap_or("")
         .to_string();
     if !pricing::is_self_serve_offer(&plan_id) {
-        return Err(BillingError::BadRequest(
-            "transaction missing a sellable plan_id".into(),
-        ));
+        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
     }
     let checkout_id = custom
         .get("checkout_id")
@@ -492,30 +555,33 @@ pub async fn complete_mock_checkout(
     checkout_id: Uuid,
 ) -> Result<Activation, BillingError> {
     if !cfg.enabled {
-        return Err(BillingError::Unavailable("billing is disabled".into()));
+        return Err(BillingError::Unavailable(code::BILLING_DISABLED, MSG_BILLING_DISABLED));
     }
     if !matches!(cfg.mode, BillingMode::Sandbox) {
-        return Err(BillingError::BadRequest(
-            "sandbox complete is only available when BILLING_MODE=sandbox".into(),
+        return Err(BillingError::refused(
+            code::PROVIDER_UNAVAILABLE,
+            "sandbox complete is only available in sandbox mode",
         ));
     }
     if !cfg.allow_mock || !cfg.provider_enabled(Provider::Mock) {
         return Err(BillingError::Unavailable(
-            "mock sandbox complete requires BILLING_ALLOW_MOCK=1 (local only)".into(),
+            code::PROVIDER_UNAVAILABLE,
+            "the mock provider is not allowed on this API (local only)",
         ));
     }
-    let checkout = db::checkout_by_id(pool, checkout_id)
-        .await?
-        .ok_or_else(|| BillingError::BadRequest("unknown checkout_id".into()))?;
+    let checkout = db::checkout_by_id(pool, checkout_id).await?.ok_or_else(|| {
+        BillingError::refused(code::CHECKOUT_NOT_FOUND, "no such checkout")
+    })?;
     if checkout.account_id != account.account_id {
-        return Err(BillingError::BadRequest(
-            "checkout belongs to another account".into(),
+        return Err(BillingError::refused(
+            code::CHECKOUT_OTHER_ACCOUNT,
+            "this checkout belongs to another account",
         ));
     }
     if checkout.provider != Provider::Mock.as_str() {
-        return Err(BillingError::BadRequest(
-            "sandbox complete only works for mock checkouts; use the real gateway webhook otherwise"
-                .into(),
+        return Err(BillingError::refused(
+            code::BAD_REQUEST,
+            "sandbox complete only works for mock checkouts; a gateway checkout is completed by the gateway",
         ));
     }
     if checkout.status == "completed" {
@@ -567,12 +633,13 @@ pub async fn activate_subscription(
     payload: serde_json::Value,
 ) -> Result<Activation, BillingError> {
     if !pricing::is_self_serve_offer(plan_id) {
-        return Err(BillingError::BadRequest(
-            "refusing to activate free/custom via billing event".into(),
-        ));
+        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
     }
     if event_id.is_empty() || event_id.ends_with("_unknown") {
-        return Err(BillingError::BadRequest("missing billing event id".into()));
+        return Err(BillingError::refused(
+            code::BAD_REQUEST,
+            "the billing event has no id",
+        ));
     }
     if db::billing_event_processed(pool, provider.as_str(), event_id).await? {
         return Ok(Activation::AlreadyActive);
@@ -589,14 +656,12 @@ pub async fn activate_subscription(
         .and_then(|c| c.books_id)
         .or_else(|| books_id_from_payload(&payload));
     if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
-        return Err(BillingError::BadRequest(
-            "live_cloud activation needs books_id on the checkout".into(),
-        ));
+        return Err(BillingError::refused(code::BOOKS_ID_REQUIRED, MSG_BOOKS_ID_REQUIRED));
     }
     if let Some(bid) = books_id {
         require_owned_book(pool, account_id, bid).await?;
         crate::entitlement::assert_shop_write_isolated(bid, &[bid])
-            .map_err(|m| BillingError::BadRequest(m.to_string()))?;
+            .map_err(|_| shop_write_err(db::ShopWriteError::SiblingOverwrite))?;
     }
 
     let (quota_gb, speed_mbps, support_included, configured_price) = match plan_id {
@@ -757,7 +822,7 @@ fn parse_checkout_books_id(
     };
     Uuid::parse_str(s)
         .map(Some)
-        .map_err(|_| BillingError::BadRequest("invalid books_id".into()))
+        .map_err(|_| BillingError::refused(code::INVALID_BOOKS_ID, "books_id is not a shop id"))
 }
 
 fn payload_field<'a>(payload: &'a serde_json::Value, key: &str) -> Option<&'a serde_json::Value> {
@@ -772,15 +837,18 @@ fn books_id_from_payload(payload: &serde_json::Value) -> Option<Uuid> {
         .and_then(|s| Uuid::parse_str(s).ok())
 }
 
-fn shop_write_err(err: sqlx::Error) -> BillingError {
-    let msg = err.to_string();
-    if msg.contains(crate::entitlement::MSG_SIBLING_OVERWRITE)
-        || msg.contains("another account")
-        || msg.contains("not registered")
-    {
-        BillingError::BadRequest(msg)
-    } else {
-        BillingError::Upstream(msg)
+fn shop_write_err(err: db::ShopWriteError) -> BillingError {
+    use db::ShopWriteError::*;
+    match err {
+        OtherAccount => BillingError::refused(code::BOOKS_OTHER_ACCOUNT, MSG_BOOKS_OTHER_ACCOUNT),
+        NotRegistered => BillingError::refused(code::BOOKS_NOT_REGISTERED, MSG_BOOKS_NOT_REGISTERED),
+        SiblingOverwrite => BillingError::refused(
+            code::BAD_REQUEST,
+            crate::entitlement::MSG_SIBLING_OVERWRITE,
+        ),
+        // 502, as this failure has always answered (the status is part of
+        // the contract); what the database said is logged.
+        Db(e) => BillingError::Upstream(format!("shop entitlement write failed: {e}")),
     }
 }
 
@@ -794,6 +862,64 @@ mod tests {
         let end = start + Duration::days(365);
         assert!(end > start);
         assert_eq!((end - start).num_days(), 365);
+    }
+
+    /// What "still covering" means did not change when grace got its own
+    /// name: live cloud covers through the grace month, a support-only year
+    /// until its end.
+    #[test]
+    fn live_cloud_covers_through_grace_and_support_until_its_end() {
+        let now = Utc::now();
+        let ended = |days: i64| Some(now - Duration::days(days));
+        let ahead = Some(now + Duration::days(1));
+        assert!(still_covering(now, ahead, true));
+        assert!(still_covering(now, ended(10), true), "live cloud in its grace month");
+        assert!(!still_covering(now, ended(45), true), "retrieve-only");
+        assert!(!still_covering(now, ended(70), true));
+        assert!(still_covering(now, None, true));
+        assert!(still_covering(now, ahead, false));
+        assert!(!still_covering(now, ended(10), false), "support has no grace");
+        assert!(still_covering(now, None, false));
+    }
+
+    async fn answer(err: BillingError) -> (u16, serde_json::Value) {
+        let response = err.into_response();
+        let status = response.status().as_u16();
+        let bytes = axum::body::to_bytes(response.into_body(), 4096).await.unwrap();
+        (status, serde_json::from_slice(&bytes).expect("a JSON body"))
+    }
+
+    /// Each kind answers with its status and code; what the gateway or the
+    /// database said stays out of the body.
+    #[tokio::test]
+    async fn a_billing_error_answers_with_its_code_and_no_detail() {
+        let (status, body) = answer(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER)).await;
+        assert_eq!((status, &body["code"], &body["error"]), (400, &"unknown_offer".into(), &MSG_UNKNOWN_OFFER.into()));
+
+        let (status, body) = answer(BillingError::Unavailable(code::BILLING_DISABLED, MSG_BILLING_DISABLED)).await;
+        assert_eq!((status, &body["code"]), (503, &"billing_disabled".into()));
+
+        let (status, body) = answer(BillingError::Upstream(
+            "paddle transaction error 403: {\"error\":{\"code\":\"forbidden\",\"detail\":\"pdl_sdbx_key\"}}".into(),
+        ))
+        .await;
+        assert_eq!((status, &body["code"], &body["error"]), (502, &"gateway".into(), &api::MSG_GATEWAY.into()));
+
+        let (status, body) = answer(BillingError::Db(sqlx::Error::Protocol(
+            "relation \"shop_entitlements\" does not exist".into(),
+        )))
+        .await;
+        assert_eq!((status, &body["code"], &body["error"]), (500, &"internal".into(), &api::MSG_INTERNAL.into()));
+
+        // The shop write's refusals have codes of their own; only a database
+        // failure there is the 502 it always was.
+        use db::ShopWriteError;
+        assert_eq!(shop_write_err(ShopWriteError::OtherAccount).code(), "books_other_account");
+        assert_eq!(shop_write_err(ShopWriteError::NotRegistered).code(), "books_not_registered");
+        assert_eq!(shop_write_err(ShopWriteError::SiblingOverwrite).code(), "bad_request");
+        let (status, body) = answer(shop_write_err(ShopWriteError::Db(sqlx::Error::Protocol("disk full".into())))).await;
+        assert_eq!((status, &body["code"]), (502, &"gateway".into()));
+        assert!(!body.to_string().contains("disk full"));
     }
 
     #[test]

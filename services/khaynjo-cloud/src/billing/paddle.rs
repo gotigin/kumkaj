@@ -5,6 +5,7 @@ use hmac::{Hmac, Mac};
 use sha2::Sha256;
 use uuid::Uuid;
 
+use crate::api::code;
 use crate::db::{Account, PlanRow};
 use crate::pricing;
 
@@ -12,6 +13,9 @@ use super::config::BillingConfig;
 use super::{BillingError, CreatedCheckout};
 
 type HmacSha256 = Hmac<Sha256>;
+
+// (PADDLE_API_KEY, or PADDLE_PRODUCT_ID for an ad-hoc amount, is missing.)
+const MSG_NOT_SET_UP: &str = "Paddle is not set up on this API";
 
 pub async fn create_checkout(
     cfg: &BillingConfig,
@@ -27,7 +31,7 @@ pub async fn create_checkout(
     let api_key = cfg
         .paddle_api_key
         .as_deref()
-        .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
+        .ok_or(BillingError::Unavailable(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
 
     let custom_data = serde_json::json!({
         "account_id": account.account_id.to_string(),
@@ -50,11 +54,7 @@ pub async fn create_checkout(
             .paddle_product_id
             .as_deref()
             .filter(|s| !s.is_empty())
-            .ok_or_else(|| {
-                BillingError::BadRequest(
-                    "PADDLE_PRODUCT_ID required for configure/ad-hoc Paddle amounts".into(),
-                )
-            })?;
+            .ok_or_else(|| BillingError::refused(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
         let name = match plan.plan_id.as_str() {
             pricing::OFFER_LIVE_CLOUD => format!(
                 "Live cloud · {} GB · {} Mbps",
@@ -149,10 +149,11 @@ pub async fn fetch_transaction(
     let api_key = cfg
         .paddle_api_key
         .as_deref()
-        .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
+        .ok_or(BillingError::Unavailable(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
     if !is_transaction_id(transaction_id) {
-        return Err(BillingError::BadRequest(
-            "invalid Paddle transaction id".into(),
+        return Err(BillingError::refused(
+            code::INVALID_TRANSACTION_ID,
+            "transaction_id is not a Paddle transaction id",
         ));
     }
     let client = reqwest::Client::new();
@@ -250,6 +251,24 @@ mod tests {
             assert!(!is_transaction_id(bad), "{bad:?} would reach the Paddle URL");
         }
         assert!(!is_transaction_id(&format!("txn_{}", "a".repeat(65))));
+    }
+
+    /// A crafted id is refused with its code before anything is sent (the
+    /// key here is not a key; a request would fail, not be refused).
+    #[tokio::test]
+    async fn a_crafted_transaction_id_is_refused_with_its_code() {
+        let cfg = BillingConfig::from_env_map([("PADDLE_API_KEY", "not-a-key")]);
+        let err = fetch_transaction(&cfg, "txn_x/../../customers/ctm_1")
+            .await
+            .expect_err("a crafted id reached the request");
+        assert_eq!(err.code(), "invalid_transaction_id");
+        assert_eq!(err.status().as_u16(), 400);
+
+        let no_key = BillingConfig::from_env_map([("BILLING_ENABLED", "1")]);
+        let err = fetch_transaction(&no_key, "txn_01hv8gq3318ktkfengj2r75gfx")
+            .await
+            .expect_err("no key, yet a request was made");
+        assert_eq!((err.status().as_u16(), err.code()), (503, "provider_unavailable"));
     }
 
     #[test]

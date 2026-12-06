@@ -1,4 +1,5 @@
 use axum::body::Bytes;
+use axum::extract::rejection::BytesRejection;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
@@ -7,12 +8,13 @@ use serde_json::Value;
 use std::sync::Arc;
 use uuid::Uuid;
 
+use crate::api::{self, code};
 use crate::db;
 use crate::mail;
 use crate::AppState;
 
 use super::config::Provider;
-use super::{activate_subscription, BillingError};
+use super::activate_subscription;
 
 async fn send_activation_mail(
     state: &AppState,
@@ -35,20 +37,38 @@ async fn send_activation_mail(
 pub async fn handle_paddle_webhook(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
-    body: Bytes,
+    body: Result<Bytes, BytesRejection>,
 ) -> Response {
+    let disabled = || {
+        api::refuse(
+            StatusCode::SERVICE_UNAVAILABLE,
+            code::BILLING_DISABLED,
+            super::MSG_BILLING_DISABLED,
+        )
+    };
     let Some(cfg) = state.billing.as_ref() else {
-        return err(StatusCode::SERVICE_UNAVAILABLE, "billing disabled");
+        return disabled();
     };
     if !cfg.enabled {
-        return err(StatusCode::SERVICE_UNAVAILABLE, "billing disabled");
+        return disabled();
     }
     let secret = match cfg.paddle_webhook_secret.as_deref() {
         Some(s) => s,
         None => {
-            return err(
+            return api::refuse(
                 StatusCode::SERVICE_UNAVAILABLE,
-                "paddle webhook not configured",
+                code::PROVIDER_UNAVAILABLE,
+                "the Paddle webhook is not set up on this API",
+            )
+        }
+    };
+    let body = match body {
+        Ok(body) => body,
+        Err(rejection) => {
+            return api::refuse(
+                rejection.status(),
+                code::BAD_REQUEST,
+                "the webhook body could not be read",
             )
         }
     };
@@ -57,14 +77,32 @@ pub async fn handle_paddle_webhook(
         .and_then(|v| v.to_str().ok())
     {
         Some(s) => s,
-        None => return err(StatusCode::BAD_REQUEST, "missing Paddle-Signature"),
+        None => {
+            return api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::BAD_REQUEST,
+                "the Paddle-Signature header is missing",
+            )
+        }
     };
-    if let Err(e) = super::paddle::verify_signature(secret, sig, &body) {
-        return err(StatusCode::BAD_REQUEST, e);
+    if let Err(why) = super::paddle::verify_signature(secret, sig, &body) {
+        // Why it failed is not told to whoever sent it.
+        tracing::warn!(%why, "paddle webhook: signature refused");
+        return api::refuse(
+            StatusCode::BAD_REQUEST,
+            code::BAD_REQUEST,
+            "the Paddle-Signature was not accepted",
+        );
     }
     let payload: Value = match serde_json::from_slice(&body) {
         Ok(v) => v,
-        Err(e) => return err(StatusCode::BAD_REQUEST, e.to_string()),
+        Err(_) => {
+            return api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::BAD_REQUEST,
+                "the webhook body is not JSON",
+            )
+        }
     };
     let event_id = payload
         .get("event_id")
@@ -105,9 +143,10 @@ pub async fn handle_paddle_webhook(
             .or_else(|| data.get("id").and_then(|v| v.as_str()))
             .map(str::to_string);
         if plan_id == "free" || plan_id == "custom" {
-            return err(
+            return api::refuse(
                 StatusCode::BAD_REQUEST,
-                "refusing webhook activation for free/custom",
+                code::UNKNOWN_OFFER,
+                "free and custom are not activated by a payment event",
             );
         }
         if let (Some(account_id), true) = (account_id, !plan_id.is_empty()) {
@@ -124,7 +163,7 @@ pub async fn handle_paddle_webhook(
             .await
             {
                 Ok(outcome) => outcome,
-                Err(e) => return billing_err(e),
+                Err(e) => return e.into_response(),
             };
             // Best-effort Khaynjo confirmation (SES), once per purchase: only the
             // call that activated it mails — not a replay, not each of the three
@@ -141,10 +180,3 @@ pub async fn handle_paddle_webhook(
     Json(serde_json::json!({ "received": true })).into_response()
 }
 
-fn err(status: StatusCode, message: impl Into<String>) -> Response {
-    (status, Json(serde_json::json!({ "error": message.into() }))).into_response()
-}
-
-fn billing_err(e: BillingError) -> Response {
-    err(e.status(), e.message())
-}

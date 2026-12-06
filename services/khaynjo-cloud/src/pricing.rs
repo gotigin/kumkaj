@@ -89,9 +89,9 @@ pub fn normalize_live_config(quota_gb: i32, speed_mbps: f64) -> Result<LiveConfi
     let half_steps = (speed_mbps / STEP_SPEED_MBPS).round();
     let snapped = half_steps * STEP_SPEED_MBPS;
     if (snapped - speed_mbps).abs() > 1e-6 {
-        return Err(format!(
-            "speed_mbps must step by {STEP_SPEED_MBPS} (got {speed_mbps})"
-        ));
+        // (The sentence goes to the client as it is: limits only, never
+        // the number that was sent.)
+        return Err(format!("speed_mbps must step by {STEP_SPEED_MBPS}"));
     }
     if snapped < MIN_SPEED_MBPS {
         return Err(format!("speed_mbps must be >= {MIN_SPEED_MBPS}"));

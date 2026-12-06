@@ -80,6 +80,37 @@ Unknown `schema_ver` → quarantine; do not skip the cursor past it.
 One device uploads at a time. Steal requires warn: previous writer may
 still have unsent work. Pull-only devices may restore/report without the lease.
 
+## Entitlement gate
+
+The cloud syncs a shop by **that shop's** entitlement (one row per
+`books_id`; an account may own many shops) —
+[`CLOUD_PLANS.md`](CLOUD_PLANS.md) §5. The till never waits on any of this.
+
+| Call | Gated |
+| --- | --- |
+| `GET …/fingerprint` (orientation), `GET …/pull` | yes — as pull |
+| `POST …/lease`, `POST …/push` | yes — as push |
+| `POST /v1/sync/books` (ensure), `POST …/devices` (register) | no: a shop registers before it can be bought for |
+| `GET /v1/sync/books` (list), `GET …/status` | no: this is how a shop reads its state |
+
+The refusals — JSON `{"error": "<sentence>", "code": "<code>"}`, like every
+refusal of the API; a client branches on the status and `code`:
+
+| Status | `code` | When | For the client |
+| --- | --- | --- | --- |
+| 402 | `no_entitlement` | nothing was bought for this shop | stop asking; say the shop has no live cloud |
+| 403 | `no_live_sync` | the shop's plan is support only | stop asking |
+| 402 | `retrieve_only` | second month after the term ended; on lease and push only | pull without the lease; do not push |
+| 402 | `ended` | later than that, or the row is not active | stop asking |
+
+Paid term and the month of grace after it: everything is allowed. A refusal
+is a state, not a fault — retrying every round does not change it; the list
+or the status says when it has (`entitlement.state`: `live`, `grace`,
+`retrieve_only`, `ended`; `entitlement: null` = nothing bought).
+
+All codes: [`services/khaynjo-cloud/README.md`](../services/khaynjo-cloud/README.md)
+§ Error codes.
+
 ## Invariants (must stay green)
 
 See plan `khaynjo_cloud_sync` invariants 1–17 (empty-wipe, idempotency,
@@ -94,6 +125,7 @@ union, no auto-P5-on-both-data).
 | Spec (this doc) | `docs/KHAYNJO_SYNC_SPEC.md` |
 | Cloud schema | `services/khaynjo-cloud/migrations/0007_sync_books.sql` |
 | Cloud HTTP | `services/khaynjo-cloud/src/sync.rs` — `/v1/sync/books…` |
+| Entitlement gate | `services/khaynjo-cloud/src/entitlement.rs` — `gate_sync`, `term_state` |
 | Local identity + inbox | `apps/khaynjo/src/store.rs` — `books_id`, `device_id`, `sync_inbox` (schema 2) |
 | Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*` |
 | Bilateral catch-up | `apps/khaynjo/src/cloud_sync.rs` — `orient` + `bilateral_catch_up` |

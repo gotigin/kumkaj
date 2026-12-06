@@ -61,11 +61,34 @@ Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9099` (Auth Emulat
 | Method | Path | Auth | Purpose |
 | --- | --- | --- | --- |
 | GET | `/v1/billing/config` | Bearer | mode, providers, Paddle client token |
-| POST | `/v1/billing/checkout` | Bearer | `{ "plan_id", "provider": "mock"|"paddle" }` |
+| POST | `/v1/billing/checkout` | Bearer | start a checkout — body below |
 | POST | `/v1/billing/confirm` | Bearer | `{ "transaction_id" }` — verify paid txn with Paddle API + activate |
-| POST | `/v1/billing/sandbox/complete` | Bearer | mock only + `BILLING_ALLOW_MOCK=1` |
+| POST | `/v1/billing/sandbox/complete` | Bearer | `{ "checkout_id" }` — mock only + `BILLING_ALLOW_MOCK=1` |
 | POST | `/v1/billing/webhooks/paddle` | Paddle-Signature | hosted activation |
-| GET | `/v1/me/subscription` | Bearer | current plan |
+| GET | `/v1/me/subscription` | Bearer | the account's latest checkout (a shop's entitlement is in `GET /v1/sync/books`) |
+
+Checkout body:
+
+```json
+{
+  "plan_id": "live_cloud",
+  "books_id": "8c1f0b9e-2f0a-4c57-9d0e-3b1a6d2e7f40",
+  "quota_gb": 10,
+  "speed_mbps": 2.5,
+  "provider": "mock"
+}
+```
+
+- `plan_id`: `live_cloud` or `support_only` (nothing else is sold here).
+- `books_id`: the shop the purchase is for — **required for `live_cloud`**
+  (a payment entitles that one shop), optional for `support_only`. The shop
+  must be registered first (`POST /v1/sync/books`) and belong to the caller.
+- `quota_gb` (whole GB, 10 or more) and `speed_mbps` (steps of 0.5, 2.5 or
+  more): `live_cloud` only; left out, the minimum is taken.
+- `provider`: `mock` or `paddle`; left out, the API's default.
+
+A refusal is `{ "error", "code" }` — codes in the service
+[README](../README.md) § Error codes.
 
 Prices are **tax exclusive** INR; Paddle adds tax at checkout.
 
