@@ -1,28 +1,30 @@
-//! Drain `notify_outbox` SMS rows through a paired local gateway.
+//! `notify_outbox` SMS rows for the local gateway worker (`sms_gateway.rs`).
 //!
-//! Each update is its own statement. HTTP happens between statements so a
-//! slow phone cannot hold the books lock across the sale.
+//! The worker takes its work in three separate lots, so that rows already
+//! handed to the phone can never hold up new ones, and writes each answer
+//! with its own statement. The books are not held while the phone is asked.
 
 use super::Store;
 use crate::notify::NotifyOutboxRow;
-use crate::sms_gateway::{self, DrainSummary, OutboxWrite, Plan, SmsTransport};
+use crate::sms_gateway::{self, DrainSummary, OutboxWrite, SmsTransport, PASS_LIMIT};
 use rusqlite::params;
 
+/// How a handed-over row is told apart in SQL: the worker writes the phone's
+/// message id into the payload under this key (`sms_gateway::with_handoff`).
+const HANDED: &str = "%\"sms_gateway_id\"%";
+
 impl Store {
-    fn list_sms_pending(&self, limit: i64) -> Result<Vec<NotifyOutboxRow>, String> {
-        let mut stmt = self
-            .conn
-            .prepare(
-                "SELECT id, created_at, channel, to_addr, template_key, payload_json, status, last_error
-                 FROM notify_outbox
-                 WHERE channel IN ('sms', 'whatsapp_or_sms')
-                   AND lower(status) IN ('', 'queued', 'submitting', 'submitted', 'indeterminate')
-                 ORDER BY created_at ASC
-                 LIMIT ?1",
-            )
-            .map_err(|e| e.to_string())?;
+    fn sms_rows(&self, sql_where: &str, order: &str) -> Result<Vec<NotifyOutboxRow>, String> {
+        let sql = format!(
+            "SELECT id, created_at, channel, to_addr, template_key, payload_json, status, last_error
+             FROM notify_outbox
+             WHERE channel IN ('sms', 'whatsapp_or_sms') AND {sql_where}
+             ORDER BY created_at {order}
+             LIMIT ?2"
+        );
+        let mut stmt = self.conn.prepare(&sql).map_err(|e| e.to_string())?;
         let rows = stmt
-            .query_map(params![limit.max(1)], |r| {
+            .query_map(params![HANDED, PASS_LIMIT], |r| {
                 Ok(NotifyOutboxRow {
                     id: r.get(0)?,
                     created_at: r.get(1)?,
@@ -38,7 +40,28 @@ impl Store {
         rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
     }
 
-    fn write_sms_row(&self, id: &str, write: &OutboxWrite) -> Result<(), String> {
+    /// One pass's work: rows to hand to the phone (oldest first), rows the
+    /// phone still holds in its own queue (oldest first), and the newest rows
+    /// that are sent and may still get a delivery report. Each lot has its
+    /// own limit — twenty sent rows must not hide the twenty-first to send.
+    /// `sms_gateway::plan` decides what, if anything, is done with each.
+    pub(crate) fn list_sms_work(&self) -> Result<Vec<NotifyOutboxRow>, String> {
+        let mut rows = self.sms_rows(
+            "lower(status) IN ('', 'queued') AND payload_json NOT LIKE ?1",
+            "ASC",
+        )?;
+        rows.extend(self.sms_rows(
+            "lower(status) IN ('', 'queued', 'submitting') AND payload_json LIKE ?1",
+            "ASC",
+        )?);
+        rows.extend(self.sms_rows(
+            "lower(status) = 'submitted' AND payload_json LIKE ?1",
+            "DESC",
+        )?);
+        Ok(rows)
+    }
+
+    pub(crate) fn write_sms_row(&self, id: &str, write: &OutboxWrite) -> Result<(), String> {
         self.conn
             .execute(
                 "UPDATE notify_outbox SET status = ?1, last_error = ?2, payload_json = ?3 WHERE id = ?4",
@@ -48,56 +71,67 @@ impl Store {
         Ok(())
     }
 
-    /// Hand pending SMS to `transport` and poll ones already accepted.
-    /// WhatsApp rows are left alone. Call off the UI thread.
-    pub fn drain_sms_outbox(&self, transport: &dyn SmsTransport) -> Result<DrainSummary, String> {
-        let rows = self.list_sms_pending(20)?;
-        let mut summary = DrainSummary::default();
-        for row in rows {
-            match sms_gateway::plan(&row) {
-                Plan::Skip => {}
-                Plan::LocalFail(reason) => {
-                    self.write_sms_row(
-                        &row.id,
-                        &OutboxWrite {
-                            status: "failed".into(),
-                            last_error: reason,
-                            payload_json: row.payload_json.clone(),
-                        },
-                    )?;
-                    summary.failed += 1;
-                }
-                Plan::Accept { to, body, key } => {
-                    let write = sms_gateway::after_accept(&row, transport.accept(&to, &body, &key));
-                    let status = write.status.clone();
-                    self.write_sms_row(&row.id, &write)?;
-                    sms_gateway::note_outcome(&mut summary, &status, false);
-                }
-                Plan::Poll { gateway_id } => {
-                    let write = sms_gateway::after_poll(&row, transport.poll(&gateway_id));
-                    let status = write.status.clone();
-                    self.write_sms_row(&row.id, &write)?;
-                    sms_gateway::note_outcome(&mut summary, &status, true);
-                }
-            }
-        }
-        Ok(summary)
+    /// The SMS worker's connection gives way to the counter after half a
+    /// second instead of the usual five: its look is retried on the next pass.
+    pub(crate) fn sms_worker_patience(&self) {
+        let _ = self.conn.busy_timeout(std::time::Duration::from_millis(500));
+    }
+
+    /// An unsent SMS with this text is already waiting for this phone (a
+    /// second tap on the same bill must not queue a second copy).
+    pub fn sms_already_waiting(&self, to_addr: &str, payload_json: &str) -> bool {
+        self.conn
+            .query_row(
+                "SELECT 1 FROM notify_outbox
+                 WHERE channel = 'sms' AND to_addr = ?1 AND payload_json = ?2
+                   AND lower(status) IN ('', 'queued')
+                 LIMIT 1",
+                params![to_addr, payload_json],
+                |_| Ok(()),
+            )
+            .is_ok()
+    }
+
+    /// Hand pending SMS to `transport` and ask about the ones already
+    /// accepted, on this connection. WhatsApp rows are left alone. The worker
+    /// itself uses `sms_gateway::drain_open_shop`, which does not keep the
+    /// books open while the phone is asked.
+    pub fn drain_sms_outbox(&self, transport: &dyn SmsTransport, now: i64) -> Result<DrainSummary, String> {
+        sms_gateway::drain_rows(self.list_sms_work()?, transport, now, |id, wrote| {
+            self.write_sms_row(id, wrote).map(|()| true)
+        })
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::notify::{queue_sms_message, queue_whatsapp_message};
-    use crate::sms_gateway::{GatewayMessage, SmsSendError};
+    use crate::sms_gateway::{GatewayMessage, SmsSendError, REPORT_WINDOW_SECS};
     use std::path::PathBuf;
     use std::sync::Mutex;
     use std::time::{SystemTime, UNIX_EPOCH};
 
+    const NOW: i64 = 1_800_000_000;
+
+    /// A phone that behaves like today's gateway: a message it takes is
+    /// `submitted` at once and stays so (no delivery report), unless told
+    /// otherwise.
     struct Script {
         accepts: Mutex<Vec<String>>,
-        polls: Mutex<u32>,
+        polls: Mutex<Vec<String>>,
         fail_accept: bool,
+        poll_status: &'static str,
+    }
+
+    impl Script {
+        fn phone() -> Self {
+            Self {
+                accepts: Mutex::new(Vec::new()),
+                polls: Mutex::new(Vec::new()),
+                fail_accept: false,
+                poll_status: "submitted",
+            }
+        }
     }
 
     impl SmsTransport for Script {
@@ -114,10 +148,10 @@ mod tests {
         }
 
         fn poll(&self, id: &str) -> Result<GatewayMessage, SmsSendError> {
-            *self.polls.lock().unwrap() += 1;
+            self.polls.lock().unwrap().push(id.to_string());
             Ok(GatewayMessage {
                 id: id.into(),
-                status: "delivered".into(),
+                status: self.poll_status.into(),
                 error: None,
             })
         }
@@ -128,56 +162,151 @@ mod tests {
         crate::test_dirs::run_root().join(format!("khaynjo-sms-{n}.sqlite3"))
     }
 
-    #[test]
-    fn drain_uses_row_id_then_polls_and_skips_whatsapp() {
-        let store = Store::open_path(&temp_db()).unwrap();
-        let sms = queue_sms_message("919800000000", "Bill 4", "e_bill");
-        let sms_id = sms.id.clone();
-        store.queue_notify(&sms).unwrap();
-        let wa = queue_whatsapp_message("919800000000", "hello", "crm");
-        store.queue_notify(&wa).unwrap();
-        let script = Script {
-            accepts: Mutex::new(Vec::new()),
-            polls: Mutex::new(0),
-            fail_accept: false,
-        };
-        let first = store.drain_sms_outbox(&script).unwrap();
-        assert_eq!(first.accepted, 1);
-        assert_eq!(first.polled, 0);
-        assert_eq!(script.accepts.lock().unwrap().as_slice(), [sms_id.as_str()]);
-        let second = store.drain_sms_outbox(&script).unwrap();
-        assert_eq!(second.polled, 1);
-        assert_eq!(second.delivered, 1);
-        assert_eq!(*script.polls.lock().unwrap(), 1);
-        assert!(script.accepts.lock().unwrap().len() == 1, "no second accept");
-        let left = store.list_notify_outbox(10).unwrap();
-        let sms_row = left.iter().find(|r| r.id == sms_id).unwrap();
-        assert_eq!(sms_row.status, "delivered");
-        let wa_row = left.iter().find(|r| r.channel == "whatsapp").unwrap();
-        assert_eq!(wa_row.status, "queued");
+    /// One outbox row, as the app queues it. `n` orders the rows in time.
+    fn queued(n: u32, channel: &str, to: &str, text: &str) -> NotifyOutboxRow {
+        NotifyOutboxRow {
+            id: format!("row-{n:04}"),
+            created_at: format!("2026-12-06T10:{:02}:{:02}+05:30", n / 60, n % 60),
+            channel: channel.into(),
+            to_addr: to.into(),
+            template_key: "e_bill".into(),
+            payload_json: serde_json::json!({ "message": text }).to_string(),
+            status: "queued".into(),
+            last_error: String::new(),
+        }
+    }
+
+    fn status_of(store: &Store, id: &str) -> String {
+        store
+            .list_notify_outbox(500)
+            .unwrap()
+            .into_iter()
+            .find(|r| r.id == id)
+            .map(|r| r.status)
+            .unwrap_or_default()
     }
 
     #[test]
-    fn transient_accept_leaves_the_row_queued() {
+    fn drain_uses_row_id_then_polls_and_skips_whatsapp() {
         let store = Store::open_path(&temp_db()).unwrap();
-        let sms = queue_sms_message("919800000000", "Bill 5", "e_bill");
-        let sms_id = sms.id.clone();
-        store.queue_notify(&sms).unwrap();
-        let script = Script {
-            accepts: Mutex::new(Vec::new()),
-            polls: Mutex::new(0),
-            fail_accept: true,
-        };
-        let summary = store.drain_sms_outbox(&script).unwrap();
+        store.queue_notify(&queued(1, "sms", "919800000000", "Bill 4")).unwrap();
+        store.queue_notify(&queued(2, "whatsapp", "919800000000", "hello")).unwrap();
+        let phone = Script { poll_status: "delivered", ..Script::phone() };
+        let first = store.drain_sms_outbox(&phone, NOW).unwrap();
+        assert_eq!(first.accepted, 1);
+        assert_eq!(first.polled, 0);
+        assert_eq!(phone.accepts.lock().unwrap().as_slice(), ["row-0001"]);
+        let second = store.drain_sms_outbox(&phone, NOW + 8).unwrap();
+        assert_eq!(second.polled, 1);
+        assert_eq!(second.delivered, 1);
+        assert_eq!(phone.polls.lock().unwrap().as_slice(), ["gw-row-0001"]);
+        assert!(phone.accepts.lock().unwrap().len() == 1, "no second accept");
+        assert_eq!(status_of(&store, "row-0001"), "delivered");
+        assert_eq!(status_of(&store, "row-0002"), "queued", "the WhatsApp row is not ours");
+        // Settled: nothing more is asked.
+        let third = store.drain_sms_outbox(&phone, NOW + 16).unwrap();
+        assert_eq!(third, DrainSummary::default());
+    }
+
+    #[test]
+    fn transient_accept_leaves_the_row_queued_and_ends_the_pass() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        for n in 1..=3 {
+            store.queue_notify(&queued(n, "sms", "919800000000", "Bill")).unwrap();
+        }
+        let phone = Script { fail_accept: true, ..Script::phone() };
+        let summary = store.drain_sms_outbox(&phone, NOW).unwrap();
         assert_eq!(summary.left_queued, 1);
         assert_eq!(summary.failed, 0);
-        let row = store
-            .list_notify_outbox(5)
-            .unwrap()
-            .into_iter()
-            .find(|r| r.id == sms_id)
-            .unwrap();
-        assert_eq!(row.status, "queued");
+        assert_eq!(phone.accepts.lock().unwrap().len(), 1, "one call to a phone that is off, not three");
+        assert_eq!(status_of(&store, "row-0001"), "queued");
+        let row = store.list_notify_outbox(5).unwrap().into_iter().find(|r| r.id == "row-0001").unwrap();
         assert_eq!(row.last_error, "phone off");
+        assert_eq!(status_of(&store, "row-0003"), "queued");
+    }
+
+    /// The gateway has no delivery reports: every message it sent stays
+    /// `submitted`. Sent rows used to fill the worker's 20-row look for ever,
+    /// so the 21st SMS of a shop was never handed to the phone. Fifty are
+    /// queued here; all fifty must go out, each exactly once, and once the
+    /// report window is over nothing is asked any more.
+    #[test]
+    fn sent_rows_never_hold_up_new_ones() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        for n in 1..=50 {
+            store.queue_notify(&queued(n, "sms", "919800000000", &format!("Bill {n}"))).unwrap();
+        }
+        let phone = Script::phone();
+        let mut now = NOW;
+        for _ in 0..6 {
+            store.drain_sms_outbox(&phone, now).unwrap();
+            now += 8;
+        }
+        let accepts = phone.accepts.lock().unwrap().clone();
+        assert_eq!(accepts.len(), 50, "every queued SMS reached the phone");
+        let mut unique = accepts.clone();
+        unique.sort();
+        unique.dedup();
+        assert_eq!(unique.len(), 50, "none was handed over twice");
+        assert_eq!(accepts[0], "row-0001", "oldest first");
+        for n in [1, 20, 21, 50] {
+            assert_eq!(status_of(&store, &format!("row-{n:04}")), "submitted");
+        }
+        // A new SMS on a busy day goes out in the very next pass.
+        store.queue_notify(&queued(51, "sms", "919800000000", "Bill 51")).unwrap();
+        store.drain_sms_outbox(&phone, now).unwrap();
+        assert_eq!(phone.accepts.lock().unwrap().last().map(String::as_str), Some("row-0051"));
+        // After the window the phone is left in peace.
+        let late = now + REPORT_WINDOW_SECS + 60;
+        let polls_before = phone.polls.lock().unwrap().len();
+        let idle = store.drain_sms_outbox(&phone, late).unwrap();
+        assert_eq!(idle, DrainSummary::default());
+        assert_eq!(phone.polls.lock().unwrap().len(), polls_before, "no asking after the window");
+    }
+
+    /// A message the phone still holds (its own queue, a rate limit) is asked
+    /// about every pass, however many sent rows there are and however long it
+    /// takes; when the phone says it failed, the row says so.
+    #[test]
+    fn a_message_still_on_the_phone_is_followed_until_it_settles() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        store.queue_notify(&queued(1, "sms", "919800000000", "Bill 1")).unwrap();
+        struct Slow(Mutex<u32>);
+        impl SmsTransport for Slow {
+            fn accept(&self, _to: &str, _body: &str, key: &str) -> Result<GatewayMessage, SmsSendError> {
+                Ok(GatewayMessage { id: format!("gw-{key}"), status: "queued".into(), error: None })
+            }
+            fn poll(&self, id: &str) -> Result<GatewayMessage, SmsSendError> {
+                let mut n = self.0.lock().unwrap();
+                *n += 1;
+                let (status, error) = if *n < 3 { ("queued", None) } else { ("failed", Some("No SIM".to_string())) };
+                Ok(GatewayMessage { id: id.into(), status: status.into(), error })
+            }
+        }
+        let phone = Slow(Mutex::new(0));
+        store.drain_sms_outbox(&phone, NOW).unwrap();
+        assert_eq!(status_of(&store, "row-0001"), "queued");
+        // An hour later it is still followed (no window while it is in flight).
+        store.drain_sms_outbox(&phone, NOW + 3600).unwrap();
+        store.drain_sms_outbox(&phone, NOW + 3608).unwrap();
+        let last = store.drain_sms_outbox(&phone, NOW + 3616).unwrap();
+        assert_eq!(last.failed, 1);
+        let row = store.list_notify_outbox(5).unwrap().into_iter().find(|r| r.id == "row-0001").unwrap();
+        assert_eq!(row.status, "failed");
+        assert_eq!(row.last_error, "No SIM");
+        assert_eq!(store.drain_sms_outbox(&phone, NOW + 3624).unwrap(), DrainSummary::default());
+    }
+
+    #[test]
+    fn a_second_tap_finds_the_waiting_sms() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        let row = queued(1, "sms", "919800000000", "Bill 9");
+        assert!(!store.sms_already_waiting(&row.to_addr, &row.payload_json));
+        store.queue_notify(&row).unwrap();
+        assert!(store.sms_already_waiting(&row.to_addr, &row.payload_json));
+        assert!(!store.sms_already_waiting("919811111111", &row.payload_json), "another phone");
+        // Once it has gone to the phone, sending the bill again is a new SMS.
+        store.drain_sms_outbox(&Script::phone(), NOW).unwrap();
+        assert!(!store.sms_already_waiting(&row.to_addr, &row.payload_json));
     }
 }

@@ -5,14 +5,24 @@
 //! backup). The counter never waits on discover, pair, or send: a missing
 //! gateway leaves `notify_outbox` rows `queued`.
 //!
+//! A row's life: `queued` (ours) → handed to the phone, whose message id and
+//! the time go into the row's payload → the phone's own status, asked for
+//! until the message is through the radio (`submitted`) or refused
+//! (`failed`). The gateway does not report `delivered` yet (Wadhu
+//! `apps/wadhu-sms-gateway/docs/PLAN.md`: "Delivery reports … Not yet"), so a
+//! `submitted` row is asked about only for [`REPORT_WINDOW_SECS`] after the
+//! handoff and then left as it is. Sent rows must never hold up new ones: the
+//! worker takes rows to hand over, rows in flight and rows waiting for a
+//! report as three separate lots (`Store::list_sms_work`).
+//!
 //! See `docs/SMS_MESSAGING.md` and Wadhu `docs/LOCAL_SMS.md`.
 
+use crate::locks::Mutex;
 use crate::notify::NotifyOutboxRow;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 use wadhu_sms_client::{AcceptRequest, Client, ClientError};
 
@@ -22,6 +32,13 @@ pub const APP_LABEL: &str = "Khaynjo";
 /// Sidecar beside `<shop>.sqlite3`. Mode `0600` on Unix. Never copied by
 /// `VACUUM INTO` backups.
 pub const PAIR_FILE: &str = "sms_gateway.json";
+
+/// Rows of each lot one pass takes: to hand over, in flight on the phone,
+/// sent and waiting for a delivery report.
+pub const PASS_LIMIT: i64 = 20;
+
+/// How long after the handoff a `submitted` row is still asked about.
+pub const REPORT_WINDOW_SECS: i64 = 120;
 
 const WAKE_SLICE: Duration = Duration::from_secs(1);
 const WAKE_SLICES: u32 = 8;
@@ -57,18 +74,23 @@ pub struct GatewayMessage {
 /// Why a send or poll did not settle.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SmsSendError {
-    /// Wi-Fi / gateway down / auth. The row stays queued (or in its last
-    /// handed-off status) and is tried again later.
+    /// Wi-Fi / gateway down / auth. The row keeps its status and is tried
+    /// again later; the rest of this pass is given up (the phone is not
+    /// answering — one failed call a pass, not twenty).
     Transient(String),
     /// The gateway rejected this message. The row is `failed` and is not
     /// sent again.
     Rejected(String),
+    /// The paired phone has no record of the message asked about (another
+    /// phone was paired since, or its outbox was cleared). Whether it went
+    /// out is not known and it is not sent again: `indeterminate`.
+    NotFound(String),
 }
 
 impl SmsSendError {
     pub fn message(&self) -> &str {
         match self {
-            Self::Transient(s) | Self::Rejected(s) => s,
+            Self::Transient(s) | Self::Rejected(s) | Self::NotFound(s) => s,
         }
     }
 }
@@ -172,7 +194,7 @@ impl SmsTransport for LanGateway {
                 status: m.status,
                 error: m.error,
             }),
-            Err(e) => Err(send_error_from_client(&e)),
+            Err(e) => Err(poll_error_from_client(&e)),
         }
     }
 }
@@ -225,6 +247,17 @@ pub fn send_error_from_client(err: &ClientError) -> SmsSendError {
     }
 }
 
+/// As [`send_error_from_client`], for a status poll: `404` means this phone
+/// does not know the message.
+pub fn poll_error_from_client(err: &ClientError) -> SmsSendError {
+    match err {
+        ClientError::Api { status, .. } if *status == 404 => {
+            SmsSendError::NotFound("The paired phone has no record of this message".into())
+        }
+        _ => send_error_from_client(err),
+    }
+}
+
 /// Digits only, exactly six. Spaces around a code from the phone are fine.
 pub fn normalize_allow_code(raw: &str) -> Option<String> {
     let digits: String = raw.chars().filter(|c| c.is_ascii_digit()).collect();
@@ -262,6 +295,9 @@ pub fn view(db_path: &Path) -> SmsGatewayView {
     }
 }
 
+/// Write the pairing beside the books. The folder is the shop's own and is
+/// never made here: a shop removed a moment ago must not come back as a
+/// folder holding a phone token.
 pub fn save_pair(db_path: &Path, pair: &GatewayPair) -> Result<(), String> {
     let base_url = pair.base_url.trim().trim_end_matches('/').to_string();
     let token = pair.token.trim().to_string();
@@ -269,9 +305,6 @@ pub fn save_pair(db_path: &Path, pair: &GatewayPair) -> Result<(), String> {
         return Err("Gateway address or token is empty".into());
     }
     let path = pair_path(db_path);
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
     let raw = serde_json::to_string(&PairFile { base_url, token }).map_err(|e| e.to_string())?;
     let tmp = path.with_extension("json.tmp");
     fs::write(&tmp, &raw).map_err(|e| e.to_string())?;
@@ -292,17 +325,13 @@ pub fn is_sms_channel(channel: &str) -> bool {
     matches!(channel, "sms" | "whatsapp_or_sms")
 }
 
-pub fn is_open_status(status: &str) -> bool {
+/// Nothing more will be asked or sent for a row in one of these.
+/// `indeterminate` is the phone saying it does not know whether the message
+/// went out and will not send it again — neither do we.
+pub fn is_settled_status(status: &str) -> bool {
     matches!(
         norm_status(status).as_str(),
-        "" | "queued" | "submitting" | "submitted" | "indeterminate"
-    )
-}
-
-pub fn is_terminal_status(status: &str) -> bool {
-    matches!(
-        norm_status(status).as_str(),
-        "delivered" | "failed" | "expired" | "cancelled"
+        "delivered" | "failed" | "expired" | "cancelled" | "indeterminate"
     )
 }
 
@@ -337,37 +366,75 @@ pub fn gateway_id(payload: &str) -> Option<String> {
     (!id.is_empty()).then_some(id)
 }
 
-pub fn with_gateway_id(payload: &str, id: &str) -> String {
+/// When the row was handed to the phone (Unix seconds), if it was.
+pub fn handed_at(payload: &str) -> Option<i64> {
+    let v = serde_json::from_str::<serde_json::Value>(payload).ok()?;
+    v.get("sms_handed_at")?.as_i64()
+}
+
+/// The payload once the phone took the message: its id there, and when.
+/// `store_sms.rs` tells rows apart by the `"sms_gateway_id"` key, so keep
+/// that spelling.
+pub fn with_handoff(payload: &str, id: &str, now: i64) -> String {
     let mut v = serde_json::from_str::<serde_json::Value>(payload).unwrap_or_else(|_| serde_json::json!({}));
     if !v.is_object() {
         v = serde_json::json!({ "message": payload });
     }
     if let Some(obj) = v.as_object_mut() {
         obj.insert("sms_gateway_id".into(), serde_json::Value::String(id.to_string()));
+        obj.insert("sms_handed_at".into(), serde_json::Value::from(now));
     }
     v.to_string()
 }
 
-pub fn plan(row: &NotifyOutboxRow) -> Plan {
-    if !is_sms_channel(&row.channel) || !is_open_status(&row.status) {
-        return Plan::Skip;
-    }
-    if let Some(id) = gateway_id(&row.payload_json) {
-        return Plan::Poll { gateway_id: id };
-    }
-    let to = row.to_addr.trim().to_string();
-    let body = message_text(&row.payload_json);
-    if to.is_empty() || body.is_empty() {
-        return Plan::LocalFail("Missing phone or message".into());
-    }
-    Plan::Accept {
-        to,
-        body,
-        key: row.id.clone(),
+fn within_report_window(payload: &str, now: i64) -> bool {
+    match handed_at(payload) {
+        Some(at) => now >= at && now - at <= REPORT_WINDOW_SECS,
+        None => false,
     }
 }
 
-pub fn after_accept(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSendError>) -> OutboxWrite {
+/// Seconds since 1970, for the handoff time.
+pub fn unix_now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+pub fn plan(row: &NotifyOutboxRow, now: i64) -> Plan {
+    if !is_sms_channel(&row.channel) {
+        return Plan::Skip;
+    }
+    let status = norm_status(&row.status);
+    match gateway_id(&row.payload_json) {
+        // Not handed to a phone yet.
+        None => {
+            if !matches!(status.as_str(), "" | "queued") {
+                return Plan::Skip;
+            }
+            let to = row.to_addr.trim().to_string();
+            let body = message_text(&row.payload_json);
+            if to.is_empty() || body.is_empty() {
+                return Plan::LocalFail("Missing phone or message".into());
+            }
+            Plan::Accept {
+                to,
+                body,
+                key: row.id.clone(),
+            }
+        }
+        Some(gateway_id) => match status.as_str() {
+            // Waiting in the phone's own queue, or at its radio.
+            "" | "queued" | "submitting" => Plan::Poll { gateway_id },
+            // Through the radio: a delivery report may still come.
+            "submitted" if within_report_window(&row.payload_json, now) => Plan::Poll { gateway_id },
+            _ => Plan::Skip,
+        },
+    }
+}
+
+pub fn after_accept(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSendError>, now: i64) -> OutboxWrite {
     match result {
         Ok(msg) => {
             let id = msg.id.trim();
@@ -385,10 +452,11 @@ pub fn after_accept(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSen
             OutboxWrite {
                 status,
                 last_error: msg.error.unwrap_or_default(),
-                payload_json: with_gateway_id(&row.payload_json, id),
+                payload_json: with_handoff(&row.payload_json, id, now),
             }
         }
-        Err(SmsSendError::Transient(e)) => OutboxWrite {
+        // The accept route has no "not found"; read one as "try again".
+        Err(SmsSendError::Transient(e)) | Err(SmsSendError::NotFound(e)) => OutboxWrite {
             status: open_or_queued(&row.status),
             last_error: e,
             payload_json: row.payload_json.clone(),
@@ -424,6 +492,11 @@ pub fn after_poll(row: &NotifyOutboxRow, result: Result<GatewayMessage, SmsSendE
             last_error: e,
             payload_json: row.payload_json.clone(),
         },
+        Err(SmsSendError::NotFound(e)) => OutboxWrite {
+            status: "indeterminate".into(),
+            last_error: e,
+            payload_json: row.payload_json.clone(),
+        },
     }
 }
 
@@ -444,26 +517,113 @@ pub fn note_outcome(summary: &mut DrainSummary, status: &str, via_poll: bool) {
     }
     match norm_status(status).as_str() {
         "delivered" => summary.delivered += 1,
-        "failed" | "expired" | "cancelled" => summary.failed += 1,
+        "failed" | "expired" | "cancelled" | "indeterminate" => summary.failed += 1,
         _ => summary.left_queued += 1,
     }
 }
 
+/// One pass over `rows`: plan each, call the phone, hand the answer to
+/// `write` (which returns `false` when the shop is no longer the open one —
+/// the pass ends there). The pass also ends at the first call the phone does
+/// not answer; every row keeps its place for the next pass.
+pub fn drain_rows(
+    rows: Vec<NotifyOutboxRow>,
+    transport: &dyn SmsTransport,
+    now: i64,
+    mut write: impl FnMut(&str, &OutboxWrite) -> Result<bool, String>,
+) -> Result<DrainSummary, String> {
+    let mut summary = DrainSummary::default();
+    for row in rows {
+        let (wrote, via_poll, phone_silent) = match plan(&row, now) {
+            Plan::Skip => continue,
+            Plan::LocalFail(reason) => (
+                OutboxWrite {
+                    status: "failed".into(),
+                    last_error: reason,
+                    payload_json: row.payload_json.clone(),
+                },
+                None,
+                false,
+            ),
+            Plan::Accept { to, body, key } => {
+                let answer = transport.accept(&to, &body, &key);
+                let silent = matches!(answer, Err(SmsSendError::Transient(_)));
+                (after_accept(&row, answer, now), Some(false), silent)
+            }
+            Plan::Poll { gateway_id } => {
+                let answer = transport.poll(&gateway_id);
+                let silent = matches!(answer, Err(SmsSendError::Transient(_)));
+                (after_poll(&row, answer), Some(true), silent)
+            }
+        };
+        if !write(&row.id, &wrote)? {
+            break;
+        }
+        match via_poll {
+            Some(via_poll) => note_outcome(&mut summary, &wrote.status, via_poll),
+            None => summary.failed += 1,
+        }
+        if phone_silent {
+            break;
+        }
+    }
+    Ok(summary)
+}
+
 /// Drain the open shop if a phone is paired. No pair → `Ok` and no network.
-/// Network and SQLite run on the caller thread; the UI calls this from the
-/// watch thread only.
+/// The books are opened only for the two short looks of a pass (read the
+/// work, write an answer) and never across a call to the phone; the UI calls
+/// this from the watch thread only.
 pub fn drain_path(path: &Path) -> Result<DrainSummary, String> {
     let Some(pair) = load_pair(path) else {
         return Ok(DrainSummary::default());
     };
-    let store = crate::store::Store::open_path(path)?;
     let gw = LanGateway::from_saved(&pair);
-    store.drain_sms_outbox(&gw)
+    drain_open_shop(path, &gw, unix_now())
+}
+
+/// [`drain_path`] with the phone and the clock given (tests).
+pub fn drain_open_shop(path: &Path, transport: &dyn SmsTransport, now: i64) -> Result<DrainSummary, String> {
+    let Some(rows) = with_open_shop(path, |store| store.list_sms_work())? else {
+        return Ok(DrainSummary::default());
+    };
+    drain_rows(rows, transport, now, |id, wrote| {
+        Ok(with_open_shop(path, |store| store.write_sms_row(id, wrote))?.is_some())
+    })
 }
 
 fn target_slot() -> &'static Mutex<Option<PathBuf>> {
-    static SLOT: OnceLock<Mutex<Option<PathBuf>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
+    static SLOT: Mutex<Option<PathBuf>> = Mutex::new(None);
+    &SLOT
+}
+
+/// Held for each short look at the books by the worker, and while the target
+/// is swapped. Once [`watch`] has returned, the worker does not open the shop
+/// it was aimed at before, so that shop's files can be deleted (Windows
+/// refuses to delete an open file, and an open that came late would make an
+/// empty books file where the shop used to be). Never held across a call to
+/// the phone.
+fn books_gate() -> &'static Mutex<()> {
+    static GATE: Mutex<()> = Mutex::new(());
+    &GATE
+}
+
+/// Run `look` on the books at `path` — only while the worker is still aimed
+/// at that shop and its books file exists. `Ok(None)` otherwise.
+fn with_open_shop<R>(
+    path: &Path,
+    look: impl FnOnce(&crate::store::Store) -> Result<R, String>,
+) -> Result<Option<R>, String> {
+    let _gate = books_gate().lock().unwrap();
+    if target_slot().lock().unwrap().as_deref() != Some(path) || !path.is_file() {
+        return Ok(None);
+    }
+    let store = crate::store::Store::open_path(path)?;
+    // The counter's own writes come first: give way after a moment and let
+    // the next pass try again (nothing is lost — the phone answers a repeat
+    // of the same row id with the same message).
+    store.sms_worker_patience();
+    look(&store).map(Some)
 }
 
 fn wake_flag() -> &'static AtomicBool {
@@ -476,18 +636,23 @@ fn pair_busy() -> &'static AtomicBool {
     &FLAG
 }
 
-fn pair_slot() -> &'static Mutex<Option<Result<String, String>>> {
-    static SLOT: OnceLock<Mutex<Option<Result<String, String>>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
+/// The pairing worker is done, and for which shop. `None` inside: that shop
+/// was no longer the open one when the phone answered — nothing to say.
+type PairAnswer = (PathBuf, Option<Result<String, String>>);
+
+fn pair_slot() -> &'static Mutex<Option<PairAnswer>> {
+    static SLOT: Mutex<Option<PairAnswer>> = Mutex::new(None);
+    &SLOT
 }
 
 fn notify_hook() -> &'static Mutex<Option<fn()>> {
-    static HOOK: OnceLock<Mutex<Option<fn()>>> = OnceLock::new();
-    HOOK.get_or_init(|| Mutex::new(None))
+    static HOOK: Mutex<Option<fn()>> = Mutex::new(None);
+    &HOOK
 }
 
 fn notify_ui() {
-    if let Some(hook) = *notify_hook().lock().unwrap() {
+    let hook = *notify_hook().lock().unwrap();
+    if let Some(hook) = hook {
         hook();
     }
 }
@@ -498,23 +663,25 @@ pub fn set_notify(hook: fn()) {
 }
 
 /// Point the drain loop at the open shop, or stop it (`None` on Remove /
-/// switch away). Does not block.
+/// switch away / Client Mode). Waits only for a look at the books that is
+/// under way (milliseconds) — never for the phone. After it returns the
+/// worker no longer opens the shop it was aimed at.
 pub fn watch(db_path: Option<PathBuf>) {
-    *target_slot().lock().unwrap() = db_path;
+    {
+        let _gate = books_gate().lock().unwrap();
+        *target_slot().lock().unwrap() = db_path;
+    }
     wake_flag().store(true, Ordering::SeqCst);
     ensure_watch_thread();
 }
 
-/// Ask the drain loop to run soon for this books file. Ignored when the
-/// loop is aimed at a different shop. Does not block and does not open a
-/// socket on this thread.
+/// Ask the drain loop to run soon for this books file. Ignored unless the
+/// loop is aimed at that shop (it never re-aims the loop: a late poke for a
+/// shop that was removed must not bring its folder back). Does not block and
+/// does not open a socket on this thread.
 pub fn poke(path: &Path) {
-    {
-        let mut slot = target_slot().lock().unwrap();
-        match slot.as_ref() {
-            Some(cur) if cur != path => return,
-            _ => *slot = Some(path.to_path_buf()),
-        }
+    if target_slot().lock().unwrap().as_deref() != Some(path) {
+        return;
     }
     wake_flag().store(true, Ordering::SeqCst);
     ensure_watch_thread();
@@ -543,12 +710,27 @@ fn ensure_watch_thread() {
                 if load_pair(&path).is_none() {
                     continue;
                 }
-                let _ = drain_path(&path);
+                // A pass that panics must not end the loop for good.
+                let _ = std::panic::catch_unwind(|| {
+                    let _ = drain_path(&path);
+                });
             }
         });
     if spawned.is_err() {
         STARTED.store(false, Ordering::SeqCst);
     }
+}
+
+/// Keep a fresh pairing for `db_path` — only while that shop is still the
+/// open one. A shop that was switched away from or removed while the phone
+/// was answering gets nothing written.
+fn keep_pair_if_still_open(db_path: &Path, pair: &GatewayPair) -> Result<bool, String> {
+    let _gate = books_gate().lock().unwrap();
+    if target_slot().lock().unwrap().as_deref() != Some(db_path) || !db_path.is_file() {
+        return Ok(false);
+    }
+    save_pair(db_path, pair)?;
+    Ok(true)
 }
 
 /// Discover + Allow code off the UI thread, then save beside `db_path`.
@@ -560,15 +742,23 @@ pub fn begin_pair(db_path: PathBuf, code: String) -> bool {
     let spawned = std::thread::Builder::new()
         .name("khaynjo-sms-pair".into())
         .spawn(move || {
-            let result = (|| {
+            let result = (|| -> Result<Option<String>, String> {
                 let gw = LanGateway::pair_with_code(&code)?;
                 let pair = gw.saved_pair();
-                let url = pair.base_url.clone();
-                save_pair(&db_path, &pair)?;
+                if !keep_pair_if_still_open(&db_path, &pair)? {
+                    return Ok(None);
+                }
                 poke(&db_path);
-                Ok(url)
+                Ok(Some(pair.base_url))
             })();
-            *pair_slot().lock().unwrap() = Some(result);
+            // `Ok(None)`: the shop is no longer open — there is no one to tell, but
+            // the screen still learns that the pairing ended.
+            let answer = match result {
+                Ok(Some(url)) => Some(Ok(url)),
+                Ok(None) => None,
+                Err(e) => Some(Err(e)),
+            };
+            *pair_slot().lock().unwrap() = Some((db_path, answer));
             pair_busy().store(false, Ordering::SeqCst);
             notify_ui();
         });
@@ -579,9 +769,18 @@ pub fn begin_pair(db_path: PathBuf, code: String) -> bool {
     true
 }
 
-/// Pair result for the UI signal. `Ok` is the gateway base URL (no token).
-pub fn take_pair_result() -> Option<Result<String, String>> {
-    pair_slot().lock().unwrap().take()
+/// Whether the pairing worker has finished (asked on every UI signal, before
+/// the open shop is looked up).
+pub fn pair_answer_ready() -> bool {
+    pair_slot().lock().unwrap().is_some()
+}
+
+/// Pair result for the UI signal — only for the shop that is open now
+/// (`open_books`); an answer for another shop is dropped unseen. `Ok` is the
+/// gateway base URL (no token).
+pub fn take_pair_result(open_books: Option<&Path>) -> Option<Result<String, String>> {
+    let (path, answer) = pair_slot().lock().unwrap().take()?;
+    if open_books == Some(path.as_path()) { answer } else { None }
 }
 
 #[cfg(test)]
@@ -600,6 +799,8 @@ mod tests {
             last_error: String::new(),
         }
     }
+
+    const NOW: i64 = 1_800_000_000;
 
     /// Several gateways answered: the code decides. The one that accepts is
     /// paired whatever its place in the list; with none accepting, a phone's
@@ -666,7 +867,7 @@ mod tests {
     fn plan_accepts_sms_and_leaves_whatsapp() {
         let sms = row("sms", "queued", "9198", r#"{"message":"Bill 1","intent":"sms_send"}"#);
         assert_eq!(
-            plan(&sms),
+            plan(&sms, NOW),
             Plan::Accept {
                 to: "9198".into(),
                 body: "Bill 1".into(),
@@ -674,22 +875,58 @@ mod tests {
             }
         );
         let wa = row("whatsapp", "queued", "9198", r#"{"message":"hi"}"#);
-        assert_eq!(plan(&wa), Plan::Skip);
+        assert_eq!(plan(&wa, NOW), Plan::Skip);
         let handed = row(
             "whatsapp_or_sms",
-            "submitted",
+            "submitting",
             "9198",
             r#"{"message":"ready","sms_gateway_id":"msg-9"}"#,
         );
-        assert_eq!(plan(&handed), Plan::Poll { gateway_id: "msg-9".into() });
+        assert_eq!(plan(&handed, NOW), Plan::Poll { gateway_id: "msg-9".into() });
         let empty = row("sms", "queued", "  ", r#"{"message":""}"#);
-        assert_eq!(plan(&empty), Plan::LocalFail("Missing phone or message".into()));
+        assert_eq!(plan(&empty, NOW), Plan::LocalFail("Missing phone or message".into()));
         let done = row("sms", "delivered", "9198", r#"{"message":"Bill 1","sms_gateway_id":"m"}"#);
-        assert_eq!(plan(&done), Plan::Skip);
+        assert_eq!(plan(&done, NOW), Plan::Skip);
+    }
+
+    /// The gateway leaves a sent message at `submitted` (it has no delivery
+    /// reports yet). Such a row is asked about for a short while after the
+    /// handoff and then left alone — for ever asking about it was what stopped
+    /// new SMS once twenty had been sent. A message the phone still holds in
+    /// its own queue is asked about however long that takes.
+    #[test]
+    fn a_sent_row_is_asked_about_only_for_a_while() {
+        let sent = |handed: i64| {
+            row(
+                "sms",
+                "submitted",
+                "9198",
+                &format!(r#"{{"message":"Bill 1","sms_gateway_id":"msg-1","sms_handed_at":{handed}}}"#),
+            )
+        };
+        assert_eq!(plan(&sent(NOW - 5), NOW), Plan::Poll { gateway_id: "msg-1".into() });
+        assert_eq!(plan(&sent(NOW - REPORT_WINDOW_SECS), NOW), Plan::Poll { gateway_id: "msg-1".into() });
+        assert_eq!(plan(&sent(NOW - REPORT_WINDOW_SECS - 1), NOW), Plan::Skip);
+        // Handed over by a build that kept no time: not asked about again.
+        let no_time = row("sms", "submitted", "9198", r#"{"message":"Bill 1","sms_gateway_id":"msg-1"}"#);
+        assert_eq!(plan(&no_time, NOW), Plan::Skip);
+        // Still in the phone's queue after an hour (a rate-limited phone).
+        let waiting = row(
+            "sms",
+            "queued",
+            "9198",
+            &format!(r#"{{"message":"Bill 1","sms_gateway_id":"msg-1","sms_handed_at":{}}}"#, NOW - 3600),
+        );
+        assert_eq!(plan(&waiting, NOW), Plan::Poll { gateway_id: "msg-1".into() });
+        // The phone gave up knowing: settled, never asked or sent again.
+        let unknown = row("sms", "indeterminate", "9198", r#"{"message":"Bill 1","sms_gateway_id":"msg-1"}"#);
+        assert_eq!(plan(&unknown, NOW), Plan::Skip);
+        assert!(is_settled_status("Indeterminate"));
+        assert!(!is_settled_status("submitted"));
     }
 
     #[test]
-    fn accept_stores_id_and_keeps_queue_on_transient_error() {
+    fn accept_stores_id_and_time_and_keeps_queue_on_transient_error() {
         let sms = row("sms", "queued", "9198", r#"{"message":"Bill 1"}"#);
         let wrote = after_accept(
             &sms,
@@ -698,15 +935,18 @@ mod tests {
                 status: "Submitted".into(),
                 error: None,
             }),
+            NOW,
         );
         assert_eq!(wrote.status, "submitted");
         assert_eq!(gateway_id(&wrote.payload_json).as_deref(), Some("msg-1"));
+        assert_eq!(handed_at(&wrote.payload_json), Some(NOW));
         assert!(wrote.payload_json.contains("Bill 1"));
-        let stayed = after_accept(&sms, Err(SmsSendError::Transient("down".into())));
+        assert!(wrote.payload_json.contains("\"sms_gateway_id\""), "store_sms.rs looks for this key");
+        let stayed = after_accept(&sms, Err(SmsSendError::Transient("down".into())), NOW);
         assert_eq!(stayed.status, "queued");
         assert_eq!(stayed.last_error, "down");
         assert!(gateway_id(&stayed.payload_json).is_none());
-        let failed = after_accept(&sms, Err(SmsSendError::Rejected("bad number".into())));
+        let failed = after_accept(&sms, Err(SmsSendError::Rejected("bad number".into())), NOW);
         assert_eq!(failed.status, "failed");
     }
 
@@ -733,6 +973,24 @@ mod tests {
         assert_eq!(stayed.last_error, "timeout");
     }
 
+    /// Another phone was paired since (or the phone's outbox was cleared):
+    /// it answers "not found" for our message id. The row is settled as
+    /// unknown — asked about no more, and never sent a second time.
+    #[test]
+    fn a_message_the_phone_does_not_know_is_settled_as_unknown() {
+        let gone = poll_error_from_client(&ClientError::Api {
+            status: 404,
+            body: "{\"error\":\"not_found\"}".into(),
+        });
+        assert!(matches!(gone, SmsSendError::NotFound(_)));
+        let sms = row("sms", "queued", "9198", r#"{"message":"Bill 1","sms_gateway_id":"old-phone-7"}"#);
+        let wrote = after_poll(&sms, Err(gone));
+        assert_eq!(wrote.status, "indeterminate");
+        assert_eq!(gateway_id(&wrote.payload_json).as_deref(), Some("old-phone-7"));
+        let after = NotifyOutboxRow { status: wrote.status, payload_json: wrote.payload_json, ..sms };
+        assert_eq!(plan(&after, NOW), Plan::Skip);
+    }
+
     #[test]
     fn client_400_is_rejected_and_io_is_transient() {
         let bad = send_error_from_client(&ClientError::Api {
@@ -747,6 +1005,9 @@ mod tests {
             body: "nope".into(),
         });
         assert!(matches!(auth, SmsSendError::Transient(_)));
+        // Only a status poll reads 404 as "unknown message".
+        let accept_404 = send_error_from_client(&ClientError::Api { status: 404, body: "x".into() });
+        assert!(matches!(accept_404, SmsSendError::Transient(_)));
     }
 
     #[test]
@@ -777,5 +1038,26 @@ mod tests {
         assert_eq!(view(&db).base_url, loaded.base_url);
         clear_pair(&db);
         assert!(load_pair(&db).is_none());
+    }
+
+    /// A pairing is never written into a folder that is not there: a shop
+    /// removed while the phone was answering must not come back as a folder
+    /// holding a phone token.
+    #[test]
+    fn a_pairing_is_not_written_for_a_shop_that_is_gone() {
+        let dir = crate::test_dirs::run_root().join(format!(
+            "sms-gone-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let db = dir.join("khaynjo.sqlite3");
+        let pair = GatewayPair {
+            base_url: "http://192.168.1.40:18765".into(),
+            token: "app-token".into(),
+        };
+        assert!(save_pair(&db, &pair).is_err());
+        assert!(!dir.exists(), "the folder was made again");
     }
 }

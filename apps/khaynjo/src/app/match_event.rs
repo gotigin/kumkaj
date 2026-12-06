@@ -8762,10 +8762,19 @@ impl MatchEvent for App {
                             .map(|c| c.phone.clone())
                     })
                     .unwrap_or_default();
-                let sms = notify::queue_sms_bill(&phone, &text);
-                let _ = store.queue_notify(&sms);
-                let books = store.db_path().to_path_buf();
-                sms_gateway::poke(&books);
+                // The bill also waits as an SMS for the shop's phone — on the
+                // shop device only (a Client's own books are never drained),
+                // only when the sale has a customer phone, as plain text
+                // (print marks are for the printer), and once: a second tap
+                // while it still waits adds nothing.
+                if st.device_role != DeviceRole::Client && !phone.trim().is_empty() {
+                    let plain = crate::print_share::strip_kot_style_marks(&text).replace('\t', "  ");
+                    let sms = notify::queue_sms_bill(&phone, plain.trim());
+                    if !store.sms_already_waiting(&sms.to_addr, &sms.payload_json) {
+                        let _ = store.queue_notify(&sms);
+                    }
+                    sms_gateway::poke(store.db_path());
+                }
                 Ok(url)
             })();
             match result {

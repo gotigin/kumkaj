@@ -126,64 +126,205 @@ Not checked: a message leaving a real phone with a SIM; Android builds.
 ## Found, not yet fixed
 
 Found on 2026-12-06 by reading the code against Wadhu's gateway source and by
-a first review of the cloud work. Each is to be checked again, fixed and
-tested; the list shrinks as fixes land.
+eight read-only reviews (their full reports, with file and line for every
+item, are in `target/ms-wave/scout/*.md` — not in git). Severity is as
+reported; an item is not "confirmed" until a failing test shows it.
 
-**Apps**
+**Apps — Local SMS**
 
 1. **Local SMS stops after 20 sent messages (all four apps).** The gateway
    does not report "delivered" yet (its plan: "Delivery reports … Not yet"),
-   so a sent message stays `submitted`. The worker looks at the 20 oldest
-   unfinished rows only, and asks the phone about them every 8 seconds for
-   ever; once 20 have been sent, a new SMS is never handed over.
+   so a sent message stays `submitted`. The worker looked at the 20 oldest
+   unfinished rows only, and asked the phone about them every 8 seconds for
+   ever; once 20 had been sent, a new SMS was never handed over.
+   **Fixed in Khaynjo** (see § In progress); Kirano, Tabiyat, Moklanjo still
+   have the defect.
 2. **The bill SMS carries the printer's marks** (Khaynjo, Kirano, Tabiyat):
-   "Share WhatsApp" also queues the bill as an SMS, with the raw print text
-   (size / weight / column marks) instead of the plain text; a row is queued
-   even when the sale has no customer phone, and once per tap.
-3. **A cloud sign-in on the lock screen opens the shop as Owner (all four
-   apps; older than this wave).** Any account — even one registered that
-   moment — unlocks the till without the Owner PIN, and becomes the shop's
-   linked account.
-4. Pairing answers that arrive after another shop was opened are shown (and
-   were saved) for the shop that asked; a shop removed while a pairing or a
-   send is in flight can get its folder back as an empty one.
+   "Share WhatsApp" also queues the bill as an SMS, with the raw print text;
+   a row is queued even with no customer phone, on a Client too, and once per
+   tap. **Fixed in Khaynjo**; Kirano and Tabiyat still have it.
+3. A pairing answer that arrives after another shop was opened was shown (and
+   saved) for the wrong shop; a shop removed while a pairing or a send was in
+   flight could get its folder back. **Fixed in Khaynjo**; the other three
+   still have it.
 
-**Khaynjo cloud service** (first review; severity as reported, not yet
-re-checked)
+**Apps — cloud sign-in and sync (older than this wave, all in the app-side
+cloud code)**
 
-5. The price formula has no upper bound on speed / quota: a crafted checkout
-   can come out under the minimum, or at zero.
-6. An older, unpaid checkout that completes later overwrites the shop's newer
-   entitlement.
-7. A failure between "payment event recorded" and "entitlement written" blocks
-   that payment for good.
-8. Destroying a shop's cloud copy also deletes its paid entitlement.
-9. An event id is unique across all shops, so a cloned shop cannot hold an
-   event its original already pushed; one device row per device id breaks
-   "destroy" when a copied books file shares the device id.
-10. A support-only credit can be used by two checkouts made before either is
+4. **A cloud sign-in on the lock screen opens the shop as Owner (all four
+   apps).** Any account — even one registered that moment — unlocks the till
+   without the Owner PIN, becomes the shop's linked account, and (Khaynjo)
+   starts uploading the shop's diary to it. `finish_cloud_continue`,
+   "Cloud account unlocks as Owner when the shop already has one".
+5. Khaynjo: a pulled `product.upsert` overwrites on-hand stock, including the
+   device's own echo (the spec says "never sync absolute qty as truth").
+6. Khaynjo: wipe policy 2 "Keep cloud · restore" does not restore (the pull
+   cursor is not reset); after a duress wipe the pause cannot be lifted from
+   the screen.
+7. Khaynjo: the app handles no status code — "not entitled" (402 / 403) reads
+   "Cloud HTTP 402", is retried every ~20 s for ever, and in the
+   retrieve-only month a till that still has books cannot pull (it asks for
+   the lease first and stops at the refusal).
+8. Khaynjo: the sync loop is woken by almost every UI signal (a round about
+   every second on a busy counter); a refreshed token is never saved.
+9. Khaynjo: opening Client Mode leaves the cloud / backup / SMS workers on
+   the Server shop that was open; a Client till can sign in and becomes a
+   phantom cloud shop.
+10. Khaynjo: nothing on screen says whether the open shop is signed in, as
+    whom, which cloud shop it is, whether that shop is paid, or when it last
+    synced; the shop id the website asks for is shown nowhere; the app's own
+    checkout sends no shop id.
+
+**Khaynjo cloud service** (`services/khaynjo-cloud`)
+
+11. The price formula has no upper bound on speed / quota: a crafted checkout
+    can come out under the minimum, or at zero.
+12. An older, unpaid checkout that completes later overwrites the shop's newer
+    entitlement; one payment can activate up to four times (confirm + three
+    webhook types), each moving the dates.
+13. A failure between "payment event recorded" and "entitlement written"
+    blocks that payment for good (no transaction).
+14. Destroying a shop's cloud copy also deletes its paid entitlement.
+15. An event id is unique across all shops, so a copied shop cannot hold an
+    event its original already pushed; one device row per device id breaks
+    "destroy" when a copied books file shares the device id, and a device row
+    is updated without checking the account.
+16. A support-only credit can be used by two checkouts made before either is
     paid.
-11. Smaller: the Paddle transaction id is put into a URL unescaped; raw
-    database errors reach the client; `local-smoke.sh` still buys the removed
-    `steady` plan; several "plan is active" mails per purchase.
+17. Smaller: the Paddle transaction id goes into a URL unescaped; raw database
+    errors reach the client; sync errors are plain text, so the app cannot
+    read them; no route returns a shop's entitlement; `local-smoke.sh` still
+    buys the removed `steady` plan; several "plan is active" mails per
+    purchase; a lease for an unregistered device is a 500.
 
 **Khaynjo site**
 
-12. The built pages (`static/js/shop.js`, `account.js`) are older than their
+18. The built pages (`static/js/shop.js`, `account.js`) are older than their
     sources and do not send the shop id — a live-cloud checkout is refused
-    until they are rebuilt.
+    until they are rebuilt (`npm run build` in `sites/khaynjo`; it rewrites
+    those tracked files).
+19. A shop is picked by typing its 36-character id by hand; Checkout pays the
+    first cart line only and never removes it (the next Checkout pays the same
+    shop again); the account page shows one plan for the whole account;
+    refusals show only "Checkout failed"; a visitor who signs in during
+    checkout is sent back to the shop.
+20. 19 new site texts are English stand-ins in all 110 packs and 8 changed
+    ones keep old translations (five still say Steady / Swift / Priority);
+    four `khaynjo-site` locale tests are expected red (not run).
+
+**Older WhatsApp panel in Khaynjo** (Settings → WhatsApp, the shop's own Meta
+token; not part of this wave — listed so it is not lost): Test and Send block
+the UI thread for up to 45 s; the bill PDF shows `?` for ₹ and for any
+non-Latin text; a send that ended "Unknown" can never be repeated; the
+consent toggle never turns on at a Client; "Share WhatsApp" on Android only
+copies the link.
+
+## In progress at the handover (2026-12-06)
+
+- **Khaynjo, Local SMS fixes (items 1–3)** — `apps/khaynjo/src/sms_gateway.rs`,
+  `store_sms.rs`, `app/main_impl.rs`, `app/match_event.rs`. The worker takes
+  its work in three separate lots (to hand over · still on the phone · sent
+  and waiting for a report), asks about a sent row for two minutes only,
+  settles a message the phone does not know as `indeterminate`, gives up a
+  pass at the first call the phone does not answer, opens the books only for
+  two short looks under a gate that `watch()` also takes (so a removed shop is
+  never opened again), and never re-aims itself from a late `poke`. Unit tests:
+  `cargo test -p kumkaj-khaynjo --lib sms` → "test result: ok. 17 passed; 0
+  failed". **Not yet:** the full suite, a look on screen with more than 20
+  messages against the lab gateway, the port to Kirano / Tabiyat / Moklanjo
+  (their `sms_gateway.rs` differs from Khaynjo's only in the app name, the two
+  thread names and the test file name; `store_sms.rs` only in the test file
+  name — copy and rename; their `app/sms_panel.rs` needs the same change as
+  Khaynjo's `main_impl.rs`, and Kirano / Tabiyat `match_event.rs` the same
+  change to the bill SMS).
+- **Cloud service hardening (items 11–17)** — not started in the tree (a first
+  attempt was stopped after minutes and put back). The agreed shape of each
+  fix is in § Fix shapes below.
+
+## Fix shapes already worked out
+
+So the next person does not have to derive them again. None of these takes a
+product decision.
+
+**Lock-screen cloud sign-in (item 4), all four apps**
+
+- A sign-in opens the shop by itself only when it is the account the shop is
+  already linked to (`meta.cloud_firebase_uid` equals the session's id).
+- Any other sign-in — shop not linked yet, or linked to another account — is
+  held in memory: nothing is saved, nothing is uploaded, the till stays
+  locked, and the line says the Owner PIN is needed to link this shop to that
+  account. When the Owner then unlocks with the PIN, the link is made
+  (replacing an older one). Anyone else unlocking, a shop switch or a lock
+  drops the held sign-in.
+- On a Client the block does not link or sync at all (the shop device does).
+- Needs one or two new texts in 110 packs × 4 apps — settle the words, then
+  translate once.
+
+**Cloud service (items 11–17)** — test first; schema changes only as a new
+migration `0010`
+
+- Price: reject non-finite numbers, generous sanity ceilings, checked
+  arithmetic (an overflow is a 400).
+- Activation: one database transaction around event row, shop row, account
+  template row and checkout row; idempotent per **checkout** (a completed
+  checkout changes nothing and sends no mail); a checkout created before the
+  shop's current entitlement began is "superseded" — marked completed, no
+  entitlement change, a warning logged for a person to credit or refund.
+- Credit: while one pending checkout of the account (last 24 h) carries a
+  support credit, another gets none — unless it is the same shop and plan (the
+  older pending one is then marked expired).
+- Destroy: empty the shop's cloud copy but keep the `books` row and its
+  entitlement.
+- Keys: events unique per (`books_id`, `event_id`); devices one row per
+  (`books_id`, `device_id`), leases reference that pair; taking the lease is
+  one atomic statement.
+- Errors: every refusal is JSON `{"error": "...", "code": "..."}` with stable
+  codes (`no_entitlement`, `ended`, `no_live_sync`, `retrieve_only`,
+  `books_not_found`, `lease_held`, …); database text is logged, not returned.
+- Readable entitlement: `GET /v1/sync/books` and `…/status` carry per shop
+  `entitlement` (plan, state live / grace / retrieve_only / ended, end date,
+  quota, speed) from the same function the gate uses, plus `messaging_allowed`
+  (live cloud or Custom, in term or grace — the rule only, no send route);
+  `POST /v1/sync/books` stores a changed `display_name`; `fingerprint` is
+  gated like pull.
+- A smoke test over HTTP against a running API (`scripts/shop-smoke.sh`, takes
+  `BASE`), run on the isolated stack; `local-smoke.sh` calls it.
+- Left as they are (owner): unused days when buying again mid-term, yearly
+  auto-renewal, 365 days vs 12 months, the paid year on "start fresh".
+- The complete brief for this work is `target/ms-wave/cloud/cloud-hardening-spec.js`
+  (not in git; a workflow script whose prompts are the specification).
+
+**After the service:** the app reads the codes (402 / 403 → stop the loop and
+say "not paid" instead of retrying), pulls without the lease in the
+retrieve-only month, sends the shop's name and its id with checkout, and shows
+the link state; the site lists the account's shops from the API instead of
+asking for a typed id, removes a paid line from the cart, and shows the
+server's reason.
 
 ## Left — an agent can do it
 
-- Fix and re-test the list above.
-- Run Phase 2 end to end on an **isolated** local stack (throwaway database,
-  mock billing, no AWS call), then the site in a headless browser.
-- App: show which cloud shop the open local shop is linked to; send the shop
-  id with an in-app checkout.
-- Server side of messaging that the docs already decide: a per-shop gate
-  ("live cloud or Custom", same windows as sync) for WhatsApp and Cloud SMS.
-- Docs that still say "Steady+" for Cloud SMS (the fixed Steady / Swift /
-  Priority plans were replaced by configure-your-own live cloud).
+In this order:
+
+1. Finish Local SMS: port Khaynjo's fix to the three siblings, full suites, a
+   look on screen with 25 messages against the lab gateway.
+2. Lock-screen sign-in (item 4) in all four apps.
+3. Cloud service hardening (items 11–17), then the smoke on the isolated
+   stack.
+4. Khaynjo app cloud fixes (items 5–10) against the hardened service.
+5. Khaynjo site (items 18–19), in a headless browser against the isolated
+   stack.
+6. Words, once they are final: translate the new app and site texts (and, if
+   the owner says so, the 20 older English cloud texts in Khaynjo) in all 110
+   packs.
+7. Docs that still say "Steady+" for Cloud SMS (`SMS_MESSAGING.md`, the plan):
+   the fixed Steady / Swift / Priority plans were replaced by
+   configure-your-own live cloud; the gate is "live cloud or Custom".
+
+Not for an agent without the owner: WhatsApp through Connect beyond the server
+gate (Wadhu has not written the onboarding, status, template or relay
+contract; only the send request shape exists, and today's open route would
+send a shop's bill from Gotigin's own number), and Cloud SMS (no provider, no
+price, no rule for local versus cloud).
 
 ## Left — needs the owner
 
@@ -261,6 +402,11 @@ tests in the binary, integration), verbatim:
 Not run: journey / visual-baseline / cert tiers, `ui-text-inventory.sh`,
 Android, Windows, `dist/` packages (not rebuilt), the sites, anything hosted.
 
+After the Khaynjo Local SMS fix (same day): `cargo test -p kumkaj-khaynjo --lib
+sms` → "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 527
+filtered out"; `cargo build -p kumkaj-khaynjo --bins` exit 0, no warnings. The
+full Khaynjo suite and the on-screen check were **not** run after it.
+
 ## How to continue
 
 Read, in this order: this file; the rule
@@ -292,3 +438,48 @@ docs named above.
   `./khaynjo-dev`, `dev-up.sh`, `local-smoke.sh` or `preview-web.sh` for this:
   they use the owner's containers, kill processes by name pattern and rewrite
   tracked files.
+
+## Resume prompt (paste into the next agent)
+
+```text
+You are continuing the owner-approved "Multi-server + messaging wave" in
+/home/four/Gotigin/Kumkaj/kumkaj-workspace, on branch
+multi-server-messaging-wave (pushed; main is untouched — do not merge).
+
+Read first, in this order:
+1. docs/MULTI_SERVER_MESSAGING_WAVE.md — the tracker: what is done, what was
+   found and is not fixed (numbered), what is in progress, the fix shapes
+   already worked out, what needs the owner, how to test.
+2. .cursor/rules/multi-server-isolated-books.mdc and docs/SMS_MESSAGING.md.
+3. If they still exist (not in git): target/ms-wave/HANDOVER.md, the review
+   reports target/ms-wave/scout/*.md (file:line evidence for every numbered
+   item) and target/ms-wave/cloud/cloud-hardening-spec.js (the full brief for
+   the cloud-service fixes).
+
+Rules (owner, locked): local / LAN only — no AWS, no Firebase Hosting, no live
+billing; never run ./khaynjo-dev, dev-up.sh, local-smoke.sh or preview-web.sh
+(they call AWS, use the owner's dev database, kill processes by pattern and
+rewrite tracked files) — use a throwaway Postgres and the isolated-stack
+recipe in the tracker. No shared crate between apps or cloud services (copy,
+then diverge). Docs are the source of truth; do not invent product shape —
+owner decisions are listed in the tracker, leave them. Never edit cloud
+migrations 0007–0009 (new migration 0010+). Do not edit the Wadhu workspace.
+Tests never touch the owner's display, printers or data: private Xvfb,
+KUMKAJ_PRINT_SINK=off, ./scripts/check-tests-never-print.sh <app> --
+--no-fail-fast. Never pkill / pgrep -f. No Python. A new UI text must be in
+all 110 packs (settle the words first, translate once).
+Commit and push to this branch after each verified slice and update the
+tracker in the same commit; never amend or force-push; never deploy.
+
+Do next, in the tracker's order (§ "Left — an agent can do it"):
+1. Local SMS: check `git log` / `git status` for the Khaynjo fix (tracker
+   § In progress), then port it to Kirano, Tabiyat and Moklanjo, run all four
+   suites, and look on screen with 25 messages against the lab gateway.
+2. The lock-screen cloud sign-in that opens a shop without its PIN — all four
+   apps (fix shape in the tracker).
+3. Cloud service hardening, test first, then the HTTP smoke on the isolated
+   stack.
+4. Khaynjo app cloud fixes, then the Khaynjo site.
+Report test verdicts verbatim and say what was not run. When everything an
+agent can do is done, stop and list what the owner must decide and test.
+```
