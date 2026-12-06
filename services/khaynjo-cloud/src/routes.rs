@@ -160,10 +160,7 @@ async fn plans(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Respon
                             && pricing::is_self_serve_offer(&p.plan_id)
                             && (b.provider_enabled(Provider::Mock)
                                 || (b.provider_enabled(Provider::Paddle)
-                                    && (p.paddle_price_id.is_some()
-                                        || b.paddle_product_id
-                                            .as_ref()
-                                            .is_some_and(|s| !s.is_empty()))))
+                                    && billing::paddle_can_sell(b, &p)))
                     });
                     PlanResponse {
                         plan_id: p.plan_id,
@@ -307,6 +304,7 @@ async fn billing_confirm(
                 "ok": true,
                 "plan_id": plan_id,
                 "ends_at": ends,
+                "outcome": outcome.as_str(),
             }))
             .into_response()
         }
@@ -369,6 +367,7 @@ async fn billing_sandbox_complete(
                     "plan_id": s.plan_id,
                     "status": s.status,
                     "ends_at": s.ends_at.map(|t| t.to_rfc3339()),
+                    "outcome": outcome.as_str(),
                 }))
                 .into_response(),
                 Ok(None) => api::internal(

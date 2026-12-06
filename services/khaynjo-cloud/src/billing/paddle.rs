@@ -45,40 +45,13 @@ pub async fn create_checkout(
         "books_id": books_id.map(|id| id.to_string()),
     });
 
-    // Prefer fixed Price id when present (e.g. support_only). Otherwise build an
-    // ad-hoc yearly INR price against PADDLE_PRODUCT_ID for configure amounts.
-    let items = if let Some(price_id) = plan.paddle_price_id.as_deref().filter(|s| !s.is_empty()) {
-        serde_json::json!([{ "price_id": price_id, "quantity": 1 }])
-    } else {
-        let product_id = cfg
-            .paddle_product_id
-            .as_deref()
-            .filter(|s| !s.is_empty())
-            .ok_or_else(|| BillingError::refused(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
-        let name = match plan.plan_id.as_str() {
-            pricing::OFFER_LIVE_CLOUD => format!(
-                "Live cloud · {} GB · {} Mbps",
-                quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
-                speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
-            ),
-            pricing::OFFER_SUPPORT_ONLY => "Dedicated support only".into(),
-            other => other.to_string(),
-        };
-        serde_json::json!([{
-            "quantity": 1,
-            "price": {
-                "name": name,
-                "description": "Khaynjo Cloud yearly (tax exclusive list; gateway adds tax)",
-                "product_id": product_id,
-                "unit_price": {
-                    "amount": price_inr_paise.to_string(),
-                    "currency_code": "INR"
-                },
-                "billing_cycle": { "interval": "year", "frequency": 1 },
-                "tax_mode": "account_setting"
-            }
-        }])
-    };
+    let items = checkout_items(
+        cfg.paddle_product_id.as_deref(),
+        plan,
+        price_inr_paise,
+        quota_gb,
+        speed_mbps,
+    )?;
 
     let body = serde_json::json!({
         "items": items,
@@ -88,7 +61,7 @@ pub async fn create_checkout(
 
     let client = reqwest::Client::new();
     let res = client
-        .post(format!("{}/transactions", cfg.mode.paddle_api_base()))
+        .post(format!("{}/transactions", cfg.paddle_api_base))
         .bearer_auth(api_key)
         .header("Paddle-Version", "1")
         .json(&body)
@@ -127,6 +100,52 @@ pub async fn create_checkout(
     })
 }
 
+/// The transaction's `items` for Paddle. Live cloud is always an ad-hoc
+/// yearly INR amount — the price this service worked out for the ordered
+/// configuration — against PADDLE_PRODUCT_ID; a `paddle_price_id` on its
+/// row is ignored (a catalog price is one fixed amount for every size).
+/// Support only is its fixed price id when the row has one, else an amount
+/// against the product.
+pub(crate) fn checkout_items(
+    product_id: Option<&str>,
+    plan: &PlanRow,
+    price_inr_paise: i64,
+    quota_gb: Option<i32>,
+    speed_mbps: Option<f64>,
+) -> Result<serde_json::Value, BillingError> {
+    if plan.plan_id != pricing::OFFER_LIVE_CLOUD {
+        if let Some(price_id) = plan.paddle_price_id.as_deref().filter(|s| !s.is_empty()) {
+            return Ok(serde_json::json!([{ "price_id": price_id, "quantity": 1 }]));
+        }
+    }
+    let product_id = product_id
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| BillingError::refused(code::PROVIDER_UNAVAILABLE, MSG_NOT_SET_UP))?;
+    let name = match plan.plan_id.as_str() {
+        pricing::OFFER_LIVE_CLOUD => format!(
+            "Live cloud · {} GB · {} Mbps",
+            quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
+            speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS)
+        ),
+        pricing::OFFER_SUPPORT_ONLY => "Dedicated support only".into(),
+        other => other.to_string(),
+    };
+    Ok(serde_json::json!([{
+        "quantity": 1,
+        "price": {
+            "name": name,
+            "description": "Khaynjo Cloud yearly (tax exclusive list; gateway adds tax)",
+            "product_id": product_id,
+            "unit_price": {
+                "amount": price_inr_paise.to_string(),
+                "currency_code": "INR"
+            },
+            "billing_cycle": { "interval": "year", "frequency": 1 },
+            "tax_mode": "account_setting"
+        }
+    }]))
+}
+
 /// A Paddle transaction id as Paddle writes them: `txn_` and then letters and
 /// digits only. The id comes from the client and goes into a Paddle API URL
 /// that carries the API key, so nothing that could change the path or add a
@@ -160,8 +179,7 @@ pub async fn fetch_transaction(
     let res = client
         .get(format!(
             "{}/transactions/{}",
-            cfg.mode.paddle_api_base(),
-            transaction_id
+            cfg.paddle_api_base, transaction_id
         ))
         .bearer_auth(api_key)
         .header("Paddle-Version", "1")
@@ -269,6 +287,54 @@ mod tests {
             .await
             .expect_err("no key, yet a request was made");
         assert_eq!((err.status().as_u16(), err.code()), (503, "provider_unavailable"));
+    }
+
+    fn offer(plan_id: &str, paddle_price_id: Option<&str>) -> PlanRow {
+        PlanRow {
+            plan_id: plan_id.into(),
+            sort_order: 2,
+            title: plan_id.into(),
+            quota_gb: None,
+            bandwidth_band: "configure".into(),
+            price_inr_paise: None,
+            includes_live_cloud: plan_id == pricing::OFFER_LIVE_CLOUD,
+            paddle_price_id: paddle_price_id.map(str::to_string),
+        }
+    }
+
+    /// Live cloud is charged what its configuration costs: an ad-hoc yearly
+    /// amount against the product. A catalog price id on its row used to be
+    /// charged instead — the same fixed amount for 10 GB or 1,000 GB, the
+    /// computed price only in custom_data.
+    #[test]
+    fn live_cloud_is_always_priced_from_its_configuration() {
+        let live = offer(pricing::OFFER_LIVE_CLOUD, Some("pri_01catalog"));
+        let items = checkout_items(Some("pro_01khaynjo"), &live, 1_234_500, Some(40), Some(7.5))
+            .expect("live cloud with a product id");
+        assert!(
+            items[0].get("price_id").is_none(),
+            "a catalog price was charged for a configured order: {items}"
+        );
+        let price = &items[0]["price"];
+        assert_eq!(price["product_id"], "pro_01khaynjo");
+        assert_eq!(price["unit_price"], serde_json::json!({ "amount": "1234500", "currency_code": "INR" }));
+        assert_eq!(price["billing_cycle"], serde_json::json!({ "interval": "year", "frequency": 1 }));
+        assert_eq!(price["name"], "Live cloud · 40 GB · 7.5 Mbps");
+
+        // Without the product it is not sold — never at the catalog price.
+        let err = checkout_items(None, &live, 1_234_500, Some(40), Some(7.5))
+            .expect_err("live cloud was sold without PADDLE_PRODUCT_ID");
+        assert_eq!((err.status().as_u16(), err.code()), (400, "provider_unavailable"));
+
+        // Support only keeps its fixed price id, or is an amount against the product.
+        let support = offer(pricing::OFFER_SUPPORT_ONLY, Some("pri_01support"));
+        assert_eq!(
+            checkout_items(None, &support, 300_000, None, None).unwrap(),
+            serde_json::json!([{ "price_id": "pri_01support", "quantity": 1 }])
+        );
+        let support = offer(pricing::OFFER_SUPPORT_ONLY, None);
+        let items = checkout_items(Some("pro_01khaynjo"), &support, 300_000, None, None).unwrap();
+        assert_eq!(items[0]["price"]["unit_price"]["amount"], "300000");
     }
 
     #[test]

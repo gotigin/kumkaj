@@ -14,7 +14,7 @@ use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
-use chrono::{DateTime, Duration, Utc};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::Row;
@@ -411,6 +411,7 @@ async fn acquire_lease(
             code::DEVICE_NOT_REGISTERED,
             MSG_DEVICE_NOT_REGISTERED,
         )),
+        db::LeaseTake::DeviceRevoked => Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED)),
     }
 }
 
@@ -461,210 +462,199 @@ async fn push_events(
     // Safety: refuse push from empty-feeling clients that somehow send wipe markers.
     // (Client orientation handles empty DB; this is belt-and-braces.)
 
+    // One push of a shop at a time: one transaction, holding the shop's diary
+    // lock until it commits (`db::lock_shop_diary`), so a pull never moves
+    // its cursor past an event still being written. Each event used to be an
+    // insert of its own — two pushes for one shop at once could commit seq 101
+    // before seq 100, and a device that pulled in between never got 100. The
+    // checks below run under the lock too: they see what the push before
+    // this one left.
+    let mut tx = state
+        .pool
+        .begin()
+        .await
+        .map_err(|e| api::internal("start the push", e))?;
+    db::lock_shop_diary(&mut tx, books_id)
+        .await
+        .map_err(|e| api::internal("wait for the shop's diary", e))?;
+
     // The device must be registered for this shop — as for the lease — and
     // not revoked. (A push from a device the shop never saw used to be
     // stored, and its lease renewal below then failed on the (shop, device)
     // key.)
-    let device: Option<Option<chrono::DateTime<Utc>>> =
-        sqlx::query_scalar("SELECT revoked_at FROM devices WHERE device_id = $1 AND books_id = $2")
-            .bind(device_id)
-            .bind(books_id)
-            .fetch_optional(&state.pool)
-            .await
-            .map_err(|e| api::internal("look the device up", e))?;
-    match device {
-        None => {
+    match db::device_standing(&mut *tx, books_id, device_id)
+        .await
+        .map_err(|e| api::internal("look the device up", e))?
+    {
+        db::DeviceStanding::NotRegistered => {
             return Err(api::refuse(
                 StatusCode::BAD_REQUEST,
                 code::DEVICE_NOT_REGISTERED,
                 MSG_DEVICE_NOT_REGISTERED,
             ))
         }
-        Some(Some(_revoked_at)) => {
+        db::DeviceStanding::Revoked => {
             return Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED))
         }
-        Some(None) => {}
+        db::DeviceStanding::Active => {}
     }
 
     // Soft lease check: prefer holder, but allow push if lease expired / missing
-    // so a crashed till can still drain unsent work after re-register.
-    let lease: Option<(Uuid, chrono::DateTime<Utc>)> =
-        sqlx::query("SELECT device_id, expires_at FROM writer_leases WHERE books_id = $1")
-            .bind(books_id)
-            .fetch_optional(&state.pool)
-            .await
-            .map_err(|e| api::internal("read the writer lease", e))?
-            .map(|r| (r.get("device_id"), r.get("expires_at")));
-    if let Some((holder, expires)) = lease {
-        if holder != device_id && expires > Utc::now() {
-            // (Who holds it is what `POST …/lease` answers.)
-            return Err(api::refuse(
-                StatusCode::CONFLICT,
-                code::LEASE_HELD,
-                "another device holds this shop's writer lease",
-            ));
-        }
+    // so a crashed till can still drain unsent work after re-register. A
+    // revoked device's lease does not count either.
+    if db::lease_held_by_other(&mut *tx, books_id, device_id)
+        .await
+        .map_err(|e| api::internal("read the writer lease", e))?
+    {
+        // (Who holds it is what `POST …/lease` answers.)
+        return Err(api::refuse(
+            StatusCode::CONFLICT,
+            code::LEASE_HELD,
+            "another device holds this shop's writer lease",
+        ));
     }
 
-    let mut accepted = 0usize;
-    let mut duplicates = 0usize;
-    let mut quarantined = 0usize;
-
+    let mut result = PushResult {
+        accepted: 0,
+        duplicates: 0,
+        quarantined: 0,
+        head_seq: 0,
+    };
     for ev in &body.events {
-        let Ok(event_id) = Uuid::parse_str(ev.event_id.trim()) else {
-            quarantine(
-                &state.pool,
-                books_id,
-                None,
-                "invalid_event_id",
-                &serde_json::to_value(ev).unwrap_or(Value::Null),
-            )
+        match store_event(&mut tx, books_id, device_id, ev)
             .await
-            .ok();
-            quarantined += 1;
-            continue;
-        };
-        let schema_ver = ev.schema_ver.unwrap_or(1);
-        if schema_ver < 1 || schema_ver > 1 {
-            // Unknown future schema: quarantine, do not advance blindly.
-            quarantine(
-                &state.pool,
-                books_id,
-                Some(event_id),
-                "unknown_schema_ver",
-                &ev.payload,
-            )
-            .await
-            .ok();
-            quarantined += 1;
-            continue;
-        }
-        if ev.event_type.trim().is_empty() {
-            quarantine(
-                &state.pool,
-                books_id,
-                Some(event_id),
-                "empty_event_type",
-                &ev.payload,
-            )
-            .await
-            .ok();
-            quarantined += 1;
-            continue;
-        }
-
-        // Seen before in THIS shop's diary? (Another shop may hold the same
-        // event id: a copied books file keeps its outbox ids.)
-        let existing = db::event_payload(&state.pool, books_id, event_id)
-            .await
-            .unwrap_or(None);
-        if let Some(existing) = existing {
-            // Idempotent: same event_id again is a duplicate (safe).
-            // Payload mismatch → quarantine a copy for ops, keep first write.
-            if existing != ev.payload {
-                quarantine(
-                    &state.pool,
-                    books_id,
-                    Some(event_id),
-                    "payload_mismatch",
-                    &ev.payload,
-                )
-                .await
-                .ok();
-                quarantined += 1;
-            } else {
-                duplicates += 1;
-            }
-            continue;
-        }
-
-        let res = sqlx::query(
-            r#"
-            INSERT INTO book_events (
-                event_id, books_id, device_id, branch_id, event_type,
-                schema_ver, hlc, payload_json
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-            "#,
-        )
-        .bind(event_id)
-        .bind(books_id)
-        .bind(device_id)
-        .bind(ev.branch_id.as_deref().unwrap_or(""))
-        .bind(ev.event_type.trim())
-        .bind(schema_ver)
-        .bind(ev.hlc.as_deref().unwrap_or(""))
-        .bind(&ev.payload)
-        .execute(&state.pool)
-        .await;
-
-        match res {
-            Ok(_) => accepted += 1,
-            Err(e) => {
-                tracing::warn!(error = %e, %event_id, "push insert failed");
-                quarantine(
-                    &state.pool,
-                    books_id,
-                    Some(event_id),
-                    "insert_failed",
-                    &ev.payload,
-                )
-                .await
-                .ok();
-                quarantined += 1;
-            }
+            .map_err(|e| api::internal("store the pushed events", e))?
+        {
+            Stored::Accepted => result.accepted += 1,
+            Stored::Duplicate => result.duplicates += 1,
+            Stored::Quarantined => result.quarantined += 1,
         }
     }
 
-    // Touch device + extend lease on successful drain.
-    let _ = sqlx::query("UPDATE devices SET last_seen_at = now() WHERE books_id = $1 AND device_id = $2")
+    // Extend the lease on a successful drain — or take it, as `POST …/lease`
+    // would without steal: a device that took or stole it while this push
+    // ran keeps it. Then touch the device.
+    let renewed = db::renew_lease_after_push(&mut *tx, books_id, device_id, LEASE_TTL_SECS)
+        .await
+        .map_err(|e| api::internal("renew the writer lease", e))?;
+    if renewed.is_none() {
+        tracing::info!(%books_id, %device_id, "push: another device holds the writer lease now; not renewed");
+    }
+    sqlx::query("UPDATE devices SET last_seen_at = now() WHERE books_id = $1 AND device_id = $2")
         .bind(books_id)
         .bind(device_id)
-        .execute(&state.pool)
-        .await;
-    let expires = Utc::now() + Duration::seconds(LEASE_TTL_SECS);
-    let renewed = sqlx::query(
-        r#"
-        INSERT INTO writer_leases (books_id, device_id, expires_at, updated_at)
-        VALUES ($1, $2, $3, now())
-        ON CONFLICT (books_id) DO UPDATE SET
-            device_id = EXCLUDED.device_id,
-            expires_at = EXCLUDED.expires_at,
-            updated_at = now()
-        "#,
-    )
-    .bind(books_id)
-    .bind(device_id)
-    .bind(expires)
-    .execute(&state.pool)
-    .await;
-    if let Err(e) = renewed {
-        // The events are stored; only the lease was not extended.
-        tracing::warn!(error = %e, %books_id, %device_id, "push: the writer lease was not renewed");
-    }
+        .execute(&mut *tx)
+        .await
+        .map_err(|e| api::internal("touch the device", e))?;
+    result.head_seq = sqlx::query_scalar("SELECT COALESCE(MAX(seq), 0) FROM book_events WHERE books_id = $1")
+        .bind(books_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(|e| api::internal("read the shop's head", e))?;
+    tx.commit()
+        .await
+        .map_err(|e| api::internal("store the pushed events", e))?;
 
-    let head_seq: i64 =
-        sqlx::query_scalar("SELECT COALESCE(MAX(seq), 0) FROM book_events WHERE books_id = $1")
-            .bind(books_id)
-            .fetch_one(&state.pool)
-            .await
-            .unwrap_or(0);
-
-    Ok(Json(PushResult {
-        accepted,
-        duplicates,
-        quarantined,
-        head_seq,
-    }))
+    Ok(Json(result))
 }
 
+/// What became of one pushed event.
+enum Stored {
+    Accepted,
+    /// This shop's diary holds the event id already, with the same payload.
+    Duplicate,
+    Quarantined,
+}
+
+/// Store one pushed event in the push's transaction. A new event id is
+/// inserted; one this shop's diary holds already is not written again (ON
+/// CONFLICT DO NOTHING) — a duplicate when its payload is the same,
+/// quarantined when it is not. The insert runs in a savepoint: an event the
+/// database will not take is quarantined, and the rest of the batch is
+/// stored all the same. `Err`: the transaction itself failed.
+async fn store_event(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    books_id: Uuid,
+    device_id: Uuid,
+    ev: &PushEvent,
+) -> Result<Stored, sqlx::Error> {
+    let Ok(event_id) = Uuid::parse_str(ev.event_id.trim()) else {
+        let raw = serde_json::to_value(ev).unwrap_or(Value::Null);
+        quarantine(tx, books_id, None, "invalid_event_id", &raw).await?;
+        return Ok(Stored::Quarantined);
+    };
+    let schema_ver = ev.schema_ver.unwrap_or(1);
+    if schema_ver != 1 {
+        // Unknown future schema: quarantine, do not advance blindly.
+        quarantine(tx, books_id, Some(event_id), "unknown_schema_ver", &ev.payload).await?;
+        return Ok(Stored::Quarantined);
+    }
+    if ev.event_type.trim().is_empty() {
+        quarantine(tx, books_id, Some(event_id), "empty_event_type", &ev.payload).await?;
+        return Ok(Stored::Quarantined);
+    }
+
+    // An event id is unique within its shop's diary only: another shop may
+    // hold the same one (a copied books file keeps its outbox ids).
+    let mut savepoint = sqlx::Acquire::begin(&mut *tx).await?;
+    let inserted: Result<Option<i64>, sqlx::Error> = sqlx::query_scalar(
+        r#"
+        INSERT INTO book_events (
+            event_id, books_id, device_id, branch_id, event_type,
+            schema_ver, hlc, payload_json
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        ON CONFLICT (books_id, event_id) DO NOTHING
+        RETURNING seq
+        "#,
+    )
+    .bind(event_id)
+    .bind(books_id)
+    .bind(device_id)
+    .bind(ev.branch_id.as_deref().unwrap_or(""))
+    .bind(ev.event_type.trim())
+    .bind(schema_ver)
+    .bind(ev.hlc.as_deref().unwrap_or(""))
+    .bind(&ev.payload)
+    .fetch_optional(&mut *savepoint)
+    .await;
+    match inserted {
+        Ok(Some(_seq)) => {
+            savepoint.commit().await?;
+            return Ok(Stored::Accepted);
+        }
+        Ok(None) => savepoint.commit().await?,
+        Err(e) => {
+            savepoint.rollback().await?;
+            tracing::warn!(error = %e, %books_id, %event_id, "push insert failed");
+            quarantine(tx, books_id, Some(event_id), "insert_failed", &ev.payload).await?;
+            return Ok(Stored::Quarantined);
+        }
+    }
+
+    // Seen before in this shop's diary. Idempotent: the same payload again
+    // is a duplicate (safe). Payload mismatch → quarantine a copy for ops,
+    // keep the first write.
+    match db::event_payload(&mut **tx, books_id, event_id).await? {
+        Some(first) if first == ev.payload => Ok(Stored::Duplicate),
+        _ => {
+            quarantine(tx, books_id, Some(event_id), "payload_mismatch", &ev.payload).await?;
+            Ok(Stored::Quarantined)
+        }
+    }
+}
+
+/// Keep a copy of a pushed event the diary did not take, for a person to
+/// look at — in a savepoint of its own: a copy the database will not take
+/// either (a payload jsonb refuses) is logged, and the push goes on.
 async fn quarantine(
-    pool: &sqlx::PgPool,
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
     books_id: Uuid,
     event_id: Option<Uuid>,
     reason: &str,
     payload: &Value,
 ) -> Result<(), sqlx::Error> {
-    sqlx::query(
+    let mut savepoint = sqlx::Acquire::begin(&mut *tx).await?;
+    let kept = sqlx::query(
         r#"
         INSERT INTO event_quarantine (id, books_id, event_id, reason, payload_json)
         VALUES ($1, $2, $3, $4, $5)
@@ -675,9 +665,15 @@ async fn quarantine(
     .bind(event_id)
     .bind(reason)
     .bind(payload)
-    .execute(pool)
-    .await?;
-    Ok(())
+    .execute(&mut *savepoint)
+    .await;
+    match kept {
+        Ok(_) => savepoint.commit().await,
+        Err(e) => {
+            tracing::warn!(error = %e, %books_id, ?event_id, reason, "push: not even a quarantine copy could be kept");
+            savepoint.rollback().await
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -837,6 +833,7 @@ async fn sync_status(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chrono::Duration;
 
     fn row(plan: &str, live: bool, ends_at: Option<DateTime<Utc>>) -> db::ShopEntitlementRow {
         db::ShopEntitlementRow {

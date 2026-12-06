@@ -76,6 +76,11 @@ pub struct BillingConfig {
     pub paddle_client_token: Option<String>,
     /// Optional Paddle Product id for ad-hoc yearly amounts (configure live cloud).
     pub paddle_product_id: Option<String>,
+    /// Where Paddle's API is asked: the mode's own address. Only a test build
+    /// may put a loopback stand-in here (`PADDLE_API_BASE` in
+    /// `from_env_map`), so no test can reach Paddle; the service never reads
+    /// it from the environment.
+    pub paddle_api_base: String,
 }
 
 impl BillingConfig {
@@ -199,5 +204,18 @@ fn build_config(map: Option<HashMap<String, String>>) -> BillingConfig {
         paddle_webhook_secret,
         paddle_client_token,
         paddle_product_id: lookup("PADDLE_PRODUCT_ID"),
+        paddle_api_base: test_paddle_api_base(&map)
+            .unwrap_or_else(|| mode.paddle_api_base().to_string()),
     }
+}
+
+/// A test's loopback stand-in for Paddle's API (pairs only).
+#[cfg(test)]
+fn test_paddle_api_base(map: &Option<HashMap<String, String>>) -> Option<String> {
+    map.as_ref()?.get("PADDLE_API_BASE").cloned()
+}
+
+#[cfg(not(test))]
+fn test_paddle_api_base(_: &Option<HashMap<String, String>>) -> Option<String> {
+    None
 }

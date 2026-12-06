@@ -43,18 +43,23 @@ docker stop khaynjo-cloud-test-pg
 They apply every migration from scratch. `db.rs` checks the rows: one
 account's shops are entitled separately (buying or renewing one never changes
 another), another account cannot entitle a shop, the grace → retrieve-only →
-closed windows after a term ends, payment activation, the writer lease, and
-the shop list with each shop's own entitlement. `http_tests.rs` serves the
-whole API on a loopback port (mock billing, dev tokens, no provider, no mail)
-and asks it over HTTP: every refusal of every route is the error body below
-with its code, a shop's entitlement is readable by its owner only, `ensure`
-keeps a changed shop name, and what the entitlement gates.
+closed windows after a term ends, payment activation (from the checkout row
+only; superseded payments; the lock order), the support credit, the writer
+lease (and the renewal a push ends with), revoked devices, and the shop list
+with each shop's own entitlement. `http_tests.rs` serves the whole API on a
+loopback port (mock billing, dev tokens, no mail; where Paddle is set up,
+its API is a loopback stand-in) and asks it over HTTP: every refusal of
+every route is the error body below with its code, a shop's entitlement is
+readable by its owner only, `ensure` keeps a changed shop name, what the
+entitlement gates, that one shop's pushes take turns and what a push
+quarantines, and what confirm and the Paddle webhook activate (and what they
+leave alone).
 
 `scripts/shop-smoke.sh` asks an API that is **already running** the same
 per-shop contract with curl: two accounts, three shops, mock checkout, each
 shop's own entitlement and what it opens and closes, destroy, and — with
-`PSQL` set to a psql command for that API's database — the grace,
-retrieve-only and ended windows. It needs a debug build started with
+`PSQL` set to a psql command for that API's database — a revoked device and
+the grace, retrieve-only and ended windows. It needs a debug build started with
 `DEV_AUTH_BYPASS=1` and mock billing, refuses any `BASE` other than
 `127.0.0.1` / `localhost`, starts and stops nothing, and keeps every answer
 under `target/khaynjo-cloud-smoke/`. A pass proves the harness only (dev
@@ -74,9 +79,9 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/me/subscription` | — | the account's latest checkout (a template — **not** a shop's entitlement; read that from `/v1/sync/books`) |
 | GET | `/v1/billing/config` | — | sandbox/live + providers |
 | POST | `/v1/billing/checkout` | — | start Paddle (or mock): `plan_id`, and for `live_cloud` the shop's `books_id` (+ `quota_gb`, `speed_mbps`) |
-| POST | `/v1/billing/confirm` | — | activate after overlay pay (Paddle API verify): `transaction_id` |
-| POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only) |
-| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in) |
+| POST | `/v1/billing/confirm` | — | activate after overlay pay: `transaction_id` of a checkout this account started here, then asked of Paddle's API; answers `ok`, `plan_id`, `ends_at`, `outcome` |
+| POST | `/v1/billing/sandbox/complete` | — | complete a mock checkout: `checkout_id` (sandbox + `BILLING_ALLOW_MOCK=1` only); answers `ok`, `plan_id`, `status`, `ends_at`, `outcome` |
+| POST | `/v1/billing/webhooks/paddle` | — | hosted/webhook activation (`Paddle-Signature`, no sign-in): `transaction.completed` of a checkout this service made; any other signed event is answered 200 and changes nothing |
 | GET | `/v1/sync/books` | open | the account's shops, each with its `entitlement` and `messaging_allowed` |
 | POST | `/v1/sync/books` | open | register a shop (`books_id`), keep its `display_name` |
 | POST | `/v1/sync/books/{books_id}/devices` | open | register a device for the shop |
@@ -84,8 +89,8 @@ Sign-in is `Authorization: Bearer <Firebase ID token>` on every route except
 | GET | `/v1/sync/books/{books_id}/fingerprint` | **gated** like pull | orientation: what the cloud holds |
 | GET | `/v1/sync/books/{books_id}/pull` | **gated** (pull) | events after `after_seq` |
 | POST | `/v1/sync/books/{books_id}/lease` | **gated** (lease) | take / renew the writer lease |
-| POST | `/v1/sync/books/{books_id}/push` | **gated** (push) | append events (200 at most) |
-| DELETE | `/v1/sync/books/{books_id}` | open | destroy the shop's cloud copy (the shop and its entitlement stay) |
+| POST | `/v1/sync/books/{books_id}/push` | **gated** (push) | append events (200 at most); one push of a shop at a time |
+| DELETE | `/v1/sync/books/{books_id}` | open | destroy the shop's cloud copy (the shop, its entitlement and its revoked devices stay) |
 
 Every `/v1/sync/books/{books_id}/…` route is for the account that owns the
 shop. Anyone else — and anyone asking for an id that does not exist — gets
@@ -109,6 +114,43 @@ Left open on purpose, whatever the entitlement: registering (`POST
 bought for — and reading (`GET /v1/sync/books`, `…/status`) — that is how an
 unpaid or lapsed shop learns its state. `DELETE` is open to the owner too.
 None of this ever reaches the till: local and LAN work the same, paid or not.
+
+### The writer lease, pushes and destroy
+
+- **A lease counts** until it runs out (90 seconds), and not at all once its
+  device is revoked; a lease that does not count is free. Devices are
+  revoked by hand in the database — no route does it yet.
+- **`POST …/lease`** gives the lease to the device that holds it, to any
+  device when no lease counts, or with `steal: true` (`stolen` says a lease
+  of another device that counted was taken). One statement decides, so of
+  two devices asking at the same moment exactly one gets it. A device not
+  registered for the shop gets 400 `device_not_registered`; a revoked one
+  gets 403 `device_revoked`, even with `steal`.
+- **One push of a shop at a time.** A push is one transaction. It waits for
+  the shop's diary lock (a Postgres advisory lock keyed on the books id) and
+  holds it until it commits. So a push's events get sequence numbers above
+  every event of the shop already stored, and they appear together: a pull
+  (`seq > after_seq`) never skips an event that was still being written.
+- **What a push checks, under that lock:** the device is registered for the
+  shop (400 `device_not_registered`) and not revoked (403 `device_revoked`),
+  and no other device holds a lease that counts (409 `lease_held`). A till
+  whose lease ran out may still push what it has.
+- **What a push stores:** a new event id is stored. An id the shop's diary
+  already holds is a duplicate; if its payload differs, the new copy is
+  quarantined and the first write is kept. An event that cannot be stored is
+  quarantined in a savepoint, and the rest of the batch is stored all the
+  same. That covers an id that is not a UUID, an unknown `schema_ver`, an
+  empty type, and anything the database refuses (a text with a NUL).
+- **How a push ends:** it renews the lease on the condition `…/lease` uses
+  without `steal`. Its own lease is extended and a free one is taken. A lease
+  of another device that counts is left alone: a device given or stealing
+  the lease while the push ran keeps it. The answer is `accepted`,
+  `duplicates`, `quarantined` and `head_seq`.
+- **Destroy** (`DELETE /v1/sync/books/{books_id}`) waits for the shop's diary
+  lock too. It empties the cloud copy in one transaction: events,
+  quarantine, leases, and the devices that were not revoked. A revoked
+  device's row is kept, so the device stays revoked and cannot register
+  again as new.
 
 ### A shop's entitlement
 
@@ -145,6 +187,51 @@ carry:
   support-only, not without a row. It is the rule only
   (`entitlement::messaging_allowed`); no route sends anything yet.
 
+### What a payment activates
+
+A payment activates the checkout row this service wrote when the checkout
+was made — its account, plan, shop, quota, speed and price (any support
+credit already taken off) — and nothing else. A Paddle transaction's
+`custom_data` is never read for that: a buyer can write it.
+
+- **Confirm** (`POST /v1/billing/confirm`) looks up this service's checkout
+  for the `transaction_id` first: none → 404 `checkout_not_found`, another
+  account's → 403 `transaction_other_account`, and Paddle is not asked.
+  Only then is Paddle's API asked whether the transaction is `completed` or
+  `paid`.
+- **Webhook**: only `transaction.completed` activates, for the checkout that
+  carries its transaction id (`data.id`). Answered 200 and changing
+  nothing: `subscription.*`; any event whose `custom_data.product` is
+  another app's (the apps share one Paddle seller account); and a completed
+  payment no checkout of this service carries — kept as handled (a replay
+  is a no-op) and logged as a warning with its transaction id, subscription
+  id and product. When its subscription is the one a paid checkout of this
+  service started, the warning says it is a **renewal that was charged and
+  NOT applied**: Paddle renews the yearly item by itself and the shop's
+  term is not extended (auto-renewal is the owner's decision).
+- The amount Paddle charged is not compared with the checkout's price.
+- `outcome` in the answer of confirm and sandbox complete says what the call
+  did: `activated` (the entitlement was written; the plan mail is sent),
+  `already_active` (activated before; nothing changed), or `superseded`.
+  **Superseded**: paid, and nothing changed — the checkout was made before
+  the shop's current entitlement began, or it is support only for a shop
+  whose live cloud is in its term or grace, or it is support only for the
+  account (no shop) and older than the account's latest checkout. Its row
+  says `superseded`, a warning is logged, no mail is sent; a person credits
+  or refunds it. It answers `superseded` again, and writes nothing, every
+  time it arrives.
+- **Support credit**: a live-cloud checkout takes the unused part of a
+  support-only year off its price — the shop's own year, or the account's
+  unattached one while no shop has an entitlement. It is decided when the
+  checkout row is written, with the account locked (an activation locks the
+  account first too), and held by one pending checkout of that source at a
+  time for 24 hours: another shop's checkout never takes a shop's own year,
+  and the account's year is promised once. Asking again for the same shop
+  and offer replaces the older pending checkout.
+- Paddle charges live cloud an amount worked out for its configuration,
+  against `PADDLE_PRODUCT_ID`; a `paddle_price_id` on the `live_cloud` row is
+  ignored. Support only may use its fixed price id.
+
 ### Error body
 
 Every answer that is not 2xx, from every route, is JSON:
@@ -174,9 +261,9 @@ the client gets `internal` or `gateway`.
 | `retrieve_only` | 402 | sync gate: second month after the end — fingerprint and pull work, push and lease do not |
 | `books_not_found` | 404 | no such shop on this account (unknown, or another account's) |
 | `books_other_account` | 409 on `POST /v1/sync/books`, 400 in billing | the shop is registered to another account |
-| `device_revoked` | 403 | the device was revoked for this shop |
+| `device_revoked` | 403 | the device was revoked for this shop: registering it, its lease (even with `steal`) and its push |
 | `device_not_registered` | 400 | lease or push for a device not registered for this shop (`…/devices` comes first) |
-| `lease_held` | 409 | push while another device holds the writer lease |
+| `lease_held` | 409 | push while another device holds the writer lease, and it counts (not run out, its device not revoked) |
 | `batch_too_large` | 400 | more than 200 events in one push |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
@@ -187,10 +274,10 @@ the client gets `internal` or `gateway`.
 | `price_out_of_range` | 400 | quota or speed below the minimum, off its step, or absurdly large |
 | `support_already_active` | 400 | support-only is already active for this shop (or account) |
 | `support_included` | 400 | the shop's live cloud already includes support |
-| `checkout_not_found` | 400 | sandbox complete: no such checkout |
+| `checkout_not_found` | 400 on sandbox complete, 404 on confirm | sandbox complete: no such checkout; confirm: no checkout of this service carries that transaction (Paddle is not asked) |
 | `checkout_other_account` | 400 | sandbox complete: the checkout belongs to another account |
 | `payment_not_completed` | 400 | confirm: the gateway says the payment is not completed yet |
-| `transaction_other_account` | 400 | confirm: the transaction belongs to another account |
+| `transaction_other_account` | 403 | confirm: the transaction's checkout belongs to another account (Paddle is not asked) |
 | `invalid_transaction_id` | 400 | confirm: not a Paddle transaction id (`txn_…`) |
 | `no_subscription` | 404 | `/v1/me/subscription`: the account has no row |
 

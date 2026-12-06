@@ -80,6 +80,24 @@ Unknown `schema_ver` → quarantine; do not skip the cursor past it.
 One device uploads at a time. Steal requires warn: previous writer may
 still have unsent work. Pull-only devices may restore/report without the lease.
 
+How the cloud keeps it (details:
+[`services/khaynjo-cloud/README.md`](../services/khaynjo-cloud/README.md)
+§ The writer lease, pushes and destroy):
+
+- A lease counts until it runs out (90 s), and not at all once its device is
+  revoked. `POST …/lease` gives it to the device that holds it, to any device
+  when none counts, or with `steal`. A revoked device is refused with 403
+  `device_revoked`, even with `steal`, as its push is.
+- A push ends by renewing the lease on that same condition, without steal.
+  A device that was given the lease, or stole it, while the push ran keeps
+  it.
+- One shop's pushes take turns: each is one transaction holding a per-shop
+  lock. A pull by `seq` therefore never skips an event that was still being
+  written. An event the cloud cannot store is quarantined, and the rest of
+  its batch is stored.
+- Destroying the cloud copy keeps the rows of revoked devices, so a revoked
+  device stays revoked and cannot come back as new.
+
 ## Entitlement gate
 
 The cloud syncs a shop by **that shop's** entitlement (one row per
@@ -125,6 +143,7 @@ union, no auto-P5-on-both-data).
 | Spec (this doc) | `docs/KHAYNJO_SYNC_SPEC.md` |
 | Cloud schema | `services/khaynjo-cloud/migrations/0007_sync_books.sql` |
 | Cloud HTTP | `services/khaynjo-cloud/src/sync.rs` — `/v1/sync/books…` |
+| Lease, diary lock, destroy | `services/khaynjo-cloud/src/db.rs` — `take_lease`, `renew_lease_after_push`, `lock_shop_diary`, `destroy_book_copy` |
 | Entitlement gate | `services/khaynjo-cloud/src/entitlement.rs` — `gate_sync`, `term_state` |
 | Local identity + inbox | `apps/khaynjo/src/store.rs` — `books_id`, `device_id`, `sync_inbox` (schema 2) |
 | Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*` |

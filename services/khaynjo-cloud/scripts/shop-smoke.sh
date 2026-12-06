@@ -14,8 +14,9 @@
 #              database; the script appends  -c '<one statement>'. Example:
 #                docker exec -i kh-wave-pg psql -U postgres -h 127.0.0.1 -d <db> -qtA
 #              With it the script moves the end of ONE smoke shop's term to
-#              walk the windows after it (grace, retrieve-only, ended) and
-#              reads one checkout row. Without it those checks print SKIP.
+#              walk the windows after it (grace, retrieve-only, ended),
+#              revokes one of that shop's devices (no route revokes) and
+#              reads two checkout rows. Without it those checks print SKIP.
 #
 # Sign-in is the dev token ("Authorization: Bearer dev:<uid>:<email>"), so the
 # API must be a DEBUG build started with DEV_AUTH_BYPASS=1; payment is the mock
@@ -84,6 +85,13 @@ fail() {
 skip() {
   SKIPPED=$((SKIPPED + 1))
   printf 'SKIP  %s — %s\n' "$1" "$2"
+}
+
+# skip_each <why> <what>…
+skip_each() {
+  local why="$1" what
+  shift
+  for what in "$@"; do skip "$what" "$why"; done
 }
 
 finish() {
@@ -208,6 +216,7 @@ A3_NAME="Smoke Kiosk $RUN"
 
 TILL1=$(new_uuid)   # A1's device
 TILL1B=$(new_uuid)  # A1's device after its cloud copy was destroyed
+TILL1C=$(new_uuid)  # A1's second device, which takes the lease of TILL1 once it is revoked
 TILL2=$(new_uuid)   # A2's
 TILL3=$(new_uuid)   # A3's
 B_TILL=$(new_uuid)  # account B's
@@ -386,8 +395,9 @@ else
 fi
 
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C0")"
-answered "sandbox/complete activates it" 200 "ok, live_cloud, active" \
-  '.ok == true and .plan_id == "live_cloud" and .status == "active"' '{ok, plan_id, status, ends_at}'
+answered "sandbox/complete activates it" 200 "ok, live_cloud, active, outcome activated" \
+  '.ok == true and .plan_id == "live_cloud" and .status == "active" and .outcome == "activated"' \
+  '{ok, plan_id, status, ends_at, outcome}'
 call "$A" GET "$(books "$A1" /status)"
 answered "A1 is live: its own entitlement, a year ahead" 200 \
   "live_cloud, state live, 20 GB, 3 Mbps, ends in about a year, messaging_allowed true" \
@@ -397,7 +407,8 @@ needed "A1 did not become live"
 A1_ENDS=$(field .entitlement.ends_at)
 
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C0")"
-answered "completing the same checkout again is accepted" 200 "ok" '.ok == true' '{ok, plan_id, status, ends_at}'
+answered "completing the same checkout again is accepted" 200 "ok, outcome already_active" \
+  '.ok == true and .outcome == "already_active"' '{ok, plan_id, status, ends_at, outcome}'
 call "$A" GET "$(books "$A1" /status)"
 same "…and changes nothing: A1 ends when it did" "$A1_ENDS" "$(field .entitlement.ends_at)"
 
@@ -451,14 +462,25 @@ answered "c2: a second live-cloud checkout for A1 (10 GB, 2.5 Mbps), made after 
   '{plan_id, price_inr_paise, quota_gb, speed_mbps, checkout: .checkout_id[:8]}' --arg p "$PRICE_MIN"
 C2=$(field .checkout_id)
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C2")"
-answered "c2 is paid" 200 "ok, live_cloud" '.ok == true and .plan_id == "live_cloud"' '{ok, plan_id, status}'
+answered "c2 is paid" 200 "ok, live_cloud, outcome activated" \
+  '.ok == true and .plan_id == "live_cloud" and .outcome == "activated"' '{ok, plan_id, status, outcome}'
 call "$A" GET "$(books "$A1" /status)"
 answered "A1 now runs on c2" 200 "live_cloud, state live, 10 GB" \
   '.entitlement | .plan_id == "live_cloud" and .state == "live" and .quota_gb == 10 and .speed_mbps == 2.5' "$ENT_SHOW"
 A1_ENDS=$(field .entitlement.ends_at)
 
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C1")"
-answered "c1 (older, support-only) is paid afterwards" 200 "accepted" '.ok == true' '{ok, plan_id, status}'
+answered "c1 (older, support-only) is paid afterwards" 200 "accepted, outcome superseded (paid, nothing changed)" \
+  '.ok == true and .outcome == "superseded"' '{ok, plan_id, status, outcome}'
+WHAT="c1's row says superseded (a person owes a credit or a refund)"
+if [[ -n "$PSQL" ]]; then
+  same "$WHAT" "superseded" "$(sql "SELECT status FROM billing_checkouts WHERE checkout_id = '$C1'" | tr -d '[:space:]')"
+else
+  skip "$WHAT" "PSQL is not set (the row is read from the database)"
+fi
+call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C1")"
+answered "…and paid again: superseded again" 200 "ok, outcome superseded" \
+  '.ok == true and .outcome == "superseded"' '{ok, plan_id, status, outcome}'
 call "$A" GET "$(books "$A1" /status)"
 answered "A1 is still live cloud: the older checkout replaced nothing" 200 \
   "live_cloud, state live, 10 GB, the same end, messaging_allowed true" \
@@ -475,7 +497,7 @@ answered "a support-only checkout for A2" 200 "a mock checkout at the support pr
   '{plan_id, price_inr_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_SUPPORT"
 CS=$(field .checkout_id)
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$CS")"
-answered "…is paid" 200 "ok" '.ok == true' '{ok, plan_id, status}'
+answered "…is paid" 200 "ok, outcome activated" '.ok == true and .outcome == "activated"' '{ok, plan_id, status, outcome}'
 call "$A" GET "$(books "$A2" /pull)"
 refused "A2 (support only): pull" 403 no_live_sync
 call "$A" POST "$(books "$A2" /push)" "$(push_body "$TILL2" "$(new_uuid)")"
@@ -504,7 +526,7 @@ answered "a live-cloud checkout for A3" 200 \
   '{plan_id, price_inr_paise, support_credit_paise, checkout: .checkout_id[:8]}' --arg p "$PRICE_MIN"
 C3=$(field .checkout_id)
 call "$A" POST /v1/billing/sandbox/complete "$(complete_body "$C3")"
-answered "…is paid" 200 "ok" '.ok == true' '{ok, plan_id, status}'
+answered "…is paid" 200 "ok, outcome activated" '.ok == true and .outcome == "activated"' '{ok, plan_id, status, outcome}'
 call "$A" POST "$(books "$A3" /devices)" "$(device_body "$TILL3")"
 answered "A3: register a device" 200 "ok" '.ok == true' '.'
 call "$A" POST "$(books "$A3" /push)" "$(push_body "$TILL3" "$EVENT")"
@@ -522,6 +544,38 @@ answered "the list: three shops, each on what was bought for it" 200 \
   '[.books[] | {display_name, plan: .entitlement.plan_id, state: .entitlement.state, event_count, messaging_allowed}]' \
   --arg a1 "$A1" --arg a2 "$A2" --arg a3 "$A3"
 
+# ---------------------------------------------------------------- 8b. a revoked device (needs PSQL)
+
+# No route revokes a device: a person does it in the database. TILL1 holds
+# A1's writer lease (its push just now renewed it).
+W_REVOKED=("A1: TILL1 holds the writer lease" "A1: TILL1 is revoked (database)"
+  "A1: the lease for the revoked device, even stealing" "A1: a push from the revoked device"
+  "A1: a second device registers" "A1: the revoked device's lease stops no one — the second device takes it, no steal")
+if [[ -z "$PSQL" ]]; then
+  skip_each "PSQL is not set (a device is revoked in the database)" "${W_REVOKED[@]}"
+else
+  call "$A" GET "$(books "$A1" /status)"
+  answered "${W_REVOKED[0]}" 200 "the lease is TILL1's and has not run out" \
+    '.lease.device_id == $d
+     and ((.lease.expires_at | sub("\\.[0-9]+"; "") | sub("\\+00:00$"; "Z") | fromdateiso8601) > now)' \
+    '.lease' --arg d "$TILL1"
+  out=$(sql "UPDATE devices SET revoked_at = now() WHERE books_id = '$A1' AND device_id = '$TILL1' RETURNING device_id")
+  if grep -qx "[[:space:]]*$TILL1[[:space:]]*" <<<"$out"; then
+    pass "${W_REVOKED[1]}" "one row revoked" "one row revoked"
+  else
+    fail "${W_REVOKED[1]}" "one row revoked" "$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200)"
+  fi
+  call "$A" POST "$(books "$A1" /lease)" "$(jq -cn --arg d "$TILL1" '{device_id: $d, steal: true}')"
+  refused "${W_REVOKED[2]}" 403 device_revoked
+  call "$A" POST "$(books "$A1" /push)" "$(push_body "$TILL1" "$(new_uuid)")"
+  refused "${W_REVOKED[3]}" 403 device_revoked
+  call "$A" POST "$(books "$A1" /devices)" "$(device_body "$TILL1C")"
+  answered "${W_REVOKED[4]}" 200 "ok" '.ok == true and .device_id == $d' '.' --arg d "$TILL1C"
+  call "$A" POST "$(books "$A1" /lease)" "$(device_body "$TILL1C")"
+  answered "${W_REVOKED[5]}" 200 "held by the second device, not stolen" \
+    '.ok == true and .holder_device_id == $d and .stolen == false' '.' --arg d "$TILL1C"
+fi
+
 # ---------------------------------------------------------------- 9. destroying the cloud copy keeps the shop and its term
 
 call "$A" DELETE "$(books "$A1")"
@@ -538,6 +592,13 @@ answered "A1: fingerprint says no data" 200 "has_data false, 0 events" \
   '.has_data == false and .event_count == 0 and .head_event_id == null' '.'
 call "$A" POST "$(books "$A1" /devices)" "$(device_body "$TILL1B")"
 answered "A1: a new device registers" 200 "ok" '.ok == true and .device_id == $d' '.' --arg d "$TILL1B"
+WHAT="A1: the revoked device stays revoked after the destroy"
+if [[ -n "$PSQL" ]]; then
+  call "$A" POST "$(books "$A1" /devices)" "$(device_body "$TILL1")"
+  refused "$WHAT" 403 device_revoked
+else
+  skip "$WHAT" "PSQL is not set (no device was revoked)"
+fi
 call "$A" POST "$(books "$A1" /push)" "$(push_body "$TILL1B" "$EVENT_AFTER")"
 answered "A1: …and pushes" 200 "accepted 1" '.accepted == 1 and .duplicates == 0 and .quarantined == 0' '.'
 call "$A" GET "$(books "$A1" "/pull?after_seq=0")"
@@ -556,13 +617,6 @@ W_RETRIEVE=("A1's term ended 45 days ago (database)" "A1 retrieve-only: pull" "A
   "A1 retrieve-only: the writer lease" "A1 retrieve-only: what it reads")
 W_ENDED=("A1's term ended 70 days ago (database)" "A1 ended: pull" "A1 ended: what it reads")
 W_SIBLING="A3 was not moved with A1"
-
-# skip_each <why> <what>…
-skip_each() {
-  local why="$1" what
-  shift
-  for what in "$@"; do skip "$what" "$why"; done
-}
 
 if [[ -z "$PSQL" ]]; then
   skip_each "PSQL is not set (the end of the term is moved in the database)" \

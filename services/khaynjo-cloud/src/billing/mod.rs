@@ -12,13 +12,13 @@ pub use config::{BillingConfig, BillingMode, Provider};
 pub use webhooks::handle_paddle_webhook;
 
 use axum::response::{IntoResponse, Response};
-use chrono::{Duration, Utc};
+use chrono::{DateTime, Duration, Utc};
 use serde::Serialize;
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::api::{self, code};
-use crate::db::{self, Account, CheckoutConfig};
+use crate::db::{self, Account};
 use crate::pricing::{self, LiveConfig};
 
 pub struct CreatedCheckout {
@@ -77,6 +77,10 @@ const MSG_BOOKS_ID_REQUIRED: &str = "live cloud is bought for one shop: send tha
 pub enum BillingError {
     /// The request is refused (400): its code and a fixed sentence.
     BadRequest(&'static str, String),
+    /// What the request names is not there (404).
+    NotFound(&'static str, String),
+    /// What the request names is another account's (403).
+    Forbidden(&'static str, String),
     /// Not on offer on this API as it is set up (503).
     Unavailable(&'static str, &'static str),
     /// The gateway failed, or answered something unusable (502). The text is
@@ -96,6 +100,8 @@ impl BillingError {
         use axum::http::StatusCode;
         match self {
             Self::BadRequest(..) => StatusCode::BAD_REQUEST,
+            Self::NotFound(..) => StatusCode::NOT_FOUND,
+            Self::Forbidden(..) => StatusCode::FORBIDDEN,
             Self::Unavailable(..) => StatusCode::SERVICE_UNAVAILABLE,
             Self::Upstream(_) => StatusCode::BAD_GATEWAY,
             Self::Db(_) => StatusCode::INTERNAL_SERVER_ERROR,
@@ -104,7 +110,10 @@ impl BillingError {
 
     pub fn code(&self) -> &'static str {
         match self {
-            Self::BadRequest(code, _) | Self::Unavailable(code, _) => code,
+            Self::BadRequest(code, _)
+            | Self::NotFound(code, _)
+            | Self::Forbidden(code, _)
+            | Self::Unavailable(code, _) => code,
             Self::Upstream(_) => code::GATEWAY,
             Self::Db(_) => code::INTERNAL,
         }
@@ -114,7 +123,7 @@ impl BillingError {
     /// database said.
     pub fn message(&self) -> &str {
         match self {
-            Self::BadRequest(_, message) => message,
+            Self::BadRequest(_, message) | Self::NotFound(_, message) | Self::Forbidden(_, message) => message,
             Self::Unavailable(_, message) => message,
             Self::Upstream(_) => api::MSG_GATEWAY,
             Self::Db(_) => api::MSG_INTERNAL,
@@ -127,7 +136,7 @@ impl IntoResponse for BillingError {
         match &self {
             Self::Upstream(detail) => tracing::error!(%detail, "billing: gateway error"),
             Self::Db(e) => tracing::error!(error = %e, "billing: database error"),
-            Self::BadRequest(..) | Self::Unavailable(..) => {}
+            Self::BadRequest(..) | Self::NotFound(..) | Self::Forbidden(..) | Self::Unavailable(..) => {}
         }
         api::refuse(self.status(), self.code(), self.message())
     }
@@ -187,20 +196,16 @@ pub async fn start_checkout(
         require_owned_book(pool, account.account_id, bid).await?;
     }
 
-    let (quota_gb, speed_mbps, list_paise, support_credit) =
+    let (quota_gb, speed_mbps, list_paise) =
         resolve_checkout_price(pool, account.account_id, books_id, req).await?;
 
     if matches!(provider, Provider::Paddle)
         && plan_id == pricing::OFFER_LIVE_CLOUD
-        && cfg
-            .paddle_product_id
-            .as_ref()
-            .map(|s| s.is_empty())
-            .unwrap_or(true)
-        && plan.paddle_price_id.is_none()
+        && !paddle_can_sell(cfg, &plan)
     {
-        // (needs PADDLE_PRODUCT_ID for the ad-hoc yearly amount, or a
-        // paddle_price_id on the offer row)
+        // Live cloud is always charged an ad-hoc yearly amount for its
+        // configuration, against PADDLE_PRODUCT_ID; a paddle_price_id on
+        // its row is never what it is sold for.
         return Err(BillingError::refused(
             code::PROVIDER_UNAVAILABLE,
             "Paddle is not set up to sell live cloud on this API",
@@ -208,7 +213,8 @@ pub async fn start_checkout(
     }
 
     // The row is written before the gateway is asked: it is what holds a
-    // support credit for this checkout (`db::reserve_checkout`).
+    // support credit for this checkout, and the credit is decided there
+    // (`db::reserve_checkout`).
     let checkout_id = Uuid::new_v4();
     let (list_paise, support_credit) = db::reserve_checkout(
         pool,
@@ -216,12 +222,9 @@ pub async fn start_checkout(
         account.account_id,
         plan_id,
         provider.as_str(),
-        &CheckoutConfig {
-            quota_gb,
-            speed_mbps,
-            price_inr_paise: list_paise,
-            support_credit_paise: support_credit,
-        },
+        quota_gb,
+        speed_mbps,
+        list_paise,
         books_id,
     )
     .await?;
@@ -271,6 +274,19 @@ pub async fn start_checkout(
     })
 }
 
+/// Whether this API can sell `plan` through Paddle as it is set up. Live
+/// cloud is priced from its configuration, always an amount against the
+/// product (`PADDLE_PRODUCT_ID`) — a price id on its row is ignored; support
+/// only is its fixed price id, or an amount against the product.
+pub fn paddle_can_sell(cfg: &BillingConfig, plan: &db::PlanRow) -> bool {
+    let product = cfg.paddle_product_id.as_ref().is_some_and(|s| !s.is_empty());
+    if plan.plan_id == pricing::OFFER_LIVE_CLOUD {
+        product
+    } else {
+        product || plan.paddle_price_id.as_ref().is_some_and(|s| !s.is_empty())
+    }
+}
+
 async fn require_owned_book(
     pool: &PgPool,
     account_id: Uuid,
@@ -289,12 +305,14 @@ async fn require_owned_book(
     }
 }
 
+/// What is ordered and its list price, before any support credit (that is
+/// decided when the checkout row is written, `db::reserve_checkout`).
 async fn resolve_checkout_price(
     pool: &PgPool,
     account_id: Uuid,
     books_id: Option<Uuid>,
     req: &CheckoutRequest,
-) -> Result<(Option<i32>, Option<f64>, i64, i64), BillingError> {
+) -> Result<(Option<i32>, Option<f64>, i64), BillingError> {
     match req.plan_id.as_str() {
         pricing::OFFER_SUPPORT_ONLY => {
             // Standalone support is per shop when books_id is set. Another
@@ -341,7 +359,7 @@ async fn resolve_checkout_price(
                     }
                 }
             }
-            Ok((None, None, pricing::support_only_paise(), 0))
+            Ok((None, None, pricing::support_only_paise()))
         }
         pricing::OFFER_LIVE_CLOUD => {
             let live = pricing::normalize_live_config(
@@ -354,17 +372,7 @@ async fn resolve_checkout_price(
                 speed_mbps: live.speed_mbps,
             })
             .map_err(out_of_range)?;
-            // Credit only this shop's unused support-only year (or an
-            // unattached account template when no shop row exists yet).
-            let already_paid_support =
-                unused_support_already_paid(pool, account_id, books_id).await?;
-            let charge = (breakdown.total_paise - already_paid_support).max(0);
-            Ok((
-                Some(live.quota_gb),
-                Some(live.speed_mbps),
-                charge,
-                already_paid_support,
-            ))
+            Ok((Some(live.quota_gb), Some(live.speed_mbps), breakdown.total_paise))
         }
         _ => Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER)),
     }
@@ -401,56 +409,59 @@ fn sub_still_covering(sub: &db::SubscriptionRow) -> bool {
     ent_still_covering(sub.ends_at, sub.includes_live_cloud)
 }
 
-/// Unused portion of this shop's standalone support-only year, in paise.
-/// Never takes credit from a sibling shop.
-async fn unused_support_already_paid(
-    pool: &PgPool,
+/// A support credit a live-cloud checkout carries: how much, and the
+/// support-only year it comes from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SupportCredit {
+    /// `shop:<books_id>` — the shop's own support-only year — or
+    /// `account:<account_id>` — the account's unattached one (its template
+    /// row). A pending checkout holds the credit of its source only
+    /// (`db::reserve_checkout`).
+    pub source: String,
+    pub paise: i64,
+}
+
+/// The unused part of a support-only year that a live-cloud checkout for
+/// `books_id` may take off its price: this shop's own support year — or,
+/// while the account has no shop entitlement at all, the account's
+/// unattached one. Never a sibling shop's. `this_shop` is that shop's
+/// entitlement row, `template` the account's template row, `shop_rows` the
+/// account's active shop entitlements — all read with the account's row
+/// locked (`db::reserve_checkout`).
+pub(crate) fn support_credit(
+    now: DateTime<Utc>,
     account_id: Uuid,
     books_id: Option<Uuid>,
-) -> Result<i64, BillingError> {
-    let shop_rows = db::active_shop_books(pool, account_id).await?;
-    let this_plan = match books_id {
-        Some(bid) => db::shop_entitlement_for(pool, bid)
-            .await?
-            .filter(|e| e.account_id == account_id && e.status == "active")
-            .map(|e| e.plan_id),
-        None => None,
-    };
-    let account_support = db::subscription_for(pool, account_id)
-        .await?
-        .is_some_and(|s| {
-            s.plan_id == pricing::OFFER_SUPPORT_ONLY
-                && s.status == "active"
-                && sub_still_covering(&s)
-        });
-    if !crate::entitlement::support_credit_applies(
-        this_plan.as_deref(),
-        account_support,
-        shop_rows.len(),
-    ) {
-        return Ok(0);
+    this_shop: Option<&db::ShopEntitlementRow>,
+    template: Option<&db::SubscriptionRow>,
+    shop_rows: usize,
+) -> Option<SupportCredit> {
+    let this_plan = this_shop
+        .filter(|e| e.account_id == account_id && e.status == "active")
+        .map(|e| e.plan_id.as_str());
+    let account_support = template.is_some_and(|s| {
+        s.plan_id == pricing::OFFER_SUPPORT_ONLY
+            && s.status == "active"
+            && still_covering(now, s.ends_at, s.includes_live_cloud)
+    });
+    if !crate::entitlement::support_credit_applies(this_plan, account_support, shop_rows) {
+        return None;
     }
-    let ends = if this_plan.as_deref() == Some(pricing::OFFER_SUPPORT_ONLY) {
-        let Some(bid) = books_id else {
-            return Ok(0);
-        };
-        db::shop_entitlement_for(pool, bid)
-            .await?
-            .and_then(|e| e.ends_at)
+    let (source, ends) = if this_plan == Some(pricing::OFFER_SUPPORT_ONLY) {
+        (format!("shop:{}", books_id?), this_shop?.ends_at)
     } else {
-        db::subscription_for(pool, account_id)
-            .await?
-            .and_then(|s| s.ends_at)
+        (format!("account:{account_id}"), template?.ends_at)
     };
-    let Some(ends) = ends else {
-        return Ok(0);
-    };
-    let days_left = (ends - Utc::now()).num_days();
-    Ok(pricing::support_credit_paise(days_left))
+    let paise = pricing::support_credit_paise((ends? - now).num_days());
+    (paise > 0).then_some(SupportCredit { source, paise })
 }
 
 /// After Paddle.js `checkout.completed`, confirm the paid transaction with
 /// Paddle's API and activate. Works without inbound webhooks (no ngrok on LAN).
+///
+/// The transaction must be one this service started for this account: its
+/// checkout row is looked up first, and Paddle is asked nothing about any
+/// other id. What is activated is that checkout as it was made.
 pub async fn confirm_paddle_transaction(
     pool: &PgPool,
     cfg: &BillingConfig,
@@ -466,7 +477,50 @@ pub async fn confirm_paddle_transaction(
             "Paddle is not set up on this API",
         ));
     }
+    if !paddle::is_transaction_id(transaction_id) {
+        return Err(BillingError::refused(
+            code::INVALID_TRANSACTION_ID,
+            "transaction_id is not a Paddle transaction id",
+        ));
+    }
+    paddle_checkout_of(pool, account, transaction_id).await?;
     let data = paddle::fetch_transaction(cfg, transaction_id).await?;
+    confirm_fetched_transaction(pool, account, transaction_id, &data).await
+}
+
+/// This account's Paddle checkout for the transaction.
+async fn paddle_checkout_of(
+    pool: &PgPool,
+    account: &Account,
+    transaction_id: &str,
+) -> Result<db::CheckoutRow, BillingError> {
+    let checkout = db::paddle_checkout_by_transaction(pool, transaction_id)
+        .await?
+        .ok_or_else(|| {
+            BillingError::NotFound(
+                code::CHECKOUT_NOT_FOUND,
+                "no checkout of this service carries this transaction".into(),
+            )
+        })?;
+    if checkout.account_id != account.account_id {
+        return Err(BillingError::Forbidden(
+            code::TRANSACTION_OTHER_ACCOUNT,
+            "this transaction belongs to another account".into(),
+        ));
+    }
+    Ok(checkout)
+}
+
+/// The part of confirm after Paddle was asked: `data` is the transaction as
+/// Paddle's API gave it. Only its status (and its subscription's id, kept
+/// with the entitlement) is read from it; its custom_data is not.
+pub(crate) async fn confirm_fetched_transaction(
+    pool: &PgPool,
+    account: &Account,
+    transaction_id: &str,
+    data: &serde_json::Value,
+) -> Result<(String, Option<String>, Activation), BillingError> {
+    let checkout = paddle_checkout_of(pool, account, transaction_id).await?;
     let status = data
         .get("status")
         .and_then(|v| v.as_str())
@@ -480,71 +534,30 @@ pub async fn confirm_paddle_transaction(
             "this payment is not completed yet",
         ));
     }
-    let custom = data
-        .get("custom_data")
-        .cloned()
-        .unwrap_or(serde_json::Value::Null);
-    let account_id = custom
-        .get("account_id")
-        .and_then(|v| v.as_str())
-        .and_then(|s| Uuid::parse_str(s).ok())
-        .ok_or_else(|| {
-            BillingError::refused(
-                code::BAD_REQUEST,
-                "this transaction was not started by this service",
-            )
-        })?;
-    if account_id != account.account_id {
-        return Err(BillingError::refused(
-            code::TRANSACTION_OTHER_ACCOUNT,
-            "this transaction belongs to another account",
-        ));
-    }
-    let plan_id = custom
-        .get("plan_id")
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .to_string();
-    if !pricing::is_self_serve_offer(&plan_id) {
-        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
-    }
-    let checkout_id = custom
-        .get("checkout_id")
-        .and_then(|v| v.as_str())
-        .and_then(|s| Uuid::parse_str(s).ok());
-    let sub_id = data
-        .get("subscription_id")
-        .and_then(|v| v.as_str())
-        .map(str::to_string);
+    let sub_id = data.get("subscription_id").and_then(|v| v.as_str());
     let event_id = format!("paddle.confirm.{transaction_id}");
     let outcome = activate_subscription(
         pool,
-        account_id,
-        &plan_id,
         Provider::Paddle,
-        sub_id.as_deref(),
-        checkout_id,
+        checkout.checkout_id,
+        sub_id,
         &event_id,
         data.clone(),
     )
     .await?;
     // The end date of the shop this payment was for; the account's template
     // row may by now describe another shop's purchase.
-    let shop = match checkout_id {
-        Some(cid) => db::checkout_by_id(pool, cid).await?.and_then(|c| c.books_id),
-        None => None,
-    };
-    let shop_end = match shop {
+    let shop_end = match checkout.books_id {
         Some(bid) => db::shop_entitlement_for(pool, bid).await?.and_then(|e| e.ends_at),
         None => None,
     };
     let ends_at = match shop_end {
         Some(end) => Some(end.to_rfc3339()),
-        None => db::subscription_for(pool, account_id)
+        None => db::subscription_for(pool, checkout.account_id)
             .await?
             .and_then(|s| s.ends_at.map(|t| t.to_rfc3339())),
     };
-    Ok((plan_id, ends_at, outcome))
+    Ok((checkout.plan_id, ends_at, outcome))
 }
 
 /// Sandbox-only completion for mock checkouts (local E2E without Paddle UI).
@@ -584,26 +597,23 @@ pub async fn complete_mock_checkout(
             "sandbox complete only works for mock checkouts; a gateway checkout is completed by the gateway",
         ));
     }
-    if checkout.status == "completed" {
-        return Ok(Activation::AlreadyActive);
-    }
-    // Event id must be unique per checkout — a global id made every later
-    // sandbox complete a no-op (plans stayed Free forever).
+    // Completed or superseded before: activation says so again and writes
+    // nothing. Event id must be unique per checkout — a global id made every
+    // later sandbox complete a no-op (plans stayed Free forever).
     let event_id = format!("mock.sandbox.complete.{checkout_id}");
     activate_subscription(
         pool,
-        account.account_id,
-        &checkout.plan_id,
         Provider::Mock,
+        checkout_id,
         Some(&format!("mock_sub_{checkout_id}")),
-        Some(checkout_id),
         &event_id,
         serde_json::json!({ "checkout_id": checkout_id }),
     )
     .await
 }
 
-/// What an activation call came to.
+/// What an activation call came to (`outcome` in the answers of confirm and
+/// sandbox complete).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Activation {
     /// This call activated the checkout: the entitlement was written.
@@ -612,49 +622,66 @@ pub enum Activation {
     /// changed. One payment arrives several times — the confirm call and a
     /// webhook per event type — and only the first may write.
     AlreadyActive,
-    /// A payment for a checkout made before the shop's current entitlement
-    /// began: recorded as completed, the entitlement left as it is. A person
-    /// has to credit or refund it (see the warning in the log).
+    /// The payment changed nothing, and its checkout is marked `superseded`:
+    /// it was made before the shop's current entitlement began, or it is
+    /// support only for a shop whose live cloud is in force, or it is
+    /// support only for the account and older than the account's latest
+    /// checkout. A person has to credit or refund it (a warning is logged).
+    /// The same answer, and no write, every time it arrives again.
     Superseded,
 }
 
-/// Turn a paid checkout into the shop's entitlement. Everything is written
-/// in one transaction — the event row, the shop row, the account's template
-/// row and the checkout row — so a failure leaves nothing behind and the same
-/// event can simply be sent again.
+impl Activation {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Activated => "activated",
+            Self::AlreadyActive => "already_active",
+            Self::Superseded => "superseded",
+        }
+    }
+}
+
+/// Turn a paid checkout into the shop's entitlement.
+///
+/// Everything it writes comes from the checkout row this service wrote when
+/// the checkout was made — the account, the plan, the shop, the size, the
+/// price (its support credit already taken off) — never from what the
+/// payment event carries; without that row nothing is activated.
+///
+/// Everything is written in one transaction — the event row, the shop row,
+/// the account's template row and the checkout row — so a failure leaves
+/// nothing behind and the same event can simply be sent again. Locks are
+/// taken in the order reserving a checkout takes them: the account's
+/// template row, then the checkout, then the shop.
 pub async fn activate_subscription(
     pool: &PgPool,
-    account_id: Uuid,
-    plan_id: &str,
     provider: Provider,
+    checkout_id: Uuid,
     external_subscription_id: Option<&str>,
-    checkout_id: Option<Uuid>,
     event_id: &str,
     payload: serde_json::Value,
 ) -> Result<Activation, BillingError> {
-    if !pricing::is_self_serve_offer(plan_id) {
-        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
-    }
     if event_id.is_empty() || event_id.ends_with("_unknown") {
         return Err(BillingError::refused(
             code::BAD_REQUEST,
             "the billing event has no id",
         ));
     }
-    if db::billing_event_processed(pool, provider.as_str(), event_id).await? {
-        return Ok(Activation::AlreadyActive);
+    let no_checkout = || BillingError::NotFound(code::CHECKOUT_NOT_FOUND, "no such checkout".into());
+    let checkout = db::checkout_by_id(pool, checkout_id).await?.ok_or_else(no_checkout)?;
+    if checkout.provider != provider.as_str() {
+        return Err(BillingError::refused(
+            code::BAD_REQUEST,
+            "this payment is for a checkout of another provider",
+        ));
     }
-
-    // Resolve the shop before anything is written. The write, when there is
-    // one, names this books_id only.
-    let checkout = match checkout_id {
-        Some(cid) => db::checkout_by_id(pool, cid).await?,
-        None => None,
-    };
-    let books_id = checkout
-        .as_ref()
-        .and_then(|c| c.books_id)
-        .or_else(|| books_id_from_payload(&payload));
+    let account_id = checkout.account_id;
+    let plan_id = checkout.plan_id.as_str();
+    if !pricing::is_self_serve_offer(plan_id) {
+        return Err(BillingError::refused(code::UNKNOWN_OFFER, MSG_UNKNOWN_OFFER));
+    }
+    // The write, when there is one, names this books_id only.
+    let books_id = checkout.books_id;
     if plan_id == pricing::OFFER_LIVE_CLOUD && books_id.is_none() {
         return Err(BillingError::refused(code::BOOKS_ID_REQUIRED, MSG_BOOKS_ID_REQUIRED));
     }
@@ -663,65 +690,22 @@ pub async fn activate_subscription(
         crate::entitlement::assert_shop_write_isolated(bid, &[bid])
             .map_err(|_| shop_write_err(db::ShopWriteError::SiblingOverwrite))?;
     }
-
-    let (quota_gb, speed_mbps, support_included, configured_price) = match plan_id {
-        pricing::OFFER_SUPPORT_ONLY => (
-            None,
-            None,
-            true,
-            Some(
-                checkout
-                    .as_ref()
-                    .and_then(|c| c.price_inr_paise)
-                    .unwrap_or_else(pricing::support_only_paise),
-            ),
-        ),
-        pricing::OFFER_LIVE_CLOUD => {
-            let gb = checkout
-                .as_ref()
-                .and_then(|c| c.quota_gb)
-                .or_else(|| {
-                    payload_field(&payload, "quota_gb")
-                        .and_then(|v| v.as_i64())
-                        .map(|v| v as i32)
-                })
-                .unwrap_or(pricing::MIN_QUOTA_GB);
-            let mbps = checkout
-                .as_ref()
-                .and_then(|c| c.speed_mbps)
-                .or_else(|| payload_field(&payload, "speed_mbps").and_then(|v| v.as_f64()))
-                .unwrap_or(pricing::MIN_SPEED_MBPS);
-            let live = pricing::normalize_live_config(gb, mbps).unwrap_or(LiveConfig {
-                quota_gb: pricing::MIN_QUOTA_GB,
-                speed_mbps: pricing::MIN_SPEED_MBPS,
-            });
-            let price = checkout
-                .as_ref()
-                .and_then(|c| c.price_inr_paise)
-                .or_else(|| payload_field(&payload, "price_inr_paise").and_then(|v| v.as_i64()))
-                .unwrap_or_else(|| {
-                    pricing::live_cloud_breakdown(live)
-                        .map(|b| b.total_paise)
-                        .unwrap_or_else(|_| pricing::min_live_total_paise())
-                });
-            (
-                Some(live.quota_gb),
-                Some(live.speed_mbps),
-                true,
-                Some(price),
-            )
-        }
-        _ => (None, None, false, None),
-    };
+    let (quota_gb, speed_mbps, support_included, configured_price) = terms_of(&checkout);
 
     // From here on: together or not at all. An early return or an error
     // drops the transaction, which rolls everything back.
     let mut tx = pool.begin().await?;
+    db::lock_account_template(&mut tx, account_id).await?;
     // One activation at a time per checkout.
-    let locked = match checkout_id {
-        Some(cid) => db::lock_checkout(&mut tx, cid).await?,
-        None => None,
-    };
+    let (status, made_at) = db::lock_checkout(&mut tx, checkout_id)
+        .await?
+        .ok_or_else(no_checkout)?;
+    if status == "superseded" {
+        // Paid, and superseded when it first arrived (the warning was logged
+        // then): the same answer, and nothing is written.
+        tracing::info!(%checkout_id, event_id, "payment for a superseded checkout arrived again: nothing changed");
+        return Ok(Activation::Superseded);
+    }
     let inserted =
         db::record_billing_event(&mut tx, provider.as_str(), event_id, &payload).await?;
     if !inserted && db::billing_event_done(&mut tx, provider.as_str(), event_id).await? {
@@ -729,36 +713,45 @@ pub async fn activate_subscription(
     }
     // (`!inserted` and not processed: an activation an older build left half
     // written. It is finished now instead of being refused for ever.)
-    if locked.as_ref().is_some_and(|(status, _)| status == "completed") {
+    if status == "completed" {
         db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
         tx.commit().await?;
         return Ok(Activation::AlreadyActive);
     }
-    let made_at = locked.as_ref().map(|(_, created_at)| *created_at);
 
-    // A checkout made before the shop's current entitlement began must not
-    // replace it (support-only paid after live cloud turned the shop's row
-    // into support-only).
-    if let (Some(bid), Some(made_at)) = (books_id, made_at) {
-        let origin = db::shop_entitlement_origin(&mut tx, bid).await?;
-        if origin.is_some_and(|origin| origin > made_at) {
-            if let Some(cid) = checkout_id {
-                db::mark_checkout_completed(&mut tx, cid).await?;
+    let superseded = Superseded {
+        provider,
+        checkout_id,
+        event_id,
+        account_id,
+        books_id,
+        plan_id,
+    };
+    let now = Utc::now();
+    if let Some(bid) = books_id {
+        if let Some(term) = db::lock_shop_term(&mut tx, bid).await? {
+            // A checkout made before the shop's current entitlement began
+            // must not replace it.
+            if term.origin > made_at {
+                return superseded
+                    .record(tx, "the checkout is older than the shop's current entitlement")
+                    .await;
             }
-            db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
-            tx.commit().await?;
-            tracing::warn!(
-                %account_id,
-                books_id = %bid,
-                checkout_id = ?checkout_id,
-                plan_id,
-                "payment for a checkout older than the shop's current entitlement: nothing changed — credit or refund it by hand"
-            );
-            return Ok(Activation::Superseded);
+            // Support only never replaces live cloud that is in force (its
+            // term or its grace) — the refusal checkout makes, made again
+            // now that the payment arrives.
+            if plan_id == pricing::OFFER_SUPPORT_ONLY
+                && term.includes_live_cloud
+                && term.status == "active"
+                && crate::entitlement::coverage(now, term.ends_at).is_covered()
+            {
+                return superseded
+                    .record(tx, "support only for a shop whose live cloud is in force")
+                    .await;
+            }
         }
     }
 
-    let now = Utc::now();
     let ends_at = now + Duration::days(365);
     // Shop row first. Account subscription is only the latest checkout
     // template and must not be the thing that moves a sibling's entitlement.
@@ -770,7 +763,7 @@ pub async fn activate_subscription(
             plan_id,
             provider.as_str(),
             external_subscription_id,
-            checkout_id,
+            Some(checkout_id),
             now,
             ends_at,
             quota_gb,
@@ -782,12 +775,15 @@ pub async fn activate_subscription(
         .map_err(shop_write_err)?;
     }
     // The template follows the latest checkout made, not the latest paid.
-    let template_is_newer = match made_at {
-        Some(made_at) => db::template_origin(&mut tx, account_id)
-            .await?
-            .is_some_and(|origin| origin > made_at),
-        None => false,
-    };
+    let template_is_newer = db::template_origin(&mut tx, account_id)
+        .await?
+        .is_some_and(|origin| origin > made_at);
+    if books_id.is_none() && template_is_newer {
+        // Support only for the account: the template is all it writes.
+        return superseded
+            .record(tx, "support only for the account, older than the account's latest checkout")
+            .await;
+    }
     if !template_is_newer {
         db::upsert_paid_subscription(
             &mut tx,
@@ -795,7 +791,7 @@ pub async fn activate_subscription(
             plan_id,
             provider.as_str(),
             external_subscription_id,
-            checkout_id,
+            Some(checkout_id),
             now,
             ends_at,
             quota_gb,
@@ -805,12 +801,74 @@ pub async fn activate_subscription(
         )
         .await?;
     }
-    if let Some(cid) = checkout_id {
-        db::mark_checkout_completed(&mut tx, cid).await?;
-    }
+    db::mark_checkout_completed(&mut tx, checkout_id).await?;
     db::mark_billing_event_processed(&mut tx, provider.as_str(), event_id).await?;
     tx.commit().await?;
     Ok(Activation::Activated)
+}
+
+/// What a checkout row says was bought: quota, speed, whether support is in
+/// it, and the yearly price charged.
+fn terms_of(checkout: &db::CheckoutRow) -> (Option<i32>, Option<f64>, bool, Option<i64>) {
+    match checkout.plan_id.as_str() {
+        pricing::OFFER_SUPPORT_ONLY => (
+            None,
+            None,
+            true,
+            Some(checkout.price_inr_paise.unwrap_or_else(pricing::support_only_paise)),
+        ),
+        pricing::OFFER_LIVE_CLOUD => {
+            let live = pricing::normalize_live_config(
+                checkout.quota_gb.unwrap_or(pricing::MIN_QUOTA_GB),
+                checkout.speed_mbps.unwrap_or(pricing::MIN_SPEED_MBPS),
+            )
+            .unwrap_or(LiveConfig {
+                quota_gb: pricing::MIN_QUOTA_GB,
+                speed_mbps: pricing::MIN_SPEED_MBPS,
+            });
+            let price = checkout.price_inr_paise.unwrap_or_else(|| {
+                pricing::live_cloud_breakdown(live)
+                    .map(|b| b.total_paise)
+                    .unwrap_or_else(|_| pricing::min_live_total_paise())
+            });
+            (Some(live.quota_gb), Some(live.speed_mbps), true, Some(price))
+        }
+        _ => (None, None, false, None),
+    }
+}
+
+/// A paid checkout that changes nothing.
+struct Superseded<'a> {
+    provider: Provider,
+    checkout_id: Uuid,
+    event_id: &'a str,
+    account_id: Uuid,
+    books_id: Option<Uuid>,
+    plan_id: &'a str,
+}
+
+impl Superseded<'_> {
+    /// Mark the checkout superseded and the event processed, and say so in
+    /// the log: someone has paid for nothing and a person owes them a credit
+    /// or a refund.
+    async fn record(
+        self,
+        mut tx: sqlx::Transaction<'_, sqlx::Postgres>,
+        why: &'static str,
+    ) -> Result<Activation, BillingError> {
+        db::mark_checkout_superseded(&mut tx, self.checkout_id).await?;
+        db::mark_billing_event_processed(&mut tx, self.provider.as_str(), self.event_id).await?;
+        tx.commit().await?;
+        tracing::warn!(
+            account_id = %self.account_id,
+            books_id = ?self.books_id,
+            checkout_id = %self.checkout_id,
+            plan_id = self.plan_id,
+            why,
+            "a payment changed nothing (checkout superseded) — credit or refund it by hand"
+        );
+        Ok(Activation::Superseded)
+    }
 }
 
 fn parse_checkout_books_id(
@@ -823,18 +881,6 @@ fn parse_checkout_books_id(
     Uuid::parse_str(s)
         .map(Some)
         .map_err(|_| BillingError::refused(code::INVALID_BOOKS_ID, "books_id is not a shop id"))
-}
-
-fn payload_field<'a>(payload: &'a serde_json::Value, key: &str) -> Option<&'a serde_json::Value> {
-    let top = format!("/custom_data/{key}");
-    let nested = format!("/data/custom_data/{key}");
-    payload.pointer(&top).or_else(|| payload.pointer(&nested))
-}
-
-fn books_id_from_payload(payload: &serde_json::Value) -> Option<Uuid> {
-    payload_field(payload, "books_id")
-        .and_then(|v| v.as_str())
-        .and_then(|s| Uuid::parse_str(s).ok())
 }
 
 fn shop_write_err(err: db::ShopWriteError) -> BillingError {
@@ -920,6 +966,44 @@ mod tests {
         let (status, body) = answer(shop_write_err(ShopWriteError::Db(sqlx::Error::Protocol("disk full".into())))).await;
         assert_eq!((status, &body["code"]), (502, &"gateway".into()));
         assert!(!body.to_string().contains("disk full"));
+    }
+
+    /// Live cloud is sold through Paddle only against the product (an ad-hoc
+    /// amount for its configuration); a price id on its row does not make it
+    /// sellable. Support only needs its price id or the product.
+    #[test]
+    fn paddle_sells_live_cloud_only_against_its_product() {
+        let offer = |plan_id: &str, price_id: Option<&str>| db::PlanRow {
+            plan_id: plan_id.into(),
+            sort_order: 2,
+            title: plan_id.into(),
+            quota_gb: None,
+            bandwidth_band: "configure".into(),
+            price_inr_paise: None,
+            includes_live_cloud: plan_id == pricing::OFFER_LIVE_CLOUD,
+            paddle_price_id: price_id.map(str::to_string),
+        };
+        let keys = [
+            ("BILLING_ENABLED", "1"),
+            ("BILLING_MODE", "sandbox"),
+            ("PADDLE_API_KEY", "pdl_sdbx_x"),
+            ("PADDLE_WEBHOOK_SECRET", "pdl_ntfsec_x"),
+            ("PADDLE_CLIENT_TOKEN", "test_x"),
+        ];
+        let no_product = BillingConfig::from_env_map(keys);
+        let product = BillingConfig::from_env_map(keys.into_iter().chain([("PADDLE_PRODUCT_ID", "pro_01x")]));
+        let live = pricing::OFFER_LIVE_CLOUD;
+        let support = pricing::OFFER_SUPPORT_ONLY;
+        assert!(
+            !paddle_can_sell(&no_product, &offer(live, Some("pri_01catalog"))),
+            "a price id on the live_cloud row made it sellable without the product"
+        );
+        assert!(!paddle_can_sell(&no_product, &offer(live, None)));
+        assert!(paddle_can_sell(&product, &offer(live, Some("pri_01catalog"))));
+        assert!(paddle_can_sell(&product, &offer(live, None)));
+        assert!(paddle_can_sell(&no_product, &offer(support, Some("pri_01support"))));
+        assert!(paddle_can_sell(&product, &offer(support, None)));
+        assert!(!paddle_can_sell(&no_product, &offer(support, None)));
     }
 
     #[test]
