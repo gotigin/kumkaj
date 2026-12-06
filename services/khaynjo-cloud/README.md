@@ -51,9 +51,10 @@ loopback port (mock billing, dev tokens, no mail; where Paddle is set up,
 its API is a loopback stand-in) and asks it over HTTP: every refusal of
 every route is the error body below with its code, a shop's entitlement is
 readable by its owner only, `ensure` keeps a changed shop name, what the
-entitlement gates, that one shop's pushes take turns and what a push
-quarantines, and what confirm and the Paddle webhook activate (and what they
-leave alone).
+entitlement gates, that one shop's pushes take turns (holding no connection
+while they wait, refused at once when they would be refused, busy after
+5 s) and what a push quarantines, and what confirm and the Paddle webhook
+activate (and what they leave alone).
 
 `scripts/shop-smoke.sh` asks an API that is **already running** the same
 per-shop contract with curl: two accounts, three shops, mock checkout, each
@@ -126,15 +127,22 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
   two devices asking at the same moment exactly one gets it. A device not
   registered for the shop gets 400 `device_not_registered`; a revoked one
   gets 403 `device_revoked`, even with `steal`.
-- **One push of a shop at a time.** A push is one transaction. It waits for
+- **One push of a shop at a time.** A push is one transaction. It takes
   the shop's diary lock (a Postgres advisory lock keyed on the books id) and
   holds it until it commits. So a push's events get sequence numbers above
   every event of the shop already stored, and they appear together: a pull
   (`seq > after_seq`) never skips an event that was still being written.
-- **What a push checks, under that lock:** the device is registered for the
-  shop (400 `device_not_registered`) and not revoked (403 `device_revoked`),
-  and no other device holds a lease that counts (409 `lease_held`). A till
-  whose lease ran out may still push what it has.
+- **Waiting for its turn** holds no database connection: the push tries the
+  lock, gives the connection back, and tries again a little later. After
+  5 s it answers 503 `shop_busy` (with `Retry-After`) and has changed
+  nothing; the till pushes again later. So pushes queued for one shop never
+  take the connections every other request needs.
+- **What a push checks:** the device is registered for the shop (400
+  `device_not_registered`) and not revoked (403 `device_revoked`), and no
+  other device holds a lease that counts (409 `lease_held`). These are
+  asked before the push waits for its turn — a push to be refused is
+  refused at once — and again in its turn. A till whose lease ran out may
+  still push what it has.
 - **What a push stores:** a new event id is stored. An id the shop's diary
   already holds is a duplicate; if its payload differs, the new copy is
   quarantined and the first write is kept. An event that cannot be stored is
@@ -146,11 +154,11 @@ None of this ever reaches the till: local and LAN work the same, paid or not.
   of another device that counts is left alone: a device given or stealing
   the lease while the push ran keeps it. The answer is `accepted`,
   `duplicates`, `quarantined` and `head_seq`.
-- **Destroy** (`DELETE /v1/sync/books/{books_id}`) waits for the shop's diary
-  lock too. It empties the cloud copy in one transaction: events,
-  quarantine, leases, and the devices that were not revoked. A revoked
-  device's row is kept, so the device stays revoked and cannot register
-  again as new.
+- **Destroy** (`DELETE /v1/sync/books/{books_id}`) takes its turn the same
+  way (503 `shop_busy` after 5 s). It empties the cloud copy in one
+  transaction: events, quarantine, leases, and the devices that were not
+  revoked. A revoked device's row is kept, so the device stays revoked and
+  cannot register again as new.
 
 ### A shop's entitlement
 
@@ -265,6 +273,7 @@ the client gets `internal` or `gateway`.
 | `device_not_registered` | 400 | lease or push for a device not registered for this shop (`…/devices` comes first) |
 | `lease_held` | 409 | push while another device holds the writer lease, and it counts (not run out, its device not revoked) |
 | `batch_too_large` | 400 | more than 200 events in one push |
+| `shop_busy` | 503 (with `Retry-After`) | push or destroy: another change to the shop's cloud copy held it for 5 s; nothing was changed — try again |
 | `billing_disabled` | 503 | billing is switched off on this API |
 | `provider_unavailable` | 503 or 400 | the payment provider (or the sandbox mock) is not set up on this API for what was asked |
 | `unknown_offer` | 400 | not an offer sold through checkout (only `live_cloud` and `support_only` are) |

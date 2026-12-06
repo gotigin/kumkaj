@@ -1004,6 +1004,48 @@ async fn diary(api: &Api, shop: Uuid) -> (i64, i64) {
         .unwrap()
 }
 
+/// Another writer of a shop's diary — a long push, or a destroy — holding
+/// the shop's diary lock, on a connection of its own (not one of the API's,
+/// as a psql session would).
+struct DiaryHolder {
+    tx: sqlx::Transaction<'static, sqlx::Postgres>,
+    /// Its session, for `pg_blocking_pids`.
+    pid: i32,
+}
+
+impl DiaryHolder {
+    async fn take(shop: Uuid) -> DiaryHolder {
+        let url = std::env::var("KHAYNJO_TEST_DATABASE_URL").unwrap();
+        let own = sqlx::postgres::PgPoolOptions::new()
+            .max_connections(1)
+            .connect(&url)
+            .await
+            .unwrap();
+        let mut tx = own.begin().await.unwrap();
+        sqlx::query("SELECT pg_advisory_xact_lock($1)")
+            .bind(db::shop_diary_lock_key(shop))
+            .execute(&mut *tx)
+            .await
+            .unwrap();
+        let pid = sqlx::query_scalar("SELECT pg_backend_pid()").fetch_one(&mut *tx).await.unwrap();
+        DiaryHolder { tx, pid }
+    }
+
+    /// How many sessions wait inside the database for a lock this holder
+    /// holds (another test's waits are not counted).
+    async fn waiting_on_it(&self, pool: &PgPool) -> i64 {
+        sqlx::query_scalar("SELECT count(*) FROM pg_stat_activity WHERE $1 = ANY(pg_blocking_pids(pid))")
+            .bind(self.pid)
+            .fetch_one(pool)
+            .await
+            .unwrap()
+    }
+
+    async fn release(self) {
+        self.tx.rollback().await.unwrap();
+    }
+}
+
 /// A revoked device's lease stops no one. Revocation is done by hand; the
 /// revoked device used to keep the lease (asking again with `steal`), and
 /// every other device's push was refused 409 `lease_held`.
@@ -1054,33 +1096,16 @@ async fn pg_one_shops_pushes_take_turns() {
     let (shop, b, ids) = live_shop(api, owner, 1).await;
     let body = json!({ "device_id": ids[0], "events": [sale(1), sale(2), sale(3)] });
 
-    // Another connection holds the shop's diary lock, as a push of the shop would.
-    let mut other_push = api.pool.begin().await.unwrap();
-    db::lock_shop_diary(&mut other_push, shop).await.unwrap();
+    // Another writer holds the shop's diary lock, as a push of the shop would.
+    let other_push = DiaryHolder::take(shop).await;
 
     let path = format!("{b}/push");
     let mut push = std::pin::pin!(api.send("POST", &path, Some(owner), Some(body)));
     let early = tokio::time::timeout(std::time::Duration::from_millis(300), &mut push).await;
     assert!(early.is_err(), "the push did not wait for the shop's diary lock: {early:?}");
     assert_eq!(diary(api, shop).await.0, 0, "the waiting push stored something");
-    let waiting = async {
-        for _ in 0..200 {
-            let n: i64 = sqlx::query_scalar(
-                "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND wait_event = 'advisory'",
-            )
-            .fetch_one(&api.pool)
-            .await
-            .unwrap();
-            if n > 0 {
-                return n;
-            }
-            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
-        }
-        0
-    };
-    assert_eq!(waiting.await, 1, "the push waits for something else than the diary lock");
 
-    other_push.rollback().await.unwrap();
+    other_push.release().await;
     let (status, text) = tokio::time::timeout(std::time::Duration::from_secs(10), push)
         .await
         .expect("the push did not finish once the lock was free");
@@ -1090,6 +1115,136 @@ async fn pg_one_shops_pushes_take_turns() {
     let (events, head) = diary(api, shop).await;
     assert_eq!(events, 3, "the push's events are not in the diary");
     assert_eq!(answer["head_seq"], json!(head));
+}
+
+/// A push the shop would refuse is refused at once, not in its turn: a
+/// device never registered, a revoked one, one without the lease while
+/// another device holds it. Those refusals came only once the push held the
+/// shop's diary lock — a push to be refused queued with the others, holding
+/// a connection while it waited.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_push_to_be_refused_does_not_wait_for_the_shops_turn() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 3).await;
+    let (till, other, gone) = (ids[0], ids[1], ids[2]);
+    let leased = api.ok("POST", &format!("{b}/lease"), owner, Some(json!({ "device_id": till }))).await;
+    assert_eq!(leased["ok"], json!(true), "{leased}");
+    api.sql(&format!("UPDATE devices SET revoked_at = now() WHERE books_id = '{shop}' AND device_id = '{gone}'"))
+        .await;
+
+    let holder = DiaryHolder::take(shop).await;
+    let path = format!("{b}/push");
+    for (what, device, status, code) in [
+        ("a device never registered", Uuid::new_v4(), 400, "device_not_registered"),
+        ("a revoked device", gone, 403, "device_revoked"),
+        ("a device without the lease", other, 409, "lease_held"),
+    ] {
+        let body = json!({ "device_id": device, "events": [sale(1)] });
+        let got = tokio::time::timeout(std::time::Duration::from_secs(2), api.send("POST", &path, Some(owner), Some(body)))
+            .await
+            .unwrap_or_else(|_| panic!("{what}: the push waited for the shop's turn only to be refused"));
+        refused(what, got, status, code);
+    }
+    holder.release().await;
+    assert_eq!(diary(api, shop).await.0, 0);
+}
+
+/// Pushes waiting for their shop's turn hold none of the pool's
+/// connections, so the rest of the service goes on. Each waiting push used
+/// to hold one for as long as the wait took: ten pushes of one shop held
+/// all ten, and every other request of every account failed after 30 s
+/// (500 `internal`, the pool timed out).
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_pushes_waiting_for_their_turn_leave_the_service_free() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let holder = DiaryHolder::take(shop).await;
+
+    // Twelve pushes of the shop arrive while another writer holds its diary
+    // — more than the pool's ten connections.
+    let mut pushes = tokio::task::JoinSet::new();
+    for n in 0..12i64 {
+        let request = api
+            .http
+            .post(format!("{}{b}/push", api.base))
+            .header("Authorization", format!("Bearer dev:{owner}:{owner}@example.test"))
+            .json(&json!({ "device_id": ids[0], "events": [sale(n)] }));
+        pushes.spawn(async move {
+            let res = request.send().await.unwrap();
+            (res.status().as_u16(), res.text().await.unwrap())
+        });
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+
+    // Another account is served meanwhile, and no push waits inside the database.
+    let stranger = someone("stranger");
+    let me = tokio::time::timeout(std::time::Duration::from_secs(3), api.send("GET", "/v1/me", Some(&stranger), None))
+        .await
+        .expect("another account's request waited 3 s while one shop's pushes waited for their turn");
+    assert_eq!(me.0, 200, "{}", me.1);
+    assert_eq!(
+        holder.waiting_on_it(&api.pool).await,
+        0,
+        "a push waits for the shop's turn inside the database, holding a connection"
+    );
+
+    // Once the diary is free, each push has its turn.
+    holder.release().await;
+    while let Some(done) = pushes.join_next().await {
+        let (status, text) = done.unwrap();
+        assert_eq!(status, 200, "{text}");
+        assert_eq!(counts(&serde_json::from_str(&text).unwrap()), (1, 0, 0), "{text}");
+    }
+    assert_eq!(diary(api, shop).await.0, 12);
+}
+
+/// A push or a destroy that does not get its shop's turn within the wait
+/// (5 s) is told the shop is busy — 503 `shop_busy`, with Retry-After — and
+/// changes nothing; it tries again later. Both used to wait for as long as
+/// the other writer took.
+#[tokio::test]
+#[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+async fn pg_a_writer_that_does_not_get_its_turn_is_told_the_shop_is_busy() {
+    let api = &Api::start(MOCK_BILLING).await;
+    let owner = someone("owner");
+    let owner = owner.as_str();
+    let (shop, b, ids) = live_shop(api, owner, 1).await;
+    let push = |n: i64| {
+        api.http
+            .post(format!("{}{b}/push", api.base))
+            .header("Authorization", format!("Bearer dev:{owner}:{owner}@example.test"))
+            .json(&json!({ "device_id": ids[0], "events": [sale(n)] }))
+            .send()
+    };
+    assert_eq!(push(1).await.unwrap().status().as_u16(), 200);
+
+    let holder = DiaryHolder::take(shop).await;
+    let started = std::time::Instant::now();
+    let (pushed, destroyed) = tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        tokio::join!(push(2), api.send("DELETE", &b, Some(owner), None))
+    })
+    .await
+    .expect("a writer kept waiting for the shop's turn");
+    let pushed = pushed.unwrap();
+    assert!(started.elapsed() >= std::time::Duration::from_secs(4), "gave up after {:?}", started.elapsed());
+    let retry_after = pushed.headers().get("retry-after").map(|v| v.to_str().unwrap().to_string());
+    let pushed = (pushed.status().as_u16(), pushed.text().await.unwrap());
+    refused("a push that did not get its turn", pushed, 503, "shop_busy");
+    assert!(retry_after.as_deref().is_some_and(|s| s.parse::<u32>().is_ok()), "no Retry-After: {retry_after:?}");
+    refused("a destroy that did not get its turn", destroyed, 503, "shop_busy");
+    holder.release().await;
+    assert_eq!(diary(api, shop).await.0, 1, "a writer that was told the shop is busy changed the diary");
+
+    // The shop is free again: both go through.
+    assert_eq!(push(3).await.unwrap().status().as_u16(), 200);
+    assert_eq!(api.ok("DELETE", &b, owner, None).await["destroyed"], json!(true));
+    assert_eq!(diary(api, shop).await.0, 0);
 }
 
 /// A push stores its batch in one transaction, and an event the database

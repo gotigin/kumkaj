@@ -875,15 +875,17 @@ pub async fn active_shop_books<'e>(
 
 /// Empty a shop's cloud copy: events, quarantine, leases, and the devices
 /// that were not revoked — one transaction, which takes its turn with the
-/// shop's pushes (the diary lock), so no push is cut in two. A revoked
+/// shop's pushes (`begin_shop_diary`), so no push is cut in two. A revoked
 /// device's row is kept: the device stays revoked and cannot register again
 /// as new. The shop itself stays (its `books` row, and so its owner and its
 /// entitlement): a paid year does not go with the diary, and the id cannot
 /// be taken by another account. The caller has checked that the account
-/// owns the shop.
-pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<(), sqlx::Error> {
-    let mut tx = pool.begin().await?;
-    lock_shop_diary(&mut tx, books_id).await?;
+/// owns the shop. `false`: another writer held the diary for all of
+/// `SHOP_DIARY_WAIT`, and nothing was deleted.
+pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<bool, sqlx::Error> {
+    let Some(mut tx) = begin_shop_diary(pool, books_id, SHOP_DIARY_WAIT).await? else {
+        return Ok(false);
+    };
     for sql in [
         "DELETE FROM event_quarantine WHERE books_id = $1",
         "DELETE FROM book_events WHERE books_id = $1",
@@ -892,30 +894,62 @@ pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<(), sqlx
     ] {
         sqlx::query(sql).bind(books_id).execute(&mut *tx).await?;
     }
-    tx.commit().await
+    tx.commit().await?;
+    Ok(true)
 }
 
 /// The key of a shop's diary lock (a Postgres advisory lock): the books id's
 /// two halves folded into 64 bits. Two shops whose ids fold to one key only
-/// wait for each other.
+/// take turns with each other.
 pub fn shop_diary_lock_key(books_id: Uuid) -> i64 {
     let id = books_id.as_u128();
     ((id >> 64) as u64 ^ id as u64) as i64
 }
 
-/// Wait for the shop's diary lock and hold it until `conn`'s transaction
-/// ends (so call it inside one). A push holds it while it stores its batch,
-/// and so does destroying the cloud copy: one transaction at a time writes a
-/// shop's diary. A push's events therefore take sequence numbers above every
-/// event of the shop already stored, and appear together when it commits —
-/// a pull (`seq > after_seq`) never moves its cursor past an event that is
-/// still being written.
-pub async fn lock_shop_diary(conn: &mut sqlx::PgConnection, books_id: Uuid) -> Result<(), sqlx::Error> {
-    sqlx::query("SELECT pg_advisory_xact_lock($1)")
-        .bind(shop_diary_lock_key(books_id))
-        .execute(conn)
-        .await?;
-    Ok(())
+/// How long a writer of a shop's diary — a push, or destroying the cloud
+/// copy — waits for its turn before it is told the shop is busy (503
+/// `shop_busy`: try again).
+pub const SHOP_DIARY_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Begin a transaction that holds the shop's diary lock until it ends: one
+/// transaction at a time writes a shop's diary — a push storing its batch,
+/// or destroying the cloud copy. A push's events therefore take sequence
+/// numbers above every event of the shop already stored, and appear
+/// together when it commits: a pull (`seq > after_seq`) never moves its
+/// cursor past an event that is still being written.
+///
+/// `None`: another writer held the lock for all of `wait`. A writer waiting
+/// for its turn holds none of the pool's connections: it tries the lock
+/// (`pg_try_advisory_xact_lock`) in a transaction of its own and gives the
+/// connection back between tries, a little longer apart each time (at most
+/// 100 ms). It used to wait inside the database (`pg_advisory_xact_lock`),
+/// holding a connection for as long as that took: ten pushes of one shop
+/// held the whole pool, and every other request of every account failed
+/// after 30 s.
+pub async fn begin_shop_diary(
+    pool: &PgPool,
+    books_id: Uuid,
+    wait: std::time::Duration,
+) -> Result<Option<sqlx::Transaction<'static, sqlx::Postgres>>, sqlx::Error> {
+    let deadline = tokio::time::Instant::now() + wait;
+    let mut pause = std::time::Duration::from_millis(10);
+    loop {
+        let mut tx = pool.begin().await?;
+        let turn: bool = sqlx::query_scalar("SELECT pg_try_advisory_xact_lock($1)")
+            .bind(shop_diary_lock_key(books_id))
+            .fetch_one(&mut *tx)
+            .await?;
+        if turn {
+            return Ok(Some(tx));
+        }
+        tx.rollback().await?;
+        let left = deadline.saturating_duration_since(tokio::time::Instant::now());
+        if left.is_zero() {
+            return Ok(None);
+        }
+        tokio::time::sleep(pause.min(left)).await;
+        pause = (pause * 2).min(std::time::Duration::from_millis(100));
+    }
 }
 
 /// What asking for a shop's writer lease came to.
@@ -1564,7 +1598,7 @@ mod pg_tests {
         .await
         .unwrap();
 
-        destroy_book_copy(&pool, shop).await.unwrap();
+        assert!(destroy_book_copy(&pool, shop).await.unwrap(), "the destroy did not get its turn");
 
         for table in ["book_events", "devices", "writer_leases", "event_quarantine"] {
             let left: i64 = sqlx::query_scalar(&format!("SELECT count(*) FROM {table} WHERE books_id = $1"))
@@ -1898,7 +1932,7 @@ mod pg_tests {
             .unwrap();
         assert_eq!(rows, 2, "one row per shop for the same device id");
 
-        destroy_book_copy(&pool, copy).await.expect("destroying the copy's cloud data");
+        assert!(destroy_book_copy(&pool, copy).await.expect("destroying the copy's cloud data"));
         // The original keeps its device and its lease.
         assert!(matches!(
             take_lease(&pool, original, till, false, 90).await.unwrap(),
@@ -2065,7 +2099,7 @@ mod pg_tests {
         ));
         revoke(&pool, shop, gone).await;
 
-        destroy_book_copy(&pool, shop).await.unwrap();
+        assert!(destroy_book_copy(&pool, shop).await.unwrap(), "the destroy did not get its turn");
 
         assert_eq!(
             register_device(&pool, owner, shop, gone, None).await.unwrap(),

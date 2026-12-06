@@ -10,7 +10,7 @@
 //! it is unpaid.
 
 use axum::extract::State;
-use axum::http::{header, HeaderMap, StatusCode};
+use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
@@ -36,6 +36,7 @@ const MSG_INVALID_BOOKS_ID: &str = "books_id is not a shop id";
 const MSG_INVALID_DEVICE_ID: &str = "device_id is not a device id";
 const MSG_DEVICE_REVOKED: &str = "this device was revoked for this shop";
 const MSG_DEVICE_NOT_REGISTERED: &str = "device is not registered for this shop";
+const MSG_SHOP_BUSY: &str = "another change to this shop's cloud copy is being written: try again in a moment";
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
@@ -462,57 +463,30 @@ async fn push_events(
     // Safety: refuse push from empty-feeling clients that somehow send wipe markers.
     // (Client orientation handles empty DB; this is belt-and-braces.)
 
+    // A push to be refused is refused at once, not after waiting for the
+    // shop's turn.
+    let mut conn = state
+        .pool
+        .acquire()
+        .await
+        .map_err(|e| api::internal("look the device up", e))?;
+    refuse_push(&mut conn, books_id, device_id).await?;
+    drop(conn);
+
     // One push of a shop at a time: one transaction, holding the shop's diary
-    // lock until it commits (`db::lock_shop_diary`), so a pull never moves
+    // lock until it commits (`db::begin_shop_diary`), so a pull never moves
     // its cursor past an event still being written. Each event used to be an
     // insert of its own — two pushes for one shop at once could commit seq 101
-    // before seq 100, and a device that pulled in between never got 100. The
-    // checks below run under the lock too: they see what the push before
+    // before seq 100, and a device that pulled in between never got 100. A
+    // push waiting for its turn holds no connection, and waits 5 s at most:
+    // then it is told the shop is busy, and tries again later.
+    let mut tx = db::begin_shop_diary(&state.pool, books_id, db::SHOP_DIARY_WAIT)
+        .await
+        .map_err(|e| api::internal("wait for the shop's diary", e))?
+        .ok_or_else(shop_busy)?;
+    // The same refusals in the push's turn: they see what the push before
     // this one left.
-    let mut tx = state
-        .pool
-        .begin()
-        .await
-        .map_err(|e| api::internal("start the push", e))?;
-    db::lock_shop_diary(&mut tx, books_id)
-        .await
-        .map_err(|e| api::internal("wait for the shop's diary", e))?;
-
-    // The device must be registered for this shop — as for the lease — and
-    // not revoked. (A push from a device the shop never saw used to be
-    // stored, and its lease renewal below then failed on the (shop, device)
-    // key.)
-    match db::device_standing(&mut *tx, books_id, device_id)
-        .await
-        .map_err(|e| api::internal("look the device up", e))?
-    {
-        db::DeviceStanding::NotRegistered => {
-            return Err(api::refuse(
-                StatusCode::BAD_REQUEST,
-                code::DEVICE_NOT_REGISTERED,
-                MSG_DEVICE_NOT_REGISTERED,
-            ))
-        }
-        db::DeviceStanding::Revoked => {
-            return Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED))
-        }
-        db::DeviceStanding::Active => {}
-    }
-
-    // Soft lease check: prefer holder, but allow push if lease expired / missing
-    // so a crashed till can still drain unsent work after re-register. A
-    // revoked device's lease does not count either.
-    if db::lease_held_by_other(&mut *tx, books_id, device_id)
-        .await
-        .map_err(|e| api::internal("read the writer lease", e))?
-    {
-        // (Who holds it is what `POST …/lease` answers.)
-        return Err(api::refuse(
-            StatusCode::CONFLICT,
-            code::LEASE_HELD,
-            "another device holds this shop's writer lease",
-        ));
-    }
+    refuse_push(&mut tx, books_id, device_id).await?;
 
     let mut result = PushResult {
         accepted: 0,
@@ -556,6 +530,59 @@ async fn push_events(
         .map_err(|e| api::internal("store the pushed events", e))?;
 
     Ok(Json(result))
+}
+
+/// The refusals of a push that do not depend on its events. The device must
+/// be registered for this shop — as for the lease — and not revoked. (A
+/// push from a device the shop never saw used to be stored, and its lease
+/// renewal then failed on the (shop, device) key.) And no other device may
+/// hold a lease that counts: the check is soft — a till whose lease ran out
+/// or is missing may still drain unsent work — and a revoked device's lease
+/// does not count either. Asked before a push waits for its shop's turn,
+/// and again in its turn.
+async fn refuse_push(
+    conn: &mut sqlx::PgConnection,
+    books_id: Uuid,
+    device_id: Uuid,
+) -> Result<(), Response> {
+    match db::device_standing(&mut *conn, books_id, device_id)
+        .await
+        .map_err(|e| api::internal("look the device up", e))?
+    {
+        db::DeviceStanding::NotRegistered => {
+            return Err(api::refuse(
+                StatusCode::BAD_REQUEST,
+                code::DEVICE_NOT_REGISTERED,
+                MSG_DEVICE_NOT_REGISTERED,
+            ))
+        }
+        db::DeviceStanding::Revoked => {
+            return Err(api::refuse(StatusCode::FORBIDDEN, code::DEVICE_REVOKED, MSG_DEVICE_REVOKED))
+        }
+        db::DeviceStanding::Active => {}
+    }
+    if db::lease_held_by_other(&mut *conn, books_id, device_id)
+        .await
+        .map_err(|e| api::internal("read the writer lease", e))?
+    {
+        // (Who holds it is what `POST …/lease` answers.)
+        return Err(api::refuse(
+            StatusCode::CONFLICT,
+            code::LEASE_HELD,
+            "another device holds this shop's writer lease",
+        ));
+    }
+    Ok(())
+}
+
+/// Another writer of the shop's diary — a push, or a destroy — held it for
+/// all of `db::SHOP_DIARY_WAIT`. Nothing was changed; try again in a moment.
+fn shop_busy() -> Response {
+    let mut answer = api::refuse(StatusCode::SERVICE_UNAVAILABLE, code::SHOP_BUSY, MSG_SHOP_BUSY);
+    answer
+        .headers_mut()
+        .insert(header::RETRY_AFTER, HeaderValue::from_static("2"));
+    answer
 }
 
 /// What became of one pushed event.
@@ -771,9 +798,12 @@ async fn destroy_book(
     let books_id = parse_books_id(&books_id_s)?;
     assert_book_owner(&state.pool, account.account_id, books_id).await?;
 
-    db::destroy_book_copy(&state.pool, books_id)
+    let destroyed = db::destroy_book_copy(&state.pool, books_id)
         .await
         .map_err(|e| api::internal("destroy the shop's cloud copy", e))?;
+    if !destroyed {
+        return Err(shop_busy());
+    }
 
     Ok(Json(serde_json::json!({
         "ok": true,

@@ -41,6 +41,7 @@ pub mod code {
     pub const DEVICE_NOT_REGISTERED: &str = "device_not_registered";
     pub const LEASE_HELD: &str = "lease_held";
     pub const BATCH_TOO_LARGE: &str = "batch_too_large";
+    pub const SHOP_BUSY: &str = "shop_busy";
 
     // Billing and account.
     pub const BILLING_DISABLED: &str = "billing_disabled";
@@ -78,6 +79,7 @@ pub mod code {
         DEVICE_NOT_REGISTERED,
         LEASE_HELD,
         BATCH_TOO_LARGE,
+        SHOP_BUSY,
         BILLING_DISABLED,
         PROVIDER_UNAVAILABLE,
         UNKNOWN_OFFER,

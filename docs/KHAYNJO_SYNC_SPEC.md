@@ -94,7 +94,10 @@ How the cloud keeps it (details:
 - One shop's pushes take turns: each is one transaction holding a per-shop
   lock. A pull by `seq` therefore never skips an event that was still being
   written. An event the cloud cannot store is quarantined, and the rest of
-  its batch is stored.
+  its batch is stored. A push waiting for its turn holds no database
+  connection; after 5 s it is answered 503 `shop_busy` (nothing stored) and
+  the till pushes again later. A push the cloud would refuse (device, lease)
+  is refused at once.
 - Destroying the cloud copy keeps the rows of revoked devices, so a revoked
   device stays revoked and cannot come back as new.
 
@@ -143,7 +146,7 @@ union, no auto-P5-on-both-data).
 | Spec (this doc) | `docs/KHAYNJO_SYNC_SPEC.md` |
 | Cloud schema | `services/khaynjo-cloud/migrations/0007_sync_books.sql` |
 | Cloud HTTP | `services/khaynjo-cloud/src/sync.rs` — `/v1/sync/books…` |
-| Lease, diary lock, destroy | `services/khaynjo-cloud/src/db.rs` — `take_lease`, `renew_lease_after_push`, `lock_shop_diary`, `destroy_book_copy` |
+| Lease, diary lock, destroy | `services/khaynjo-cloud/src/db.rs` — `take_lease`, `renew_lease_after_push`, `begin_shop_diary`, `destroy_book_copy` |
 | Entitlement gate | `services/khaynjo-cloud/src/entitlement.rs` — `gate_sync`, `term_state` |
 | Local identity + inbox | `apps/khaynjo/src/store.rs` — `books_id`, `device_id`, `sync_inbox` (schema 2) |
 | Client API | `apps/khaynjo/src/cloud_api.rs` — `sync_*` |
