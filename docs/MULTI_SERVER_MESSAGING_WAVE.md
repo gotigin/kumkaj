@@ -188,7 +188,11 @@ cloud code)**
     webhook types), each moving the dates.
 13. A failure between "payment event recorded" and "entitlement written"
     blocks that payment for good (no transaction).
-14. Destroying a shop's cloud copy also deletes its paid entitlement.
+14. ~~Destroying a shop's cloud copy also deletes its paid entitlement.~~ **Fixed
+    2026-12-06:** destroy empties the copy and keeps the shop's row and its
+    entitlement (`db::destroy_book_copy`); the Postgres test
+    `pg_destroying_the_cloud_copy_keeps_the_shop_and_its_paid_term` failed
+    first, then "test result: ok. 4 passed; 0 failed".
 15. An event id is unique across all shops, so a copied shop cannot hold an
     event its original already pushed; one device row per device id breaks
     "destroy" when a copied books file shares the device id, and a device row

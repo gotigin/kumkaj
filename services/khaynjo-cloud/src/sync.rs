@@ -731,7 +731,8 @@ async fn pull_events(
     })))
 }
 
-/// Destroy this shop's cloud diary (events, quarantine, leases, devices).
+/// Destroy this shop's cloud diary (events, quarantine, leases, devices). The
+/// shop stays registered to its account and keeps its entitlement.
 /// Account must own the books. Used only after typed confirm on device.
 async fn destroy_book(
     State(state): State<Arc<AppState>>,
@@ -743,31 +744,7 @@ async fn destroy_book(
         .map_err(|_| (StatusCode::BAD_REQUEST, "invalid books_id").into_response())?;
     assert_book_owner(&state.pool, account.account_id, books_id).await?;
 
-    let mut tx = state
-        .pool
-        .begin()
-        .await
-        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
-
-    for sql in [
-        "DELETE FROM event_quarantine WHERE books_id = $1",
-        "DELETE FROM book_events WHERE books_id = $1",
-        "DELETE FROM writer_leases WHERE books_id = $1",
-        "DELETE FROM devices WHERE books_id = $1",
-    ] {
-        sqlx::query(sql)
-            .bind(books_id)
-            .execute(&mut *tx)
-            .await
-            .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
-    }
-    sqlx::query("DELETE FROM books WHERE books_id = $1 AND account_id = $2")
-        .bind(books_id)
-        .bind(account.account_id)
-        .execute(&mut *tx)
-        .await
-        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
-    tx.commit()
+    db::destroy_book_copy(&state.pool, books_id)
         .await
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response())?;
 

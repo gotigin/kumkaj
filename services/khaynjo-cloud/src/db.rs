@@ -490,6 +490,24 @@ pub async fn active_shop_books(pool: &PgPool, account_id: Uuid) -> Result<Vec<Uu
     .await
 }
 
+/// Empty a shop's cloud copy: events, quarantine, leases, devices — one
+/// transaction. The shop itself stays (its `books` row, and so its owner and
+/// its entitlement): a paid year does not go with the diary, and the id
+/// cannot be taken by another account. The caller has checked that the
+/// account owns the shop.
+pub async fn destroy_book_copy(pool: &PgPool, books_id: Uuid) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    for sql in [
+        "DELETE FROM event_quarantine WHERE books_id = $1",
+        "DELETE FROM book_events WHERE books_id = $1",
+        "DELETE FROM writer_leases WHERE books_id = $1",
+        "DELETE FROM devices WHERE books_id = $1",
+    ] {
+        sqlx::query(sql).bind(books_id).execute(&mut *tx).await?;
+    }
+    tx.commit().await
+}
+
 pub async fn book_owner(pool: &PgPool, books_id: Uuid) -> Result<Option<Uuid>, sqlx::Error> {
     sqlx::query_scalar("SELECT account_id FROM books WHERE books_id = $1")
         .bind(books_id)
@@ -759,6 +777,55 @@ mod pg_tests {
             None,
         )
         .await
+    }
+
+    /// "Destroy this shop's cloud copy" empties the diary. It used to delete the
+    /// shop's row as well, and the paid entitlement went with it (ON DELETE
+    /// CASCADE): a shop with 300 paid days left answered "no live cloud
+    /// entitlement" afterwards, and its id was free for another account.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_destroying_the_cloud_copy_keeps_the_shop_and_its_paid_term() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop = book(&pool, owner).await;
+        entitle(&pool, shop, owner, "live_cloud", Utc::now() + Duration::days(300))
+            .await
+            .unwrap();
+        let device = Uuid::new_v4();
+        sqlx::query("INSERT INTO devices (device_id, account_id, books_id) VALUES ($1, $2, $3)")
+            .bind(device)
+            .bind(owner)
+            .bind(shop)
+            .execute(&pool)
+            .await
+            .unwrap();
+        sqlx::query(
+            "INSERT INTO book_events (event_id, books_id, device_id, event_type, payload_json) VALUES ($1, $2, $3, 'sale.finalize', '{}'::jsonb)",
+        )
+        .bind(Uuid::new_v4())
+        .bind(shop)
+        .bind(device)
+        .execute(&pool)
+        .await
+        .unwrap();
+
+        destroy_book_copy(&pool, shop).await.unwrap();
+
+        for table in ["book_events", "devices", "writer_leases", "event_quarantine"] {
+            let left: i64 = sqlx::query_scalar(&format!("SELECT count(*) FROM {table} WHERE books_id = $1"))
+                .bind(shop)
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+            assert_eq!(left, 0, "{table} still holds rows of the destroyed copy");
+        }
+        assert_eq!(book_owner(&pool, shop).await.unwrap(), Some(owner), "the shop is still this account's");
+        assert_eq!(
+            sync_decision(&pool, shop, SyncOp::Push).await.unwrap(),
+            SyncGate::Allow,
+            "the paid term went with the diary"
+        );
     }
 
     fn deny(http_status: u16, message: &'static str) -> SyncGate {
