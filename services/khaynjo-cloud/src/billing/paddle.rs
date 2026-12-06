@@ -127,6 +127,19 @@ pub async fn create_checkout(
     })
 }
 
+/// A Paddle transaction id as Paddle writes them: `txn_` and then letters and
+/// digits only. The id comes from the client and goes into a Paddle API URL
+/// that carries the API key, so nothing that could change the path or add a
+/// query (`/`, `.`, `?`, `#`, `%`, spaces) may pass.
+pub fn is_transaction_id(id: &str) -> bool {
+    match id.strip_prefix("txn_") {
+        Some(rest) => {
+            !rest.is_empty() && rest.len() <= 64 && rest.bytes().all(|b| b.is_ascii_alphanumeric())
+        }
+        None => false,
+    }
+}
+
 /// Fetch a transaction from Paddle (used after overlay `checkout.completed`
 /// so local/LAN does not need an inbound webhook tunnel).
 pub async fn fetch_transaction(
@@ -137,7 +150,7 @@ pub async fn fetch_transaction(
         .paddle_api_key
         .as_deref()
         .ok_or_else(|| BillingError::Unavailable("PADDLE_API_KEY missing".into()))?;
-    if transaction_id.is_empty() || !transaction_id.starts_with("txn_") {
+    if !is_transaction_id(transaction_id) {
         return Err(BillingError::BadRequest(
             "invalid Paddle transaction id".into(),
         ));
@@ -219,6 +232,25 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_plain_transaction_id_reaches_the_paddle_url() {
+        assert!(is_transaction_id("txn_01hv8gq3318ktkfengj2r75gfx"));
+        for bad in [
+            "",
+            "txn_",
+            "01hv8gq3318ktkfengj2r75gfx",
+            "txn_x/../../customers/ctm_1",
+            "txn_x?include=customer",
+            "txn_x#y",
+            "txn_x%2F..",
+            "txn_x y",
+            "txn_x.y",
+        ] {
+            assert!(!is_transaction_id(bad), "{bad:?} would reach the Paddle URL");
+        }
+        assert!(!is_transaction_id(&format!("txn_{}", "a".repeat(65))));
+    }
 
     #[test]
     fn paddle_signature_roundtrip() {

@@ -195,7 +195,8 @@ cloud code)**
     is updated without checking the account.
 16. A support-only credit can be used by two checkouts made before either is
     paid.
-17. Smaller: the Paddle transaction id goes into a URL unescaped; raw database
+17. Smaller: ~~the Paddle transaction id goes into a URL unescaped~~ (**fixed
+    2026-12-06**, `paddle::is_transaction_id`); raw database
     errors reach the client; sync errors are plain text, so the app cannot
     read them; no route returns a shop's entitlement; `local-smoke.sh` still
     buys the removed `steady` plan; several "plan is active" mails per
