@@ -946,26 +946,26 @@ duress_on	PIN di emergenza attivo
 duress_off	PIN di emergenza disattivo
 duress_saved	PIN di emergenza salvato
 duress_cleared	PIN di emergenza disattivato
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Accesso di emergenza al server (solo titolare)
+duress_cloud_help	Stessa cancellazione silenziosa del PIN di emergenza, per nome utente e password del cloud / server. Se questo accesso viene usato su Connect, i registri di vendita vengono cancellati senza avvisi e l'accesso sembra riuscito. Non deve coincidere con la tua email cloud abituale né con gli accessi del personale.
+duress_cloud_user_ph	Nome utente o email di emergenza
+duress_cloud_password_ph	Password di emergenza (6+)
+duress_cloud_confirm_ph	Digita di nuovo la password
+save_duress_cloud	Salva l'accesso di emergenza al server
+clear_duress_cloud	Disattiva l'accesso di emergenza al server
+duress_cloud_on	L'accesso di emergenza al server è attivo
+duress_cloud_off	L'accesso di emergenza al server è disattivo
+duress_cloud_saved	Accesso di emergenza al server salvato
+duress_cloud_cleared	Accesso di emergenza al server disattivato
+cloud_wipe_policy_heading	Cloud dopo la cancellazione del backup
+cloud_wipe_policy_help	Solo per Cancella cronologia / Registri commerciali voluti — non per lo sblocco di emergenza. Mantieni il cloud e chiedi prima di ripristinare; mantieni il cloud e ripristina in automatico; oppure elimina il diario cloud di questo negozio (digita DELETE CLOUD durante la cancellazione).
+cloud_wipe_pause	Mantieni cloud · chiedi
+cloud_wipe_auto	Mantieni cloud · ripristina
+cloud_wipe_delete	Elimina anche il cloud
+cloud_wipe_confirm_ph	Digita DELETE CLOUD se elimini il cloud
+cloud_restore_btn	Ripristina dal cloud
+cloud_fresh_btn	Avvia un nuovo negozio
+cloud_wipe_policy_saved	Criterio di cancellazione cloud salvato
 upi_amount_ph	Importo UPI
 void	Annulla
 write_off_ap	Storna AP

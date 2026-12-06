@@ -140,3 +140,5 @@ include!("shell_tests/floor_tests.rs");
 include!("shell_tests/info_help_layout_tests.rs");
 include!("shell_tests/sheet_press_tests.rs");
 include!("shell_tests/popup_tests.rs");
+include!("shell_tests/lock_cloud_sign_in_tests.rs");
+include!("shell_tests/cloud_client_tests.rs");

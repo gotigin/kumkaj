@@ -946,26 +946,26 @@ duress_on	გადაუდებელი განბლოკვა PIN ჩ�
 duress_off	გადაუდებელი განბლოკვა PIN გამორთულია
 duress_saved	გადაუდებელი განბლოკვა PIN შენახულია
 duress_cleared	გადაუდებელი განბლოკვა PIN გამორთულია
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	გადაუდებელი სერვერის შესვლა (მხოლოდ მფლობელი)
+duress_cloud_help	იგივე ჩუმი წაშლა, რაც გადაუდებელ PIN-ს აქვს, ღრუბლის / სერვერის მომხმარებლის სახელისა და პაროლისთვის. თუ ეს შესვლა გამოიყენება Connect-ზე, სავაჭრო წიგნები იშლება შეკითხვის გარეშე და შესვლა წარმატებულად გამოიყურება. არ უნდა დაემთხვეს თქვენს ჩვეულებრივ ღრუბლის ელფოსტას ან პერსონალის შესვლებს.
+duress_cloud_user_ph	გადაუდებელი მომხმარებლის სახელი ან ელფოსტა
+duress_cloud_password_ph	გადაუდებელი პაროლი (6+)
+duress_cloud_confirm_ph	ხელახლა აკრიფეთ პაროლი
+save_duress_cloud	გადაუდებელი სერვერის შესვლის შენახვა
+clear_duress_cloud	გადაუდებელი სერვერის შესვლის გამორთვა
+duress_cloud_on	გადაუდებელი სერვერის შესვლა ჩართულია
+duress_cloud_off	გადაუდებელი სერვერის შესვლა გამორთულია
+duress_cloud_saved	გადაუდებელი სერვერის შესვლა შენახულია
+duress_cloud_cleared	გადაუდებელი სერვერის შესვლა გამოირთო
+cloud_wipe_policy_heading	ღრუბელი სარეზერვო ასლის წაშლის შემდეგ
+cloud_wipe_policy_help	მხოლოდ მიზანმიმართული ისტორიის გასუფთავებისთვის / ბიზნეს ჩანაწერებისთვის — არა გადაუდებელი განბლოკვისთვის. შეინახეთ ღრუბელი და ჰკითხეთ აღდგენამდე; შეინახეთ ღრუბელი და ავტომატურად აღადგინეთ; ან წაშალეთ ამ მაღაზიის ღრუბლოვანი დღიური (წაშლისას აკრიფეთ DELETE CLOUD).
+cloud_wipe_pause	ღრუბლის შენახვა · კითხვა
+cloud_wipe_auto	ღრუბლის შენახვა · აღდგენა
+cloud_wipe_delete	ღრუბლის წაშლაც
+cloud_wipe_confirm_ph	აკრიფეთ DELETE CLOUD, თუ ღრუბელს შლით
+cloud_restore_btn	აღდგენა ღრუბლიდან
+cloud_fresh_btn	ახალი მაღაზიის დაწყება
+cloud_wipe_policy_saved	ღრუბლის წაშლის პოლიტიკა შენახულია
 upi_amount_ph	UPI თანხა
 void	გაუქმება
 write_off_ap	ჩამოწერეთ AP

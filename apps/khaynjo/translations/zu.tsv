@@ -946,26 +946,26 @@ duress_on	Ukuvula isimo esiphuthumayo PIN kuvuliwe
 duress_off	Ukuvula izimo eziphuthumayo PIN kuvaliwe
 duress_saved	Ukuvula izimo eziphuthumayo PIN kulondoloziwe
 duress_cleared	Ukuvula izimo eziphuthumayo PIN kuvaliwe
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Ukungena kweseva okuphuthumayo (Umnikazi kuphela)
+duress_cloud_help	Ukusula okuthulile okufana ne-PIN eyisimo esiphuthumayo, egameni lomsebenzisi nephasiwedi ye-cloud / yeseva. Uma lokhu kungena kusetshenziswa ku-Connect, amabhuku ebhizinisi asulwa ngaphandle kokubuza futhi ukungena kubukeka kuphumelele. Akumele kufane ne-imeyili yakho evamile ye-cloud noma ukungena kwabasebenzi.
+duress_cloud_user_ph	Igama lomsebenzisi noma i-imeyili eyisimo esiphuthumayo
+duress_cloud_password_ph	Iphasiwedi eyisimo esiphuthumayo (6+)
+duress_cloud_confirm_ph	Thayipha iphasiwedi futhi
+save_duress_cloud	Gcina ukungena kweseva okuphuthumayo
+clear_duress_cloud	Vala ukungena kweseva okuphuthumayo
+duress_cloud_on	Ukungena kweseva okuphuthumayo kuvuliwe
+duress_cloud_off	Ukungena kweseva okuphuthumayo kuvaliwe
+duress_cloud_saved	Ukungena kweseva okuphuthumayo kugciniwe
+duress_cloud_cleared	Ukungena kweseva okuphuthumayo kuvaliwe
+cloud_wipe_policy_heading	I-cloud ngemva kokusula isipele
+cloud_wipe_policy_help	Kuphela ku-Sula umlando / Amarekhodi ebhizinisi enziwa ngamabomu — hhayi ukuvula okuphuthumayo. Gcina i-cloud futhi ubuze ngaphambi kokubuyisela; gcina i-cloud futhi ubuyisele ngokuzenzakalelayo; noma sula idayari ye-cloud yalesi sitolo (thayipha DELETE CLOUD uma usula).
+cloud_wipe_pause	Gcina i-cloud · buza
+cloud_wipe_auto	Gcina i-cloud · buyisela
+cloud_wipe_delete	Sula ne-cloud
+cloud_wipe_confirm_ph	Thayipha DELETE CLOUD uma usula i-cloud
+cloud_restore_btn	Buyisela kusuka ku-cloud
+cloud_fresh_btn	Qala isitolo esisha
+cloud_wipe_policy_saved	Inqubomgomo yokusula i-cloud igciniwe
 upi_amount_ph	UPI inani
 void	Khansela
 write_off_ap	Sula i-AP

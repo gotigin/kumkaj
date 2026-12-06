@@ -143,6 +143,8 @@ mod running;
 mod service;
 #[path = "store_recipes.rs"]
 mod recipes;
+#[path = "store_stock_sync.rs"]
+mod stock_sync;
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
@@ -7415,6 +7417,12 @@ impl Store {
     // ------------------------------------------------------------------- inventory
 
     /// Start (or stop, with −1) tracking stock for an item.
+    ///
+    /// The item goes to the cloud diary as it is now (`product.upsert`): a
+    /// device that pulls it starts counting it too, from 0, and the count
+    /// that follows comes by movements (`import_product_upsert`). Until
+    /// 2026-12-06 only this device knew, and another one kept the item
+    /// uncounted while the movements came in.
     pub fn set_product_stock_qty(&self, product_id: &str, qty: i64) -> Result<(), String> {
         self.assert_server_writer("Track stock")?;
         let qty = if qty < 0 { STOCK_UNTRACKED } else { qty };
@@ -7427,6 +7435,11 @@ impl Store {
             .map_err(|e| e.to_string())?;
         if n == 0 {
             return Err("Product not found".into());
+        }
+        if let Some(product) = self.get_product(product_id)? {
+            if let Ok(json) = serde_json::to_string(&product) {
+                let _ = self.enqueue_outbox("product.upsert", &json);
+            }
         }
         Ok(())
     }
@@ -8060,29 +8073,32 @@ impl Store {
         Ok(())
     }
 
-    /// Apply unapplied inbox rows in seq order. Money first: `sale.finalize`.
+    /// Apply unapplied inbox rows in seq order. Each row is one unit of
+    /// work with its "applied" mark: a sale, its lines and the stock it
+    /// moves land together, or not at all and the row is tried again.
     pub fn apply_pending_sync_inbox(&self, limit: i64) -> Result<usize, String> {
-        let mut stmt = self
-            .conn
-            .prepare(
-                "SELECT event_id, event_type, schema_ver, payload_json, device_id FROM sync_inbox
-                 WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
-            )
-            .map_err(|e| e.to_string())?;
-        let rows = stmt
-            .query_map(params![limit], |row| {
-                Ok((
-                    row.get::<_, String>(0)?,
-                    row.get::<_, String>(1)?,
-                    row.get::<_, i32>(2)?,
-                    row.get::<_, String>(3)?,
-                    row.get::<_, String>(4)?,
-                ))
-            })
-            .map_err(|e| e.to_string())?;
-        let pending: Vec<_> = rows
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|e| e.to_string())?;
+        let pending: Vec<_> = {
+            let mut stmt = self
+                .conn
+                .prepare(
+                    "SELECT event_id, event_type, schema_ver, payload_json, device_id FROM sync_inbox
+                     WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
+                )
+                .map_err(|e| e.to_string())?;
+            let rows = stmt
+                .query_map(params![limit], |row| {
+                    Ok((
+                        row.get::<_, String>(0)?,
+                        row.get::<_, String>(1)?,
+                        row.get::<_, i32>(2)?,
+                        row.get::<_, String>(3)?,
+                        row.get::<_, String>(4)?,
+                    ))
+                })
+                .map_err(|e| e.to_string())?;
+            rows.collect::<Result<Vec<_>, _>>()
+                .map_err(|e| e.to_string())?
+        };
 
         let this_device = self.device_id()?;
         let mut applied = 0usize;
@@ -8091,27 +8107,30 @@ impl Store {
                 // Unknown schema: leave unapplied so we never skip past it.
                 break;
             }
-            match event_type.as_str() {
-                "sale.finalize" => {
-                    self.import_sale_finalize_if_absent(&payload)?;
+            self.in_transaction(|| {
+                match event_type.as_str() {
+                    "sale.finalize" => {
+                        self.import_sale_finalize_if_absent(&payload)?;
+                    }
+                    "product.upsert" => {
+                        self.import_product_upsert(&payload, device_id == this_device)?;
+                    }
+                    "stock.move" => {
+                        self.import_stock_move_if_absent(&payload)?;
+                    }
+                    // Unknown types: mark applied so catch-up continues; payload
+                    // remains in inbox for a future build that understands them.
+                    _ => {}
                 }
-                "product.upsert" => {
-                    self.import_product_upsert(&payload, device_id == this_device)?;
-                }
-                "stock.move" => {
-                    self.import_stock_move_if_absent(&payload)?;
-                }
-                // Unknown types: mark applied so catch-up continues; payload
-                // remains in inbox for a future build that understands them.
-                _ => {}
-            }
-            let at = Local::now().to_rfc3339();
-            self.conn
-                .execute(
-                    "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
-                    params![at, event_id],
-                )
-                .map_err(|e| e.to_string())?;
+                let at = Local::now().to_rfc3339();
+                self.conn
+                    .execute(
+                        "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
+                        params![at, event_id],
+                    )
+                    .map_err(|e| e.to_string())?;
+                Ok(())
+            })?;
             applied += 1;
         }
         Ok(applied)
@@ -8125,6 +8144,9 @@ impl Store {
     /// - It is here and another device changed it: take everything but the
     ///   count on hand, which only moves by stock events and sales
     ///   (`docs/KHAYNJO_SYNC_SPEC.md`: "never sync absolute qty as truth").
+    ///   Whether the item is counted is not a count: another device that
+    ///   started counting it (Inventory, a resold item) starts it here too,
+    ///   from 0 — its count then comes by movements, as there.
     ///
     /// Until 2026-12-06 every pulled upsert rewrote the whole row, own echoes
     /// included: rename an item, sell two of it, and the next sync put the
@@ -8144,97 +8166,21 @@ impl Store {
         match on_hand {
             None => {}
             Some(_) if own_echo => return Ok(()),
+            Some(qty) if qty < 0 && product.tracks_stock() => product.stock_qty = 0,
             Some(qty) => product.stock_qty = qty,
         }
         // write_product_row is idempotent; do not re-enqueue (that would loop).
         self.write_product_row(&product)
     }
 
-    fn import_stock_move_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let v: serde_json::Value = serde_json::from_str(payload_json)
-            .map_err(|e| format!("stock.move payload: {e}"))?;
-        let id = v
-            .get("id")
-            .and_then(|x| x.as_str())
-            .ok_or_else(|| "stock.move missing id".to_string())?;
-        let exists: bool = self
-            .conn
-            .query_row(
-                "SELECT EXISTS(SELECT 1 FROM stock_movements WHERE id = ?1)",
-                params![id],
-                |r| r.get(0),
-            )
-            .map_err(|e| e.to_string())?;
-        if exists {
-            return Ok(());
-        }
-        let product_id = v
-            .get("product_id")
-            .and_then(|x| x.as_str())
-            .unwrap_or("");
-        let delta = v.get("delta_qty").and_then(|x| x.as_i64()).unwrap_or(0);
-        let reason = v.get("reason").and_then(|x| x.as_str()).unwrap_or("sync");
-        let note = v.get("note").and_then(|x| x.as_str()).unwrap_or("");
-        let actor_id = v.get("actor_id").and_then(|x| x.as_str()).unwrap_or("");
-        let actor_name = v.get("actor_name").and_then(|x| x.as_str()).unwrap_or("");
-        let ref_id = v.get("ref_id").and_then(|x| x.as_str()).unwrap_or("");
-        let branch_id = v
-            .get("branch_id")
-            .and_then(|x| x.as_str())
-            .map(str::to_string)
-            .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| self.active_branch_id().unwrap_or_default());
-        let at = v
-            .get("user_at")
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
-            .to_string();
-        let device_at = v
-            .get("device_at")
-            .and_then(|x| x.as_str())
-            .unwrap_or(at.as_str())
-            .to_string();
-        self.conn
-            .execute(
-                "INSERT INTO stock_movements(
-                    id, branch_id, product_id, created_at, delta_qty,
-                    reason, note, actor_id, actor_name, ref_id,
-                    user_at, device_at, server_at
-                 ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
-                params![
-                    id,
-                    branch_id,
-                    product_id,
-                    if at.is_empty() {
-                        Local::now().to_rfc3339()
-                    } else {
-                        at.clone()
-                    },
-                    delta,
-                    reason,
-                    note,
-                    actor_id,
-                    actor_name,
-                    ref_id,
-                    at,
-                    device_at,
-                    Local::now().to_rfc3339()
-                ],
-            )
-            .map_err(|e| e.to_string())?;
-        // Adjust on-hand from the ledger delta (same as local adjust).
-        if !product_id.is_empty() && delta != 0 {
-            let _ = self.conn.execute(
-                "UPDATE products SET stock_qty = stock_qty + ?1 WHERE id = ?2",
-                params![delta, product_id],
-            );
-        }
-        Ok(())
-    }
-
-    /// Import a sale from a cloud diary payload without double-counting.
+    /// Import a sale from a cloud diary payload without double-counting:
+    /// a sale here already (this device's own, or pulled before) changes
+    /// nothing. One that is not here takes its stock off as it did on the
+    /// device that sold (`store_stock_sync`).
     fn import_sale_finalize_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let sale: Sale = serde_json::from_str(payload_json)
+        let payload: serde_json::Value = serde_json::from_str(payload_json)
+            .map_err(|e| format!("sale.finalize payload: {e}"))?;
+        let sale: Sale = serde_json::from_value(payload.clone())
             .map_err(|e| format!("sale.finalize payload: {e}"))?;
         let exists: bool = self
             .conn
@@ -8335,7 +8281,7 @@ impl Store {
                 )
                 .map_err(|e| e.to_string())?;
         }
-        Ok(())
+        self.take_pulled_sale_stock(&sale, &branch_id, payload.get("stock_moves"))
     }
 
     /// Unsent + unpulled honesty for freshness UI (never claim fully synced if either &gt; 0).
@@ -9533,42 +9479,21 @@ impl Store {
             None => String::new(),
         };
 
-        // Tracked items only: untracked (−1) stock stays untracked. The
-        // `stock_qty >= ?1` guard makes the check above race-proof — a second
-        // till that took the last unit first leaves 0 rows updated here.
-        for (product_id, qty) in &stock_hits {
-            let moved = tx
-                .execute(
-                    "UPDATE products SET stock_qty = stock_qty - ?1
-                     WHERE id = ?2 AND stock_qty >= ?1",
-                    params![qty, product_id],
-                )
-                .map_err(|e| e.to_string())?;
-            if moved == 0 {
-                return Err(format!("Stock ran out while charging {product_id}"));
-            }
-            tx.execute(
-                "INSERT INTO stock_movements(
-                    id, branch_id, product_id, created_at, delta_qty,
-                    reason, note, actor_id, actor_name, ref_id,
-                    user_at, device_at, server_at
-                 ) VALUES(?1, ?2, ?3, ?4, ?5, 'sale', '', ?6, ?7, ?8, ?9, ?10, ?11)",
-                params![
-                    new_id(),
-                    branch_id,
-                    product_id,
-                    created_at,
-                    -qty,
-                    actor.id,
-                    actor.name,
-                    sale_id,
-                    times.user_at,
-                    times.device_at,
-                    times.server_at
-                ],
-            )
-            .map_err(|e| e.to_string())?;
-        }
+        // Off the shelf: each counted item on the bill (untracked, −1, stays
+        // untracked; refused above when short), then what each dish used
+        // (its recipe). The rows travel inside the sale's cloud event below:
+        // a device that pulls the sale moves the same stock.
+        let portions: Vec<(String, i64)> =
+            draft.lines.iter().map(|l| (l.product_id.clone(), l.qty)).collect();
+        let stock_moves = stock_sync::take_sale_stock(
+            &tx,
+            &sale_id,
+            &portions,
+            &branch_id,
+            (&actor.id, &actor.name),
+            &times,
+            stock_sync::Shelf::Refuse,
+        )?;
 
         if !draft.delivery_by.trim().is_empty() {
             tx.execute(
@@ -9577,10 +9502,6 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         }
-        // What each dish used from the shelf (its recipe).
-        let portions: Vec<(String, i64)> =
-            draft.lines.iter().map(|l| (l.product_id.clone(), l.qty)).collect();
-        recipes::apply_recipe_usage(&tx, &portions, "recipe", &sale_id, &branch_id, actor, &created_at)?;
 
         // Counter mode: skip kitchen tickets so takeaway cash flow stays quiet.
         let venue_mode = VenueMode::parse(
@@ -9792,17 +9713,15 @@ impl Store {
         };
 
         // Durable queue for a future cloud push — committed with the sale so a
-        // crash can never lose the event while keeping the sale.
+        // crash can never lose the event while keeping the sale. The stock
+        // rows the sale wrote ride along (`stock_moves`, store_stock_sync).
+        let mut payload = serde_json::to_value(&sale).map_err(|e| e.to_string())?;
+        payload["stock_moves"] = serde_json::to_value(&stock_moves).map_err(|e| e.to_string())?;
         tx.execute(
             "INSERT INTO sync_outbox(
                 id, branch_id, created_at, event_type, payload_json, synced_at
              ) VALUES(?1, ?2, ?3, 'sale.finalize', ?4, '')",
-            params![
-                new_id(),
-                branch_id,
-                created_at,
-                serde_json::to_string(&sale).map_err(|e| e.to_string())?
-            ],
+            params![new_id(), branch_id, created_at, payload.to_string()],
         )
         .map_err(|e| e.to_string())?;
 
@@ -14626,7 +14545,9 @@ fn restore_stock_for_sale(
     };
     // What the dishes used from the shelf goes back too.
     let returned: Vec<(String, i64)> = sold.iter().map(|(id, q)| (id.clone(), -q)).collect();
-    recipes::apply_recipe_usage(tx, &returned, "recipe_return", sale_id, &branch_id, actor, at)?;
+    let who = (actor.id.as_str(), actor.name.as_str());
+    let mut moves =
+        recipes::apply_recipe_usage(tx, &returned, "recipe_return", sale_id, &branch_id, who, at)?;
     for (product_id, qty) in sold {
         if qty <= 0 {
             continue;
@@ -14643,26 +14564,13 @@ fn restore_stock_for_sale(
         if moved == 0 {
             continue;
         }
-        tx.execute(
-            "INSERT INTO stock_movements(
-                id, branch_id, product_id, created_at, delta_qty,
-                reason, note, actor_id, actor_name, ref_id
-             ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, '', ?7, ?8, ?9)",
-            params![
-                new_id(),
-                branch_id,
-                product_id,
-                at,
-                qty,
-                reason,
-                actor.id,
-                actor.name,
-                sale_id
-            ],
-        )
-        .map_err(|e| e.to_string())?;
+        let mv = stock_sync::StockMove::here(&product_id, qty, reason, "", who, sale_id, &branch_id, at);
+        stock_sync::write_stock_move(tx, &mv, "")?;
+        moves.push(mv);
     }
-    Ok(())
+    // The rows travel (`stock.move`): a device that pulls them puts the same
+    // stock back. (The undo / void / refund itself does not reach the cloud.)
+    stock_sync::send_stock_moves(tx, &moves)
 }
 
 /// Move tracked stock by the difference between what a sale used to hold and
@@ -14698,7 +14606,9 @@ fn apply_amend_stock(
     let branch_id = previous.branch_id.clone();
     // Recipes follow the portions: a removed dish's usage goes back.
     let portions: Vec<(String, i64)> = deltas.iter().map(|(id, d)| (id.clone(), -d)).collect();
-    recipes::apply_recipe_usage(tx, &portions, "recipe_amend", sale_id, &branch_id, actor, at)?;
+    let who = (actor.id.as_str(), actor.name.as_str());
+    let mut moves =
+        recipes::apply_recipe_usage(tx, &portions, "recipe_amend", sale_id, &branch_id, who, at)?;
     for (product_id, delta) in deltas {
         if delta == 0 {
             continue;
@@ -14729,25 +14639,13 @@ fn apply_amend_stock(
             params![after, product_id],
         )
         .map_err(|e| e.to_string())?;
-        tx.execute(
-            "INSERT INTO stock_movements(
-                id, branch_id, product_id, created_at, delta_qty,
-                reason, note, actor_id, actor_name, ref_id
-             ) VALUES(?1, ?2, ?3, ?4, ?5, 'amend', '', ?6, ?7, ?8)",
-            params![
-                new_id(),
-                branch_id,
-                product_id,
-                at,
-                delta,
-                actor.id,
-                actor.name,
-                sale_id
-            ],
-        )
-        .map_err(|e| e.to_string())?;
+        let mv = stock_sync::StockMove::here(&product_id, delta, "amend", "", who, sale_id, &branch_id, at);
+        stock_sync::write_stock_move(tx, &mv, "")?;
+        moves.push(mv);
     }
-    Ok(())
+    // The rows travel (`stock.move`): a device that pulls them moves the
+    // same stock. (The amended bill itself does not reach the cloud.)
+    stock_sync::send_stock_moves(tx, &moves)
 }
 
 /// Take the shop's next invoice number and advance the counter. Kept as a free

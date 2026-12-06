@@ -946,26 +946,26 @@ duress_on	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯍꯥꯡꯗꯣꯛꯂꯦ
 duress_off	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯤꯡꯂꯦ
 duress_saved	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯝꯂꯦ
 duress_cleared	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯤꯡꯈꯤ
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ (ꯃꯄꯨꯈꯛꯇ)
+duress_cloud_help	ꯑꯔꯥꯟꯕ PIN ꯒꯨꯝꯅ ꯊꯋꯥꯏ ꯌꯥꯎꯇꯅ ꯊꯤꯡꯕ, ꯀ꯭ꯂꯥꯎꯗ / server ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯁꯨꯡ ꯄꯥꯁꯋꯥꯔꯗꯀꯤꯗꯃꯛ꯫ ꯂꯣꯒꯤꯟ ꯑꯁꯤ Connect ꯅꯥ ꯁꯤꯖꯤꯟꯂꯕꯗ ꯂꯧꯃꯥꯏꯒꯤ ꯂꯥꯏꯔꯤꯛꯁꯤꯡ ꯍꯪꯗꯅ ꯊꯤꯡꯏ ꯑꯃꯁꯨꯡ ꯂꯣꯒꯤꯟ ꯑꯗꯨ ꯃꯥꯌ ꯄꯥꯛꯂꯕꯥ ꯃꯇꯧ ꯎꯏ꯫ ꯅꯍꯥꯛꯀꯤ ꯃꯇꯧ ꯀ꯭ꯂꯥꯎꯗ ꯏꯃꯦꯏꯜ ꯅꯠꯇꯒ ꯁ꯭ꯇꯥꯐ ꯂꯣꯒꯤꯟ ꯗꯒꯤ ꯇꯣꯉꯥꯟꯅ ꯑꯣꯏꯒꯗꯕ꯫
+duress_cloud_user_ph	ꯑꯔꯥꯟꯕ ꯌꯨꯖꯔꯅꯦꯝ ꯅꯠꯇꯒ ꯏꯃꯦꯏꯜ
+duress_cloud_password_ph	ꯑꯔꯥꯟꯕ ꯄꯥꯁꯋꯥꯔꯗ (6+)
+duress_cloud_confirm_ph	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯟꯅ ꯏꯕꯤꯌꯨ
+save_duress_cloud	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯝꯕꯤꯌꯨ
+clear_duress_cloud	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯕꯤꯌꯨ
+duress_cloud_on	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯍꯥꯡꯗꯣꯛꯂꯦ
+duress_cloud_off	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯂꯦ
+duress_cloud_saved	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯝꯂꯦ
+duress_cloud_cleared	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯈꯤ
+cloud_wipe_policy_heading	ꯀꯣꯄꯤ ꯊꯤꯡꯕꯒꯤ ꯃꯇꯨꯡꯗ ꯀ꯭ꯂꯥꯎꯗ
+cloud_wipe_policy_help	ꯂꯦꯞꯅ ꯍꯤꯁ꯭ꯇꯔꯤ / ꯕꯤꯖꯅꯦꯁ ꯔꯦꯀꯣꯔꯗ ꯊꯤꯡꯕꯒꯤꯗꯃꯛ ꯈꯛꯇ — ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄꯒꯤꯗꯃꯛ ꯅꯠꯇꯦ꯫ ꯀ꯭ꯂꯥꯎꯗ ꯊꯃꯗꯨꯅ ꯍꯟꯕꯤꯔꯛꯇꯕꯒꯤ ꯃꯃꯥꯡꯗ ꯍꯪꯕꯤꯌꯨ; ꯀ꯭ꯂꯥꯎꯗ ꯊꯃꯗꯨꯅ ꯃꯁꯥꯃꯛ ꯍꯟꯕꯤꯔꯛꯎ; ꯅꯠꯇꯒ ꯀꯦꯟꯐꯝ ꯑꯁꯤꯒꯤ ꯀ꯭ꯂꯥꯎꯗ ꯗꯥꯌꯔꯤ ꯊꯤꯡꯕꯤꯌꯨ (ꯊꯤꯡꯕ ꯃꯇꯃꯗ DELETE CLOUD ꯏꯕꯤꯌꯨ)꯫
+cloud_wipe_pause	ꯀ꯭ꯂꯥꯎꯗ ꯊꯝꯃ · ꯍꯪꯕꯤꯌꯨ
+cloud_wipe_auto	ꯀ꯭ꯂꯥꯎꯗ ꯊꯝꯃ · ꯍꯟꯕꯤꯔꯛꯎ
+cloud_wipe_delete	ꯀ꯭ꯂꯥꯎꯗꯁꯨ ꯊꯤꯡꯕꯤꯌꯨ
+cloud_wipe_confirm_ph	ꯀ꯭ꯂꯥꯎꯗ ꯊꯤꯡꯔꯕꯗ DELETE CLOUD ꯏꯕꯤꯌꯨ
+cloud_restore_btn	ꯀ꯭ꯂꯥꯎꯗꯇꯒꯤ ꯍꯟꯕꯤꯔꯛꯎ
+cloud_fresh_btn	ꯑꯅꯧꯕ ꯀꯦꯟꯐꯝ ꯍꯧꯕꯤꯌꯨ
+cloud_wipe_policy_saved	ꯀ꯭ꯂꯥꯎꯗ ꯊꯤꯡꯕꯒꯤ ꯅꯤꯌꯃ ꯊꯝꯂꯦ
 upi_amount_ph	UPI ꯁꯦꯟ
 void	ꯇꯣꯛꯎ
 write_off_ap	AP ꯀꯛꯊꯠꯎ

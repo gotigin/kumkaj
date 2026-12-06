@@ -946,26 +946,26 @@ duress_on	PIN ya dharura ya kufungua imewashwa
 duress_off	PIN ya dharura ya kufungua imezimwa
 duress_saved	PIN ya dharura ya kufungua imehifadhiwa
 duress_cleared	PIN ya dharura ya kufungua imezimwa
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Kuingia kwa dharura kwenye seva (mmiliki pekee)
+duress_cloud_help	Ufutaji kimya uleule kama PIN ya dharura, kwa jina la mtumiaji na nenosiri la wingu / seva. Ikiwa kuingia huku kutatumika kwenye Unganisha, vitabu vya biashara hufutwa bila kuuliza na kuingia kunaonekana kufanikiwa. Haipaswi kufanana na barua pepe yako ya kawaida ya wingu wala kuingia kwa wafanyakazi.
+duress_cloud_user_ph	Jina la mtumiaji au barua pepe ya dharura
+duress_cloud_password_ph	Nenosiri la dharura (6+)
+duress_cloud_confirm_ph	Andika nenosiri tena
+save_duress_cloud	Hifadhi kuingia kwa dharura kwenye seva
+clear_duress_cloud	Zima kuingia kwa dharura kwenye seva
+duress_cloud_on	Kuingia kwa dharura kwenye seva kumewashwa
+duress_cloud_off	Kuingia kwa dharura kwenye seva kumezimwa
+duress_cloud_saved	Kuingia kwa dharura kwenye seva kumehifadhiwa
+duress_cloud_cleared	Kuingia kwa dharura kwenye seva kumezimwa
+cloud_wipe_policy_heading	Wingu baada ya kufuta hifadhi nakala
+cloud_wipe_policy_help	Kwa kusafisha historia / Rekodi za biashara kwa makusudi pekee — si kufungua kwa dharura. Weka wingu na uulize kabla ya kurejesha; weka wingu na urejeshe kiotomatiki; au futa shajara ya wingu ya duka hili (andika DELETE CLOUD wakati wa kufuta).
+cloud_wipe_pause	Weka wingu · uliza
+cloud_wipe_auto	Weka wingu · rejesha
+cloud_wipe_delete	Futa wingu pia
+cloud_wipe_confirm_ph	Andika DELETE CLOUD ukifuta wingu
+cloud_restore_btn	Rejesha kutoka wingu
+cloud_fresh_btn	Anza duka jipya
+cloud_wipe_policy_saved	Sera ya kufuta wingu imehifadhiwa
 upi_amount_ph	Kiasi cha UPI
 void	Futa
 write_off_ap	Andika hasara AP

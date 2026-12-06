@@ -946,26 +946,26 @@ duress_on	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ເ�
 duress_off	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ປິດ​ຢູ່
 duress_saved	ບັນທຶກ​ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN
 duress_cleared	ການ​ປົດ​ລັອກ​ສຸກເສີນ PIN ປິດ
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ (ເຈົ້າຂອງ​ເທົ່ານັ້ນ)
+duress_cloud_help	ການ​ລຶບ​ແບບ​ງຽບໆ​ຄືກັບ PIN ສຸກເສີນ ສຳລັບ​ຊື່​ຜູ້​ໃຊ້ ແລະ ລະຫັດ​ຜ່ານ​ຂອງ cloud / ເຊີບເວີ. ຖ້າ​ໃຊ້​ການເຂົ້າ​ສູ່​ລະບົບ​ນີ້​ໃນ Connect ປຶ້ມ​ການຄ້າ​ຈະ​ຖືກ​ລຶບ​ໂດຍ​ບໍ່ມີ​ການ​ຖາມ ແລະ ການເຂົ້າ​ສູ່​ລະບົບ​ຈະ​ເບິ່ງຄື​ສຳເລັດ. ຕ້ອງ​ບໍ່​ກົງ​ກັບ​ອີ​ເມວ cloud ປົກກະຕິ ຫຼື ການເຂົ້າ​ສູ່​ລະບົບ​ຂອງ​ພະນັກງານ​ຂອງ​ທ່ານ.
+duress_cloud_user_ph	ຊື່​ຜູ້​ໃຊ້ ຫຼື ອີ​ເມວ​ສຸກເສີນ
+duress_cloud_password_ph	ລະຫັດ​ຜ່ານ​ສຸກເສີນ (6+)
+duress_cloud_confirm_ph	ພິມ​ລະຫັດ​ຜ່ານ​ອີກ​ຄັ້ງ
+save_duress_cloud	ບັນທຶກ​ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ
+clear_duress_cloud	ປິດ​ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ
+duress_cloud_on	ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ​ເປີດ​ຢູ່
+duress_cloud_off	ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ​ປິດ​ຢູ່
+duress_cloud_saved	ບັນທຶກ​ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ​ແລ້ວ
+duress_cloud_cleared	ປິດ​ການເຂົ້າ​ສູ່​ລະບົບ​ສຸກເສີນ​ຂອງ​ເຊີບເວີ​ແລ້ວ
+cloud_wipe_policy_heading	Cloud ຫຼັງຈາກ​ລຶບ​ການ​ສຳຮອງ
+cloud_wipe_policy_help	ສຳລັບ​ການ​ລຶບລ້າງ​ປະຫວັດ / ບັນທຶກ​ທຸລະກິດ​ທີ່ຕັ້ງ​ໃຈ​ເທົ່ານັ້ນ — ບໍ່​ແມ່ນ​ການ​ປົດ​ລັອກ​ສຸກເສີນ. ເກັບ cloud ໄວ້ ແລ້ວ​ຖາມ​ກ່ອນ​ຟື້ນຟູ; ເກັບ cloud ໄວ້ ແລ້ວ​ຟື້ນຟູ​ອັດຕະໂນມັດ; ຫຼື ລຶບ​ບັນທຶກ​ປະຈຳວັນ cloud ຂອງ​ຮ້ານ​ນີ້ (ພິມ DELETE CLOUD ເວລາ​ລຶບ).
+cloud_wipe_pause	ເກັບ cloud · ຖາມ
+cloud_wipe_auto	ເກັບ cloud · ຟື້ນຟູ
+cloud_wipe_delete	ລຶບ cloud ນຳ
+cloud_wipe_confirm_ph	ພິມ DELETE CLOUD ຖ້າ​ລຶບ cloud
+cloud_restore_btn	ຟື້ນຟູ​ຈາກ cloud
+cloud_fresh_btn	ເລີ່ມ​ຮ້ານ​ໃໝ່
+cloud_wipe_policy_saved	ບັນທຶກ​ນະໂຍບາຍ​ລຶບ cloud ແລ້ວ
 upi_amount_ph	UPI ຈຳນວນ
 void	ຍົກເລີກ
 write_off_ap	ຂຽນ​ອອກ AP

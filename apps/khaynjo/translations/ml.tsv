@@ -946,26 +946,26 @@ duress_on	അടിയന്തര അൺലോക്ക് PIN ഓണാണ്
 duress_off	അടിയന്തര അൺലോക്ക് PIN ഓഫാണ്
 duress_saved	അടിയന്തര അൺലോക്ക് PIN സേവ് ചെയ്തു
 duress_cleared	അടിയന്തര അൺലോക്ക് PIN ഓഫാക്കി
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	അടിയന്തര സെർവർ ലോഗിൻ (ഉടമ മാത്രം)
+duress_cloud_help	അടിയന്തര PIN പോലെ തന്നെ നിശ്ശബ്ദമായ മായ്ക്കൽ, ക്ലൗഡ് / സെർവർ ഉപയോക്തൃനാമത്തിനും പാസ്‌വേഡിനും. ഈ ലോഗിൻ Connect-ൽ ഉപയോഗിച്ചാൽ വ്യാപാര കണക്കുകൾ ചോദിക്കാതെ മായ്ക്കപ്പെടുകയും ലോഗിൻ വിജയിച്ചതായി തോന്നുകയും ചെയ്യും. സാധാരണ ക്ലൗഡ് ഇമെയിലുമായോ ജീവനക്കാരുടെ ലോഗിനുകളുമായോ ഇത് ഒത്തുപോകരുത്.
+duress_cloud_user_ph	അടിയന്തര ഉപയോക്തൃനാമം അല്ലെങ്കിൽ ഇമെയിൽ
+duress_cloud_password_ph	അടിയന്തര പാസ്‌വേഡ് (6+)
+duress_cloud_confirm_ph	പാസ്‌വേഡ് വീണ്ടും ടൈപ്പ് ചെയ്യുക
+save_duress_cloud	അടിയന്തര സെർവർ ലോഗിൻ സേവ് ചെയ്യുക
+clear_duress_cloud	അടിയന്തര സെർവർ ലോഗിൻ ഓഫാക്കുക
+duress_cloud_on	അടിയന്തര സെർവർ ലോഗിൻ ഓണാണ്
+duress_cloud_off	അടിയന്തര സെർവർ ലോഗിൻ ഓഫാണ്
+duress_cloud_saved	അടിയന്തര സെർവർ ലോഗിൻ സേവ് ചെയ്തു
+duress_cloud_cleared	അടിയന്തര സെർവർ ലോഗിൻ ഓഫാക്കി
+cloud_wipe_policy_heading	ബാക്കപ്പ് മായ്ച്ചതിനു ശേഷം ക്ലൗഡ്
+cloud_wipe_policy_help	ബോധപൂർവം ചരിത്രം / ബിസിനസ് രേഖകൾ മായ്ക്കുമ്പോൾ മാത്രം — അടിയന്തര അൺലോക്കിനല്ല. ക്ലൗഡ് നിലനിർത്തി പുനഃസ്ഥാപിക്കുംമുമ്പ് ചോദിക്കുക; ക്ലൗഡ് നിലനിർത്തി സ്വയം പുനഃസ്ഥാപിക്കുക; അല്ലെങ്കിൽ ഈ കടയുടെ ക്ലൗഡ് ഡയറി ഇല്ലാതാക്കുക (മായ്ക്കുമ്പോൾ DELETE CLOUD ടൈപ്പ് ചെയ്യുക).
+cloud_wipe_pause	ക്ലൗഡ് നിലനിർത്തുക · ചോദിക്കുക
+cloud_wipe_auto	ക്ലൗഡ് നിലനിർത്തുക · പുനഃസ്ഥാപിക്കുക
+cloud_wipe_delete	ക്ലൗഡും ഇല്ലാതാക്കുക
+cloud_wipe_confirm_ph	ക്ലൗഡ് ഇല്ലാതാക്കുകയാണെങ്കിൽ DELETE CLOUD ടൈപ്പ് ചെയ്യുക
+cloud_restore_btn	ക്ലൗഡിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക
+cloud_fresh_btn	പുതിയ കടയായി തുടങ്ങുക
+cloud_wipe_policy_saved	ക്ലൗഡ് മായ്ക്കൽ നയം സേവ് ചെയ്തു
 upi_amount_ph	UPI തുക
 void	റദ്ദാക്കുക
 write_off_ap	AP എഴുതിത്തള്ളുക

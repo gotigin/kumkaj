@@ -946,26 +946,26 @@ duress_on	Hätäavauksen PIN on päällä
 duress_off	Hätäavauksen PIN on pois
 duress_saved	Hätäavauksen PIN tallennettu
 duress_cleared	Hätäavauksen PIN poistettu käytöstä
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Palvelimen hätäkirjautuminen (vain omistaja)
+duress_cloud_help	Sama hiljainen tyhjennys kuin hätä-PIN:ssä, pilven / palvelimen käyttäjätunnukselle ja salasanalle. Jos tätä kirjautumista käytetään Yhdistä-kohdassa, kauppakirjat tyhjennetään ilman kysymystä ja kirjautuminen näyttää onnistuneen. Ei saa olla sama kuin tavallinen pilvisähköpostisi tai henkilökunnan kirjautumiset.
+duress_cloud_user_ph	Hätäkäyttäjätunnus tai sähköposti
+duress_cloud_password_ph	Hätäsalasana (6+)
+duress_cloud_confirm_ph	Kirjoita salasana uudelleen
+save_duress_cloud	Tallenna palvelimen hätäkirjautuminen
+clear_duress_cloud	Poista palvelimen hätäkirjautuminen käytöstä
+duress_cloud_on	Palvelimen hätäkirjautuminen on päällä
+duress_cloud_off	Palvelimen hätäkirjautuminen on pois päältä
+duress_cloud_saved	Palvelimen hätäkirjautuminen tallennettu
+duress_cloud_cleared	Palvelimen hätäkirjautuminen poistettu käytöstä
+cloud_wipe_policy_heading	Pilvi varmuuskopion tyhjennyksen jälkeen
+cloud_wipe_policy_help	Vain tarkoituksellista Tyhjennä historia / Liiketiedot -toimintoa varten — ei hätäavaukseen. Säilytä pilvi ja kysy ennen palautusta; säilytä pilvi ja palauta automaattisesti; tai poista tämän kaupan pilvipäiväkirja (kirjoita DELETE CLOUD tyhjennettäessä).
+cloud_wipe_pause	Säilytä pilvi · kysy
+cloud_wipe_auto	Säilytä pilvi · palauta
+cloud_wipe_delete	Poista myös pilvi
+cloud_wipe_confirm_ph	Kirjoita DELETE CLOUD, jos poistat pilven
+cloud_restore_btn	Palauta pilvestä
+cloud_fresh_btn	Aloita uusi kauppa
+cloud_wipe_policy_saved	Pilven tyhjennyskäytäntö tallennettu
 upi_amount_ph	UPI-summa
 void	Mitätöi
 write_off_ap	Kirjaa AP pois

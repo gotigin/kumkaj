@@ -946,26 +946,26 @@ duress_on	Hawngna PIN hlauhawm hawng
 duress_off	Hawngna PIN hlauhawm tih
 duress_saved	Hawngna PIN hlauhawm dah tha a ni
 duress_cleared	Hawngna PIN hlauhawm tih a ni
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Server hawngna hlauhawm (Neitu chauh)
+duress_cloud_help	Hlauhawm PIN ang bawkin lekhapui hlawm tihbo ruak a ni, cloud / server username leh password atan. He login hi Connect-ah hman a nih chuan, sumdawnna lekhapui te zawhna himahin a awm lo vin tihbo vek a ni a, login a hlawhtling ang hian a lang ang. I cloud email emaw staff login ang chu a nih tur a ni lo.
+duress_cloud_user_ph	Hlauhawm username emaw email
+duress_cloud_password_ph	Hlauhawm password (6+)
+duress_cloud_confirm_ph	Password nawn leh ziak rawh
+save_duress_cloud	Hlauhawm server login dah tha rawh
+clear_duress_cloud	Hlauhawm server login tih tawp rawh
+duress_cloud_on	Hlauhawm server login a on
+duress_cloud_off	Hlauhawm server login a off
+duress_cloud_saved	Hlauhawm server login dah tha a ni
+duress_cloud_cleared	Hlauhawm server login tih tawp a ni
+cloud_wipe_policy_heading	Backup tihbo hnua cloud
+cloud_wipe_policy_help	Ngaihtuah leh tum tak Clear history / Business records atan chauh — hlauhawm hawng atan a ni lo. Cloud vawng la, kir leh hmain zawt rawh; cloud vawng la, automatic-in kir leh rawh; emaw he dawr cloud diary tihbo rawh (tihbo dawnin DELETE CLOUD ti rawh).
+cloud_wipe_pause	Cloud vawng · zawt
+cloud_wipe_auto	Cloud vawng · kir leh
+cloud_wipe_delete	Cloud pawh tihbo
+cloud_wipe_confirm_ph	Cloud tihbo chuan DELETE CLOUD ti rawh
+cloud_restore_btn	Cloud atangin kir leh
+cloud_fresh_btn	Dawr thar tan
+cloud_wipe_policy_saved	Cloud tihbo dan dah tha a ni
 upi_amount_ph	UPI sum zat
 void	Tihbo
 write_off_ap	AP paih

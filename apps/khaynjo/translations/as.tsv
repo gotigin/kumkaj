@@ -946,26 +946,26 @@ duress_on	জৰুৰী আনলক PIN চলি আছে
 duress_off	জৰুৰী আনলক PIN বন্ধ আছে
 duress_saved	জৰুৰী আনলক PIN ছেভ হ’ল
 duress_cleared	জৰুৰী আনলক PIN বন্ধ কৰা হ’ল
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	জৰুৰীকালীন চাৰ্ভাৰ লগইন (কেৱল মালিক)
+duress_cloud_help	জৰুৰীকালীন PIN ৰ দৰে একেই নীৰৱ মচি পেলোৱা, ক্লাউড / চাৰ্ভাৰৰ ইউজাৰনেম আৰু পাছৱৰ্ডৰ বাবে। যদি এই লগইন সংযোগ (Connect) ত ব্যৱহাৰ কৰা হয়, তেন্তে কোনো প্ৰম্পট নোহোৱাকৈয়ে ব্যৱসায়িক বহীবোৰ মচি যায় আৰু লগইন সফল যেন লাগে। আপোনাৰ সাধাৰণ ক্লাউড ইমেইল বা কৰ্মচাৰীৰ লগইনৰ সৈতে একে হোৱা উচিত নহয়।
+duress_cloud_user_ph	জৰুৰীকালীন ইউজাৰনেম বা ইমেইল
+duress_cloud_password_ph	জৰুৰীকালীন পাছৱৰ্ড (6+)
+duress_cloud_confirm_ph	পাছৱৰ্ড আকৌ টাইপ কৰক
+save_duress_cloud	জৰুৰীকালীন চাৰ্ভাৰ লগইন সংৰক্ষণ কৰক
+clear_duress_cloud	জৰুৰীকালীন চাৰ্ভাৰ লগইন বন্ধ কৰক
+duress_cloud_on	জৰুৰীকালীন চাৰ্ভাৰ লগইন চলি আছে
+duress_cloud_off	জৰুৰীকালীন চাৰ্ভাৰ লগইন বন্ধ আছে
+duress_cloud_saved	জৰুৰীকালীন চাৰ্ভাৰ লগইন সংৰক্ষণ কৰা হ’ল
+duress_cloud_cleared	জৰুৰীকালীন চাৰ্ভাৰ লগইন বন্ধ কৰা হ’ল
+cloud_wipe_policy_heading	বেকআপ মচাৰ পিছত ক্লাউড
+cloud_wipe_policy_help	কেৱল ইচ্ছাকৃত ইতিহাস মচক / ব্যৱসায়িক ৰেকৰ্ডৰ বাবে — জৰুৰীকালীন আনলকৰ বাবে নহয়। ক্লাউড ৰাখি পুনৰুদ্ধাৰৰ আগতে সোধক; ক্লাউড ৰাখি স্বয়ংক্ৰিয়ভাৱে পুনৰুদ্ধাৰ কৰক; অথবা এই দোকানৰ ক্লাউড ডায়েৰী মচি পেলাওক (মচাৰ সময়ত DELETE CLOUD টাইপ কৰক)।
+cloud_wipe_pause	ক্লাউড ৰাখক · সোধক
+cloud_wipe_auto	ক্লাউড ৰাখক · পুনৰুদ্ধাৰ
+cloud_wipe_delete	ক্লাউডো মচক
+cloud_wipe_confirm_ph	ক্লাউড মচিলে DELETE CLOUD টাইপ কৰক
+cloud_restore_btn	ক্লাউডৰ পৰা পুনৰুদ্ধাৰ কৰক
+cloud_fresh_btn	নতুন দোকান আৰম্ভ কৰক
+cloud_wipe_policy_saved	ক্লাউড মচাৰ নীতি সংৰক্ষণ কৰা হ’ল
 upi_amount_ph	UPI পৰিমাণ
 void	বাতিল কৰক
 write_off_ap	AP মাফ কৰক

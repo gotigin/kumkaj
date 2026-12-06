@@ -946,26 +946,26 @@ duress_on	PIN na buɗewa na gaggawa a kunne
 duress_off	PIN na buɗewa na gaggawa a kashe
 duress_saved	An ajiye PIN na buɗewa na gaggawa
 duress_cleared	An kashe PIN na buɗewa na gaggawa
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Shigar gaggawa ta server (Mamallaki kaɗai)
+duress_cloud_help	Gogewa cikin shiru kamar PIN na gaggawa, don sunan mai amfani da kalmar sirri na girgije / server. Idan aka yi amfani da wannan shiga a Connect, ana goge littattafan ciniki ba tare da tambaya ba, kuma shigar tana bayyana kamar ta yi nasara. Kada ta zama daidai da imel ɗin girgijenku na yau da kullum ko shigar ma’aikata.
+duress_cloud_user_ph	Sunan mai amfani ko imel na gaggawa
+duress_cloud_password_ph	Kalmar sirri ta gaggawa (6+)
+duress_cloud_confirm_ph	Sake rubuta kalmar sirri
+save_duress_cloud	Ajiye shigar gaggawa ta server
+clear_duress_cloud	Kashe shigar gaggawa ta server
+duress_cloud_on	Shigar gaggawa ta server a kunne take
+duress_cloud_off	Shigar gaggawa ta server a kashe take
+duress_cloud_saved	An ajiye shigar gaggawa ta server
+duress_cloud_cleared	An kashe shigar gaggawa ta server
+cloud_wipe_policy_heading	Girgije bayan goge ajiyar madadin
+cloud_wipe_policy_help	Don Share tarihi / Rubutun kasuwanci na gangan kaɗai — ba buɗewa ta gaggawa ba. Bar girgije a tambaye ka kafin mayarwa; bar girgije a mayar kai tsaye; ko ka share littafin girgijen wannan shago (rubuta DELETE CLOUD yayin gogewa).
+cloud_wipe_pause	Bar girgije · tambaya
+cloud_wipe_auto	Bar girgije · mayar
+cloud_wipe_delete	Share girgije ma
+cloud_wipe_confirm_ph	Rubuta DELETE CLOUD idan za a share girgije
+cloud_restore_btn	Mayar daga girgije
+cloud_fresh_btn	Fara sabon shago
+cloud_wipe_policy_saved	An ajiye manufar goge girgije
 upi_amount_ph	Adadin UPI
 void	Soke
 write_off_ap	Soke AP

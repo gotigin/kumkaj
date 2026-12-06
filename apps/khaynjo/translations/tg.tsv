@@ -946,26 +946,26 @@ duress_on	PIN-и кушодани фавқулодда фаъол аст
 duress_off	PIN-и кушодани фавқулодда хомӯш аст
 duress_saved	PIN-и кушодани фавқулодда захира шуд
 duress_cleared	PIN-и кушодани фавқулодда хомӯш шуд
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Воридшавии фавқулодаи Server (танҳо Соҳиб)
+duress_cloud_help	Ҳамон тозакунии хомӯшона мисли PIN-и фавқулодда, барои номи корбар ва пароли абр / Server. Агар ин воридшавӣ ҳангоми пайвастшавӣ (Connect) истифода шавад, дафтарҳои тиҷорат бе пурсиш нест мешаванд ва воридшавӣ муваффақ менамояд. Он набояд бо почтаи электронии маъмулии абрии шумо ё воридшавии кормандон мувофиқ шавад.
+duress_cloud_user_ph	Номи корбар ё почтаи электронии фавқулодда
+duress_cloud_password_ph	Пароли фавқулодда (6+)
+duress_cloud_confirm_ph	Паролро боз нависед
+save_duress_cloud	Воридшавии фавқулодаи Server-ро нигоҳ доред
+clear_duress_cloud	Воридшавии фавқулодаи Server-ро хомӯш кунед
+duress_cloud_on	Воридшавии фавқулодаи Server фаъол аст
+duress_cloud_off	Воридшавии фавқулодаи Server хомӯш аст
+duress_cloud_saved	Воридшавии фавқулодаи Server нигоҳ дошта шуд
+duress_cloud_cleared	Воридшавии фавқулодаи Server хомӯш шуд
+cloud_wipe_policy_heading	Абр баъд аз тозакунии нусха
+cloud_wipe_policy_help	Танҳо барои пок кардани таърих / сабтҳои тиҷорат бо қасд — на барои кушодани фавқулодда. Абрро нигоҳ доред ва пеш аз барқарорсозӣ пурсед; абрро нигоҳ доред ва худкор барқарор кунед; ё рӯзномаи абрии ин дӯконро нест кунед (ҳангоми тозакунӣ DELETE CLOUD нависед).
+cloud_wipe_pause	Абрро нигоҳ дор · пурс
+cloud_wipe_auto	Абрро нигоҳ дор · барқарор кун
+cloud_wipe_delete	Абрро ҳам нест кун
+cloud_wipe_confirm_ph	Агар абр нест мешавад, DELETE CLOUD нависед
+cloud_restore_btn	Аз абр барқарор кардан
+cloud_fresh_btn	Дӯкони навро оғоз кардан
+cloud_wipe_policy_saved	Сиёсати тозакунии абр нигоҳ дошта шуд
 upi_amount_ph	Маблағи UPI
 void	Бекор
 write_off_ap	Аз ҳисоб баровардани AP

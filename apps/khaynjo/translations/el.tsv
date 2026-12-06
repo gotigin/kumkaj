@@ -946,26 +946,26 @@ duress_on	Το PIN έκτακτου ξεκλειδώματος είναι ενε
 duress_off	Το PIN έκτακτου ξεκλειδώματος είναι ανενεργό
 duress_saved	Το PIN έκτακτου ξεκλειδώματος αποθηκεύτηκε
 duress_cleared	Το PIN έκτακτου ξεκλειδώματος απενεργοποιήθηκε
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Σύνδεση έκτακτης ανάγκης στον Server (μόνο Ιδιοκτήτης)
+duress_cloud_help	Ίδια αθόρυβη διαγραφή με το PIN έκτακτης ανάγκης, για όνομα χρήστη και κωδικό cloud / Server. Αν αυτή η σύνδεση χρησιμοποιηθεί στη Σύνδεση, τα εμπορικά βιβλία διαγράφονται χωρίς ερώτηση και η σύνδεση φαίνεται επιτυχής. Δεν πρέπει να ταυτίζεται με το κανονικό σας email cloud ή τις συνδέσεις του προσωπικού.
+duress_cloud_user_ph	Όνομα χρήστη ή email έκτακτης ανάγκης
+duress_cloud_password_ph	Κωδικός έκτακτης ανάγκης (6+)
+duress_cloud_confirm_ph	Πληκτρολογήστε ξανά τον κωδικό
+save_duress_cloud	Αποθήκευση σύνδεσης έκτακτης ανάγκης στον Server
+clear_duress_cloud	Απενεργοποίηση σύνδεσης έκτακτης ανάγκης στον Server
+duress_cloud_on	Η σύνδεση έκτακτης ανάγκης στον Server είναι ενεργή
+duress_cloud_off	Η σύνδεση έκτακτης ανάγκης στον Server είναι ανενεργή
+duress_cloud_saved	Η σύνδεση έκτακτης ανάγκης στον Server αποθηκεύτηκε
+duress_cloud_cleared	Η σύνδεση έκτακτης ανάγκης στον Server απενεργοποιήθηκε
+cloud_wipe_policy_heading	Cloud μετά τη διαγραφή αντιγράφου
+cloud_wipe_policy_help	Μόνο για σκόπιμο Καθαρισμό ιστορικού / Επιχειρηματικά αρχεία — όχι για ξεκλείδωμα έκτακτης ανάγκης. Κρατήστε το cloud και ρωτήστε πριν την επαναφορά· κρατήστε το cloud και κάντε αυτόματη επαναφορά· ή διαγράψτε το ημερολόγιο cloud αυτού του καταστήματος (πληκτρολογήστε DELETE CLOUD κατά τη διαγραφή).
+cloud_wipe_pause	Κράτημα cloud · ερώτηση
+cloud_wipe_auto	Κράτημα cloud · επαναφορά
+cloud_wipe_delete	Διαγραφή και του cloud
+cloud_wipe_confirm_ph	Πληκτρολογήστε DELETE CLOUD αν διαγράφετε το cloud
+cloud_restore_btn	Επαναφορά από το cloud
+cloud_fresh_btn	Έναρξη νέου καταστήματος
+cloud_wipe_policy_saved	Η πολιτική διαγραφής cloud αποθηκεύτηκε
 upi_amount_ph	Ποσό UPI
 void	Ακύρωση
 write_off_ap	Διαγραφή AP

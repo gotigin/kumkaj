@@ -946,26 +946,26 @@ duress_on	அவசர திறப்பு PIN இயக்கத்தில�
 duress_off	அவசர திறப்பு PIN அணைக்கப்பட்டுள்ளது
 duress_saved	அவசர திறப்பு PIN சேமிக்கப்பட்டது
 duress_cleared	அவசர திறப்பு PIN அணைக்கப்பட்டது
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	அவசர சேவையக உள்நுழைவு (உரிமையாளர் மட்டும்)
+duress_cloud_help	அவசர PIN போலவே அமைதியான அழிப்பு, கிளவுட் / சேவையக பயனர்பெயர் மற்றும் கடவுச்சொல்லுக்கு. இந்த உள்நுழைவு இணைப்பில் (Connect) பயன்படுத்தப்பட்டால், வணிகக் கணக்குகள் எந்தக் கேள்வியும் இன்றி அழிக்கப்பட்டு உள்நுழைவு வெற்றியடைந்தது போல் தோன்றும். இது உங்கள் வழக்கமான கிளவுட் மின்னஞ்சல் அல்லது ஊழியர் உள்நுழைவுகளுடன் ஒத்திருக்கக் கூடாது.
+duress_cloud_user_ph	அவசர பயனர்பெயர் அல்லது மின்னஞ்சல்
+duress_cloud_password_ph	அவசர கடவுச்சொல் (6+)
+duress_cloud_confirm_ph	கடவுச்சொல்லை மீண்டும் தட்டச்சு செய்யுங்கள்
+save_duress_cloud	அவசர சேவையக உள்நுழைவை சேமி
+clear_duress_cloud	அவசர சேவையக உள்நுழைவை அணை
+duress_cloud_on	அவசர சேவையக உள்நுழைவு இயக்கத்தில்
+duress_cloud_off	அவசர சேவையக உள்நுழைவு அணைப்பில்
+duress_cloud_saved	அவசர சேவையக உள்நுழைவு சேமிக்கப்பட்டது
+duress_cloud_cleared	அவசர சேவையக உள்நுழைவு அணைக்கப்பட்டது
+cloud_wipe_policy_heading	காப்புப்பிரதி அழிப்புக்குப் பின் கிளவுட்
+cloud_wipe_policy_help	வேண்டுமென்றே செய்யும் வரலாற்றை அழி / வர்த்தக பதிவுகள் ஆகியவற்றுக்கு மட்டும் — அவசர திறப்புக்கு அல்ல. கிளவுடை வைத்து மீட்டமைக்கும் முன் கேள்; கிளவுடை வைத்து தானாக மீட்டமை; அல்லது இந்தக் கடையின் கிளவுட் நாட்குறிப்பை நீக்கு (அழிக்கும்போது DELETE CLOUD என தட்டச்சு செய்க).
+cloud_wipe_pause	கிளவுடை வை · கேள்
+cloud_wipe_auto	கிளவுடை வை · மீட்டமை
+cloud_wipe_delete	கிளவுடையும் நீக்கு
+cloud_wipe_confirm_ph	கிளவுடை நீக்கினால் DELETE CLOUD என தட்டச்சு செய்க
+cloud_restore_btn	கிளவுடிலிருந்து மீட்டமை
+cloud_fresh_btn	புதிய கடையைத் தொடங்கு
+cloud_wipe_policy_saved	கிளவுட் அழிப்புக் கொள்கை சேமிக்கப்பட்டது
 upi_amount_ph	UPI தொகை
 void	ரத்து செய்
 write_off_ap	AP தள்ளுபடி

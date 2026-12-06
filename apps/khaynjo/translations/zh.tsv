@@ -946,26 +946,26 @@ duress_on	紧急解锁PIN已开启
 duress_off	紧急解锁PIN已关闭
 duress_saved	已保存紧急解锁PIN
 duress_cleared	已关闭紧急解锁PIN
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	紧急服务器登录（仅店主）
+duress_cloud_help	与紧急PIN相同的静默清除，用于云端 / 服务器的用户名和密码。若在连接（Connect）时使用此登录，营业账簿将不经提示被清除，且登录看起来成功。不得与您平常的云端邮箱或员工登录相同。
+duress_cloud_user_ph	紧急用户名或邮箱
+duress_cloud_password_ph	紧急密码（6位以上）
+duress_cloud_confirm_ph	再输入一次密码
+save_duress_cloud	保存紧急服务器登录
+clear_duress_cloud	关闭紧急服务器登录
+duress_cloud_on	紧急服务器登录已开启
+duress_cloud_off	紧急服务器登录已关闭
+duress_cloud_saved	已保存紧急服务器登录
+duress_cloud_cleared	已关闭紧急服务器登录
+cloud_wipe_policy_heading	备份清除后的云端
+cloud_wipe_policy_help	仅用于有意的清除历史 / 营业记录——不是紧急解锁。保留云端并在恢复前询问；保留云端并自动恢复；或删除本店的云端日记（清除时输入 DELETE CLOUD）。
+cloud_wipe_pause	保留云端 · 询问
+cloud_wipe_auto	保留云端 · 恢复
+cloud_wipe_delete	同时删除云端
+cloud_wipe_confirm_ph	若要删除云端，请输入 DELETE CLOUD
+cloud_restore_btn	从云端恢复
+cloud_fresh_btn	开始全新店铺
+cloud_wipe_policy_saved	已保存云端清除策略
 upi_amount_ph	UPI金额
 void	作废
 write_off_ap	核销AP

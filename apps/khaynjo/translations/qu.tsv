@@ -946,26 +946,26 @@ duress_on	Desbloqueo de emergencia PIN llamk'achkan
 duress_off	Desbloqueo de emergencia PIN apagasqa kachkan
 duress_saved	Emergencia kichariy PIN waqaychasqa
 duress_cleared	Desbloqueo de emergencia PIN apagasqa
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Emergencia servidor yaykuy (Dueñolla)
+duress_cloud_help	Emergencia PIN hina upallalla chinkachiy, nube / servidor sutimanta password-manta. Kay yaykuyta Connect-pi llamk'achiptiyki, negocio libromanta willakuykuna mana tapuspalla chinkachisqa kanqa, yaykuytaq allinta rikch'akunqa. Manam kikinchu kanan normal nube correoykiwan nitaq personal yaykuyninkunawan.
+duress_cloud_user_ph	Emergencia suti utaq correo
+duress_cloud_password_ph	Emergencia password (6+)
+duress_cloud_confirm_ph	Passwordta huk kutita qillqay
+save_duress_cloud	Emergencia servidor yaykuyta waqaychay
+clear_duress_cloud	Emergencia servidor yaykuyta wisq'ay
+duress_cloud_on	Emergencia servidor yaykuy llamk'achkan
+duress_cloud_off	Emergencia servidor yaykuy wisq'asqa kachkan
+duress_cloud_saved	Emergencia servidor yaykuy waqaychasqa
+duress_cloud_cleared	Emergencia servidor yaykuy wisq'asqa
+cloud_wipe_policy_heading	Nube waqaychasqa chinkachisqa qhepaman
+cloud_wipe_policy_help	Munaspalla Historial chinkachiypaq / Negocio qillqakunapaq — manam emergencia kicharinapaqchu. Nubeta waqaychay, kutichinaykipaq ñawpaqta tapuy; nubeta waqaychay, kikillanmanta kutichiy; utaq kay tiendapa nube diarionta chinkachiy (chinkachiptiyki DELETE CLOUD qillqay).
+cloud_wipe_pause	Nubeta waqaychay · tapuy
+cloud_wipe_auto	Nubeta waqaychay · kutichiy
+cloud_wipe_delete	Nubetapas chinkachiy
+cloud_wipe_confirm_ph	Nubeta chinkachiyta munaspa DELETE CLOUD qillqay
+cloud_restore_btn	Nubemanta kutichiy
+cloud_fresh_btn	Mosoq tiendata qallariy
+cloud_wipe_policy_saved	Nube chinkachiy kamachiy waqaychasqa
 upi_amount_ph	UPI qullqi
 void	Rantiy manam
 write_off_ap	AP nisqamanta qillqay

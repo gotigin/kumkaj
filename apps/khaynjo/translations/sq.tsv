@@ -946,26 +946,26 @@ duress_on	PIN-i i zhbllokimit të urgjencës është ndezur
 duress_off	PIN-i i zhbllokimit të urgjencës është fikur
 duress_saved	PIN-i i zhbllokimit të urgjencës u ruajt
 duress_cleared	PIN-i i zhbllokimit të urgjencës u fik
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Hyrje serveri në urgjencë (vetëm Pronari)
+duress_cloud_help	I njëjti fshirje e heshtur si PIN-i i urgjencës, për emrin e përdoruesit dhe fjalëkalimin e reve / serverit. Nëse kjo hyrje përdoret te Lidhja, librat e tregtisë fshihen pa asnjë pyetje dhe hyrja duket e suksesshme. Nuk duhet të përputhet me emailin tënd të zakonshëm në re ose hyrjet e stafit.
+duress_cloud_user_ph	Emri i përdoruesit ose emaili i urgjencës
+duress_cloud_password_ph	Fjalëkalimi i urgjencës (6+)
+duress_cloud_confirm_ph	Shkruaje fjalëkalimin përsëri
+save_duress_cloud	Ruaj hyrjen e serverit të urgjencës
+clear_duress_cloud	Fik hyrjen e serverit të urgjencës
+duress_cloud_on	Hyrja e serverit të urgjencës është ndezur
+duress_cloud_off	Hyrja e serverit të urgjencës është fikur
+duress_cloud_saved	Hyrja e serverit të urgjencës u ruajt
+duress_cloud_cleared	Hyrja e serverit të urgjencës u fik
+cloud_wipe_policy_heading	Reja pas fshirjes së kopjes rezervë
+cloud_wipe_policy_help	Vetëm për Pastro historinë / Regjistrat e biznesit të qëllimshëm — jo për zhbllokim urgjence. Mbaje reja dhe pyet para rikthimit; mbaje reja dhe rikthe automatikisht; ose fshi ditarin në re të këtij dyqani (shkruaj DELETE CLOUD gjatë fshirjes).
+cloud_wipe_pause	Mbaje reja · pyet
+cloud_wipe_auto	Mbaje reja · rikthe
+cloud_wipe_delete	Fshi edhe reja
+cloud_wipe_confirm_ph	Shkruaj DELETE CLOUD nëse fshin reja
+cloud_restore_btn	Rikthe nga reja
+cloud_fresh_btn	Fillo dyqan të ri
+cloud_wipe_policy_saved	Rregulli i fshirjes së reve u ruajt
 upi_amount_ph	Shuma UPI
 void	Anulo
 write_off_ap	Fshi AP nga bilanci

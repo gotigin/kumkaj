@@ -946,26 +946,26 @@ duress_on	اي مرجنسي لڪ کي کوليو PIN هلندڙ آهي
 duress_off	ايمرجنسي ان لاڪ PIN بند آهي
 duress_saved	ايمرجنسي ان لاڪ PIN محفوظ ڪيو ويو
 duress_cleared	ايمرجنسي ان لاڪ PIN بند ڪيو ويو
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ايمرجنسي Server لاگ ان (صرف مالڪ لاءِ)
+duress_cloud_help	ايمرجنسي PIN وانگر ساڳيو خاموش صفايو، ڪلائوڊ / Server جي يوزرنيم ۽ پاسورڊ لاءِ. جيڪڏهن هي لاگ ان Connect تي استعمال ٿئي ته واپاري ڪتاب بنا پڇا جي صاف ٿي وڃن ٿا ۽ لاگ ان ڪامياب نظر اچي ٿو. اهو توهان جي عام ڪلائوڊ اي ميل يا اسٽاف لاگ ان سان ڪڏهن به نه ملڻ گهرجي.
+duress_cloud_user_ph	ايمرجنسي يوزرنيم يا اي ميل
+duress_cloud_password_ph	ايمرجنسي پاسورڊ (6+)
+duress_cloud_confirm_ph	پاسورڊ ٻيهر ٽائپ ڪريو
+save_duress_cloud	ايمرجنسي Server لاگ ان محفوظ ڪريو
+clear_duress_cloud	ايمرجنسي Server لاگ ان بند ڪريو
+duress_cloud_on	ايمرجنسي Server لاگ ان هلندڙ آهي
+duress_cloud_off	ايمرجنسي Server لاگ ان بند آهي
+duress_cloud_saved	ايمرجنسي Server لاگ ان محفوظ ڪيو ويو
+duress_cloud_cleared	ايمرجنسي Server لاگ ان بند ڪيو ويو
+cloud_wipe_policy_heading	بيڪ اپ صفائي کانپوءِ ڪلائوڊ
+cloud_wipe_policy_help	رڳو ارادي سان تاريخ صاف ڪرڻ / ڪاروباري رڪارڊ لاءِ — ايمرجنسي ان لاڪ لاءِ نه. ڪلائوڊ رکو ۽ بحال ڪرڻ کان اڳ پڇو؛ ڪلائوڊ رکو ۽ پاڻمرادو بحال ڪريو؛ يا هن دڪان جي ڪلائوڊ ڊائري ڊليٽ ڪريو (صفائي وقت DELETE CLOUD ٽائپ ڪريو).
+cloud_wipe_pause	ڪلائوڊ رکو · پڇو
+cloud_wipe_auto	ڪلائوڊ رکو · بحال ڪريو
+cloud_wipe_delete	ڪلائوڊ پڻ ڊليٽ ڪريو
+cloud_wipe_confirm_ph	ڪلائوڊ ڊليٽ ڪرڻ لاءِ DELETE CLOUD ٽائپ ڪريو
+cloud_restore_btn	ڪلائوڊ مان بحال ڪريو
+cloud_fresh_btn	نئين دڪان سان شروع ڪريو
+cloud_wipe_policy_saved	ڪلائوڊ صفائي جي پاليسي محفوظ ٿي وئي
 upi_amount_ph	UPI رقم
 void	رد
 write_off_ap	اي پي ختم ڪريو

@@ -1545,15 +1545,10 @@ impl MatchEvent for App {
             }
         }
         if self.ui.button(cx, ids!(lock_cloud_shop)).clicked(actions) {
-            // The link names the open shop: a plan is bought for one shop.
-            let books_id = app_state()
-                .lock()
-                .unwrap()
-                .store
-                .as_ref()
-                .and_then(|s| s.books_id().ok())
-                .unwrap_or_default();
-            match cloud_auth::open_url(&cloud_auth::shop_url_for_books(&books_id)) {
+            // The link names the open shop: a plan is bought for one shop
+            // (on a Client, none: its books are a cache, not a shop).
+            let link = lock_cloud_shop_link(&app_state().lock().unwrap());
+            match cloud_auth::open_url(&link) {
                 Ok(()) => self.set_status(cx, "Opening cloud shop…"),
                 Err(e) => self.set_status(cx, e),
             }

@@ -946,26 +946,26 @@ duress_on	ଜରୁରୀ ଅନଲକ୍ PIN ଚାଲୁ ଅଛି
 duress_off	ଜରୁରୀ ଅନଲକ୍ PIN ବନ୍ଦ ଅଛି
 duress_saved	ଜରୁରୀ ଅନଲକ୍ PIN ସେଭ୍ ହେଲା
 duress_cleared	ଜରୁରୀ ଅନଲକ୍ PIN ବନ୍ଦ କରାଗଲା
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ (କେବଳ ମାଲିକ)
+duress_cloud_help	ଜରୁରୀ PIN ପରି ନୀରବ ଲିଭାଇବା, କ୍ଲାଉଡ୍ / ସର୍ଭର ଉପଯୋଗକର୍ତ୍ତା ନାମ ଓ ପାସୱାର୍ଡ୍ ପାଇଁ। ଏହି ଲଗଇନ୍ Connect ରେ ବ୍ୟବହୃତ ହେଲେ ବ୍ୟବସାୟ ହିସାବ ପଚାରିବା ବିନା ଲିଭିଯିବ ଏବଂ ଲଗଇନ୍ ସଫଳ ଦେଖାଯିବ। ଏହା ଆପଣଙ୍କ ସାଧାରଣ କ୍ଲାଉଡ୍ ଇମେଲ୍ କିମ୍ବା କର୍ମଚାରୀ ଲଗଇନ୍ ସହ ମେଳ ଖାଇବା ଉଚିତ ନୁହେଁ।
+duress_cloud_user_ph	ଜରୁରୀ ଉପଯୋଗକର୍ତ୍ତା ନାମ କିମ୍ବା ଇମେଲ୍
+duress_cloud_password_ph	ଜରୁରୀ ପାସୱାର୍ଡ୍ (6+)
+duress_cloud_confirm_ph	ପାସୱାର୍ଡ୍ ପୁଣି ଟାଇପ୍ କରନ୍ତୁ
+save_duress_cloud	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ସେଭ୍ କରନ୍ତୁ
+clear_duress_cloud	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ବନ୍ଦ କରନ୍ତୁ
+duress_cloud_on	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ଚାଲୁ ଅଛି
+duress_cloud_off	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ବନ୍ଦ ଅଛି
+duress_cloud_saved	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ସେଭ୍ ହେଲା
+duress_cloud_cleared	ଜରୁରୀ ସର୍ଭର ଲଗଇନ୍ ବନ୍ଦ କରାଗଲା
+cloud_wipe_policy_heading	ବ୍ୟାକଅପ୍ ଲିଭାଇବା ପରେ କ୍ଲାଉଡ୍
+cloud_wipe_policy_help	କେବଳ ଜାଣିଶୁଣି ଇତିହାସ ସଫା / ବ୍ୟବସାୟ ରେକର୍ଡ ଲିଭାଇବା ପାଇଁ — ଜରୁରୀ ଅନଲକ୍ ପାଇଁ ନୁହେଁ। କ୍ଲାଉଡ୍ ରଖି ପୁନରୁଦ୍ଧାର ପୂର୍ବରୁ ପଚାରନ୍ତୁ; କ୍ଲାଉଡ୍ ରଖି ନିଜେ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ; କିମ୍ବା ଏହି ଦୋକାନର କ୍ଲାଉଡ୍ ଡାଏରି ଲିଭାନ୍ତୁ (ଲିଭାଇବା ବେଳେ DELETE CLOUD ଟାଇପ୍ କରନ୍ତୁ)।
+cloud_wipe_pause	କ୍ଲାଉଡ୍ ରଖନ୍ତୁ · ପଚାରନ୍ତୁ
+cloud_wipe_auto	କ୍ଲାଉଡ୍ ରଖନ୍ତୁ · ପୁନରୁଦ୍ଧାର
+cloud_wipe_delete	କ୍ଲାଉଡ୍ ମଧ୍ୟ ଲିଭାନ୍ତୁ
+cloud_wipe_confirm_ph	କ୍ଲାଉଡ୍ ଲିଭାଇଲେ DELETE CLOUD ଟାଇପ୍ କରନ୍ତୁ
+cloud_restore_btn	କ୍ଲାଉଡ୍ ରୁ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ
+cloud_fresh_btn	ନୂଆ ଦୋକାନ ଆରମ୍ଭ କରନ୍ତୁ
+cloud_wipe_policy_saved	କ୍ଲାଉଡ୍ ଲିଭାଇବା ନୀତି ସେଭ୍ ହେଲା
 upi_amount_ph	UPI ରାଶି
 void	ବାତିଲ
 write_off_ap	AP ଛାଡ଼ କରନ୍ତୁ

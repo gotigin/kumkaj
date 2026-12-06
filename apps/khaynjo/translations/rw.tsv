@@ -946,26 +946,26 @@ duress_on	PIN yo gufungura mu bihe by'ihutirwa irakora
 duress_off	PIN yo gufungura mu bihe by'ihutirwa irazimye
 duress_saved	PIN yo gufungura mu bihe by'ihutirwa yabitswe
 duress_cleared	PIN yo gufungura mu bihe by'ihutirwa yazimye
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Kwinjira kuri seriveri mu bihe by'ihutirwa (Nyir'iduka gusa)
+duress_cloud_help	Gusiba bucece nk'uko PIN y'ihutirwa ikora, ku izina ry'ukoresha n'ijambo ry'ibanga bya cloud / seriveri. Niba ubu buryo bwo kwinjira bukoreshejwe kuri Connect, ibitabo by'ubucuruzi bisibwa nta kubaza, kandi kwinjira bigaragara nk'ibyagenze neza. Ntibigomba kuba bimwe na imeri yawe isanzwe ya cloud cyangwa uburyo abakozi binjiriramo.
+duress_cloud_user_ph	Izina ry'ukoresha cyangwa imeri by'ihutirwa
+duress_cloud_password_ph	Ijambo ry'ibanga ry'ihutirwa (6+)
+duress_cloud_confirm_ph	Ongera wandike ijambo ry'ibanga
+save_duress_cloud	Bika uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa
+clear_duress_cloud	Zimya uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa
+duress_cloud_on	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa burakora
+duress_cloud_off	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa burazimye
+duress_cloud_saved	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa bwabitswe
+duress_cloud_cleared	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa bwazimye
+cloud_wipe_policy_heading	Cloud nyuma yo gusiba kopi y'inyuma
+cloud_wipe_policy_help	Ni iyo gusiba amateka / inyandiko z'ubucuruzi ubigambiriye gusa — si iyo gufungura mu bihe by'ihutirwa. Gumana cloud ubanze ubaze mbere yo kugarura; gumana cloud kandi ugarure ubwayo; cyangwa usibe ikayi ya cloud y'iri duka (andika DELETE CLOUD igihe usiba).
+cloud_wipe_pause	Gumana cloud · baza
+cloud_wipe_auto	Gumana cloud · garura
+cloud_wipe_delete	Siba na cloud
+cloud_wipe_confirm_ph	Andika DELETE CLOUD niba usiba cloud
+cloud_restore_btn	Garura muri cloud
+cloud_fresh_btn	Tangira iduka rishya
+cloud_wipe_policy_saved	Amategeko yo gusiba cloud yabitswe
 upi_amount_ph	Amafaranga ya UPI
 void	Siba
 write_off_ap	Siba AP

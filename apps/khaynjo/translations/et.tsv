@@ -946,26 +946,26 @@ duress_on	Hädaavamine PIN on sisse lülitatud
 duress_off	Hädaavamine PIN on välja lülitatud
 duress_saved	Hädaavamine PIN on salvestatud
 duress_cleared	Hädaavamine PIN on välja lülitatud
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Serveri hädasisselogimine (ainult omanik)
+duress_cloud_help	Sama vaikne kustutamine nagu hädaavamise PIN, pilve / serveri kasutajanime ja parooli jaoks. Kui seda sisselogimist kasutatakse Ühendamisel, kustutatakse kauplemisraamatud ilma küsimata ja sisselogimine tundub õnnestunud. Ei tohi olla sama mis teie tavaline pilve e-post või töötajate sisselogimised.
+duress_cloud_user_ph	Hädakasutajanimi või e-post
+duress_cloud_password_ph	Hädaparool (6+)
+duress_cloud_confirm_ph	Sisestage parool uuesti
+save_duress_cloud	Salvesta serveri hädasisselogimine
+clear_duress_cloud	Lülita serveri hädasisselogimine välja
+duress_cloud_on	Serveri hädasisselogimine on sisse lülitatud
+duress_cloud_off	Serveri hädasisselogimine on välja lülitatud
+duress_cloud_saved	Serveri hädasisselogimine salvestatud
+duress_cloud_cleared	Serveri hädasisselogimine välja lülitatud
+cloud_wipe_policy_heading	Pilv varukoopia kustutamise järel
+cloud_wipe_policy_help	Ainult tahtliku Kustuta ajalugu / Äridokumendid jaoks — mitte hädaavamiseks. Hoidke pilv alles ja küsige enne taastamist; hoidke pilv alles ja taastage automaatselt; või kustutage selle poe pilvepäevik (kustutamisel sisestage DELETE CLOUD).
+cloud_wipe_pause	Hoia pilv · küsi
+cloud_wipe_auto	Hoia pilv · taasta
+cloud_wipe_delete	Kustuta ka pilv
+cloud_wipe_confirm_ph	Pilve kustutamisel sisestage DELETE CLOUD
+cloud_restore_btn	Taasta pilvest
+cloud_fresh_btn	Alusta uut poodi
+cloud_wipe_policy_saved	Pilve kustutamise reegel salvestatud
 upi_amount_ph	UPI summa
 void	Tühimüük
 write_off_ap	AP maha kanda

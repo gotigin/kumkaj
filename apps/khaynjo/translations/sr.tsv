@@ -946,26 +946,26 @@ duress_on	Откључавање у хитним случајевима PIN је
 duress_off	Откључавање у хитним случајевима PIN је искључено
 duress_saved	Откључавање у хитним случајевима PIN је сачувано
 duress_cleared	Откључавање у хитним случајевима PIN искључено
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Хитна пријава на сервер (само власник)
+duress_cloud_help	Исто тихо брисање као хитни PIN, за корисничко име и лозинку облака / сервера. Ако се ова пријава употреби при повезивању (Connect), пословне књиге се бришу без упита, а пријава изгледа успешно. Не сме да се поклапа са вашом уобичајеном имејл адресом облака или пријавама особља.
+duress_cloud_user_ph	Хитно корисничко име или имејл
+duress_cloud_password_ph	Хитна лозинка (6+)
+duress_cloud_confirm_ph	Унесите лозинку поново
+save_duress_cloud	Сачувај хитну пријаву на сервер
+clear_duress_cloud	Искључи хитну пријаву на сервер
+duress_cloud_on	Хитна пријава на сервер је укључена
+duress_cloud_off	Хитна пријава на сервер је искључена
+duress_cloud_saved	Хитна пријава на сервер је сачувана
+duress_cloud_cleared	Хитна пријава на сервер је искључена
+cloud_wipe_policy_heading	Облак након брисања резервне копије
+cloud_wipe_policy_help	Само за намерно Очистите историју / Пословну евиденцију — не за откључавање у хитним случајевима. Задржи облак и питај пре враћања; задржи облак и аутоматски врати; или обриши облачни дневник ове радње (при брисању унесите DELETE CLOUD).
+cloud_wipe_pause	Задржи облак · питај
+cloud_wipe_auto	Задржи облак · врати
+cloud_wipe_delete	Обриши и облак
+cloud_wipe_confirm_ph	Унесите DELETE CLOUD ако брисање облака
+cloud_restore_btn	Врати из облака
+cloud_fresh_btn	Започни нову радњу
+cloud_wipe_policy_saved	Правило брисања облака је сачувано
 upi_amount_ph	UPI износ
 void	Поништи
 write_off_ap	Отписати АП

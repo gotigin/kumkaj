@@ -946,26 +946,26 @@ duress_on	Ārkārtas atbloķēšanas PIN ir ieslēgts
 duress_off	Ārkārtas atbloķēšanas PIN ir izslēgts
 duress_saved	Ārkārtas atbloķēšanas PIN saglabāts
 duress_cleared	Ārkārtas atbloķēšanas PIN izslēgts
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Ārkārtas servera pieteikšanās (tikai īpašnieks)
+duress_cloud_help	Tāda pati kluss dzēšana kā ar ārkārtas PIN — mākoņa / servera lietotājvārdam un parolei. Ja šo pieteikšanos izmanto Connect, tirdzniecības grāmatas tiek dzēstas bez uzaicinājuma un pieteikšanās šķiet veiksmīga. Tā nedrīkst sakrist ar jūsu parasto mākoņa e-pastu vai personāla pieteikšanos.
+duress_cloud_user_ph	Ārkārtas lietotājvārds vai e-pasts
+duress_cloud_password_ph	Ārkārtas parole (6+)
+duress_cloud_confirm_ph	Ierakstiet paroli vēlreiz
+save_duress_cloud	Saglabāt ārkārtas servera pieteikšanos
+clear_duress_cloud	Izslēgt ārkārtas servera pieteikšanos
+duress_cloud_on	Ārkārtas servera pieteikšanās ir ieslēgta
+duress_cloud_off	Ārkārtas servera pieteikšanās ir izslēgta
+duress_cloud_saved	Ārkārtas servera pieteikšanās saglabāta
+duress_cloud_cleared	Ārkārtas servera pieteikšanās izslēgta
+cloud_wipe_policy_heading	Mākonis pēc dublējuma dzēšanas
+cloud_wipe_policy_help	Tikai tīšai vēstures / uzņēmuma ierakstu dzēšanai — nav ārkārtas atbloķēšanai. Paturēt mākoni un pirms atjaunošanas jautāt; paturēt mākoni un atjaunot automātiski; vai dzēst šī veikala mākoņa dienasgrāmatu (dzēšot ierakstiet DELETE CLOUD).
+cloud_wipe_pause	Paturēt mākoni · jautāt
+cloud_wipe_auto	Paturēt mākoni · atjaunot
+cloud_wipe_delete	Dzēst arī mākoni
+cloud_wipe_confirm_ph	Ierakstiet DELETE CLOUD, ja dzēšat mākoni
+cloud_restore_btn	Atjaunot no mākoņa
+cloud_fresh_btn	Sākt veikalu no jauna
+cloud_wipe_policy_saved	Mākoņa dzēšanas politika saglabāta
 upi_amount_ph	UPI summa
 void	Anulēt
 write_off_ap	Norakstīt AP

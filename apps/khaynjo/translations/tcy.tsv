@@ -946,26 +946,26 @@ duress_on	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆನ್ ಆತ್ಂಡ
 duress_off	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆಫ್ ಆತ್ಂಡ್
 duress_saved	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಉಳಿತಾಯ ಆತ್ಂಡ್
 duress_cleared	ತುರ್ತು ಅನ್ಲಾಕ್ PIN ಆಫ್ ಆತ್ಂಡ್
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ (ಮಾಲೀಕೆರ್ ಮಾತ್ರ)
+duress_cloud_help	ತುರ್ತು PIN ನ ನಮೂನೆನೇ ಮೌನ ಒರೆಸುನು, ಕ್ಲೌಡ್ / ಸರ್ವರ್ ಬಳಕೆದಾರ ಹೆಸರು ಬೊಕ್ಕ ಗುಪ್ತಪದೊಗು. ಈ ಲಾಗಿನ್ ನ್ ಸಂಪರ್ಕೊಡು ಉಪಯೋಗ ಮಲ್ತ್ ಂಡ, ವ್ಯವಹಾರದ ಪುಸ್ತಕೊಲು ಏತ್ ಕೇನಂದೆ ಅಳಿದು ಪೋಪುಂಡು ಬೊಕ್ಕ ಲಾಗಿನ್ ಯಶಸ್ವಿ ಆಯಿನಂಚ ತೋಜುಂಡು. ಇಂದು ನಿಮ್ಮ ಸಾಮಾನ್ಯ ಕ್ಲೌಡ್ ಇಮೇಲ್ ಅತ್ತಂಡ ಸಿಬ್ಬಂದಿ ಲಾಗಿನ್ ಲೆಕ್ಕ ಇಪ್ಪೊಂದು ಆಪುಜಿ.
+duress_cloud_user_ph	ತುರ್ತು ಬಳಕೆದಾರ ಹೆಸರು ಅತ್ತಂಡ ಇಮೇಲ್
+duress_cloud_password_ph	ತುರ್ತು ಗುಪ್ತಪದ (6+)
+duress_cloud_confirm_ph	ಗುಪ್ತಪದ ಮತ್ತೆ ಟೈಪ್ ಮಲ್ಪುಲೆ
+save_duress_cloud	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಉಳಿತಾಲೆ
+clear_duress_cloud	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಆಫ್ ಮಲ್ಪುಲೆ
+duress_cloud_on	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಆನ್ ಆತ್ಂಡ್
+duress_cloud_off	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಆಫ್ ಆತ್ಂಡ್
+duress_cloud_saved	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಉಳಿತ್ಂಡ್
+duress_cloud_cleared	ತುರ್ತು ಸರ್ವರ್ ಲಾಗಿನ್ ಆಫ್ ಮಲ್ತೆರ್
+cloud_wipe_policy_heading	ಬ್ಯಾಕಪ್ ಅಳಿಪುನ ಬಳಿಕ ಕ್ಲೌಡ್
+cloud_wipe_policy_help	ಬೇಕೆದ್ ಮಲ್ಪುನ ಇತಿಹಾಸ ತೆರಿಪು / ವ್ಯವಹಾರದ ದಾಖಲೆಲೆಗ್ ಮಾತ್ರ — ತುರ್ತು ಅನ್ಲಾಕ್ ಗ್ ಅತ್ತ್. ಕ್ಲೌಡ್ ಇತ್ತ್ ಪುನಃಸ್ಥಾಪನೆಗ್ ಮುಟ್ಟ ಕೇಣುಲೆ; ಕ್ಲೌಡ್ ಇತ್ತ್ ತಾನಾದೆ ಪುನಃಸ್ಥಾಪಿಸಲೆ; ಅತ್ತಂಡ ಈ ಅಂಗಡಿದ ಕ್ಲೌಡ್ ದಿನಚರಿನ್ ಅಳಿಪುಲೆ (ಅಳಿಪುನಗ DELETE CLOUD ಟೈಪ್ ಮಲ್ಪುಲೆ).
+cloud_wipe_pause	ಕ್ಲೌಡ್ ಇರಿಸಲೆ · ಕೇಣುಲೆ
+cloud_wipe_auto	ಕ್ಲೌಡ್ ಇರಿಸಲೆ · ಪುನಃಸ್ಥಾಪಿಸಲೆ
+cloud_wipe_delete	ಕ್ಲೌಡ್ ನ್ ಲಕ್ಕ ಅಳಿಪುಲೆ
+cloud_wipe_confirm_ph	ಕ್ಲೌಡ್ ಅಳಿಪುನಾದ್ ಇತ್ತ್ಂಡ DELETE CLOUD ಟೈಪ್ ಮಲ್ಪುಲೆ
+cloud_restore_btn	ಕ್ಲೌಡ್ ಡ್ದ್ ಪುನಃಸ್ಥಾಪಿಸಲೆ
+cloud_fresh_btn	ಪೊಸ ಅಂಗಡಿ ಶುರು ಮಲ್ಪುಲೆ
+cloud_wipe_policy_saved	ಕ್ಲೌಡ್ ಅಳಿಪುನ ನೀತಿ ಉಳಿತ್ಂಡ್
 upi_amount_ph	UPI ಮೊತ್ತ
 void	ರದ್ದು
 write_off_ap	ಎಪಿನ್ ಬರೆಲೆ

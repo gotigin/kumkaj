@@ -946,26 +946,26 @@ duress_on	PIN mở khóa khẩn đang bật
 duress_off	PIN mở khóa khẩn đang tắt
 duress_saved	Đã lưu PIN mở khóa khẩn
 duress_cleared	Đã tắt PIN mở khóa khẩn
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Đăng nhập máy chủ khẩn (chỉ chủ)
+duress_cloud_help	Xóa im lặng giống PIN khẩn, dành cho tên người dùng và mật khẩu đám mây / máy chủ. Nếu đăng nhập này được dùng khi Kết nối (Connect), sổ sách kinh doanh bị xóa mà không hỏi và đăng nhập trông như thành công. Không được trùng với email đám mây thông thường hoặc đăng nhập của nhân viên.
+duress_cloud_user_ph	Tên người dùng hoặc email khẩn
+duress_cloud_password_ph	Mật khẩu khẩn (6+)
+duress_cloud_confirm_ph	Gõ lại mật khẩu
+save_duress_cloud	Lưu đăng nhập máy chủ khẩn
+clear_duress_cloud	Tắt đăng nhập máy chủ khẩn
+duress_cloud_on	Đăng nhập máy chủ khẩn đang bật
+duress_cloud_off	Đăng nhập máy chủ khẩn đang tắt
+duress_cloud_saved	Đã lưu đăng nhập máy chủ khẩn
+duress_cloud_cleared	Đã tắt đăng nhập máy chủ khẩn
+cloud_wipe_policy_heading	Đám mây sau khi xóa sao lưu
+cloud_wipe_policy_help	Chỉ dành cho Xóa lịch sử / Hồ sơ kinh doanh có chủ ý — không phải mở khóa khẩn. Giữ đám mây và hỏi trước khi khôi phục; giữ đám mây và tự động khôi phục; hoặc xóa nhật ký đám mây của cửa hàng này (gõ DELETE CLOUD khi xóa).
+cloud_wipe_pause	Giữ đám mây · hỏi
+cloud_wipe_auto	Giữ đám mây · khôi phục
+cloud_wipe_delete	Xóa cả đám mây
+cloud_wipe_confirm_ph	Gõ DELETE CLOUD nếu xóa đám mây
+cloud_restore_btn	Khôi phục từ đám mây
+cloud_fresh_btn	Bắt đầu cửa hàng mới
+cloud_wipe_policy_saved	Đã lưu chính sách xóa đám mây
 upi_amount_ph	Số tiền UPI
 void	Hủy bỏ
 write_off_ap	Ghi xóa AP

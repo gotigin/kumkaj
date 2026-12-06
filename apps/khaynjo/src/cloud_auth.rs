@@ -329,7 +329,20 @@ pub fn load_session(db_path: &Path) -> Option<AuthSession> {
     serde_json::from_str(&raw).ok()
 }
 
+/// One writer of a session file at a time in this process: a sync round's
+/// "is the saved session still this account's? then save" must not be split
+/// by a link to another account saved in between.
+fn session_file_gate() -> std::sync::MutexGuard<'static, ()> {
+    static GATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    GATE.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String> {
+    let _gate = session_file_gate();
+    write_session(db_path, session)
+}
+
+fn write_session(db_path: &Path, session: &AuthSession) -> Result<(), String> {
     let path = secret_path(db_path);
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
@@ -342,7 +355,30 @@ pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String>
 }
 
 pub fn clear_session(db_path: &Path) {
+    let _gate = session_file_gate();
     let _ = fs::remove_file(secret_path(db_path));
+}
+
+/// A sync round renewed the id token of `started`, the session it read
+/// when it began: keep `renewed` — only while the books are there and the
+/// saved session is still `started`'s account. The round renews over the
+/// network; meanwhile the shop may have been linked to another account,
+/// signed out or removed, and the renewed token of the first account was
+/// written back over it (review 2026-12-06, item 47). Returns whether it
+/// was saved.
+pub fn save_renewed_session(
+    db_path: &Path,
+    started: &AuthSession,
+    renewed: &AuthSession,
+) -> Result<bool, String> {
+    let _gate = session_file_gate();
+    let still_ours = db_path.is_file()
+        && load_session(db_path).is_some_and(|saved| saved.local_id == started.local_id);
+    if !still_ours {
+        return Ok(false);
+    }
+    write_session(db_path, renewed)?;
+    Ok(true)
 }
 
 /// Open the product `/account` page for Google / Microsoft / GitHub / phone.
@@ -482,6 +518,48 @@ mod tests {
         assert_eq!(loaded.local_id, "uid1");
         clear_session(&db);
         assert!(load_session(&db).is_none());
+    }
+
+    fn session(uid: &str, token: &str) -> AuthSession {
+        AuthSession {
+            local_id: uid.into(),
+            email: None,
+            display_name: None,
+            id_token: token.into(),
+            refresh_token: format!("refresh-{token}"),
+            expires_at: 99,
+        }
+    }
+
+    /// A sync round renews the token of the account it began with, over the
+    /// network. Meanwhile the Owner may link the shop to another account
+    /// (review 2026-12-06, item 47): the renewed token of the first account
+    /// must not then be written over the second's session. Nor may it bring
+    /// back a session that was signed out, or a shop's folder that went.
+    #[test]
+    fn a_renewed_token_is_kept_only_while_its_account_is_still_the_saved_one() {
+        let dir = crate::test_dirs::run_root()
+            .join(format!("cloud_auth_renewed_{}", crate::domain::new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("books.sqlite3");
+        std::fs::write(&db, b"").unwrap();
+        let (first, renewed) = (session("first-uid", "t1"), session("first-uid", "t2"));
+
+        save_session(&db, &first).unwrap();
+        save_session(&db, &session("second-uid", "s1")).unwrap();
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert_eq!(load_session(&db).unwrap().local_id, "second-uid", "the other account's session was overwritten");
+
+        save_session(&db, &first).unwrap();
+        assert!(save_renewed_session(&db, &first, &renewed).unwrap());
+        assert_eq!(load_session(&db).unwrap().id_token, "t2", "the renewed token was not kept");
+
+        clear_session(&db);
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert!(load_session(&db).is_none(), "a signed-out session came back");
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert!(!dir.exists(), "a removed shop's folder came back");
     }
 }
 #[cfg(test)]

@@ -946,26 +946,26 @@ duress_on	PIN ដោះ​សោ​បន្ទាន់​បើក
 duress_off	PIN ដោះ​សោ​បន្ទាន់​បិទ
 duress_saved	PIN ដោះ​សោ​បន្ទាន់​បាន​រក្សាទុក
 duress_cleared	PIN ដោះ​សោ​បន្ទាន់​បាន​បិទ
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ការ​ចូល​បន្ទាន់​ទៅ Server (ម្ចាស់​តែប៉ុណ្ណោះ)
+duress_cloud_help	ការ​លុប​ស្ងាត់​ដូច PIN បន្ទាន់ សម្រាប់​ឈ្មោះ​អ្នកប្រើ និង​ពាក្យសម្ងាត់ cloud / Server. ប្រសិនបើ​ការ​ចូល​នេះ​ត្រូវ​បាន​ប្រើ​នៅ​លើ Connect សៀវភៅ​លក់ដូរ​នឹង​ត្រូវ​លុប​ដោយ​មិន​សួរ ហើយ​ការ​ចូល​មើលទៅដូចជា​ជោគជ័យ. វា​មិន​ត្រូវ​ដូច​អ៊ីមែល cloud ធម្មតា​របស់​អ្នក ឬ​ការ​ចូល​របស់​បុគ្គលិក​ទេ.
+duress_cloud_user_ph	ឈ្មោះ​អ្នកប្រើ ឬ​អ៊ីមែល​បន្ទាន់
+duress_cloud_password_ph	ពាក្យសម្ងាត់​បន្ទាន់ (6+)
+duress_cloud_confirm_ph	វាយ​ពាក្យសម្ងាត់​ម្ដងទៀត
+save_duress_cloud	រក្សាទុក​ការ​ចូល​បន្ទាន់​ទៅ Server
+clear_duress_cloud	បិទ​ការ​ចូល​បន្ទាន់​ទៅ Server
+duress_cloud_on	ការ​ចូល​បន្ទាន់​ទៅ Server បើក
+duress_cloud_off	ការ​ចូល​បន្ទាន់​ទៅ Server បិទ
+duress_cloud_saved	បាន​រក្សាទុក​ការ​ចូល​បន្ទាន់​ទៅ Server
+duress_cloud_cleared	បាន​បិទ​ការ​ចូល​បន្ទាន់​ទៅ Server
+cloud_wipe_policy_heading	Cloud បន្ទាប់ពី​លុប​ច្បាប់​ចម្លង
+cloud_wipe_policy_help	សម្រាប់​តែ​ការ​សម្អាត​ប្រវត្តិ / កំណត់ត្រា​អាជីវកម្ម​ដែល​ធ្វើដោយចេតនា​ប៉ុណ្ណោះ — មិនមែន​ការ​ដោះ​សោ​បន្ទាន់​ទេ. រក្សា cloud ហើយ​សួរ​មុន​ស្ដារ; រក្សា cloud ហើយ​ស្ដារ​ដោយ​ស្វ័យប្រវត្តិ; ឬ​លុប​កំណត់ហេតុ cloud របស់​ហាង​នេះ (វាយ DELETE CLOUD ពេល​លុប).
+cloud_wipe_pause	រក្សា cloud · សួរ
+cloud_wipe_auto	រក្សា cloud · ស្ដារ
+cloud_wipe_delete	លុប cloud ផង​ដែរ
+cloud_wipe_confirm_ph	វាយ DELETE CLOUD ប្រសិនបើ​លុប cloud
+cloud_restore_btn	ស្ដារ​ពី cloud
+cloud_fresh_btn	ចាប់ផ្ដើម​ហាង​ថ្មី
+cloud_wipe_policy_saved	បាន​រក្សាទុក​គោលការណ៍​លុប cloud
 upi_amount_ph	ទឹកប្រាក់ UPI
 void	លុបចោល
 write_off_ap	កាត់ AP

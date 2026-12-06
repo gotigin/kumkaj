@@ -946,26 +946,26 @@ duress_on	Gyssagly gulpy PIN açyk
 duress_off	Gyssagly gulpy PIN öçürildi
 duress_saved	Gyssagly gulpy açmak PIN ýatda saklandy
 duress_cleared	Gyssagly gulpy PIN öçürdi
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Gyssagly serwere girmek (diňe eýesi)
+duress_cloud_help	Gyssagly PIN ýaly dymyk pozmak, bulut / serwer ulanyjy ady we paroly üçin. Bu giriş birikdirilende (Connect) ulanylsa, söwda kitaplary soragsyz pozulýar we giriş üstünlikli ýaly görünýär. Ol adaty bulut e-poçtaňyza ýa-da işgärleriň girişlerine meňzemeli däl.
+duress_cloud_user_ph	Gyssagly ulanyjy ady ýa-da e-poçta
+duress_cloud_password_ph	Gyssagly parol (6+)
+duress_cloud_confirm_ph	Paroly gaýtadan ýazyň
+save_duress_cloud	Gyssagly serwere girişi ýatda sakla
+clear_duress_cloud	Gyssagly serwere girişi öçür
+duress_cloud_on	Gyssagly serwere giriş açyk
+duress_cloud_off	Gyssagly serwere giriş öçük
+duress_cloud_saved	Gyssagly serwere giriş ýatda saklandy
+duress_cloud_cleared	Gyssagly serwere giriş öçürildi
+cloud_wipe_policy_heading	Uptiýaçlyk pozulandan soň bulut
+cloud_wipe_policy_help	Diňe bilkastlaýyn Taryhy arassala / Iş ýazgylary üçin — gyssagly gulpy açmak üçin däl. Buluty sakla we dikeltmezden öň sora; buluty sakla we awtomatiki dikelt; ýa-da bu dükanyň bulut gündeliginy poz (pozanyňyzda DELETE CLOUD ýazyň).
+cloud_wipe_pause	Buluty sakla · sora
+cloud_wipe_auto	Buluty sakla · dikelt
+cloud_wipe_delete	Buluty hem poz
+cloud_wipe_confirm_ph	Buluty pozsaňyz DELETE CLOUD ýazyň
+cloud_restore_btn	Bulutdan dikelt
+cloud_fresh_btn	Täze dükana başla
+cloud_wipe_policy_saved	Bulutyň pozulyş düzgüni ýatda saklandy
 upi_amount_ph	UPI mukdary
 void	Ýatyr
 write_off_ap	AP ýazyň

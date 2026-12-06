@@ -946,26 +946,26 @@ duress_on	PIN mmepe mberede gbanyere
 duress_off	PIN mmepe mberede gbanyụrụ
 duress_saved	Echekwara PIN mmepe mberede
 duress_cleared	Agbanyụrụ PIN mmepe mberede
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Mbanye mberede nke sava (naanị Onye nwe)
+duress_cloud_help	Mkpochapụ nke nzuzo dị ka PIN mberede, maka aha onye ọrụ na okwuntughe nke ígwé ojii / sava. Ọ bụrụ na e jiri mbanye a na Connect, a na-ehichapụ akwụkwọ azụmahịa na-ajụghị ajụjụ, mbanye ahụ na-adịkwa ka ọ gara nke ọma. Ọ ghaghị ịdị iche na imeelụ ígwé ojii gị nkịtị ma ọ bụ mbanye ndị ọrụ.
+duress_cloud_user_ph	Aha onye ọrụ ma ọ bụ imeelụ mberede
+duress_cloud_password_ph	Okwuntughe mberede (6+)
+duress_cloud_confirm_ph	Pịnye okwuntughe ọzọ
+save_duress_cloud	Chekwaa mbanye mberede nke sava
+clear_duress_cloud	Gbanyụọ mbanye mberede nke sava
+duress_cloud_on	Mbanye mberede nke sava gbanyere
+duress_cloud_off	Mbanye mberede nke sava gbanyụrụ
+duress_cloud_saved	Echekwara mbanye mberede nke sava
+duress_cloud_cleared	Agbanyụrụ mbanye mberede nke sava
+cloud_wipe_policy_heading	Ígwé ojii mgbe mkpochapụ nchekwa gasịrị
+cloud_wipe_policy_help	Naanị maka Hichapụ akụkọ / Ndekọ azụmahịa a mere n’ụzọ ezubere — ọ bụghị mmepe mberede. Debe ígwé ojii ma jụọ tupu iweghachi; debe ígwé ojii ma weghachi n’onwe ya; ma ọ bụ hichapụ akwụkwọ ígwé ojii ụlọ ahịa a (pịnye DELETE CLOUD mgbe ị na-ehichapụ).
+cloud_wipe_pause	Debe ígwé ojii · jụọ
+cloud_wipe_auto	Debe ígwé ojii · weghachi
+cloud_wipe_delete	Hichapụkwa ígwé ojii
+cloud_wipe_confirm_ph	Pịnye DELETE CLOUD ma ị na-ehichapụ ígwé ojii
+cloud_restore_btn	Weghachi site na ígwé ojii
+cloud_fresh_btn	Malite ụlọ ahịa ọhụrụ
+cloud_wipe_policy_saved	Echekwara iwu mkpochapụ ígwé ojii
 upi_amount_ph	Ego UPI
 void	Kagbuo
 write_off_ap	Kpochapụ AP

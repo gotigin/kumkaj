@@ -946,26 +946,26 @@ duress_on	आपत्कालीन अनलॉक PIN चालू अस्
 duress_off	आपत्कालीन अनलॉक PIN निष्क्रिय अस्ति
 duress_saved	आपत्कालीन अनलॉक PIN रक्षितम्
 duress_cleared	आपत्कालीन अनलॉक PIN निष्क्रिय
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	आपत्कालीन सर्वर-प्रवेशः (केवलं स्वामी)
+duress_cloud_help	आपत्कालीन PIN इव मौनं मार्जनम्, मेघ / सर्वर उपयोक्तृनाम्ने गुप्तशब्दाय च। यदि अयं प्रवेशः Connect मध्ये प्रयुज्यते तर्हि व्यापारपुस्तकानि अप्रष्ट्वा मार्ज्यन्ते प्रवेशश्च सफलः इव दृश्यते। अयं भवतः सामान्येन मेघ-ईपत्रेण कर्मचारिप्रवेशैः वा न समानः स्यात्।
+duress_cloud_user_ph	आपत्कालीन उपयोक्तृनाम ईपत्रं वा
+duress_cloud_password_ph	आपत्कालीन गुप्तशब्दः (6+)
+duress_cloud_confirm_ph	गुप्तशब्दं पुनः टङ्कयन्तु
+save_duress_cloud	आपत्कालीन सर्वर-प्रवेशं रक्षन्तु
+clear_duress_cloud	आपत्कालीन सर्वर-प्रवेशं निष्क्रियं कुर्वन्तु
+duress_cloud_on	आपत्कालीन सर्वर-प्रवेशः चालू अस्ति
+duress_cloud_off	आपत्कालीन सर्वर-प्रवेशः निष्क्रियः अस्ति
+duress_cloud_saved	आपत्कालीन सर्वर-प्रवेशः रक्षितः
+duress_cloud_cleared	आपत्कालीन सर्वर-प्रवेशः निष्क्रियः कृतः
+cloud_wipe_policy_heading	बैकअप-मार्जनानन्तरं मेघः
+cloud_wipe_policy_help	केवलं सविचारं इतिहासमार्जनाय / व्यापारलेखमार्जनाय — आपत्कालीन अनलॉकाय न। मेघं रक्षित्वा पुनःस्थापनात्पूर्वं पृच्छन्तु; मेघं रक्षित्वा स्वयं पुनःस्थापयन्तु; अथवा अस्य आपणस्य मेघ-दैनन्दिनीं मार्जयन्तु (मार्जनसमये DELETE CLOUD टङ्कयन्तु)।
+cloud_wipe_pause	मेघं रक्षन्तु · पृच्छन्तु
+cloud_wipe_auto	मेघं रक्षन्तु · पुनःस्थापयन्तु
+cloud_wipe_delete	मेघमपि मार्जयन्तु
+cloud_wipe_confirm_ph	मेघं मार्जयथ चेत् DELETE CLOUD टङ्कयन्तु
+cloud_restore_btn	मेघात् पुनःस्थापयन्तु
+cloud_fresh_btn	नवम् आपणं आरभन्ताम्
+cloud_wipe_policy_saved	मेघमार्जननीतिः रक्षिता
 upi_amount_ph	UPI राशि
 void	रद्दम्
 write_off_ap	ए.पी

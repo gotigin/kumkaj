@@ -946,26 +946,26 @@ duress_on	Kveikt er á neyðaropnun PIN
 duress_off	Slökkt er á neyðaropnun PIN
 duress_saved	Neyðaropnun PIN vistað
 duress_cleared	Slökkt er á neyðaropnun PIN
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Neyðarinnskráning miðlara (aðeins eigandi)
+duress_cloud_help	Sama hljóðláta eyðingin og með neyðar-PIN, fyrir notandanafn og lykilorð skýs / miðlara. Ef þessi innskráning er notuð á Connect eyðast viðskiptabækur án fyrirspurnar og innskráningin virðist heppnast. Hún má ekki vera sú sama og venjulegt skýjanetfang þitt eða innskráning starfsfólks.
+duress_cloud_user_ph	Neyðarnotandanafn eða netfang
+duress_cloud_password_ph	Neyðarlykilorð (6+)
+duress_cloud_confirm_ph	Sláðu inn lykilorðið aftur
+save_duress_cloud	Vista neyðarinnskráningu miðlara
+clear_duress_cloud	Slökkva á neyðarinnskráningu miðlara
+duress_cloud_on	Kveikt er á neyðarinnskráningu miðlara
+duress_cloud_off	Slökkt er á neyðarinnskráningu miðlara
+duress_cloud_saved	Neyðarinnskráning miðlara vistuð
+duress_cloud_cleared	Slökkt var á neyðarinnskráningu miðlara
+cloud_wipe_policy_heading	Ský eftir eyðingu afritunar
+cloud_wipe_policy_help	Aðeins fyrir viljandi Hreinsa feril / Viðskiptaskrár — ekki neyðaropnun. Halda skýinu og spyrja áður en endurheimt er; halda skýinu og endurheimta sjálfkrafa; eða eyða skýjadagbók þessarar verslunar (sláðu inn DELETE CLOUD við eyðingu).
+cloud_wipe_pause	Halda skýi · spyrja
+cloud_wipe_auto	Halda skýi · endurheimta
+cloud_wipe_delete	Eyða líka skýinu
+cloud_wipe_confirm_ph	Sláðu inn DELETE CLOUD ef skýinu er eytt
+cloud_restore_btn	Endurheimta úr skýi
+cloud_fresh_btn	Hefja nýja verslun
+cloud_wipe_policy_saved	Stefna um eyðingu skýs vistuð
 upi_amount_ph	UPI upphæð
 void	Ógild sala
 write_off_ap	Afskrifaðu AP

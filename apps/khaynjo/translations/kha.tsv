@@ -946,26 +946,26 @@ duress_on	Ka jingplie kyrkieh PIN ka la treikam
 duress_off	Ka jingplie kyrkieh PIN ka la khang
 duress_saved	Plie kyrkieh PIN la pynim
 duress_cleared	Ka jingplie kyrkieh PIN la pynlip
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Ka login kyrkieh ha ka Server (tang u trai)
+duress_cloud_help	Ka jingpyndam noh kyrkieh kum ka PIN kyrkieh, na ka bynta ka kyrteng nongpyndonkam bad ka ktien rieh jong ka cloud / Server. Haba la pyndonkam ia kane ka login ha Connect, ki buk jong ka kam ki dam noh khlem jingkylli bad ka login ka pyni kum ka la ioh. Ym dei ban long kumjuh bad ka email cloud jong phi lane ki login jong ki nongtrei.
+duress_cloud_user_ph	Kyrteng nongpyndonkam lane email kyrkieh
+duress_cloud_password_ph	Ka ktien rieh kyrkieh (6+)
+duress_cloud_confirm_ph	Thoh shuh ia ka ktien rieh
+save_duress_cloud	Pynsah ia ka login kyrkieh jong ka Server
+clear_duress_cloud	Pynkhang ia ka login kyrkieh jong ka Server
+duress_cloud_on	Ka login kyrkieh jong ka Server ka la treikam
+duress_cloud_off	Ka login kyrkieh jong ka Server ka la khang
+duress_cloud_saved	Ka login kyrkieh jong ka Server la pynsah
+duress_cloud_cleared	Ka login kyrkieh jong ka Server la pynkhang
+cloud_wipe_policy_heading	Cloud hadien ka jingpyndam noh ia ka Jingpynneh
+cloud_wipe_policy_help	Tang na ka bynta ka Pynkhuid ia ka histori / Ki rekod jong ka kam ba la kwah — ym ka jingplie kyrkieh. Pynneh ia ka cloud bad kylli mynshuwa ban pynphai biang; pynneh ia ka cloud bad pynphai biang da jong ka; lane pyndam noh ia ka diary cloud jong kane ka dukan (thoh DELETE CLOUD ha ka por ba pyndam noh).
+cloud_wipe_pause	Pynneh ia ka cloud · kylli
+cloud_wipe_auto	Pynneh ia ka cloud · pynphai biang
+cloud_wipe_delete	Pyndam noh ia ka cloud bad
+cloud_wipe_confirm_ph	Thoh DELETE CLOUD haba pyndam noh ia ka cloud
+cloud_restore_btn	Pynphai biang na ka cloud
+cloud_fresh_btn	Sdang ka dukan kaba thymmai
+cloud_wipe_policy_saved	Ka rukom pyndam noh ia ka cloud la pynsah
 upi_amount_ph	UPI ka jingbun
 void	Pynsangeh
 write_off_ap	Thoh noh ia ka AP

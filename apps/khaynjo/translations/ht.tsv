@@ -946,26 +946,26 @@ duress_on	PIN debloke ijans limen
 duress_off	PIN debloke ijans eten
 duress_saved	PIN debloke ijans anrejistre
 duress_cleared	PIN debloke ijans eten
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Koneksyon ijans sèvè (Pwopriyetè sèlman)
+duress_cloud_help	Menm efase an silans ak PIN ijans lan, pou non itilizatè ak modpas nwaj / sèvè a. Si yo itilize koneksyon sa a sou Connect, liv komès yo efase san okenn mesaj epi koneksyon an sanble reyisi. Li pa dwe menm ak imèl nwaj nòmal ou oswa koneksyon anplwaye yo.
+duress_cloud_user_ph	Non itilizatè oswa imèl ijans
+duress_cloud_password_ph	Modpas ijans (6+)
+duress_cloud_confirm_ph	Tape modpas la ankò
+save_duress_cloud	Anrejistre koneksyon ijans sèvè
+clear_duress_cloud	Etenn koneksyon ijans sèvè
+duress_cloud_on	Koneksyon ijans sèvè limen
+duress_cloud_off	Koneksyon ijans sèvè eten
+duress_cloud_saved	Koneksyon ijans sèvè anrejistre
+duress_cloud_cleared	Koneksyon ijans sèvè etenn
+cloud_wipe_policy_heading	Nwaj apre efase sovgad
+cloud_wipe_policy_help	Sèlman pou Efase istwa / Dosye biznis ou fè espre — pa pou debloke ijans. Kenbe nwaj la epi mande anvan retabli; kenbe nwaj la epi retabli otomatikman; oswa efase jounal nwaj boutik sa a (tape DELETE CLOUD lè w ap efase).
+cloud_wipe_pause	Kenbe nwaj · mande
+cloud_wipe_auto	Kenbe nwaj · retabli
+cloud_wipe_delete	Efase nwaj la tou
+cloud_wipe_confirm_ph	Tape DELETE CLOUD si w ap efase nwaj la
+cloud_restore_btn	Retabli soti nan nwaj
+cloud_fresh_btn	Kòmanse yon nouvo boutik
+cloud_wipe_policy_saved	Règ efase nwaj anrejistre
 upi_amount_ph	Montan UPI
 void	Anile
 write_off_ap	Pase AP pèt

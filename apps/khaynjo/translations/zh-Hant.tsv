@@ -946,26 +946,26 @@ duress_on	緊急解鎖PIN已開啟
 duress_off	緊急解鎖PIN已關閉
 duress_saved	已保存緊急解鎖PIN
 duress_cleared	已關閉緊急解鎖PIN
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	緊急伺服器登入（僅店主）
+duress_cloud_help	與緊急PIN相同的靜默清除，用於雲端 / 伺服器的使用者名稱和密碼。若在連接（Connect）時使用此登入，營業帳簿將不經提示被清除，且登入看起來成功。不得與您平常的雲端電子郵件或員工登入相同。
+duress_cloud_user_ph	緊急使用者名稱或電子郵件
+duress_cloud_password_ph	緊急密碼（6位以上）
+duress_cloud_confirm_ph	再輸入一次密碼
+save_duress_cloud	儲存緊急伺服器登入
+clear_duress_cloud	關閉緊急伺服器登入
+duress_cloud_on	緊急伺服器登入已開啟
+duress_cloud_off	緊急伺服器登入已關閉
+duress_cloud_saved	已儲存緊急伺服器登入
+duress_cloud_cleared	已關閉緊急伺服器登入
+cloud_wipe_policy_heading	備份清除後的雲端
+cloud_wipe_policy_help	僅用於有意的清除歷史 / 營業記錄——不是緊急解鎖。保留雲端並在恢復前詢問；保留雲端並自動恢復；或刪除本店的雲端日記（清除時輸入 DELETE CLOUD）。
+cloud_wipe_pause	保留雲端 · 詢問
+cloud_wipe_auto	保留雲端 · 恢復
+cloud_wipe_delete	同時刪除雲端
+cloud_wipe_confirm_ph	若要刪除雲端，請輸入 DELETE CLOUD
+cloud_restore_btn	從雲端恢復
+cloud_fresh_btn	開始全新店鋪
+cloud_wipe_policy_saved	已儲存雲端清除策略
 upi_amount_ph	UPI金額
 void	作廢
 write_off_ap	核銷AP

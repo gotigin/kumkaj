@@ -946,26 +946,26 @@ duress_on	Аварийният PIN за отключване е включен
 duress_off	Аварийният PIN за отключване е изключен
 duress_saved	Аварийният PIN за отключване е запазен
 duress_cleared	Аварийният PIN за отключване е изключен
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Авариен вход за сървъра (само Собственик)
+duress_cloud_help	Същото тихо изтриване като аварийния PIN, но за потребителско име и парола за облака / сървъра. Ако този вход се използва при Свързване, търговските книги се изтриват без запитване, а входът изглежда успешен. Не трябва да съвпада с обичайния ви имейл за облака или с входовете на персонала.
+duress_cloud_user_ph	Авариено потребителско име или имейл
+duress_cloud_password_ph	Авариена парола (6+)
+duress_cloud_confirm_ph	Въведете паролата отново
+save_duress_cloud	Запази аварийния вход за сървъра
+clear_duress_cloud	Изключи аварийния вход за сървъра
+duress_cloud_on	Аварийният вход за сървъра е включен
+duress_cloud_off	Аварийният вход за сървъра е изключен
+duress_cloud_saved	Аварийният вход за сървъра е запазен
+duress_cloud_cleared	Аварийният вход за сървъра е изключен
+cloud_wipe_policy_heading	Облак след изтриване на резервно копие
+cloud_wipe_policy_help	Само за умишлено Изчисти историята / Бизнес записи — не за аварийно отключване. Запазване на облака и питане преди възстановяване; запазване на облака и автоматично възстановяване; или изтриване на облачния дневник на този магазин (въведете DELETE CLOUD при изтриването).
+cloud_wipe_pause	Запази облака · питай
+cloud_wipe_auto	Запази облака · възстанови
+cloud_wipe_delete	Изтрий и облака
+cloud_wipe_confirm_ph	Въведете DELETE CLOUD, ако изтривате облака
+cloud_restore_btn	Възстанови от облака
+cloud_fresh_btn	Започни нов магазин
+cloud_wipe_policy_saved	Политиката за изтриване на облака е запазена
 upi_amount_ph	Сума UPI
 void	Анулирай
 write_off_ap	Отпиши AP

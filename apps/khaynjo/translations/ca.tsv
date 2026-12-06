@@ -946,26 +946,26 @@ duress_on	El PIN de desbloqueig d'emergència està activat
 duress_off	El PIN de desbloqueig d'emergència està desactivat
 duress_saved	PIN de desbloqueig d'emergència desat
 duress_cleared	PIN de desbloqueig d'emergència desactivat
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Inici de sessió d'emergència al servidor (només el Propietari)
+duress_cloud_help	La mateixa supressió silenciosa que el PIN d'emergència, per al nom d'usuari i la contrasenya del núvol / servidor. Si s'utilitza aquest inici de sessió a Connecta, els llibres comercials s'esborren sense cap avís i l'inici de sessió sembla correcte. No ha de coincidir amb el vostre correu del núvol habitual ni amb els accessos del personal.
+duress_cloud_user_ph	Nom d'usuari o correu d'emergència
+duress_cloud_password_ph	Contrasenya d'emergència (6+)
+duress_cloud_confirm_ph	Torneu a escriure la contrasenya
+save_duress_cloud	Desa l'inici de sessió d'emergència al servidor
+clear_duress_cloud	Desactiva l'inici de sessió d'emergència al servidor
+duress_cloud_on	L'inici de sessió d'emergència al servidor està activat
+duress_cloud_off	L'inici de sessió d'emergència al servidor està desactivat
+duress_cloud_saved	Inici de sessió d'emergència al servidor desat
+duress_cloud_cleared	Inici de sessió d'emergència al servidor desactivat
+cloud_wipe_policy_heading	Núvol després de l'esborrat de la còpia
+cloud_wipe_policy_help	Només per a Neteja l'historial / Registres del negoci intencionats — no per al desbloqueig d'emergència. Conserva el núvol i pregunta abans de restaurar; conserva el núvol i restaura automàticament; o esborra el diari del núvol d'aquesta botiga (escriviu DELETE CLOUD en esborrar).
+cloud_wipe_pause	Conserva el núvol · pregunta
+cloud_wipe_auto	Conserva el núvol · restaura
+cloud_wipe_delete	Esborra també el núvol
+cloud_wipe_confirm_ph	Escriviu DELETE CLOUD per esborrar el núvol
+cloud_restore_btn	Restaura des del núvol
+cloud_fresh_btn	Comença una botiga nova
+cloud_wipe_policy_saved	Política d'esborrat del núvol desada
 upi_amount_ph	Import UPI
 void	Anul·la
 write_off_ap	Dona de baixa l'AP

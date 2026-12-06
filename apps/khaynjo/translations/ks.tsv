@@ -946,26 +946,26 @@ duress_on	ایمرجنسی ان لاک PIN چُھ آن
 duress_off	ایمرجنسی ان لاک PIN چُھ بند
 duress_saved	ایمرجنسی ان لاک PIN آو محفوظ کرنہٕ
 duress_cleared	ایمرجنسی ان لاک PIN آو بند
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ایمرجنسی Server لاگ اِن (صرف مٲلک)
+duress_cloud_help	ایمرجنسی PIN ہٕنٛز سٲنۍ خاموش وائپ، کلاؤڈ / Server یوزرنیم تہٕ پاس ورڈ کھاطرٕ۔ اگر یہ لاگ اِن Connect پیٹھ ورتاونہٕ آو، ٹریڈنگ بُکس چھِ بغیر پُچھہٕ مِٹان تہٕ لاگ اِن چھُ کامیاب ڈیکھنہٕ یوان۔ یہ تُہنٛدِ عام کلاؤڈ ای میل یا سٹاف لاگ اِنن سیتۍ نہ میلُن۔
+duress_cloud_user_ph	ایمرجنسی یوزرنیم یا ای میل
+duress_cloud_password_ph	ایمرجنسی پاس ورڈ (6+)
+duress_cloud_confirm_ph	پاس ورڈ دوبارہ ٹائپ کٔرِو
+save_duress_cloud	ایمرجنسی Server لاگ اِن محفوظ کٔرِو
+clear_duress_cloud	ایمرجنسی Server لاگ اِن بند کٔرِو
+duress_cloud_on	ایمرجنسی Server لاگ اِن چُھ آن
+duress_cloud_off	ایمرجنسی Server لاگ اِن چُھ بند
+duress_cloud_saved	ایمرجنسی Server لاگ اِن آو محفوظ کرنہٕ
+duress_cloud_cleared	ایمرجنسی Server لاگ اِن آو بند
+cloud_wipe_policy_heading	بیک اپ وائپ پتہٕ کلاؤڈ
+cloud_wipe_policy_help	صرف جان بوجھ کرِتھ تَوٲریٖخ صاف / کاروبٲری ریکارڈ کھاطرٕ — ایمرجنسی ان لاک کھاطرٕ نہ۔ کلاؤڈ رکھِو تہٕ ریسٹور کرنہٕ برونہہ پُرِو؛ کلاؤڈ رکھِو تہٕ آٹومیٹک ریسٹور کٔرِو؛ یا یمۍ دکانہِ ہُند کلاؤڈ ڈائری مِٹاوِو (وائپ کرنہٕ وَقتہٕ DELETE CLOUD ٹائپ کٔرِو)۔
+cloud_wipe_pause	کلاؤڈ رکھِو · پُرِو
+cloud_wipe_auto	کلاؤڈ رکھِو · ریسٹور
+cloud_wipe_delete	کلاؤڈ تہٕ مِٹاوِو
+cloud_wipe_confirm_ph	اگر کلاؤڈ مِٹاوان چھِو تہٕ DELETE CLOUD ٹائپ کٔرِو
+cloud_restore_btn	کلاؤڈ منزٕ ریسٹور کٔرِو
+cloud_fresh_btn	نوِ دکان شروع کٔرِو
+cloud_wipe_policy_saved	کلاؤڈ وائپ پالیسی آو محفوظ کرنہٕ
 upi_amount_ph	UPI رقم
 void	رد
 write_off_ap	اے پی لیکھُن

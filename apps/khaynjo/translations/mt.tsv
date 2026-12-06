@@ -946,26 +946,26 @@ duress_on	Il-PIN tal-isblokk ta' emerġenza huwa mixgħul
 duress_off	Il-PIN tal-isblokk ta' emerġenza huwa mitfi
 duress_saved	PIN ta' sblokk ta' emerġenza salvat
 duress_cleared	PIN ta' sblokk ta' emerġenza mitfi
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Login ta' emerġenza tas-server (Sid biss)
+duress_cloud_help	L-istess tneħħija siekta bħall-PIN ta' emerġenza, għall-isem tal-utent u l-password tal-cloud / tas-server. Jekk dan il-login jintuża fuq Connect, il-kotba tan-negozju jitneħħew mingħajr mistoqsija u l-login jidher li rnexxa. M'għandux jaqbel mal-email normali tal-cloud jew mal-logins tal-istaff tiegħek.
+duress_cloud_user_ph	Isem tal-utent jew email ta' emerġenza
+duress_cloud_password_ph	Password ta' emerġenza (6+)
+duress_cloud_confirm_ph	Erġa' ittajpja l-password
+save_duress_cloud	Issejvja l-login ta' emerġenza tas-server
+clear_duress_cloud	Itfi l-login ta' emerġenza tas-server
+duress_cloud_on	Il-login ta' emerġenza tas-server huwa mixgħul
+duress_cloud_off	Il-login ta' emerġenza tas-server huwa mitfi
+duress_cloud_saved	Il-login ta' emerġenza tas-server salvat
+duress_cloud_cleared	Il-login ta' emerġenza tas-server mitfi
+cloud_wipe_policy_heading	Cloud wara t-tħassir tal-Backup
+cloud_wipe_policy_help	Biss għal Ħassar l-istorja / Rekords tan-negozju intenzjonali — mhux għal sblokk ta' emerġenza. Żomm il-cloud u staqsi qabel ma tirrestawra; żomm il-cloud u rrestawra awtomatikament; jew ħassar id-djarju tal-cloud ta' dan il-ħanut (ittajpja DELETE CLOUD meta tħassar).
+cloud_wipe_pause	Żomm il-cloud · staqsi
+cloud_wipe_auto	Żomm il-cloud · irrestawra
+cloud_wipe_delete	Ħassar il-cloud ukoll
+cloud_wipe_confirm_ph	Ittajpja DELETE CLOUD jekk se tħassar il-cloud
+cloud_restore_btn	Irrestawra mill-cloud
+cloud_fresh_btn	Ibda ħanut ġdid
+cloud_wipe_policy_saved	Il-politika tat-tħassir tal-cloud salvata
 upi_amount_ph	Ammont UPI
 void	Annulla
 write_off_ap	Ikteb lil AP

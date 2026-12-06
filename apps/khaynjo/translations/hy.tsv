@@ -946,26 +946,26 @@ duress_on	Արտակարգ ապակողպման PIN-ը միացված է
 duress_off	Արտակարգ ապակողպման PIN-ը անջատված է
 duress_saved	Արտակարգ ապակողպման PIN-ը պահվել է
 duress_cleared	Արտակարգ ապակողպման PIN-ը անջատվել է
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Արտակարգ սերվերի մուտք (միայն Սեփականատեր)
+duress_cloud_help	Նույն լուռ ջնջումը, ինչ արտակարգ PIN-ը՝ ամպի / սերվերի օգտանվան և գաղտնաբառի համար. Եթե այս մուտքը օգտագործվի Connect-ում, առևտրային գրքերը ջնջվում են առանց հարցման, և մուտքը կարծես հաջողված է. Չպետք է համընկնի ձեր սովորական ամպային էլ. փոստի կամ աշխատակիցների մուտքերի հետ.
+duress_cloud_user_ph	Արտակարգ օգտանուն կամ էլ. փոստ
+duress_cloud_password_ph	Արտակարգ գաղտնաբառ (6+)
+duress_cloud_confirm_ph	Մուտքագրեք գաղտնաբառը նորից
+save_duress_cloud	Պահել արտակարգ սերվերի մուտքը
+clear_duress_cloud	Անջատել արտակարգ սերվերի մուտքը
+duress_cloud_on	Արտակարգ սերվերի մուտքը միացված է
+duress_cloud_off	Արտակարգ սերվերի մուտքը անջատված է
+duress_cloud_saved	Արտակարգ սերվերի մուտքը պահվել է
+duress_cloud_cleared	Արտակարգ սերվերի մուտքն անջատվել է
+cloud_wipe_policy_heading	Ամպը պահուստի ջնջումից հետո
+cloud_wipe_policy_help	Միայն դիտավորյալ պատմության մաքրման / բիզնես գրառումների համար, ոչ արտակարգ ապակողպման. Պահել ամպը և հարցնել վերականգնելուց առաջ; պահել ամպը և ավտոմատ վերականգնել; կամ ջնջել այս խանութի ամպային օրագիրը (ջնջելիս մուտքագրեք DELETE CLOUD).
+cloud_wipe_pause	Պահել ամպը · հարցնել
+cloud_wipe_auto	Պահել ամպը · վերականգնել
+cloud_wipe_delete	Ջնջել նաև ամպը
+cloud_wipe_confirm_ph	Մուտքագրեք DELETE CLOUD, եթե ջնջում եք ամպը
+cloud_restore_btn	Վերականգնել ամպից
+cloud_fresh_btn	Սկսել նոր խանութ
+cloud_wipe_policy_saved	Ամպի ջնջման քաղաքականությունը պահվել է
 upi_amount_ph	UPI գումար
 void	Չեղյալ անել
 write_off_ap	Դուրս գրել AP

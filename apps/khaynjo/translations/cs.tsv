@@ -946,26 +946,26 @@ duress_on	Nouzové odemknutí PIN je zapnuto
 duress_off	Nouzové odemykání PIN je vypnuté
 duress_saved	Nouzové odemknutí PIN uloženo
 duress_cleared	Nouzové odemykání PIN je vypnuto
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Nouzové přihlášení k serveru (pouze vlastník)
+duress_cloud_help	Stejné tiché vymazání jako nouzový PIN, pro uživatelské jméno a heslo cloudu / serveru. Pokud se toto přihlášení použije při Připojení, obchodní knihy se smažou bez dotazu a přihlášení vypadá úspěšně. Nesmí se shodovat s vaším běžným e-mailem do cloudu ani s přihlášením zaměstnanců.
+duress_cloud_user_ph	Nouzové uživatelské jméno nebo e-mail
+duress_cloud_password_ph	Nouzové heslo (6+)
+duress_cloud_confirm_ph	Zadejte heslo znovu
+save_duress_cloud	Uložit nouzové přihlášení k serveru
+clear_duress_cloud	Vypnout nouzové přihlášení k serveru
+duress_cloud_on	Nouzové přihlášení k serveru je zapnuto
+duress_cloud_off	Nouzové přihlášení k serveru je vypnuto
+duress_cloud_saved	Nouzové přihlášení k serveru uloženo
+duress_cloud_cleared	Nouzové přihlášení k serveru vypnuto
+cloud_wipe_policy_heading	Cloud po vymazání zálohy
+cloud_wipe_policy_help	Jen pro úmyslné Vymazat historii / Obchodní záznamy — ne pro nouzové odemknutí. Ponechat cloud a před obnovením se zeptat; ponechat cloud a obnovit automaticky; nebo smazat cloudový deník tohoto obchodu (při mazání napište DELETE CLOUD).
+cloud_wipe_pause	Ponechat cloud · zeptat se
+cloud_wipe_auto	Ponechat cloud · obnovit
+cloud_wipe_delete	Smazat i cloud
+cloud_wipe_confirm_ph	Pokud mažete cloud, napište DELETE CLOUD
+cloud_restore_btn	Obnovit z cloudu
+cloud_fresh_btn	Začít nový obchod
+cloud_wipe_policy_saved	Zásada mazání cloudu uložena
 upi_amount_ph	částka UPI
 void	Neplatný prodej
 write_off_ap	Odepsat AP

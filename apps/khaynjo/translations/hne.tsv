@@ -946,26 +946,26 @@ duress_on	आपातकालीन अनलॉक PIN चालू हे
 duress_off	आपातकालीन अनलॉक PIN बंद हे
 duress_saved	आपातकालीन अनलॉक PIN सहेजा गे
 duress_cleared	आपातकालीन अनलॉक PIN बंद कर देहे
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	आपातकालीन सर्वर लॉगिन (केवल मालिक)
+duress_cloud_help	आपातकालीन PIN कस चुपचाप मिटाना, क्लाउड / सर्वर के यूज़रनेम अउ पासवर्ड बर। अगर ए लॉगिन Connect म बऊरे जाथे, त कारोबार के बही बिना पूछे मिट जाथे अउ लॉगिन सफल दिखथे। ए आपके सामान्य क्लाउड ईमेल या स्टाफ़ लॉगिन ले अलग होना चाही।
+duress_cloud_user_ph	आपातकालीन यूज़रनेम या ईमेल
+duress_cloud_password_ph	आपातकालीन पासवर्ड (6+)
+duress_cloud_confirm_ph	पासवर्ड फेर से टाइप करव
+save_duress_cloud	आपातकालीन सर्वर लॉगिन सहेजव
+clear_duress_cloud	आपातकालीन सर्वर लॉगिन बंद करव
+duress_cloud_on	आपातकालीन सर्वर लॉगिन चालू हे
+duress_cloud_off	आपातकालीन सर्वर लॉगिन बंद हे
+duress_cloud_saved	आपातकालीन सर्वर लॉगिन सहेजा गे
+duress_cloud_cleared	आपातकालीन सर्वर लॉगिन बंद कर देहे
+cloud_wipe_policy_heading	बैकअप मिटाए के बाद क्लाउड
+cloud_wipe_policy_help	सिरिफ़ जान-बूझ के इतिहास साफ़ करे / व्यापार रिकॉर्ड मिटाए बर — आपातकालीन अनलॉक बर नइ। क्लाउड रखव अउ वापस लाए के पहिली पूछव; क्लाउड रखव अउ अपने-आप वापस लाव; या ए दुकान के क्लाउड डायरी हटा देव (मिटावत बखत DELETE CLOUD टाइप करव)।
+cloud_wipe_pause	क्लाउड रखव · पूछव
+cloud_wipe_auto	क्लाउड रखव · वापस लाव
+cloud_wipe_delete	क्लाउड ला घलो हटावव
+cloud_wipe_confirm_ph	क्लाउड हटाना हे त DELETE CLOUD टाइप करव
+cloud_restore_btn	क्लाउड ले वापस लाव
+cloud_fresh_btn	नवा दुकान सुरू करव
+cloud_wipe_policy_saved	क्लाउड मिटाए के नीति सहेजा गे
 upi_amount_ph	UPI राशि
 void	रद्द
 write_off_ap	AP माफ़ करव

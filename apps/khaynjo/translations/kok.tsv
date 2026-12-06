@@ -946,26 +946,26 @@ duress_on	आपत्कालीन उगडावपाचो पिन च�
 duress_off	आपत्कालीन उगडावपाचो पिन बंद आसा
 duress_saved	आपत्कालीन उगडावपाचो पिन जतनाय घेतलो
 duress_cleared	आपत्कालीन उगडावपाचो पिन बंद
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	सर्वरांतलें आपत्कालीन लॉगिन (फकत मालकाक)
+duress_cloud_help	आपत्कालीन पिना सारकोच सायलेंट वाइप, मेघ / सर्वराच्या वापरप्याच्या नांवा आनी पासवर्डा खातीर. हें लॉगिन Connect वर वापरलें जाल्यार, वेपारी बुकां विचारनासतना पुसून वतात आनी लॉगिन यशस्वी दिसता. तें तुमच्या सामान्य मेघ ईमेलाशीं वा कर्मचाऱ्यांच्या लॉगिनांशीं जुळपाक जायना.
+duress_cloud_user_ph	आपत्कालीन वापरप्याचें नांव वा ईमेल
+duress_cloud_password_ph	आपत्कालीन पासवर्ड (6+)
+duress_cloud_confirm_ph	पासवर्ड परत टायप करात
+save_duress_cloud	सर्वराचें आपत्कालीन लॉगिन जतन करात
+clear_duress_cloud	सर्वराचें आपत्कालीन लॉगिन बंद करात
+duress_cloud_on	सर्वराचें आपत्कालीन लॉगिन चालू आसा
+duress_cloud_off	सर्वराचें आपत्कालीन लॉगिन बंद आसा
+duress_cloud_saved	सर्वराचें आपत्कालीन लॉगिन जतन केलें
+duress_cloud_cleared	सर्वराचें आपत्कालीन लॉगिन बंद केलें
+cloud_wipe_policy_heading	बॅकअप पुसल्या उपरांत मेघ
+cloud_wipe_policy_help	फकत मुद्दाम इतिहास निवळ करप / वेवसायीक नोंदी खातीर — आपत्कालीन उगडावपा खातीर न्हय. मेघ दवरात आनी परतून मेळोवपा आदीं विचारात; मेघ दवरात आनी आपोआप परतून मेळयात; वा ह्या दुकानाची मेघ रोजनिशी काडून उडयात (पुसतना DELETE CLOUD टायप करात).
+cloud_wipe_pause	मेघ दवरात · विचारात
+cloud_wipe_auto	मेघ दवरात · परतून मेळयात
+cloud_wipe_delete	मेघ लेगीत काडून उडयात
+cloud_wipe_confirm_ph	मेघ काडटा जाल्यार DELETE CLOUD टायप करात
+cloud_restore_btn	मेघांतल्यान परतून मेळयात
+cloud_fresh_btn	नवें दुकान सुरू करात
+cloud_wipe_policy_saved	मेघ पुसपाचें धोरण जतन केलें
 upi_amount_ph	यूपीआय रक्कम
 void	रद्द
 write_off_ap	एपी बंद करात

@@ -946,26 +946,26 @@ duress_on	긴급 잠금 해제 PIN 켜짐
 duress_off	긴급 잠금 해제 PIN 꺼짐
 duress_saved	긴급 잠금 해제 PIN 저장됨
 duress_cleared	긴급 잠금 해제 PIN 꺼짐
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	긴급 서버 로그인 (소유자만)
+duress_cloud_help	긴급 PIN과 같은 무음 삭제로, 클라우드 / 서버 사용자 이름과 비밀번호용입니다. 이 로그인이 Connect에서 사용되면 확인 없이 거래 장부가 삭제되고 로그인은 성공한 것처럼 보입니다. 평소 클라우드 이메일이나 직원 로그인과 같으면 안 됩니다.
+duress_cloud_user_ph	긴급 사용자 이름 또는 이메일
+duress_cloud_password_ph	긴급 비밀번호(6자 이상)
+duress_cloud_confirm_ph	비밀번호 다시 입력
+save_duress_cloud	긴급 서버 로그인 저장
+clear_duress_cloud	긴급 서버 로그인 끄기
+duress_cloud_on	긴급 서버 로그인 켜짐
+duress_cloud_off	긴급 서버 로그인 꺼짐
+duress_cloud_saved	긴급 서버 로그인 저장됨
+duress_cloud_cleared	긴급 서버 로그인을 껐습니다
+cloud_wipe_policy_heading	백업 삭제 후 클라우드
+cloud_wipe_policy_help	의도적인 이력 지우기 / 거래 기록 삭제에만 해당하며 긴급 잠금 해제에는 적용되지 않습니다. 클라우드를 유지하고 복원 전에 묻기, 클라우드를 유지하고 자동 복원, 또는 이 매장의 클라우드 일지 삭제(삭제할 때 DELETE CLOUD 입력).
+cloud_wipe_pause	클라우드 유지 · 묻기
+cloud_wipe_auto	클라우드 유지 · 복원
+cloud_wipe_delete	클라우드도 삭제
+cloud_wipe_confirm_ph	클라우드를 삭제하려면 DELETE CLOUD 입력
+cloud_restore_btn	클라우드에서 복원
+cloud_fresh_btn	새 매장으로 시작
+cloud_wipe_policy_saved	클라우드 삭제 정책 저장됨
 upi_amount_ph	UPI 금액
 void	취소
 write_off_ap	AP 상각

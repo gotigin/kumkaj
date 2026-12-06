@@ -946,26 +946,26 @@ duress_on	Уключана экстранная разблакіроўка PIN
 duress_off	Экстраная разблакіроўка PIN выключана
 duress_saved	Экстраная разблакіроўка PIN захавана
 duress_cleared	Экстраная разблакіроўка PIN выключана
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Экстраны ўваход на сервер (толькі ўладальнік)
+duress_cloud_help	Такое ж ціхае выдаленне, як і экстраны PIN, для імя карыстальніка і пароля воблака / сервера. Калі гэты ўваход выкарыстаць пры падключэнні, гандлёвыя кнігі выдаляюцца без запыту, а ўваход выглядае паспяховым. Не павінен супадаць з вашай звычайнай электроннай поштай воблака або ўваходамі персаналу.
+duress_cloud_user_ph	Экстранае імя карыстальніка або электронная пошта
+duress_cloud_password_ph	Экстраны пароль (6+)
+duress_cloud_confirm_ph	Увядзіце пароль яшчэ раз
+save_duress_cloud	Захаваць экстраны ўваход на сервер
+clear_duress_cloud	Выключыць экстраны ўваход на сервер
+duress_cloud_on	Экстраны ўваход на сервер уключаны
+duress_cloud_off	Экстраны ўваход на сервер выключаны
+duress_cloud_saved	Экстраны ўваход на сервер захаваны
+duress_cloud_cleared	Экстраны ўваход на сервер выключаны
+cloud_wipe_policy_heading	Воблака пасля выдалення рэзервовай копіі
+cloud_wipe_policy_help	Толькі для наўмыснага Ачысціць гісторыю / Дзелавая дакументацыя — не для экстранай разблакіроўкі. Захаваць воблака і спытаць перад аднаўленнем; захаваць воблака і аўтаматычна аднавіць; або выдаліць воблачны дзённік гэтай крамы (увядзіце DELETE CLOUD пры выдаленні).
+cloud_wipe_pause	Захаваць воблака · спытаць
+cloud_wipe_auto	Захаваць воблака · аднавіць
+cloud_wipe_delete	Выдаліць і воблака
+cloud_wipe_confirm_ph	Увядзіце DELETE CLOUD, калі выдаляеце воблака
+cloud_restore_btn	Аднавіць з воблака
+cloud_fresh_btn	Пачаць новую краму
+cloud_wipe_policy_saved	Палітыка выдалення воблака захавана
 upi_amount_ph	UPI сума
 void	Ануляваць
 write_off_ap	Спісаць АП

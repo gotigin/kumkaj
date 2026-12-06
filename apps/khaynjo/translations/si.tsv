@@ -946,26 +946,26 @@ duress_on	හදිසි අගුලු හැරීම PIN ක්‍රිය
 duress_off	හදිසි අගුලු හැරීම PIN ක්‍රියාවිරහිතයි
 duress_saved	හදිසි අගුලු හැරීම PIN සුරකින ලදී
 duress_cleared	හදිසි අගුලු හැරීම PIN ක්‍රියාවිරහිතයි
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	හදිසි සේවාදායක පිවිසුම (හිමිකරු පමණි)
+duress_cloud_help	හදිසි PIN එක මෙන් ම නිහඬ මකා දැමීමක්, ක්ලවුඩ් / සේවාදායක පරිශීලක නාමය සහ මුරපදය සඳහා. මෙම පිවිසුම සම්බන්ධ කිරීමේදී (Connect) භාවිත කළහොත්, වෙළඳ පොත් කිසිදු විමසීමකින් තොරව මැකී යන අතර පිවිසුම සාර්ථක ලෙස පෙනේ. එය ඔබේ සාමාන්‍ය ක්ලවුඩ් ඊමේල් හෝ කාර්ය මණ්ඩල පිවිසුම් සමඟ නොගැළපිය යුතුය.
+duress_cloud_user_ph	හදිසි පරිශීලක නාමය හෝ ඊමේල්
+duress_cloud_password_ph	හදිසි මුරපදය (6+)
+duress_cloud_confirm_ph	මුරපදය නැවත ටයිප් කරන්න
+save_duress_cloud	හදිසි සේවාදායක පිවිසුම සුරකින්න
+clear_duress_cloud	හදිසි සේවාදායක පිවිසුම ක්‍රියාවිරහිත කරන්න
+duress_cloud_on	හදිසි සේවාදායක පිවිසුම ක්‍රියාත්මකයි
+duress_cloud_off	හදිසි සේවාදායක පිවිසුම ක්‍රියාවිරහිතයි
+duress_cloud_saved	හදිසි සේවාදායක පිවිසුම සුරකින ලදී
+duress_cloud_cleared	හදිසි සේවාදායක පිවිසුම ක්‍රියාවිරහිත කරන ලදී
+cloud_wipe_policy_heading	උපස්ථ මකා දැමීමෙන් පසු ක්ලවුඩ්
+cloud_wipe_policy_help	හිතාමතා ඉතිහාසය හිස් කිරීම / ව්‍යාපාර වාර්තා සඳහා පමණි — හදිසි අගුලු හැරීම සඳහා නොවේ. ක්ලවුඩ් තබාගෙන ප්‍රතිසාධනයට පෙර විමසන්න; ක්ලවුඩ් තබාගෙන ස්වයංක්‍රීයව ප්‍රතිසාධනය කරන්න; නැතහොත් මෙම සාප්පුවේ ක්ලවුඩ් දිනපොත මකන්න (මකා දමන විට DELETE CLOUD ටයිප් කරන්න).
+cloud_wipe_pause	ක්ලවුඩ් තබන්න · විමසන්න
+cloud_wipe_auto	ක්ලවුඩ් තබන්න · ප්‍රතිසාධනය
+cloud_wipe_delete	ක්ලවුඩ් ද මකන්න
+cloud_wipe_confirm_ph	ක්ලවුඩ් මකන්නේ නම් DELETE CLOUD ටයිප් කරන්න
+cloud_restore_btn	ක්ලවුඩ් එකෙන් ප්‍රතිසාධනය කරන්න
+cloud_fresh_btn	අලුත් සාප්පුවක් ආරම්භ කරන්න
+cloud_wipe_policy_saved	ක්ලවුඩ් මකා දැමීමේ ප්‍රතිපත්තිය සුරකින ලදී
 upi_amount_ph	UPI මුදල
 void	අවලංගු
 write_off_ap	AP ඉවත් කරන්න

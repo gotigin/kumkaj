@@ -946,26 +946,26 @@ duress_on	Аварийный PIN включён
 duress_off	Аварийный PIN выключен
 duress_saved	Аварийный PIN сохранён
 duress_cleared	Аварийный PIN отключён
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Аварийный вход на сервер (только владелец)
+duress_cloud_help	Такая же тихая очистка, как у аварийного PIN, для имени пользователя и пароля облака / сервера. Если этот логин использован в Connect, торговые книги стираются без запроса, а вход выглядит успешным. Он не должен совпадать с вашей обычной почтой облака или логинами сотрудников.
+duress_cloud_user_ph	Аварийное имя пользователя или эл. почта
+duress_cloud_password_ph	Аварийный пароль (6+)
+duress_cloud_confirm_ph	Введите пароль ещё раз
+save_duress_cloud	Сохранить аварийный вход на сервер
+clear_duress_cloud	Отключить аварийный вход на сервер
+duress_cloud_on	Аварийный вход на сервер включён
+duress_cloud_off	Аварийный вход на сервер выключен
+duress_cloud_saved	Аварийный вход на сервер сохранён
+duress_cloud_cleared	Аварийный вход на сервер отключён
+cloud_wipe_policy_heading	Облако после стирания резервной копии
+cloud_wipe_policy_help	Только для намеренной очистки истории / деловых записей — не для аварийной разблокировки. Оставить облако и спросить перед восстановлением; оставить облако и восстановить автоматически; или удалить облачный дневник этого магазина (при очистке введите DELETE CLOUD).
+cloud_wipe_pause	Оставить облако · спросить
+cloud_wipe_auto	Оставить облако · восстановить
+cloud_wipe_delete	Удалить и облако
+cloud_wipe_confirm_ph	Введите DELETE CLOUD, если удаляете облако
+cloud_restore_btn	Восстановить из облака
+cloud_fresh_btn	Начать новый магазин
+cloud_wipe_policy_saved	Правило очистки облака сохранено
 upi_amount_ph	Сумма UPI
 void	Аннулировать
 write_off_ap	Списать AP

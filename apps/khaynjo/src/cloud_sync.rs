@@ -61,7 +61,22 @@ pub struct CatchUpReport {
     pub blocked_reason: Option<String>,
     /// Set when the cloud refused because this shop has no live cloud.
     pub not_entitled: Option<NotEntitled>,
+    /// Set when the cloud keeps this shop under another account (409
+    /// `books_other_account` when the shop registers): nothing was sent or
+    /// fetched. The cloud's own sentence, for a screen that already showed
+    /// the refusal; the sync loop shows nothing new for it.
+    pub other_account: Option<String>,
     pub freshness: Option<SyncFreshness>,
+}
+
+impl CatchUpReport {
+    /// The cloud will not sync this shop as things stand — no live cloud
+    /// for it, or it is kept under another account: a state, not a fault.
+    /// Asking every 20 seconds does not change it; the loop asks again in a
+    /// quarter of an hour.
+    pub fn ask_again_later(&self) -> bool {
+        self.not_entitled.is_some() || self.other_account.is_some()
+    }
 }
 
 /// Why the cloud will not sync this shop, read from its refusal. Not an
@@ -106,13 +121,28 @@ pub fn not_entitled(err: &cloud_api::CloudError) -> Option<NotEntitled> {
     }
 }
 
-/// End a round on a cloud refusal: "this shop has no live cloud" is a report
-/// with nothing sent; anything else is the error it was.
+/// The cloud keeps this shop under another account: its registration was
+/// refused with 409 `books_other_account` (`services/khaynjo-cloud/README.md`
+/// § Error codes). Relinking the shop locally does not move it there.
+pub fn other_account(err: &cloud_api::CloudError) -> bool {
+    err.http == 409 && err.code == "books_other_account"
+}
+
+/// End a round on a cloud refusal: "this shop has no live cloud" and "this
+/// shop is another account's" are reports with nothing sent; anything else
+/// is the error it was.
 fn refused(
     store: &Store,
     mut report: CatchUpReport,
     err: cloud_api::CloudError,
 ) -> Result<CatchUpReport, String> {
+    if other_account(&err) {
+        // No line of its own: the loop says nothing new, it only asks again
+        // later (`CatchUpReport::ask_again_later`).
+        report.other_account = Some(err.into());
+        report.freshness = Some(store.sync_freshness()?);
+        return Ok(report);
+    }
     match not_entitled(&err) {
         Some(why) => {
             report.not_entitled = Some(why);
@@ -158,7 +188,12 @@ pub fn bilateral_catch_up(
     // list of bare ids.
     let name = store.org_name().unwrap_or_default();
     let name = Some(name.trim()).filter(|n| !n.is_empty());
-    let ensured = cloud_api::sync_ensure_book(id_token, &books_id, name)?;
+    // Another account's shop is refused here, every round, until the owner
+    // settles it: a state, asked again later (review 2026-12-06, item 47).
+    let ensured = match cloud_api::sync_ensure_book(id_token, &books_id, name) {
+        Ok(ensured) => ensured,
+        Err(e) => return refused(store, report, e),
+    };
     let books_id = ensured.books_id;
     cloud_api::sync_register_device(id_token, &books_id, &device_id, None)?;
 
@@ -456,6 +491,35 @@ mod not_entitled_tests {
         assert_eq!(plain.message, "Cloud HTTP 402");
         assert_eq!(not_entitled(&plain), Some(NotEntitled::NoPlan));
         assert_eq!(not_entitled(&cloud_error_from_status(403, "device revoked")), None);
+    }
+
+    /// A shop the cloud keeps under another account (review 2026-12-06,
+    /// item 47) is a state like "not paid": the round ends with nothing sent
+    /// and no line of its own, and the loop asks again in a quarter of an
+    /// hour. It used to be an error, asked again every 20 seconds for good.
+    #[test]
+    fn a_shop_kept_under_another_account_is_asked_again_later() {
+        let path = crate::test_dirs::run_root()
+            .join(format!("khaynjo-other-account-{}.sqlite3", crate::domain::new_id()));
+        let store = Store::open_path(&path).unwrap();
+        let fresh = CatchUpReport::default;
+        let refusal = |http: u16, code: &str| {
+            cloud_error_from_status(http, &format!(r#"{{"error":"the cloud's sentence","code":"{code}"}}"#))
+        };
+        let report = refused(&store, fresh(), refusal(409, "books_other_account"))
+            .expect("another account's shop is a state, not an error");
+        assert_eq!(report.other_account.as_deref(), Some("the cloud's sentence"));
+        assert_eq!(report.blocked_reason, None, "a line of its own on the status bar");
+        assert_eq!((report.pushed, report.pulled, report.applied), (0, 0, 0));
+        assert!(report.ask_again_later(), "asked again every round");
+        // "Not paid" is asked again later too; nothing else is.
+        assert!(refused(&store, fresh(), refusal(402, "no_entitlement")).unwrap().ask_again_later());
+        assert!(!fresh().ask_again_later());
+        for (http, code) in [(500, "internal"), (409, "lease_held"), (403, "device_revoked")] {
+            assert!(refused(&store, fresh(), refusal(http, code)).is_err(), "{code}");
+        }
+        drop(store);
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]

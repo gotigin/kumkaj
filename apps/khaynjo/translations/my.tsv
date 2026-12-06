@@ -946,26 +946,26 @@ duress_on	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ဖ�
 duress_off	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ပိတ်​ထားသည်
 duress_saved	အရေး​ပေါ် ဖွင့်​ခြင်း PIN သိမ်းဆည်း​ပြီး
 duress_cleared	အရေး​ပေါ် ဖွင့်​ခြင်း PIN ပိတ်​ခဲ့​သည်
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု (ပိုင်ရှင်​သာ)
+duress_cloud_help	အရေး​ပေါ် PIN ကဲ့သို့​ပင် တိတ်တဆိတ် ဖျက်​ခြင်း၊ က​လောက် / ဆာ​ဗာ အသုံးပြု​သူ​အမည်​နှင့် စကားဝှက်​အတွက်။ ဤ​ဝင်​ရောက်​မှု​ကို Connect တွင် အသုံးပြု​ပါ​က ကုန်သွယ်​မှု စာအုပ်​များ​ကို မ​မေး​ဘဲ ဖျက်​ပြီး ဝင်​ရောက်​မှု အောင်မြင်​သကဲ့သို့ ပြ​ပါ​မည်။ သင်၏ ပုံ​မှန် က​လောက် အီး​မေး​လ် သို့မဟုတ် ဝန်ထမ်း ဝင်​ရောက်​မှု​များ​နှင့် မ​တူ​ရ​ပါ။
+duress_cloud_user_ph	အရေး​ပေါ် အသုံးပြု​သူ​အမည် သို့မဟုတ် အီး​မေး​လ်
+duress_cloud_password_ph	အရေး​ပေါ် စကားဝှက် (6+)
+duress_cloud_confirm_ph	စကားဝှက်​ကို ထပ်မံ​ရိုက်​ပါ
+save_duress_cloud	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု သိမ်းဆည်း​ရန်
+clear_duress_cloud	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု ပိတ်​ရန်
+duress_cloud_on	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု ဖွင့်​ထားသည်
+duress_cloud_off	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု ပိတ်​ထားသည်
+duress_cloud_saved	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု သိမ်းဆည်း​ပြီး
+duress_cloud_cleared	အရေး​ပေါ် ဆာ​ဗာ ဝင်​ရောက်​မှု ပိတ်​ခဲ့​သည်
+cloud_wipe_policy_heading	ဘက်​အပ် ဖျက်​ပြီး​နောက် က​လောက်
+cloud_wipe_policy_help	ရည်ရွယ်ချက်​ရှိ​ရှိ မှတ်တမ်း​ရှင်း​ခြင်း / လုပ်ငန်း​မှတ်တမ်း ဖျက်​ခြင်း​အတွက်​သာ — အရေး​ပေါ် အဖွင့်​အတွက် မဟုတ်​ပါ။ က​လောက်​ကို ထား​ပြီး ပြန်လည်ထူထောင်​မီ မေး​ပါ၊ က​လောက်​ကို ထား​ပြီး အလိုအလျောက် ပြန်လည်ထူထောင်​ပါ၊ သို့မဟုတ် ဤ​ဆိုင်၏ က​လောက် မှတ်တမ်း​ကို ဖျက်​ပါ (ဖျက်​သည့်​အခါ DELETE CLOUD ဟု ရိုက်​ပါ)။
+cloud_wipe_pause	က​လောက်​ထား · မေး
+cloud_wipe_auto	က​လောက်​ထား · ပြန်လည်ထူထောင်
+cloud_wipe_delete	က​လောက်​ကို​ပါ ဖျက်​ပါ
+cloud_wipe_confirm_ph	က​လောက်​ကို ဖျက်​လျှင် DELETE CLOUD ဟု ရိုက်​ပါ
+cloud_restore_btn	က​လောက်​မှ ပြန်လည်ထူထောင်​ရန်
+cloud_fresh_btn	ဆိုင်​အသစ်​ဖြင့် စတင်​ရန်
+cloud_wipe_policy_saved	က​လောက် ဖျက်​ခြင်း မူ​ဝါဒ သိမ်းဆည်း​ပြီး
 upi_amount_ph	UPI ပမာဏ
 void	ပယ်ဖျက်
 write_off_ap	AP မ​ရေး​မည်

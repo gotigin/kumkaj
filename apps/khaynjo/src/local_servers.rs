@@ -57,6 +57,15 @@ pub fn client_db_path(base: &Path) -> PathBuf {
     base.join("client").join(DB_FILENAME)
 }
 
+/// Whether `db_path` is Client Mode's cache of a shop's books
+/// ([`client_db_path`]) rather than a shop's own books under `servers/`.
+pub fn is_client_books(db_path: &Path) -> bool {
+    db_path
+        .parent()
+        .and_then(|dir| dir.file_name())
+        .is_some_and(|name| name == "client")
+}
+
 /// App-global language choice: ONE per install, shared by every shop
 /// (server DB) and every staff role on this device. It deliberately lives
 /// outside the per-shop books file — language is a property of the app on

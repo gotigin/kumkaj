@@ -946,26 +946,26 @@ duress_on	Vészfeloldás PIN be van kapcsolva
 duress_off	Vészfeloldás PIN ki van kapcsolva
 duress_saved	Vészfeloldás PIN mentve
 duress_cleared	Vészfeloldás PIN ki van kapcsolva
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Vész-szerverbelépés (csak a tulajdonos)
+duress_cloud_help	Ugyanaz a néma törlés, mint a vész PIN-nél, a felhő / szerver felhasználónevéhez és jelszavához. Ha ezt a belépést a Connecten használják, az üzleti könyvek kérdés nélkül törlődnek, a belépés pedig sikeresnek látszik. Nem egyezhet a szokásos felhős e-mail-címével vagy a személyzet belépéseivel.
+duress_cloud_user_ph	Vész felhasználónév vagy e-mail
+duress_cloud_password_ph	Vészjelszó (6+)
+duress_cloud_confirm_ph	Írja be újra a jelszót
+save_duress_cloud	Vész-szerverbelépés mentése
+clear_duress_cloud	Vész-szerverbelépés kikapcsolása
+duress_cloud_on	A vész-szerverbelépés be van kapcsolva
+duress_cloud_off	A vész-szerverbelépés ki van kapcsolva
+duress_cloud_saved	Vész-szerverbelépés mentve
+duress_cloud_cleared	Vész-szerverbelépés kikapcsolva
+cloud_wipe_policy_heading	Felhő a biztonsági mentés törlése után
+cloud_wipe_policy_help	Csak szándékos Előzmények törlése / Üzleti nyilvántartások esetén — nem vészfeloldásra. Felhő megtartása és rákérdezés visszaállítás előtt; felhő megtartása és automatikus visszaállítás; vagy a bolt felhőnaplójának törlése (törléskor írja be: DELETE CLOUD).
+cloud_wipe_pause	Felhő megtartása · rákérdez
+cloud_wipe_auto	Felhő megtartása · visszaállít
+cloud_wipe_delete	A felhő törlése is
+cloud_wipe_confirm_ph	Írja be: DELETE CLOUD, ha törli a felhőt
+cloud_restore_btn	Visszaállítás a felhőből
+cloud_fresh_btn	Új bolt indítása
+cloud_wipe_policy_saved	Felhőtörlési szabály mentve
 upi_amount_ph	UPI összeg
 void	Érvénytelen eladás
 write_off_ap	Írd le az AP-t

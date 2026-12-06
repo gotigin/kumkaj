@@ -946,26 +946,26 @@ duress_on	PIN d'urgence activé
 duress_off	PIN d'urgence désactivé
 duress_saved	PIN d'urgence enregistré
 duress_cleared	PIN d'urgence désactivé
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Connexion d'urgence au serveur (propriétaire seul)
+duress_cloud_help	Même effacement silencieux que le PIN d'urgence, pour l'identifiant et le mot de passe du cloud / serveur. Si cette connexion est utilisée sur l'écran de connexion au serveur, les livres commerciaux sont effacés sans invite et la connexion semble réussie. Ne doit pas correspondre à votre e-mail cloud habituel ni aux connexions du personnel.
+duress_cloud_user_ph	Identifiant ou e-mail d'urgence
+duress_cloud_password_ph	Mot de passe d'urgence (6+)
+duress_cloud_confirm_ph	Saisissez à nouveau le mot de passe
+save_duress_cloud	Enregistrer la connexion d'urgence au serveur
+clear_duress_cloud	Désactiver la connexion d'urgence au serveur
+duress_cloud_on	La connexion d'urgence au serveur est activée
+duress_cloud_off	La connexion d'urgence au serveur est désactivée
+duress_cloud_saved	Connexion d'urgence au serveur enregistrée
+duress_cloud_cleared	Connexion d'urgence au serveur désactivée
+cloud_wipe_policy_heading	Cloud après effacement de la sauvegarde
+cloud_wipe_policy_help	Uniquement pour un Vider l'historique / Dossiers commerciaux volontaire — pas pour le déverrouillage d'urgence. Garder le cloud et demander avant de restaurer ; garder le cloud et restaurer automatiquement ; ou supprimer le journal cloud de cette boutique (saisissez DELETE CLOUD lors de l'effacement).
+cloud_wipe_pause	Garder le cloud · demander
+cloud_wipe_auto	Garder le cloud · restaurer
+cloud_wipe_delete	Supprimer aussi le cloud
+cloud_wipe_confirm_ph	Saisissez DELETE CLOUD pour supprimer le cloud
+cloud_restore_btn	Restaurer depuis le cloud
+cloud_fresh_btn	Démarrer une boutique neuve
+cloud_wipe_policy_saved	Politique d'effacement du cloud enregistrée
 upi_amount_ph	Montant UPI
 void	Annuler
 write_off_ap	Passer l'AP en perte

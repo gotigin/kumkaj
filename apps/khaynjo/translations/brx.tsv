@@ -946,26 +946,26 @@ duress_on	जोरनि खुलि हो PIN अन
 duress_off	जोरनि खुलि हो PIN अफ
 duress_saved	जोरनि खुलि हो PIN थिना दोनबाय
 duress_cleared	जोरनि खुलि हो PIN अफ जाबाय
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	जोरनि सर्वर लग इन (खालि गिबि)
+duress_cloud_help	जोरनि PIN बादि चुपचाप खोमानाय, क्लाउड / सर्वरनि इउजार नेम आरो पासवार्डनि थाखाय। बे लग इन कनेक्ट आव बाहाय खालामब्ला, ब्यापार बहि सोंनाय गैयाबो खोमायो आरो लग इन सफल बादि नुजाफिन। नोंथांनि गासै क्लाउड ईमेल एबा स्टाफ लग इनजों मिले जानाय नांगैखै।
+duress_cloud_user_ph	जोरनि इउजार नेम एबा ईमेल
+duress_cloud_password_ph	जोरनि पासवार्ड (6+)
+duress_cloud_confirm_ph	पासवार्ड फिन लिर
+save_duress_cloud	जोरनि सर्वर लग इन थिना दोन
+clear_duress_cloud	जोरनि सर्वर लग इन अफ खालाम
+duress_cloud_on	जोरनि सर्वर लग इन अन
+duress_cloud_off	जोरनि सर्वर लग इन अफ
+duress_cloud_saved	जोरनि सर्वर लग इन थिना दोनबाय
+duress_cloud_cleared	जोरनि सर्वर लग इन अफ जादों
+cloud_wipe_policy_heading	ब्याकआप खोमानायनि उनाव क्लाउड
+cloud_wipe_policy_help	खालि गोरोबथायै दा हिस्ट'री खोमा / ब्यापार लिरनायनि थाखाय — जोरनि खुलि होनि थाखाय गैया। क्लाउड दोन आरो लाबोफिननि सिगांआ सोंनाय; क्लाउड दोन आरो नेफ्रायै लाबोफिन; एबा बे दोकाननि क्लाउड डायरि खोमा (खोमानायाव DELETE CLOUD लिर)।
+cloud_wipe_pause	क्लाउड दोन · सोंनाय
+cloud_wipe_auto	क्लाउड दोन · लाबोफिन
+cloud_wipe_delete	क्लाउडबो खोमा
+cloud_wipe_confirm_ph	क्लाउड खोमानाय जायोब्ला DELETE CLOUD लिर
+cloud_restore_btn	क्लाउडनिफ्राय लाबोफिन
+cloud_fresh_btn	गोदान दोकान जागा
+cloud_wipe_policy_saved	क्लाउड खोमानायनि नियम थिना दोनबाय
 upi_amount_ph	UPI रां
 void	बातिल
 write_off_ap	देना रां माफ खालाम

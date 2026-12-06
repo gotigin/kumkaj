@@ -946,26 +946,26 @@ duress_on	PIN-ul de deblocare de urgență e pornit
 duress_off	PIN-ul de deblocare de urgență e oprit
 duress_saved	PIN de deblocare de urgență salvat
 duress_cleared	PIN de deblocare de urgență oprit
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Autentificare de urgență pe server (doar Proprietar)
+duress_cloud_help	Aceeași ștergere silențioasă ca PIN-ul de urgență, pentru utilizatorul și parola de cloud / server. Dacă această autentificare e folosită pe Connect, cărțile de vânzări se șterg fără nicio întrebare, iar autentificarea pare reușită. Nu trebuie să coincidă cu e-mailul tău obișnuit de cloud sau cu autentificările personalului.
+duress_cloud_user_ph	Utilizator sau e-mail de urgență
+duress_cloud_password_ph	Parolă de urgență (6+)
+duress_cloud_confirm_ph	Tastează parola din nou
+save_duress_cloud	Salvează autentificarea de urgență pe server
+clear_duress_cloud	Oprește autentificarea de urgență pe server
+duress_cloud_on	Autentificarea de urgență pe server e pornită
+duress_cloud_off	Autentificarea de urgență pe server e oprită
+duress_cloud_saved	Autentificare de urgență pe server salvată
+duress_cloud_cleared	Autentificare de urgență pe server oprită
+cloud_wipe_policy_heading	Cloud după ștergerea copiei de rezervă
+cloud_wipe_policy_help	Doar pentru ștergerea intenționată a istoricului / Evidențelor firmei — nu pentru deblocare de urgență. Păstrează cloud-ul și întreabă înainte de restaurare; păstrează cloud-ul și restaurează automat; sau șterge jurnalul cloud al acestui magazin (tastează DELETE CLOUD la ștergere).
+cloud_wipe_pause	Păstrează cloud · întreabă
+cloud_wipe_auto	Păstrează cloud · restaurează
+cloud_wipe_delete	Șterge și cloud-ul
+cloud_wipe_confirm_ph	Tastează DELETE CLOUD dacă ștergi cloud-ul
+cloud_restore_btn	Restaurează din cloud
+cloud_fresh_btn	Începe un magazin nou
+cloud_wipe_policy_saved	Politica de ștergere cloud salvată
 upi_amount_ph	Sumă UPI
 void	Anulează
 write_off_ap	Trece AP la pierdere

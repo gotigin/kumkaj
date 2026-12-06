@@ -946,26 +946,26 @@ duress_on	কুপলাইসা জরাও ফিয়কজাক PIN উ
 duress_off	কুপলাইসা জরাও ফিয়কমানি PIN ওফ উংখা
 duress_saved	কুপলাইসা জরাও খুলকজাক PIN মুথাংজাক
 duress_cleared	খাকচাংমা জরাও ফিয়কজাক PIN সুকাকজাক
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	কুপলাইসা Server লগইন (মালিকনি সিমি)
+duress_cloud_help	কুপলাইসা PIN নি সলাই সুকাকমা, ক্লাউড / Server নি ইউজারনেম আর পাসওয়ার্ডনি লাগি। ও লগইন Connect বাই ফাইখে, বিসিংনি সুইজাক বেবাক উইপে সুকাকনাই তেই লগইন ওউ ফুআরজাকনাই নুকজাক। আন নি নরমাল ক্লাউড ইমেইল বা সামুংনি লগইন নি সলাই তংনাই বাই।
+duress_cloud_user_ph	কুপলাইসা ইউজারনেম বা ইমেইল
+duress_cloud_password_ph	কুপলাইসা পাসওয়ার্ড (6+)
+duress_cloud_confirm_ph	পাসওয়ার্ড কুথার তয়পে খাই দি
+save_duress_cloud	কুপলাইসা Server লগইন রক্ষা খাই দি
+clear_duress_cloud	কুপলাইসা Server লগইন সুকাক দি
+duress_cloud_on	কুপলাইসা Server লগইন উংখা
+duress_cloud_off	কুপলাইসা Server লগইন সুকাকজাক
+duress_cloud_saved	কুপলাইসা Server লগইন রক্ষা খালাইজাক
+duress_cloud_cleared	কুপলাইসা Server লগইন সুকাকজাক
+cloud_wipe_policy_heading	বাচকুপ সুকাক নি বাদি ক্লাউড
+cloud_wipe_policy_help	ও বাকাই তাবুক হিসতরয় / বিসিংনি সুইজাক সুকাকনি লাগি সিমি — কুপলাইসা উনলচক নি লাগি নাইখে। ক্লাউড রক্ষা খাই কিফিলুই তুবুদি নি আগে সুকুনাই; ক্লাউড রক্ষা খাই নিজে কিফিলুই তুবুদি; বা ও দুকানি নি ক্লাউড ডায়েরি সুকাক দি (সুকাক নি ফাই DELETE CLOUD তয়পে খাই দি)।
+cloud_wipe_pause	ক্লাউড রক্ষা · সুকুনাই
+cloud_wipe_auto	ক্লাউড রক্ষা · কিফিলুই তুবুদি
+cloud_wipe_delete	ক্লাউড ওউ সুকাক দি
+cloud_wipe_confirm_ph	ক্লাউড সুকাক নাইখে DELETE CLOUD তয়পে খাই দি
+cloud_restore_btn	ক্লাউডনি কিফিলুই তুবুদি
+cloud_fresh_btn	নুয়া দুকান আরম্ভ দি
+cloud_wipe_policy_saved	ক্লাউড সুকাক নীতি রক্ষা খালাইজাক
 upi_amount_ph	UPI রাং
 void	ভইদ
 write_off_ap	আপ ন সুইউই রুদি

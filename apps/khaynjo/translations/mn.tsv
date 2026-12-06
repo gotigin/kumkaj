@@ -946,26 +946,26 @@ duress_on	Яаралтай түгжээ тайлах PIN асаалттай
 duress_off	Яаралтай түгжээ тайлах PIN унтраалттай
 duress_saved	Яаралтай түгжээ тайлах PIN хадгалагдлаа
 duress_cleared	Яаралтай түгжээ тайлах PIN унтраагдлаа
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Яаралтай серверийн нэвтрэлт (зөвхөн Эзэмшигч)
+duress_cloud_help	Яаралтай PIN-тэй адил чимээгүй устгал, үүл / серверийн хэрэглэгчийн нэр болон нууц үгэнд. Хэрэв энэ нэвтрэлтийг Connect дээр ашиглавал худалдааны номууд асуулгүйгээр устаж, нэвтрэлт амжилттай харагдана. Энэ нь таны ердийн үүлний и-мэйл эсвэл ажилтны нэвтрэлттэй давхцаж болохгүй.
+duress_cloud_user_ph	Яаралтай хэрэглэгчийн нэр эсвэл и-мэйл
+duress_cloud_password_ph	Яаралтай нууц үг (6+)
+duress_cloud_confirm_ph	Нууц үгээ дахин бичнэ үү
+save_duress_cloud	Яаралтай серверийн нэвтрэлт хадгалах
+clear_duress_cloud	Яаралтай серверийн нэвтрэлтийг унтраах
+duress_cloud_on	Яаралтай серверийн нэвтрэлт асаалттай
+duress_cloud_off	Яаралтай серверийн нэвтрэлт унтраалттай
+duress_cloud_saved	Яаралтай серверийн нэвтрэлт хадгалагдлаа
+duress_cloud_cleared	Яаралтай серверийн нэвтрэлт унтраагдлаа
+cloud_wipe_policy_heading	Нөөц хуулбар устгасны дараах үүл
+cloud_wipe_policy_help	Зөвхөн санаатайгаар түүх / бизнесийн бүртгэл цэвэрлэхэд — яаралтай түгжээ тайлахад биш. Үүлийг хадгалж, сэргээхийн өмнө асуух; үүлийг хадгалж, автоматаар сэргээх; эсвэл энэ дэлгүүрийн үүлэн өдрийн тэмдэглэлийг устгах (устгахдаа DELETE CLOUD гэж бичнэ).
+cloud_wipe_pause	Үүл хадгалах · асуух
+cloud_wipe_auto	Үүл хадгалах · сэргээх
+cloud_wipe_delete	Үүлийг ч устгах
+cloud_wipe_confirm_ph	Үүлийг устгах бол DELETE CLOUD гэж бичнэ
+cloud_restore_btn	Үүлээс сэргээх
+cloud_fresh_btn	Шинэ дэлгүүрээр эхлэх
+cloud_wipe_policy_saved	Үүл устгах бодлого хадгалагдлаа
 upi_amount_ph	UPI дүн
 void	Хүчингүй болгох
 write_off_ap	AP хасалт

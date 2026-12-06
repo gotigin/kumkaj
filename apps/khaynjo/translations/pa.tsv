@@ -946,26 +946,26 @@ duress_on	ਐਮਰਜੈਂਸੀ ਅਨਲਾਕ PIN ਚਾਲੂ ਹੈ
 duress_off	ਐਮਰਜੈਂਸੀ ਅਨਲਾਕ PIN ਬੰਦ ਹੈ
 duress_saved	ਐਮਰਜੈਂਸੀ ਅਨਲਾਕ PIN ਸੇਵ ਹੋਇਆ
 duress_cleared	ਐਮਰਜੈਂਸੀ ਅਨਲਾਕ PIN ਬੰਦ ਕੀਤਾ
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ (ਸਿਰਫ਼ ਮਾਲਕ)
+duress_cloud_help	ਐਮਰਜੈਂਸੀ PIN ਵਾਂਗ ਹੀ ਚੁੱਪਚਾਪ ਮਿਟਾਉਣਾ, ਕਲਾਉਡ / ਸਰਵਰ ਦੇ ਵਰਤੋਂਕਾਰ ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਲਈ। ਜੇ ਇਹ ਲੌਗਇਨ Connect 'ਤੇ ਵਰਤਿਆ ਗਿਆ, ਤਾਂ ਕਾਰੋਬਾਰੀ ਖਾਤੇ ਬਿਨਾਂ ਪੁੱਛੇ ਮਿਟ ਜਾਂਦੇ ਹਨ ਅਤੇ ਲੌਗਇਨ ਸਫਲ ਜਾਪਦਾ ਹੈ। ਇਹ ਤੁਹਾਡੀ ਆਮ ਕਲਾਉਡ ਈਮੇਲ ਜਾਂ ਸਟਾਫ਼ ਦੇ ਲੌਗਇਨ ਨਾਲ ਨਹੀਂ ਮਿਲਣਾ ਚਾਹੀਦਾ।
+duress_cloud_user_ph	ਐਮਰਜੈਂਸੀ ਵਰਤੋਂਕਾਰ ਨਾਮ ਜਾਂ ਈਮੇਲ
+duress_cloud_password_ph	ਐਮਰਜੈਂਸੀ ਪਾਸਵਰਡ (6+)
+duress_cloud_confirm_ph	ਪਾਸਵਰਡ ਫੇਰ ਟਾਈਪ ਕਰੋ
+save_duress_cloud	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਸੇਵ ਕਰੋ
+clear_duress_cloud	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਬੰਦ ਕਰੋ
+duress_cloud_on	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਚਾਲੂ ਹੈ
+duress_cloud_off	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਬੰਦ ਹੈ
+duress_cloud_saved	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਸੇਵ ਹੋਇਆ
+duress_cloud_cleared	ਐਮਰਜੈਂਸੀ ਸਰਵਰ ਲੌਗਇਨ ਬੰਦ ਕੀਤਾ
+cloud_wipe_policy_heading	ਬੈਕਅਪ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਕਲਾਉਡ
+cloud_wipe_policy_help	ਸਿਰਫ਼ ਜਾਣਬੁੱਝ ਕੇ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰਨ / ਕਾਰੋਬਾਰੀ ਰਿਕਾਰਡ ਮਿਟਾਉਣ ਲਈ — ਐਮਰਜੈਂਸੀ ਅਨਲਾਕ ਲਈ ਨਹੀਂ। ਕਲਾਉਡ ਰੱਖੋ ਅਤੇ ਵਾਪਸ ਲਿਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ; ਕਲਾਉਡ ਰੱਖੋ ਅਤੇ ਆਪਣੇ-ਆਪ ਵਾਪਸ ਲਿਆਓ; ਜਾਂ ਇਸ ਦੁਕਾਨ ਦੀ ਕਲਾਉਡ ਡਾਇਰੀ ਮਿਟਾਓ (ਮਿਟਾਉਂਦੇ ਸਮੇਂ DELETE CLOUD ਟਾਈਪ ਕਰੋ)।
+cloud_wipe_pause	ਕਲਾਉਡ ਰੱਖੋ · ਪੁੱਛੋ
+cloud_wipe_auto	ਕਲਾਉਡ ਰੱਖੋ · ਵਾਪਸ ਲਿਆਓ
+cloud_wipe_delete	ਕਲਾਉਡ ਵੀ ਮਿਟਾਓ
+cloud_wipe_confirm_ph	ਕਲਾਉਡ ਮਿਟਾਉਣਾ ਹੋਵੇ ਤਾਂ DELETE CLOUD ਟਾਈਪ ਕਰੋ
+cloud_restore_btn	ਕਲਾਉਡ ਤੋਂ ਵਾਪਸ ਲਿਆਓ
+cloud_fresh_btn	ਨਵੀਂ ਦੁਕਾਨ ਸ਼ੁਰੂ ਕਰੋ
+cloud_wipe_policy_saved	ਕਲਾਉਡ ਮਿਟਾਉਣ ਦੀ ਨੀਤੀ ਸੇਵ ਹੋਈ
 upi_amount_ph	UPI ਰਕਮ
 void	ਰੱਦ ਕਰੋ
 write_off_ap	AP ਮਾਫ਼ ਕਰੋ

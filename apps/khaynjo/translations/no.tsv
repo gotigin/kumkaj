@@ -946,26 +946,26 @@ duress_on	Nød-PIN for opplåsing er på
 duress_off	Nød-PIN for opplåsing er av
 duress_saved	Nød-PIN for opplåsing lagret
 duress_cleared	Nød-PIN for opplåsing slått av
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	Nød-serverpålogging (bare Eier)
+duress_cloud_help	Samme stille sletting som nød-PIN-en, for brukernavn og passord til sky / server. Hvis denne påloggingen brukes på Connect, slettes handelsbøkene uten spørsmål, og påloggingen ser vellykket ut. Må ikke være lik din vanlige sky-e-post eller ansattes pålogginger.
+duress_cloud_user_ph	Nød-brukernavn eller e-post
+duress_cloud_password_ph	Nød-passord (6+)
+duress_cloud_confirm_ph	Skriv passordet igjen
+save_duress_cloud	Lagre nød-serverpålogging
+clear_duress_cloud	Slå av nød-serverpålogging
+duress_cloud_on	Nød-serverpålogging er på
+duress_cloud_off	Nød-serverpålogging er av
+duress_cloud_saved	Nød-serverpålogging lagret
+duress_cloud_cleared	Nød-serverpålogging slått av
+cloud_wipe_policy_heading	Sky etter sletting av sikkerhetskopi
+cloud_wipe_policy_help	Bare for bevisst Slett historikk / Forretningsdata — ikke nødopplåsing. Behold skyen og spør før gjenoppretting; behold skyen og gjenopprett automatisk; eller slett butikkens skydagbok (skriv DELETE CLOUD ved sletting).
+cloud_wipe_pause	Behold sky · spør
+cloud_wipe_auto	Behold sky · gjenopprett
+cloud_wipe_delete	Slett også skyen
+cloud_wipe_confirm_ph	Skriv DELETE CLOUD hvis du sletter skyen
+cloud_restore_btn	Gjenopprett fra sky
+cloud_fresh_btn	Start ny butikk
+cloud_wipe_policy_saved	Regel for skysletting lagret
 upi_amount_ph	UPI-beløp
 void	Annuller
 write_off_ap	Avskriv AP

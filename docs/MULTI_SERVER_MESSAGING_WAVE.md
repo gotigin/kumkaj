@@ -508,12 +508,16 @@ copies the link.
     low findings, same in all four apps, not yet fixed: a Cancel tapped in the
     instant after a cloud answer is ignored (N1), and the sent-lot query parses
     JSON for every sent row (N2).
-  - **Khaynjo (42–50, 52, and 45–47) — its full suite is red on one test
-    that predates this round:** `no_text_is_left_in_english_in_most_packs`
-    lists 20 `duress_cloud_*` / cloud-wipe keys whose English stand-in sits in
-    all 110 packs (`apps/khaynjo/translations/*.tsv`). Translating them is
-    the next slice. Khaynjo's own change is not committed until that test is
-    green.
+  - **Khaynjo (42–50, 52, and 45–47) — verified and committed 2026-12-07.**
+    Its full suite is green (lib 563, shell 92, integration 9; no-print check
+    clean; lock-guard scan clean; translation check clean). The one red it had
+    — `no_text_is_left_in_english_in_most_packs`, 20 `duress_cloud_*` /
+    cloud-wipe keys still English in all 110 packs — is fixed: the 20 keys are
+    translated into every pack (`apps/khaynjo/translations/*.tsv`), with
+    `DELETE CLOUD` kept literal (the store compares it). **Owner review:**
+    brx, bo, dv, doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy
+    and my `ကလောက်` for cloud read weakest; have a native speaker read the
+    cloud-wipe help text in those packs.
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of

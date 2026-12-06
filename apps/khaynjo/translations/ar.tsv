@@ -946,26 +946,26 @@ duress_on	رمز الطوارئ مفعّل
 duress_off	رمز الطوارئ متوقف
 duress_saved	تم حفظ رمز الطوارئ
 duress_cleared	تم إيقاف رمز الطوارئ
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	تسجيل دخول طارئ للخادم (للمالك فقط)
+duress_cloud_help	نفس المسح الصامت لرمز الطوارئ، لاسم مستخدم وكلمة مرور السحابة / الخادم. إذا استُخدم هذا الدخول في الاتصال، تُمسح دفاتر التداول دون أي تنبيه ويبدو الدخول ناجحًا. يجب ألا يطابق بريد السحابة المعتاد أو حسابات الموظفين.
+duress_cloud_user_ph	اسم مستخدم أو بريد إلكتروني للطوارئ
+duress_cloud_password_ph	كلمة مرور الطوارئ (6+)
+duress_cloud_confirm_ph	اكتب كلمة المرور مرة أخرى
+save_duress_cloud	حفظ تسجيل الدخول الطارئ للخادم
+clear_duress_cloud	إيقاف تسجيل الدخول الطارئ للخادم
+duress_cloud_on	تسجيل الدخول الطارئ للخادم مفعّل
+duress_cloud_off	تسجيل الدخول الطارئ للخادم متوقف
+duress_cloud_saved	تم حفظ تسجيل الدخول الطارئ للخادم
+duress_cloud_cleared	تم إيقاف تسجيل الدخول الطارئ للخادم
+cloud_wipe_policy_heading	السحابة بعد مسح النسخ الاحتياطي
+cloud_wipe_policy_help	فقط لـ مسح السجل / سجلات العمل المتعمد — وليس لفتح الطوارئ. أبقِ السحابة واسأل قبل الاستعادة؛ أو أبقِ السحابة واستعد تلقائيًا؛ أو احذف يوميات السحابة لهذا المتجر (اكتب DELETE CLOUD عند المسح).
+cloud_wipe_pause	أبقِ السحابة · اسأل
+cloud_wipe_auto	أبقِ السحابة · استعد
+cloud_wipe_delete	احذف السحابة أيضًا
+cloud_wipe_confirm_ph	اكتب DELETE CLOUD عند حذف السحابة
+cloud_restore_btn	استعادة من السحابة
+cloud_fresh_btn	ابدأ متجرًا جديدًا
+cloud_wipe_policy_saved	تم حفظ سياسة مسح السحابة
 upi_amount_ph	مبلغ UPI
 void	إلغاء
 write_off_ap	اشطب AP

@@ -946,26 +946,26 @@ duress_on	የአደጋ ጊዜ መክፈቻ ፒን በርቷል
 duress_off	የአደጋ ጊዜ መክፈቻ ፒን ጠፍቷል
 duress_saved	የአደጋ ጊዜ መክፈቻ ፒን ተቀምጧል
 duress_cleared	የአደጋ ጊዜ መክፈቻ ፒን ጠፍቷል
-duress_cloud_heading	Emergency server login (Owner only)
-duress_cloud_help	Same silent wipe as the emergency PIN, for cloud / server username and password. If this login is used on Connect, trading books wipe with no prompt and login looks successful. Must not match your normal cloud email or staff logins.
-duress_cloud_user_ph	Emergency username or email
-duress_cloud_password_ph	Emergency password (6+)
-duress_cloud_confirm_ph	Type password again
-save_duress_cloud	Save emergency server login
-clear_duress_cloud	Turn off emergency server login
-duress_cloud_on	Emergency server login is on
-duress_cloud_off	Emergency server login is off
-duress_cloud_saved	Emergency server login saved
-duress_cloud_cleared	Emergency server login turned off
-cloud_wipe_policy_heading	Cloud after Backup wipe
-cloud_wipe_policy_help	Only for intentional Clear history / Business records — not emergency unlock. Keep cloud and ask before restore; keep cloud and auto-restore; or delete this shop's cloud diary (type DELETE CLOUD when wiping).
-cloud_wipe_pause	Keep cloud · ask
-cloud_wipe_auto	Keep cloud · restore
-cloud_wipe_delete	Delete cloud too
-cloud_wipe_confirm_ph	Type DELETE CLOUD if deleting cloud
-cloud_restore_btn	Restore from cloud
-cloud_fresh_btn	Start fresh shop
-cloud_wipe_policy_saved	Cloud wipe policy saved
+duress_cloud_heading	የአደጋ ጊዜ ሰርቨር መግቢያ (ባለቤት ብቻ)
+duress_cloud_help	እንደ አደጋ ጊዜ ፒን ያለ ጸጥ ያለ ማጥፋት፣ ለደመና / ሰርቨር የተጠቃሚ ስም እና የይለፍ ቃል። ይህ መግቢያ በማገናኘት ላይ ጥቅም ላይ ከዋለ፣ የንግድ መዝገቦች ያለ ምንም ጥያቄ ይጠፋሉ፣ መግቢያውም የተሳካ ይመስላል። ከተለመደው የደመና ኢሜይልዎ ወይም ከሠራተኞች መግቢያ ጋር መመሳሰል የለበትም።
+duress_cloud_user_ph	የአደጋ ጊዜ የተጠቃሚ ስም ወይም ኢሜይል
+duress_cloud_password_ph	የአደጋ ጊዜ የይለፍ ቃል (6+)
+duress_cloud_confirm_ph	የይለፍ ቃሉን እንደገና ያስገቡ
+save_duress_cloud	የአደጋ ጊዜ ሰርቨር መግቢያ አስቀምጥ
+clear_duress_cloud	የአደጋ ጊዜ ሰርቨር መግቢያ አጥፋ
+duress_cloud_on	የአደጋ ጊዜ ሰርቨር መግቢያ በርቷል
+duress_cloud_off	የአደጋ ጊዜ ሰርቨር መግቢያ ጠፍቷል
+duress_cloud_saved	የአደጋ ጊዜ ሰርቨር መግቢያ ተቀምጧል
+duress_cloud_cleared	የአደጋ ጊዜ ሰርቨር መግቢያ ጠፍቷል
+cloud_wipe_policy_heading	ከምትኬ ማጥፋት በኋላ ደመና
+cloud_wipe_policy_help	ሆን ተብሎ ለሚደረግ ታሪክ አጽዳ / የንግድ መዝገቦች ብቻ — ለአደጋ ጊዜ መክፈቻ አይደለም። ደመናውን ያቆዩና ከመመለስ በፊት ይጠይቁ፤ ደመናውን ያቆዩና በራስ-ሰር ይመልሱ፤ ወይም የዚህን ሱቅ የደመና ማስታወሻ ይሰርዙ (ሲያጠፉ DELETE CLOUD ይተይቡ)።
+cloud_wipe_pause	ደመና ይቆይ · ጠይቅ
+cloud_wipe_auto	ደመና ይቆይ · መልስ
+cloud_wipe_delete	ደመናውንም ሰርዝ
+cloud_wipe_confirm_ph	ደመናን ከሰረዙ DELETE CLOUD ይተይቡ
+cloud_restore_btn	ከደመና መልስ
+cloud_fresh_btn	አዲስ ሱቅ ጀምር
+cloud_wipe_policy_saved	የደመና ማጥፋት ፖሊሲ ተቀምጧል
 upi_amount_ph	የ UPI መጠን
 void	ሰርዝ
 write_off_ap	AP ሰርዝ

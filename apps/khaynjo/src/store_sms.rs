@@ -6,20 +6,26 @@
 
 use super::Store;
 use crate::notify::NotifyOutboxRow;
-use crate::sms_gateway::{self, DrainSummary, OutboxWrite, SmsTransport, PASS_LIMIT};
-use rusqlite::params;
+use crate::sms_gateway::{self, DrainSummary, Handoff, OutboxWrite, SmsTransport, PASS_LIMIT};
+use rusqlite::{params, OptionalExtension};
 
 /// How a handed-over row is told apart in SQL: the worker writes the phone's
 /// message id into the payload under this key (`sms_gateway::with_handoff`).
 const HANDED: &str = "%\"sms_gateway_id\"%";
 
+/// When a row was handed to the phone (`sms_handed_at` in its payload, see
+/// `sms_gateway::with_handoff`); NULL when it never was or the payload is not
+/// JSON. No column of its own: the schema stays as it is.
+const HANDED_AT: &str =
+    "CASE WHEN json_valid(payload_json) THEN json_extract(payload_json, '$.sms_handed_at') END";
+
 impl Store {
-    fn sms_rows(&self, sql_where: &str, order: &str) -> Result<Vec<NotifyOutboxRow>, String> {
+    fn sms_rows(&self, sql_where: &str, order_by: &str) -> Result<Vec<NotifyOutboxRow>, String> {
         let sql = format!(
             "SELECT id, created_at, channel, to_addr, template_key, payload_json, status, last_error
              FROM notify_outbox
              WHERE channel IN ('sms', 'whatsapp_or_sms') AND {sql_where}
-             ORDER BY created_at {order}
+             ORDER BY {order_by}
              LIMIT ?2"
         );
         let mut stmt = self.conn.prepare(&sql).map_err(|e| e.to_string())?;
@@ -41,24 +47,46 @@ impl Store {
     }
 
     /// One pass's work: rows to hand to the phone (oldest first), rows the
-    /// phone still holds in its own queue (oldest first), and the newest rows
-    /// that are sent and may still get a delivery report. Each lot has its
-    /// own limit — twenty sent rows must not hide the twenty-first to send.
-    /// `sms_gateway::plan` decides what, if anything, is done with each.
+    /// phone still holds in its own queue (oldest first), and the rows handed
+    /// over last that are sent and may still get a delivery report — a sent
+    /// row is followed for two minutes from its handoff, whenever it was
+    /// written. Each lot has its own limit — twenty sent rows must not hide
+    /// the twenty-first to send. `sms_gateway::plan` decides what, if
+    /// anything, is done with each.
     pub(crate) fn list_sms_work(&self) -> Result<Vec<NotifyOutboxRow>, String> {
         let mut rows = self.sms_rows(
             "lower(status) IN ('', 'queued') AND payload_json NOT LIKE ?1",
-            "ASC",
+            "created_at ASC",
         )?;
         rows.extend(self.sms_rows(
             "lower(status) IN ('', 'queued', 'submitting') AND payload_json LIKE ?1",
-            "ASC",
+            "created_at ASC",
         )?);
         rows.extend(self.sms_rows(
             "lower(status) = 'submitted' AND payload_json LIKE ?1",
-            "DESC",
+            &format!("{HANDED_AT} DESC, created_at DESC"),
         )?);
         Ok(rows)
+    }
+
+    /// The row still waits to be handed to the phone: there, queued, and
+    /// with no phone message id (what `sms_gateway::plan` hands over). A
+    /// pass asks again just before each handoff: a wipe, or another pass,
+    /// may have changed the row since the pass read it.
+    pub(crate) fn sms_row_still_to_hand(&self, id: &str) -> Result<bool, String> {
+        let row = self
+            .conn
+            .query_row(
+                "SELECT status, payload_json FROM notify_outbox WHERE id = ?1",
+                params![id],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?;
+        Ok(row.is_some_and(|(status, payload)| {
+            matches!(status.trim().to_ascii_lowercase().as_str(), "" | "queued")
+                && sms_gateway::gateway_id(&payload).is_none()
+        }))
     }
 
     pub(crate) fn write_sms_row(&self, id: &str, write: &OutboxWrite) -> Result<(), String> {
@@ -97,9 +125,19 @@ impl Store {
     /// itself uses `sms_gateway::drain_open_shop`, which does not keep the
     /// books open while the phone is asked.
     pub fn drain_sms_outbox(&self, transport: &dyn SmsTransport, now: i64) -> Result<DrainSummary, String> {
-        sms_gateway::drain_rows(self.list_sms_work()?, transport, now, |id, wrote| {
-            self.write_sms_row(id, wrote).map(|()| true)
-        })
+        sms_gateway::drain_rows(
+            self.list_sms_work()?,
+            transport,
+            now,
+            |row| {
+                Ok(if self.sms_row_still_to_hand(&row.id)? {
+                    Handoff::Go
+                } else {
+                    Handoff::SkipRow
+                })
+            },
+            |id, wrote| self.write_sms_row(id, wrote).map(|()| true),
+        )
     }
 }
 
@@ -295,6 +333,78 @@ mod tests {
         assert_eq!(row.status, "failed");
         assert_eq!(row.last_error, "No SIM");
         assert_eq!(store.drain_sms_outbox(&phone, NOW + 3624).unwrap(), DrainSummary::default());
+    }
+
+    /// A sent message is followed for two minutes from its handoff, so the
+    /// sent lot is the latest handed over — not the latest written. Here a
+    /// message written early is handed over only now, after twenty written
+    /// later went out long ago: it must still be asked about.
+    #[test]
+    fn the_sent_lot_is_the_latest_handed_over() {
+        let store = Store::open_path(&temp_db()).unwrap();
+        let sent = |n: u32, handed: i64| NotifyOutboxRow {
+            status: "submitted".into(),
+            payload_json: sms_gateway::with_handoff(
+                &serde_json::json!({ "message": format!("Bill {n}") }).to_string(),
+                &format!("gw-{n}"),
+                handed,
+            ),
+            ..queued(n, "sms", "919800000000", "")
+        };
+        store.queue_notify(&sent(1, NOW - 5)).unwrap();
+        for n in 100..120 {
+            store.queue_notify(&sent(n, NOW - 3600)).unwrap();
+        }
+        // A payload that is not JSON does not stop the look.
+        store
+            .queue_notify(&NotifyOutboxRow {
+                status: "submitted".into(),
+                payload_json: "plain text \"sms_gateway_id\"".into(),
+                ..queued(200, "sms", "919800000000", "")
+            })
+            .unwrap();
+        let phone = Script::phone();
+        store.drain_sms_outbox(&phone, NOW).unwrap();
+        assert_eq!(phone.polls.lock().unwrap().as_slice(), ["gw-1"]);
+    }
+
+    /// A pass looks at each row again just before handing it over. While the
+    /// first went out, another pass handed the second one over and a wipe
+    /// removed the third: only the first and the fourth reach the phone.
+    #[test]
+    fn a_row_changed_or_wiped_during_a_pass_is_not_handed_over() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        for n in 1..=4 {
+            store.queue_notify(&queued(n, "sms", "919800000000", &format!("Bill {n}"))).unwrap();
+        }
+        struct Meddling {
+            path: PathBuf,
+            phone: Script,
+        }
+        impl SmsTransport for Meddling {
+            fn accept(&self, to: &str, body: &str, key: &str) -> Result<GatewayMessage, SmsSendError> {
+                if key == "row-0001" {
+                    let other = Store::open_path(&self.path).unwrap();
+                    let handed = sms_gateway::with_handoff(r#"{"message":"Bill 2"}"#, "gw-elsewhere", NOW);
+                    other
+                        .conn
+                        .execute(
+                            "UPDATE notify_outbox SET status = 'submitted', payload_json = ?1 WHERE id = 'row-0002'",
+                            params![handed],
+                        )
+                        .unwrap();
+                    other.conn.execute("DELETE FROM notify_outbox WHERE id = 'row-0003'", []).unwrap();
+                }
+                self.phone.accept(to, body, key)
+            }
+            fn poll(&self, id: &str) -> Result<GatewayMessage, SmsSendError> {
+                self.phone.poll(id)
+            }
+        }
+        let meddling = Meddling { path: path.clone(), phone: Script::phone() };
+        store.drain_sms_outbox(&meddling, NOW).unwrap();
+        assert_eq!(meddling.phone.accepts.lock().unwrap().as_slice(), ["row-0001", "row-0004"]);
     }
 
     #[test]
