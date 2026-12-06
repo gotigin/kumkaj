@@ -376,9 +376,10 @@ In this order:
 6. Words, once they are final: translate the new app and site texts (and, if
    the owner says so, the 20 older English cloud texts in Khaynjo) in all 110
    packs.
-7. Docs that still say "Steady+" for Cloud SMS (`SMS_MESSAGING.md`, the plan):
-   the fixed Steady / Swift / Priority plans were replaced by
-   configure-your-own live cloud; the gate is "live cloud or Custom".
+7. ~~Docs that still say "Steady+" for Cloud SMS~~ — `SMS_MESSAGING.md` and
+   two stale status words in the vision corrected 2026-12-06 (the gate is
+   "live cloud or Custom"). The plan file outside the repo still says
+   "Steady+".
 
 Not for an agent without the owner: WhatsApp through Connect beyond the server
 gate (Wadhu has not written the onboarding, status, template or relay

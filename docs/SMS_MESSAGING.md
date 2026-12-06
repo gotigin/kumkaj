@@ -19,17 +19,34 @@ its own phone. When several gateways answer on the Wi-Fi, the Allow code
 picks the phone — only the one showing it accepts.
 
 What the drain picks up today includes: Khaynjo, Kirano and Tabiyat — the bill
-text of a sale with a customer phone, and CRM messages; Moklanjo — the
+text of a sale with a customer phone (sent as plain text, from the shop
+device only, and not a second time while the first still waits), and CRM
+messages; Moklanjo — the
 booking alert of a consignment booked with a notify phone. Moklanjo's
 alert text still ends with the LAN-only path `Track: /track/<awb>`, which
 a customer cannot open — the wording / a public tracking address is an
 open owner decision before a desk pairs a phone for real.
 
+**How a message is followed.** The worker hands a queued SMS to the phone
+with the outbox row id as the key (the phone answers a repeat of the same
+key with the same message — nothing goes out twice), then asks the phone
+about it until it is through the radio (`submitted`) or refused (`failed`).
+The gateway does not report `delivered` yet, so a `submitted` message is
+asked about for two minutes and then left as it is; a message the paired
+phone does not know (another phone was paired since) is settled as
+`indeterminate` and never sent again. Messages to hand over, messages still
+on the phone and sent messages are taken as three separate lots, so sent
+ones can never hold up new ones (they did, after twenty, until 2026-12-06).
+A pass ends at the first call the phone does not answer.
+
 Checked 2026-12-06 in each of the four apps against the SMS Gateway
 service itself running on a desktop (no SIM): pair with a wrong and a
 right code, accept with the outbox row id as the idempotency key, status
 written back to the outbox, a row with no text failed locally, an email
-row left alone, Forget phone (new SMS stays queued). **Not yet checked:**
+row left alone, Forget phone (new SMS stays queued); and 26 queued messages,
+all 26 handed over in order (the desktop gateway has no radio, so each
+ended `failed` with its own reason — the real-phone case, sent messages
+that stay `submitted`, is covered by a unit test). **Not yet checked:**
 a message leaving a real phone with a SIM (the delivered status has unit
 tests only); the Android builds. USB modem,
 Bluetooth send, and hosted Cloud SMS are still **Planned** everywhere.
@@ -77,7 +94,7 @@ for send.
 
 | Approach | Idea | Notes |
 |----------|------|-------|
-| **Third-party SMS gateway provider** | Optional **Kumkaj Cloud SMS Service**: send through Kumkaj Cloud and a contracted SMS provider (or a shop-chosen supported gateway where that product shape exists). | **No Android phone / modem** needs to stay connected. Desktop and other clients that can reach Cloud can send. Commercial shape: **per SMS**, **prepaid credits**, or **plan bundle** — requires Steady+ cloud membership ([`CLOUD_PLANS.md`](CLOUD_PLANS.md), vision §21). Requires internet and compliance with messaging regulations (opt-in, TRAI/DND where relevant, content rules). |
+| **Third-party SMS gateway provider** | Optional **Kumkaj Cloud SMS Service**: send through Kumkaj Cloud and a contracted SMS provider (or a shop-chosen supported gateway where that product shape exists). | **No Android phone / modem** needs to stay connected. Desktop and other clients that can reach Cloud can send. Commercial shape: **per SMS**, **prepaid credits**, or **plan bundle** — requires **live cloud** (any configuration) or **Custom** — the fixed Steady / Swift / Priority plans are gone ([`CLOUD_PLANS.md`](CLOUD_PLANS.md) § Gate for other paid services, vision §21). Requires internet and compliance with messaging regulations (opt-in, TRAI/DND where relevant, content rules). |
 
 Cloud SMS enhances delivery; it must never hold local books or the
 outbox hostage if Cloud billing stops (vision §22). Unsent intents can
