@@ -212,8 +212,13 @@ cloud code)**
     `pg_a_device_id_on_two_shops_is_registered_for_each` (both failed first).
     The migration was also applied by hand to a database that already held
     a re-pointed device and a stale lease.
-16. A support-only credit can be used by two checkouts made before either is
-    paid.
+16. ~~A support-only credit can be used by two checkouts made before either is
+    paid.~~ **Fixed 2026-12-06:** the checkout row is written before the
+    gateway is asked (`db::reserve_checkout`, one transaction with the
+    account locked) and a credit is promised to one pending checkout at a
+    time; a retry for the same shop closes the older attempt; a checkout the
+    gateway could not start frees it. Test
+    `pg_a_support_credit_is_promised_to_one_pending_checkout` (failed first).
 17. Smaller: ~~the Paddle transaction id goes into a URL unescaped~~ (**fixed
     2026-12-06**, `paddle::is_transaction_id`); raw database
     errors reach the client; sync errors are plain text, so the app cannot
@@ -270,8 +275,8 @@ copies the link.
   commit per fix, each test first: the price overflow (11), destroy keeps
   the paid term (14), the transaction id and the writer lease (17), payment
   activation in one transaction and once per checkout (12, 13), per-shop
-  event and device keys (15). Open:
-  16 and the rest of 17. The agreed shape of each
+  event and device keys (15), the support credit (16). Open:
+  the rest of 17. The agreed shape of each
   fix is in § Fix shapes below.
 
 ## Fix shapes already worked out
@@ -459,8 +464,8 @@ After the fix was ported to the other three (same day, logs in
 - "no-print check clean" in the three; "lock-guard scan clean" in all four;
   the binaries of all four build.
 - khaynjo-cloud after its fixes: `cargo test` "test result: ok. 15
-  passed; 0 failed; 10 ignored"; on a fresh throwaway Postgres, `-- --ignored
-  pg_`: "test result: ok. 10 passed; 0 failed".
+  passed; 0 failed; 11 ignored"; on a fresh throwaway Postgres, `-- --ignored
+  pg_`: "test result: ok. 11 passed; 0 failed".
 
 - khaynjo, full suite after its fix: library "test result: FAILED. 538
   passed; 1 failed; 5 ignored; 0 measured; 0 filtered out; finished in
@@ -556,8 +561,10 @@ Do next, in the tracker's order (§ "Left — an agent can do it"):
    26 messages). Nothing left there for an agent.
 2. The lock-screen cloud sign-in no longer opens a shop without its PIN (all
    four apps; tracker § Fix shapes). Nothing left there for an agent.
-3. Cloud service hardening — item 16 and the rest of 17 are
-   open (11–15 and parts of 17 are done) — test first, then the HTTP smoke
+3. Cloud service hardening — the rest of item 17 is open (error bodies
+   with codes, a readable per-shop entitlement, the gate on fingerprint,
+   the messaging rule, the HTTP smoke script; 11–16 are done) — test first,
+   then the HTTP smoke
    on the isolated stack.
 4. Khaynjo app cloud fixes, then the Khaynjo site.
 Report test verdicts verbatim and say what was not run. When everything an

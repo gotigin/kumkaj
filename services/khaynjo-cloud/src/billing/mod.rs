@@ -167,16 +167,26 @@ pub async fn start_checkout(
         ));
     }
 
-    let checkout_cfg = CheckoutConfig {
-        quota_gb,
-        speed_mbps,
-        price_inr_paise: list_paise,
-        support_credit_paise: support_credit,
-    };
-
+    // The row is written before the gateway is asked: it is what holds a
+    // support credit for this checkout (`db::reserve_checkout`).
     let checkout_id = Uuid::new_v4();
+    let (list_paise, support_credit) = db::reserve_checkout(
+        pool,
+        checkout_id,
+        account.account_id,
+        plan_id,
+        provider.as_str(),
+        &CheckoutConfig {
+            quota_gb,
+            speed_mbps,
+            price_inr_paise: list_paise,
+            support_credit_paise: support_credit,
+        },
+        books_id,
+    )
+    .await?;
     let created = match provider {
-        Provider::Mock => mock::create_checkout(cfg, checkout_id, account, &plan).await?,
+        Provider::Mock => mock::create_checkout(cfg, checkout_id, account, &plan).await,
         Provider::Paddle => {
             paddle::create_checkout(
                 cfg,
@@ -189,22 +199,18 @@ pub async fn start_checkout(
                 support_credit,
                 books_id,
             )
-            .await?
+            .await
         }
     };
-
-    db::insert_checkout(
-        pool,
-        checkout_id,
-        account.account_id,
-        plan_id,
-        provider.as_str(),
-        &created.external_id,
-        &created.url,
-        &checkout_cfg,
-        books_id,
-    )
-    .await?;
+    let created = match created {
+        Ok(created) => created,
+        Err(e) => {
+            // Free what the row reserved; the customer starts again.
+            let _ = db::fail_checkout(pool, checkout_id).await;
+            return Err(e);
+        }
+    };
+    db::finish_checkout_start(pool, checkout_id, &created.external_id, &created.url).await?;
 
     let transaction_id = match provider {
         Provider::Paddle => Some(created.external_id.clone()),

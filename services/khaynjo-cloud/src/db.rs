@@ -287,6 +287,9 @@ pub async fn plan_by_id(pool: &PgPool, plan_id: &str) -> Result<Option<PlanRow>,
     Ok(row.as_ref().map(plan_from_row))
 }
 
+/// A checkout row written directly (tests; the service goes through
+/// `reserve_checkout`).
+#[cfg(test)]
 pub async fn insert_checkout(
     pool: &PgPool,
     checkout_id: Uuid,
@@ -319,6 +322,110 @@ pub async fn insert_checkout(
     .bind(books_id)
     .execute(pool)
     .await?;
+    Ok(())
+}
+
+/// Write the pending checkout row before the gateway is asked, and settle
+/// what it may carry. Returns the price to charge and the support credit
+/// granted (paise).
+///
+/// A support credit is promised to one pending checkout of an account at a
+/// time (within a day): a second one — for another shop — pays the full
+/// price. Asking again for the same shop and offer is a retry: the older
+/// attempt is closed and the new one takes its place. One transaction, with
+/// the account's template row locked, so two checkouts started at the same
+/// moment are decided one after the other.
+pub async fn reserve_checkout(
+    pool: &PgPool,
+    checkout_id: Uuid,
+    account_id: Uuid,
+    plan_id: &str,
+    provider: &str,
+    cfg: &CheckoutConfig,
+    books_id: Option<Uuid>,
+) -> Result<(i64, i64), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT 1 FROM subscriptions WHERE account_id = $1 FOR UPDATE")
+        .bind(account_id)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query(
+        r#"
+        UPDATE billing_checkouts SET status = 'expired'
+        WHERE account_id = $1 AND status = 'pending' AND plan_id = $2
+          AND books_id IS NOT DISTINCT FROM $3
+        "#,
+    )
+    .bind(account_id)
+    .bind(plan_id)
+    .bind(books_id)
+    .execute(&mut *tx)
+    .await?;
+    let mut price = cfg.price_inr_paise;
+    let mut credit = cfg.support_credit_paise;
+    if credit > 0 {
+        let promised: bool = sqlx::query_scalar(
+            r#"
+            SELECT EXISTS(
+                SELECT 1 FROM billing_checkouts
+                WHERE account_id = $1 AND status = 'pending' AND support_credit_paise > 0
+                  AND created_at > now() - interval '24 hours'
+            )
+            "#,
+        )
+        .bind(account_id)
+        .fetch_one(&mut *tx)
+        .await?;
+        if promised {
+            price = price.saturating_add(credit);
+            credit = 0;
+        }
+    }
+    sqlx::query(
+        r#"
+        INSERT INTO billing_checkouts (
+            checkout_id, account_id, plan_id, provider, status, external_id, checkout_url,
+            quota_gb, speed_mbps, price_inr_paise, support_credit_paise, books_id
+        ) VALUES ($1, $2, $3, $4, 'pending', '', '', $5, $6, $7, $8, $9)
+        "#,
+    )
+    .bind(checkout_id)
+    .bind(account_id)
+    .bind(plan_id)
+    .bind(provider)
+    .bind(cfg.quota_gb)
+    .bind(cfg.speed_mbps)
+    .bind(price)
+    .bind(credit)
+    .bind(books_id)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok((price, credit))
+}
+
+/// The gateway answered: keep its id and the page to pay on.
+pub async fn finish_checkout_start(
+    pool: &PgPool,
+    checkout_id: Uuid,
+    external_id: &str,
+    checkout_url: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE billing_checkouts SET external_id = $2, checkout_url = $3 WHERE checkout_id = $1")
+        .bind(checkout_id)
+        .bind(external_id)
+        .bind(checkout_url)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
+/// The gateway could not start this checkout: it frees whatever it reserved.
+pub async fn fail_checkout(pool: &PgPool, checkout_id: Uuid) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE billing_checkouts SET status = 'failed' WHERE checkout_id = $1 AND status = 'pending'")
+        .bind(checkout_id)
+        .execute(pool)
+        .await?;
     Ok(())
 }
 
@@ -1372,6 +1479,57 @@ mod pg_tests {
                 .unwrap();
         assert_eq!(acct, owner);
         assert_eq!(label.as_deref(), Some("Counter"));
+    }
+
+    /// The unused part of a support-only year is taken off a live-cloud
+    /// price. The credit was worked out when a checkout was made and nothing
+    /// held it: two checkouts made before either was paid — two shops of one
+    /// account — both carried it, up to ₹3,000 off each.
+    #[tokio::test]
+    #[ignore = "needs Postgres: KHAYNJO_TEST_DATABASE_URL"]
+    async fn pg_a_support_credit_is_promised_to_one_pending_checkout() {
+        let pool = pool().await;
+        let owner = account(&pool).await;
+        let shop_a = book(&pool, owner).await;
+        let shop_b = book(&pool, owner).await;
+        let ask = CheckoutConfig {
+            quota_gb: Some(10),
+            speed_mbps: Some(2.5),
+            price_inr_paise: 650_000,
+            support_credit_paise: 250_000,
+        };
+        let reserve = |shop: Uuid| {
+            let (pool, ask) = (pool.clone(), ask.clone());
+            async move {
+                let id = Uuid::new_v4();
+                let got = reserve_checkout(&pool, id, owner, "live_cloud", "mock", &ask, Some(shop))
+                    .await
+                    .unwrap();
+                (id, got)
+            }
+        };
+        let (first_a, got_a) = reserve(shop_a).await;
+        assert_eq!(got_a, (650_000, 250_000), "the first checkout carries the credit");
+        let (_, got_b) = reserve(shop_b).await;
+        assert_eq!(got_b, (900_000, 0), "a second pending checkout took the same credit again");
+
+        // Asking again for the same shop is a retry: the older attempt is
+        // closed and the new one carries the credit.
+        let (_, again_a) = reserve(shop_a).await;
+        assert_eq!(again_a, (650_000, 250_000));
+        assert_eq!(checkout_by_id(&pool, first_a).await.unwrap().unwrap().status, "expired");
+
+        // A checkout the gateway could not start frees the credit.
+        let other = account(&pool).await;
+        let theirs = book(&pool, other).await;
+        let failed = Uuid::new_v4();
+        reserve_checkout(&pool, failed, other, "live_cloud", "mock", &ask, Some(theirs)).await.unwrap();
+        fail_checkout(&pool, failed).await.unwrap();
+        let next = book(&pool, other).await;
+        let got = reserve_checkout(&pool, Uuid::new_v4(), other, "live_cloud", "mock", &ask, Some(next))
+            .await
+            .unwrap();
+        assert_eq!(got, (650_000, 250_000));
     }
 
     fn deny(http_status: u16, message: &'static str) -> SyncGate {
