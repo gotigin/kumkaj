@@ -459,7 +459,8 @@ In this order:
    app's sync round against the isolated API~~ — passed 2026-12-06 (§ Test
    verdicts).
 5. ~~Khaynjo site (items 18–19)~~ — done without new texts 2026-12-06,
-   checked headless against a stand-in API; a run against the isolated API is left.
+   checked headless against a stand-in API and against the isolated API
+   (§ Test verdicts).
 6. Words, once they are final: translate the new app and site texts (and, if
    the owner says so, the 20 older English cloud texts in Khaynjo) in all 110
    packs.
@@ -630,6 +631,19 @@ pulled back keeps the count on hand (8); another account cannot take the
 shop's id (409). Read back from the database: the account, the shop with
 its name, 2 events, a `live_cloud` entitlement.
 
+The Khaynjo site's real pages against that isolated API (same day, scratch
+script `target/ms-wave/site/smoke/real-api.mjs`: headless Chromium, the
+tracked `shop.js`, `account-app.js` bundled with a stand-in for Firebase
+Auth that hands the API a dev token, no outside host reachable): "REAL-API
+SITE RUN OK (15 checks)" — a shop registered as the app does it, opened by
+`/shop?books=<id in capitals>`, paid through its row's Checkout and mock
+completion, the line gone from the cart, and the API then reads that shop
+as `live_cloud`, `live`, 10 GB, 2.5 Mbps, `messaging_allowed: true`; an id
+the cloud does not know is refused ("Checkout failed", the line stays,
+nothing made); another account's hand-made link to the shop is refused and
+the shop's term does not move; no script error. Not covered: real Firebase
+Auth, the Paddle overlay, translated pages.
+
 Run these suites without `KUMKAJ_PRINT_SINK` in the environment: with
 `KUMKAJ_PRINT_SINK=off` two printer tests fail by design (they expect the
 test capture).
@@ -708,7 +722,9 @@ Khaynjo's sync round against an isolated API (passed; rerun it after any
 change to cloud_sync.rs: start the API as in § How to continue, then
 `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
 ./scripts/check-tests-never-print.sh khaynjo -- --lib -- --ignored
-against_a_local_cloud`).
+against_a_local_cloud`); the real site pages against that API (passed,
+15 checks; scratch script target/ms-wave/site/smoke/real-api.mjs, run with
+`API=http://127.0.0.1:<port> node real-api.mjs`).
 
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
@@ -718,9 +734,7 @@ have landed since this was written:
    2026-12-06 and write to target/ms-wave/review/{cloud,apps,site}.md — if
    those files exist, read them instead of reviewing again. Repair what is
    confirmed, each with a failing test first.
-2. The site in a headless browser against the isolated API instead of the
-   stand-in (scratch script of the site stage: target/ms-wave/site/smoke/run.mjs).
-3. Full suites of all four apps (the last full run is r12; the two
+2. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
