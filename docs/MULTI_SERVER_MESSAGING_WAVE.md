@@ -407,6 +407,49 @@ well).
 41. Low (older) — when `/v1/me` fails the visitor who came to pay is told
     nothing, and a later render can start the checkout by itself. → repair.
 
+*Apps* (all four unless named)
+
+42. **High — the cloud password stays on the lock screen after a failed or
+    cancelled sign-in** (no internet, a timeout, Cancel). The fields are one
+    set for the install; later anyone can tap Continue, and if it is the
+    shop's linked account the shop opens as Owner without a PIN. → repair:
+    the password is emptied on every answer, on Cancel and on every unlock.
+43. Medium — a sign-in is judged by who is unlocked **when its answer
+    arrives**: an unlock in those seconds (even the emergency PIN) links the
+    stranger's account. → repair: any unlock, lock or shop switch after a
+    sign-in started drops its answer.
+44. Medium — a held sign-in survives an explicit Lock and the Owner's own
+    cloud unlock, and the Owner's next PIN links the stranger. → repair: a
+    lock and every unlock that does not settle it drop it.
+45. Medium — Khaynjo: **stock rebuilt from the cloud never takes sales
+    off** (Clear history with "Keep cloud · restore", or a new device that
+    restores): a sale lowers stock here but reaches the cloud only as a sale,
+    and a pulled sale changes no stock. → repair, as the sync spec says
+    ("stock on hand = sum of movements"): an imported sale or refund changes
+    stock as the same one made here does.
+46. Low — Khaynjo: on a Client till that kept a session from an older
+    build, the cloud loop is pointed back at the till's cache at the next UI
+    signal; "Cloud plans / shop" on a Client names the cache. → repair.
+47. Low — Khaynjo: a shop relinked to **another account** never syncs again
+    and nothing says so (409 every 20 s); a token renewal can write the old
+    account's session back. → repair the pacing and the race; **owner
+    decision:** what relinking a shop to another account means for its cloud
+    copy (the cloud keeps it under the first account).
+48. Low — Local SMS: an unlock can wait up to ~0.5 s for the SMS worker
+    (it is re-aimed while the app state is held). → repair.
+49. Low — Local SMS: Forget phone, or a wipe, does not stop a round already
+    handing messages over. → repair.
+50. Low — Local SMS: the "sent" lot is picked by creation time but followed
+    for two minutes from its handoff (no effect until the gateway reports
+    delivery). → repair.
+51. Low — Local SMS: messages that were queued in a restored backup are
+    handed over again (only the phone's memory of the key stops a second
+    send). **Owner decision:** what a queued message brought back by a
+    restore should do.
+52. Low — sign-in answers can be mixed up (Continue, Cancel, Continue with
+    another account) or lost; in Khaynjo a sync status can overwrite a
+    sign-in answer. → repair.
+
 **Older WhatsApp panel in Khaynjo** (Settings → WhatsApp, the shop's own Meta
 token; not part of this wave — listed so it is not lost): Test and Send block
 the UI thread for up to 45 s; the bill PDF shows `?` for ₹ and for any
@@ -452,6 +495,12 @@ copies the link.
   to break the fixes. Uncommitted changes under `services/khaynjo-cloud/` or
   `sites/` are that run's — look at them and run the tests before keeping
   them. Reports: `target/ms-wave/repair/`.
+- **Repairs of the app review** (items 42–52, without 51 and the relink
+  meaning in 47) — started 2026-12-06 as a second workflow run: one agent
+  per app at the same time (Khaynjo also 45–47), all four on the same fix
+  shapes, then an adversarial check of Khaynjo and one of the three
+  siblings, each running the full suites. Uncommitted changes under `apps/`
+  are that run's. Reports: `target/ms-wave/repair/apps-*.md`.
 
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of
@@ -882,10 +931,12 @@ have landed since this was written:
    catalog.test.mjs, check-shop-static.sh, bundles equal a fresh build, the
    scratch smokes in target/ms-wave/site/smoke/) and commit each track. Its
    reports: target/ms-wave/repair/.
-2. The app review (target/ms-wave/review/apps.md, if it exists — else run
-   one: the app-side changes since `e9a364d8`, SMS worker, lock-screen
-   sign-in, sync fixes, all four apps). Repair what is confirmed, test
-   first, in all four apps.
+2. The app repair run (items 42–52, § In progress). If `git status` shows
+   uncommitted changes under `apps/`, they are that run's: check them with
+   `./scripts/check-tests-never-print.sh <app> -- --no-fail-fast` (no
+   KUMKAJ_PRINT_SINK in the environment), `apps/<app>/scripts/check-lock-guards.sh`
+   and `./scripts/check-ui-translations.sh --app <app>`, then commit per app
+   or for all four. Reports: target/ms-wave/repair/apps-*.md.
 3. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
