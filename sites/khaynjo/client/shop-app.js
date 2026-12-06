@@ -3,9 +3,28 @@ import {
   CLOUD_CATALOG,
   PRICING,
   liveCloudPaise,
+  booksFieldKey,
+  cartKey,
+  siteProduct,
   formatInrPaise as formatInrPaiseEn,
 } from "./shop-catalog.js";
-import { isBooksId, mergeShopCartLine } from "../../_shared/shop/catalog.js";
+// Every rule of the cart and of the Books id is a pure function there
+// (catalog.test.mjs); this file only paints and stores.
+import {
+  addressWithout,
+  booksIdAtOpen,
+  booksIdToKeep,
+  checkoutParamsForLine,
+  cleanCartLines,
+  lineToPay,
+  mergeShopCartLine,
+  normalizeBooksId,
+  parseStoredCart,
+  removeCartLine,
+  serializeCart,
+  snapQuotaGb,
+  snapSpeedMbps,
+} from "../../_shared/shop/catalog.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,8 +45,7 @@ function priceText(paise) {
 const planTitle = (item) => T(`plan_${item.id}_title`, item.title);
 const planBlurb = (item) => T(`plan_${item.id}_blurb`, item.blurb);
 
-const PRODUCT =
-  (typeof window !== "undefined" && window.__KUMKAJ_PRODUCT__) || "khaynjo";
+const PRODUCT = siteProduct();
 const PRICES_READY =
   typeof window !== "undefined" ? window.__KUMKAJ_PRICES_READY__ !== false : true;
 const SUPPORT_MAIL =
@@ -36,7 +54,8 @@ const SUPPORT_MAIL =
 const ACCOUNT_HREF =
   (typeof window !== "undefined" && window.__KUMKAJ_ACCOUNT_HREF__) || "/account";
 
-const CART_KEY = `kumkaj.cloud.cart.${PRODUCT}.v4`;
+const CART_KEY = cartKey();
+const BOOKS_KEY = booksFieldKey();
 
 let memoryCart = null;
 let storageWarned = false;
@@ -53,31 +72,69 @@ function storageRefused(err) {
   );
 }
 
+/** The cart as lines the page can trust (whatever the store holds). */
 function loadCart() {
-  if (memoryCart) return memoryCart.slice();
-  let raw = null;
+  if (memoryCart) return cleanCartLines(memoryCart);
   try {
-    raw = localStorage.getItem(CART_KEY);
+    return parseStoredCart(localStorage.getItem(CART_KEY));
   } catch (err) {
     storageRefused(err);
-    return [];
-  }
-  try {
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
     return [];
   }
 }
 
 function saveCart(lines) {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(lines));
+    localStorage.setItem(CART_KEY, serializeCart(lines));
     memoryCart = null;
   } catch (err) {
     storageRefused(err);
-    memoryCart = lines.slice();
+    memoryCart = cleanCartLines(lines);
   }
+}
+
+/** The Books id kept for this tab (a reload keeps the field), "" when none. */
+function keptBooksId() {
+  try {
+    return sessionStorage.getItem(BOOKS_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+/** Keep a whole id, forget an emptied field, leave a half-typed one alone. */
+function keepBooksId(typed) {
+  const keep = booksIdToKeep(typed);
+  if (keep == null) return;
+  try {
+    if (keep) sessionStorage.setItem(BOOKS_KEY, keep);
+    else sessionStorage.removeItem(BOOKS_KEY);
+  } catch {
+    /* the field still holds it for this page */
+  }
+}
+
+/**
+ * The app opens the shop as `/shop?books=<id>`: the id goes into the Books id
+ * field and is kept for the tab; the parameter leaves the address, so a
+ * reload or a copied link does not carry it.
+ */
+function readBooksIdAtOpen() {
+  const search = window.location.search;
+  const id = booksIdAtOpen(search, keptBooksId());
+  if (new URLSearchParams(search).has("books")) {
+    try {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        addressWithout(window.location.href, ["books"])
+      );
+    } catch {
+      /* the address stays as it was */
+    }
+  }
+  if (id) keepBooksId(id);
+  return id;
 }
 
 function showMsg(el, text, kind) {
@@ -88,25 +145,27 @@ function showMsg(el, text, kind) {
   el.classList.toggle("shop-ok", kind === "ok");
 }
 
-function snapMbps(v) {
-  const half = Math.round(Number(v) / PRICING.stepSpeedMbps);
-  return Math.min(
-    PRICING.maxSpeedMbps,
-    Math.max(PRICING.minSpeedMbps, half * PRICING.stepSpeedMbps)
-  );
-}
-
-function snapGb(v) {
-  const n = Math.round(Number(v));
-  return Math.min(PRICING.maxQuotaGb, Math.max(PRICING.minQuotaGb, n));
-}
+// The sliders and the account page snap with the same two functions; the
+// sliders also stop at this site's maxima (PRICING here carries them).
+const snapMbps = (v) => snapSpeedMbps(v, PRICING);
+const snapGb = (v) => snapQuotaGb(v, PRICING);
 
 function liveLineLabel(gb, mbps, booksId) {
   const base = T("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps")
     .replace("{gb}", String(gb))
     .replace("{mbps}", String(mbps));
-  const id = String(booksId || "").trim();
+  const id = normalizeBooksId(booksId);
   return id ? `${base} · ${id.slice(0, 8)}` : base;
+}
+
+/** A cart line's words (text, never HTML). */
+function lineLabel(line) {
+  if (line.offer === "live_cloud") {
+    return liveLineLabel(line.quotaGb, line.speedMbps, line.booksId);
+  }
+  return planTitle(
+    CLOUD_CATALOG.find((p) => p.id === line.offer) || { id: line.offer, title: line.offer }
+  );
 }
 
 function paintCatalog() {
@@ -140,7 +199,7 @@ function paintCatalog() {
           <p class="shop-price" id="shop-live-price">${priceText(liveCloudPaise(liveGb, liveMbps))}</p>
           <p class="shop-hint">${T(
             "shop_configure_hint",
-            "Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 (ex-tax). Tax at checkout."
+            "Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout."
           )}</p>
         </div>
       `;
@@ -222,6 +281,7 @@ function wireConfigure(card) {
     liveGb = snapGb(gb.value);
     liveMbps = snapMbps(mbps.value);
     shopBooksId = String(books?.value || "").trim();
+    keepBooksId(shopBooksId);
     gb.value = String(liveGb);
     mbps.value = String(liveMbps);
     if (gbVal) gbVal.textContent = String(liveGb);
@@ -235,7 +295,7 @@ function wireConfigure(card) {
 
 function addToCart(line) {
   if (!PRICES_READY) return;
-  const booksId = String(line.booksId || shopBooksId || "").trim();
+  const booksId = normalizeBooksId(line.booksId || shopBooksId);
   const merged = mergeShopCartLine(loadCart(), { ...line, booksId });
   if (!merged.ok) {
     const booksInput = document.getElementById("shop-books-id");
@@ -258,25 +318,16 @@ function addToCart(line) {
   }
   saveCart(merged.lines);
   paintCart();
-  const label =
-    line.offer === "live_cloud"
-      ? liveLineLabel(line.quotaGb, line.speedMbps, booksId)
-      : planTitle(CLOUD_CATALOG.find((p) => p.id === line.offer) || { id: line.offer, title: line.offer });
   showMsg(
     $("shop-status"),
-    T("shop_in_cart", "{plan} is in your cart.").replace("{plan}", label),
+    T("shop_in_cart", "{plan} is in your cart.").replace("{plan}", lineLabel({ ...line, booksId })),
     "ok"
   );
 }
 
-function removeFromCart(index) {
-  const lines = loadCart();
-  if (index < 0 || index >= lines.length) {
-    saveCart([]);
-  } else {
-    lines.splice(index, 1);
-    saveCart(lines);
-  }
+/** Take this line out — the line itself, wherever it now sits in the cart. */
+function removeFromCart(line) {
+  saveCart(removeCartLine(loadCart(), line));
   paintCart();
 }
 
@@ -286,7 +337,7 @@ function paintCart() {
   const empty = $("shop-cart-empty");
   if (!root) return;
   const lines = loadCart();
-  root.innerHTML = "";
+  root.replaceChildren();
   if (!lines.length) {
     if (empty) empty.hidden = false;
     if (checkout) checkout.disabled = true;
@@ -294,32 +345,39 @@ function paintCart() {
   }
   if (empty) empty.hidden = true;
   if (checkout) checkout.disabled = !PRICES_READY;
-  lines.forEach((line, index) => {
+  for (const line of lines) {
     const row = document.createElement("div");
     row.className = "shop-cart-row";
-    const label =
-      line.offer === "live_cloud"
-        ? liveLineLabel(line.quotaGb, line.speedMbps, line.booksId)
-        : planTitle(
-            CLOUD_CATALOG.find((p) => p.id === line.offer) || {
-              id: line.offer,
-              title: line.offer,
-            }
-          );
-    row.innerHTML = `<strong>${label}</strong><span>${priceText(line.priceInrPaise)}</span>`;
+    const name = document.createElement("strong");
+    name.textContent = lineLabel(line);
+    const price = document.createElement("span");
+    price.textContent = priceText(line.priceInrPaise);
+    // Each line is paid on its own: the same word as the cart's one control.
+    const pay = document.createElement("button");
+    pay.type = "button";
+    pay.className = "btn btn-primary";
+    pay.textContent = T("shop_checkout", "Checkout");
+    pay.disabled = !PRICES_READY;
+    pay.addEventListener("click", () => goCheckout(line));
     const rm = document.createElement("button");
     rm.type = "button";
     rm.className = "btn btn-ghost";
     rm.textContent = T("shop_remove", "Remove");
-    rm.addEventListener("click", () => removeFromCart(index));
-    row.appendChild(rm);
+    rm.addEventListener("click", () => removeFromCart(line));
+    row.append(name, price, pay, rm);
     root.appendChild(row);
-  });
+  }
 }
 
-function goCheckout() {
+/**
+ * Pay one line on the account page. A line's own control passes that line;
+ * the cart's one control passes none and pays the first line. The account
+ * page takes the line out of the cart once its payment is confirmed.
+ */
+function goCheckout(wanted) {
   const lines = loadCart();
   if (!lines.length) {
+    paintCart();
     showMsg($("shop-status"), T("shop_cart_is_empty", "Cart is empty."), "error");
     return;
   }
@@ -334,28 +392,38 @@ function goCheckout() {
     );
     return;
   }
-  // Pay the first cart line; other lines stay for a later checkout.
-  const line = lines[0];
-  const u = new URL(ACCOUNT_HREF, window.location.origin);
-  u.searchParams.set("checkout", line.offer);
-  if (line.offer === "live_cloud") {
-    u.searchParams.set("gb", String(line.quotaGb));
-    u.searchParams.set("mbps", String(line.speedMbps));
+  const line = lineToPay(lines, wanted);
+  if (!line) {
+    // The row was painted before the line left the cart (paid, or removed in
+    // another tab): show the cart as it is now.
+    paintCart();
+    return;
   }
-  if (isBooksId(line.booksId)) {
-    u.searchParams.set("books", line.booksId);
+  const u = new URL(ACCOUNT_HREF, window.location.origin);
+  for (const [name, value] of checkoutParamsForLine(line)) {
+    u.searchParams.set(name, value);
   }
   window.location.href = u.pathname + u.search + u.hash;
 }
 
 function boot() {
+  shopBooksId = readBooksIdAtOpen();
   paintCatalog();
   paintCart();
   window.addEventListener("site:i18n", () => {
     paintCatalog();
     paintCart();
   });
-  $("shop-checkout")?.addEventListener("click", goCheckout);
+  // The cart changes outside this page too: the account page takes a paid
+  // line out, another tab adds or removes. Show it as it is when the page
+  // comes back (also from the back/forward cache) or the store changes.
+  window.addEventListener("pageshow", (ev) => {
+    if (ev.persisted) paintCart();
+  });
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === null || ev.key === CART_KEY) paintCart();
+  });
+  $("shop-checkout")?.addEventListener("click", () => goCheckout());
   $("shop-clear")?.addEventListener("click", () => {
     saveCart([]);
     paintCart();

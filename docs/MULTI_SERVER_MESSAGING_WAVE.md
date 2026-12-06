@@ -276,18 +276,50 @@ cloud code)**
 
 **Khaynjo site**
 
-18. The built pages (`static/js/shop.js`, `account.js`) are older than their
-    sources and do not send the shop id — a live-cloud checkout is refused
-    until they are rebuilt (`npm run build` in `sites/khaynjo`; it rewrites
-    those tracked files).
-19. A shop is picked by typing its 36-character id by hand; Checkout pays the
-    first cart line only and never removes it (the next Checkout pays the same
-    shop again); the account page shows one plan for the whole account;
-    refusals show only "Checkout failed"; a visitor who signs in during
-    checkout is sent back to the shop.
+18. ~~The built pages (`static/js/shop.js`, `account.js`) are older than their
+    sources and do not send the shop id.~~ **Fixed 2026-12-06:** rebuilt; a
+    fresh build of each source is byte-equal to the tracked bundle (rebuild
+    with `npm run build` in `sites/khaynjo` and check `git status` shows
+    nothing new). `sites/khaynjo/public/` (the staged copy) still holds the
+    old bundles until the next `preview-web.sh` / deploy copies them.
+19. A shop is picked by typing its 36-character id by hand; ~~Checkout pays
+    the first cart line only and never removes it (the next Checkout pays the
+    same shop again)~~; the account page shows one plan for the whole
+    account; refusals show only "Checkout failed"; ~~a visitor who signs in
+    during checkout is sent back to the shop~~. **Fixed 2026-12-06, without
+    new texts:** the app's "Cloud plans / shop" link (`/shop?books=<id>`)
+    fills the shop's id, keeps it for the tab and takes it out of the
+    address; each cart line has its own Checkout (the existing "Checkout"
+    text) and a paid line leaves the cart (after the mock completion or
+    Paddle's confirm, not on a refusal); Remove takes the line itself, not
+    its row number (two tabs); a shop id is one shop in any letter case;
+    cart rows are built as page elements, never from stored text, and a
+    stored cart is checked when read; a sign-in during checkout stays on the
+    account page and pays once; the checkout request leaves the address only
+    once the cloud has answered; quota and speed are snapped like the
+    sliders. Checked: `catalog.test.mjs` (tests for each rule) and a scratch
+    headless-browser run of the real pages against a stand-in API — 63
+    checks pass, and 27 of them fail on the pages built from the old sources
+    (`target/ms-wave/site/site.md`). **Still open, all need words or an owner
+    choice:** picking from a list of the account's shops (the list route now
+    carries each shop's entitlement); one plan per shop on the account page;
+    the cloud's reason instead of "Checkout failed" (the codes now exist);
+    the support-only card using the id typed for live cloud; slider maxima
+    on the account page; support-only cart lines carry no shop tag, so two
+    of them read the same.
 20. 19 new site texts are English stand-ins in all 110 packs and 8 changed
     ones keep old translations (five still say Steady / Swift / Priority);
-    four `khaynjo-site` locale tests are expected red (not run).
+    the live-cloud blurb in `client/shop-catalog.js` ("…for one shop. … Add
+    another line for each extra shop.") is longer than its EN row, so other
+    languages miss the sentence on how to buy for a second shop. `cargo test
+    -p khaynjo-site` 2026-12-06: "test result: FAILED. 27 passed; 3 failed"
+    — `keys_are_unique_and_english_is_unique` ("duplicate English "Live
+    cloud""), `every_ui_string_is_keyed_or_skipped` (the `ui.rs` line "Shop
+    plans at /shop · sign in at /account" has no key) and
+    `every_catalogue_language_translates_every_key` ("19 rows still hold the
+    scaffold's English stand-in" in each pack). The fourth predicted red,
+    `html_and_script_copy_match_en`, passes since the shop page's empty-cart
+    line was set to its EN text.
 
 **Older WhatsApp panel in Khaynjo** (Settings → WhatsApp, the shop's own Meta
 token; not part of this wave — listed so it is not lost): Test and Send block
@@ -329,18 +361,17 @@ copies the link.
 - **Three pieces were in flight when this line was written (2026-12-06).** If
   `git status` shows uncommitted files, they are unfinished work of one of
   these — look before keeping or discarding (`git diff`, the tests):
-  1. `apps/` — Khaynjo's cloud fixes (items 5–10: the app reads the cloud's
-     refusal codes, pulled product changes keep the stock, wipe policy 2
-     restores, the sync loop wakes less, the shop link names the shop) and,
-     in all four apps, the workers pointed away when Client Mode opens.
+  1. ~~`apps/` — Khaynjo's cloud fixes (items 5–10) and, in all four apps,
+     the workers pointed away when Client Mode opens~~ — landed 2026-12-06
+     (`b009d7c0`, then the lock-screen commits `720ab97d`, `9f01e4fd`).
   2. ~~`services/khaynjo-cloud/` — the rest of item 17~~ — landed
      2026-12-06 (item 17). Report of that run:
      `target/ms-wave/cloud/contract.md`; its smoke stage stopped at a
      usage limit before writing a report, and the script it left was
      checked and run again by hand (§ Test verdicts).
-  3. `sites/khaynjo/client`, `sites/_shared/shop`, `sites/khaynjo/static/js`
-     — items 18–19 without new texts. Reports:
-     `target/ms-wave/site/{site,repair}.md`.
+  3. ~~`sites/khaynjo/client`, `sites/_shared/shop`, `sites/khaynjo/static/js`
+     — items 18–19 without new texts~~ — landed 2026-12-06 (items 18–19).
+     Report of that run: `target/ms-wave/site/site.md`.
 
 ## Fix shapes already worked out
 
@@ -426,8 +457,8 @@ In this order:
    landed: run the end-to-end test of the app's sync round against the
    isolated API (`cargo test -p kumkaj-khaynjo --lib -- --ignored
    against_a_local_cloud`, with `KHAYNJO_CLOUD_API_BASE` set to it).
-5. Khaynjo site (items 18–19), in a headless browser against the isolated
-   stack.
+5. ~~Khaynjo site (items 18–19)~~ — done without new texts 2026-12-06,
+   checked headless against a stand-in API; a run against the isolated API is left.
 6. Words, once they are final: translate the new app and site texts (and, if
    the owner says so, the 20 older English cloud texts in Khaynjo) in all 110
    packs.
@@ -654,28 +685,24 @@ tracker in the same commit; never amend or force-push; never deploy.
 Done, nothing left for an agent: Local SMS in all four apps (items 1–3);
 the lock-screen sign-in (item 4); Khaynjo's app-side cloud fixes (items
 5–9, 10 in its first wordless form); the cloud service hardening (items
-11–17, smoke 88/88 on an isolated stack).
+11–17, smoke 88/88 on an isolated stack); the site's checkout fixes
+without new texts (items 18–19; a headless run of the real pages against a
+stand-in API, 63 checks).
 
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
-1. Site (items 18–19). If `git status` shows changes under `sites/`, they
-   are a finished but unreviewed agent stage (report:
-   target/ms-wave/site/site.md): run `node sites/_shared/shop/catalog.test.mjs`
-   and `scripts/check-shop-static.sh`, rebuild the bundles
-   (`npm run build:shop`, `build:account`, `build:firebase` in sites/khaynjo)
-   and check git shows no further change, then commit.
-2. Cloud: a push from a device not registered for the shop must be refused
+1. Cloud: a push from a device not registered for the shop must be refused
    (`device_not_registered`, end of item 17) — test first.
-3. Independent reviews (fresh agents, given the diff, not conclusions): the
+2. Independent reviews (fresh agents, given the diff, not conclusions): the
    cloud service change since `e9a364d8`; the site change; the app-side
    changes (SMS worker, lock-screen sign-in, sync fixes). Repair what is
    confirmed, each with a failing test first.
-4. Khaynjo's sync round against an isolated API: start the API (tracker §
+3. Khaynjo's sync round against an isolated API: start the API (tracker §
    How to continue), then `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:<port>
    cargo test -p kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`.
-5. The site in a headless browser against the isolated stack (a scratch
-   script from the site stage: target/ms-wave/site/smoke/run.mjs).
-6. Full suites of all four apps (the last full run is r12; the two
+4. The site in a headless browser against the isolated API instead of the
+   stand-in (scratch script of the site stage: target/ms-wave/site/smoke/run.mjs).
+5. Full suites of all four apps (the last full run is r12; the two
    lock-screen commits after it were checked by their own tests and the
    shell + integration targets only).
 Report test verdicts verbatim and say what was not run. When everything an
