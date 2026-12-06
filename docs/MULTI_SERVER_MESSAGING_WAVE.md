@@ -522,6 +522,44 @@ price, no rule for local versus cloud).
   made without it.
 - Merge this branch into `main`.
 
+### The owner's test round (proposed 2026-12-06)
+
+What the agents cannot test. The safe steps come first; nothing here calls
+AWS or live billing unless the step says so.
+
+1. **Local SMS with a real SIM** — any one app first, then the other three.
+   An Android phone with a SIM running Wadhu's SMS Gateway, on the shop
+   Wi-Fi. Settings → Local SMS → type the Allow code the phone shows → Pair.
+   - Khaynjo, Kirano, Tabiyat: a sale with a customer phone → Share
+     WhatsApp → one SMS arrives, plain text (no printer marks). A second tap
+     while it waits sends nothing more.
+   - Moklanjo: book a consignment with a notify phone → the alert arrives
+     (it ends with the LAN-only `Track:` path — decision 1).
+   - Phone off, or off the Wi-Fi → the message waits; phone back → it
+     goes, once.
+   - Watch for: a message sent twice, one that never leaves, the counter
+     waiting for the phone.
+2. **Several shops on Android and on Windows** (each app): two shops, open
+   each, Remove one with its own Owner PIN, Owner wipe on the open one —
+   the other shop, its printers and its paired phone stay.
+3. **Your own dev stack (`./khaynjo-dev`)** — first copy the dev database
+   (`pg_dump` from the `khaynjo-cloud-db` container): at its next start the
+   API applies the migrations this volume has not seen, up to 0010, which
+   changes the event, device and lease keys. Then:
+   - Khaynjo's lock screen: sign in with your account on a shop that is not
+     linked → the line asks for the Owner PIN; unlock with it → under the
+     account heading the shop shows your user name and the first 8 letters
+     of its cloud id. A sign-in with another account does not open the
+     shop.
+   - "Cloud plans / shop" opens the shop page with that shop filled in →
+     the Checkout on its row → Paddle sandbox: pay, cancel, decline. After
+     pay the line leaves the cart, and the app's next round syncs.
+   - A second shop on the same account: buy for it separately; each keeps
+     its own term.
+4. **Rebuild `dist/`** and try the packages — nothing in `dist/` was rebuilt
+   in this wave.
+5. **The decisions above** — most need a sentence or two.
+
 ## Test verdicts
 
 2026-12-06, before the fixes listed above. Each app through
