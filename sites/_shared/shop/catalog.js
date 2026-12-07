@@ -367,8 +367,15 @@ export function checkoutAnswerRefuses(httpStatus) {
   return checkoutAnswerSettles(status) && !(status >= 200 && status < 300);
 }
 
-/** How long a line being checked out stays marked for the other tabs. */
+/** How long a line being checked out stays marked for the other tabs, at most. */
 export const CHECKOUT_MARK_MS = 10 * 60 * 1000;
+
+/** A mark lapses this long after its tab last renewed it. The tab renews it
+ * every `CHECKOUT_MARK_RENEW_MS` while its checkout is open (a hidden tab's
+ * timers may run once a minute), so a tab that died without giving its line
+ * back holds it this long, not ten minutes. */
+export const CHECKOUT_MARK_LEASE_MS = 2 * 60 * 1000;
+export const CHECKOUT_MARK_RENEW_MS = 30 * 1000;
 
 /** Where the lines being checked out are marked (localStorage: every tab of
  * the site reads it). */
@@ -389,7 +396,7 @@ function isLineKey(key) {
 /**
  * The marks in force at `now`, from anything a store holds. A mark is a line
  * (`cartLineKey`), the tab that started its checkout, and when it ends — never
- * more than ten minutes ahead (a mark claiming more was not written by these
+ * more than one lease ahead (a mark claiming more was not written by these
  * pages). Of two marks for one line the later stays.
  */
 export function activeCheckoutMarks(value, now) {
@@ -398,7 +405,7 @@ export function activeCheckoutMarks(value, now) {
   for (const m of value) {
     if (!m || typeof m !== "object" || Array.isArray(m)) continue;
     if (!isLineKey(m.key) || !isShortText(m.tab, 100)) continue;
-    if (!isAmount(m.until) || m.until <= now || m.until > now + CHECKOUT_MARK_MS) continue;
+    if (!isAmount(m.until) || m.until <= now || m.until > now + CHECKOUT_MARK_LEASE_MS) continue;
     const at = out.findIndex((o) => o.key === m.key);
     if (at >= 0) out.splice(at, 1);
     out.push({ key: m.key, tab: m.tab, until: m.until });
@@ -426,19 +433,53 @@ export function serializeCheckoutMarks(marks) {
   );
 }
 
-/** The marks once this tab (`tab`) starts the checkout of `line` (its offer
- * and shop): marked until ten minutes from `now`. */
-export function markCheckoutLine(marks, line, tab, now) {
+/** The marks once this tab (`tab`) starts, or still has open, the checkout of
+ * `line` (its offer and shop) that it started at `since`: marked one lease
+ * from `now`, never past ten minutes from `since` (then no longer marked). */
+export function markCheckoutLine(marks, line, tab, now, since = now) {
   const current = activeCheckoutMarks(marks, now);
   const key = cartLineKey(line);
   if (!key || !isShortText(tab, 100)) return current;
-  return [...current.filter((m) => m.key !== key), { key, tab, until: now + CHECKOUT_MARK_MS }];
+  const until = Math.min(now + CHECKOUT_MARK_LEASE_MS, since + CHECKOUT_MARK_MS);
+  if (!(until > now)) return current.filter((m) => !(m.key === key && m.tab === tab));
+  return [...current.filter((m) => m.key !== key), { key, tab, until }];
 }
 
 /** The marks once `line` is paid or the cloud refused its checkout. */
 export function clearCheckoutMark(marks, line, now) {
   const key = cartLineKey(line);
   return activeCheckoutMarks(marks, now).filter((m) => m.key !== key);
+}
+
+/** Whether `tab`'s own mark for `line` is in force (not lapsed, not taken
+ * over by another tab or cleared). */
+export function checkoutMarkedBy(marks, line, tab, now) {
+  const key = cartLineKey(line);
+  if (!key) return false;
+  return activeCheckoutMarks(marks, now).some((m) => m.key === key && m.tab === tab);
+}
+
+/**
+ * The marks once `tab` gives up the checkout of `line`: the overlay closed
+ * without a payment, the payment failed, the billing setup, the account or
+ * the cloud could not be read or failed. Only its own mark goes — another
+ * tab's mark for the line stays — so the line is free for the other tabs at
+ * once. A tab that already left the line alone never starts it by itself
+ * later, so this brings back no second checkout from one sign-in (F4).
+ */
+export function releaseCheckoutMark(marks, line, tab, now) {
+  const current = activeCheckoutMarks(marks, now);
+  const key = cartLineKey(line);
+  if (!key || !isShortText(tab, 100)) return current;
+  return current.filter((m) => !(m.key === key && m.tab === tab));
+}
+
+/** The marks once page `tab` goes (`pagehide`: closed, reloaded or left):
+ * every mark it set goes, the other tabs' stay. */
+export function releaseTabCheckoutMarks(marks, tab, now) {
+  const current = activeCheckoutMarks(marks, now);
+  if (!isShortText(tab, 100)) return current;
+  return current.filter((m) => m.tab !== tab);
 }
 
 /**

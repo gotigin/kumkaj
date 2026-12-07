@@ -29,12 +29,17 @@ import {
 // cloud confirms them, where a sign-in goes back to) are pure functions shared
 // with the shop page (catalog.test.mjs); this file only calls them.
 import {
+  CHECKOUT_MARK_MS,
+  CHECKOUT_MARK_RENEW_MS,
   CHECKOUT_PARAMS,
   addPendingConfirm,
   addressWithout,
   autoCheckoutStep,
+  cartLineKey,
   checkoutAnswerRefuses,
   checkoutAnswerSettles,
+  checkoutMarkedBy,
+  checkoutOpenElsewhere,
   checkoutPayload,
   checkoutRequestFromSearch,
   clearCheckoutMark,
@@ -44,6 +49,8 @@ import {
   parsePendingConfirms,
   parseStoredCart,
   pendingConfirmsFor,
+  releaseCheckoutMark,
+  releaseTabCheckoutMarks,
   removePaidCartLine,
   returnPathAfterSignIn,
   serializeCart,
@@ -567,18 +574,79 @@ function writeCheckoutMarks(marks) {
   }
 }
 
+/** The lines this page is checking out (`cartLineKey` → the line and when
+ * its checkout started): their marks are renewed while held. */
+const heldMarks = new Map();
+let markRenewTimer = null;
+
+function stopRenewingMarks() {
+  if (markRenewTimer != null) clearInterval(markRenewTimer);
+  markRenewTimer = null;
+}
+
+/** Mark again the lines this page holds that `stillHeld(marks, line, now)`
+ * and that have not run their ten minutes; the others are no longer held. */
+function renewHeldMarks(stillHeld) {
+  const now = Date.now();
+  let marks = readCheckoutMarks();
+  for (const [key, held] of heldMarks) {
+    if (!stillHeld(marks, held.line, now) || now >= held.since + CHECKOUT_MARK_MS) {
+      heldMarks.delete(key);
+      continue;
+    }
+    marks = markCheckoutLine(marks, held.line, TAB_ID, now, held.since);
+  }
+  writeCheckoutMarks(marks);
+  if (!heldMarks.size) stopRenewingMarks();
+  else if (markRenewTimer == null) markRenewTimer = setInterval(renewCheckoutMarks, CHECKOUT_MARK_RENEW_MS);
+}
+
+/** A mark that lapsed, or was taken over or cleared by another tab, is no
+ * longer held. */
+function renewCheckoutMarks() {
+  renewHeldMarks((marks, line, now) => checkoutMarkedBy(marks, line, TAB_ID, now));
+}
+
 /** This tab checks `line` out: the other tabs do not start it by themselves
- * for ten minutes (`markCheckoutLine`). */
+ * while this page holds it, for ten minutes at most (`markCheckoutLine`). */
 function markCheckoutOpen(line) {
-  if (!line) return;
-  writeCheckoutMarks(markCheckoutLine(readCheckoutMarks(), line, TAB_ID, Date.now()));
+  const key = cartLineKey(line);
+  if (!key) return;
+  heldMarks.set(key, { line, since: heldMarks.get(key)?.since ?? Date.now() });
+  renewHeldMarks((marks, held, now) => cartLineKey(held) === key || checkoutMarkedBy(marks, held, TAB_ID, now));
+}
+
+/** This tab gave up the checkout of `line` (`releaseCheckoutMark`): the
+ * other tabs may start it at once. */
+function giveUpCheckoutMark(line) {
+  const key = cartLineKey(line);
+  if (!key) return;
+  heldMarks.delete(key);
+  if (!heldMarks.size) stopRenewingMarks();
+  writeCheckoutMarks(releaseCheckoutMark(readCheckoutMarks(), line, TAB_ID, Date.now()));
 }
 
 /** `line` was paid, or the cloud refused its checkout. */
 function forgetCheckoutMark(line) {
-  if (!line) return;
+  const key = cartLineKey(line);
+  if (!key) return;
+  heldMarks.delete(key);
+  if (!heldMarks.size) stopRenewingMarks();
   writeCheckoutMarks(clearCheckoutMark(readCheckoutMarks(), line, Date.now()));
 }
+
+// The page goes (closed, reloaded, left): its lines are free for the other
+// tabs. Kept in the back/forward cache, it marks them again when it comes
+// back with its checkout still open — unless another tab took one meanwhile.
+window.addEventListener("pagehide", (e) => {
+  stopRenewingMarks();
+  if (!e.persisted) heldMarks.clear();
+  writeCheckoutMarks(releaseTabCheckoutMarks(readCheckoutMarks(), TAB_ID, Date.now()));
+});
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted || !heldMarks.size) return;
+  renewHeldMarks((marks, line, now) => !checkoutOpenElsewhere(marks, line, TAB_ID, now));
+});
 
 /** Payments the gateway took that the cloud has not confirmed yet. */
 function readPendingConfirms() {
@@ -664,9 +732,13 @@ function judgeAutoCheckout(accountRead) {
  * (the cart or another tab may have changed while the account was read).
  * Until the cloud has answered the checkout call the request stays in the
  * address, so a reload asks again. */
-async function autoCheckout(user) {
+async function autoCheckout(user, markedLine) {
   const step = judgeAutoCheckout(true);
-  if (step.action !== "start") return;
+  if (step.action !== "start") {
+    // Not started after all: the line marked at the first look is given back.
+    giveUpCheckoutMark(markedLine);
+    return;
+  }
   const { line } = step;
   try {
     const cfgRes = await fetch(`${CLOUD_API_BASE}/v1/billing/config`, {
@@ -675,6 +747,7 @@ async function autoCheckout(user) {
     if (!cfgRes.ok) throw new Error(`Billing config HTTP ${cfgRes.status}`);
     const cfg = await cfgRes.json();
     if (!cfg.enabled) {
+      giveUpCheckoutMark(line);
       showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
@@ -685,6 +758,7 @@ async function autoCheckout(user) {
       null;
     if (!provider) {
       // Only the local mock is configured: to a customer, billing is off.
+      giveUpCheckoutMark(line);
       showError(T("acct_billing_off", "Billing is not enabled on the cloud API yet."));
       return;
     }
@@ -698,6 +772,7 @@ async function autoCheckout(user) {
     // The raw error is for developers (console); the customer reads it in
     // their language.
     console.warn("auto checkout:", err?.message || err);
+    giveUpCheckoutMark(line);
     showError(T("acct_checkout_failed", "Checkout failed"));
     setBusy(false);
   }
@@ -807,6 +882,7 @@ async function openPaddleOverlay(transactionId, billingCfg) {
           name === "checkout.payment.rejected"
         ) {
           window.__kumkajCheckoutFailed = true;
+          giveUpCheckoutMark(checkoutLine);
           // Paddle's own detail is English gateway text: console only.
           console.warn("paddle checkout:", name, ev?.error?.detail || ev?.data?.error?.detail || ev?.data?.message || "");
           showOk("");
@@ -820,6 +896,7 @@ async function openPaddleOverlay(transactionId, billingCfg) {
         }
         if (name === "checkout.closed") {
           setBusy(false);
+          if (!window.__kumkajCheckoutPaid) giveUpCheckoutMark(checkoutLine);
           if (!window.__kumkajCheckoutPaid && !window.__kumkajCheckoutFailed) {
             showOk("");
             showError(T("acct_checkout_closed", "Checkout closed — no payment completed. Your plan is unchanged."));
@@ -839,6 +916,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
   if (!user) return;
   setBusy(true);
   showError("");
+  let paying = null;
   try {
     const idToken = await user.getIdToken();
     const payload = checkoutPayload(
@@ -856,7 +934,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
     // What is being paid, as the shop's cart names it: offer, shop, and for
     // live cloud the quota and speed sent (a paid line leaves the cart only
     // as it was paid).
-    const paying = lineOfPayload(payload);
+    paying = lineOfPayload(payload);
     // The other tabs leave this line alone while it is being paid.
     markCheckoutOpen(paying);
     const [cfgRes, res] = await Promise.all([
@@ -932,6 +1010,7 @@ async function startCheckout(user, planId, provider, opts = {}) {
     throw new Error("Checkout did not return a usable payment session");
   } catch (err) {
     console.warn("checkout:", err?.message || err);
+    giveUpCheckoutMark(paying);
     showError(T("acct_checkout_failed", "Checkout failed"));
   } finally {
     setBusy(false);
@@ -1108,7 +1187,7 @@ async function syncCloudAccount(user) {
       els.cloudPlan.textContent = T("plan_free_title", "Free forever");
     }
     await paintBillingPlans(user, idToken, currentPlanId);
-    if (auto?.action === "start") await autoCheckout(user);
+    if (auto?.action === "start") await autoCheckout(user, auto.line);
   } catch (err) {
     if (els.cloudUser) els.cloudUser.textContent = T("acct_unavailable", "Unavailable");
     if (els.cloudPlan) els.cloudPlan.textContent = "—";
@@ -1117,8 +1196,11 @@ async function syncCloudAccount(user) {
     console.warn("cloud sync:", err?.message || err);
     // Came to pay and the account could not be read: say so. Nothing starts
     // later by itself; the request stays, a reload asks again.
-    if (auto?.action === "start" && judgeAutoCheckout(false).action === "failed") {
-      showError(T("acct_checkout_failed", "Checkout failed"));
+    if (auto?.action === "start") {
+      if (judgeAutoCheckout(false).action === "failed") {
+        showError(T("acct_checkout_failed", "Checkout failed"));
+      }
+      giveUpCheckoutMark(auto.line);
     }
   }
 }

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {
+  CHECKOUT_MARK_LEASE_MS,
   CHECKOUT_MARK_MS,
+  CHECKOUT_MARK_RENEW_MS,
   CHECKOUT_PARAMS,
   CLOUD_CATALOG,
   activeCheckoutMarks,
@@ -16,6 +18,7 @@ import {
   checkoutAnswerRefuses,
   checkoutAnswerSettles,
   checkoutMarkStorageKey,
+  checkoutMarkedBy,
   checkoutOpenElsewhere,
   checkoutParamsForLine,
   checkoutPayload,
@@ -39,6 +42,8 @@ import {
   parseStoredCart,
   PRICING,
   removeCartLine,
+  releaseCheckoutMark,
+  releaseTabCheckoutMarks,
   removePaidCartLine,
   returnPathAfterSignIn,
   serializeCart,
@@ -493,9 +498,9 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
   assert.equal(CHECKOUT_MARK_MS, 10 * MIN);
   assert.equal(checkoutMarkStorageKey("khaynjo"), "kumkaj.cloud.checkout.khaynjo.v1");
   assert.notEqual(checkoutMarkStorageKey("khaynjo"), cartStorageKey("khaynjo"));
-  // Tab 2 starts A's checkout: A is marked for ten minutes.
+  // Tab 2 starts A's checkout: A is marked (a lease tab 2 renews, below).
   const marks = markCheckoutLine([], liveA, "tab-2", t0);
-  assert.deepEqual(marks, [{ key: cartLineKey(liveA), tab: "tab-2", until: t0 + 10 * MIN }]);
+  assert.deepEqual(marks, [{ key: cartLineKey(liveA), tab: "tab-2", until: t0 + 2 * MIN }]);
   // Tab 1, signed in by that same sign-in, does not start A by itself ...
   assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-1", t0 + MIN), true, "another tab is paying A");
   assert.equal(
@@ -508,9 +513,9 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
   assert.equal(checkoutOpenElsewhere(marks, { offer: "support_only", booksId: shopA }, "tab-1", t0), false);
   // The tab that marked it is not "another tab": its reload asks again (W-7).
   assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-2", t0 + MIN), false);
-  // Ten minutes on, the mark is gone.
-  assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-1", t0 + 10 * MIN), false);
-  assert.deepEqual(activeCheckoutMarks(marks, t0 + 10 * MIN), []);
+  // Not renewed, the mark is gone one lease on.
+  assert.equal(checkoutOpenElsewhere(marks, liveA, "tab-1", t0 + 2 * MIN), false);
+  assert.deepEqual(activeCheckoutMarks(marks, t0 + 2 * MIN), []);
   // Paid, or refused by the cloud: the mark is cleared.
   assert.deepEqual(clearCheckoutMark(marks, liveA, t0 + MIN), []);
   assert.equal(checkoutOpenElsewhere(clearCheckoutMark(marks, liveA, t0), liveA, "tab-1", t0), false);
@@ -519,8 +524,8 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
   assert.deepEqual(
     both.map((m) => [m.key, m.tab, m.until]),
     [
-      [cartLineKey(liveB), "tab-1", t0 + 11 * MIN],
-      [cartLineKey(liveA), "tab-2", t0 + 12 * MIN],
+      [cartLineKey(liveB), "tab-1", t0 + 3 * MIN],
+      [cartLineKey(liveA), "tab-2", t0 + 4 * MIN],
     ]
   );
   assert.deepEqual(clearCheckoutMark(both, liveB, t0 + 2 * MIN).map((m) => m.key), [cartLineKey(liveA)]);
@@ -555,6 +560,53 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
     assert.deepEqual(parseCheckoutMarks(raw, t0), [], `not a mark: ${raw}`);
   }
   assert.deepEqual(parseCheckoutMarks(JSON.stringify([markA, { ...markA, tab: "y" }]), t0), [{ ...markA, tab: "y" }]);
+}
+
+// --- A tab that gives up a checkout gives its line back (N1) --------------
+{
+  const t0 = 1_700_000_000_000;
+  const MIN = 60_000;
+  const keyA = cartLineKey(liveA);
+  // A mark is a lease its tab renews while its checkout is open.
+  assert.equal(CHECKOUT_MARK_LEASE_MS, 2 * MIN);
+  assert.ok(CHECKOUT_MARK_RENEW_MS * 3 <= CHECKOUT_MARK_LEASE_MS, "renewed several times per lease");
+  const marked = markCheckoutLine([], liveA, "tab-1", t0);
+  assert.deepEqual(marked, [{ key: keyA, tab: "tab-1", until: t0 + 2 * MIN }]);
+  // Tab 1 died without a word (no pagehide): two minutes on, tab 2 may start A.
+  assert.equal(checkoutOpenElsewhere(marked, liveA, "tab-2", t0 + 2 * MIN - 1), true);
+  assert.equal(checkoutOpenElsewhere(marked, liveA, "tab-2", t0 + 2 * MIN), false, "a dead tab's mark lapses");
+  // Tab 1 renews it while its overlay is open — never past ten minutes from the start.
+  let held = marked;
+  for (let at = t0 + MIN / 2; at < t0 + 10 * MIN; at += MIN / 2) held = markCheckoutLine(held, liveA, "tab-1", at, t0);
+  assert.deepEqual(held, [{ key: keyA, tab: "tab-1", until: t0 + 10 * MIN }]);
+  assert.equal(checkoutOpenElsewhere(held, liveA, "tab-2", t0 + 10 * MIN - 1), true);
+  assert.equal(checkoutOpenElsewhere(held, liveA, "tab-2", t0 + 10 * MIN), false, "ten minutes at most");
+  assert.deepEqual(markCheckoutLine(held, liveA, "tab-1", t0 + 10 * MIN, t0), [], "a renewal past ten minutes marks nothing");
+  // Whose mark it is.
+  assert.equal(checkoutMarkedBy(marked, liveA, "tab-1", t0), true);
+  assert.equal(checkoutMarkedBy(marked, { ...liveA, quotaGb: 100 }, "tab-1", t0), true, "any configuration of A");
+  assert.equal(checkoutMarkedBy(marked, liveA, "tab-2", t0), false);
+  assert.equal(checkoutMarkedBy(marked, liveB, "tab-1", t0), false);
+  assert.equal(checkoutMarkedBy(marked, liveA, "tab-1", t0 + 2 * MIN), false, "lapsed");
+  assert.equal(checkoutMarkedBy(marked, null, "tab-1", t0), false);
+  // Tab 1 gives up A (overlay closed, payment failed, the cloud failed): A is free at once ...
+  const three = markCheckoutLine(markCheckoutLine(marked, liveB, "tab-1", t0), supportC, "tab-3", t0);
+  const gaveUp = releaseCheckoutMark(three, liveA, "tab-1", t0 + 1);
+  assert.equal(checkoutOpenElsewhere(gaveUp, liveA, "tab-2", t0 + 1), false);
+  // ... its other line and another tab's line stay.
+  assert.deepEqual(gaveUp.map((m) => [m.key, m.tab]), [[cartLineKey(liveB), "tab-1"], [cartLineKey(supportC), "tab-3"]]);
+  // Only its own mark: a tab that took the line over keeps it.
+  const takenOver = markCheckoutLine(marked, liveA, "tab-2", t0 + 1);
+  assert.deepEqual(releaseCheckoutMark(takenOver, liveA, "tab-1", t0 + 2), takenOver);
+  assert.deepEqual(releaseCheckoutMark(three, null, "tab-1", t0), three);
+  assert.deepEqual(releaseCheckoutMark(three, liveA, "", t0), three);
+  // The page goes (pagehide): every mark it set goes, the other tabs' stay.
+  assert.deepEqual(releaseTabCheckoutMarks(three, "tab-1", t0 + 1).map((m) => m.tab), ["tab-3"]);
+  assert.deepEqual(releaseTabCheckoutMarks(three, "", t0), three);
+  assert.deepEqual(releaseTabCheckoutMarks("[null]", "tab-1", t0), []);
+  // A mark claiming more than one lease ahead was not written by these pages.
+  assert.deepEqual(parseCheckoutMarks(JSON.stringify([{ key: keyA, tab: "x", until: t0 + 2 * MIN + 1 }]), t0), []);
+  assert.deepEqual(parseCheckoutMarks(JSON.stringify([{ key: keyA, tab: "x", until: t0 + 2 * MIN }]), t0).length, 1);
 }
 // The cloud refused the checkout — the mark is cleared: 4xx other than 401 / 408 / 429.
 for (const status of [400, 403, 404, 409, 422]) {
