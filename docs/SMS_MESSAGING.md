@@ -112,6 +112,8 @@ paired.
 | Local SIM / modem drain | **Have in all four apps** for an Android phone on the shop Wi-Fi (Allow code + outbox drain). USB modem / Bluetooth send still open | USB GSM/LTE modem or supported multi-SIM device, same outbox |
 | Hosted send | Not built | **Planned** — third-party SMS gateway via Cloud SMS Service |
 
+How the Local SMS drain behaves (all four apps, 2026-12-06/07): the worker takes its work in three lots — to hand over (oldest first), still on the phone, and sent and waiting for a report (the latest handed over, followed for two minutes from the handoff) — so sent messages never hold up new ones. Forget phone, another phone paired, or a wipe stops a pass under way before its next handoff. The gateway reports *submitted* but not yet *delivered*, so a sent message stays *submitted*. The pairing and the outbox are per shop (`servers/{id}/sms_gateway.json`).
+
 App-specific UI:
 
 - Khaynjo: Parties → Guests & messages; Sales share — see [`KHAYNJO.md`](../apps/khaynjo/docs/KHAYNJO.md).

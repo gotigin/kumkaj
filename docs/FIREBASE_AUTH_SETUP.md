@@ -73,8 +73,12 @@ as that product’s site. Lock screen:
   - **any other** sign-in opens nothing and saves nothing: the status line
     reads "Signed in as …" followed by "ENTER OWNER PIN", and the Owner's
     PIN then links the shop to that account (replacing an older link).
-    Anyone else unlocking, a shop switch, ten minutes, or an emergency
-    unlock drops it;
+    Any unlock but the Owner's own PIN (a staff PIN, a login, an emergency
+    PIN or login, the shop's own account), a lock, a shop switch or ten
+    minutes drops it. An answer that arrives after anyone was let in, the
+    till locked, another shop was opened, a newer sign-in started or Cancel
+    was tapped is dropped unseen. The typed password is emptied when a
+    sign-in ends and at every unlock and lock;
   - on a **Client** till the account is checked and nothing is linked (a
     shop is linked on the shop device).
 - **Forgot password?** — `sendOobCode` PASSWORD_RESET (soft success).
