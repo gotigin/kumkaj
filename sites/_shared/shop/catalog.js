@@ -648,6 +648,40 @@ export function withoutPendingConfirm(list, transactionId) {
   return cleanPendingConfirms(list).filter((p) => p.transactionId !== transactionId);
 }
 
+/** The cloud's refusals of a confirm that no later confirm can change
+ * (services/khaynjo-cloud README § Error codes; Paddle is not asked). */
+const CONFIRM_REFUSED_FOR_GOOD = {
+  404: "checkout_not_found",
+  403: "transaction_other_account",
+  400: "invalid_transaction_id",
+};
+
+/**
+ * Whether a kept confirm is done with after the cloud's answer: confirmed
+ * (2xx), or refused for good — no checkout of that cloud carries the
+ * transaction, it is another account's, it is no Paddle transaction id.
+ * Anything else stays kept and is sent again at the next load: a payment not
+ * completed yet, a sign-in that ran out, a busy, failing or silent cloud.
+ */
+export function pendingConfirmSettled(httpStatus, code) {
+  const status = Number(httpStatus);
+  if (status >= 200 && status < 300) return true;
+  return Object.hasOwn(CONFIRM_REFUSED_FOR_GOOD, status) && CONFIRM_REFUSED_FOR_GOOD[status] === code;
+}
+
+/**
+ * The transaction Paddle's "completed" event paid: the event's
+ * `transaction_id`, else the transaction this page opened the overlay with.
+ * The event's own `id` is Paddle's checkout id (`che_…`), which the cloud
+ * refuses — taken only when nothing else is known, so a payment is never
+ * left unkept.
+ */
+export function paidTransactionId(eventData, openedTransactionId) {
+  const text = (v) => (typeof v === "string" ? v.trim() : "");
+  const data = eventData && typeof eventData === "object" ? eventData : {};
+  return text(data.transaction_id) || text(openedTransactionId) || text(data.id);
+}
+
 /** The shop the address names (`/shop?books=<id>`, as the app opens it), else "". */
 export function booksIdFromSearch(search) {
   return validBooksId(new URLSearchParams(String(search || "")).get("books"));

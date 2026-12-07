@@ -45,9 +45,11 @@ import {
   clearCheckoutMark,
   lineOfPayload,
   markCheckoutLine,
+  paidTransactionId,
   parseCheckoutMarks,
   parsePendingConfirms,
   parseStoredCart,
+  pendingConfirmSettled,
   pendingConfirmsFor,
   pendingConfirmsToSend,
   releaseCheckoutMark,
@@ -682,11 +684,19 @@ function confirmFailedText() {
 }
 
 /** Send a kept confirm as `user` (the account that paid); once the cloud has
- * answered 2xx it is no longer kept. Throws when it failed: it stays kept. */
+ * answered 2xx, or refused it for good (`pendingConfirmSettled`), it is no
+ * longer kept. Throws when it failed: otherwise it stays kept. */
 async function sendPendingConfirm(user, pending) {
-  const done = await confirmPaddlePayment(user, pending.transactionId);
-  writePendingConfirms(withoutPendingConfirm(readPendingConfirms(), pending.transactionId));
-  return done;
+  const forget = () =>
+    writePendingConfirms(withoutPendingConfirm(readPendingConfirms(), pending.transactionId));
+  try {
+    const done = await confirmPaddlePayment(user, pending.transactionId);
+    forget();
+    return done;
+  } catch (err) {
+    if (pendingConfirmSettled(err?.status, err?.code)) forget();
+    throw err;
+  }
 }
 
 /** Kept confirms (transaction ids) this page load has sent: once per load. */
@@ -825,7 +835,12 @@ async function confirmPaddlePayment(user, transactionId) {
     body: JSON.stringify({ transaction_id: transactionId }),
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body.error || `Confirm HTTP ${res.status}`);
+  if (!res.ok) {
+    const err = new Error(body.error || `Confirm HTTP ${res.status}`);
+    err.status = res.status;
+    err.code = typeof body.code === "string" ? body.code : "";
+    throw err;
+  }
   return body;
 }
 
@@ -842,7 +857,7 @@ function onPaddleCompleted(ev) {
   showError("");
   showOk(T("acct_pay_received", "Payment received — refreshing your plan…"));
   const paid = {
-    transactionId: String(ev?.data?.transaction_id || ev?.data?.id || window.__kumkajCheckoutTxn || ""),
+    transactionId: paidTransactionId(ev?.data, window.__kumkajCheckoutTxn),
     uid: checkoutPayer,
     line: checkoutLine,
   };

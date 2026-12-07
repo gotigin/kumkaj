@@ -37,6 +37,8 @@ import {
   normalizeBooksId,
   parseCheckoutMarks,
   parsePendingConfirms,
+  paidTransactionId,
+  pendingConfirmSettled,
   pendingConfirmsFor,
   pendingConfirmsToSend,
   pendingConfirmStorageKey,
@@ -725,6 +727,31 @@ for (const status of [200, 201, 0, 401, 408, 429, 500, 502, 503, NaN, undefined]
   assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", ["txn_02bbb", "txn_01aaa"]), []);
   assert.deepEqual(pendingConfirmsToSend(kept, "uid-other", new Set()), [], "only the account that paid");
   assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", undefined), kept);
+  // N6: a kept confirm is done with once the cloud confirmed it, or refused it
+  // for good (README § Error codes); anything else is sent again next load.
+  for (const [status, code] of [[200, ""], [201, "x"], [404, "checkout_not_found"], [403, "transaction_other_account"], [400, "invalid_transaction_id"]]) {
+    assert.equal(pendingConfirmSettled(status, code), true, `${status} ${code}: done with`);
+  }
+  for (const [status, code] of [
+    [400, "payment_not_completed"],
+    [400, ""],
+    [404, "not_found"],
+    [401, "checkout_not_found"],
+    [500, "checkout_not_found"],
+    [502, "gateway"],
+    [0, undefined],
+    [NaN, "invalid_transaction_id"],
+  ]) {
+    assert.equal(pendingConfirmSettled(status, code), false, `${status} ${code}: kept, sent again`);
+  }
+  // The transaction Paddle's "completed" paid: its transaction_id, else the
+  // overlay's transaction, and its checkout id (che_…) only when nothing else is known.
+  assert.equal(paidTransactionId({ transaction_id: "txn_01a", id: "che_01" }, "txn_02"), "txn_01a");
+  assert.equal(paidTransactionId({ id: "che_01" }, "txn_02"), "txn_02");
+  assert.equal(paidTransactionId({ transaction_id: "  ", id: "che_01" }, " txn_02 "), "txn_02");
+  assert.equal(paidTransactionId({ id: "che_01" }, ""), "che_01");
+  assert.equal(paidTransactionId(null, undefined), "");
+  assert.equal(paidTransactionId({ transaction_id: 7 }, null), "");
   // Whatever printable id the gateway gives is kept (and confirmed): never skipped for its spelling.
   for (const txn of ["txn_01hv8wptq8987qeep44fyrkf8d", "che_01H.ABC:9", "x".repeat(200)]) {
     assert.deepEqual(addPendingConfirm([], { transactionId: txn, uid: "u", line: null }).map((p) => p.transactionId), [txn]);
