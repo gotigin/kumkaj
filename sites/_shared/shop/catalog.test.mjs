@@ -45,6 +45,7 @@ import {
   releaseCheckoutMark,
   releaseTabCheckoutMarks,
   removePaidCartLine,
+  requestedCartLine,
   returnPathAfterSignIn,
   serializeCart,
   serializeCheckoutMarks,
@@ -349,7 +350,7 @@ assert.equal(lineToPay([]), null);
 }
 
 // --- Shop → account: the address and the body sent (W-3, W-8) -------------
-assert.deepEqual(CHECKOUT_PARAMS, ["checkout", "gb", "mbps", "books"]);
+assert.deepEqual(CHECKOUT_PARAMS, ["checkout", "gb", "mbps", "books", "cart"]);
 assert.deepEqual(checkoutParamsForLine(liveA), [
   ["checkout", "live_cloud"],
   ["gb", "20"],
@@ -560,6 +561,54 @@ assert.deepEqual(checkoutPayload({ offer: "support_only", booksId: shopC }, "pad
     assert.deepEqual(parseCheckoutMarks(raw, t0), [], `not a mark: ${raw}`);
   }
   assert.deepEqual(parseCheckoutMarks(JSON.stringify([markA, { ...markA, tab: "y" }]), t0), [{ ...markA, tab: "y" }]);
+}
+
+// --- A cart the shop keeps in its page's memory can still be paid (N2) ----
+{
+  const t0 = 1_700_000_000_000;
+  // The shop's store refused its cart: the address says so (cart=page).
+  assert.deepEqual(checkoutParamsForLine(liveA, { cartInPage: true }), [
+    ["checkout", "live_cloud"],
+    ["gb", String(liveA.quotaGb)],
+    ["mbps", String(liveA.speedMbps)],
+    ["books", shopA],
+    ["cart", "page"],
+  ]);
+  assert.deepEqual(checkoutParamsForLine(supportAny, { cartInPage: true }), [["checkout", "support_only"], ["cart", "page"]]);
+  assert.equal(checkoutRequestFromSearch(`?${new URLSearchParams(checkoutParamsForLine(liveA))}`).cartInPage, undefined);
+  const inPage = checkoutRequestFromSearch(`?${new URLSearchParams(checkoutParamsForLine(liveA, { cartInPage: true }))}`);
+  assert.equal(inPage.cartInPage, true);
+  for (const odd of ["Page", "1", "", "local"]) {
+    assert.equal(checkoutRequestFromSearch(`?checkout=support_only&cart=${odd}`).cartInPage, undefined, `cart=${odd}`);
+  }
+  // The line the address names, as a cart would hold it.
+  assert.deepEqual(requestedCartLine(inPage), { offer: "live_cloud", booksId: shopA, quotaGb: liveA.quotaGb, speedMbps: liveA.speedMbps });
+  assert.deepEqual(
+    requestedCartLine(checkoutRequestFromSearch(`?checkout=live_cloud&gb=10.6&mbps=2.7&books=${shopAUpper}`)),
+    { offer: "live_cloud", booksId: shopA, quotaGb: 11, speedMbps: 2.5 },
+    "snapped as the sliders snap, the id normalised"
+  );
+  assert.deepEqual(requestedCartLine(checkoutRequestFromSearch("?checkout=support_only")), { offer: "support_only", booksId: "" });
+  assert.equal(requestedCartLine(checkoutRequestFromSearch("?checkout=live_cloud&gb=10&mbps=2.5")), null, "live cloud needs a shop");
+  assert.equal(requestedCartLine(checkoutRequestFromSearch(`?checkout=support_only&books=${shopC.replace(/-/g, "")}`)), null, "never a shop id that is not one (F6)");
+  assert.equal(requestedCartLine({ offer: "steady" }), null);
+  assert.equal(requestedCartLine(null), null);
+  // The account page pays the address's line when it cannot consult the cart.
+  const step = (over = {}) =>
+    autoCheckoutStep({ request: inPage, accountRead: true, lines: [], marks: [], tab: "tab-1", now: t0, ...over });
+  const asLine = requestedCartLine(inPage);
+  assert.deepEqual(step(), { action: "start", line: asLine }, "cart=page: the stored cart does not hold it");
+  assert.deepEqual(step({ lines: [liveB] }), { action: "start", line: asLine }, "an older stored cart (the store was full)");
+  const asked = { ...inPage, cartInPage: undefined };
+  assert.deepEqual(step({ request: asked }), { action: "drop" }, "a stored cart decides as before (F1)");
+  assert.deepEqual(step({ request: asked, cartUnread: true }), { action: "start", line: asLine }, "the store refused the read");
+  assert.deepEqual(
+    step({ request: { offer: "support_only", booksId: shopC.replace(/-/g, ""), cartInPage: true } }),
+    { action: "drop" },
+    "F6 still: a shop id that is not one is never paid"
+  );
+  assert.deepEqual(step({ marks: markCheckoutLine([], liveA, "tab-2", t0) }), { action: "elsewhere" }, "F4 still");
+  assert.deepEqual(step({ accountRead: false }), { action: "failed" }, "F8 still");
 }
 
 // --- A tab that gives up a checkout gives its line back (N1) --------------

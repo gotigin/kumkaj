@@ -266,6 +266,28 @@ export function cartLineForRequest(lines, request, pricing = PRICING) {
 }
 
 /**
+ * The line a checkout request names, as a cart would hold it (offer, shop,
+ * and for live cloud the quota and speed snapped as the sliders snap them):
+ * what the account page pays when it cannot consult the cart. Null when no
+ * cart could hold it — an offer the site does not sell, live cloud without a
+ * shop, a shop id that is not one (never sent, F6).
+ */
+export function requestedCartLine(request, pricing = PRICING) {
+  if (!request || typeof request !== "object" || !CART_OFFERS.includes(request.offer)) return null;
+  const typed = normalizeBooksId(request.booksId);
+  const booksId = validBooksId(typed);
+  if (typed && !booksId) return null;
+  if (request.offer !== "live_cloud") return { offer: request.offer, booksId };
+  if (!booksId) return null;
+  return {
+    offer: "live_cloud",
+    booksId,
+    quotaGb: snapQuotaGb(request.quotaGb, pricing),
+    speedMbps: snapSpeedMbps(request.speedMbps, pricing),
+  };
+}
+
+/**
  * The line a checkout body pays, as the cart names it: offer, shop, and for
  * live cloud the quota and speed that were sent. Null for a body that names
  * no line (an offer the cart does not hold, a shop id that is not one).
@@ -297,16 +319,25 @@ export function removePaidCartLine(lines, paid, pricing = PRICING) {
 }
 
 /** The address parameters that ask the account page for a checkout. */
-export const CHECKOUT_PARAMS = ["checkout", "gb", "mbps", "books"];
+export const CHECKOUT_PARAMS = ["checkout", "gb", "mbps", "books", "cart"];
 
-/** A cart line → the `[name, value]` pairs the account page is opened with. */
-export function checkoutParamsForLine(line) {
+/** `cart=page`: the shop keeps its cart in its own page's memory (its site
+ * storage refused it or is full), so the account page cannot read it. */
+const CART_IN_PAGE = "page";
+
+/**
+ * A cart line → the `[name, value]` pairs the account page is opened with.
+ * `cartInPage`: the shop's cart is in its page's memory only; the address
+ * says so, and the account page pays the line it names, as asked.
+ */
+export function checkoutParamsForLine(line, { cartInPage = false } = {}) {
   const pairs = [["checkout", String(line.offer)]];
   if (line.offer === "live_cloud") {
     pairs.push(["gb", String(line.quotaGb)], ["mbps", String(line.speedMbps)]);
   }
   const booksId = validBooksId(line.booksId);
   if (booksId) pairs.push(["books", booksId]);
+  if (cartInPage) pairs.push(["cart", CART_IN_PAGE]);
   return pairs;
 }
 
@@ -316,6 +347,7 @@ export function checkoutParamsForLine(line) {
  * way the shop sliders snap them; the id is normalised, not judged here: a
  * spelling that is not a whole id names no cart line (`cartLineKey`), so the
  * account page starts nothing for it, and it is never sent (`checkoutPayload`).
+ * `cartInPage: true` when the shop kept its cart in its page (`cart=page`).
  */
 export function checkoutRequestFromSearch(search, pricing = PRICING) {
   const params = new URLSearchParams(String(search || ""));
@@ -326,6 +358,7 @@ export function checkoutRequestFromSearch(search, pricing = PRICING) {
     request.quotaGb = snapQuotaGb(params.get("gb"), pricing);
     request.speedMbps = snapSpeedMbps(params.get("mbps"), pricing);
   }
+  if (params.get("cart") === CART_IN_PAGE) request.cartInPage = true;
   return request;
 }
 
@@ -507,10 +540,16 @@ export function checkoutOpenElsewhere(marks, line, tab, now) {
  *  - "start": start it; `line` is the cart's line.
  * `accountRead` undefined = not read yet (the first look, before `/v1/me`):
  * judged on the cart and the other tabs only.
+ * When the cart cannot be consulted — `cartUnread` (the store refused the
+ * read) or the shop kept its cart in its page (`request.cartInPage`) — the
+ * address is all there is: its line is paid as asked (`requestedCartLine`).
  */
-export function autoCheckoutStep({ request, accountRead, lines, marks, tab, now, pricing = PRICING } = {}) {
+export function autoCheckoutStep({ request, accountRead, lines, cartUnread = false, marks, tab, now, pricing = PRICING } = {}) {
   if (!request) return { action: "none" };
-  const line = cartLineForRequest(lines, request, pricing);
+  const line =
+    cartUnread || request.cartInPage
+      ? requestedCartLine(request, pricing)
+      : cartLineForRequest(lines, request, pricing);
   if (!line) return { action: "drop" };
   if (checkoutOpenElsewhere(marks, line, tab, now)) return { action: "elsewhere" };
   if (accountRead === false) return { action: "failed" };

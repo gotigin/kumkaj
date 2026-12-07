@@ -374,7 +374,8 @@ function paintCart() {
  * the cart's one control passes none and pays the first line. The account
  * page starts only a line the cart still holds as it was sent, and takes it
  * out of the cart once it is paid (Paddle: at once, the cloud's confirm may
- * follow on a later visit).
+ * follow on a later visit). A cart kept in this page only (`cart=page`)
+ * cannot be read there: the account page pays the line the address names.
  */
 function goCheckout(wanted) {
   const lines = loadCart();
@@ -402,7 +403,7 @@ function goCheckout(wanted) {
     return;
   }
   const u = new URL(ACCOUNT_HREF, window.location.origin);
-  for (const [name, value] of checkoutParamsForLine(line)) {
+  for (const [name, value] of checkoutParamsForLine(line, { cartInPage: memoryCart != null })) {
     u.searchParams.set(name, value);
   }
   window.location.href = u.pathname + u.search + u.hash;

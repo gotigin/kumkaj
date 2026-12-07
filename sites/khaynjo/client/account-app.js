@@ -532,12 +532,13 @@ function clearCheckoutAddress() {
   } catch { /* ignore */ }
 }
 
-/** The shop's cart as this page reads it (`parseStoredCart`). */
+/** The shop's cart as this page reads it (`parseStoredCart`); null when the
+ * store refused the read. */
 function readCart() {
   try {
     return parseStoredCart(localStorage.getItem(cartKey()));
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -715,10 +716,12 @@ async function sendKeptConfirms(user) {
  * `accountRead`: undefined before `/v1/me`, then true or false.
  */
 function judgeAutoCheckout(accountRead) {
+  const lines = readCart();
   const step = autoCheckoutStep({
     request: openedForCheckout,
     accountRead,
-    lines: readCart(),
+    lines: lines || [],
+    cartUnread: lines == null,
     marks: readCheckoutMarks(),
     tab: TAB_ID,
     now: Date.now(),
