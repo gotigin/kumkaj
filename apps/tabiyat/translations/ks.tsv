@@ -935,3 +935,17 @@ bill_logo_solid	ٹھوس
 bill_logo_shaded	سایہٕ دار
 print_head_dots	پرنٹ ہیڈ کی چوڑٲے (ڈاٹ)
 print_head_dots_help	تھرمل ہیڈ پؠٹھ ڈاٹن ہند تعداد — زیادہ تر 58 mm پرنٹرن منز 384، زیادہ تر 80 mm منز 576، کینہہ 104 mm منز 832 (اوکس مینول وچھو)۔ صرف ESC/POS خاطرٕ۔ یتھ کھوتہ چوڑ پرچی ہیڈک کنارہ پؠٹھ کٹ کرنہ چھ یِوان، اگلی لکیر منز نہ چھ لپیٹنہ یِوان۔ خالی: یُتھ بناونہ آمت تُتھ چھ بوزنہ یِوان۔
+settings_sec_sms	مقامی SMS
+sms_local_help	فونس پؠٹھ: SMS Gateway کھولیو، نو ایپ اجازت دِیو، 6 ہندسَن ہُند کوڈ یتھ لکھِو۔ سُہ Wi-Fi۔ فون جوڑِتھ آسہِ نَہ تِہ SMS قطارَس منز روزِ، کاؤنٹر چَلان۔
+sms_local_code_ph	6 ہندسَن ہُند اجازت کوڈ
+sms_local_pair	فون جوڑِو
+sms_local_forget	فون مَشِیتھ گژھِو
+sms_local_unpaired	کانہہ فون جوڑِتھ چھُ نَہ — SMS قطارَس منز
+sms_local_paired	جوڑِتھ: {url}
+sms_local_server_only	دکان ہُندِس ڈیوایسَس پؠٹھ SMS فون جوڑِو
+sms_local_pairing	Wi-Fi پؠٹھ فون ژھانڈان...
+sms_local_paired_ok	فون جوڑِتھ۔ قطارُک SMS گژھِ۔
+sms_local_forgotten	SMS فون مَشِیتھ۔ پٲغام قطارَس منز روزان۔
+sms_local_bad_code	SMS Gateway ہُند 6 ہندسَن ہُند کوڈ لکھِو
+sms_local_busy	فون گوڈے نِش ژھانڈان
+sms_local_not_allowed	SMS جوڑ بدلِنُک اجازت چھُ نَہ

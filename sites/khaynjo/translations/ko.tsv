@@ -207,6 +207,20 @@ shop_clear	비우기
 shop_checkout_hint	결제를 누르면 먼저 계정에 로그인한 다음 결제를 시작합니다.
 acct_billing_hint	연간 요금제 — 세금은 결제 시 결제 대행사가 부과합니다. 로컬 사용은 평생 무료입니다. 맞춤형은 견적입니다 (Steady보다 낮을 수도, Priority보다 높을 수도 있습니다).
 shop_cloud_plans	클라우드 요금제
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	통합 로그인
 acct_err_invalid_email	올바른 이메일 주소를 입력하세요.
 acct_err_weak_password	6자 이상의 비밀번호를 사용하세요.
@@ -235,6 +249,7 @@ acct_billing_off	클라우드 API에서 아직 결제가 활성화되지 않았�
 price_quote	견적
 price_per_year	₹{amount}/연 (세금 별도)
 acct_pay_received	결제가 확인되었습니다 — 요금제를 새로 고치는 중…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	결제가 거절되었거나 실패했습니다
 acct_pay_failed_detail	{detail}. 요금제는 변경되지 않았습니다.
 acct_checkout_closed	결제 창이 닫혔습니다 — 결제가 완료되지 않았습니다. 요금제는 그대로입니다.
@@ -274,9 +289,10 @@ shop_prices_unpublished	이 제품의 셀프 구매 가격은 아직 공개되�
 shop_cart_cleared	장바구니를 비웠습니다.
 plan_free_title	평생 무료
 plan_free_blurb	내 기기에서 쓰는 완전한 로컬 제품. 클라우드 요금 없음.
-plan_steady_blurb	라이브 클라우드 · 10 GB · 낮은 대역폭
-plan_swift_blurb	라이브 클라우드 · 25 GB · 중간 대역폭
-plan_priority_blurb	라이브 클라우드 · 50 GB · 최고 표준 대역폭
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	맞춤형
 plan_custom_blurb	합의한 용량과 대역폭. 견적은 Steady보다 낮을 수도, Priority보다 높을 수도 있습니다.
 lang_search_placeholder	언어 {n}개 검색…

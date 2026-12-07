@@ -827,6 +827,8 @@ virtual_width_mm	Ubugari virtual (mm)
 virtual_length_mm	Uburebure virtual (mm)
 reported_width_mm	Ubugari bwatangajwe (mm)
 reported_length_mm	Uburebure bwatangajwe (mm)
+print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
+print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.
 reported_paper	Ibyatangajwe: {paper}
 virtual_paper	Ipapiro virtual: {paper}
 printer_paper_help	Ibyatangajwe ni impapuro porogaramu (driver) y'iyi mucapyi yashyizweho; iyi porogaramu irazisoma gusa, kandi N/A bivuga ko nta driver ihari yo kubaza. Virtual ni impapuro uvuga ko ziri muri mucapyi koko, muri mm; uburebure butanditse ni umuzingo. Mucapyi icapa ku mpapuro zayo bwite; impapuro virtual zibwira iyi porogaramu ingano yazo iriho impapuro nyazo, ku bw'igaragaza, uburebure bw'urupapuro n'aho agapapuro kajya. Shaka amacapyi yuzuza impapuro virtual zitanditse kandi ntijya ihindura izo washyizeho.
@@ -944,6 +946,26 @@ duress_on	PIN yo gufungura mu bihe by'ihutirwa irakora
 duress_off	PIN yo gufungura mu bihe by'ihutirwa irazimye
 duress_saved	PIN yo gufungura mu bihe by'ihutirwa yabitswe
 duress_cleared	PIN yo gufungura mu bihe by'ihutirwa yazimye
+duress_cloud_heading	Kwinjira kuri seriveri mu bihe by'ihutirwa (Nyir'iduka gusa)
+duress_cloud_help	Gusiba bucece nk'uko PIN y'ihutirwa ikora, ku izina ry'ukoresha n'ijambo ry'ibanga bya cloud / seriveri. Niba ubu buryo bwo kwinjira bukoreshejwe kuri Connect, ibitabo by'ubucuruzi bisibwa nta kubaza, kandi kwinjira bigaragara nk'ibyagenze neza. Ntibigomba kuba bimwe na imeri yawe isanzwe ya cloud cyangwa uburyo abakozi binjiriramo.
+duress_cloud_user_ph	Izina ry'ukoresha cyangwa imeri by'ihutirwa
+duress_cloud_password_ph	Ijambo ry'ibanga ry'ihutirwa (6+)
+duress_cloud_confirm_ph	Ongera wandike ijambo ry'ibanga
+save_duress_cloud	Bika uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa
+clear_duress_cloud	Zimya uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa
+duress_cloud_on	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa burakora
+duress_cloud_off	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa burazimye
+duress_cloud_saved	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa bwabitswe
+duress_cloud_cleared	Uburyo bwo kwinjira kuri seriveri mu bihe by'ihutirwa bwazimye
+cloud_wipe_policy_heading	Cloud nyuma yo gusiba kopi y'inyuma
+cloud_wipe_policy_help	Ni iyo gusiba amateka / inyandiko z'ubucuruzi ubigambiriye gusa — si iyo gufungura mu bihe by'ihutirwa. Gumana cloud ubanze ubaze mbere yo kugarura; gumana cloud kandi ugarure ubwayo; cyangwa usibe ikayi ya cloud y'iri duka (andika DELETE CLOUD igihe usiba).
+cloud_wipe_pause	Gumana cloud · baza
+cloud_wipe_auto	Gumana cloud · garura
+cloud_wipe_delete	Siba na cloud
+cloud_wipe_confirm_ph	Andika DELETE CLOUD niba usiba cloud
+cloud_restore_btn	Garura muri cloud
+cloud_fresh_btn	Tangira iduka rishya
+cloud_wipe_policy_saved	Amategeko yo gusiba cloud yabitswe
 upi_amount_ph	Amafaranga ya UPI
 void	Siba
 write_off_ap	Siba AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Inyandikorugero z'ibintu
 items_tmpl_help	Amafunguro, ibyiciro n'amafoto bya menu yawe. Igenamiterere ry'iduka n'abakozi bigumaho uko biri.
 public_tmpl_help	Menu zo gutangiriraho umuntu wese ashobora gukuramo. Bisaba interineti rimwe.
 private_tmpl_help	Menu yakorewe iri duka.
-print_head_dots	Ubugari bw'umutwe wo gucapa (utudomo)
-print_head_dots_help	Utudomo ku bugari bw'umutwe w'ubushyuhe — 384 kuri capyi nyinshi za 58 mm, 576 kuri nyinshi za 80 mm, 832 kuri zimwe za 104 mm (reba igitabo cyayo). Ni iya ESC/POS gusa. Inyemezabuguzi ireshya kurushaho iracibwa ku nkombe y'umutwe aho kuzingirwa ku murongo ukurikira. Ubusa: yoherezwa uko yashushanyijwe.
+settings_sec_sms	SMS yo hafi
+sms_local_help	Kuri telefoni: fungura SMS Gateway, emerera porogaramu nshya, andika kode y'imibare 6. Wi-Fi imwe. Nta telefoni ihujwe, SMS iguma mu murongo kandi counter ikomeza.
+sms_local_code_ph	Kode y'uruhushya y'imibare 6
+sms_local_pair	Huza telefoni
+sms_local_forget	Ibagirwe telefoni
+sms_local_unpaired	Nta telefoni ihujwe — SMS iguma mu murongo
+sms_local_paired	Yahujwe: {url}
+sms_local_server_only	Huza telefoni ya SMS ku gikoresho cy'iduka
+sms_local_pairing	Turashaka telefoni kuri Wi-Fi...
+sms_local_paired_ok	Telefoni yahujwe. SMS yo mu murongo izohereza.
+sms_local_forgotten	Telefoni ya SMS yibagiwe. Ubutumwa buguma mu murongo.
+sms_local_bad_code	Andika kode y'imibare 6 iva muri SMS Gateway
+sms_local_busy	Telefoni isanzwe irashakwa
+sms_local_not_allowed	Ntushobora guhindura guhuza SMS

@@ -827,6 +827,8 @@ virtual_width_mm	ভার্চুয়াল বাগা (mm)
 virtual_length_mm	ভার্চুয়াল কালাই (mm)
 reported_width_mm	রিপোর্ট খলাইমানি বাগা (mm)
 reported_length_mm	রিপোর্ট খলাইমানি কালাই (mm)
+print_head_dots	প্রিন্ট হেডর বাগা (ডট)
+print_head_dots_help	থার্মাল হেডর আড়াআড়ি ডটর সংখ্যা — বেশিরভাগ 58 mm প্রিন্টারে 384, বেশিরভাগ 80 mm এ 576, কিছু 104 mm এ 832 (ম্যানুয়াল চাওয়া)। ESC/POS অর বদলে খালি। অর চাইতে বাগা রসিদ হেডর কিনারায় কাটা অয়, পরের লাইনে মুড়া অয় না। ফাঁকা: আঁকা লাখান পাঠানো অয়।
 reported_paper	রিপোর্ট খলাইমানি: {paper}
 virtual_paper	ভার্চুয়াল: {paper}
 printer_paper_help	রিপোর্ট খলাইমানি অর্থ ই প্রিন্টারনি ড্রাইভার ও থিক খলাইমানি কাগজ; আপ অ'ন পড়ি সাকসা, তেই N/A অর্থ সুংনানি ড্রাইভার কুরুই। ভার্চুয়াল অর্থ প্রিন্টার ও সত্যি তংগ হিনই নুং সামানি কাগজ, mm ও; কালাই কুসুক অর্থ রোল। প্রিন্টার বিনি কাগজ সাকাংও ছাপা খলাইয়ই; ভার্চুয়াল কাগজ আপ ন সায়ই অ'নি বিসুক সত্যি কাগজ, প্রিভিউ, পাতানি কালাই তেই স্লিপনি জাগা বাগই। পরিনতের নাইদি কুসুক ভার্চুয়াল কাগজ বুথুক তেই নুং থিক খলাইমানি কাগজ তাংখা সুইয়া।
@@ -944,6 +946,26 @@ duress_on	কুপলাইসা জরাও ফিয়কজাক PIN উ
 duress_off	কুপলাইসা জরাও ফিয়কমানি PIN ওফ উংখা
 duress_saved	কুপলাইসা জরাও খুলকজাক PIN মুথাংজাক
 duress_cleared	খাকচাংমা জরাও ফিয়কজাক PIN সুকাকজাক
+duress_cloud_heading	কুপলাইসা Server লগইন (মালিকনি সিমি)
+duress_cloud_help	কুপলাইসা PIN নি সলাই সুকাকমা, ক্লাউড / Server নি ইউজারনেম আর পাসওয়ার্ডনি লাগি। ও লগইন Connect বাই ফাইখে, বিসিংনি সুইজাক বেবাক উইপে সুকাকনাই তেই লগইন ওউ ফুআরজাকনাই নুকজাক। আন নি নরমাল ক্লাউড ইমেইল বা সামুংনি লগইন নি সলাই তংনাই বাই।
+duress_cloud_user_ph	কুপলাইসা ইউজারনেম বা ইমেইল
+duress_cloud_password_ph	কুপলাইসা পাসওয়ার্ড (6+)
+duress_cloud_confirm_ph	পাসওয়ার্ড কুথার তয়পে খাই দি
+save_duress_cloud	কুপলাইসা Server লগইন রক্ষা খাই দি
+clear_duress_cloud	কুপলাইসা Server লগইন সুকাক দি
+duress_cloud_on	কুপলাইসা Server লগইন উংখা
+duress_cloud_off	কুপলাইসা Server লগইন সুকাকজাক
+duress_cloud_saved	কুপলাইসা Server লগইন রক্ষা খালাইজাক
+duress_cloud_cleared	কুপলাইসা Server লগইন সুকাকজাক
+cloud_wipe_policy_heading	বাচকুপ সুকাক নি বাদি ক্লাউড
+cloud_wipe_policy_help	ও বাকাই তাবুক হিসতরয় / বিসিংনি সুইজাক সুকাকনি লাগি সিমি — কুপলাইসা উনলচক নি লাগি নাইখে। ক্লাউড রক্ষা খাই কিফিলুই তুবুদি নি আগে সুকুনাই; ক্লাউড রক্ষা খাই নিজে কিফিলুই তুবুদি; বা ও দুকানি নি ক্লাউড ডায়েরি সুকাক দি (সুকাক নি ফাই DELETE CLOUD তয়পে খাই দি)।
+cloud_wipe_pause	ক্লাউড রক্ষা · সুকুনাই
+cloud_wipe_auto	ক্লাউড রক্ষা · কিফিলুই তুবুদি
+cloud_wipe_delete	ক্লাউড ওউ সুকাক দি
+cloud_wipe_confirm_ph	ক্লাউড সুকাক নাইখে DELETE CLOUD তয়পে খাই দি
+cloud_restore_btn	ক্লাউডনি কিফিলুই তুবুদি
+cloud_fresh_btn	নুয়া দুকান আরম্ভ দি
+cloud_wipe_policy_saved	ক্লাউড সুকাক নীতি রক্ষা খালাইজাক
 upi_amount_ph	UPI রাং
 void	ভইদ
 write_off_ap	আপ ন সুইউই রুদি
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Item template rog
 items_tmpl_help	Nini menu bai chakhwi, category tei photo rog. Dokan ni setting tei staff rog jesa tongo osa tongnai.
 public_tmpl_help	Sabo bo download khlainai pha phaiwi menu rog. Kaisa internet nangnai.
 private_tmpl_help	Nini Khaynjo contact ni bisingo mani 12 digit code bai rakha khlaiwi customer menu rog.
-print_head_dots	প্রিন্ট হেডর বাগা (ডট)
-print_head_dots_help	থার্মাল হেডর আড়াআড়ি ডটর সংখ্যা — বেশিরভাগ 58 mm প্রিন্টারে 384, বেশিরভাগ 80 mm এ 576, কিছু 104 mm এ 832 (ম্যানুয়াল চাওয়া)। ESC/POS অর বদলে খালি। অর চাইতে বাগা রসিদ হেডর কিনারায় কাটা অয়, পরের লাইনে মুড়া অয় না। ফাঁকা: আঁকা লাখান পাঠানো অয়।
+settings_sec_sms	লকাল SMS
+sms_local_help	ফোনও: SMS Gateway খুল, নোয়া এপ নু অনুমতি দি, ৬ টা সংখ্যা নু কোড লিখ. একই Wi-Fi. ফোন জুড়া নাইলে SMS সারিত থাকি, কাউন্টার চালতি থাকি.
+sms_local_code_ph	৬ টা সংখ্যা নু অনুমতি কোড
+sms_local_pair	ফোন জুড়া
+sms_local_forget	ফোন বাংলাই
+sms_local_unpaired	ফোন জুড়া নাই — SMS সারিত
+sms_local_paired	জুড়া হই: {url}
+sms_local_server_only	দোকান নু ডিভাইসও SMS ফোন জুড়া
+sms_local_pairing	Wi-Fi ও ফোন নাগাই...
+sms_local_paired_ok	ফোন জুড়া হই. সারি নু SMS যাই.
+sms_local_forgotten	SMS ফোন বাংলাই. খবর সারিত থাকি.
+sms_local_bad_code	SMS Gateway নু ৬ টা সংখ্যা নু কোড লিখ
+sms_local_busy	ফোন আগে থেং নাগাই
+sms_local_not_allowed	SMS জুড়া সলাই নু অনুমতি নাই

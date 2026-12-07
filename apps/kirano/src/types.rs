@@ -640,6 +640,7 @@ enum NavTab {
     SetBill,
     SetSelling,
     SetAlerts,
+    SetSms,
     SetBackup,
     SetDiag,
 }
@@ -687,7 +688,7 @@ impl ReportDayLens {
 /// `AppState.nav_order`). The app's own default order is the names in
 /// dictionary order ([`default_nav_order`]); sections start hidden on the
 /// bars ([`nav_tab_default_hidden`]).
-const NAV_TABS: [NavTab; 25] = [
+const NAV_TABS: [NavTab; 26] = [
     NavTab::SetLanguage,
     NavTab::SetCountry,
     NavTab::SetTills,
@@ -699,6 +700,7 @@ const NAV_TABS: [NavTab; 25] = [
     NavTab::SetSelling,
     NavTab::Team,
     NavTab::SetAlerts,
+    NavTab::SetSms,
     NavTab::SetBackup,
     NavTab::SetDiag,
     NavTab::Books,
@@ -728,6 +730,7 @@ fn nav_tab_settings_panel(tab: NavTab) -> Option<&'static str> {
         NavTab::SetBill => "bill",
         NavTab::SetSelling => "selling",
         NavTab::SetAlerts => "alerts",
+        NavTab::SetSms => "sms",
         NavTab::SetBackup => "backup",
         NavTab::SetDiag => "diag",
         _ => return None,
@@ -776,6 +779,7 @@ fn nav_tab_label_key(tab: NavTab, my_pin_only: bool) -> &'static str {
         NavTab::SetBill => "settings_sec_bill",
         NavTab::SetSelling => "settings_sec_selling",
         NavTab::SetAlerts => "settings_sec_alerts",
+        NavTab::SetSms => "settings_sec_sms",
         NavTab::SetBackup => "settings_sec_backup",
         NavTab::SetDiag => "settings_sec_diag",
     }
@@ -806,6 +810,7 @@ fn nav_tab_key(tab: NavTab) -> &'static str {
         NavTab::SetBill => "set_bill",
         NavTab::SetSelling => "set_selling",
         NavTab::SetAlerts => "set_alerts",
+        NavTab::SetSms => "set_sms",
         NavTab::SetBackup => "set_backup",
         NavTab::SetDiag => "set_diag",
     }
@@ -838,6 +843,7 @@ fn nav_tab_icon_bytes(tab: NavTab) -> &'static [u8] {
         NavTab::SetBill => include_bytes!("../resources/settings/bill.webp").as_slice(),
         NavTab::SetSelling => include_bytes!("../resources/settings/selling.webp").as_slice(),
         NavTab::SetAlerts => include_bytes!("../resources/settings/alerts.webp").as_slice(),
+        NavTab::SetSms => include_bytes!("../resources/settings/sms.webp").as_slice(),
         NavTab::SetBackup => include_bytes!("../resources/settings/backup.webp").as_slice(),
         NavTab::SetDiag => include_bytes!("../resources/settings/diag.webp").as_slice(),
     }

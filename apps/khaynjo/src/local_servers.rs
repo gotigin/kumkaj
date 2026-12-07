@@ -25,6 +25,12 @@ pub struct LocalServerInfo {
     pub id: String,
     pub name: String,
     pub created_at: String,
+    /// The id this shop shows under its name on every screen and gives its
+    /// Clients (`lan_server_id`). The list tags a row with it, so two shops
+    /// of one name can be told apart by the same id their header shows.
+    /// Empty for a row listed before this was kept; filled when it is opened.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub shop_id: String,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -49,6 +55,15 @@ pub fn server_db_path(base: &Path, server_id: &str) -> PathBuf {
 
 pub fn client_db_path(base: &Path) -> PathBuf {
     base.join("client").join(DB_FILENAME)
+}
+
+/// Whether `db_path` is Client Mode's cache of a shop's books
+/// ([`client_db_path`]) rather than a shop's own books under `servers/`.
+pub fn is_client_books(db_path: &Path) -> bool {
+    db_path
+        .parent()
+        .and_then(|dir| dir.file_name())
+        .is_some_and(|name| name == "client")
 }
 
 /// App-global language choice: ONE per install, shared by every shop
@@ -165,10 +180,15 @@ pub fn create_local_server(base: &Path, name: &str) -> Result<(LocalServerInfo, 
     }
     let store = Store::open_path(&db)?;
     let _ = store.set_device_role("server");
+    // The id this shop shows under its name (header, Clients, list row).
+    let shop_id = store.lan_server_id().unwrap_or_default();
     let label = {
         let trimmed = name.trim();
         if trimmed.is_empty() {
-            let short = id.chars().take(8).collect::<String>();
+            // An unnamed shop is listed by that same id, not by its folder's
+            // (the row read "Server 164dff1f · eb51f20a").
+            let shown = if shop_id.is_empty() { id.as_str() } else { shop_id.as_str() };
+            let short = shown.chars().take(8).collect::<String>();
             format!("Server {short}")
         } else {
             trimmed.to_string()
@@ -183,6 +203,7 @@ pub fn create_local_server(base: &Path, name: &str) -> Result<(LocalServerInfo, 
         id: id.clone(),
         name: label,
         created_at: Local::now().to_rfc3339(),
+        shop_id,
     };
     let mut reg = load_registry(base)?;
     reg.servers.push(info.clone());
@@ -245,6 +266,9 @@ pub fn open_server(base: &Path, server_id: &str) -> Result<Store, String> {
     };
     if !listed.is_empty() && row.name != listed {
         row.name = listed.to_string();
+    }
+    if let Ok(shop_id) = store.lan_server_id() {
+        row.shop_id = shop_id;
     }
     reg.active_id = Some(server_id.into());
     save_registry(base, &reg)?;
@@ -508,6 +532,46 @@ mod tests {
         assert_eq!(name_of(&unnamed.id), "Rajdhani Foods");
         assert_eq!(name_of(&named.id), "Chai Point");
         assert_eq!(active_server_id(&base).unwrap().as_deref(), Some(named.id.as_str()));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// The row's id tag is the one the shop's header shows (its LAN id), from
+    /// the moment the shop is made — and a row written before the tag was
+    /// kept gets it the next time that shop is opened.
+    #[test]
+    fn server_list_tags_a_row_with_the_id_its_header_shows() {
+        let base = temp_base();
+        let (a, store_a) = create_local_server(&base, "Chai Point").unwrap();
+        let lan_a = store_a.lan_server_id().unwrap();
+        drop(store_a);
+        let (b, store_b) = create_local_server(&base, "Chai Point").unwrap();
+        let lan_b = store_b.lan_server_id().unwrap();
+        drop(store_b);
+        assert_ne!(lan_a, lan_b);
+        // An unnamed shop is listed by that id too, not by its folder's.
+        let (c, store_c) = create_local_server(&base, "").unwrap();
+        let lan_c: String = store_c.lan_server_id().unwrap().chars().take(8).collect();
+        drop(store_c);
+        assert_eq!(c.name, format!("Server {lan_c}"));
+        assert!(store::is_generated_server_label(&c.name), "{}", c.name);
+        let list = list_local_servers(&base).unwrap();
+        let tag_of = |list: &[LocalServerInfo], id: &str| {
+            list.iter().find(|s| s.id == id).unwrap().shop_id.clone()
+        };
+        assert_eq!(tag_of(&list, &a.id), lan_a);
+        assert_eq!(tag_of(&list, &b.id), lan_b);
+
+        // An older registry row carries no tag.
+        let mut reg = load_registry(&base).unwrap();
+        for row in reg.servers.iter_mut() {
+            row.shop_id.clear();
+        }
+        save_registry(&base, &reg).unwrap();
+        assert!(!fs::read_to_string(registry_path(&base)).unwrap().contains("shop_id"));
+        drop(open_server(&base, &a.id).unwrap());
+        let list = list_local_servers(&base).unwrap();
+        assert_eq!(tag_of(&list, &a.id), lan_a);
+        assert_eq!(tag_of(&list, &b.id), "");
         let _ = fs::remove_dir_all(base);
     }
 

@@ -140,6 +140,11 @@ impl AppState {
             nav_hidden: parse_nav_layout(None, None, "en").1,
             amounts_screen_hidden: false,
             snack_secs: SnackKind::DEFAULT_SECS,
+            pending_cloud_link: None,
+            cloud_sign_in: None,
+            lock_epoch: 0,
+            lock_cloud_password_stale: false,
+            lock_cloud_fields_stale: false,
             settings_panel: None,
             settings_panel_after_go: None,
             nav_tab_after_unlock: None,
@@ -253,7 +258,7 @@ impl AppState {
                 if let Some(store) = state.store.as_mut() {
                     let _ = store.set_active_session_staff_id(None);
                 }
-                state.session = None;
+                state.set_session(None);
                 state.pin_buffer.clear();
                 state.route_after_stored_role();
             }
@@ -264,7 +269,7 @@ impl AppState {
                 } else {
                     format!("Storage: {e}")
                 };
-                state.session = None;
+                state.set_session(None);
                 state.must_confirm_device_role = true;
                 state.apply_platform_language_preview();
                 state.screen = Screen::DeviceSetup;
@@ -281,10 +286,30 @@ impl AppState {
             .or_else(|| store::data_dir().ok())
             .ok_or_else(|| "No data directory".to_string())?;
         self.data_base = Some(base.clone());
-        print_share::use_device_dir(&base);
-        self.printer_draft = print_share::printers();
+        self.use_open_desk_printers();
         self.local_servers = local_servers::list_local_servers(&base)?;
         Ok(())
+    }
+
+    /// Folder that owns the open desk's `printers.json` (beside its books);
+    /// the install folder only while no books are open.
+    fn printers_base(&self) -> Option<PathBuf> {
+        match self.store.as_ref() {
+            Some(store) => Some(print_share::printers_dir_for_books(store.db_path())),
+            None => self.data_base.clone(),
+        }
+    }
+
+    /// Put the open desk's own printers in force and in the Settings draft.
+    /// Call whenever other books are opened or closed: a desk must never
+    /// print on, or save into, another desk's printers.
+    fn use_open_desk_printers(&mut self) {
+        match (self.store.as_ref(), self.data_base.as_deref()) {
+            (Some(store), base) => print_share::use_books_printers(store.db_path(), base),
+            (None, Some(base)) => print_share::use_device_dir(base),
+            (None, None) => return,
+        }
+        self.printer_draft = print_share::printers();
     }
 
     fn reload_all(&mut self) -> Result<(), String> {
@@ -369,6 +394,81 @@ impl AppState {
         self.draft_features = StaffFeatures::for_role(StaffRole::Cashier);
     }
 
+    /// Let `who` in, or lock the till (`None`) — the one place `session`
+    /// changes, so every unlock, lock and shop switch ends what was waiting
+    /// on the lock screen: a cloud sign-in still on its way is dropped when
+    /// it answers (`lock_epoch`), the typed cloud password is emptied, and a
+    /// lock drops a sign-in held for the Owner's PIN. Unlocks go through
+    /// [`Self::unlock`], which links or drops that held sign-in.
+    fn set_session(&mut self, who: Option<StaffMember>) {
+        if who.is_none() {
+            self.pending_cloud_link = None;
+        }
+        self.session = who;
+        self.lock_epoch = self.lock_epoch.wrapping_add(1);
+        self.lock_cloud_password_stale = true;
+    }
+
+    /// `who` was let in. `by_own_pin`: they typed their own PIN here
+    /// (first-run Owner setup and the new Owner PIN after a reset count) —
+    /// not a login, an emergency PIN or login, or the cloud's own account.
+    /// A cloud sign-in held for the Owner's PIN leaves memory either way; it
+    /// is handed back to be linked only for the Owner's own PIN, on the shop
+    /// device, for the shop it was made for, within ten minutes.
+    fn unlock(&mut self, who: StaffMember, by_own_pin: bool) -> Option<PendingCloudLink> {
+        let held = self.pending_cloud_link.take();
+        let owner_pin = by_own_pin && who.is_owner();
+        self.set_session(Some(who));
+        let open = self.store.as_ref().map(|s| s.db_path().to_path_buf());
+        held.filter(|link| {
+            owner_pin
+                && self.device_role != DeviceRole::Client
+                && open.as_deref() == Some(link.books.as_path())
+                && link.at.elapsed() < std::time::Duration::from_secs(600)
+        })
+    }
+
+    /// Continue was tapped on the lock screen (request `seq`): the ticket its
+    /// answer must still match. `None` with no books open.
+    fn start_cloud_sign_in(&mut self, seq: u64) -> Option<CloudSignInTicket> {
+        let books = self.store.as_ref()?.db_path().to_path_buf();
+        let ticket = CloudSignInTicket { books, seq, lock_epoch: self.lock_epoch };
+        self.cloud_sign_in = Some(ticket.clone());
+        Some(ticket)
+    }
+
+    /// Cancel: the sign-in on its way counts for nothing, and its password
+    /// goes.
+    fn cancel_cloud_sign_in(&mut self) {
+        self.cloud_sign_in = None;
+        self.lock_cloud_password_stale = true;
+    }
+
+    /// Cancel has something to drop: a request is still waited for
+    /// (`waiting`), or a sign-in's ticket is outstanding — its answer may
+    /// already be here (the wait is 0) while the screen still shows Cancel.
+    fn cloud_cancel_has_work(&self, waiting: bool) -> bool {
+        waiting || self.cloud_sign_in.is_some()
+    }
+
+    /// Sign-in `ticket` was answered. Whatever the answer, the typed password
+    /// goes. True only when the answer may still be decided: it is the
+    /// sign-in the screen waits for (the latest, not cancelled, not decided
+    /// yet), its books are the open books, and nobody was let in and the
+    /// till did not lock since it started.
+    fn take_cloud_sign_in(&mut self, ticket: &CloudSignInTicket) -> bool {
+        self.lock_cloud_password_stale = true;
+        if self.cloud_sign_in.as_ref() != Some(ticket) {
+            return false;
+        }
+        self.cloud_sign_in = None;
+        ticket.lock_epoch == self.lock_epoch
+            && self
+                .store
+                .as_ref()
+                .is_some_and(|s| s.db_path() == ticket.books.as_path())
+    }
+
     /// Another shop's books were just opened on this install. Drop everything
     /// that belonged to the previous shop and lived only in memory: who was
     /// signed in, the booking being punched, the party / bill / parcel that
@@ -379,7 +479,11 @@ impl AppState {
     /// would point at nothing — or at another rate — in the shop now open.
     /// The wrong-PIN wait is kept: switching shops is not a way around it.
     fn reset_for_other_books(&mut self) {
-        self.session = None;
+        self.cloud_sign_in = None;
+        self.lock_cloud_fields_stale = true;
+        // Also drops a sign-in held for the Owner's PIN and ends one on its
+        // way (`set_session`).
+        self.set_session(None);
         self.lock_staff_id = None;
         self.lock_as_owner = true;
         self.pin_buffer.clear();
@@ -469,7 +573,7 @@ impl AppState {
             .find(|s| s.id == id && s.active)
             .cloned();
         let Some(fresh) = fresh else {
-            self.session = None;
+            self.set_session(None);
             self.clear_team_edit_selection();
             self.pin_buffer.clear();
             self.screen = Screen::Lock;
@@ -984,6 +1088,17 @@ impl AppState {
         }
         self.branches_text = lines.join("\n");
         Ok(())
+    }
+
+    /// The open shop was removed, or its setup wiped: nothing of it stays in
+    /// memory — not its cart or sign-in (`reset_for_other_books`), and not
+    /// its name or logo, which the header went on showing over the list of
+    /// the shops that are left.
+    fn forget_open_shop(&mut self) {
+        self.reset_for_other_books();
+        self.venue_title.clear();
+        self.venue_icon_key = None;
+        self.draft_venue_icon_path = None;
     }
 
     fn display_venue_title(&self) -> String {

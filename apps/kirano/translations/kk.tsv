@@ -923,3 +923,17 @@ bill_logo_solid	Тұтас
 bill_logo_shaded	Көлеңкелі
 print_head_dots	Басып шығару басының ені (нүкте)
 print_head_dots_help	Термобас бойындағы нүктелер саны — 58 мм принтерлердің көбінде 384, 80 мм-дің көбінде 576, кейбір 104 мм-де 832 (нұсқаулықты қараңыз). Тек ESC/POS үшін. Одан кеңірек чек бастың шетінде кесіледі, келесі жолға жылжымайды. Бос: сызылғандай жіберіледі.
+settings_sec_sms	Жергілікті SMS
+sms_local_help	Телефонда: SMS Gateway ашыңыз, жаңа қолданбаға рұқсат беріңіз, 6 таңбалы кодты жазыңыз. Сол Wi-Fi. Телефон қосылмаса SMS кезекте қалады, касса жұмысын жалғастырады.
+sms_local_code_ph	6 таңбалы рұқсат коды
+sms_local_pair	Телефонды қосу
+sms_local_forget	Телефонды ұмыту
+sms_local_unpaired	Телефон қосылмаған — SMS кезекте
+sms_local_paired	Қосылды: {url}
+sms_local_server_only	SMS телефонын дүкен құрылғысында қосыңыз
+sms_local_pairing	Телефон Wi-Fi-дан ізделуде...
+sms_local_paired_ok	Телефон қосылды. Кезектегі SMS кетеді.
+sms_local_forgotten	SMS телефоны ұмытылды. Хабарлар кезекте қалады.
+sms_local_bad_code	SMS Gateway-ден 6 таңбалы кодты жазыңыз
+sms_local_busy	Телефон ізделіп жатыр
+sms_local_not_allowed	SMS қосылымын өзгертуге болмайды

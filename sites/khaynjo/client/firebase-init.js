@@ -90,7 +90,13 @@ function chipLabel(user) {
   return "Account";
 }
 
-/** Keep `#auth=XX` in the hash so Makepad wasm can show the Login chip (no web-sys). */
+/** Keep `#auth=XX` in the hash so Makepad wasm can show the Login chip (no web-sys).
+ * The address is rewritten in place: a sign-in adds no history entry. (After
+ * the page's load, `location.hash =` adds one — on `/account?checkout=…` the
+ * entry below would still ask for that checkout, and Back + reload would pay
+ * it again; and a sign-in's "back to where you came from" would only undo
+ * the hash.) replaceState fires no hashchange, so it is fired by hand for
+ * Makepad, as lang-nav.js does. */
 function syncAuthHash(label) {
   if (typeof location === "undefined") return;
   const raw = String(location.hash || "").replace(/^#/, "");
@@ -106,17 +112,16 @@ function syncAuthHash(label) {
   if ((location.hash || "") === next) return;
   try {
     if (nextBody) {
-      // Assignment fires hashchange → Makepad Signal (replaceState alone may not).
-      location.hash = nextBody;
+      history.replaceState(history.state, "", location.pathname + location.search + next);
     } else {
       history.replaceState(null, "", location.pathname + location.search);
+    }
+    try {
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    } catch (__) {
       try {
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
-      } catch (__) {
-        try {
-          window.dispatchEvent(new Event("hashchange"));
-        } catch (___) {}
-      }
+        window.dispatchEvent(new Event("hashchange"));
+      } catch (___) {}
     }
   } catch (_) {}
 }

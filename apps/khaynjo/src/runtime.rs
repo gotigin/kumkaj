@@ -121,12 +121,14 @@ fn lan_once() -> &'static Mutex<Option<LanOnce>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
-/// Firebase Auth + cloud `/v1/me` off the UI thread.
+/// Firebase Auth + cloud `/v1/me` off the UI thread: the answers to the lock
+/// screen's own requests (`deliver_cloud_auth_answer`). A catch-up's line has
+/// a slot of its own (`post_cloud_sync_note`): sharing this one, it could
+/// take the place of a sign-in answer not yet taken.
 enum CloudOnce {
-    Continue(Result<cloud_api::CloudBootstrap, String>),
+    /// A sign-in, with the ticket it was started with.
+    Continue(CloudSignInTicket, Result<cloud_api::CloudBootstrap, String>),
     Forgot(Result<(), String>),
-    /// Bilateral diary catch-up finished (status line for the owner).
-    SyncCatchUp(Result<String, String>),
 }
 
 fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {
@@ -134,14 +136,52 @@ fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
-fn cloud_auth_busy() -> &'static std::sync::atomic::AtomicBool {
-    static BUSY: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
-    BUSY.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+/// A bilateral catch-up, a cloud restore or a cloud delete finished: its line
+/// for the status bar.
+fn cloud_sync_note() -> &'static Mutex<Option<Result<String, String>>> {
+    static SLOT: Mutex<Option<Result<String, String>>> = Mutex::new(None);
+    &SLOT
 }
 
-fn cloud_auth_cancel() -> &'static std::sync::atomic::AtomicBool {
-    static CANCEL: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
-    CANCEL.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+/// Hand a catch-up's line to the UI (`take_cloud_answers`).
+fn post_cloud_sync_note(note: Result<String, String>) {
+    *cloud_sync_note().lock().unwrap() = Some(note);
+    makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+}
+
+/// The lock screen's cloud request (a sign-in or a reset e-mail) the screen
+/// waits for: its number, or 0 when none — answered or cancelled. While it
+/// is not 0 the screen shows the request's progress and Cancel.
+fn cloud_auth_waiting() -> &'static std::sync::atomic::AtomicU64 {
+    static WAITING: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    &WAITING
+}
+
+fn cloud_auth_busy() -> bool {
+    cloud_auth_waiting().load(std::sync::atomic::Ordering::SeqCst) != 0
+}
+
+/// A new lock-screen cloud request: its number, from now on the one waited
+/// for.
+fn begin_cloud_auth_request() -> u64 {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    cloud_auth_waiting().store(n, std::sync::atomic::Ordering::SeqCst);
+    n
+}
+
+/// Request `n` was answered. The answer goes to the UI only while the
+/// screen still waits for `n` (it then waits no more): a cancelled or older
+/// request's answer stops here — it never takes the place of a newer one's,
+/// nor ends the newer one's wait.
+fn deliver_cloud_auth_answer(n: u64, answer: CloudOnce) {
+    let mut slot = cloud_once().lock().unwrap();
+    let ordering = std::sync::atomic::Ordering::SeqCst;
+    if cloud_auth_waiting().compare_exchange(n, 0, ordering, ordering).is_ok() {
+        *slot = Some(answer);
+        drop(slot);
+        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+    }
 }
 
 fn cloud_auth_progress() -> &'static Mutex<String> {
@@ -163,9 +203,22 @@ fn cloud_sync_wake_now() -> &'static std::sync::atomic::AtomicBool {
 
 const CLOUD_SYNC_INTERVAL_SECS: u64 = 20;
 
+/// A shop the cloud will not sync (no plan, ended, support only, only
+/// fetchable, or kept under another account) is asked again every quarter of
+/// an hour, not every 20 seconds.
+/// Another shop being opened or a forced catch-up cuts any wait short.
+const CLOUD_SYNC_NOT_ENTITLED_SECS: u64 = 900;
+
 /// Keep a long-lived sync loop while this install has a cloud session.
 /// Push/pull + lease renew every ~20s (not only on UI Signals).
+///
+/// Never for a Client's cache of the shop's books: the loop stays pointed
+/// away (item 46). Checked by path alone — some callers hold `app_state()`.
 fn ensure_cloud_sync_loop(db_path: PathBuf) {
+    if local_servers::is_client_books(&db_path) {
+        retarget_cloud_sync_loop(None);
+        return;
+    }
     retarget_cloud_sync_loop(Some(db_path));
     let mut slot = cloud_sync_loop_target().lock().unwrap();
     if slot.1 {
@@ -176,11 +229,14 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
         .name("khaynjo-cloud-sync".into())
         .spawn(|| loop {
             let path = cloud_sync_loop_target().lock().unwrap().0.clone();
+            let mut wait = CLOUD_SYNC_INTERVAL_SECS;
             if let Some(path) = path {
-                let _ = run_cloud_sync_round(&path);
+                if run_cloud_sync_round(&path) == Ok(true) {
+                    wait = CLOUD_SYNC_NOT_ENTITLED_SECS;
+                }
             }
             // Sleep in 1s slices so `force` / wake can shorten the wait.
-            for _ in 0..CLOUD_SYNC_INTERVAL_SECS {
+            for _ in 0..wait {
                 if cloud_sync_wake_now().swap(false, std::sync::atomic::Ordering::SeqCst) {
                     break;
                 }
@@ -193,8 +249,12 @@ fn ensure_cloud_sync_loop(db_path: PathBuf) {
 /// path (switch to a shop with no cloud session / Remove the open shop).
 fn retarget_cloud_sync_loop(db_path: Option<PathBuf>) {
     let mut slot = cloud_sync_loop_target().lock().unwrap();
+    // Wake the loop only when it is aimed somewhere else. This runs on
+    // almost every UI signal for the open shop; waking each time made a
+    // sync round about every second on a busy counter.
+    let changed = slot.0 != db_path;
     slot.0 = db_path;
-    if slot.1 {
+    if slot.1 && changed {
         cloud_sync_wake_now().store(true, std::sync::atomic::Ordering::SeqCst);
     }
 }
@@ -207,6 +267,7 @@ fn retarget_auto_backups(db_path: Option<PathBuf>) {
 /// After a books switch / Remove: workers must not keep opening the previous
 /// shop. Cloud sync only runs when this path still has a session.
 fn retarget_background_workers_for_books(db_path: Option<PathBuf>) {
+    sms_gateway::watch(db_path.clone());
     match db_path {
         Some(path) if cloud_auth::load_session(&path).is_some() => {
             ensure_cloud_sync_loop(path.clone());
@@ -240,17 +301,34 @@ fn drop_store_before_delete(old: Option<Store>) {
     }
 }
 
-fn run_cloud_sync_round(path: &PathBuf) -> Result<(), String> {
+/// One sync round for the shop at `path`. `Ok(true)`: the cloud will not
+/// sync this shop (`cloud_sync::CatchUpReport::ask_again_later`) — ask again
+/// much later.
+fn run_cloud_sync_round(path: &PathBuf) -> Result<bool, String> {
     let Some(session) = cloud_auth::load_session(path) else {
-        return Ok(());
+        return Ok(false);
     };
-    let session = cloud_auth::ensure_fresh_id_token(&session)?;
+    let fresh = cloud_auth::ensure_fresh_id_token(&session)?;
+    if fresh.id_token != session.id_token {
+        // Keep the renewed token (and a rotated refresh token): it was
+        // thrown away, so an hour after sign-in every round renewed it
+        // again, and a rotated refresh token ended the sync for good.
+        // Only while the saved session is still this account's, and the
+        // shop is still here: the shop may have been linked to another
+        // account (or removed) while this round renewed.
+        let _ = cloud_auth::save_renewed_session(path, &session, &fresh);
+    }
+    let session = fresh;
     let store = Store::open_path(path)?;
     if store.cloud_sync_paused()? && store.cloud_sync_pause_reason()? == "duress" {
         // Tip-off safe: stay connected-idle, do not pull.
-        return Ok(());
+        return Ok(false);
     }
     let report = cloud_sync::bilateral_catch_up(&store, &session.id_token, true, false)?;
+    // No live cloud for this shop, or the cloud keeps it under another
+    // account: ask again in a quarter of an hour, not every 20 seconds. (The
+    // second has no line of its own: `blocked_reason` stays empty.)
+    let ask_again_later = report.ask_again_later();
     let msg = if let Some(reason) = report.blocked_reason {
         Some(reason)
     } else if report.pushed > 0 || report.pulled > 0 || report.applied > 0 {
@@ -269,20 +347,47 @@ fn run_cloud_sync_round(path: &PathBuf) -> Result<(), String> {
         let mut prev = slot.lock().unwrap();
         if *prev != msg {
             *prev = msg.clone();
-            *cloud_once().lock().unwrap() = Some(CloudOnce::SyncCatchUp(Ok(msg)));
-            makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+            post_cloud_sync_note(Ok(msg));
         }
     }
-    Ok(())
+    Ok(ask_again_later)
+}
+
+/// The open books when they are a shop's own, on the shop device. `None` on
+/// a Client: its books are the till's cache of the shop's (`…/client/`,
+/// checked by path too — the role read from them can lag a switch), and the
+/// shop device keeps the shop's cloud.
+fn open_shop_books(st: &AppState) -> Option<PathBuf> {
+    if st.device_role == DeviceRole::Client {
+        return None;
+    }
+    let path = st.store.as_ref()?.db_path().to_path_buf();
+    (!local_servers::is_client_books(&path)).then_some(path)
+}
+
+/// The books the cloud loop may follow for this state: the open shop's own
+/// (`open_shop_books`), never a Client's cache. A till that kept a session
+/// from an older build had the loop pointed back at its cache on the next
+/// UI signal (review 2026-12-06, item 46).
+fn cloud_loop_books(st: &AppState) -> Option<PathBuf> {
+    open_shop_books(st)
+}
+
+/// "Cloud plans / shop" on the lock screen: the page names the open shop, a
+/// plan is bought for one shop. On a Client it names none — the cache's id
+/// is no shop the cloud knows.
+fn lock_cloud_shop_link(st: &AppState) -> String {
+    let books_id = open_shop_books(st)
+        .and(st.store.as_ref())
+        .and_then(|s| s.books_id().ok())
+        .unwrap_or_default();
+    cloud_auth::shop_url_for_books(&books_id)
 }
 
 /// Ensure the continuous cloud sync loop is running for the open books.
 /// `force` wakes the loop immediately (e.g. after wipe → auto-restore).
 fn maybe_kick_cloud_catchup(force: bool) {
-    let path = {
-        let st = app_state().lock().unwrap();
-        st.store.as_ref().map(|s| s.db_path().to_path_buf())
-    };
+    let path = cloud_loop_books(&app_state().lock().unwrap());
     let Some(path) = path else {
         return;
     };
@@ -1527,7 +1632,8 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
-    retarget_auto_backups(Some(db_path));
+    retarget_auto_backups(Some(db_path.clone()));
+    sms_gateway::watch(Some(db_path));
     let mut slot = auto_backup_target().lock().unwrap();
     if slot.1 {
         return;

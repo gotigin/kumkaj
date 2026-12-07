@@ -923,3 +923,17 @@ bill_logo_solid	Heldekkende
 bill_logo_shaded	Skyggelagt
 print_head_dots	Skrivehodets bredde (punkter)
 print_head_dots_help	Punkter på tvers av termohodet — 384 på de fleste 58 mm-skrivere, 576 på de fleste 80 mm, 832 på noen 104 mm (se håndboken). Kun for ESC/POS. En bredere kvittering kuttes ved hodets kant og brytes ikke over på neste linje. Tom: sendes som tegnet.
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åpne SMS Gateway, tillat en ny app, skriv den 6-sifrede koden. Samme Wi-Fi. Uten telefon blir SMS i køen, og disken fortsetter.
+sms_local_code_ph	6-sifret tillatelseskode
+sms_local_pair	Koble telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon koblet — SMS blir i køen
+sms_local_paired	Koblet: {url}
+sms_local_server_only	Koble SMS-telefonen på butikkens enhet
+sms_local_pairing	Leter etter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon koblet. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Meldinger blir i køen.
+sms_local_bad_code	Skriv den 6-sifrede koden fra SMS Gateway
+sms_local_busy	Telefonen letes allerede etter
+sms_local_not_allowed	Du kan ikke endre SMS-koblingen

@@ -935,3 +935,17 @@ bill_logo_solid	ដិត
 bill_logo_shaded	មាន​ស្រមោល
 print_head_dots	ទទឹង​ក្បាល​បោះពុម្ព (ចំណុច)
 print_head_dots_help	ចំនួន​ចំណុច​តាម​ទទឹង​ក្បាល​កម្ដៅ — 384 លើ​ម៉ាស៊ីនបោះពុម្ព 58 mm ភាគច្រើន, 576 លើ 80 mm ភាគច្រើន, 832 លើ 104 mm ខ្លះ (សូម​មើលសៀវភៅ​ណែនាំ)។ សម្រាប់​តែ ESC/POS ប៉ុណ្ណោះ។ បង្កាន់ដៃ​ដែល​ទូលាយ​ជាង​នេះ​ត្រូវ​កាត់​នៅ​គែម​ក្បាល មិន​បត់​ទៅ​បន្ទាត់​បន្ទាប់​ទេ។ ទទេ៖ ផ្ញើ​តាមដែល​បាន​គូរ។
+settings_sec_sms	SMS ក្នុង​ហាង
+sms_local_help	លើ​ទូរស័ព្ទ៖ បើក SMS Gateway អនុញ្ញាត​កម្មវិធី​ថ្មី វាយ​កូដ 6 ខ្ទង់។ Wi-Fi ដូចគ្នា។ បើ​គ្មាន​ទូរស័ព្ទ SMS នៅ​ជួរ ហើយ​បញ្ជរ​នៅ​ដំណើរការ។
+sms_local_code_ph	កូដ​អនុញ្ញាត 6 ខ្ទង់
+sms_local_pair	ភ្ជាប់​ទូរស័ព្ទ
+sms_local_forget	ភ្លេច​ទូរស័ព្ទ
+sms_local_unpaired	មិនទាន់​ភ្ជាប់​ទូរស័ព្ទ — SMS នៅ​ជួរ
+sms_local_paired	បាន​ភ្ជាប់៖ {url}
+sms_local_server_only	ភ្ជាប់​ទូរស័ព្ទ SMS លើ​ឧបករណ៍​ហាង
+sms_local_pairing	កំពុង​រក​ទូរស័ព្ទ​លើ Wi-Fi...
+sms_local_paired_ok	បាន​ភ្ជាប់​ទូរស័ព្ទ។ SMS ក្នុង​ជួរ​នឹង​ផ្ញើ។
+sms_local_forgotten	បាន​ភ្លេច​ទូរស័ព្ទ SMS។ សារ​នៅ​ជួរ។
+sms_local_bad_code	វាយ​កូដ 6 ខ្ទង់​ពី SMS Gateway
+sms_local_busy	កំពុង​រក​ទូរស័ព្ទ​រួចហើយ
+sms_local_not_allowed	មិន​អនុញ្ញាត​ឱ្យ​ប្តូរ​ការ​ភ្ជាប់ SMS

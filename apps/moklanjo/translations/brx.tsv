@@ -941,3 +941,17 @@ sel_copied	कपि जादों
 nav_loading	लड जागासिनो दं…
 print_head_dots	प्रिन्ट हेडनि गुवार (डट)
 print_head_dots_help	थार्मेल हेडनि गुवारआव डटनि सानथाय — बेसेबनो 58 mm प्रिन्टारआव 384, बेसेबनो 80 mm आव 576, फिन्दोबनो 104 mm आव 832 (मेनुवेल नायनो)। ESC/POS नि थाखाय जेबो। थाखोनाव गुवार रसिद हेडनि गारियाव खेब्दावनाय जायो, उननि लाइनाव गाथ्रिनो नङा। गोजो: खन्थाय दाहारनाय खान्थिनि।
+settings_sec_sms	थाखोनि SMS
+sms_local_help	फोनआव: SMS Gateway खेव, गोदान एपखौ गनाय हो, 6 अनजिमा कोड बेयाव लिर। एखे Wi-Fi। फोन जोराजायाब्ला SMS सारियाव थायो, काउन्टारआ सोलिथायो।
+sms_local_code_ph	6 अनजिमानि गनाय कोड
+sms_local_pair	फोन जोरा
+sms_local_forget	फोन दोनथिय
+sms_local_unpaired	फोन जोराजायाखै — SMS सारियाव दं
+sms_local_paired	जोराजाबाय: {url}
+sms_local_server_only	दुकाननि डिभाइसआव SMS फोन जोरा
+sms_local_pairing	Wi-Fi आव फोन नागिरगासिनो दं...
+sms_local_paired_ok	फोन जोराजाबाय। सारिनि SMS थांनो।
+sms_local_forgotten	SMS फोन दोनथियाबाय। खोन्दोब सारियाव थागोन।
+sms_local_bad_code	SMS Gateway नि 6 अनजिमा कोड लिर
+sms_local_busy	फोनखौ सिगां निफ्राय नागिरगासिनो दं
+sms_local_not_allowed	SMS जोरा सोलायनो गनाय गैया

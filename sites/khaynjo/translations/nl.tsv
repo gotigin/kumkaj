@@ -207,6 +207,20 @@ shop_clear	Leegmaken
 shop_checkout_hint	Afrekenen logt je eerst in bij je account en start dan de betaling.
 acct_billing_hint	Jaarlijkse abonnementen — de betaalprovider voegt de belasting toe bij het afrekenen. Lokaal gebruik blijft voor altijd gratis. Op maat is een offerte (kan onder Steady of boven Priority liggen).
 shop_cloud_plans	Cloudabonnementen
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Gefedereerd inloggen
 acct_err_invalid_email	Voer een geldig e-mailadres in.
 acct_err_weak_password	Gebruik een wachtwoord van minstens 6 tekens.
@@ -235,6 +249,7 @@ acct_billing_off	Facturatie is nog niet ingeschakeld op de cloud-API.
 price_quote	Offerte
 price_per_year	₹{amount}/jaar excl. belasting
 acct_pay_received	Betaling ontvangen — je abonnement wordt bijgewerkt…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	De betaling is geweigerd of mislukt
 acct_pay_failed_detail	{detail}. Je abonnement is niet gewijzigd.
 acct_checkout_closed	Afrekenen gesloten — er is niet betaald. Je abonnement is ongewijzigd.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Er zijn nog geen selfserviceprijzen voor dit product gep
 shop_cart_cleared	Winkelwagen geleegd.
 plan_free_title	Voor altijd gratis
 plan_free_blurb	Het volledige lokale product op je apparaten. Geen cloudkosten.
-plan_steady_blurb	Live cloud · 10 GB · lagere bandbreedte
-plan_swift_blurb	Live cloud · 25 GB · gemiddelde bandbreedte
-plan_priority_blurb	Live cloud · 50 GB · hoogste standaardbandbreedte
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Op maat
 plan_custom_blurb	Afgesproken quotum en bandbreedte. De offerte kan onder Steady of boven Priority liggen.
 lang_search_placeholder	Zoek in {n} talen…

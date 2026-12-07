@@ -207,6 +207,20 @@ shop_clear	মুছুন
 shop_checkout_hint	চেকআউট আপনাকে অ্যাকাউন্টে সাইন ইন করায়, তারপর পেমেন্ট শুরু করে।
 acct_billing_hint	বার্ষিক প্ল্যান — চেকআউটে গেটওয়ে কর যোগ করে। লোকাল ব্যবহার চিরকাল বিনামূল্যে। কাস্টম-এর জন্য কোটেশন (Steady-র চেয়ে কম বা Priority-র চেয়ে বেশি হতে পারে)।
 shop_cloud_plans	ক্লাউড প্ল্যান
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	ফেডারেটেড সাইন-ইন
 acct_err_invalid_email	সঠিক ইমেইল ঠিকানা দিন।
 acct_err_weak_password	কমপক্ষে 6 অক্ষরের পাসওয়ার্ড দিন।
@@ -235,6 +249,7 @@ acct_billing_off	ক্লাউড API-তে বিলিং এখনো চ�
 price_quote	কোটেশন
 price_per_year	₹{amount}/বছর, কর বাদে
 acct_pay_received	পেমেন্ট পাওয়া গেছে — আপনার প্ল্যান হালনাগাদ হচ্ছে…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	পেমেন্ট প্রত্যাখ্যাত বা ব্যর্থ হয়েছে
 acct_pay_failed_detail	{detail}। আপনার প্ল্যান বদলায়নি।
 acct_checkout_closed	চেকআউট বন্ধ হয়েছে — কোনো পেমেন্ট সম্পন্ন হয়নি। আপনার প্ল্যান আগের মতোই।
@@ -274,9 +289,10 @@ shop_prices_unpublished	এই প্রোডাক্টের সেলফ-�
 shop_cart_cleared	কার্ট খালি করা হয়েছে।
 plan_free_title	চিরকাল বিনামূল্যে
 plan_free_blurb	আপনার ডিভাইসে পুরো লোকাল প্রোডাক্ট। ক্লাউডের কোনো ফি নেই।
-plan_steady_blurb	লাইভ ক্লাউড · 10 GB · কম ব্যান্ডউইথ
-plan_swift_blurb	লাইভ ক্লাউড · 25 GB · মাঝারি ব্যান্ডউইথ
-plan_priority_blurb	লাইভ ক্লাউড · 50 GB · সর্বোচ্চ সাধারণ ব্যান্ডউইথ
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	কাস্টম
 plan_custom_blurb	সম্মত কোটা ও ব্যান্ডউইথ। কোটেশন Steady-র চেয়ে কম বা Priority-র চেয়ে বেশি হতে পারে।
 lang_search_placeholder	{n}টি ভাষায় খুঁজুন…

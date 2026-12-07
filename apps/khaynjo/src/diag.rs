@@ -204,6 +204,7 @@ pub fn redact_text(raw: &str) -> String {
         || lower.contains("access_token")
         || lower.contains("access token")
         || lower.contains("whatsapp_cloud.secret")
+        || lower.contains("sms_gateway.json")
         || (lower.contains("eaa") && lower.contains("token"))
     {
         return "[redacted-secret]".into();

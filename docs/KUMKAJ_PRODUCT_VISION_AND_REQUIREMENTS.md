@@ -644,7 +644,8 @@ As the business grows, customer management can additionally include:
 -   outbound SMS / WhatsApp from a local outbox (bills, reminders,
     birthday and loyalty messages) — queue first, never gate the till.
 
-**SMS delivery (planned):** approaches grouped offline vs online in
+**SMS delivery** (the Android phone on the shop Wi-Fi is built in all four
+apps; the rest is planned): approaches grouped offline vs online in
 [`SMS_MESSAGING.md`](SMS_MESSAGING.md) — **offline / local** (shop pays
 its mobile operator; no internet required to send): Android phone with
 a SIM (Local SMS Gateway sibling over LAN/Bluetooth), USB GSM/LTE modem
@@ -1066,7 +1067,7 @@ feature-tier gating of the free local product.
 | Annual Professional / Enterprise entitlement | Replaced by configure live cloud / support-only / Custom ([`CLOUD_PLANS.md`](CLOUD_PLANS.md)) |
 | Feature unlock by edition | Local features free; cloud quota + bandwidth billed |
 | Branch / device ceilings as the main paid limit | No device caps; scale via cloud quota + bandwidth |
-| “Activation” one-time gate as the primary SKU | Superseded by yearly cloud membership (Free + four cloud plans) |
+| “Activation” one-time gate as the primary SKU | Superseded by yearly cloud membership (Free forever + configure live cloud / support-only / Custom) |
 
 ------------------------------------------------------------------------
 

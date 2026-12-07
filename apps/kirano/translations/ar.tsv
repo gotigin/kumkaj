@@ -923,3 +923,17 @@ bill_logo_solid	صلب
 bill_logo_shaded	مظلل
 print_head_dots	عرض رأس الطباعة (نقاط)
 print_head_dots_help	عدد النقاط عبر الرأس الحراري — 384 في معظم طابعات 58 مم، و576 في معظم طابعات 80 مم، و832 في بعض طابعات 104 مم (راجع دليلها). لـ ESC/POS فقط. يُقصّ الإيصال الأعرض عند حافة الرأس ولا يُلفّ إلى السطر التالي. فارغ: يُرسل كما رُسم.
+settings_sec_sms	رسائل SMS المحلية
+sms_local_help	على الهاتف: افتح SMS Gateway، اسمح لتطبيق جديد، ثم اكتب الرمز من 6 أرقام هنا. نفس شبكة Wi-Fi. بلا هاتف مقترن تبقى الرسائل في الانتظار ويستمر الصندوق.
+sms_local_code_ph	رمز السماح من 6 أرقام
+sms_local_pair	إقران الهاتف
+sms_local_forget	نسيان الهاتف
+sms_local_unpaired	لا هاتف مقترن — تبقى الرسائل في الانتظار
+sms_local_paired	مقترن: {url}
+sms_local_server_only	أقرن هاتف الرسائل على جهاز المتجر
+sms_local_pairing	جارٍ البحث عن الهاتف على Wi-Fi...
+sms_local_paired_ok	تم إقران الهاتف. ستُرسل الرسائل المنتظرة.
+sms_local_forgotten	نُسي هاتف الرسائل. تبقى الرسائل في الانتظار.
+sms_local_bad_code	أدخل الرمز من 6 أرقام من SMS Gateway
+sms_local_busy	البحث عن الهاتف جارٍ بالفعل
+sms_local_not_allowed	غير مسموح بتغيير إقران الرسائل

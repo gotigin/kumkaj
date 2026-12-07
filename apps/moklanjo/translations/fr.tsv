@@ -941,3 +941,17 @@ sel_copied	Copié
 nav_loading	Chargement…
 print_head_dots	Largeur de la tête d'impression (points)
 print_head_dots_help	Points sur la largeur de la tête thermique : 384 sur la plupart des imprimantes de 58 mm, 576 sur la plupart de celles de 80 mm, 832 sur certaines de 104 mm (voir son manuel). Uniquement pour ESC/POS. Un ticket plus large est coupé au bord de la tête au lieu de passer à la ligne suivante. Vide : envoyé tel que dessiné.
+settings_sec_sms	SMS du magasin
+sms_local_help	Sur le téléphone : ouvrez SMS Gateway, autorisez une nouvelle appli, saisissez le code à 6 chiffres. Le même Wi-Fi. Sans téléphone, le SMS reste en file et le comptoir continue.
+sms_local_code_ph	Code d'autorisation à 6 chiffres
+sms_local_pair	Associer le téléphone
+sms_local_forget	Oublier le téléphone
+sms_local_unpaired	Aucun téléphone associé — le SMS reste en file
+sms_local_paired	Associé : {url}
+sms_local_server_only	Associez le téléphone SMS sur l'appareil du magasin
+sms_local_pairing	Recherche du téléphone sur le Wi-Fi...
+sms_local_paired_ok	Téléphone associé. Le SMS en file partira.
+sms_local_forgotten	Téléphone SMS oublié. Les messages restent en file.
+sms_local_bad_code	Saisissez le code à 6 chiffres de SMS Gateway
+sms_local_busy	Le téléphone est déjà recherché
+sms_local_not_allowed	Vous ne pouvez pas changer l'association SMS

@@ -827,6 +827,8 @@ virtual_width_mm	虛擬寬度 (mm)
 virtual_length_mm	虛擬長度 (mm)
 reported_width_mm	回報寬度 (mm)
 reported_length_mm	回報長度 (mm)
+print_head_dots	打印頭寬度（點）
+print_head_dots_help	熱敏打印頭橫向的點數：多數 58 mm 打印機為 384，多數 80 mm 為 576，部分 104 mm 為 832（請參閱說明書）。僅用於 ESC/POS。比此更寬的單據會在打印頭邊緣被裁掉，而不會折到下一行。留空：按繪製的原樣發送。
 reported_paper	回報：{paper}
 virtual_paper	虛擬：{paper}
 printer_paper_help	「回報」是此打印機驅動程式所設定的紙張；應用只會讀取它，「無」表示沒有可查詢的驅動程式。「虛擬」是您指明打印機內實際放著的紙張，單位為 mm；長度留空即為捲紙。打印機在它自己的紙張上列印；虛擬紙張告訴應用其中有多少是真正的紙，用於預覽、頁面長度和單據的位置。「查找打印機」會填入空白的虛擬紙張，且絕不更改您已設定的紙張。
@@ -944,6 +946,26 @@ duress_on	緊急解鎖PIN已開啟
 duress_off	緊急解鎖PIN已關閉
 duress_saved	已保存緊急解鎖PIN
 duress_cleared	已關閉緊急解鎖PIN
+duress_cloud_heading	緊急伺服器登入（僅店主）
+duress_cloud_help	與緊急PIN相同的靜默清除，用於雲端 / 伺服器的使用者名稱和密碼。若在連接（Connect）時使用此登入，營業帳簿將不經提示被清除，且登入看起來成功。不得與您平常的雲端電子郵件或員工登入相同。
+duress_cloud_user_ph	緊急使用者名稱或電子郵件
+duress_cloud_password_ph	緊急密碼（6位以上）
+duress_cloud_confirm_ph	再輸入一次密碼
+save_duress_cloud	儲存緊急伺服器登入
+clear_duress_cloud	關閉緊急伺服器登入
+duress_cloud_on	緊急伺服器登入已開啟
+duress_cloud_off	緊急伺服器登入已關閉
+duress_cloud_saved	已儲存緊急伺服器登入
+duress_cloud_cleared	已關閉緊急伺服器登入
+cloud_wipe_policy_heading	備份清除後的雲端
+cloud_wipe_policy_help	僅用於有意的清除歷史 / 營業記錄——不是緊急解鎖。保留雲端並在恢復前詢問；保留雲端並自動恢復；或刪除本店的雲端日記（清除時輸入 DELETE CLOUD）。
+cloud_wipe_pause	保留雲端 · 詢問
+cloud_wipe_auto	保留雲端 · 恢復
+cloud_wipe_delete	同時刪除雲端
+cloud_wipe_confirm_ph	若要刪除雲端，請輸入 DELETE CLOUD
+cloud_restore_btn	從雲端恢復
+cloud_fresh_btn	開始全新店鋪
+cloud_wipe_policy_saved	已儲存雲端清除策略
 upi_amount_ph	UPI金額
 void	作廢
 write_off_ap	核銷AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	品項範本
 items_tmpl_help	菜單用的菜色、分類和照片。商店設定與員工維持不變。
 public_tmpl_help	任何人都能下載的入門菜單。需要連網一次。
 private_tmpl_help	由您的 Khaynjo 聯絡人提供 12 位數代碼保護的客戶菜單。
-print_head_dots	打印頭寬度（點）
-print_head_dots_help	熱敏打印頭橫向的點數：多數 58 mm 打印機為 384，多數 80 mm 為 576，部分 104 mm 為 832（請參閱說明書）。僅用於 ESC/POS。比此更寬的單據會在打印頭邊緣被裁掉，而不會折到下一行。留空：按繪製的原樣發送。
+settings_sec_sms	本店簡訊
+sms_local_help	在手機上開啟簡訊閘道，允許新應用，輸入 6 位代碼。同一 Wi-Fi。尚未配對手機時，簡訊留在佇列，櫃台照常營業。
+sms_local_code_ph	6 位允許代碼
+sms_local_pair	配對手機
+sms_local_forget	忘記手機
+sms_local_unpaired	尚未配對手機 — 簡訊留在佇列
+sms_local_paired	已配對: {url}
+sms_local_server_only	在店舖裝置上配對簡訊手機
+sms_local_pairing	正在 Wi-Fi 上尋找手機...
+sms_local_paired_ok	手機已配對。佇列中的簡訊會送出。
+sms_local_forgotten	已忘記簡訊手機。訊息仍留在佇列。
+sms_local_bad_code	輸入簡訊閘道的 6 位代碼
+sms_local_busy	已經在尋找手機
+sms_local_not_allowed	不能更改簡訊配對

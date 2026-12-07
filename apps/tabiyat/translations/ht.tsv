@@ -935,3 +935,17 @@ bill_logo_solid	Solid
 bill_logo_shaded	Lonbraj
 print_head_dots	Lajè tèt enprimant lan (pwen)
 print_head_dots_help	Pwen sou lajè tèt tèmik la — 384 sou pifò enprimant 58 mm, 576 sou pifò 80 mm, 832 sou kèk 104 mm (gade manyèl li). Pou ESC/POS sèlman. Yon resi ki pi laj koupe nan bò tèt la, li pa vire sou liy ki vin apre a. Vid: voye jan li dessine a.
+settings_sec_sms	SMS lokal
+sms_local_help	Sou telefòn nan: louvri SMS Gateway, pèmèt yon nouvo app, ekri kòd 6 chif la. Menm Wi-Fi a. San telefòn, SMS rete nan liy epi kontwa a kontinye.
+sms_local_code_ph	Kòd pèmisyon 6 chif
+sms_local_pair	Pè telefòn nan
+sms_local_forget	Bliye telefòn nan
+sms_local_unpaired	Pa gen telefòn pè — SMS rete nan liy
+sms_local_paired	Pè: {url}
+sms_local_server_only	Pè telefòn SMS la sou aparèy boutik la
+sms_local_pairing	Ap chèche telefòn nan sou Wi-Fi...
+sms_local_paired_ok	Telefòn pè. SMS nan liy pral soti.
+sms_local_forgotten	Telefòn SMS bliye. Mesaj yo rete nan liy.
+sms_local_bad_code	Ekri kòd 6 chif ki soti nan SMS Gateway
+sms_local_busy	Telefòn nan deja ap chèche
+sms_local_not_allowed	Ou pa gen dwa chanje pè SMS la

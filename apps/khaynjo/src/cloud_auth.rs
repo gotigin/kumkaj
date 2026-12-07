@@ -329,7 +329,20 @@ pub fn load_session(db_path: &Path) -> Option<AuthSession> {
     serde_json::from_str(&raw).ok()
 }
 
+/// One writer of a session file at a time in this process: a sync round's
+/// "is the saved session still this account's? then save" must not be split
+/// by a link to another account saved in between.
+fn session_file_gate() -> std::sync::MutexGuard<'static, ()> {
+    static GATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    GATE.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String> {
+    let _gate = session_file_gate();
+    write_session(db_path, session)
+}
+
+fn write_session(db_path: &Path, session: &AuthSession) -> Result<(), String> {
     let path = secret_path(db_path);
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
@@ -342,7 +355,30 @@ pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String>
 }
 
 pub fn clear_session(db_path: &Path) {
+    let _gate = session_file_gate();
     let _ = fs::remove_file(secret_path(db_path));
+}
+
+/// A sync round renewed the id token of `started`, the session it read
+/// when it began: keep `renewed` — only while the books are there and the
+/// saved session is still `started`'s account. The round renews over the
+/// network; meanwhile the shop may have been linked to another account,
+/// signed out or removed, and the renewed token of the first account was
+/// written back over it (review 2026-12-06, item 47). Returns whether it
+/// was saved.
+pub fn save_renewed_session(
+    db_path: &Path,
+    started: &AuthSession,
+    renewed: &AuthSession,
+) -> Result<bool, String> {
+    let _gate = session_file_gate();
+    let still_ours = db_path.is_file()
+        && load_session(db_path).is_some_and(|saved| saved.local_id == started.local_id);
+    if !still_ours {
+        return Ok(false);
+    }
+    write_session(db_path, renewed)?;
+    Ok(true)
 }
 
 /// Open the product `/account` page for Google / Microsoft / GitHub / phone.
@@ -353,6 +389,21 @@ pub fn open_account_in_browser() -> Result<(), String> {
 /// Cloud plan shop (cart + checkout via /account).
 pub fn open_shop_in_browser() -> Result<(), String> {
     open_url(SHOP_WEB_URL)
+}
+
+/// The shop page with this shop's id in the link (`?books=`), so the buyer
+/// does not have to find and type it: a plan is bought for one shop.
+pub fn shop_url_for_books(books_id: &str) -> String {
+    let id: String = books_id
+        .trim()
+        .chars()
+        .filter(|c| c.is_ascii_hexdigit() || *c == '-')
+        .collect();
+    if id.is_empty() {
+        SHOP_WEB_URL.to_string()
+    } else {
+        format!("{SHOP_WEB_URL}?books={id}")
+    }
 }
 
 pub fn open_url(url: &str) -> Result<(), String> {
@@ -389,6 +440,55 @@ pub fn open_url(url: &str) -> Result<(), String> {
     Err("Cannot open a browser on this device.".into())
 }
 
+
+/// What a cloud sign-in on the lock screen may do for the open shop.
+///
+/// Signing in proves to the cloud who the person is. It does not prove the
+/// shop is theirs: anyone can register an account in a moment. Until
+/// 2026-12-06 every successful sign-in opened the shop as Owner and became
+/// its linked account — a way past the Owner PIN for whoever stood at a
+/// locked till.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LockSignIn {
+    /// The account this shop is already linked to: opens the shop as Owner
+    /// (the way back in when the PIN is forgotten).
+    OpenAsOwner,
+    /// The Owner is unlocked on this device already: link the shop to the
+    /// account now.
+    LinkNow,
+    /// Any other account — the shop is not linked yet, or is linked to
+    /// another account: nothing is saved, nothing is uploaded and the shop
+    /// stays locked until the Owner's PIN is entered. The PIN then links the
+    /// shop to this account.
+    WaitForOwnerPin,
+    /// A Client till: the account is checked and nothing else happens here
+    /// (a shop is linked on the shop device; a till's own cache of the books
+    /// is not a shop).
+    AccountOnly,
+}
+
+/// Decide [`LockSignIn`]. `linked_uid`: the Firebase user id kept in the
+/// shop's books when it was linked (`cloud_firebase_uid`), empty when it
+/// never was. `owner_unlocked`: an Owner session is active on this device.
+pub fn lock_sign_in(
+    is_client: bool,
+    linked_uid: &str,
+    signed_in_uid: &str,
+    owner_unlocked: bool,
+) -> LockSignIn {
+    let (linked, uid) = (linked_uid.trim(), signed_in_uid.trim());
+    if is_client {
+        LockSignIn::AccountOnly
+    } else if !uid.is_empty() && linked == uid {
+        LockSignIn::OpenAsOwner
+    } else if owner_unlocked {
+        LockSignIn::LinkNow
+    } else {
+        LockSignIn::WaitForOwnerPin
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -418,5 +518,82 @@ mod tests {
         assert_eq!(loaded.local_id, "uid1");
         clear_session(&db);
         assert!(load_session(&db).is_none());
+    }
+
+    fn session(uid: &str, token: &str) -> AuthSession {
+        AuthSession {
+            local_id: uid.into(),
+            email: None,
+            display_name: None,
+            id_token: token.into(),
+            refresh_token: format!("refresh-{token}"),
+            expires_at: 99,
+        }
+    }
+
+    /// A sync round renews the token of the account it began with, over the
+    /// network. Meanwhile the Owner may link the shop to another account
+    /// (review 2026-12-06, item 47): the renewed token of the first account
+    /// must not then be written over the second's session. Nor may it bring
+    /// back a session that was signed out, or a shop's folder that went.
+    #[test]
+    fn a_renewed_token_is_kept_only_while_its_account_is_still_the_saved_one() {
+        let dir = crate::test_dirs::run_root()
+            .join(format!("cloud_auth_renewed_{}", crate::domain::new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("books.sqlite3");
+        std::fs::write(&db, b"").unwrap();
+        let (first, renewed) = (session("first-uid", "t1"), session("first-uid", "t2"));
+
+        save_session(&db, &first).unwrap();
+        save_session(&db, &session("second-uid", "s1")).unwrap();
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert_eq!(load_session(&db).unwrap().local_id, "second-uid", "the other account's session was overwritten");
+
+        save_session(&db, &first).unwrap();
+        assert!(save_renewed_session(&db, &first, &renewed).unwrap());
+        assert_eq!(load_session(&db).unwrap().id_token, "t2", "the renewed token was not kept");
+
+        clear_session(&db);
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert!(load_session(&db).is_none(), "a signed-out session came back");
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(!save_renewed_session(&db, &first, &renewed).unwrap());
+        assert!(!dir.exists(), "a removed shop's folder came back");
+    }
+}
+#[cfg(test)]
+mod lock_sign_in_tests {
+    use super::*;
+
+    /// At a locked shop, an account that is not the shop's own opens nothing:
+    /// not a brand-new one on a shop that was never linked, and not somebody
+    /// else's on a shop that is.
+    #[test]
+    fn a_sign_in_alone_never_opens_a_shop_that_is_not_linked_to_it() {
+        assert_eq!(lock_sign_in(false, "", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "owner-uid", "stranger-uid", false), LockSignIn::WaitForOwnerPin);
+        // No id at all never "matches" a shop that has none either.
+        assert_eq!(lock_sign_in(false, "", "", false), LockSignIn::WaitForOwnerPin);
+        assert_eq!(lock_sign_in(false, "  ", " ", false), LockSignIn::WaitForOwnerPin);
+    }
+
+    #[test]
+    fn the_shops_own_account_opens_it() {
+        assert_eq!(lock_sign_in(false, "owner-uid", "owner-uid", false), LockSignIn::OpenAsOwner);
+        assert_eq!(lock_sign_in(false, " owner-uid ", "owner-uid", false), LockSignIn::OpenAsOwner);
+    }
+
+    #[test]
+    fn an_unlocked_owner_may_link_or_relink_at_once() {
+        assert_eq!(lock_sign_in(false, "", "new-uid", true), LockSignIn::LinkNow);
+        assert_eq!(lock_sign_in(false, "old-uid", "new-uid", true), LockSignIn::LinkNow);
+    }
+
+    #[test]
+    fn a_client_till_links_nothing_and_opens_nothing() {
+        for (linked, owner) in [("", false), ("owner-uid", false), ("owner-uid", true)] {
+            assert_eq!(lock_sign_in(true, linked, "owner-uid", owner), LockSignIn::AccountOnly);
+        }
     }
 }

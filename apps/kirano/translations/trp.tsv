@@ -923,3 +923,17 @@ bill_logo_solid	ককলক
 bill_logo_shaded	বাখুলুম
 print_head_dots	প্রিন্ট হেডর বাগা (ডট)
 print_head_dots_help	থার্মাল হেডর আড়াআড়ি ডটর সংখ্যা — বেশিরভাগ 58 mm প্রিন্টারে 384, বেশিরভাগ 80 mm এ 576, কিছু 104 mm এ 832 (ম্যানুয়াল চাওয়া)। ESC/POS অর বদলে খালি। অর চাইতে বাগা রসিদ হেডর কিনারায় কাটা অয়, পরের লাইনে মুড়া অয় না। ফাঁকা: আঁকা লাখান পাঠানো অয়।
+settings_sec_sms	লকাল SMS
+sms_local_help	ফোনও: SMS Gateway খুল, নোয়া এপ নু অনুমতি দি, ৬ টা সংখ্যা নু কোড লিখ. একই Wi-Fi. ফোন জুড়া নাইলে SMS সারিত থাকি, কাউন্টার চালতি থাকি.
+sms_local_code_ph	৬ টা সংখ্যা নু অনুমতি কোড
+sms_local_pair	ফোন জুড়া
+sms_local_forget	ফোন বাংলাই
+sms_local_unpaired	ফোন জুড়া নাই — SMS সারিত
+sms_local_paired	জুড়া হই: {url}
+sms_local_server_only	দোকান নু ডিভাইসও SMS ফোন জুড়া
+sms_local_pairing	Wi-Fi ও ফোন নাগাই...
+sms_local_paired_ok	ফোন জুড়া হই. সারি নু SMS যাই.
+sms_local_forgotten	SMS ফোন বাংলাই. খবর সারিত থাকি.
+sms_local_bad_code	SMS Gateway নু ৬ টা সংখ্যা নু কোড লিখ
+sms_local_busy	ফোন আগে থেং নাগাই
+sms_local_not_allowed	SMS জুড়া সলাই নু অনুমতি নাই

@@ -9,8 +9,7 @@
 //!
 //! `servers.json` holds the list and which server was opened last (`active_id`).
 //!
-//! Printers stay in the install-level `printers.json` for now (see
-//! `print_share`). Several shops on one install currently share that file.
+//! Printers are per shop too: `servers/{id}/printers.json` (see `print_share`).
 
 use crate::domain::new_id;
 use crate::store::{self, Store};

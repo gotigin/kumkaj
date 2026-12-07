@@ -941,3 +941,17 @@ sel_copied	Zkopírováno
 nav_loading	Načítání…
 print_head_dots	Šířka tiskové hlavy (body)
 print_head_dots_help	Počet bodů napříč termální hlavou — 384 u většiny tiskáren 58 mm, 576 u většiny 80 mm, 832 u některých 104 mm (viz návod). Jen pro ESC/POS. Širší účtenka se odřízne na okraji hlavy a nezalomí se na další řádek. Prázdné: odešle se tak, jak je nakreslena.
+settings_sec_sms	Místní SMS
+sms_local_help	V telefonu: otevřete SMS Gateway, povolte novou aplikaci a zadejte 6místný kód. Stejná Wi-Fi. Bez telefonu zůstane SMS ve frontě a pult jede dál.
+sms_local_code_ph	6místný kód povolení
+sms_local_pair	Spárovat telefon
+sms_local_forget	Zapomenout telefon
+sms_local_unpaired	Žádný telefon není spárován — SMS zůstává ve frontě
+sms_local_paired	Spárováno: {url}
+sms_local_server_only	Spárujte SMS telefon na zařízení prodejny
+sms_local_pairing	Hledám telefon ve Wi-Fi...
+sms_local_paired_ok	Telefon je spárován. SMS z fronty odejde.
+sms_local_forgotten	SMS telefon je zapomenut. Zprávy zůstanou ve frontě.
+sms_local_bad_code	Zadejte 6místný kód z SMS Gateway
+sms_local_busy	Telefon se už hledá
+sms_local_not_allowed	SMS párování nesmíte měnit

@@ -923,3 +923,17 @@ bill_logo_solid	I plotë
 bill_logo_shaded	Me hije
 print_head_dots	Gjerësia e kokës së printimit (pika)
 print_head_dots_help	Pika përgjatë kokës termike — 384 në shumicën e printerëve 58 mm, 576 në shumicën e 80 mm, 832 në disa 104 mm (shih manualin). Vetëm për ESC/POS. Një faturë më e gjerë pritet në skajin e kokës dhe nuk kalon në rreshtin tjetër. Bosh: dërgohet siç është vizatuar.
+settings_sec_sms	SMS lokale
+sms_local_help	Në telefon: hapni SMS Gateway, lejoni një aplikacion të ri, shkruani kodin 6-shifror. I njëjti Wi-Fi. Pa telefon, SMS qëndron në radhë dhe banaku vazhdon.
+sms_local_code_ph	Kod lejeje 6-shifror
+sms_local_pair	Çifto telefonin
+sms_local_forget	Harro telefonin
+sms_local_unpaired	Asnjë telefon i çiftuar — SMS qëndron në radhë
+sms_local_paired	I çiftuar: {url}
+sms_local_server_only	Çiftoni telefonin SMS në pajisjen e dyqanit
+sms_local_pairing	Po kërkohet telefoni në Wi-Fi...
+sms_local_paired_ok	Telefoni u çiftua. SMS në radhë do të niset.
+sms_local_forgotten	Telefoni SMS u harrua. Mesazhet qëndrojnë në radhë.
+sms_local_bad_code	Shkruani kodin 6-shifror nga SMS Gateway
+sms_local_busy	Telefoni po kërkohet tashmë
+sms_local_not_allowed	Nuk lejohet ndryshimi i çiftimit SMS

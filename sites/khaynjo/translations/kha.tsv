@@ -207,6 +207,20 @@ shop_clear	Pynkhuid
 shop_checkout_hint	Ka jingsiew ka pynrung ia phi ha ka Account, nangta ka sdang ia ka jingsiew.
 acct_billing_hint	Ki plan man ka snem — ka shuiñ yn pyndap da u gateway ha ka jingsiew. Ka jingpyndonkam ha ka jaka ka sah khlem siew dor junom. Ka jaid ba la pynbeit ka dei ka jingkhein dor (ka lah ban duna ia Steady lane palat ia Priority).
 shop_cloud_plans	Ki plan cloud
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Ka jingrung ba iasoh
 acct_err_invalid_email	Thoh ia ka address email ba dei.
 acct_err_weak_password	Pyndonkam ia ka ktien rieh ba don 6 ki dak lane kham bun.
@@ -235,6 +249,7 @@ acct_billing_off	Ka jingsiew bill kam pat sdang ha ka cloud API.
 price_quote	Ka jingkhein dor
 price_per_year	₹{amount}/snem khlem ka shuiñ
 acct_pay_received	La ioh ia ka jingsiew — dang pynthymmai ia ka plan jong phi…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	La pynsangeh lane bym longkam ka jingsiew
 acct_pay_failed_detail	{detail}. Ka plan jong phi kam shym la kylla.
 acct_checkout_closed	La khang ia ka jingsiew — ym don jingsiew ba la dep. Ka plan jong phi kam kylla.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Ym pat pynpaw ia ki dor ban thied da lade na ka bynta ka
 shop_cart_cleared	La pynkhuid ia ka cart.
 plan_free_title	Khlem siew dor junom
 plan_free_blurb	Baroh ka tiar ha ka jaka ha ki device jong phi. Ym don dor cloud.
-plan_steady_blurb	Ka cloud ba im · 10 GB · bandwidth ba duna
-plan_swift_blurb	Ka cloud ba im · 25 GB · bandwidth pdeng
-plan_priority_blurb	Ka cloud ba im · 50 GB · bandwidth ba kham jrong
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Ba la pynbeit
 plan_custom_blurb	Ka jingbun bad ka bandwidth ba la ia ngeit. Ka jingkhein dor ka lah ban duna ia Steady lane palat ia Priority.
 lang_search_placeholder	Wad ha {n} ki ktien…

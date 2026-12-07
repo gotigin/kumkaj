@@ -827,6 +827,8 @@ virtual_width_mm	ꯚꯔꯆꯨꯑꯦꯜ ꯄꯥꯛ (mm)
 virtual_length_mm	ꯚꯔꯆꯨꯑꯦꯜ ꯑꯁꯥꯡꯕ (mm)
 reported_width_mm	ꯔꯤꯄꯣꯔꯠ ꯇꯧꯔꯕ ꯄꯥꯛ (mm)
 reported_length_mm	ꯔꯤꯄꯣꯔꯠ ꯇꯧꯔꯕ ꯑꯁꯥꯡꯕ (mm)
+print_head_dots	ꯄ꯭ꯔꯤꯟꯇ ꯍꯦꯗꯀꯤ ꯄꯥꯛ (ꯗꯣꯠ)
+print_head_dots_help	ꯊꯔꯃꯦꯜ ꯍꯦꯗꯀꯤ ꯄꯥꯛꯇꯥ ꯗꯣꯠꯀꯤ ꯃꯁꯤꯡ — 58 mm ꯄ꯭ꯔꯤꯟꯇꯔ ꯀꯌꯥꯗꯥ 384, 80 mm ꯀꯌꯥꯗꯥ 576, 104 mm ꯈꯔꯗꯥ 832 (ꯃꯦꯅꯨꯑꯦꯜ ꯌꯦꯡꯕꯤꯌꯨ)꯫ ESC/POS ꯒꯤꯗꯃꯛ ꯈꯛꯇꯅꯤ꯫ ꯃꯁꯤꯗꯒꯤ ꯄꯥꯛꯀꯥꯎꯕ ꯔꯁꯤꯗ ꯍꯦꯗꯀꯤ ꯃꯃꯥꯡꯗꯥ ꯀꯅꯤ, ꯃꯇꯨꯡꯒꯤ ꯂꯥꯏꯅꯗꯥ ꯆꯨꯝꯕꯥ ꯇꯧꯗꯦ꯫ ꯑꯁꯦꯡꯕ: ꯂꯥꯛꯄꯥ ꯃꯇꯨꯡꯗꯥ ꯊꯥꯗꯣꯛꯀꯅꯤ꯫
 reported_paper	ꯔꯤꯄꯣꯔꯠ ꯇꯧꯔꯕ: {paper}
 virtual_paper	ꯚꯔꯆꯨꯑꯦꯜ: {paper}
 printer_paper_help	ꯔꯤꯄꯣꯔꯠ ꯇꯧꯔꯕ ꯍꯥꯏꯕꯁꯤ ꯄ꯭ꯔꯤꯟꯇꯔ ꯑꯁꯤꯒꯤ ꯗ꯭ꯔꯥꯏꯚꯔꯅ ꯁꯦꯝꯂꯤꯕ ꯆꯦꯅꯤ; ꯑꯦꯞꯅ ꯃꯗꯨ ꯄꯥꯕ ꯈꯛꯇꯅꯤ, ꯑꯃꯁꯨꯡ “—” ꯍꯥꯏꯕꯁꯤ ꯍꯪꯒꯗꯕ ꯗ꯭ꯔꯥꯏꯚꯔ ꯂꯩꯇꯦ ꯍꯥꯏꯕꯅꯤ꯫ ꯚꯔꯆꯨꯑꯦꯜ ꯍꯥꯏꯕꯁꯤ ꯄ꯭ꯔꯤꯟꯇꯔꯗ꯭ꯥ ꯇꯁꯦꯡꯅ ꯂꯩ ꯍꯥꯏꯅ ꯅꯍꯥꯛꯅ ꯍꯥꯏꯕ ꯆꯦꯅꯤ, mm ꯗ꯭ꯥ; ꯑꯍꯥꯡꯕ ꯑꯁꯥꯡꯕ ꯍꯥꯏꯕꯁꯤ ꯔꯣꯜꯅꯤ꯫ ꯄ꯭ꯔꯤꯟꯇꯔꯅ ꯃꯁꯥꯒꯤ ꯆꯦꯗ꯭ꯥ ꯐꯣꯡꯏ; ꯚꯔꯆꯨꯑꯦꯜ ꯆꯦꯅ ꯃꯗꯨꯒꯤ ꯀꯌꯥ ꯑꯁꯦꯡꯕ ꯆꯦꯅꯣ ꯍꯥꯏꯕ ꯑꯦꯞꯇ꯭ꯥ ꯈꯪꯍꯟꯏ, ꯃꯃꯥꯡꯗ꯭ꯥ ꯌꯦꯡꯕ, ꯂꯥꯃꯥꯏꯒꯤ ꯑꯁꯥꯡꯕ ꯑꯃꯁꯨꯡ ꯁ꯭ꯂꯤꯞꯀꯤ ꯃꯐꯝꯒꯤꯗꯃꯛ꯫ ꯄ꯭ꯔꯤꯟꯇꯔ ꯊꯤꯕꯤꯌꯨ ꯅ ꯑꯍꯥꯡꯕ ꯚꯔꯆꯨꯑꯦꯜ ꯆꯦ ꯃꯄꯨꯡ ꯐꯥꯍꯟꯏ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯅ ꯁꯦꯝꯂꯕꯗꯨ ꯀꯩꯗꯧꯉꯩꯗꯁꯨ ꯍꯣꯡꯗꯣꯛꯇꯦ꯫
@@ -944,6 +946,26 @@ duress_on	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯍꯥꯡꯗꯣꯛꯂꯦ
 duress_off	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯤꯡꯂꯦ
 duress_saved	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯝꯂꯦ
 duress_cleared	ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄ PIN ꯊꯤꯡꯈꯤ
+duress_cloud_heading	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ (ꯃꯄꯨꯈꯛꯇ)
+duress_cloud_help	ꯑꯔꯥꯟꯕ PIN ꯒꯨꯝꯅ ꯊꯋꯥꯏ ꯌꯥꯎꯇꯅ ꯊꯤꯡꯕ, ꯀ꯭ꯂꯥꯎꯗ / server ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯁꯨꯡ ꯄꯥꯁꯋꯥꯔꯗꯀꯤꯗꯃꯛ꯫ ꯂꯣꯒꯤꯟ ꯑꯁꯤ Connect ꯅꯥ ꯁꯤꯖꯤꯟꯂꯕꯗ ꯂꯧꯃꯥꯏꯒꯤ ꯂꯥꯏꯔꯤꯛꯁꯤꯡ ꯍꯪꯗꯅ ꯊꯤꯡꯏ ꯑꯃꯁꯨꯡ ꯂꯣꯒꯤꯟ ꯑꯗꯨ ꯃꯥꯌ ꯄꯥꯛꯂꯕꯥ ꯃꯇꯧ ꯎꯏ꯫ ꯅꯍꯥꯛꯀꯤ ꯃꯇꯧ ꯀ꯭ꯂꯥꯎꯗ ꯏꯃꯦꯏꯜ ꯅꯠꯇꯒ ꯁ꯭ꯇꯥꯐ ꯂꯣꯒꯤꯟ ꯗꯒꯤ ꯇꯣꯉꯥꯟꯅ ꯑꯣꯏꯒꯗꯕ꯫
+duress_cloud_user_ph	ꯑꯔꯥꯟꯕ ꯌꯨꯖꯔꯅꯦꯝ ꯅꯠꯇꯒ ꯏꯃꯦꯏꯜ
+duress_cloud_password_ph	ꯑꯔꯥꯟꯕ ꯄꯥꯁꯋꯥꯔꯗ (6+)
+duress_cloud_confirm_ph	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯟꯅ ꯏꯕꯤꯌꯨ
+save_duress_cloud	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯝꯕꯤꯌꯨ
+clear_duress_cloud	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯕꯤꯌꯨ
+duress_cloud_on	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯍꯥꯡꯗꯣꯛꯂꯦ
+duress_cloud_off	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯂꯦ
+duress_cloud_saved	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯝꯂꯦ
+duress_cloud_cleared	ꯑꯔꯥꯟꯕ server ꯂꯣꯒꯤꯟ ꯊꯤꯡꯈꯤ
+cloud_wipe_policy_heading	ꯀꯣꯄꯤ ꯊꯤꯡꯕꯒꯤ ꯃꯇꯨꯡꯗ ꯀ꯭ꯂꯥꯎꯗ
+cloud_wipe_policy_help	ꯂꯦꯞꯅ ꯍꯤꯁ꯭ꯇꯔꯤ / ꯕꯤꯖꯅꯦꯁ ꯔꯦꯀꯣꯔꯗ ꯊꯤꯡꯕꯒꯤꯗꯃꯛ ꯈꯛꯇ — ꯑꯔꯥꯟꯕ ꯍꯥꯡꯗꯣꯛꯄꯒꯤꯗꯃꯛ ꯅꯠꯇꯦ꯫ ꯀ꯭ꯂꯥꯎꯗ ꯊꯃꯗꯨꯅ ꯍꯟꯕꯤꯔꯛꯇꯕꯒꯤ ꯃꯃꯥꯡꯗ ꯍꯪꯕꯤꯌꯨ; ꯀ꯭ꯂꯥꯎꯗ ꯊꯃꯗꯨꯅ ꯃꯁꯥꯃꯛ ꯍꯟꯕꯤꯔꯛꯎ; ꯅꯠꯇꯒ ꯀꯦꯟꯐꯝ ꯑꯁꯤꯒꯤ ꯀ꯭ꯂꯥꯎꯗ ꯗꯥꯌꯔꯤ ꯊꯤꯡꯕꯤꯌꯨ (ꯊꯤꯡꯕ ꯃꯇꯃꯗ DELETE CLOUD ꯏꯕꯤꯌꯨ)꯫
+cloud_wipe_pause	ꯀ꯭ꯂꯥꯎꯗ ꯊꯝꯃ · ꯍꯪꯕꯤꯌꯨ
+cloud_wipe_auto	ꯀ꯭ꯂꯥꯎꯗ ꯊꯝꯃ · ꯍꯟꯕꯤꯔꯛꯎ
+cloud_wipe_delete	ꯀ꯭ꯂꯥꯎꯗꯁꯨ ꯊꯤꯡꯕꯤꯌꯨ
+cloud_wipe_confirm_ph	ꯀ꯭ꯂꯥꯎꯗ ꯊꯤꯡꯔꯕꯗ DELETE CLOUD ꯏꯕꯤꯌꯨ
+cloud_restore_btn	ꯀ꯭ꯂꯥꯎꯗꯇꯒꯤ ꯍꯟꯕꯤꯔꯛꯎ
+cloud_fresh_btn	ꯑꯅꯧꯕ ꯀꯦꯟꯐꯝ ꯍꯧꯕꯤꯌꯨ
+cloud_wipe_policy_saved	ꯀ꯭ꯂꯥꯎꯗ ꯊꯤꯡꯕꯒꯤ ꯅꯤꯌꯃ ꯊꯝꯂꯦ
 upi_amount_ph	UPI ꯁꯦꯟ
 void	ꯇꯣꯛꯎ
 write_off_ap	AP ꯀꯛꯊꯠꯎ
@@ -1464,5 +1486,17 @@ items_tmpl_heading	ꯑꯥꯏꯇꯦꯝ ꯇꯦꯝꯞꯂꯦꯠ
 items_tmpl_help	ꯅꯍꯥꯛꯀꯤ ꯃꯦꯅꯨꯒꯤꯗꯃꯛ ꯆꯥꯛꯆꯥ, ꯃꯈꯜ ꯑꯃꯁꯨꯡ ꯐꯣꯇꯣ। ꯗꯣꯀꯥꯅꯒꯤ ꯁꯦꯇꯤꯡ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯥꯐ ꯂꯩꯔꯤꯕꯒꯨꯝꯅꯥ ꯂꯩꯒꯅꯤ।
 public_tmpl_help	ꯀꯅꯥꯒꯨꯝꯕꯥ ꯑꯃꯅꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ ꯌꯥꯕꯥ ꯍꯧꯔꯛꯐꯝ ꯃꯦꯅꯨ। ꯑꯃꯨꯛ ꯏꯟꯇꯔꯅꯦꯠ ꯃꯊꯧ ꯇꯩ।
 private_tmpl_help	ꯅꯍꯥꯛꯀꯤ Khaynjo ꯊꯥꯖꯤꯟꯅꯕꯗꯒꯤ ꯐꯪꯂꯛꯄꯥ ꯃꯁꯤꯡ 12 ꯂꯩꯕꯥ ꯀꯣꯗꯅꯥ ꯉꯥꯛꯊꯣꯛꯂꯕꯥ ꯀꯁ꯭ꯇꯃꯔ ꯃꯦꯅꯨ।
-print_head_dots	ꯄ꯭ꯔꯤꯟꯇ ꯍꯦꯗꯀꯤ ꯄꯥꯛ (ꯗꯣꯠ)
-print_head_dots_help	ꯊꯔꯃꯦꯜ ꯍꯦꯗꯀꯤ ꯄꯥꯛꯇꯥ ꯗꯣꯠꯀꯤ ꯃꯁꯤꯡ — 58 mm ꯄ꯭ꯔꯤꯟꯇꯔ ꯀꯌꯥꯗꯥ 384, 80 mm ꯀꯌꯥꯗꯥ 576, 104 mm ꯈꯔꯗꯥ 832 (ꯃꯦꯅꯨꯑꯦꯜ ꯌꯦꯡꯕꯤꯌꯨ)꯫ ESC/POS ꯒꯤꯗꯃꯛ ꯈꯛꯇꯅꯤ꯫ ꯃꯁꯤꯗꯒꯤ ꯄꯥꯛꯀꯥꯎꯕ ꯔꯁꯤꯗ ꯍꯦꯗꯀꯤ ꯃꯃꯥꯡꯗꯥ ꯀꯅꯤ, ꯃꯇꯨꯡꯒꯤ ꯂꯥꯏꯅꯗꯥ ꯆꯨꯝꯕꯥ ꯇꯧꯗꯦ꯫ ꯑꯁꯦꯡꯕ: ꯂꯥꯛꯄꯥ ꯃꯇꯨꯡꯗꯥ ꯊꯥꯗꯣꯛꯀꯅꯤ꯫
+settings_sec_sms	ꯂꯣꯀꯦꯜ SMS
+sms_local_help	ꯐꯣꯟꯗ: SMS Gateway ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ, ꯑꯦꯞ ꯑꯅꯕꯨ ꯌꯥꯖꯩ, ꯈꯨꯠꯁꯥ 6 ꯒꯤ ꯀꯣꯗ ꯏꯕꯤꯌꯨ. ꯑꯗꯨꯃꯛ Wi-Fi. ꯐꯣꯟ ꯁꯝꯅꯕ ꯉꯝꯗ꯭ꯔꯕꯗꯤ SMS ꯂꯥꯏꯟꯗ ꯂꯩ, ꯀꯥꯎꯟꯇꯔ ꯆꯠꯂꯤ.
+sms_local_code_ph	ꯈꯨꯠꯁꯥ 6 ꯒꯤ ꯌꯥꯕ ꯀꯣꯗ
+sms_local_pair	ꯐꯣꯟ ꯁꯝꯅꯕꯤꯌꯨ
+sms_local_forget	ꯐꯣꯟ ꯀꯥꯎꯈ꯭ꯔꯕꯤꯌꯨ
+sms_local_unpaired	ꯐꯣꯟ ꯁꯝꯅꯕ ꯉꯝꯗ꯭ꯔꯦ — SMS ꯂꯥꯏꯟꯗ ꯂꯩ
+sms_local_paired	ꯁꯝꯅꯕ ꯇꯧꯔꯦ: {url}
+sms_local_server_only	ꯗꯨꯀꯥꯟꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ SMS ꯐꯣꯟ ꯁꯝꯅꯕꯤꯌꯨ
+sms_local_pairing	Wi-Fi ꯗ ꯐꯣꯟ ꯊꯤꯕꯤ...
+sms_local_paired_ok	ꯐꯣꯟ ꯁꯝꯅꯕ ꯇꯧꯔꯦ. ꯂꯥꯏꯟꯒꯤ SMS ꯆꯠꯀꯅꯤ.
+sms_local_forgotten	SMS ꯐꯣꯟ ꯀꯥꯎꯈ꯭ꯔꯦ. ꯄꯥꯎ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ.
+sms_local_bad_code	SMS Gateway ꯒꯤ ꯈꯨꯠꯁꯥ 6 ꯀꯣꯗ ꯏꯕꯤꯌꯨ
+sms_local_busy	ꯐꯣꯟ ꯍꯥꯟꯅ ꯊꯤꯔꯤ
+sms_local_not_allowed	SMS ꯁꯝꯅꯕ ꯍꯣꯡꯗꯣꯛꯄ ꯌꯥꯗꯦ

@@ -13,13 +13,13 @@ pub use makepad_widgets;
 use crate::{
     books_op, booking, business_day, cloud_api, cloud_auth, courier_ops_view, diag, domain, entity_template, fiscal, labels,
     lan_images, local_servers, locale, manifest, menu_images, net, notify, os_paper, phone, precise,
-    privacy_policy, print_share, rates, snack, startup, store, suggest, thumbs,
+    privacy_policy, print_share, rates, sms_gateway, snack, startup, store, suggest, thumbs,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_moklanjo::{
     books_op, booking, business_day, cloud_api, cloud_auth, courier_ops_view, diag, domain, entity_template, fiscal, labels,
     lan_images, local_servers, locale, manifest, menu_images, net, notify, os_paper, phone, precise,
-    privacy_policy, print_share, rates, snack, startup, store, suggest, thumbs, uninstall_wipe,
+    privacy_policy, print_share, rates, sms_gateway, snack, startup, store, suggest, thumbs, uninstall_wipe,
 };
 use snack::SnackKind;
 
@@ -121,6 +121,7 @@ include!("app/impl_08.rs");
 include!("helpers_image.rs");
 include!("app/chevrons.rs");
 include!("app/settings_hub.rs");
+include!("app/sms_panel.rs");
 include!("app/impl_ha_01.rs");
 include!("app/impl_ha_02.rs");
 include!("app/impl_ha_03.rs");
@@ -138,3 +139,4 @@ include!("shell_tests/settings_hub_tests.rs");
 include!("shell_tests/booking_desk_tests.rs");
 include!("shell_tests/info_help_layout_tests.rs");
 include!("shell_tests/ops_board_tests.rs");
+include!("shell_tests/lock_cloud_sign_in_tests.rs");

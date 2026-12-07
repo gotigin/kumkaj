@@ -936,3 +936,17 @@ bill_logo_solid	實心
 bill_logo_shaded	網點
 print_head_dots	打印頭寬度（點）
 print_head_dots_help	熱敏打印頭橫向的點數：多數 58 mm 打印機為 384，多數 80 mm 為 576，部分 104 mm 為 832（請參閱說明書）。僅用於 ESC/POS。比此更寬的單據會在打印頭邊緣被裁掉，而不會折到下一行。留空：按繪製的原樣發送。
+settings_sec_sms	本店簡訊
+sms_local_help	在手機上開啟簡訊閘道，允許新應用，輸入 6 位代碼。同一 Wi-Fi。尚未配對手機時，簡訊留在佇列，櫃台照常營業。
+sms_local_code_ph	6 位允許代碼
+sms_local_pair	配對手機
+sms_local_forget	忘記手機
+sms_local_unpaired	尚未配對手機 — 簡訊留在佇列
+sms_local_paired	已配對: {url}
+sms_local_server_only	在店舖裝置上配對簡訊手機
+sms_local_pairing	正在 Wi-Fi 上尋找手機...
+sms_local_paired_ok	手機已配對。佇列中的簡訊會送出。
+sms_local_forgotten	已忘記簡訊手機。訊息仍留在佇列。
+sms_local_bad_code	輸入簡訊閘道的 6 位代碼
+sms_local_busy	已經在尋找手機
+sms_local_not_allowed	不能更改簡訊配對

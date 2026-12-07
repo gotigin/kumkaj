@@ -827,6 +827,8 @@ virtual_width_mm	Largeur virtuelle (mm)
 virtual_length_mm	Longueur virtuelle (mm)
 reported_width_mm	Largeur déclarée (mm)
 reported_length_mm	Longueur déclarée (mm)
+print_head_dots	Largeur de la tête d'impression (points)
+print_head_dots_help	Points sur la largeur de la tête thermique : 384 sur la plupart des imprimantes de 58 mm, 576 sur la plupart de celles de 80 mm, 832 sur certaines de 104 mm (voir son manuel). Uniquement pour ESC/POS. Un ticket plus large est coupé au bord de la tête au lieu de passer à la ligne suivante. Vide : envoyé tel que dessiné.
 reported_paper	Déclaré : {paper}
 virtual_paper	Virtuel : {paper}
 printer_paper_help	Déclaré est le papier sur lequel le pilote de cette imprimante est réglé ; l'app ne fait que le lire, et N/D signifie qu'il n'y a pas de pilote à interroger. Virtuel est le papier que vous dites être réellement dans l'imprimante, en mm ; une longueur vide est un rouleau. L'imprimante imprime sur son propre papier ; le papier virtuel indique à l'app quelle part en est du vrai papier, pour l'aperçu, la longueur de page et la place du ticket. Rechercher des imprimantes remplit un papier virtuel vide et ne modifie jamais celui que vous avez défini.
@@ -944,6 +946,26 @@ duress_on	PIN d'urgence activé
 duress_off	PIN d'urgence désactivé
 duress_saved	PIN d'urgence enregistré
 duress_cleared	PIN d'urgence désactivé
+duress_cloud_heading	Connexion d'urgence au serveur (propriétaire seul)
+duress_cloud_help	Même effacement silencieux que le PIN d'urgence, pour l'identifiant et le mot de passe du cloud / serveur. Si cette connexion est utilisée sur l'écran de connexion au serveur, les livres commerciaux sont effacés sans invite et la connexion semble réussie. Ne doit pas correspondre à votre e-mail cloud habituel ni aux connexions du personnel.
+duress_cloud_user_ph	Identifiant ou e-mail d'urgence
+duress_cloud_password_ph	Mot de passe d'urgence (6+)
+duress_cloud_confirm_ph	Saisissez à nouveau le mot de passe
+save_duress_cloud	Enregistrer la connexion d'urgence au serveur
+clear_duress_cloud	Désactiver la connexion d'urgence au serveur
+duress_cloud_on	La connexion d'urgence au serveur est activée
+duress_cloud_off	La connexion d'urgence au serveur est désactivée
+duress_cloud_saved	Connexion d'urgence au serveur enregistrée
+duress_cloud_cleared	Connexion d'urgence au serveur désactivée
+cloud_wipe_policy_heading	Cloud après effacement de la sauvegarde
+cloud_wipe_policy_help	Uniquement pour un Vider l'historique / Dossiers commerciaux volontaire — pas pour le déverrouillage d'urgence. Garder le cloud et demander avant de restaurer ; garder le cloud et restaurer automatiquement ; ou supprimer le journal cloud de cette boutique (saisissez DELETE CLOUD lors de l'effacement).
+cloud_wipe_pause	Garder le cloud · demander
+cloud_wipe_auto	Garder le cloud · restaurer
+cloud_wipe_delete	Supprimer aussi le cloud
+cloud_wipe_confirm_ph	Saisissez DELETE CLOUD pour supprimer le cloud
+cloud_restore_btn	Restaurer depuis le cloud
+cloud_fresh_btn	Démarrer une boutique neuve
+cloud_wipe_policy_saved	Politique d'effacement du cloud enregistrée
 upi_amount_ph	Montant UPI
 void	Annuler
 write_off_ap	Passer l'AP en perte
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Modèles d'articles
 items_tmpl_help	Plats, catégories et photos pour votre menu. Les réglages de la boutique et le personnel restent inchangés.
 public_tmpl_help	Menus de départ que tout le monde peut télécharger. Internet requis une fois.
 private_tmpl_help	Menus clients protégés par un code à 12 chiffres de votre contact Khaynjo.
-print_head_dots	Largeur de la tête d'impression (points)
-print_head_dots_help	Points sur la largeur de la tête thermique : 384 sur la plupart des imprimantes de 58 mm, 576 sur la plupart de celles de 80 mm, 832 sur certaines de 104 mm (voir son manuel). Uniquement pour ESC/POS. Un ticket plus large est coupé au bord de la tête au lieu de passer à la ligne suivante. Vide : envoyé tel que dessiné.
+settings_sec_sms	SMS du magasin
+sms_local_help	Sur le téléphone : ouvrez SMS Gateway, autorisez une nouvelle appli, saisissez le code à 6 chiffres. Le même Wi-Fi. Sans téléphone, le SMS reste en file et le comptoir continue.
+sms_local_code_ph	Code d'autorisation à 6 chiffres
+sms_local_pair	Associer le téléphone
+sms_local_forget	Oublier le téléphone
+sms_local_unpaired	Aucun téléphone associé — le SMS reste en file
+sms_local_paired	Associé : {url}
+sms_local_server_only	Associez le téléphone SMS sur l'appareil du magasin
+sms_local_pairing	Recherche du téléphone sur le Wi-Fi...
+sms_local_paired_ok	Téléphone associé. Le SMS en file partira.
+sms_local_forgotten	Téléphone SMS oublié. Les messages restent en file.
+sms_local_bad_code	Saisissez le code à 6 chiffres de SMS Gateway
+sms_local_busy	Le téléphone est déjà recherché
+sms_local_not_allowed	Vous ne pouvez pas changer l'association SMS

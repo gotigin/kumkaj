@@ -3,7 +3,7 @@
 /// routes, AWB pools, backup, diagnostics — and scroll for ever (Khaynjo's
 /// shop trials settled on a hub, 2026-10-31). Each row: section key, hub
 /// row, its panel, the locale key of the row's label.
-const SETTINGS_SECTIONS: [(&str, &[LiveId], &[LiveId], &str); 12] = [
+const SETTINGS_SECTIONS: [(&str, &[LiveId], &[LiveId], &str); 13] = [
     ("language", ids!(settings_hub_language), ids!(settings_panel_language), "language_currency"),
     ("country", ids!(settings_hub_country), ids!(settings_panel_country), "country_tax"),
     ("brand", ids!(settings_hub_brand), ids!(settings_panel_brand), "your_brand"),
@@ -13,6 +13,7 @@ const SETTINGS_SECTIONS: [(&str, &[LiveId], &[LiveId], &str); 12] = [
     ("units", ids!(settings_hub_units), ids!(settings_panel_units), "units_heading"),
     ("devices", ids!(settings_hub_devices), ids!(settings_panel_devices), "settings_sec_devices"),
     ("alerts", ids!(settings_hub_alerts), ids!(settings_panel_alerts), "settings_sec_alerts"),
+    ("sms", ids!(settings_hub_sms), ids!(settings_panel_sms), "settings_sec_sms"),
     ("backup", ids!(settings_hub_backup), ids!(settings_panel_backup), "backup"),
     ("diag", ids!(settings_hub_diag), ids!(settings_panel_diag), "settings_sec_diag"),
     ("privacy", ids!(settings_hub_privacy), ids!(settings_panel_privacy), "settings_sec_privacy"),
@@ -67,11 +68,16 @@ impl App {
             }
         }
         let paint_privacy = panel == Some("privacy");
+        let paint_sms = panel == Some("sms");
         // paint_header_back_chrome / paint_privacy_panel lock app_state: let go
         // first, or every Settings section open hangs (DEV.md bug 7a).
         drop(st);
         if paint_privacy {
             self.paint_privacy_panel(cx);
+        }
+        // Local SMS locks app_state too: after the guard is let go.
+        if paint_sms {
+            self.paint_sms_panel(cx);
         }
         // Hub ↔ section: always refresh ‹ (do not rely on a later full sync_chrome).
         self.paint_header_back_chrome(cx);
@@ -101,6 +107,7 @@ impl App {
 
     fn handle_settings_hub_actions(&mut self, cx: &mut Cx, actions: &Actions) {
         // Sections open from the nav list (handle_sidebar_nav_list_actions).
+        self.handle_sms_buttons(cx, actions);
         if self.ui.button(cx, ids!(snack_secs_save)).clicked(actions) {
             let typed = self.ui.text_input(cx, ids!(snack_secs_input)).text();
             let result = (|| -> Result<String, String> {

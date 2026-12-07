@@ -923,3 +923,17 @@ bill_logo_solid	ඝන
 bill_logo_shaded	සෙවණැලි සහිත
 print_head_dots	මුද්‍රණ හිසෙහි පළල (තිත්)
 print_head_dots_help	තාප හිස හරහා තිත් ගණන — බොහෝ 58 mm මුද්‍රණ යන්ත්‍රවල 384, බොහෝ 80 mm වල 576, සමහර 104 mm වල 832 (අත්පොත බලන්න). ESC/POS සඳහා පමණි. මීට වඩා පළල රිසිට්පත හිසේ අද්දරින් කපනු ලැබේ, ඊළඟ පේළියට නොතබයි. හිස්: ඇඳි ලෙසම යවයි.
+settings_sec_sms	ස්ථානීය SMS
+sms_local_help	දුරකථනයේ: SMS Gateway අරින්න, නව යෙදුමට ඉඩ දෙන්න, ඉලක්කම් 6 කේතය ලියන්න. එකම Wi-Fi. දුරකථනය නොබැඳුණහොත් SMS පෝලිමේ රැඳේ, කවුන්ටරය දිගටම යයි.
+sms_local_code_ph	ඉලක්කම් 6 අවසර කේතය
+sms_local_pair	දුරකථනය බඳින්න
+sms_local_forget	දුරකථනය අමතක කරන්න
+sms_local_unpaired	දුරකථනයක් බැඳී නැත — SMS පෝලිමේ
+sms_local_paired	බැඳුණි: {url}
+sms_local_server_only	කඩයේ උපාංගයේ SMS දුරකථනය බඳින්න
+sms_local_pairing	Wi-Fi හි දුරකථනය සොයමින්...
+sms_local_paired_ok	දුරකථනය බැඳුණි. පෝලිමේ SMS යයි.
+sms_local_forgotten	SMS දුරකථනය අමතකයි. පණිවිඩ පෝලිමේ රැඳේ.
+sms_local_bad_code	SMS Gateway හි ඉලක්කම් 6 කේතය ලියන්න
+sms_local_busy	දුරකථනය දැනටමත් සොයමින්
+sms_local_not_allowed	SMS බැඳීම වෙනස් කළ නොහැක

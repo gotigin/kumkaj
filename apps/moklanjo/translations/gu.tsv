@@ -941,3 +941,17 @@ sel_copied	કૉપી થયું
 nav_loading	લોડ થઈ રહ્યું છે…
 print_head_dots	પ્રિન્ટ હેડની પહોળાઈ (ડોટ)
 print_head_dots_help	થર્મલ હેડ પર આડા ડોટની સંખ્યા — મોટાભાગના 58 mm પ્રિન્ટરમાં 384, મોટાભાગના 80 mm માં 576, કેટલાક 104 mm માં 832 (તેનું મેન્યુઅલ જુઓ). ફક્ત ESC/POS માટે. આનાથી પહોળી પાવતી હેડની કિનારે કાપી નાખવામાં આવે છે, આગળની લીટીમાં વીંટાળવામાં આવતી નથી. ખાલી: દોર્યા મુજબ મોકલાય છે.
+settings_sec_sms	સ્થાનિક SMS
+sms_local_help	ફોન પર: SMS Gateway ખોલો, નવી એપને મંજૂરી આપો, 6 અંકનો કોડ અહીં લખો. એ જ Wi-Fi. ફોન જોડાયેલો ન હોય તો SMS કતારમાં રહે, કાઉન્ટર ચાલુ રહે.
+sms_local_code_ph	6 અંકનો મંજૂરી કોડ
+sms_local_pair	ફોન જોડો
+sms_local_forget	ફોન ભૂલી જાઓ
+sms_local_unpaired	કોઈ ફોન જોડાયેલો નથી — SMS કતારમાં રહે
+sms_local_paired	જોડાયું: {url}
+sms_local_server_only	દુકાનના ડિવાઇસ પર SMS ફોન જોડો
+sms_local_pairing	Wi-Fi પર ફોન શોધાય છે...
+sms_local_paired_ok	ફોન જોડાયો. કતારનો SMS જશે.
+sms_local_forgotten	SMS ફોન ભૂલાયો. સંદેશા કતારમાં રહેશે.
+sms_local_bad_code	SMS Gatewayનો 6 અંકનો કોડ લખો
+sms_local_busy	ફોન પહેલેથી શોધાય છે
+sms_local_not_allowed	SMS જોડાણ બદલવાની છૂટ નથી

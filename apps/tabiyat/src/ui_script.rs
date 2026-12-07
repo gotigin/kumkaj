@@ -4860,6 +4860,22 @@ script_mod! {
                                         }
                                     }
                                 }
+                                rail_x25_slot := View{
+                                    visible: false
+                                    width: Fill height: Fit
+                                    flow: Overlay
+                                    rail_x25 := TabBtn{text: ""}
+                                    rail_x25_on := TabBtnActive{text: "" visible: false}
+                                    View{
+                                        width: Fit height: 40
+                                        align: Align{x: 0.0 y: 0.5}
+                                        padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                        rail_x25_icon := Image{
+                                            width: 22 height: 22
+                                            fit: ImageFit.Stretch
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -5475,6 +5491,14 @@ script_mod! {
                                         lock_cloud_help := InfoHelp{
                                             tip: "Register or sign in with the same account as tabiyat.shop/account. Creates your cloud id and free plan."
                                         }
+                                    }
+                                    // The account this shop is linked to (and its cloud shop id): shown
+                                    // per shop, so opening another shop says at once which one it is.
+                                    lock_cloud_linked := WrapLabel{
+                                        visible: false
+                                        body: ""
+                                        font_color: #x023637
+                                        font_size: 12.
                                     }
                                     lock_cloud_name := FieldInput{empty_text: "Name (optional)"}
                                     lock_cloud_email := FieldInput{empty_text: "Email"}
@@ -9343,6 +9367,34 @@ h_units_heading := WrapLabel{body: "Units" font_color: #x023637 font_size: 20.}
                                         snack_secs_save := StackPrimaryBtn{text: "Save alert time"}
                                     }
                                 }
+                                settings_panel_sms := View{
+                                    width: Fill height: Fit
+                                    flow: Down spacing: 12
+                                    visible: false
+                                    FormCard{
+                                        // Title + ℹ: how to pair is in the tip, never a paragraph.
+                                        View{
+                                            width: Fill height: Fit
+                                            flow: Right spacing: 0
+                                            align: Align{y: 0.5}
+                                            h_sms := WrapLabel{width: Fit body: "Local SMS" font_color: #x023637 font_size: 20.}
+                                            h_sms_help := InfoHelp{
+                                                tip: "On the phone: SMS Gateway, Allow a new app, then type that 6-digit code here. Same Wi-Fi. With no phone paired, SMS stays queued and the counter keeps working."
+                                            }
+                                        }
+                                        sms_status_label := WrapLabel{
+                                            width: Fill
+                                            body: ""
+                                            font_color: #x023637
+                                            font_size: 15.
+                                        }
+                                        sms_code_input := FieldInput{empty_text: "6-digit Allow code"}
+                                        ActionStack{
+                                            sms_pair_btn := StackPrimaryBtn{text: "Pair phone"}
+                                            sms_forget_btn := DangerBtn{text: "Forget phone"}
+                                        }
+                                    }
+                                }
                                 settings_panel_backup := View{
                                     width: Fill height: Fit
                                     flow: Down spacing: 12
@@ -10350,6 +10402,22 @@ h_backup := WrapLabel{body: "Backup" font_color: #x023637 font_size: 20.}
                                             align: Align{x: 0.0 y: 0.5}
                                             padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
                                             nav_x24_icon := Image{
+                                                width: 22 height: 22
+                                                fit: ImageFit.Stretch
+                                            }
+                                        }
+                                    }
+                                    nav_x25_slot := View{
+                                        visible: false
+                                        width: Fit{min: FitBound.Abs(72.)} height: Fit
+                                        flow: Overlay
+                                        nav_x25 := NavChip{text: ""}
+                                        nav_x25_on := NavChipActive{text: "" visible: false}
+                                        View{
+                                            width: Fit height: Fill
+                                            align: Align{x: 0.0 y: 0.5}
+                                            padding: Inset{left: 10. right: 0. top: 0. bottom: 0.}
+                                            nav_x25_icon := Image{
                                                 width: 22 height: 22
                                                 fit: ImageFit.Stretch
                                             }

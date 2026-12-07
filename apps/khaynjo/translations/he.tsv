@@ -827,6 +827,8 @@ virtual_width_mm	רוחב וירטואלי (mm)
 virtual_length_mm	אורך וירטואלי (mm)
 reported_width_mm	רוחב מדווח (mm)
 reported_length_mm	אורך מדווח (mm)
+print_head_dots	רוחב ראש ההדפסה (נקודות)
+print_head_dots_help	מספר הנקודות לרוחב הראש התרמי — 384 ברוב המדפסות בנות 58 מ״מ, 576 ברוב בנות 80 מ״מ, 832 בחלק מבנות 104 מ״מ (ראו במדריך). ל-ESC/POS בלבד. קבלה רחבה יותר נחתכת בקצה הראש ואינה עוברת לשורה הבאה. ריק: נשלח כפי שצויר.
 reported_paper	מדווח: {paper}
 virtual_paper	וירטואלי: {paper}
 printer_paper_help	מדווח הוא הנייר שמנהל ההתקן של המדפסת הזו מוגדר אליו; היישום רק קורא אותו, ו־“לא רלוונטי” פירושו שאין מנהל התקן שאפשר לשאול. וירטואלי הוא הנייר שלדבריך נמצא באמת במדפסת, במ"מ; אורך ריק הוא גליל. המדפסת מדפיסה על הנייר שלה; הנייר הווירטואלי אומר ליישום כמה ממנו הוא נייר אמיתי, עבור התצוגה המקדימה, אורך העמוד ומיקום הקבלה. מצא מדפסות ממלא נייר וירטואלי ריק ולעולם אינו משנה נייר שהגדרת.
@@ -944,6 +946,26 @@ duress_on	PIN פתיחת החירום פועל
 duress_off	PIN פתיחת החירום כבוי
 duress_saved	PIN פתיחת החירום נשמר
 duress_cleared	PIN פתיחת החירום כובה
+duress_cloud_heading	כניסת חירום לשרת (בעלים בלבד)
+duress_cloud_help	אותה מחיקה שקטה כמו ב-PIN החירום, עבור שם משתמש וסיסמה של הענן / השרת. אם נעשה שימוש בכניסה זו ב-Connect, ספרי המסחר נמחקים ללא הודעה והכניסה נראית מוצלחת. אסור שתהיה זהה לאימייל הענן הרגיל שלך או לכניסות הצוות.
+duress_cloud_user_ph	שם משתמש או אימייל לחירום
+duress_cloud_password_ph	סיסמת חירום (6+)
+duress_cloud_confirm_ph	הקלידו שוב את הסיסמה
+save_duress_cloud	שמור כניסת חירום לשרת
+clear_duress_cloud	כבה כניסת חירום לשרת
+duress_cloud_on	כניסת החירום לשרת פועלת
+duress_cloud_off	כניסת החירום לשרת כבויה
+duress_cloud_saved	כניסת החירום לשרת נשמרה
+duress_cloud_cleared	כניסת החירום לשרת כובתה
+cloud_wipe_policy_heading	הענן אחרי מחיקת גיבוי
+cloud_wipe_policy_help	רק לניקוי היסטוריה / רשומות העסק מכוונים — לא לפתיחת חירום. להשאיר את הענן ולשאול לפני שחזור; להשאיר את הענן ולשחזר אוטומטית; או למחוק את יומן הענן של החנות הזו (הקלידו DELETE CLOUD בעת המחיקה).
+cloud_wipe_pause	להשאיר ענן · לשאול
+cloud_wipe_auto	להשאיר ענן · לשחזר
+cloud_wipe_delete	למחוק גם את הענן
+cloud_wipe_confirm_ph	הקלידו DELETE CLOUD אם מוחקים את הענן
+cloud_restore_btn	שחזר מהענן
+cloud_fresh_btn	התחל חנות חדשה
+cloud_wipe_policy_saved	מדיניות מחיקת הענן נשמרה
 upi_amount_ph	סכום UPI
 void	בטל
 write_off_ap	מחק AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	תבניות פריטים
 items_tmpl_help	מנות, קטגוריות ותמונות לתפריט שלך. הגדרות החנות והצוות נשארים כפי שהם.
 public_tmpl_help	תפריטי פתיחה שכל אחד יכול להוריד. נדרש אינטרנט פעם אחת.
 private_tmpl_help	תפריטי לקוח הנעולים בקוד בן 12 ספרות מאיש הקשר שלך ב-Khaynjo.
-print_head_dots	רוחב ראש ההדפסה (נקודות)
-print_head_dots_help	מספר הנקודות לרוחב הראש התרמי — 384 ברוב המדפסות בנות 58 מ״מ, 576 ברוב בנות 80 מ״מ, 832 בחלק מבנות 104 מ״מ (ראו במדריך). ל-ESC/POS בלבד. קבלה רחבה יותר נחתכת בקצה הראש ואינה עוברת לשורה הבאה. ריק: נשלח כפי שצויר.
+settings_sec_sms	SMS מקומי
+sms_local_help	בטלפון: פתחו את SMS Gateway, אשרו אפליקציה חדשה והקלידו קוד בן 6 ספרות. אותו Wi-Fi. בלי טלפון משויך ה-SMS נשאר בתור והקופה ממשיכה.
+sms_local_code_ph	קוד אישור בן 6 ספרות
+sms_local_pair	שייך טלפון
+sms_local_forget	שכח טלפון
+sms_local_unpaired	אין טלפון משויך — ה-SMS נשאר בתור
+sms_local_paired	משויך: {url}
+sms_local_server_only	שייכו את טלפון ה-SMS במכשיר החנות
+sms_local_pairing	מחפש את הטלפון ב-Wi-Fi...
+sms_local_paired_ok	הטלפון שויך. SMS בתור יישלח.
+sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בתור.
+sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
+sms_local_busy	הטלפון כבר בחיפוש
+sms_local_not_allowed	אין הרשאה לשנות שיוך SMS

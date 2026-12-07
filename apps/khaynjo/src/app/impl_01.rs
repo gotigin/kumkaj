@@ -243,7 +243,7 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                 if let Some(store) = st.store.as_mut() {
                     let _ = store.set_active_session_staff_id(None);
                 }
-                st.session = None;
+                st.set_session(None);
                 st.clear_team_edit_selection();
                 st.pin_buffer.clear();
                 st.route_after_stored_role();
@@ -254,7 +254,8 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
                     .unwrap_or_default();
                 log!("Kumkaj store ready at {path}");
                 diag::info(diag::Cat::Store, "store_ready", "store open ok");
-                let db_path = st.store.as_ref().map(|s| s.db_path().to_path_buf());
+                // The cloud loop follows a shop's own books only (item 46).
+                let db_path = cloud_loop_books(&st);
                 drop(st);
                 if let Some(db) = shelf_job {
                     shelf_materialize_job(db);
@@ -285,14 +286,22 @@ fn set_status(&mut self, cx: &mut Cx, msg: impl Into<String>) {
     fn bootstrap_store_and_server(&mut self, cx: &mut Cx) {
         self.ensure_store(cx);
         if startup::launched_at_boot() {
-            let st = app_state().lock().unwrap();
-            if let Some(store) = st.store.as_ref()
-                && store.device_role().ok().flatten().as_deref() == Some("server")
-            {
-                let path = store.db_path().to_path_buf();
-                if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
-                    firewall_job(|| Ok(net::firewall_allows_phones()));
+            let server_books = {
+                let st = app_state().lock().unwrap();
+                match st.store.as_ref() {
+                    Some(store) if store.device_role().ok().flatten().as_deref() == Some("server") => {
+                        let path = store.db_path().to_path_buf();
+                        if store.extra_tills_allowed().unwrap_or(false) && net::ensure_server(path.clone()).is_ok() {
+                            firewall_job(|| Ok(net::firewall_allows_phones()));
+                        }
+                        Some(path)
+                    }
+                    _ => None,
                 }
+            };
+            // The workers are aimed once the guard is gone: re-aiming the SMS
+            // worker waits for its look at the books to end.
+            if let Some(path) = server_books {
                 start_auto_backups(path.clone());
                 if cloud_auth::load_session(&path).is_some() {
                     ensure_cloud_sync_loop(path);

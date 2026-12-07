@@ -941,3 +941,17 @@ sel_copied	Másolva
 nav_loading	Betöltés…
 print_head_dots	Nyomtatófej szélessége (pont)
 print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.
+settings_sec_sms	Helyi SMS
+sms_local_help	A telefonon: nyissa meg az SMS Gatewayt, engedélyezzen egy új appot, írja be a 6 számjegyű kódot. Ugyanaz a Wi-Fi. Telefon nélkül az SMS a sorban marad, a pult megy tovább.
+sms_local_code_ph	6 számjegyű engedélykód
+sms_local_pair	Telefon párosítása
+sms_local_forget	Telefon elfelejtése
+sms_local_unpaired	Nincs párosított telefon — az SMS a sorban marad
+sms_local_paired	Párosítva: {url}
+sms_local_server_only	Párosítsa az SMS telefont a bolt eszközén
+sms_local_pairing	A telefon keresése a Wi-Fi-n...
+sms_local_paired_ok	A telefon párosítva. A sorban álló SMS elmegy.
+sms_local_forgotten	Az SMS telefon el lett felejtve. Az üzenetek a sorban maradnak.
+sms_local_bad_code	Írja be a 6 számjegyű kódot az SMS Gatewayből
+sms_local_busy	A telefont már keresi
+sms_local_not_allowed	Az SMS párosítást nem szabad módosítani

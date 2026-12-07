@@ -1,32 +1,51 @@
-// Kumkaj Cloud shop + cart (product sites). Checkout requires /account sign-in.
-import { CLOUD_CATALOG } from "./shop-catalog.js";
+// Khaynjo Cloud shop — configure quota + speed, or support-only / Custom.
+import {
+  CLOUD_CATALOG,
+  PRICING,
+  liveCloudPaise,
+  booksFieldKey,
+  cartKey,
+  siteProduct,
+  formatInrPaise as formatInrPaiseEn,
+} from "./shop-catalog.js";
+// Every rule of the cart and of the Books id is a pure function there
+// (catalog.test.mjs); this file only paints and stores.
+import {
+  addressWithout,
+  booksIdAtOpen,
+  booksIdToKeep,
+  checkoutParamsForLine,
+  cleanCartLines,
+  lineToPay,
+  mergeShopCartLine,
+  normalizeBooksId,
+  parseStoredCart,
+  removeCartLine,
+  serializeCart,
+  snapQuotaGb,
+  snapSpeedMbps,
+} from "../../_shared/shop/catalog.js";
 
 const $ = (id) => document.getElementById(id);
 
-/** Site copy in the visitor's language (site-i18n.js; English without it).
- *  Keys live in each site's src/locale.rs EN (shop_* / plan_*). */
 const T = (key, english) =>
   typeof window !== "undefined" && typeof window.siteT === "function"
     ? window.siteT(key, english)
     : english;
 
-/** Price words in the visitor's language (catalog.js formatInrPaise keeps the
- *  English for its tests). */
 function priceText(paise) {
   if (paise == null) return T("price_quote", "Quote");
   if (paise === 0) return "₹0";
-  return T("price_per_year", "₹{amount}/yr ex-tax").replace("{amount}", (paise / 100).toLocaleString("en-IN"));
+  return T("price_per_year", "₹{amount}/yr ex-tax").replace(
+    "{amount}",
+    (paise / 100).toLocaleString("en-IN")
+  );
 }
 
-/** Free forever and Custom are words; Steady, Swift and Priority are names. */
-const planTitle = (item) =>
-  item.id === "free" || item.id === "custom"
-    ? T(`plan_${item.id}_title`, item.title)
-    : item.title;
+const planTitle = (item) => T(`plan_${item.id}_title`, item.title);
 const planBlurb = (item) => T(`plan_${item.id}_blurb`, item.blurb);
 
-const PRODUCT =
-  (typeof window !== "undefined" && window.__KUMKAJ_PRODUCT__) || "khaynjo";
+const PRODUCT = siteProduct();
 const PRICES_READY =
   typeof window !== "undefined" ? window.__KUMKAJ_PRICES_READY__ !== false : true;
 const SUPPORT_MAIL =
@@ -35,46 +54,87 @@ const SUPPORT_MAIL =
 const ACCOUNT_HREF =
   (typeof window !== "undefined" && window.__KUMKAJ_ACCOUNT_HREF__) || "/account";
 
-const CART_KEY = `kumkaj.cloud.cart.${PRODUCT}`;
+const CART_KEY = cartKey();
+const BOOKS_KEY = booksFieldKey();
 
-// The cart lives in localStorage. A browser that refuses site storage
-// (Safari private mode, "block all site data", some in-app webviews) throws
-// on access: the cart is then kept in memory for this page, so Add to cart,
-// Remove and Clear cart still work (a reload starts it empty).
 let memoryCart = null;
 let storageWarned = false;
+let liveGb = PRICING.minQuotaGb;
+let liveMbps = PRICING.minSpeedMbps;
+let shopBooksId = "";
 
 function storageRefused(err) {
   if (storageWarned) return;
   storageWarned = true;
-  console.warn("shop: site storage unavailable, the cart is kept for this page only:", err?.name || err);
+  console.warn(
+    "shop: site storage unavailable, the cart is kept for this page only:",
+    err?.name || err
+  );
 }
 
+/** The cart as lines the page can trust (whatever the store holds). */
 function loadCart() {
-  if (memoryCart) return memoryCart.slice();
-  let raw = null;
+  if (memoryCart) return cleanCartLines(memoryCart);
   try {
-    raw = localStorage.getItem(CART_KEY);
+    return parseStoredCart(localStorage.getItem(CART_KEY));
   } catch (err) {
     storageRefused(err);
     return [];
   }
-  try {
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
 }
 
-function saveCart(ids) {
+function saveCart(lines) {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(ids));
+    localStorage.setItem(CART_KEY, serializeCart(lines));
     memoryCart = null;
   } catch (err) {
     storageRefused(err);
-    memoryCart = ids.slice();
+    memoryCart = cleanCartLines(lines);
   }
+}
+
+/** The Books id kept for this tab (a reload keeps the field), "" when none. */
+function keptBooksId() {
+  try {
+    return sessionStorage.getItem(BOOKS_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+/** Keep a whole id, forget an emptied field, leave a half-typed one alone. */
+function keepBooksId(typed) {
+  const keep = booksIdToKeep(typed);
+  if (keep == null) return;
+  try {
+    if (keep) sessionStorage.setItem(BOOKS_KEY, keep);
+    else sessionStorage.removeItem(BOOKS_KEY);
+  } catch {
+    /* the field still holds it for this page */
+  }
+}
+
+/**
+ * The app opens the shop as `/shop?books=<id>`: the id goes into the Books id
+ * field and is kept for the tab; the parameter leaves the address, so a
+ * reload or a copied link does not carry it.
+ */
+function readBooksIdAtOpen() {
+  const search = window.location.search;
+  const id = booksIdAtOpen(search, keptBooksId());
+  if (new URLSearchParams(search).has("books")) {
+    try {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        addressWithout(window.location.href, ["books"])
+      );
+    } catch {
+      /* the address stays as it was */
+    }
+  }
+  if (id) keepBooksId(id);
+  return id;
 }
 
 function showMsg(el, text, kind) {
@@ -85,6 +145,29 @@ function showMsg(el, text, kind) {
   el.classList.toggle("shop-ok", kind === "ok");
 }
 
+// The sliders and the account page snap with the same two functions; the
+// sliders also stop at this site's maxima (PRICING here carries them).
+const snapMbps = (v) => snapSpeedMbps(v, PRICING);
+const snapGb = (v) => snapQuotaGb(v, PRICING);
+
+function liveLineLabel(gb, mbps, booksId) {
+  const base = T("shop_live_line", "Live cloud · {gb} GB · {mbps} Mbps")
+    .replace("{gb}", String(gb))
+    .replace("{mbps}", String(mbps));
+  const id = normalizeBooksId(booksId);
+  return id ? `${base} · ${id.slice(0, 8)}` : base;
+}
+
+/** A cart line's words (text, never HTML). */
+function lineLabel(line) {
+  if (line.offer === "live_cloud") {
+    return liveLineLabel(line.quotaGb, line.speedMbps, line.booksId);
+  }
+  return planTitle(
+    CLOUD_CATALOG.find((p) => p.id === line.offer) || { id: line.offer, title: line.offer }
+  );
+}
+
 function paintCatalog() {
   const root = $("shop-catalog");
   if (!root) return;
@@ -93,9 +176,62 @@ function paintCatalog() {
     const card = document.createElement("article");
     card.className = "shop-card";
     card.dataset.planId = item.id;
-    const priceLabel = !PRICES_READY && item.sellable
-      ? T("shop_pricing_soon", "Pricing coming soon")
-      : priceText(item.priceInrPaise);
+
+    if (item.configure) {
+      card.innerHTML = `
+        <h2>${planTitle(item)}</h2>
+        <p class="shop-blurb">${planBlurb(item)}</p>
+        <div class="shop-configure" id="shop-configure">
+          <label class="shop-slider-label" for="shop-books-id">
+            <span>${T("shop_books_id", "Books id")}</span>
+          </label>
+          <input type="text" id="shop-books-id" name="books_id" autocomplete="off" spellcheck="false" value="${shopBooksId.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}" />
+          <label class="shop-slider-label">
+            <span>${T("shop_quota_label", "Quota (GB)")}</span>
+            <strong id="shop-gb-val">${liveGb}</strong>
+          </label>
+          <input type="range" id="shop-gb" min="${PRICING.minQuotaGb}" max="${PRICING.maxQuotaGb}" step="${PRICING.stepQuotaGb}" value="${liveGb}" />
+          <label class="shop-slider-label">
+            <span>${T("shop_speed_label", "Speed (Mbps)")}</span>
+            <strong id="shop-mbps-val">${liveMbps}</strong>
+          </label>
+          <input type="range" id="shop-mbps" min="${PRICING.minSpeedMbps}" max="${PRICING.maxSpeedMbps}" step="${PRICING.stepSpeedMbps}" value="${liveMbps}" />
+          <p class="shop-price" id="shop-live-price">${priceText(liveCloudPaise(liveGb, liveMbps))}</p>
+          <p class="shop-hint">${T(
+            "shop_configure_hint",
+            "Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout."
+          )}</p>
+        </div>
+      `;
+      const actions = document.createElement("div");
+      actions.className = "shop-card-actions";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary";
+      btn.textContent = PRICES_READY
+        ? T("shop_add_to_cart", "Add to cart")
+        : T("shop_notify_later", "Notify me later");
+      btn.disabled = !PRICES_READY;
+      btn.addEventListener("click", () =>
+        addToCart({
+          offer: "live_cloud",
+          booksId: shopBooksId,
+          quotaGb: liveGb,
+          speedMbps: liveMbps,
+          priceInrPaise: liveCloudPaise(liveGb, liveMbps),
+        })
+      );
+      actions.appendChild(btn);
+      card.appendChild(actions);
+      root.appendChild(card);
+      wireConfigure(card);
+      continue;
+    }
+
+    const priceLabel =
+      !PRICES_READY && item.sellable
+        ? T("shop_pricing_soon", "Pricing coming soon")
+        : priceText(item.priceInrPaise);
     const actions = document.createElement("div");
     actions.className = "shop-card-actions";
     if (item.quoteOnly) {
@@ -114,7 +250,13 @@ function paintCatalog() {
         ? T("shop_add_to_cart", "Add to cart")
         : T("shop_notify_later", "Notify me later");
       btn.disabled = !PRICES_READY;
-      btn.addEventListener("click", () => addToCart(item.id));
+      btn.addEventListener("click", () =>
+        addToCart({
+          offer: item.id,
+          booksId: shopBooksId,
+          priceInrPaise: item.priceInrPaise,
+        })
+      );
       actions.appendChild(btn);
     } else {
       const span = document.createElement("span");
@@ -128,21 +270,64 @@ function paintCatalog() {
   }
 }
 
-function addToCart(planId) {
-  const item = CLOUD_CATALOG.find((p) => p.id === planId);
-  if (!item?.sellable || !PRICES_READY) return;
-  // One cloud plan at a time (subscription replace).
-  saveCart([planId]);
+function wireConfigure(card) {
+  const gb = card.querySelector("#shop-gb");
+  const mbps = card.querySelector("#shop-mbps");
+  const books = card.querySelector("#shop-books-id");
+  const gbVal = card.querySelector("#shop-gb-val");
+  const mbpsVal = card.querySelector("#shop-mbps-val");
+  const priceEl = card.querySelector("#shop-live-price");
+  const sync = () => {
+    liveGb = snapGb(gb.value);
+    liveMbps = snapMbps(mbps.value);
+    shopBooksId = String(books?.value || "").trim();
+    keepBooksId(shopBooksId);
+    gb.value = String(liveGb);
+    mbps.value = String(liveMbps);
+    if (gbVal) gbVal.textContent = String(liveGb);
+    if (mbpsVal) mbpsVal.textContent = String(liveMbps);
+    if (priceEl) priceEl.textContent = priceText(liveCloudPaise(liveGb, liveMbps));
+  };
+  gb?.addEventListener("input", sync);
+  mbps?.addEventListener("input", sync);
+  books?.addEventListener("input", sync);
+}
+
+function addToCart(line) {
+  if (!PRICES_READY) return;
+  const booksId = normalizeBooksId(line.booksId || shopBooksId);
+  const merged = mergeShopCartLine(loadCart(), { ...line, booksId });
+  if (!merged.ok) {
+    const booksInput = document.getElementById("shop-books-id");
+    if (merged.reason === "books_id_required" && booksInput) {
+      booksInput.setCustomValidity(T("shop_books_id", "Books id"));
+      booksInput.reportValidity();
+      booksInput.setCustomValidity("");
+    }
+    if (merged.reason === "support_included") {
+      showMsg(
+        $("shop-status"),
+        T(
+          "shop_support_tied",
+          "Live cloud already includes dedicated support — not added as a separate line."
+        ),
+        "error"
+      );
+    }
+    return;
+  }
+  saveCart(merged.lines);
   paintCart();
   showMsg(
     $("shop-status"),
-    T("shop_in_cart", "{plan} is in your cart.").replace("{plan}", planTitle(item)),
+    T("shop_in_cart", "{plan} is in your cart.").replace("{plan}", lineLabel({ ...line, booksId })),
     "ok"
   );
 }
 
-function removeFromCart(planId) {
-  saveCart(loadCart().filter((id) => id !== planId));
+/** Take this line out — the line itself, wherever it now sits in the cart. */
+function removeFromCart(line) {
+  saveCart(removeCartLine(loadCart(), line));
   paintCart();
 }
 
@@ -151,34 +336,51 @@ function paintCart() {
   const checkout = $("shop-checkout");
   const empty = $("shop-cart-empty");
   if (!root) return;
-  const ids = loadCart();
-  root.innerHTML = "";
-  if (!ids.length) {
+  const lines = loadCart();
+  root.replaceChildren();
+  if (!lines.length) {
     if (empty) empty.hidden = false;
     if (checkout) checkout.disabled = true;
     return;
   }
   if (empty) empty.hidden = true;
   if (checkout) checkout.disabled = !PRICES_READY;
-  for (const id of ids) {
-    const item = CLOUD_CATALOG.find((p) => p.id === id);
-    if (!item) continue;
+  for (const line of lines) {
     const row = document.createElement("div");
     row.className = "shop-cart-row";
-    row.innerHTML = `<strong>${planTitle(item)}</strong><span>${priceText(item.priceInrPaise)}</span>`;
+    const name = document.createElement("strong");
+    name.textContent = lineLabel(line);
+    const price = document.createElement("span");
+    price.textContent = priceText(line.priceInrPaise);
+    // Each line is paid on its own: the same word as the cart's one control.
+    const pay = document.createElement("button");
+    pay.type = "button";
+    pay.className = "btn btn-primary";
+    pay.textContent = T("shop_checkout", "Checkout");
+    pay.disabled = !PRICES_READY;
+    pay.addEventListener("click", () => goCheckout(line));
     const rm = document.createElement("button");
     rm.type = "button";
     rm.className = "btn btn-ghost";
     rm.textContent = T("shop_remove", "Remove");
-    rm.addEventListener("click", () => removeFromCart(id));
-    row.appendChild(rm);
+    rm.addEventListener("click", () => removeFromCart(line));
+    row.append(name, price, pay, rm);
     root.appendChild(row);
   }
 }
 
-function goCheckout() {
-  const ids = loadCart();
-  if (!ids.length) {
+/**
+ * Pay one line on the account page. A line's own control passes that line;
+ * the cart's one control passes none and pays the first line. The account
+ * page starts only a line the cart still holds as it was sent, and takes it
+ * out of the cart once it is paid (Paddle: at once, the cloud's confirm may
+ * follow on a later visit). A cart kept in this page only (`cart=page`)
+ * cannot be read there: the account page pays the line the address names.
+ */
+function goCheckout(wanted) {
+  const lines = loadCart();
+  if (!lines.length) {
+    paintCart();
     showMsg($("shop-status"), T("shop_cart_is_empty", "Cart is empty."), "error");
     return;
   }
@@ -193,20 +395,38 @@ function goCheckout() {
     );
     return;
   }
-  const plan = ids[0];
-  const url = `${ACCOUNT_HREF}?checkout=${encodeURIComponent(plan)}`;
-  window.location.href = url;
+  const line = lineToPay(lines, wanted);
+  if (!line) {
+    // The row was painted before the line left the cart (paid, or removed in
+    // another tab): show the cart as it is now.
+    paintCart();
+    return;
+  }
+  const u = new URL(ACCOUNT_HREF, window.location.origin);
+  for (const [name, value] of checkoutParamsForLine(line, { cartInPage: memoryCart != null })) {
+    u.searchParams.set(name, value);
+  }
+  window.location.href = u.pathname + u.search + u.hash;
 }
 
 function boot() {
+  shopBooksId = readBooksIdAtOpen();
   paintCatalog();
   paintCart();
-  // site-i18n.js loaded a language: repaint the cards and the cart in it.
   window.addEventListener("site:i18n", () => {
     paintCatalog();
     paintCart();
   });
-  $("shop-checkout")?.addEventListener("click", goCheckout);
+  // The cart changes outside this page too: the account page takes a paid
+  // line out, another tab adds or removes. Show it as it is when the page
+  // comes back (also from the back/forward cache) or the store changes.
+  window.addEventListener("pageshow", (ev) => {
+    if (ev.persisted) paintCart();
+  });
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === null || ev.key === CART_KEY) paintCart();
+  });
+  $("shop-checkout")?.addEventListener("click", () => goCheckout());
   $("shop-clear")?.addEventListener("click", () => {
     saveCart([]);
     paintCart();
@@ -219,3 +439,6 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+
+// Keep English helper available for tests / debugging.
+void formatInrPaiseEn;

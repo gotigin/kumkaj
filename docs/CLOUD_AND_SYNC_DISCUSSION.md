@@ -1,13 +1,15 @@
 # Cloud, sync, Auth — discussion notes (continue here)
 
-**Status:** discussion / working notes (2026-11-20). Not a finished
-implementation plan. Captured so we do not re-argue the same points.
+**Status:** discussion / working notes (2026-11-20). Implementation
+baseline: [`KHAYNJO_SYNC_SPEC.md`](KHAYNJO_SYNC_SPEC.md) + cloud
+`/v1/sync/*` + client `cloud_sync` (bilateral catch-up). Captured so we
+do not re-argue the same points.
 
 Canonical product doctrine still wins on conflict:
 [`KUMKAJ_PRODUCT_VISION_AND_REQUIREMENTS.md`](KUMKAJ_PRODUCT_VISION_AND_REQUIREMENTS.md)
 §20–22 (optional cloud, free local forever) and
-[`CLOUD_PLANS.md`](CLOUD_PLANS.md) (yearly Free / Steady / Swift /
-Priority / Custom).
+[`CLOUD_PLANS.md`](CLOUD_PLANS.md) (Free / configure live cloud /
+support-only / Custom).
 Website Auth how-to: [`FIREBASE_AUTH_SETUP.md`](FIREBASE_AUTH_SETUP.md).
 
 ---
@@ -33,7 +35,9 @@ Website Auth how-to: [`FIREBASE_AUTH_SETUP.md`](FIREBASE_AUTH_SETUP.md).
 - Subscription lapse, payment failure, sync errors, or cloud outage must
   **never** stop or bug the offline till. Cloud features pause; local
   SQLite + LAN pairing keep working as if nothing happened.
-- Duress / emergency unlock stays offline-LAN-only (not a cloud feature).
+- Duress / emergency unlock: silent local books wipe (PIN and server
+  username/password). Never follows Backup Settings 1/2/3; never
+  auto-restores from cloud. See [`KHAYNJO_CLOUD_VS_OFFLINE.md`](KHAYNJO_CLOUD_VS_OFFLINE.md).
 
 ### One logical shop database + optional sync
 
@@ -117,11 +121,12 @@ that (quotas, usage lines, fair scheduling) so one heavy user does not
 trample others — without inventing multi-shop product chrome.
 
 Commercial frame (vision §21 + [`CLOUD_PLANS.md`](CLOUD_PLANS.md)): free
-local forever; yearly cloud membership **Steady / Swift / Priority /
-Custom** (quota + live bandwidth); list prices **tax-exclusive**, tax at
-the billing gateway by country. Other paid services require one of those
-paid plans. Billing gateway under watch includes Stripe (Tax); alternatives
-OK if better globally. Do not lock geography.
+local forever; yearly **live cloud** configured by floor + independent
+**quota** and **speed** sliders + obligatory dedicated support (min
+₹9,000/yr ex-tax); support-only without sync; Custom quote. Tax at the
+billing gateway by country (**Paddle**; Stripe Tax not used for India
+business location). Other paid sync add-ons require live cloud or Custom.
+Do not lock geography.
 
 AWS credits = **delay the bill** while we learn cost → price. After
 credits, revisit AWS vs GCP (or split) for API/DB on **numbers**, not
@@ -185,27 +190,24 @@ loyalty. Auth can stay on Firebase either way.
   for near-term API+DB learning costs; GCP remains in play for
   Auth/Hosting. Don’t invent a second unrelated “cloud shop” database.
 
-## 6. Cloud plans (decided 2026-11-21)
+## 6. Cloud plans (revised 2026-12-03)
 
 Canonical commercial grid: [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 
-Summary: **Free forever** + **Steady (10 GB)** + **Swift (25 GB)** +
-**Priority (50 GB)** + **Custom**. Paid plans include free forever. All
-paid tiers are **live** sync; they differ by **quota** and **bandwidth**
-only (no device caps, no connection-interval tiers). Yearly INR **raw
-(ex-tax)** self-serve list: ₹6,000 / ₹14,000 / ₹28,000; **Custom** is a
-negotiated quote that **may be below Steady or above Priority**. Tax
-(GST/VAT/etc.) added by the **billing gateway** per buyer country. After
-subscription ends: 1 month grace (13 months cloud run), retrieve until
-+2 months, then delete eligible; weekly cancellable notices in that window.
+Summary: **Free forever** + **live cloud (configure)** + **support-only**
++ **Custom**. Live cloud is **floor ₹1,500** + **quota slider** (min 10 GB
+@ ₹300/GB) + **speed slider** (min 2.5 Mbps @ ₹600/Mbps) + **obligatory
+dedicated support ₹3,000**. Minimum live cart **₹9,000**/yr ex-tax. Quota
+and speed are independent so buyers are not forced to buy both up together.
+Support-only → cloud credits unused support:
+`3000 × (days_left / 365)`. Doc also tables **customer list vs Gotigin
+planning COGS**. Tax at the **billing gateway** (Paddle). After subscription
+ends: 1 month grace, retrieve until +2 months, then delete eligible.
 
-Internal sync caps (not advertised): Steady **1 Mbps** · Swift **2.5 Mbps**
-· Priority **5 Mbps** — see [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
+Supersedes fixed Steady / Swift / Priority ₹6k / ₹14k / ₹28k SKUs — replace
+DB/API/shop catalog when billing configure UI ships.
 
-Plan catalog is **seeded in each product’s cloud DB** and returned by the
-API — apps display what the API returns (so copy can change without an
-app-store release when possible). Purchase / subscribe mutations come
-after billing is wired.
+Purchase / subscribe mutations come after billing is wired.
 
 ## 7. Open for the next discussion
 
@@ -221,7 +223,7 @@ after billing is wired.
 - Billing: finish Stripe test + Paddle sandbox catalog (Price ids on
   `plans`), then live flip per BILLING_SANDBOX.md. Both gateways stay
   supported; mock is sandbox-only.
-- Other paid services that require Steady+ membership.
+- Other paid services that require live cloud (or Custom), not Free forever.
 - Later (not now): Kumkaj brand “my products” / Gotigin brand tree via
   `account_external_links` — still separate product Auth + DBs.
 

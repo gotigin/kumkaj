@@ -935,3 +935,17 @@ bill_logo_solid	ਠੋਸ
 bill_logo_shaded	ਛਾਂਦਾਰ
 print_head_dots	ਪ੍ਰਿੰਟ ਹੈੱਡ ਦੀ ਚੌੜਾਈ (ਡਾਟ)
 print_head_dots_help	ਥਰਮਲ ਹੈੱਡ ਦੇ ਆਰ-ਪਾਰ ਡਾਟਾਂ ਦੀ ਗਿਣਤੀ — ਜ਼ਿਆਦਾਤਰ 58 mm ਪ੍ਰਿੰਟਰਾਂ ਵਿੱਚ 384, ਜ਼ਿਆਦਾਤਰ 80 mm ਵਿੱਚ 576, ਕੁਝ 104 mm ਵਿੱਚ 832 (ਇਸ ਦਾ ਮੈਨੂਅਲ ਵੇਖੋ)। ਸਿਰਫ਼ ESC/POS ਲਈ। ਇਸ ਤੋਂ ਚੌੜੀ ਪਰਚੀ ਹੈੱਡ ਦੇ ਕਿਨਾਰੇ 'ਤੇ ਕੱਟ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ, ਅਗਲੀ ਲਾਈਨ ਵਿੱਚ ਲਪੇਟੀ ਨਹੀਂ ਜਾਂਦੀ। ਖਾਲੀ: ਜਿਵੇਂ ਬਣੀ ਉਵੇਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।
+settings_sec_sms	ਸਥਾਨਕ SMS
+sms_local_help	ਫ਼ੋਨ ਉੱਤੇ: SMS Gateway ਖੋਲ੍ਹੋ, ਨਵੀਂ ਐਪ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ, 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਲਿਖੋ। ਉਹੀ Wi-Fi। ਫ਼ੋਨ ਨਾ ਜੁੜਿਆ ਹੋਵੇ ਤਾਂ SMS ਕਤਾਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ, ਕਾਊਂਟਰ ਚਲਦਾ ਰਹਿੰਦਾ ਹੈ।
+sms_local_code_ph	6 ਅੰਕਾਂ ਦਾ ਇਜਾਜ਼ਤ ਕੋਡ
+sms_local_pair	ਫ਼ੋਨ ਜੋੜੋ
+sms_local_forget	ਫ਼ੋਨ ਭੁੱਲੋ
+sms_local_unpaired	ਕੋਈ ਫ਼ੋਨ ਨਹੀਂ ਜੁੜਿਆ — SMS ਕਤਾਰ ਵਿੱਚ ਹੈ
+sms_local_paired	ਜੁੜਿਆ: {url}
+sms_local_server_only	ਦੁਕਾਨ ਦੇ ਡਿਵਾਈਸ ਉੱਤੇ SMS ਫ਼ੋਨ ਜੋੜੋ
+sms_local_pairing	Wi-Fi ਉੱਤੇ ਫ਼ੋਨ ਲੱਭਿਆ ਜਾ ਰਿਹਾ ਹੈ...
+sms_local_paired_ok	ਫ਼ੋਨ ਜੁੜ ਗਿਆ। ਕਤਾਰ ਦਾ SMS ਜਾਵੇਗਾ।
+sms_local_forgotten	SMS ਫ਼ੋਨ ਭੁੱਲ ਗਿਆ। ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
+sms_local_bad_code	SMS Gateway ਦਾ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਲਿਖੋ
+sms_local_busy	ਫ਼ੋਨ ਪਹਿਲਾਂ ਤੋਂ ਲੱਭਿਆ ਜਾ ਰਿਹਾ ਹੈ
+sms_local_not_allowed	SMS ਜੋੜ ਬਦਲਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ

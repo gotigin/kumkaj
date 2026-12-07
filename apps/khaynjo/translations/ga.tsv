@@ -827,6 +827,8 @@ virtual_width_mm	Leithead fíorúil (mm)
 virtual_length_mm	Fad fíorúil (mm)
 reported_width_mm	Leithead tuairiscithe (mm)
 reported_length_mm	Fad tuairiscithe (mm)
+print_head_dots	Leithead an chinn priontála (poncanna)
+print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.
 reported_paper	Tuairiscithe: {paper}
 virtual_paper	Fíorúil: {paper}
 printer_paper_help	Is é Tuairiscithe an páipéar a bhfuil tiománaí an phrintéara seo socraithe dó; ní dhéanann an aip ach é a léamh, agus ciallaíonn N/B nach bhfuil tiománaí ann le ceistiú. Is é Fíorúil an páipéar a deir tusa atá sa phrintéir dáiríre, i mm; is rolla é fad folamh. Priontálann an printéir ar a pháipéar féin; insíonn an páipéar fíorúil don aip cé mhéad de atá ina fhíorpháipéar, don réamhamharc, d'fhad an leathanaigh agus d'áit an duillín. Líonann Faigh priontálaithe páipéar fíorúil folamh agus ní athraíonn sé riamh ceann atá socraithe agat.
@@ -944,6 +946,26 @@ duress_on	Tá PIN díghlasáil éigeandála ar siúl
 duress_off	Tá díghlasáil éigeandála PIN as
 duress_saved	Éigeandála dhíghlasáil PIN sábháilte
 duress_cleared	Tá PIN díghlasáil éigeandála dífheistithe
+duress_cloud_heading	Logáil isteach éigeandála an Server (Úinéir amháin)
+duress_cloud_help	An scriosadh ciúin céanna leis an PIN éigeandála, d’ainm úsáideora agus pasfhocal scamaill / Server. Má úsáidtear an logáil isteach seo ar Connect, scriostar na leabhair trádála gan leid agus feictear go n-éireoidh leis an logáil isteach. Ní mór dó a bheith difriúil le do ríomhphost scamaill gnáth nó le logálacha isteach na foirne.
+duress_cloud_user_ph	Ainm úsáideora nó ríomhphost éigeandála
+duress_cloud_password_ph	Pasfhocal éigeandála (6+)
+duress_cloud_confirm_ph	Clóscríobh an pasfhocal arís
+save_duress_cloud	Sábháil logáil isteach éigeandála an Server
+clear_duress_cloud	Múch logáil isteach éigeandála an Server
+duress_cloud_on	Tá logáil isteach éigeandála an Server ar siúl
+duress_cloud_off	Tá logáil isteach éigeandála an Server múchta
+duress_cloud_saved	Sábháladh logáil isteach éigeandála an Server
+duress_cloud_cleared	Múchadh logáil isteach éigeandála an Server
+cloud_wipe_policy_heading	Scamall tar éis scriosadh an Chúltaca
+cloud_wipe_policy_help	Ach amháin do Stair a ghlanadh / Taifid ghnó d’aon turas — ní díghlasáil éigeandála. Coinnigh an scamall agus fiafraigh roimh athbhunú; coinnigh an scamall agus athbhunaigh go huathoibríoch; nó scrios dialann scamaill na siopa seo (clóscríobh DELETE CLOUD agus tú ag scriosadh).
+cloud_wipe_pause	Coinnigh an scamall · fiafraigh
+cloud_wipe_auto	Coinnigh an scamall · athbhunaigh
+cloud_wipe_delete	Scrios an scamall freisin
+cloud_wipe_confirm_ph	Clóscríobh DELETE CLOUD má scriosann tú an scamall
+cloud_restore_btn	Athbhunaigh ón scamall
+cloud_fresh_btn	Tosaigh siopa úr
+cloud_wipe_policy_saved	Sábháladh polasaí scriosta an scamaill
 upi_amount_ph	Méid UPI
 void	Neamhnithe
 write_off_ap	Scrios AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Teimpléid earraí
 items_tmpl_help	Miasa, catagóirí agus grianghraif do do bhiachlár. Fanann socruithe an tsiopa agus an fhoireann mar atá.
 public_tmpl_help	Biachláir tosaigh is féidir le duine ar bith a íoslódáil. Teastaíonn an t-idirlíon uair amháin.
 private_tmpl_help	Biachláir cliant faoi ghlas le cód 12 dhigit ó do theagmhálaí Khaynjo.
-print_head_dots	Leithead an chinn priontála (poncanna)
-print_head_dots_help	Poncanna trasna an chinn teirmigh — 384 ar fhormhór na bpriontéirí 58 mm, 576 ar fhormhór na gceann 80 mm, 832 ar chuid de na cinn 104 mm (féach an lámhleabhar). Do ESC/POS amháin. Gearrtar sleamhnán níos leithne ag imeall an chinn in ionad é a fhillt ar an chéad líne eile. Folamh: seoltar mar a tarraingíodh é.
+settings_sec_sms	SMS áitiúil
+sms_local_help	Ar an bhfón: oscail SMS Gateway, ceadaigh aip nua, clóscríobh an cód 6 dhigit. An Wi-Fi céanna. Gan fón, fanann an SMS sa scuaine agus leanann an cuntair.
+sms_local_code_ph	Cód ceada 6 dhigit
+sms_local_pair	Péireáil an fón
+sms_local_forget	Déan dearmad ar an bhfón
+sms_local_unpaired	Níl fón péireáilte — fanann an SMS sa scuaine
+sms_local_paired	Péireáilte: {url}
+sms_local_server_only	Péireáil fón SMS ar ghléas na siopa
+sms_local_pairing	Ag lorg an fhóin ar Wi-Fi...
+sms_local_paired_ok	Fón péireáilte. Rachaidh an SMS sa scuaine.
+sms_local_forgotten	Fón SMS dearmadta. Fanann teachtaireachtaí sa scuaine.
+sms_local_bad_code	Cuir isteach an cód 6 dhigit ó SMS Gateway
+sms_local_busy	Tá an fón á lorg cheana
+sms_local_not_allowed	Níl cead an phéireáil SMS a athrú

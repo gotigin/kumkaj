@@ -13,9 +13,11 @@
 //! No kitchen station groups. Jobs go through one worker; failures via
 //! [`take_problems`]. Tests never reach a printer ([`PrintSink`]).
 //!
-//! Several shops on one install currently share the install-level
-//! `printers.json` (`base.join("printers.json")`). Moving that file under
-//! `servers/{id}/` is a follow-up; do not treat the shared file as per-shop.
+//! Each desk on an install keeps its own `printers.json` beside its books
+//! (`servers/{id}/printers.json`; a Client: `client/printers.json`) — never
+//! one file for several desks. The install folder's file is only what is in
+//! force while no books are open, and what a desk from before 2026-12-06
+//! takes a copy of once ([`migrate_legacy_printers`]).
 
 use std::fs;
 use std::io::Write;
@@ -1016,12 +1018,48 @@ pub fn printers() -> DevicePrinters {
 }
 
 fn printers_path(base: &Path) -> PathBuf {
-    // Follow-up: per-shop `servers/{id}/printers.json`. Several shops on one
-    // install currently share this install-level file.
     base.join("printers.json")
 }
 
-/// This install's saved printers (none saved = the defaults).
+/// Folder that owns `printers.json` for these books (`…/servers/<id>/` or
+/// `…/client/`). Never the install folder — each desk's printers stay its own.
+pub fn printers_dir_for_books(db_path: &Path) -> PathBuf {
+    db_path
+        .parent()
+        .unwrap_or_else(|| Path::new("."))
+        .to_path_buf()
+}
+
+/// Until 2026-12-06 every desk on an install used one `printers.json` in the
+/// install folder. A desk from before that day has no file of its own: it
+/// takes a copy of the old one, so its Receipt / AWB label outputs survive
+/// the move. A desk that has its own file — even with no printers in it —
+/// is left alone, and nothing is ever copied from one desk to another.
+pub fn migrate_legacy_printers(install_base: &Path, books_dir: &Path) {
+    let dest = printers_path(books_dir);
+    let legacy = printers_path(install_base);
+    if dest.is_file() || !legacy.is_file() || legacy == dest {
+        return;
+    }
+    if load_device_printers(install_base).printers.is_empty() {
+        return;
+    }
+    let _ = fs::create_dir_all(books_dir);
+    let _ = fs::copy(&legacy, &dest);
+}
+
+/// A desk made from now on owns its printers from the start (none chosen
+/// yet), so it never takes the old shared file. The setup in force is not
+/// touched — the caller opens the desk next.
+pub fn start_own_printers(db_path: &Path) {
+    let dir = printers_dir_for_books(db_path);
+    if !printers_path(&dir).is_file() {
+        let _ = write_device_printers(&dir, &DevicePrinters::default());
+    }
+}
+
+/// Printers saved in `base` — a desk's books folder, or the install folder
+/// while no books are open (none saved = the defaults).
 pub fn load_device_printers(base: &Path) -> DevicePrinters {
     let mut printers: DevicePrinters = fs::read_to_string(printers_path(base))
         .ok()
@@ -1034,18 +1072,35 @@ pub fn load_device_printers(base: &Path) -> DevicePrinters {
     printers
 }
 
-/// Keep `printers` for this install and use them from now on.
+/// Keep `printers` in `base` and use them from now on.
 pub fn save_device_printers(base: &Path, printers: &DevicePrinters) -> Result<(), String> {
-    fs::create_dir_all(base).map_err(|e| e.to_string())?;
-    let raw = serde_json::to_string_pretty(printers).map_err(|e| e.to_string())?;
-    fs::write(printers_path(base), raw).map_err(|e| e.to_string())?;
+    write_device_printers(base, printers)?;
     configure(printers.clone());
     Ok(())
 }
 
-/// Load and use the printers saved for the install whose data lives in `base`.
+/// Write `printers.json` in `base` without changing the setup in force.
+fn write_device_printers(base: &Path, printers: &DevicePrinters) -> Result<(), String> {
+    fs::create_dir_all(base).map_err(|e| e.to_string())?;
+    let raw = serde_json::to_string_pretty(printers).map_err(|e| e.to_string())?;
+    fs::write(printers_path(base), raw).map_err(|e| e.to_string())
+}
+
+/// Load and use the printers saved in `base` (the install folder before any
+/// desk is open; a desk's own folder through [`use_books_printers`]).
 pub fn use_device_dir(base: &Path) {
     configure(load_device_printers(base));
+}
+
+/// Open the printers that belong to the desk whose books are `db_path`.
+/// `install_base` lets a desk from before the per-desk move keep the
+/// install's old printers ([`migrate_legacy_printers`]).
+pub fn use_books_printers(db_path: &Path, install_base: Option<&Path>) {
+    let books_dir = printers_dir_for_books(db_path);
+    if let Some(install) = install_base {
+        migrate_legacy_printers(install, &books_dir);
+    }
+    use_device_dir(&books_dir);
 }
 
 static SINK: crate::locks::Mutex<Option<PrintSink>> = crate::locks::Mutex::new(None);
@@ -2264,10 +2319,10 @@ mod tests {
         assert!(print_network(&closed, "x").unwrap_err().contains("cannot reach"));
     }
 
-    /// Printers belong to the install: saved beside the language choice and
-    /// read back on the next start.
+    /// Printers are saved in the folder they are given (a desk's books folder)
+    /// and read back on the next start.
     #[test]
-    fn device_printers_are_kept_per_install() {
+    fn device_printers_are_kept_in_their_folder() {
         let _g = CFG_LOCK.lock().unwrap();
         let base = crate::test_dirs::run_root().join(format!("courier-printers-{}", uuid::Uuid::new_v4().simple()));
         assert_eq!(load_device_printers(&base), DevicePrinters::default());
@@ -2281,6 +2336,55 @@ mod tests {
             printers().targets_for(RouteKey::Receipt),
             vec![PrinterTarget::Network("192.168.1.50:9100".into())]
         );
+        configure(DevicePrinters::default());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// Two desks on one install: what one saves the other never sees. A desk
+    /// from before the per-desk move takes the install's old shared file, a
+    /// desk made after it starts with none, and a desk that removed every
+    /// printer does not get the old ones back.
+    #[test]
+    fn each_desk_has_its_own_printers() {
+        let _g = CFG_LOCK.lock().unwrap();
+        let base = crate::test_dirs::run_root().join(format!("courier-desks-{}", uuid::Uuid::new_v4().simple()));
+        let old_desk = base.join("servers").join("old").join("moklanjo.sqlite3");
+        let new_desk = base.join("servers").join("new").join("moklanjo.sqlite3");
+        let counter_target = vec![PrinterTarget::Network("192.168.1.50:9100".into())];
+        let sticker_target = vec![PrinterTarget::Network("192.168.1.60:9100".into())];
+
+        // The install's old shared file.
+        let mut shared = DevicePrinters::default();
+        let counter = shared.add_printer("Counter", "192.168.1.50");
+        shared.routes.receipt = vec![counter];
+        save_device_printers(&base, &shared).unwrap();
+
+        start_own_printers(&new_desk);
+        use_books_printers(&new_desk, Some(&base));
+        assert!(printers().printers.is_empty(), "a new desk never takes the old shared printers");
+
+        use_books_printers(&old_desk, Some(&base));
+        assert_eq!(printers().targets_for(RouteKey::Receipt), counter_target, "an old desk keeps them");
+
+        let mut own = DevicePrinters::default();
+        let sticker = own.add_printer("Sticker", "192.168.1.60");
+        own.routes.label = vec![sticker];
+        save_device_printers(&printers_dir_for_books(&new_desk), &own).unwrap();
+
+        use_books_printers(&old_desk, Some(&base));
+        assert_eq!(printers().printers.len(), 1);
+        assert_eq!(printers().targets_for(RouteKey::Receipt), counter_target);
+        assert!(printers().targets_for(RouteKey::Label).is_empty(), "the other desk's printer is not here");
+
+        use_books_printers(&new_desk, Some(&base));
+        assert_eq!(printers().printers.len(), 1);
+        assert_eq!(printers().targets_for(RouteKey::Label), sticker_target);
+        assert!(printers().targets_for(RouteKey::Receipt).is_empty());
+
+        save_device_printers(&printers_dir_for_books(&old_desk), &DevicePrinters::default()).unwrap();
+        use_books_printers(&old_desk, Some(&base));
+        assert!(printers().printers.is_empty(), "removed printers do not come back from the old file");
+
         configure(DevicePrinters::default());
         let _ = fs::remove_dir_all(base);
     }

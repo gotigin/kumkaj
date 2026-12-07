@@ -302,6 +302,9 @@ impl App {
             // Windows answers "start with this computer" on a worker (reg.exe).
             startup::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             phone::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
+            sms_gateway::set_notify(|| {
+                makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal()
+            });
             print_share::set_notify(|| makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal());
             // What a printer's driver is set to is read on a worker (CUPS /
             // the Windows print API).
@@ -367,6 +370,36 @@ impl App {
             }
         }
         if matches!(event, Event::Signal) {
+            if sms_gateway::pair_answer_ready() {
+                // An answer for a shop that is no longer the open one is
+                // dropped unseen; the "pairing…" line goes either way.
+                let open_books = app_state()
+                    .lock()
+                    .unwrap()
+                    .store
+                    .as_ref()
+                    .map(|s| s.db_path().to_path_buf());
+                let result = sms_gateway::take_pair_result(open_books.as_deref());
+                self.clear_stale_work_status(cx);
+                match result {
+                    Some(Ok(_)) => {
+                        // A wrong code a moment ago is answered: its error would
+                        // otherwise outrank this line and stay up.
+                        self.clear_snack(cx);
+                        self.ui.text_input(cx, ids!(sms_code_input)).set_text(cx, "");
+                        self.set_status(cx, app_t("sms_local_paired_ok"));
+                        if app_state().lock().unwrap().settings_panel == Some("sms") {
+                            self.paint_sms_panel(cx);
+                        }
+                    }
+                    // A text key from the pairing worker (any other error as it is).
+                    Some(Err(e)) => {
+                        let msg = app_t(&e);
+                        self.show_refusal(cx, msg);
+                    }
+                    None => {}
+                }
+            }
             if let Some(result) = backup_once().lock().unwrap().take() {
                 match result {
                     Ok(path) => {

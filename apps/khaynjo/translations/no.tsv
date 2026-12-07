@@ -827,6 +827,8 @@ virtual_width_mm	Virtuell bredde (mm)
 virtual_length_mm	Virtuell lengde (mm)
 reported_width_mm	Rapportert bredde (mm)
 reported_length_mm	Rapportert lengde (mm)
+print_head_dots	Skrivehodets bredde (punkter)
+print_head_dots_help	Punkter på tvers av termohodet — 384 på de fleste 58 mm-skrivere, 576 på de fleste 80 mm, 832 på noen 104 mm (se håndboken). Kun for ESC/POS. En bredere kvittering kuttes ved hodets kant og brytes ikke over på neste linje. Tom: sendes som tegnet.
 reported_paper	Rapportert: {paper}
 virtual_paper	Virtuelt: {paper}
 printer_paper_help	Rapportert er papiret driveren til denne skriveren er satt til; appen leser det bare, og I/A betyr at det ikke finnes noen driver å spørre. Virtuelt er papiret du sier faktisk ligger i skriveren, i mm; tom lengde er en rull. Skriveren skriver ut på sitt eget papir; det virtuelle papiret forteller appen hvor mye av det som er ekte papir, for forhåndsvisningen, sidelengden og plasseringen av kvitteringen. Finn skrivere fyller inn et tomt virtuelt papir og endrer aldri et du har satt.
@@ -944,6 +946,26 @@ duress_on	Nød-PIN for opplåsing er på
 duress_off	Nød-PIN for opplåsing er av
 duress_saved	Nød-PIN for opplåsing lagret
 duress_cleared	Nød-PIN for opplåsing slått av
+duress_cloud_heading	Nød-serverpålogging (bare Eier)
+duress_cloud_help	Samme stille sletting som nød-PIN-en, for brukernavn og passord til sky / server. Hvis denne påloggingen brukes på Connect, slettes handelsbøkene uten spørsmål, og påloggingen ser vellykket ut. Må ikke være lik din vanlige sky-e-post eller ansattes pålogginger.
+duress_cloud_user_ph	Nød-brukernavn eller e-post
+duress_cloud_password_ph	Nød-passord (6+)
+duress_cloud_confirm_ph	Skriv passordet igjen
+save_duress_cloud	Lagre nød-serverpålogging
+clear_duress_cloud	Slå av nød-serverpålogging
+duress_cloud_on	Nød-serverpålogging er på
+duress_cloud_off	Nød-serverpålogging er av
+duress_cloud_saved	Nød-serverpålogging lagret
+duress_cloud_cleared	Nød-serverpålogging slått av
+cloud_wipe_policy_heading	Sky etter sletting av sikkerhetskopi
+cloud_wipe_policy_help	Bare for bevisst Slett historikk / Forretningsdata — ikke nødopplåsing. Behold skyen og spør før gjenoppretting; behold skyen og gjenopprett automatisk; eller slett butikkens skydagbok (skriv DELETE CLOUD ved sletting).
+cloud_wipe_pause	Behold sky · spør
+cloud_wipe_auto	Behold sky · gjenopprett
+cloud_wipe_delete	Slett også skyen
+cloud_wipe_confirm_ph	Skriv DELETE CLOUD hvis du sletter skyen
+cloud_restore_btn	Gjenopprett fra sky
+cloud_fresh_btn	Start ny butikk
+cloud_wipe_policy_saved	Regel for skysletting lagret
 upi_amount_ph	UPI-beløp
 void	Annuller
 write_off_ap	Avskriv AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Varemaler
 items_tmpl_help	Retter, kategorier og bilder til menyen din. Butikkinnstillinger og ansatte forblir som de er.
 public_tmpl_help	Startmenyer som alle kan laste ned. Krever internett én gang.
 private_tmpl_help	Kundemenyer låst med en 12-sifret kode fra Khaynjo-kontakten din.
-print_head_dots	Skrivehodets bredde (punkter)
-print_head_dots_help	Punkter på tvers av termohodet — 384 på de fleste 58 mm-skrivere, 576 på de fleste 80 mm, 832 på noen 104 mm (se håndboken). Kun for ESC/POS. En bredere kvittering kuttes ved hodets kant og brytes ikke over på neste linje. Tom: sendes som tegnet.
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åpne SMS Gateway, tillat en ny app, skriv den 6-sifrede koden. Samme Wi-Fi. Uten telefon blir SMS i køen, og disken fortsetter.
+sms_local_code_ph	6-sifret tillatelseskode
+sms_local_pair	Koble telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon koblet — SMS blir i køen
+sms_local_paired	Koblet: {url}
+sms_local_server_only	Koble SMS-telefonen på butikkens enhet
+sms_local_pairing	Leter etter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon koblet. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Meldinger blir i køen.
+sms_local_bad_code	Skriv den 6-sifrede koden fra SMS Gateway
+sms_local_busy	Telefonen letes allerede etter
+sms_local_not_allowed	Du kan ikke endre SMS-koblingen

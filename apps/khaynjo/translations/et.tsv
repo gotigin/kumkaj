@@ -827,6 +827,8 @@ virtual_width_mm	Virtuaalne laius (mm)
 virtual_length_mm	Virtuaalne pikkus (mm)
 reported_width_mm	Teatatud laius (mm)
 reported_length_mm	Teatatud pikkus (mm)
+print_head_dots	Prindipea laius (punkti)
+print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.
 reported_paper	Teatatud: {paper}
 virtual_paper	Virtuaalne: {paper}
 printer_paper_help	Teatatud on paber, millele selle printeri draiver on seadistatud; rakendus ainult loeb seda ja „Ei kehti“ tähendab, et pole draiverit, kellelt küsida. Virtuaalne on paber, mis teie sõnul on tegelikult printeris, millimeetrites; tühi pikkus tähendab rulli. Printer prindib oma paberile; virtuaalne paber ütleb rakendusele, kui suur osa sellest on päris paber – eelvaate, lehe pikkuse ja tšeki asukoha jaoks. „Otsige printereid“ täidab tühja virtuaalse paberi ega muuda kunagi teie määratut.
@@ -944,6 +946,26 @@ duress_on	Hädaavamine PIN on sisse lülitatud
 duress_off	Hädaavamine PIN on välja lülitatud
 duress_saved	Hädaavamine PIN on salvestatud
 duress_cleared	Hädaavamine PIN on välja lülitatud
+duress_cloud_heading	Serveri hädasisselogimine (ainult omanik)
+duress_cloud_help	Sama vaikne kustutamine nagu hädaavamise PIN, pilve / serveri kasutajanime ja parooli jaoks. Kui seda sisselogimist kasutatakse Ühendamisel, kustutatakse kauplemisraamatud ilma küsimata ja sisselogimine tundub õnnestunud. Ei tohi olla sama mis teie tavaline pilve e-post või töötajate sisselogimised.
+duress_cloud_user_ph	Hädakasutajanimi või e-post
+duress_cloud_password_ph	Hädaparool (6+)
+duress_cloud_confirm_ph	Sisestage parool uuesti
+save_duress_cloud	Salvesta serveri hädasisselogimine
+clear_duress_cloud	Lülita serveri hädasisselogimine välja
+duress_cloud_on	Serveri hädasisselogimine on sisse lülitatud
+duress_cloud_off	Serveri hädasisselogimine on välja lülitatud
+duress_cloud_saved	Serveri hädasisselogimine salvestatud
+duress_cloud_cleared	Serveri hädasisselogimine välja lülitatud
+cloud_wipe_policy_heading	Pilv varukoopia kustutamise järel
+cloud_wipe_policy_help	Ainult tahtliku Kustuta ajalugu / Äridokumendid jaoks — mitte hädaavamiseks. Hoidke pilv alles ja küsige enne taastamist; hoidke pilv alles ja taastage automaatselt; või kustutage selle poe pilvepäevik (kustutamisel sisestage DELETE CLOUD).
+cloud_wipe_pause	Hoia pilv · küsi
+cloud_wipe_auto	Hoia pilv · taasta
+cloud_wipe_delete	Kustuta ka pilv
+cloud_wipe_confirm_ph	Pilve kustutamisel sisestage DELETE CLOUD
+cloud_restore_btn	Taasta pilvest
+cloud_fresh_btn	Alusta uut poodi
+cloud_wipe_policy_saved	Pilve kustutamise reegel salvestatud
 upi_amount_ph	UPI summa
 void	Tühimüük
 write_off_ap	AP maha kanda
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Kaubamallid
 items_tmpl_help	Toidud, kategooriad ja fotod teie menüü jaoks. Poe seaded ja töötajad jäävad samaks.
 public_tmpl_help	Algmenüüd, mida igaüks saab alla laadida. Internetti on vaja üks kord.
 private_tmpl_help	Kliendimenüüd, mis on lukustatud teie Khaynjo kontakti 12-kohalise koodiga.
-print_head_dots	Prindipea laius (punkti)
-print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.
+settings_sec_sms	Kohalik SMS
+sms_local_help	Telefonis: avage SMS Gateway, lubage uus rakendus, sisestage 6-kohaline kood. Sama Wi-Fi. Ilma telefonita jääb SMS järjekorda ja lett töötab edasi.
+sms_local_code_ph	6-kohaline lubakood
+sms_local_pair	Seo telefon
+sms_local_forget	Unusta telefon
+sms_local_unpaired	Telefoni pole seotud — SMS jääb järjekorda
+sms_local_paired	Seotud: {url}
+sms_local_server_only	Siduge SMS-telefon poe seadmes
+sms_local_pairing	Otsin telefoni Wi-Fi võrgust...
+sms_local_paired_ok	Telefon on seotud. Järjekorras olev SMS saadetakse.
+sms_local_forgotten	SMS-telefon on unustatud. Sõnumid jäävad järjekorda.
+sms_local_bad_code	Sisestage SMS Gateway 6-kohaline kood
+sms_local_busy	Telefoni juba otsitakse
+sms_local_not_allowed	SMS-i sidumist ei tohi muuta

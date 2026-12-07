@@ -155,9 +155,9 @@ Sandbox catalog (active):
 | Company | Gotigin Software & Hardware Private Limited (Paddle seller) |
 | Brand | Kumkaj (first half of product name) |
 | Product | Khaynjo / Moklanjo / Kirano / Tabiyat |
-| Plan | Steady / Swift / Priority (price name) |
+| Catalog | Configure live cloud (floor + quota + speed + support) / support-only / Custom — [`CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md) |
 
-Product entity name format: `Kumkaj · {Product}`. Price name: `{Plan}`.
-Do **not** use `Kumkaj Cloud — Steady` (that treated the brand as the product).
+Product entity name format: `Kumkaj · {Product}`. Line names follow configure components or a configured total — not legacy Steady/Swift/Priority.
+Do **not** use `Kumkaj Cloud — Steady` (brand-as-product naming).
 
 Each cloud API uses **its own** Price ids (migration `0005_paddle_product_prices.sql`).

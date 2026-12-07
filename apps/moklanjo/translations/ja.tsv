@@ -941,3 +941,17 @@ sel_copied	コピーしました
 nav_loading	読み込み中…
 print_head_dots	印字ヘッドの幅（ドット）
 print_head_dots_help	サーマルヘッドの横方向のドット数。58 mm のプリンターの多くは 384、80 mm の多くは 576、104 mm の一部は 832（取扱説明書を参照）。ESC/POS のみ。これより幅の広い伝票は、次の行に折り返されず、ヘッドの端で切り落とされます。空欄：描いたとおりに送信します。
+settings_sec_sms	店内SMS
+sms_local_help	電話で SMS Gateway を開き、新しいアプリを許可し、6桁のコードを入力します。同じ Wi-Fi。電話が未接続なら SMS は待ち行列のまま、レジは続きます。
+sms_local_code_ph	6桁の許可コード
+sms_local_pair	電話を接続
+sms_local_forget	電話を忘れる
+sms_local_unpaired	電話は未接続 — SMS は待ち行列のまま
+sms_local_paired	接続済み: {url}
+sms_local_server_only	店の機器で SMS の電話を接続
+sms_local_pairing	Wi-Fi で電話を探しています...
+sms_local_paired_ok	電話を接続しました。待ちの SMS を送ります。
+sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち行列のままです。
+sms_local_bad_code	SMS Gateway の6桁コードを入力
+sms_local_busy	すでに電話を探しています
+sms_local_not_allowed	SMS の接続を変更できません

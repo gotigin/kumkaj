@@ -827,6 +827,8 @@ virtual_width_mm	Upana pepe (mm)
 virtual_length_mm	Urefu pepe (mm)
 reported_width_mm	Upana ulioripotiwa (mm)
 reported_length_mm	Urefu ulioripotiwa (mm)
+print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
+print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.
 reported_paper	Iliyoripotiwa: {paper}
 virtual_paper	Pepe: {paper}
 printer_paper_help	Iliyoripotiwa ni karatasi ambayo dereva wa printa hii amewekewa; programu huisoma tu, na “Hakuna” inamaanisha hakuna dereva wa kuuliza. Pepe ni karatasi unayosema iko kweli ndani ya printa, kwa mm; urefu mtupu ni gombo. Printa huchapisha kwenye karatasi yake yenyewe; karatasi pepe huiambia programu ni kiasi gani chake ni karatasi halisi, kwa ajili ya onyesho la awali, urefu wa ukurasa na mahali pa risiti. Tafuta printa hujaza karatasi pepe tupu na kamwe haibadilishi uliyoiweka wewe.
@@ -944,6 +946,26 @@ duress_on	PIN ya dharura ya kufungua imewashwa
 duress_off	PIN ya dharura ya kufungua imezimwa
 duress_saved	PIN ya dharura ya kufungua imehifadhiwa
 duress_cleared	PIN ya dharura ya kufungua imezimwa
+duress_cloud_heading	Kuingia kwa dharura kwenye seva (mmiliki pekee)
+duress_cloud_help	Ufutaji kimya uleule kama PIN ya dharura, kwa jina la mtumiaji na nenosiri la wingu / seva. Ikiwa kuingia huku kutatumika kwenye Unganisha, vitabu vya biashara hufutwa bila kuuliza na kuingia kunaonekana kufanikiwa. Haipaswi kufanana na barua pepe yako ya kawaida ya wingu wala kuingia kwa wafanyakazi.
+duress_cloud_user_ph	Jina la mtumiaji au barua pepe ya dharura
+duress_cloud_password_ph	Nenosiri la dharura (6+)
+duress_cloud_confirm_ph	Andika nenosiri tena
+save_duress_cloud	Hifadhi kuingia kwa dharura kwenye seva
+clear_duress_cloud	Zima kuingia kwa dharura kwenye seva
+duress_cloud_on	Kuingia kwa dharura kwenye seva kumewashwa
+duress_cloud_off	Kuingia kwa dharura kwenye seva kumezimwa
+duress_cloud_saved	Kuingia kwa dharura kwenye seva kumehifadhiwa
+duress_cloud_cleared	Kuingia kwa dharura kwenye seva kumezimwa
+cloud_wipe_policy_heading	Wingu baada ya kufuta hifadhi nakala
+cloud_wipe_policy_help	Kwa kusafisha historia / Rekodi za biashara kwa makusudi pekee — si kufungua kwa dharura. Weka wingu na uulize kabla ya kurejesha; weka wingu na urejeshe kiotomatiki; au futa shajara ya wingu ya duka hili (andika DELETE CLOUD wakati wa kufuta).
+cloud_wipe_pause	Weka wingu · uliza
+cloud_wipe_auto	Weka wingu · rejesha
+cloud_wipe_delete	Futa wingu pia
+cloud_wipe_confirm_ph	Andika DELETE CLOUD ukifuta wingu
+cloud_restore_btn	Rejesha kutoka wingu
+cloud_fresh_btn	Anza duka jipya
+cloud_wipe_policy_saved	Sera ya kufuta wingu imehifadhiwa
 upi_amount_ph	Kiasi cha UPI
 void	Futa
 write_off_ap	Andika hasara AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Violezo vya bidhaa
 items_tmpl_help	Vyakula, kategoria na picha za menyu yako. Mipangilio ya duka na wafanyakazi hubaki kama ilivyo.
 public_tmpl_help	Menyu za kuanzia ambazo yeyote anaweza kupakua. Inahitaji intaneti mara moja.
 private_tmpl_help	Menyu za wateja zilizofungwa kwa msimbo wa tarakimu 12 kutoka kwa mwakilishi wako wa Khaynjo.
-print_head_dots	Upana wa kichwa cha kuchapisha (nukta)
-print_head_dots_help	Nukta kwenye upana wa kichwa cha joto — 384 kwenye printa nyingi za 58 mm, 576 kwenye nyingi za 80 mm, 832 kwenye baadhi ya 104 mm (tazama mwongozo wake). Kwa ESC/POS pekee. Risiti pana zaidi hukatwa kwenye ukingo wa kichwa badala ya kuendelea mstari unaofuata. Tupu: hutumwa kama ilivyochorwa.
+settings_sec_sms	SMS ya karibu
+sms_local_help	Kwenye simu: fungua SMS Gateway, ruhusu programu mpya, andika msimbo wa tarakimu 6. Wi-Fi ile ile. Bila simu, SMS inabaki kwenye foleni na kaunta inaendelea.
+sms_local_code_ph	Msimbo wa ruhusa wa tarakimu 6
+sms_local_pair	Oanisha simu
+sms_local_forget	Sahau simu
+sms_local_unpaired	Hakuna simu iliyooanishwa — SMS inabaki kwenye foleni
+sms_local_paired	Imeoanishwa: {url}
+sms_local_server_only	Oanisha simu ya SMS kwenye kifaa cha duka
+sms_local_pairing	Inatafuta simu kwenye Wi-Fi...
+sms_local_paired_ok	Simu imeunganishwa. SMS iliyo kwenye foleni itatumwa.
+sms_local_forgotten	Simu ya SMS imesahaulika. Ujumbe unabaki kwenye foleni.
+sms_local_bad_code	Andika msimbo wa tarakimu 6 kutoka SMS Gateway
+sms_local_busy	Simu tayari inatafutwa
+sms_local_not_allowed	Hairuhusiwi kubadilisha uoanishaji wa SMS

@@ -827,6 +827,8 @@ virtual_width_mm	Ancho virtual (mm)
 virtual_length_mm	Longo virtual (mm)
 reported_width_mm	Ancho informado (mm)
 reported_length_mm	Longo informado (mm)
+print_head_dots	Ancho do cabezal de impresión (puntos)
+print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.
 reported_paper	Informado: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Informado é o papel ao que está axustado o controlador desta impresora; a app só o le, e N/D significa que non hai controlador ao que preguntar. Virtual é o papel que ti dis que hai realmente na impresora, en mm; un longo baleiro é un rolo. A impresora imprime no seu propio papel; o papel virtual dille á app canto del é papel real, para a vista previa, o longo da páxina e o lugar do tíquet. Atopar impresoras enche un papel virtual baleiro e nunca cambia o que ti definiches.
@@ -944,6 +946,26 @@ duress_on	O PIN de desbloqueo de emerxencia está activado
 duress_off	O PIN de desbloqueo de emerxencia está desactivado
 duress_saved	PIN de desbloqueo de emerxencia gardado
 duress_cleared	PIN de desbloqueo de emerxencia desactivado
+duress_cloud_heading	Acceso de emerxencia ao servidor (só o Dono)
+duress_cloud_help	O mesmo borrado silencioso que o PIN de emerxencia, para o nome de usuario e o contrasinal da nube / do servidor. Se este acceso se usa en Connect, os libros de venda bórranse sen avisar e o acceso parece correcto. Non debe coincidir co teu correo da nube habitual nin cos accesos do persoal.
+duress_cloud_user_ph	Nome de usuario ou correo de emerxencia
+duress_cloud_password_ph	Contrasinal de emerxencia (6+)
+duress_cloud_confirm_ph	Escribe de novo o contrasinal
+save_duress_cloud	Gardar o acceso de emerxencia ao servidor
+clear_duress_cloud	Desactivar o acceso de emerxencia ao servidor
+duress_cloud_on	O acceso de emerxencia ao servidor está activado
+duress_cloud_off	O acceso de emerxencia ao servidor está desactivado
+duress_cloud_saved	Acceso de emerxencia ao servidor gardado
+duress_cloud_cleared	Acceso de emerxencia ao servidor desactivado
+cloud_wipe_policy_heading	Nube despois de borrar a copia
+cloud_wipe_policy_help	Só para Limpar o historial / Rexistros do negocio feitos de forma intencionada, non para o desbloqueo de emerxencia. Manter a nube e preguntar antes de restaurar; manter a nube e restaurar automaticamente; ou eliminar o diario da nube desta tenda (escribe DELETE CLOUD ao borrar).
+cloud_wipe_pause	Manter a nube · preguntar
+cloud_wipe_auto	Manter a nube · restaurar
+cloud_wipe_delete	Eliminar tamén a nube
+cloud_wipe_confirm_ph	Escribe DELETE CLOUD se eliminas a nube
+cloud_restore_btn	Restaurar desde a nube
+cloud_fresh_btn	Comezar unha tenda nova
+cloud_wipe_policy_saved	Política de borrado da nube gardada
 upi_amount_ph	Importe UPI
 void	Anular
 write_off_ap	Dar de baixa o AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Modelos de artigos
 items_tmpl_help	Pratos, categorías e fotos para o teu menú. A configuración da tenda e o persoal quedan igual.
 public_tmpl_help	Menús iniciais que calquera pode descargar. Precisa internet unha vez.
 private_tmpl_help	Menús de cliente protexidos cun código de 12 díxitos do teu contacto de Khaynjo.
-print_head_dots	Ancho do cabezal de impresión (puntos)
-print_head_dots_help	Puntos ao ancho do cabezal térmico: 384 na maioría das impresoras de 58 mm, 576 na maioría das de 80 mm, 832 nalgunhas de 104 mm (consulta o manual). Só para ESC/POS. Un recibo máis ancho córtase no bordo do cabezal en vez de pasar á liña seguinte. En branco: envíase tal como se debuxa.
+settings_sec_sms	SMS do local
+sms_local_help	No teléfono: abra SMS Gateway, permita unha app nova e escriba o código de 6 díxitos. A mesma Wi-Fi. Sen teléfono, o SMS fica na fila e o mostrador segue.
+sms_local_code_ph	Código de permiso de 6 díxitos
+sms_local_pair	Emparellar o teléfono
+sms_local_forget	Esquecer o teléfono
+sms_local_unpaired	Ningún teléfono emparellado — o SMS fica na fila
+sms_local_paired	Emparellado: {url}
+sms_local_server_only	Emparelle o teléfono SMS no dispositivo da tenda
+sms_local_pairing	Buscando o teléfono na Wi-Fi...
+sms_local_paired_ok	Teléfono emparellado. O SMS na fila sairá.
+sms_local_forgotten	Teléfono SMS esquecido. As mensaxes fican na fila.
+sms_local_bad_code	Escriba o código de 6 díxitos de SMS Gateway
+sms_local_busy	Xa se busca o teléfono
+sms_local_not_allowed	Non pode cambiar o emparellamento SMS

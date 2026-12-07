@@ -48,6 +48,7 @@ pub mod receipt_raster;
 pub mod slip_pdf;
 pub mod rates;
 pub mod rider_mode;
+pub mod sms_gateway;
 pub mod snack;
 pub mod startup;
 pub mod store;

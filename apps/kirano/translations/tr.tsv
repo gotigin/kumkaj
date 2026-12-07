@@ -923,3 +923,17 @@ bill_logo_solid	Düz
 bill_logo_shaded	Gölgeli
 print_head_dots	Yazdırma başlığı genişliği (nokta)
 print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.
+settings_sec_sms	Yerel SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni uygulamaya izin verin, 6 haneli kodu yazın. Aynı Wi-Fi. Telefon eşlenmezse SMS kuyrukta kalır, kasa çalışmaya devam eder.
+sms_local_code_ph	6 haneli izin kodu
+sms_local_pair	Telefonu eşle
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Eşlenmiş telefon yok — SMS kuyrukta kalır
+sms_local_paired	Eşlendi: {url}
+sms_local_server_only	SMS telefonunu dükkan cihazında eşleyin
+sms_local_pairing	Telefon Wi-Fi'de aranıyor...
+sms_local_paired_ok	Telefon eşlendi. Kuyruktaki SMS gidecek.
+sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
+sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
+sms_local_busy	Telefon zaten aranıyor
+sms_local_not_allowed	SMS eşlemesi değiştirilemez

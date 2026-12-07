@@ -5,7 +5,49 @@ pub(crate) enum AppTemplateImportPending {
     PackDir { dir: std::path::PathBuf, title: String },
 }
 
+/// A cloud sign-in made on the lock screen by an account this shop is not
+/// linked to. Kept in memory only: the Owner's own PIN turns it into the
+/// shop's link; any other unlock, a lock or a shop switch drops it
+/// (`AppState::unlock`, `AppState::set_session`).
+struct PendingCloudLink {
+    /// The shop it was made for.
+    books: PathBuf,
+    bootstrap: cloud_api::CloudBootstrap,
+    status_msg: String,
+    at: std::time::Instant,
+}
+
+/// What a lock-screen cloud sign-in was started for, taken when Continue is
+/// tapped (`AppState::start_cloud_sign_in`). Its answer is decided
+/// (`cloud_auth::lock_sign_in`) only if, when it arrives, the same books are
+/// open, nobody has been let in and the till has not locked since
+/// (`lock_epoch`), and it is the latest sign-in started and was not
+/// cancelled (`AppState::take_cloud_sign_in`). Otherwise nothing of it is
+/// kept.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct CloudSignInTicket {
+    books: PathBuf,
+    /// The request's number (`begin_cloud_auth_request`).
+    seq: u64,
+    lock_epoch: u64,
+}
+
 struct AppState {
+    /// See [`PendingCloudLink`].
+    pending_cloud_link: Option<PendingCloudLink>,
+    /// The lock-screen cloud sign-in the screen waits for: the latest one
+    /// started, until it is answered or cancelled ([`CloudSignInTicket`]).
+    cloud_sign_in: Option<CloudSignInTicket>,
+    /// Counts every unlock, lock and shop switch (`set_session`): a cloud
+    /// sign-in's answer counts only in the lock period it was started in.
+    lock_epoch: u64,
+    /// The lock screen's cloud password is emptied at the next repaint: a
+    /// sign-in ended (answered or cancelled), or someone was let in, or the
+    /// till locked. The e-mail stays.
+    lock_cloud_password_stale: bool,
+    /// Another shop was opened: the lock screen's cloud fields (one set for the
+    /// whole install) are emptied at the next repaint.
+    lock_cloud_fields_stale: bool,
     store: Option<Store>,
     products: Vec<Product>,
     cart: Cart,

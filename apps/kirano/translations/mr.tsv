@@ -923,3 +923,17 @@ bill_logo_solid	भरीव
 bill_logo_shaded	छायांकित
 print_head_dots	प्रिंट हेडची रुंदी (डॉट)
 print_head_dots_help	थर्मल हेडवरील आडव्या डॉटची संख्या — बहुतेक 58 mm प्रिंटरमध्ये 384, बहुतेक 80 mm मध्ये 576, काही 104 mm मध्ये 832 (त्याचे मॅन्युअल पहा). फक्त ESC/POS साठी. यापेक्षा रुंद पावती हेडच्या कडेला कापली जाते, पुढच्या ओळीत गुंडाळली जात नाही. रिकामे: काढल्याप्रमाणे पाठवले जाते.
+settings_sec_sms	स्थानिक SMS
+sms_local_help	फोनवर: SMS Gateway उघडा, नवीन अॅपला परवानगी द्या, 6 अंकी कोड येथे लिहा. तोच Wi-Fi. फोन जोडलेला नसेल तर SMS रांगेत राहतो, काउंटर सुरू राहतो.
+sms_local_code_ph	6 अंकी परवानगी कोड
+sms_local_pair	फोन जोडा
+sms_local_forget	फोन विसरा
+sms_local_unpaired	कोणताही फोन जोडलेला नाही — SMS रांगेत आहे
+sms_local_paired	जोडला: {url}
+sms_local_server_only	दुकानाच्या डिव्हाइसवर SMS फोन जोडा
+sms_local_pairing	Wi-Fi वर फोन शोधला जात आहे...
+sms_local_paired_ok	फोन जोडला. रांगेतील SMS जाईल.
+sms_local_forgotten	SMS फोन विसरला. संदेश रांगेत राहतील.
+sms_local_bad_code	SMS Gateway चा 6 अंकी कोड लिहा
+sms_local_busy	फोन आधीच शोधला जात आहे
+sms_local_not_allowed	SMS जोडणी बदलण्याची परवानगी नाही

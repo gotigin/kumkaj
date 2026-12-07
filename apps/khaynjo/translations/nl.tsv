@@ -827,6 +827,8 @@ virtual_width_mm	Virtuele breedte (mm)
 virtual_length_mm	Virtuele lengte (mm)
 reported_width_mm	Gemelde breedte (mm)
 reported_length_mm	Gemelde lengte (mm)
+print_head_dots	Breedte van de printkop (punten)
+print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.
 reported_paper	Gemeld: {paper}
 virtual_paper	Virtueel: {paper}
 printer_paper_help	Gemeld is het papier waarop het stuurprogramma van deze printer is ingesteld; de app leest het alleen, en n.v.t. betekent dat er geen stuurprogramma is om het aan te vragen. Virtueel is het papier waarvan jij zegt dat het echt in de printer zit, in mm; een lege lengte is een rol. De printer drukt af op zijn eigen papier; het virtuele papier vertelt de app hoeveel daarvan echt papier is, voor het voorbeeld, de paginalengte en de plaats van de bon. Printers zoeken vult een leeg virtueel papier in en wijzigt nooit papier dat jij hebt ingesteld.
@@ -944,6 +946,26 @@ duress_on	Nood-ontgrendelings-PIN staat aan
 duress_off	Nood-ontgrendelings-PIN staat uit
 duress_saved	Nood-ontgrendelings-PIN opgeslagen
 duress_cleared	Nood-ontgrendelings-PIN uitgeschakeld
+duress_cloud_heading	Nood-serverlogin (alleen eigenaar)
+duress_cloud_help	Dezelfde stille wisactie als de nood-PIN, voor de cloud-/servergebruikersnaam en het wachtwoord. Wordt deze login op Connect gebruikt, dan worden de handelsboeken zonder melding gewist en lijkt het inloggen te slagen. Mag niet gelijk zijn aan je gewone cloud-e-mail of personeelslogins.
+duress_cloud_user_ph	Nood-gebruikersnaam of e-mail
+duress_cloud_password_ph	Nood-wachtwoord (6+)
+duress_cloud_confirm_ph	Typ het wachtwoord opnieuw
+save_duress_cloud	Nood-serverlogin opslaan
+clear_duress_cloud	Nood-serverlogin uitschakelen
+duress_cloud_on	Nood-serverlogin staat aan
+duress_cloud_off	Nood-serverlogin staat uit
+duress_cloud_saved	Nood-serverlogin opgeslagen
+duress_cloud_cleared	Nood-serverlogin uitgeschakeld
+cloud_wipe_policy_heading	Cloud na wissen van back-up
+cloud_wipe_policy_help	Alleen voor bewust Geschiedenis wissen / Bedrijfsgegevens — niet voor nood-ontgrendeling. Cloud bewaren en vragen vóór herstel; cloud bewaren en automatisch herstellen; of het cloud-dagboek van deze zaak verwijderen (typ DELETE CLOUD bij het wissen).
+cloud_wipe_pause	Cloud bewaren · vragen
+cloud_wipe_auto	Cloud bewaren · herstellen
+cloud_wipe_delete	Ook cloud verwijderen
+cloud_wipe_confirm_ph	Typ DELETE CLOUD om de cloud te verwijderen
+cloud_restore_btn	Herstellen vanuit cloud
+cloud_fresh_btn	Nieuwe zaak beginnen
+cloud_wipe_policy_saved	Cloud-wisbeleid opgeslagen
 upi_amount_ph	UPI-bedrag
 void	Annuleren
 write_off_ap	AP afschrijven
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Artikelsjablonen
 items_tmpl_help	Gerechten, categorieën en foto's voor je menu. Winkelinstellingen en personeel blijven zoals ze zijn.
 public_tmpl_help	Startmenu's die iedereen kan downloaden. Eenmaal internet nodig.
 private_tmpl_help	Klantmenu's afgeschermd met een 12-cijferige code van je Khaynjo-contactpersoon.
-print_head_dots	Breedte van de printkop (punten)
-print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.
+settings_sec_sms	Lokale SMS
+sms_local_help	Op de telefoon: open SMS Gateway, sta een nieuwe app toe en typ de 6-cijferige code. Hetzelfde Wi-Fi. Zonder telefoon blijft de SMS in de wachtrij en de toonbank gaat door.
+sms_local_code_ph	6-cijferige toestemmingscode
+sms_local_pair	Telefoon koppelen
+sms_local_forget	Telefoon vergeten
+sms_local_unpaired	Geen telefoon gekoppeld — SMS blijft in de wachtrij
+sms_local_paired	Gekoppeld: {url}
+sms_local_server_only	Koppel de SMS-telefoon op het apparaat van de winkel
+sms_local_pairing	Telefoon zoeken op Wi-Fi...
+sms_local_paired_ok	Telefoon gekoppeld. SMS in de wachtrij gaat weg.
+sms_local_forgotten	SMS-telefoon vergeten. Berichten blijven in de wachtrij.
+sms_local_bad_code	Typ de 6-cijferige code uit SMS Gateway
+sms_local_busy	De telefoon wordt al gezocht
+sms_local_not_allowed	SMS-koppeling mag niet worden gewijzigd

@@ -935,3 +935,17 @@ bill_logo_solid	Solied
 bill_logo_shaded	Geskakeer
 print_head_dots	Drukkop-breedte (kolletjies)
 print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.
+settings_sec_sms	Plaaslike SMS
+sms_local_help	Op die foon: SMS Gateway, laat 'n nuwe app toe, tik die 6-syferkode hier. Dieselfde Wi-Fi. Sonder 'n foon bly SMS in die ry en die toonbank werk aan.
+sms_local_code_ph	6-syfer Toelaat-kode
+sms_local_pair	Koppel foon
+sms_local_forget	Vergeet foon
+sms_local_unpaired	Geen foon gekoppel nie — SMS bly in die ry
+sms_local_paired	Gekoppel: {url}
+sms_local_server_only	Koppel die SMS-foon op die winkeltoestel
+sms_local_pairing	Soek die foon op Wi-Fi...
+sms_local_paired_ok	Foon gekoppel. SMS in die ry sal uitgaan.
+sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
+sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
+sms_local_busy	Die foon word reeds gesoek
+sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie

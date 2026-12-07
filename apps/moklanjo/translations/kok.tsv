@@ -941,3 +941,17 @@ sel_copied	प्रत केली
 nav_loading	लोड जाता…
 print_head_dots	प्रिंट हेडाची रुंदाय (डॉट)
 print_head_dots_help	थर्मल हेडाच्या आडव्या दिशेन डॉट — चड करून 58 mm प्रिंटरांनी 384, चड करून 80 mm नी 576, कांय 104 mm नी 832 (ताचें मॅन्युअल पळयात). फकत ESC/POS खातीर. हाका परस रुंद पावती हेडाच्या कांठार कापतात, फुडल्या ओळींत मोडनात. रिकामें: काडिल्या प्रमाणें धाडटात.
+settings_sec_sms	थळावी SMS
+sms_local_help	फोनाचेर: SMS Gateway उगडात, नवो अॅप परवानगी दिवची, 6 आंकड्यांचो कोड हांगा बरोवचे. तोच Wi-Fi. फोन जोडिल्लो ना जाल्यार SMS रांगेत उरता, काउंटर चालू उरता.
+sms_local_code_ph	6 आंकड्यांचो परवानगी कोड
+sms_local_pair	फोन जोडात
+sms_local_forget	फोन विसरात
+sms_local_unpaired	खंयचोच फोन जोडूंक ना — SMS रांगेत आसा
+sms_local_paired	जोडला: {url}
+sms_local_server_only	दुकानाच्या डिव्हाइसाचेर SMS फोन जोडात
+sms_local_pairing	Wi-Fiचेर फोन सोदतात...
+sms_local_paired_ok	फोन जोडला. रांगेतली SMS वतलो.
+sms_local_forgotten	SMS फोन विसरलो. संदेश रांगेत उरटले.
+sms_local_bad_code	SMS Gatewayचो 6 आंकड्यांचो कोड बरोवचे
+sms_local_busy	फोन पयलींच सोदतात
+sms_local_not_allowed	SMS जोडणी बदलपाक परवानगी ना

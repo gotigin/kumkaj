@@ -143,10 +143,14 @@ mod running;
 mod service;
 #[path = "store_recipes.rs"]
 mod recipes;
+#[path = "store_stock_sync.rs"]
+mod stock_sync;
 #[path = "store_ops.rs"]
 mod ops;
 #[path = "store_whatsapp.rs"]
 mod whatsapp;
+#[path = "store_sms.rs"]
+mod sms;
 #[path = "store_template.rs"]
 mod template;
 #[path = "store_counter_drafts.rs"]
@@ -7413,6 +7417,12 @@ impl Store {
     // ------------------------------------------------------------------- inventory
 
     /// Start (or stop, with −1) tracking stock for an item.
+    ///
+    /// The item goes to the cloud diary as it is now (`product.upsert`): a
+    /// device that pulls it starts counting it too, from 0, and the count
+    /// that follows comes by movements (`import_product_upsert`). Until
+    /// 2026-12-06 only this device knew, and another one kept the item
+    /// uncounted while the movements came in.
     pub fn set_product_stock_qty(&self, product_id: &str, qty: i64) -> Result<(), String> {
         self.assert_server_writer("Track stock")?;
         let qty = if qty < 0 { STOCK_UNTRACKED } else { qty };
@@ -7425,6 +7435,11 @@ impl Store {
             .map_err(|e| e.to_string())?;
         if n == 0 {
             return Err("Product not found".into());
+        }
+        if let Some(product) = self.get_product(product_id)? {
+            if let Ok(json) = serde_json::to_string(&product) {
+                let _ = self.enqueue_outbox("product.upsert", &json);
+            }
         }
         Ok(())
     }
@@ -8058,153 +8073,114 @@ impl Store {
         Ok(())
     }
 
-    /// Apply unapplied inbox rows in seq order. Money first: `sale.finalize`.
+    /// Apply unapplied inbox rows in seq order. Each row is one unit of
+    /// work with its "applied" mark: a sale, its lines and the stock it
+    /// moves land together, or not at all and the row is tried again.
     pub fn apply_pending_sync_inbox(&self, limit: i64) -> Result<usize, String> {
-        let mut stmt = self
-            .conn
-            .prepare(
-                "SELECT event_id, event_type, schema_ver, payload_json FROM sync_inbox
-                 WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
-            )
-            .map_err(|e| e.to_string())?;
-        let rows = stmt
-            .query_map(params![limit], |row| {
-                Ok((
-                    row.get::<_, String>(0)?,
-                    row.get::<_, String>(1)?,
-                    row.get::<_, i32>(2)?,
-                    row.get::<_, String>(3)?,
-                ))
-            })
-            .map_err(|e| e.to_string())?;
-        let pending: Vec<_> = rows
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|e| e.to_string())?;
+        let pending: Vec<_> = {
+            let mut stmt = self
+                .conn
+                .prepare(
+                    "SELECT event_id, event_type, schema_ver, payload_json, device_id FROM sync_inbox
+                     WHERE applied_at = '' ORDER BY seq ASC LIMIT ?1",
+                )
+                .map_err(|e| e.to_string())?;
+            let rows = stmt
+                .query_map(params![limit], |row| {
+                    Ok((
+                        row.get::<_, String>(0)?,
+                        row.get::<_, String>(1)?,
+                        row.get::<_, i32>(2)?,
+                        row.get::<_, String>(3)?,
+                        row.get::<_, String>(4)?,
+                    ))
+                })
+                .map_err(|e| e.to_string())?;
+            rows.collect::<Result<Vec<_>, _>>()
+                .map_err(|e| e.to_string())?
+        };
 
+        let this_device = self.device_id()?;
         let mut applied = 0usize;
-        for (event_id, event_type, schema_ver, payload) in pending {
+        for (event_id, event_type, schema_ver, payload, device_id) in pending {
             if schema_ver != 1 {
                 // Unknown schema: leave unapplied so we never skip past it.
                 break;
             }
-            match event_type.as_str() {
-                "sale.finalize" => {
-                    self.import_sale_finalize_if_absent(&payload)?;
+            self.in_transaction(|| {
+                match event_type.as_str() {
+                    "sale.finalize" => {
+                        self.import_sale_finalize_if_absent(&payload)?;
+                    }
+                    "product.upsert" => {
+                        self.import_product_upsert(&payload, device_id == this_device)?;
+                    }
+                    "stock.move" => {
+                        self.import_stock_move_if_absent(&payload)?;
+                    }
+                    // Unknown types: mark applied so catch-up continues; payload
+                    // remains in inbox for a future build that understands them.
+                    _ => {}
                 }
-                "product.upsert" => {
-                    self.import_product_upsert_if_absent(&payload)?;
-                }
-                "stock.move" => {
-                    self.import_stock_move_if_absent(&payload)?;
-                }
-                // Unknown types: mark applied so catch-up continues; payload
-                // remains in inbox for a future build that understands them.
-                _ => {}
-            }
-            let at = Local::now().to_rfc3339();
-            self.conn
-                .execute(
-                    "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
-                    params![at, event_id],
-                )
-                .map_err(|e| e.to_string())?;
+                let at = Local::now().to_rfc3339();
+                self.conn
+                    .execute(
+                        "UPDATE sync_inbox SET applied_at = ?1 WHERE event_id = ?2",
+                        params![at, event_id],
+                    )
+                    .map_err(|e| e.to_string())?;
+                Ok(())
+            })?;
             applied += 1;
         }
         Ok(applied)
     }
 
-    fn import_product_upsert_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let product: Product = serde_json::from_str(payload_json)
+    /// Apply a pulled `product.upsert`.
+    ///
+    /// - The product is not here (a restore): take the row whole.
+    /// - It is here and the event is this device's own change coming back:
+    ///   nothing to do — the row here is as new or newer.
+    /// - It is here and another device changed it: take everything but the
+    ///   count on hand, which only moves by stock events and sales
+    ///   (`docs/KHAYNJO_SYNC_SPEC.md`: "never sync absolute qty as truth").
+    ///   Whether the item is counted is not a count: another device that
+    ///   started counting it (Inventory, a resold item) starts it here too,
+    ///   from 0 — its count then comes by movements, as there.
+    ///
+    /// Until 2026-12-06 every pulled upsert rewrote the whole row, own echoes
+    /// included: rename an item, sell two of it, and the next sync put the
+    /// stock back to what it was at the rename.
+    fn import_product_upsert(&self, payload_json: &str, own_echo: bool) -> Result<(), String> {
+        let mut product: Product = serde_json::from_str(payload_json)
             .map_err(|e| format!("product.upsert payload: {e}"))?;
+        let on_hand: Option<i64> = self
+            .conn
+            .query_row(
+                "SELECT stock_qty FROM products WHERE id = ?1",
+                params![product.id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(|e| e.to_string())?;
+        match on_hand {
+            None => {}
+            Some(_) if own_echo => return Ok(()),
+            Some(qty) if qty < 0 && product.tracks_stock() => product.stock_qty = 0,
+            Some(qty) => product.stock_qty = qty,
+        }
         // write_product_row is idempotent; do not re-enqueue (that would loop).
         self.write_product_row(&product)
     }
 
-    fn import_stock_move_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let v: serde_json::Value = serde_json::from_str(payload_json)
-            .map_err(|e| format!("stock.move payload: {e}"))?;
-        let id = v
-            .get("id")
-            .and_then(|x| x.as_str())
-            .ok_or_else(|| "stock.move missing id".to_string())?;
-        let exists: bool = self
-            .conn
-            .query_row(
-                "SELECT EXISTS(SELECT 1 FROM stock_movements WHERE id = ?1)",
-                params![id],
-                |r| r.get(0),
-            )
-            .map_err(|e| e.to_string())?;
-        if exists {
-            return Ok(());
-        }
-        let product_id = v
-            .get("product_id")
-            .and_then(|x| x.as_str())
-            .unwrap_or("");
-        let delta = v.get("delta_qty").and_then(|x| x.as_i64()).unwrap_or(0);
-        let reason = v.get("reason").and_then(|x| x.as_str()).unwrap_or("sync");
-        let note = v.get("note").and_then(|x| x.as_str()).unwrap_or("");
-        let actor_id = v.get("actor_id").and_then(|x| x.as_str()).unwrap_or("");
-        let actor_name = v.get("actor_name").and_then(|x| x.as_str()).unwrap_or("");
-        let ref_id = v.get("ref_id").and_then(|x| x.as_str()).unwrap_or("");
-        let branch_id = v
-            .get("branch_id")
-            .and_then(|x| x.as_str())
-            .map(str::to_string)
-            .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| self.active_branch_id().unwrap_or_default());
-        let at = v
-            .get("user_at")
-            .and_then(|x| x.as_str())
-            .unwrap_or("")
-            .to_string();
-        let device_at = v
-            .get("device_at")
-            .and_then(|x| x.as_str())
-            .unwrap_or(at.as_str())
-            .to_string();
-        self.conn
-            .execute(
-                "INSERT INTO stock_movements(
-                    id, branch_id, product_id, created_at, delta_qty,
-                    reason, note, actor_id, actor_name, ref_id,
-                    user_at, device_at, server_at
-                 ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
-                params![
-                    id,
-                    branch_id,
-                    product_id,
-                    if at.is_empty() {
-                        Local::now().to_rfc3339()
-                    } else {
-                        at.clone()
-                    },
-                    delta,
-                    reason,
-                    note,
-                    actor_id,
-                    actor_name,
-                    ref_id,
-                    at,
-                    device_at,
-                    Local::now().to_rfc3339()
-                ],
-            )
-            .map_err(|e| e.to_string())?;
-        // Adjust on-hand from the ledger delta (same as local adjust).
-        if !product_id.is_empty() && delta != 0 {
-            let _ = self.conn.execute(
-                "UPDATE products SET stock_qty = stock_qty + ?1 WHERE id = ?2",
-                params![delta, product_id],
-            );
-        }
-        Ok(())
-    }
-
-    /// Import a sale from a cloud diary payload without double-counting.
+    /// Import a sale from a cloud diary payload without double-counting:
+    /// a sale here already (this device's own, or pulled before) changes
+    /// nothing. One that is not here takes its stock off as it did on the
+    /// device that sold (`store_stock_sync`).
     fn import_sale_finalize_if_absent(&self, payload_json: &str) -> Result<(), String> {
-        let sale: Sale = serde_json::from_str(payload_json)
+        let payload: serde_json::Value = serde_json::from_str(payload_json)
+            .map_err(|e| format!("sale.finalize payload: {e}"))?;
+        let sale: Sale = serde_json::from_value(payload.clone())
             .map_err(|e| format!("sale.finalize payload: {e}"))?;
         let exists: bool = self
             .conn
@@ -8305,7 +8281,7 @@ impl Store {
                 )
                 .map_err(|e| e.to_string())?;
         }
-        Ok(())
+        self.take_pulled_sale_stock(&sale, &branch_id, payload.get("stock_moves"))
     }
 
     /// Unsent + unpulled honesty for freshness UI (never claim fully synced if either &gt; 0).
@@ -8410,6 +8386,9 @@ impl Store {
                 Ok(BackupWipeFollowUp::PausedAskRestore)
             }
             CloudWipePolicy::AutoRestore => {
+                // The history was just cleared: the pull starts from the
+                // beginning again, or there is nothing to restore from.
+                self.set_cloud_pull_cursor(0)?;
                 self.set_cloud_sync_paused(false, "")?;
                 Ok(BackupWipeFollowUp::WillAutoRestore)
             }
@@ -8597,6 +8576,14 @@ impl Store {
             let _ = self.enqueue_outbox("product.upsert", &json);
         }
         Ok(())
+    }
+
+    /// Tests only: a product's count on hand, as sales would leave it.
+    #[cfg(test)]
+    pub(crate) fn set_stock_for_tests(&self, product_id: &str, qty: i64) {
+        self.conn
+            .execute("UPDATE products SET stock_qty = ?1 WHERE id = ?2", params![qty, product_id])
+            .unwrap();
     }
 
     fn write_product_row(&self, product: &Product) -> Result<(), String> {
@@ -9492,42 +9479,21 @@ impl Store {
             None => String::new(),
         };
 
-        // Tracked items only: untracked (−1) stock stays untracked. The
-        // `stock_qty >= ?1` guard makes the check above race-proof — a second
-        // till that took the last unit first leaves 0 rows updated here.
-        for (product_id, qty) in &stock_hits {
-            let moved = tx
-                .execute(
-                    "UPDATE products SET stock_qty = stock_qty - ?1
-                     WHERE id = ?2 AND stock_qty >= ?1",
-                    params![qty, product_id],
-                )
-                .map_err(|e| e.to_string())?;
-            if moved == 0 {
-                return Err(format!("Stock ran out while charging {product_id}"));
-            }
-            tx.execute(
-                "INSERT INTO stock_movements(
-                    id, branch_id, product_id, created_at, delta_qty,
-                    reason, note, actor_id, actor_name, ref_id,
-                    user_at, device_at, server_at
-                 ) VALUES(?1, ?2, ?3, ?4, ?5, 'sale', '', ?6, ?7, ?8, ?9, ?10, ?11)",
-                params![
-                    new_id(),
-                    branch_id,
-                    product_id,
-                    created_at,
-                    -qty,
-                    actor.id,
-                    actor.name,
-                    sale_id,
-                    times.user_at,
-                    times.device_at,
-                    times.server_at
-                ],
-            )
-            .map_err(|e| e.to_string())?;
-        }
+        // Off the shelf: each counted item on the bill (untracked, −1, stays
+        // untracked; refused above when short), then what each dish used
+        // (its recipe). The rows travel inside the sale's cloud event below:
+        // a device that pulls the sale moves the same stock.
+        let portions: Vec<(String, i64)> =
+            draft.lines.iter().map(|l| (l.product_id.clone(), l.qty)).collect();
+        let stock_moves = stock_sync::take_sale_stock(
+            &tx,
+            &sale_id,
+            &portions,
+            &branch_id,
+            (&actor.id, &actor.name),
+            &times,
+            stock_sync::Shelf::Refuse,
+        )?;
 
         if !draft.delivery_by.trim().is_empty() {
             tx.execute(
@@ -9536,10 +9502,6 @@ impl Store {
             )
             .map_err(|e| e.to_string())?;
         }
-        // What each dish used from the shelf (its recipe).
-        let portions: Vec<(String, i64)> =
-            draft.lines.iter().map(|l| (l.product_id.clone(), l.qty)).collect();
-        recipes::apply_recipe_usage(&tx, &portions, "recipe", &sale_id, &branch_id, actor, &created_at)?;
 
         // Counter mode: skip kitchen tickets so takeaway cash flow stays quiet.
         let venue_mode = VenueMode::parse(
@@ -9751,17 +9713,15 @@ impl Store {
         };
 
         // Durable queue for a future cloud push — committed with the sale so a
-        // crash can never lose the event while keeping the sale.
+        // crash can never lose the event while keeping the sale. The stock
+        // rows the sale wrote ride along (`stock_moves`, store_stock_sync).
+        let mut payload = serde_json::to_value(&sale).map_err(|e| e.to_string())?;
+        payload["stock_moves"] = serde_json::to_value(&stock_moves).map_err(|e| e.to_string())?;
         tx.execute(
             "INSERT INTO sync_outbox(
                 id, branch_id, created_at, event_type, payload_json, synced_at
              ) VALUES(?1, ?2, ?3, 'sale.finalize', ?4, '')",
-            params![
-                new_id(),
-                branch_id,
-                created_at,
-                serde_json::to_string(&sale).map_err(|e| e.to_string())?
-            ],
+            params![new_id(), branch_id, created_at, payload.to_string()],
         )
         .map_err(|e| e.to_string())?;
 
@@ -11305,6 +11265,7 @@ impl Store {
             let _ = std::fs::remove_file(dir.join("whatsapp_cloud.secret"));
             let _ = std::fs::remove_file(dir.join("whatsapp_cloud.key"));
             let _ = std::fs::remove_file(dir.join("cloud_auth.secret"));
+            let _ = std::fs::remove_file(dir.join(crate::sms_gateway::PAIR_FILE));
         }
         let _ = self.conn.execute(
             "DELETE FROM meta WHERE key = 'whatsapp_cloud_public' OR key LIKE 'whatsapp_ok:%'",
@@ -11356,6 +11317,33 @@ impl Store {
 
     pub fn cloud_username(&self) -> Result<Option<String>, String> {
         self.meta_get("cloud_username")
+    }
+
+    /// The cloud account this shop is linked to, for its lock screen — the
+    /// account's user name and the first letters of the shop's cloud id (the
+    /// same eight the website shows in the cart), e.g. `asha42 · 3f2c9a10`.
+    /// Empty when the shop is not linked.
+    pub fn cloud_link_line(&self) -> String {
+        let linked = self
+            .cloud_firebase_uid()
+            .ok()
+            .flatten()
+            .is_some_and(|uid| !uid.trim().is_empty());
+        if !linked {
+            return String::new();
+        }
+        let user = self.cloud_username().ok().flatten().unwrap_or_default();
+        let shop: String = self.books_id().unwrap_or_default().chars().take(8).collect();
+        [user.trim(), shop.as_str()]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(" · ")
+    }
+
+    /// The Firebase user id of the account this shop was linked to (empty: never linked).
+    pub fn cloud_firebase_uid(&self) -> Result<Option<String>, String> {
+        self.meta_get("cloud_firebase_uid")
     }
 
     pub fn authenticate_owner_pin(&self, pin: &str) -> Result<Option<StaffMember>, String> {
@@ -14557,7 +14545,9 @@ fn restore_stock_for_sale(
     };
     // What the dishes used from the shelf goes back too.
     let returned: Vec<(String, i64)> = sold.iter().map(|(id, q)| (id.clone(), -q)).collect();
-    recipes::apply_recipe_usage(tx, &returned, "recipe_return", sale_id, &branch_id, actor, at)?;
+    let who = (actor.id.as_str(), actor.name.as_str());
+    let mut moves =
+        recipes::apply_recipe_usage(tx, &returned, "recipe_return", sale_id, &branch_id, who, at)?;
     for (product_id, qty) in sold {
         if qty <= 0 {
             continue;
@@ -14574,26 +14564,13 @@ fn restore_stock_for_sale(
         if moved == 0 {
             continue;
         }
-        tx.execute(
-            "INSERT INTO stock_movements(
-                id, branch_id, product_id, created_at, delta_qty,
-                reason, note, actor_id, actor_name, ref_id
-             ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, '', ?7, ?8, ?9)",
-            params![
-                new_id(),
-                branch_id,
-                product_id,
-                at,
-                qty,
-                reason,
-                actor.id,
-                actor.name,
-                sale_id
-            ],
-        )
-        .map_err(|e| e.to_string())?;
+        let mv = stock_sync::StockMove::here(&product_id, qty, reason, "", who, sale_id, &branch_id, at);
+        stock_sync::write_stock_move(tx, &mv, "")?;
+        moves.push(mv);
     }
-    Ok(())
+    // The rows travel (`stock.move`): a device that pulls them puts the same
+    // stock back. (The undo / void / refund itself does not reach the cloud.)
+    stock_sync::send_stock_moves(tx, &moves)
 }
 
 /// Move tracked stock by the difference between what a sale used to hold and
@@ -14629,7 +14606,9 @@ fn apply_amend_stock(
     let branch_id = previous.branch_id.clone();
     // Recipes follow the portions: a removed dish's usage goes back.
     let portions: Vec<(String, i64)> = deltas.iter().map(|(id, d)| (id.clone(), -d)).collect();
-    recipes::apply_recipe_usage(tx, &portions, "recipe_amend", sale_id, &branch_id, actor, at)?;
+    let who = (actor.id.as_str(), actor.name.as_str());
+    let mut moves =
+        recipes::apply_recipe_usage(tx, &portions, "recipe_amend", sale_id, &branch_id, who, at)?;
     for (product_id, delta) in deltas {
         if delta == 0 {
             continue;
@@ -14660,25 +14639,13 @@ fn apply_amend_stock(
             params![after, product_id],
         )
         .map_err(|e| e.to_string())?;
-        tx.execute(
-            "INSERT INTO stock_movements(
-                id, branch_id, product_id, created_at, delta_qty,
-                reason, note, actor_id, actor_name, ref_id
-             ) VALUES(?1, ?2, ?3, ?4, ?5, 'amend', '', ?6, ?7, ?8)",
-            params![
-                new_id(),
-                branch_id,
-                product_id,
-                at,
-                delta,
-                actor.id,
-                actor.name,
-                sale_id
-            ],
-        )
-        .map_err(|e| e.to_string())?;
+        let mv = stock_sync::StockMove::here(&product_id, delta, "amend", "", who, sale_id, &branch_id, at);
+        stock_sync::write_stock_move(tx, &mv, "")?;
+        moves.push(mv);
     }
-    Ok(())
+    // The rows travel (`stock.move`): a device that pulls them moves the
+    // same stock. (The amended bill itself does not reach the cloud.)
+    stock_sync::send_stock_moves(tx, &moves)
 }
 
 /// Take the shop's next invoice number and advance the counter. Kept as a free
@@ -15656,6 +15623,25 @@ mod tests {
             .unwrap()
             .as_nanos();
         crate::test_dirs::run_root().join(format!("kumkaj-smoke-{n}-{}.sqlite3", new_id()))
+    }
+
+    /// The lock screen names the cloud account a shop is linked to — only
+    /// once it is linked, and never a line of nothing but separators.
+    #[test]
+    fn the_lock_screen_line_names_the_linked_account() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        assert_eq!(store.cloud_link_line(), "", "a shop that was never linked shows nothing");
+        store
+            .save_cloud_account_meta("acct-1", "asha42", "uid-1", Some("asha@example.test"))
+            .unwrap();
+        let line = store.cloud_link_line();
+        let shop: String = store.books_id().unwrap().chars().take(8).collect();
+        assert_eq!(line, format!("asha42 · {shop}"));
+        assert!(!line.contains("asha@example.test"), "the e-mail is not for the lock screen");
+        store.clear_cloud_account_meta().unwrap();
+        assert_eq!(store.cloud_link_line(), "");
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]
@@ -16838,6 +16824,85 @@ mod tests {
         // Duress always pauses cloud pull — never Settings wipe policy.
         assert!(store.cloud_sync_paused().unwrap());
         assert_eq!(store.cloud_sync_pause_reason().unwrap(), "duress");
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// A pulled product change never rewrites the count on hand of a product
+    /// that is here: not the device's own change coming back (rename an item,
+    /// sell two, and the next sync used to put the stock back), and not
+    /// another device's change (its payload carries that device's count).
+    #[test]
+    fn a_pulled_product_change_never_rewrites_stock_on_hand() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        let mut tea = test_product("Tea", 10);
+        tea.stock_qty = 10;
+        store.upsert_product(&tea).unwrap();
+        let tea = store.list_products(false).unwrap().remove(0);
+        let this_device = store.device_id().unwrap();
+        let inbox = |event: &str, seq: i64, device: &str, product: &Product| {
+            store
+                .upsert_sync_inbox(
+                    event,
+                    seq,
+                    "books",
+                    device,
+                    "",
+                    "product.upsert",
+                    1,
+                    "",
+                    &serde_json::to_string(product).unwrap(),
+                    "2026-12-06T10:00:00Z",
+                )
+                .unwrap();
+            store.apply_pending_sync_inbox(10).unwrap()
+        };
+        let on_hand = |name: &str| {
+            store
+                .list_products(false)
+                .unwrap()
+                .into_iter()
+                .find(|p| p.name == name)
+                .map(|p| p.stock_qty)
+        };
+
+        // Two are sold after the change that is on its way back.
+        store
+            .conn
+            .execute("UPDATE products SET stock_qty = 8 WHERE id = ?1", params![tea.id])
+            .unwrap();
+        assert_eq!(inbox("e-own", 1, &this_device, &tea), 1);
+        assert_eq!(on_hand("Tea"), Some(8), "the device's own change coming back reset the stock");
+
+        // Another device renames it; the count stays this device's.
+        let mut theirs = tea.clone();
+        theirs.name = "Masala tea".into();
+        theirs.stock_qty = 99;
+        inbox("e-other", 2, "another-device", &theirs);
+        assert_eq!(on_hand("Masala tea"), Some(8), "another device's change rewrote the count on hand");
+
+        // A product that is not here (a restore) is taken whole.
+        let mut coffee = test_product("Coffee", 20);
+        coffee.id = "coffee-from-cloud".into();
+        coffee.stock_qty = 5;
+        inbox("e-new", 3, "another-device", &coffee);
+        assert_eq!(on_hand("Coffee"), Some(5));
+        let _ = std::fs::remove_file(path);
+    }
+
+    /// Wipe policy 2, "Keep cloud · restore": after the history is cleared
+    /// the pull starts from the beginning again. The cursor used to stay at
+    /// the old head, so the next sync fetched nothing and nothing came back.
+    #[test]
+    fn wipe_policy_two_pulls_from_the_start_again() {
+        let path = temp_db();
+        let store = Store::open_path(&path).unwrap();
+        store.set_cloud_wipe_policy(CloudWipePolicy::AutoRestore).unwrap();
+        store.set_cloud_pull_cursor(57).unwrap();
+        let next = store.apply_cloud_follow_up_after_trading_wipe(None).unwrap();
+        assert!(matches!(next, BackupWipeFollowUp::WillAutoRestore));
+        assert_eq!(store.cloud_pull_cursor().unwrap(), 0, "the pull would start after the old head");
+        assert!(!store.cloud_sync_paused().unwrap());
         let _ = std::fs::remove_file(path);
     }
 

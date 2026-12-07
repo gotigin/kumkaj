@@ -367,13 +367,13 @@ fn toggle_courier_route_printer(st: &mut AppState, field: SuggestField, printer_
     let key = route_key_for_suggest(field);
     match st.printer_draft.toggle_printer_on_route(key, printer_id) {
         Some(true) => {
-            if let Some(base) = st.data_base.clone() {
+            if let Some(base) = st.printers_base() {
                 print_share::save_device_printers(&base, &st.printer_draft)?;
             }
             Ok(st.t("printers_saved"))
         }
         Some(false) => {
-            if let Some(base) = st.data_base.clone() {
+            if let Some(base) = st.printers_base() {
                 print_share::save_device_printers(&base, &st.printer_draft)?;
             }
             Ok(st.t("printers_saved"))
@@ -410,7 +410,7 @@ fn reorder_courier_route_priority(st: &mut AppState, field: SuggestField, from_r
     let entry = route.remove(from);
     let to = if to >= route.len() { route.len() } else { to };
     route.insert(to, entry);
-    if let Some(base) = st.data_base.clone() {
+    if let Some(base) = st.printers_base() {
         let _ = print_share::save_device_printers(&base, &st.printer_draft);
     }
     true

@@ -827,6 +827,8 @@ virtual_width_mm	Amplada virtual (mm)
 virtual_length_mm	Llargada virtual (mm)
 reported_width_mm	Amplada informada (mm)
 reported_length_mm	Llargada informada (mm)
+print_head_dots	Amplada del capçal d'impressió (punts)
+print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.
 reported_paper	Informat: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Informat és el paper al qual està ajustat el controlador d'aquesta impressora; l'app només el llegeix, i N/D vol dir que no hi ha cap controlador a qui preguntar. Virtual és el paper que tu dius que hi ha realment a la impressora, en mm; una llargada en blanc és un rotlle. La impressora imprimeix en el seu propi paper; el paper virtual diu a l'app quina part és paper real, per a la previsualització, la llargada de la pàgina i el lloc del tiquet. Troba impressores omple un paper virtual en blanc i no canvia mai el que has definit.
@@ -944,6 +946,26 @@ duress_on	El PIN de desbloqueig d'emergència està activat
 duress_off	El PIN de desbloqueig d'emergència està desactivat
 duress_saved	PIN de desbloqueig d'emergència desat
 duress_cleared	PIN de desbloqueig d'emergència desactivat
+duress_cloud_heading	Inici de sessió d'emergència al servidor (només el Propietari)
+duress_cloud_help	La mateixa supressió silenciosa que el PIN d'emergència, per al nom d'usuari i la contrasenya del núvol / servidor. Si s'utilitza aquest inici de sessió a Connecta, els llibres comercials s'esborren sense cap avís i l'inici de sessió sembla correcte. No ha de coincidir amb el vostre correu del núvol habitual ni amb els accessos del personal.
+duress_cloud_user_ph	Nom d'usuari o correu d'emergència
+duress_cloud_password_ph	Contrasenya d'emergència (6+)
+duress_cloud_confirm_ph	Torneu a escriure la contrasenya
+save_duress_cloud	Desa l'inici de sessió d'emergència al servidor
+clear_duress_cloud	Desactiva l'inici de sessió d'emergència al servidor
+duress_cloud_on	L'inici de sessió d'emergència al servidor està activat
+duress_cloud_off	L'inici de sessió d'emergència al servidor està desactivat
+duress_cloud_saved	Inici de sessió d'emergència al servidor desat
+duress_cloud_cleared	Inici de sessió d'emergència al servidor desactivat
+cloud_wipe_policy_heading	Núvol després de l'esborrat de la còpia
+cloud_wipe_policy_help	Només per a Neteja l'historial / Registres del negoci intencionats — no per al desbloqueig d'emergència. Conserva el núvol i pregunta abans de restaurar; conserva el núvol i restaura automàticament; o esborra el diari del núvol d'aquesta botiga (escriviu DELETE CLOUD en esborrar).
+cloud_wipe_pause	Conserva el núvol · pregunta
+cloud_wipe_auto	Conserva el núvol · restaura
+cloud_wipe_delete	Esborra també el núvol
+cloud_wipe_confirm_ph	Escriviu DELETE CLOUD per esborrar el núvol
+cloud_restore_btn	Restaura des del núvol
+cloud_fresh_btn	Comença una botiga nova
+cloud_wipe_policy_saved	Política d'esborrat del núvol desada
 upi_amount_ph	Import UPI
 void	Anul·la
 write_off_ap	Dona de baixa l'AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Plantilles d'articles
 items_tmpl_help	Plats, categories i fotos per al teu menú. La configuració de la botiga i el personal es mantenen igual.
 public_tmpl_help	Menús inicials que tothom pot baixar. Cal internet una vegada.
 private_tmpl_help	Menús de client protegits amb un codi de 12 dígits del teu contacte de Khaynjo.
-print_head_dots	Amplada del capçal d'impressió (punts)
-print_head_dots_help	Punts al llarg del capçal tèrmic: 384 a la majoria d'impressores de 58 mm, 576 a la majoria de 80 mm, 832 en algunes de 104 mm (consulteu el manual). Només per a ESC/POS. Un tiquet més ample es talla a la vora del capçal en lloc de continuar a la línia següent. En blanc: s'envia tal com es dibuixa.
+settings_sec_sms	SMS local
+sms_local_help	Al telèfon: obriu SMS Gateway, permeteu una app nova i escriviu el codi de 6 xifres. El mateix Wi-Fi. Sense telèfon, l'SMS queda a la cua i el taulell segueix.
+sms_local_code_ph	Codi de permís de 6 xifres
+sms_local_pair	Emparella el telèfon
+sms_local_forget	Oblida el telèfon
+sms_local_unpaired	Cap telèfon emparellat — l'SMS queda a la cua
+sms_local_paired	Emparellat: {url}
+sms_local_server_only	Emparelleu el telèfon SMS al dispositiu de la botiga
+sms_local_pairing	Cercant el telèfon a la Wi-Fi...
+sms_local_paired_ok	Telèfon emparellat. L'SMS en cua s'enviarà.
+sms_local_forgotten	Telèfon SMS oblidat. Els missatges queden a la cua.
+sms_local_bad_code	Escriviu el codi de 6 xifres de SMS Gateway
+sms_local_busy	Ja s'està cercant el telèfon
+sms_local_not_allowed	No podeu canviar l'emparellament SMS

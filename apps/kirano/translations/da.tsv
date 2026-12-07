@@ -923,3 +923,17 @@ bill_logo_solid	Fast
 bill_logo_shaded	Skraveret
 print_head_dots	Printhovedets bredde (prikker)
 print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åbn SMS Gateway, tillad en ny app, skriv den 6-cifrede kode. Samme Wi-Fi. Uden telefon bliver SMS i køen, og disken kører videre.
+sms_local_code_ph	6-cifret tilladelseskode
+sms_local_pair	Par telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon parret — SMS bliver i køen
+sms_local_paired	Parret: {url}
+sms_local_server_only	Par SMS-telefonen på butikkens enhed
+sms_local_pairing	Leder efter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon parret. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Beskeder bliver i køen.
+sms_local_bad_code	Skriv den 6-cifrede kode fra SMS Gateway
+sms_local_busy	Telefonen søges allerede
+sms_local_not_allowed	Du må ikke ændre SMS-parring

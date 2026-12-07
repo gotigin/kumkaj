@@ -207,6 +207,20 @@ shop_clear	Tühjenda
 shop_checkout_hint	Ostu vormistamisel logid esmalt lehel Konto sisse, seejärel algab makse.
 acct_billing_hint	Aastased paketid — maksu lisab makseteenus maksmisel. Kohalik kasutus jääb igavesti tasuta. Kohandatud pakett on pakkumise põhjal (võib olla alla Steady või üle Priority).
 shop_cloud_plans	Pilvepaketid
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Föderatiivne sisselogimine
 acct_err_invalid_email	Sisesta kehtiv e-posti aadress.
 acct_err_weak_password	Kasuta vähemalt 6 märgiga parooli.
@@ -235,6 +249,7 @@ acct_billing_off	Arveldus pole pilve API-s veel lubatud.
 price_quote	Hinnapakkumine
 price_per_year	₹{amount}/aastas maksudeta
 acct_pay_received	Makse laekus — värskendame sinu paketti…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Makse lükati tagasi või see ebaõnnestus
 acct_pay_failed_detail	{detail}. Sinu paketti ei muudetud.
 acct_checkout_closed	Ostu vormistamine suleti — makset ei tehtud. Sinu pakett on muutmata.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Selle toote iseteenindushindu pole veel avaldatud. Küsi
 shop_cart_cleared	Ostukorv tühjendatud.
 plan_free_title	Igavesti tasuta
 plan_free_blurb	Kogu kohalik toode sinu seadmetes. Pilvetasu pole.
-plan_steady_blurb	Aktiivne pilv · 10 GB · väiksem ribalaius
-plan_swift_blurb	Aktiivne pilv · 25 GB · keskmine ribalaius
-plan_priority_blurb	Aktiivne pilv · 50 GB · suurim standardne ribalaius
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Kohandatud
 plan_custom_blurb	Kokkulepitud kvoot ja ribalaius. Pakkumine võib olla alla Steady või üle Priority.
 lang_search_placeholder	Otsi {n} keele seast…

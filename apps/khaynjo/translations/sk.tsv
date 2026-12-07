@@ -827,6 +827,8 @@ virtual_width_mm	Virtuálna šírka (mm)
 virtual_length_mm	Virtuálna dĺžka (mm)
 reported_width_mm	Hlásená šírka (mm)
 reported_length_mm	Hlásená dĺžka (mm)
+print_head_dots	Šírka tlačovej hlavy (body)
+print_head_dots_help	Body naprieč termálnou hlavou — 384 pri väčšine tlačiarní 58 mm, 576 pri väčšine 80 mm, 832 pri niektorých 104 mm (pozri návod). Len pre ESC/POS. Širší blok sa odreže na okraji hlavy a nezalomí sa na ďalší riadok. Prázdne: odošle sa tak, ako je nakreslený.
 reported_paper	Hlásený: {paper}
 virtual_paper	Virtuálny: {paper}
 printer_paper_help	Hlásený je papier, na ktorý je nastavený ovládač tejto tlačiarne; aplikácia ho iba číta a N/A znamená, že nie je ovládač, ktorého by sa dalo opýtať. Virtuálny je papier, o ktorom hovoríte, že je v tlačiarni naozaj, v mm; prázdna dĺžka je rolka. Tlačiareň tlačí na svoj vlastný papier; virtuálny papier hovorí aplikácii, koľko z neho je skutočný papier, pre náhľad, dĺžku strany a umiestnenie bločku. Nájdite tlačiarne doplní prázdny virtuálny papier a nikdy nezmení ten, ktorý ste nastavili.
@@ -944,6 +946,26 @@ duress_on	Núdzové odomknutie PIN je zapnuté
 duress_off	Núdzové odomknutie PIN je vypnuté
 duress_saved	Núdzové odomknutie PIN uložené
 duress_cleared	Núdzové odomykanie PIN je vypnuté
+duress_cloud_heading	Núdzové prihlásenie na server (iba vlastník)
+duress_cloud_help	Rovnaké tiché vymazanie ako núdzové PIN, pre meno a heslo cloudu / servera. Ak sa toto prihlásenie použije pri pripojení, obchodné knihy sa vymažú bez upozornenia a prihlásenie sa tvári ako úspešné. Nesmie sa zhodovať s vaším bežným cloudovým e-mailom ani prihlásením personálu.
+duress_cloud_user_ph	Núdzové používateľské meno alebo e-mail
+duress_cloud_password_ph	Núdzové heslo (6+)
+duress_cloud_confirm_ph	Zadajte heslo znova
+save_duress_cloud	Uložiť núdzové prihlásenie na server
+clear_duress_cloud	Vypnúť núdzové prihlásenie na server
+duress_cloud_on	Núdzové prihlásenie na server je zapnuté
+duress_cloud_off	Núdzové prihlásenie na server je vypnuté
+duress_cloud_saved	Núdzové prihlásenie na server uložené
+duress_cloud_cleared	Núdzové prihlásenie na server vypnuté
+cloud_wipe_policy_heading	Cloud po vymazaní zálohovania
+cloud_wipe_policy_help	Iba pre zámerné Vymazať históriu / Obchodné záznamy — nie pre núdzové odomknutie. Ponechať cloud a pred obnovením sa opýtať; ponechať cloud a obnoviť automaticky; alebo odstrániť cloudový denník tohto obchodu (pri vymazaní zadajte DELETE CLOUD).
+cloud_wipe_pause	Ponechať cloud · opýtať sa
+cloud_wipe_auto	Ponechať cloud · obnoviť
+cloud_wipe_delete	Odstrániť aj cloud
+cloud_wipe_confirm_ph	Ak odstraňujete cloud, zadajte DELETE CLOUD
+cloud_restore_btn	Obnoviť z cloudu
+cloud_fresh_btn	Začať nový obchod
+cloud_wipe_policy_saved	Pravidlo vymazania cloudu uložené
 upi_amount_ph	suma UPI
 void	Neplatný predaj
 write_off_ap	Odpíšte AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Šablóny položiek
 items_tmpl_help	Jedlá, kategórie a fotky pre vaše menu. Nastavenia obchodu a personál zostávajú bez zmeny.
 public_tmpl_help	Štartovacie menu, ktoré si môže stiahnuť ktokoľvek. Internet je potrebný raz.
 private_tmpl_help	Klientske menu chránené 12-miestnym kódom od vášho kontaktu Khaynjo.
-print_head_dots	Šírka tlačovej hlavy (body)
-print_head_dots_help	Body naprieč termálnou hlavou — 384 pri väčšine tlačiarní 58 mm, 576 pri väčšine 80 mm, 832 pri niektorých 104 mm (pozri návod). Len pre ESC/POS. Širší blok sa odreže na okraji hlavy a nezalomí sa na ďalší riadok. Prázdne: odošle sa tak, ako je nakreslený.
+settings_sec_sms	Miestna SMS
+sms_local_help	V telefóne: otvorte SMS Gateway, povoľte novú aplikáciu a zadajte 6-miestny kód. Rovnaká Wi-Fi. Bez telefónu ostane SMS v rade a pult ide ďalej.
+sms_local_code_ph	6-miestny kód povolenia
+sms_local_pair	Spárovať telefón
+sms_local_forget	Zabudnúť telefón
+sms_local_unpaired	Žiadny telefón nie je spárovaný — SMS ostáva v rade
+sms_local_paired	Spárované: {url}
+sms_local_server_only	Spárujte SMS telefón na zariadení predajne
+sms_local_pairing	Hľadám telefón vo Wi-Fi...
+sms_local_paired_ok	Telefón je spárovaný. SMS z radu odíde.
+sms_local_forgotten	SMS telefón je zabudnutý. Správy ostanú v rade.
+sms_local_bad_code	Zadajte 6-miestny kód z SMS Gateway
+sms_local_busy	Telefón sa už hľadá
+sms_local_not_allowed	SMS párovanie nesmiete meniť

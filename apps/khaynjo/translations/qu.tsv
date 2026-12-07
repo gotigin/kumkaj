@@ -827,6 +827,8 @@ virtual_width_mm	Virtual kinray (mm)
 virtual_length_mm	Virtual suni (mm)
 reported_width_mm	Willasqa kinray (mm)
 reported_length_mm	Willasqa suni (mm)
+print_head_dots	Printana umaq anchuynin (ñit'ikuna)
+print_head_dots_help	Ñit'ikuna thermal uma anchuypi — achka 58 mm impresorakunapi 384, achka 80 mm-pi 576, wakin 104 mm-pi 832 (manualta qhaway). ESC/POS-llapaq. Aswan anchu qillqa umap k'uchunpi ñitisqa kan, qatiq siqipi mana tinkuchisqachu. Ch'usaq: imayna siq'isqa chhaynata kachasqa.
 reported_paper	Willasqa: {paper}
 virtual_paper	Virtual papel: {paper}
 printer_paper_help	Willasqaqa kay impresorap drivernin churasqa rapim; appqa ñawinchallanmi, “Mana” niyqa mana tapunapaq driver kanchu ninanmi. Virtualqa impresorapi chiqapta kachkan nispa nisqayki rapim, mm-pi; ch'usaq suniqa muyuqmi. Impresoraqa kikin rapinpi imprimin; virtual rapiqa appman willan hayk'a chiqap rapi kasqanta, ñawpaq qhawaypaq, rapip suninpaq, boletap kananpaqpas. Impresorakunata maskay ch'usaq virtual rapita hunt'achin, manataq hayk'appas churasqaykita tikranchu.
@@ -944,6 +946,26 @@ duress_on	Desbloqueo de emergencia PIN llamk'achkan
 duress_off	Desbloqueo de emergencia PIN apagasqa kachkan
 duress_saved	Emergencia kichariy PIN waqaychasqa
 duress_cleared	Desbloqueo de emergencia PIN apagasqa
+duress_cloud_heading	Emergencia servidor yaykuy (Dueñolla)
+duress_cloud_help	Emergencia PIN hina upallalla chinkachiy, nube / servidor sutimanta password-manta. Kay yaykuyta Connect-pi llamk'achiptiyki, negocio libromanta willakuykuna mana tapuspalla chinkachisqa kanqa, yaykuytaq allinta rikch'akunqa. Manam kikinchu kanan normal nube correoykiwan nitaq personal yaykuyninkunawan.
+duress_cloud_user_ph	Emergencia suti utaq correo
+duress_cloud_password_ph	Emergencia password (6+)
+duress_cloud_confirm_ph	Passwordta huk kutita qillqay
+save_duress_cloud	Emergencia servidor yaykuyta waqaychay
+clear_duress_cloud	Emergencia servidor yaykuyta wisq'ay
+duress_cloud_on	Emergencia servidor yaykuy llamk'achkan
+duress_cloud_off	Emergencia servidor yaykuy wisq'asqa kachkan
+duress_cloud_saved	Emergencia servidor yaykuy waqaychasqa
+duress_cloud_cleared	Emergencia servidor yaykuy wisq'asqa
+cloud_wipe_policy_heading	Nube waqaychasqa chinkachisqa qhepaman
+cloud_wipe_policy_help	Munaspalla Historial chinkachiypaq / Negocio qillqakunapaq — manam emergencia kicharinapaqchu. Nubeta waqaychay, kutichinaykipaq ñawpaqta tapuy; nubeta waqaychay, kikillanmanta kutichiy; utaq kay tiendapa nube diarionta chinkachiy (chinkachiptiyki DELETE CLOUD qillqay).
+cloud_wipe_pause	Nubeta waqaychay · tapuy
+cloud_wipe_auto	Nubeta waqaychay · kutichiy
+cloud_wipe_delete	Nubetapas chinkachiy
+cloud_wipe_confirm_ph	Nubeta chinkachiyta munaspa DELETE CLOUD qillqay
+cloud_restore_btn	Nubemanta kutichiy
+cloud_fresh_btn	Mosoq tiendata qallariy
+cloud_wipe_policy_saved	Nube chinkachiy kamachiy waqaychasqa
 upi_amount_ph	UPI qullqi
 void	Rantiy manam
 write_off_ap	AP nisqamanta qillqay
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Imakuna plantillakuna
 items_tmpl_help	Mikhuykuna, rakikuna, fotokunapas menuykipaq. Tiendap churakuyninkuna llamkaqkunapas kasqanmanta qhipakunku.
 public_tmpl_help	Qallariy menukuna pipas uraykachiyta atin. Huk kutilla internet necesitakun.
 private_tmpl_help	Khaynjo willaqniykimanta 12 yupay codigowan wichqasqa clientekunap menunkuna.
-print_head_dots	Printana umaq anchuynin (ñit'ikuna)
-print_head_dots_help	Ñit'ikuna thermal uma anchuypi — achka 58 mm impresorakunapi 384, achka 80 mm-pi 576, wakin 104 mm-pi 832 (manualta qhaway). ESC/POS-llapaq. Aswan anchu qillqa umap k'uchunpi ñitisqa kan, qatiq siqipi mana tinkuchisqachu. Ch'usaq: imayna siq'isqa chhaynata kachasqa.
+settings_sec_sms	Kay llaqtapi SMS
+sms_local_help	Telefonoqpi: SMS Gateway kichay, musuq app huñichiy, 6 yupay codigo qillqay. Ka Wi-Fi. Telefonoyuq mana kashaqtinqa SMS siqipi qipan, mostradorqa purinmi.
+sms_local_code_ph	6 yupay huñi codigo
+sms_local_pair	Telefonota tinkuchiy
+sms_local_forget	Telefonota qunqay
+sms_local_unpaired	Mana telefonoyuq tinkusqa — SMS siqipi
+sms_local_paired	Tinkusqa: {url}
+sms_local_server_only	Tiyana aparatopi SMS telefonota tinkuchiy
+sms_local_pairing	Wi-Fipi telefonota maskachkan...
+sms_local_paired_ok	Telefono tinkusqa. Siqipi SMS rinqa.
+sms_local_forgotten	SMS telefono qunqasqa. Willakuykuna siqipi qipan.
+sms_local_bad_code	SMS Gatewaymanta 6 yupay codigo qillqay
+sms_local_busy	Telefonotaña maskachkan
+sms_local_not_allowed	SMS tinkuchiyta tikrayta manam atiychu

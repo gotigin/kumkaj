@@ -65,6 +65,18 @@ as that product’s site. Lock screen:
 
 - **Continue** — email register-then-sign-in (same as site), then
   `GET /v1/me` (ensure account) + subscription/plans.
+  Signing in proves who the person is, **not that the shop is theirs** (an
+  account can be registered by anyone in a moment). So, since 2026-12-06
+  (`cloud_auth::lock_sign_in`, each app its own copy):
+  - the account a shop is **already linked to** opens that shop as Owner —
+    the way back in when the PIN is forgotten;
+  - **any other** sign-in opens nothing and saves nothing: the status line
+    reads "Signed in as …" followed by "ENTER OWNER PIN", and the Owner's
+    PIN then links the shop to that account (replacing an older link).
+    Anyone else unlocking, a shop switch, ten minutes, or an emergency
+    unlock drops it;
+  - on a **Client** till the account is checked and nothing is linked (a
+    shop is linked on the shop device).
 - **Forgot password?** — `sendOobCode` PASSWORD_RESET (soft success).
 - **Google and other methods on the website** — opens
   `https://<domain>/account` in the system browser (no in-app OAuth popup).

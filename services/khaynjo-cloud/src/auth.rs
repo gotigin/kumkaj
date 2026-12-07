@@ -60,15 +60,15 @@ impl FirebaseVerifier {
     pub async fn verify(&self, token: &str) -> Result<FirebaseClaims, String> {
         // Local debug smoke only. Never set DEV_AUTH_BYPASS on AWS / release builds.
         // Not a substitute for Auth Emulator on product UI paths.
-        if cfg!(debug_assertions)
-            && std::env::var("DEV_AUTH_BYPASS").ok().as_deref() == Some("1")
-        {
+        if cfg!(debug_assertions) && std::env::var("DEV_AUTH_BYPASS").ok().as_deref() == Some("1") {
             if let Some(rest) = token.strip_prefix("dev:") {
                 let mut parts = rest.splitn(2, ':');
                 let uid = parts.next().unwrap_or("").trim();
                 let email = parts.next().map(str::trim).filter(|s| !s.is_empty());
                 if uid.is_empty() {
-                    return Err("dev token needs uid (Bearer dev:<uid> or dev:<uid>:<email>)".into());
+                    return Err(
+                        "dev token needs uid (Bearer dev:<uid> or dev:<uid>:<email>)".into(),
+                    );
                 }
                 tracing::warn!(%uid, "DEV_AUTH_BYPASS accepted — local only");
                 return Ok(FirebaseClaims {
@@ -88,9 +88,7 @@ impl FirebaseVerifier {
         }
 
         let header = decode_header(token).map_err(|e| format!("bad token header: {e}"))?;
-        let kid = header
-            .kid
-            .ok_or_else(|| "token missing kid".to_string())?;
+        let kid = header.kid.ok_or_else(|| "token missing kid".to_string())?;
         let key = self.decoding_key(&kid).await?;
 
         let mut validation = Validation::new(Algorithm::RS256);
@@ -109,8 +107,8 @@ impl FirebaseVerifier {
         if parts.len() < 2 {
             return Err("emulator token malformed".into());
         }
-        let payload_json = b64url_decode(parts[1])
-            .map_err(|e| format!("emulator token payload b64: {e}"))?;
+        let payload_json =
+            b64url_decode(parts[1]).map_err(|e| format!("emulator token payload b64: {e}"))?;
         let c: IdTokenClaims = serde_json::from_slice(&payload_json)
             .map_err(|e| format!("emulator token payload json: {e}"))?;
         if c.aud != self.project_id {

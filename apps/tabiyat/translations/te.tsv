@@ -935,3 +935,17 @@ bill_logo_solid	ఘన
 bill_logo_shaded	నీడతో
 print_head_dots	ప్రింట్ హెడ్ వెడల్పు (చుక్కలు)
 print_head_dots_help	థర్మల్ హెడ్ అడ్డంగా చుక్కలు — చాలా 58 mm ప్రింటర్లలో 384, చాలా 80 mm లో 576, కొన్ని 104 mm లో 832 (దాని మాన్యువల్ చూడండి). ESC/POS కు మాత్రమే. దీని కంటే వెడల్పైన రసీదు హెడ్ అంచున కత్తిరించబడుతుంది, తదుపరి లైన్‌కు చుట్టబడదు. ఖాళీ: గీసినట్లే పంపబడుతుంది.
+settings_sec_sms	స్థానిక SMS
+sms_local_help	ఫోనులో: SMS Gateway తెరవండి, కొత్త యాప్‌కు అనుమతి ఇవ్వండి, 6 అంకెల కోడ్ రాయండి. అదే Wi-Fi. ఫోన్ జతకాకపోతే SMS వరుసలో ఉంటుంది, కౌంటర్ కొనసాగుతుంది.
+sms_local_code_ph	6 అంకెల అనుమతి కోడ్
+sms_local_pair	ఫోన్ జతచేయి
+sms_local_forget	ఫోన్ మర్చిపో
+sms_local_unpaired	ఫోన్ జతకాలేదు — SMS వరుసలో ఉంది
+sms_local_paired	జతైంది: {url}
+sms_local_server_only	దుకాణం పరికరంలో SMS ఫోన్ జతచేయండి
+sms_local_pairing	Wi-Fi లో ఫోన్ వెతుకుతున్నారు...
+sms_local_paired_ok	ఫోన్ జతైంది. వరుసలోని SMS వెళ్తుంది.
+sms_local_forgotten	SMS ఫోన్ మర్చిపోయారు. సందేశాలు వరుసలో ఉంటాయి.
+sms_local_bad_code	SMS Gateway యొక్క 6 అంకెల కోడ్ రాయండి
+sms_local_busy	ఫోన్ ఇప్పటికే వెతుకుతున్నారు
+sms_local_not_allowed	SMS జతను మార్చే అనుమతి లేదు

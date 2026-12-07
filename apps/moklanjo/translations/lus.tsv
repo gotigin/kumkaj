@@ -941,3 +941,17 @@ sel_copied	Copy a ni ta
 nav_loading	Load mek mek a ni…
 print_head_dots	Print head zauvah (dot)
 print_head_dots_help	Thermal head zauvah dot zat — 58 mm printer tam zawkah 384, 80 mm tam zawkah 576, 104 mm thenkhat ah 832 (a manual en rawh). ESC/POS atan chauh. Slip zau zawk chu head ri-ah tan a ni a, line dang lamah hen a ni lo. Ruak: an thawn angin a tir.
+settings_sec_sms	SMS local
+sms_local_help	Phone-ah: SMS Gateway hawng la, app thar phal la, code number 6 ziak rawh. Wi-Fi inang. Phone a awm loh chuan SMS a queue-ah a awm ang a, counter a kal zel ang.
+sms_local_code_ph	Phalna code number 6
+sms_local_pair	Phone zawm rawh
+sms_local_forget	Phone hreh rawh
+sms_local_unpaired	Phone zawm a awm lo — SMS queue-ah a awm
+sms_local_paired	Zawm a ni: {url}
+sms_local_server_only	Dukan device-ah SMS phone zawm rawh
+sms_local_pairing	Wi-Fi-ah phone zawn mek...
+sms_local_paired_ok	Phone zawm a ni. Queue SMS a chhuak ang.
+sms_local_forgotten	SMS phone hreh a ni. Message queue-ah a awm ang.
+sms_local_bad_code	SMS Gateway atanga code number 6 ziak rawh
+sms_local_busy	Phone zawn sa a ni
+sms_local_not_allowed	SMS zawmna thlak theih a ni lo

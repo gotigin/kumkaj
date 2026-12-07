@@ -827,6 +827,8 @@ virtual_width_mm	Faɗi na kama-da-wane (mm)
 virtual_length_mm	Tsawo na kama-da-wane (mm)
 reported_width_mm	Faɗin da aka ruwaito (mm)
 reported_length_mm	Tsawon da aka ruwaito (mm)
+print_head_dots	Faɗin kan bugawa (digo)
+print_head_dots_help	Digo a faɗin kan zafi — 384 a yawancin firintocin 58 mm, 576 a yawancin 80 mm, 832 a wasu 104 mm (duba littafin jagorarsa). Don ESC/POS kawai. Takardar da ta fi faɗi ana yanke ta a gefen kan, ba a nannaɗe ta zuwa layi na gaba ba. Fanko: ana aika yadda aka zana.
 reported_paper	An ruwaito: {paper}
 virtual_paper	Na kama-da-wane: {paper}
 printer_paper_help	Abin da aka ruwaito shi ne takardar da aka saita direban wannan firinta a kanta; manhajar tana karanta ta ne kawai, kuma “—” na nufin babu direban da za a tambaya. Na kama-da-wane ita ce takardar da kake cewa tana cikin firinta da gaske, a mm; tsawo marar komai nadi ne. Firinta tana bugawa a kan takardarta; takardar kama-da-wane tana gaya wa manhajar nawa ne daga ciki takarda ta gaske, domin samfoti, tsawon shafi da wurin rasit. Nemo firintoci yana cike takardar kama-da-wane marar komai kuma ba ya taɓa canza wadda ka saita.
@@ -944,6 +946,26 @@ duress_on	PIN na buɗewa na gaggawa a kunne
 duress_off	PIN na buɗewa na gaggawa a kashe
 duress_saved	An ajiye PIN na buɗewa na gaggawa
 duress_cleared	An kashe PIN na buɗewa na gaggawa
+duress_cloud_heading	Shigar gaggawa ta server (Mamallaki kaɗai)
+duress_cloud_help	Gogewa cikin shiru kamar PIN na gaggawa, don sunan mai amfani da kalmar sirri na girgije / server. Idan aka yi amfani da wannan shiga a Connect, ana goge littattafan ciniki ba tare da tambaya ba, kuma shigar tana bayyana kamar ta yi nasara. Kada ta zama daidai da imel ɗin girgijenku na yau da kullum ko shigar ma’aikata.
+duress_cloud_user_ph	Sunan mai amfani ko imel na gaggawa
+duress_cloud_password_ph	Kalmar sirri ta gaggawa (6+)
+duress_cloud_confirm_ph	Sake rubuta kalmar sirri
+save_duress_cloud	Ajiye shigar gaggawa ta server
+clear_duress_cloud	Kashe shigar gaggawa ta server
+duress_cloud_on	Shigar gaggawa ta server a kunne take
+duress_cloud_off	Shigar gaggawa ta server a kashe take
+duress_cloud_saved	An ajiye shigar gaggawa ta server
+duress_cloud_cleared	An kashe shigar gaggawa ta server
+cloud_wipe_policy_heading	Girgije bayan goge ajiyar madadin
+cloud_wipe_policy_help	Don Share tarihi / Rubutun kasuwanci na gangan kaɗai — ba buɗewa ta gaggawa ba. Bar girgije a tambaye ka kafin mayarwa; bar girgije a mayar kai tsaye; ko ka share littafin girgijen wannan shago (rubuta DELETE CLOUD yayin gogewa).
+cloud_wipe_pause	Bar girgije · tambaya
+cloud_wipe_auto	Bar girgije · mayar
+cloud_wipe_delete	Share girgije ma
+cloud_wipe_confirm_ph	Rubuta DELETE CLOUD idan za a share girgije
+cloud_restore_btn	Mayar daga girgije
+cloud_fresh_btn	Fara sabon shago
+cloud_wipe_policy_saved	An ajiye manufar goge girgije
 upi_amount_ph	Adadin UPI
 void	Soke
 write_off_ap	Soke AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Samfuran kayayyaki
 items_tmpl_help	Abinci, rukunai da hotuna don menu ɗinku. Saitunan shago da ma'aikata suna nan yadda suke.
 public_tmpl_help	Menu na farawa da kowa zai iya saukewa. Ana buƙatar intanet sau ɗaya.
 private_tmpl_help	Menu na abokan ciniki da aka kulle da lamba mai lambobi 12 daga wakilin Khaynjo ɗinku.
-print_head_dots	Faɗin kan bugawa (digo)
-print_head_dots_help	Digo a faɗin kan zafi — 384 a yawancin firintocin 58 mm, 576 a yawancin 80 mm, 832 a wasu 104 mm (duba littafin jagorarsa). Don ESC/POS kawai. Takardar da ta fi faɗi ana yanke ta a gefen kan, ba a nannaɗe ta zuwa layi na gaba ba. Fanko: ana aika yadda aka zana.
+settings_sec_sms	SMS na gida
+sms_local_help	A wayar: buɗe SMS Gateway, ba da izini ga app sabuwa, rubuta lambar haruffa 6. Wi-Fi ɗaya. Idan babu wayar da aka haɗa, SMS ya zauna a layi, counter ya ci gaba.
+sms_local_code_ph	Lambar izini haruffa 6
+sms_local_pair	Haɗa waya
+sms_local_forget	Manta da waya
+sms_local_unpaired	Babu wayar da aka haɗa — SMS ya zauna a layi
+sms_local_paired	An haɗa: {url}
+sms_local_server_only	Haɗa wayar SMS a na'urar shago
+sms_local_pairing	Ana neman wayar a Wi-Fi...
+sms_local_paired_ok	An haɗa waya. SMS a layi zai tafi.
+sms_local_forgotten	An manta da wayar SMS. Saƙonni sun zauna a layi.
+sms_local_bad_code	Rubuta lambar haruffa 6 daga SMS Gateway
+sms_local_busy	Ana riga an nemi wayar
+sms_local_not_allowed	Ba a yarda a canza haɗin SMS ba

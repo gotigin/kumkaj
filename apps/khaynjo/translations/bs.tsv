@@ -827,6 +827,8 @@ virtual_width_mm	Virtuelna širina (mm)
 virtual_length_mm	Virtuelna dužina (mm)
 reported_width_mm	Prijavljena širina (mm)
 reported_length_mm	Prijavljena dužina (mm)
+print_head_dots	Širina glave štampanja (tačke)
+print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.
 reported_paper	Prijavljeno: {paper}
 virtual_paper	Virtuelno: {paper}
 printer_paper_help	Prijavljeno je papir na koji je podešen drajver ovog štampača; aplikacija ga samo čita, a N/D znači da nema drajvera koji bi se pitao. Virtuelno je papir za koji vi kažete da je stvarno u štampaču, u mm; prazna dužina je rolna. Štampač štampa na svom papiru; virtuelni papir govori aplikaciji koliko je od toga stvarni papir, za pregled, dužinu stranice i mjesto računa. Pronađi štampače popunjava prazan virtuelni papir i nikada ne mijenja onaj koji ste vi postavili.
@@ -944,6 +946,26 @@ duress_on	PIN za hitno otključavanje je uključen
 duress_off	PIN za hitno otključavanje je isključen
 duress_saved	PIN za hitno otključavanje sačuvan
 duress_cleared	PIN za hitno otključavanje isključen
+duress_cloud_heading	Hitna prijava na server (samo Vlasnik)
+duress_cloud_help	Isto tiho brisanje kao hitni PIN, za korisničko ime i lozinku clouda / servera. Ako se ova prijava iskoristi na Povezivanju, poslovne knjige se brišu bez upita, a prijava izgleda uspješno. Ne smije biti ista kao vaša uobičajena cloud e-pošta ili prijave osoblja.
+duress_cloud_user_ph	Hitno korisničko ime ili e-pošta
+duress_cloud_password_ph	Hitna lozinka (6+)
+duress_cloud_confirm_ph	Ponovo upišite lozinku
+save_duress_cloud	Sačuvaj hitnu prijavu na server
+clear_duress_cloud	Isključi hitnu prijavu na server
+duress_cloud_on	Hitna prijava na server je uključena
+duress_cloud_off	Hitna prijava na server je isključena
+duress_cloud_saved	Hitna prijava na server je sačuvana
+duress_cloud_cleared	Hitna prijava na server je isključena
+cloud_wipe_policy_heading	Cloud nakon brisanja rezervne kopije
+cloud_wipe_policy_help	Samo za namjerno Očisti historiju / Poslovne zapise — ne za hitno otključavanje. Zadrži cloud i pitaj prije povrata; zadrži cloud i automatski vrati; ili izbriši cloud dnevnik ove radnje (upišite DELETE CLOUD pri brisanju).
+cloud_wipe_pause	Zadrži cloud · pitaj
+cloud_wipe_auto	Zadrži cloud · vrati
+cloud_wipe_delete	Izbriši i cloud
+cloud_wipe_confirm_ph	Upišite DELETE CLOUD ako brišete cloud
+cloud_restore_btn	Vrati iz clouda
+cloud_fresh_btn	Počni novu radnju
+cloud_wipe_policy_saved	Pravilo brisanja clouda je sačuvano
 upi_amount_ph	Iznos UPI
 void	Storno
 write_off_ap	Otpiši AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Šabloni stavki
 items_tmpl_help	Jela, kategorije i fotografije za vaš meni. Postavke radnje i osoblje ostaju kakvi jesu.
 public_tmpl_help	Početni meniji koje svako može preuzeti. Internet je potreban jednom.
 private_tmpl_help	Klijentski meniji zaključani 12-cifrenim kodom od vašeg Khaynjo kontakta.
-print_head_dots	Širina glave štampanja (tačke)
-print_head_dots_help	Tačke preko termalne glave — 384 na većini štampača od 58 mm, 576 na većini od 80 mm, 832 na nekima od 104 mm (vidi priručnik). Samo za ESC/POS. Širi račun se reže na rubu glave, a ne prelama u sljedeći red. Prazno: šalje se kako je nacrtan.
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: otvorite SMS Gateway, dozvolite novu aplikaciju, upišite 6-cifreni kod. Isti Wi-Fi. Bez telefona SMS ostaje u redu, a pult radi dalje.
+sms_local_code_ph	6-cifreni kod dozvole
+sms_local_pair	Upari telefon
+sms_local_forget	Zaboravi telefon
+sms_local_unpaired	Nema uparenog telefona — SMS ostaje u redu
+sms_local_paired	Upareno: {url}
+sms_local_server_only	Uparite SMS telefon na uređaju radnje
+sms_local_pairing	Tražim telefon na Wi-Fi...
+sms_local_paired_ok	Telefon je uparen. SMS iz reda će otići.
+sms_local_forgotten	SMS telefon je zaboravljen. Poruke ostaju u redu.
+sms_local_bad_code	Unesite 6-cifreni kod iz SMS Gateway
+sms_local_busy	Telefon se već traži
+sms_local_not_allowed	Nije dozvoljeno mijenjati SMS uparivanje

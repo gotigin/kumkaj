@@ -207,6 +207,20 @@ shop_clear	Notīrīt
 shop_checkout_hint	Noformējot pirkumu, vispirms piesakāties sadaļā Konts, pēc tam sākas maksājums.
 acct_billing_hint	Gada plāni — nodokļus pievieno maksājumu starpnieks apmaksas laikā. Lokālā lietošana paliek bez maksas uz visiem laikiem. Pielāgotais plāns — pēc piedāvājuma (var būt zem Steady vai virs Priority).
 shop_cloud_plans	Mākoņa plāni
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Federētā pieteikšanās
 acct_err_invalid_email	Ievadiet derīgu e-pasta adresi.
 acct_err_weak_password	Izmantojiet paroli ar vismaz 6 rakstzīmēm.
@@ -235,6 +249,7 @@ acct_billing_off	Norēķini mākoņa API vēl nav iespējoti.
 price_quote	Piedāvājums
 price_per_year	₹{amount}/gadā bez nodokļiem
 acct_pay_received	Maksājums saņemts — atjauninām jūsu plānu…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Maksājums noraidīts vai neizdevās
 acct_pay_failed_detail	{detail}. Jūsu plāns netika mainīts.
 acct_checkout_closed	Pirkuma noformēšana aizvērta — maksājums nav veikts. Jūsu plāns nav mainījies.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Pašapkalpošanās cenas šim produktam vēl nav public�
 shop_cart_cleared	Grozs iztukšots.
 plan_free_title	Bez maksas uz visiem laikiem
 plan_free_blurb	Pilns lokālais produkts jūsu ierīcēs. Bez maksas par mākoni.
-plan_steady_blurb	Aktīvs mākonis · 10 GB · mazāks joslas platums
-plan_swift_blurb	Aktīvs mākonis · 25 GB · vidējs joslas platums
-plan_priority_blurb	Aktīvs mākonis · 50 GB · lielākais standarta joslas platums
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Pielāgots
 plan_custom_blurb	Saskaņota kvota un joslas platums. Piedāvājums var būt zem Steady vai virs Priority.
 lang_search_placeholder	Meklējiet starp {n} valodām…

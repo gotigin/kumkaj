@@ -316,7 +316,14 @@ impl Widget for ServerList {
                         continue;
                     };
                     let item = list.item(cx, item_id, id!(Item));
-                    let short = server.id.chars().take(8).collect::<String>();
+                    // The id the shop's own header shows (its LAN id); the
+                    // books folder id only for a row never opened since.
+                    let tag = if server.shop_id.trim().is_empty() {
+                        server.id.as_str()
+                    } else {
+                        server.shop_id.as_str()
+                    };
+                    let short = tag.chars().take(8).collect::<String>();
                     item.widget(cx, ids!(label)).set_text(
                         cx,
                         &plain_display_text(&format!("{} · {short}", server.name)),

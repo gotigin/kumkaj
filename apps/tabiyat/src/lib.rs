@@ -40,6 +40,7 @@ pub mod receipt_raster;
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 pub mod slip_pdf;
 pub mod schemes;
+pub mod sms_gateway;
 pub mod snack;
 pub mod startup;
 pub mod store;

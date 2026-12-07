@@ -827,6 +827,8 @@ virtual_width_mm	Ancho virtual (mm)
 virtual_length_mm	Largo virtual (mm)
 reported_width_mm	Ancho informado (mm)
 reported_length_mm	Largo informado (mm)
+print_head_dots	Ancho del cabezal de impresión (puntos)
+print_head_dots_help	Puntos a lo ancho del cabezal térmico: 384 en la mayoría de las impresoras de 58 mm, 576 en la mayoría de las de 80 mm, 832 en algunas de 104 mm (consulte su manual). Solo para ESC/POS. Un recibo más ancho se corta en el borde del cabezal en lugar de pasar a la línea siguiente. En blanco: se envía tal como se dibuja.
 reported_paper	Informado: {paper}
 virtual_paper	Virtual: {paper}
 printer_paper_help	Informado es el papel al que está ajustado el controlador de esta impresora; la app solo lo lee, y N/D significa que no hay controlador al que preguntar. Virtual es el papel que tú dices que hay realmente en la impresora, en mm; un largo vacío es un rollo. La impresora imprime en su propio papel; el papel virtual le dice a la app cuánto de él es papel real, para la vista previa, el largo de página y el lugar del ticket. Buscar impresoras rellena un papel virtual vacío y nunca cambia el que tú has definido.
@@ -944,6 +946,26 @@ duress_on	PIN de emergencia activado
 duress_off	PIN de emergencia desactivado
 duress_saved	PIN de emergencia guardado
 duress_cleared	PIN de emergencia desactivado
+duress_cloud_heading	Acceso de emergencia al servidor (solo dueño)
+duress_cloud_help	El mismo borrado silencioso que el PIN de emergencia, para el usuario y la contraseña de la nube / servidor. Si este acceso se usa en Conectar, los libros comerciales se borran sin aviso y el acceso parece correcto. No debe coincidir con su correo habitual de la nube ni con los accesos del personal.
+duress_cloud_user_ph	Usuario o correo de emergencia
+duress_cloud_password_ph	Contraseña de emergencia (6+)
+duress_cloud_confirm_ph	Escriba la contraseña otra vez
+save_duress_cloud	Guardar acceso de emergencia al servidor
+clear_duress_cloud	Desactivar acceso de emergencia al servidor
+duress_cloud_on	El acceso de emergencia al servidor está activado
+duress_cloud_off	El acceso de emergencia al servidor está desactivado
+duress_cloud_saved	Acceso de emergencia al servidor guardado
+duress_cloud_cleared	Acceso de emergencia al servidor desactivado
+cloud_wipe_policy_heading	Nube tras borrar la copia de seguridad
+cloud_wipe_policy_help	Solo para Limpiar historial / Registros comerciales a propósito — no para el desbloqueo de emergencia. Conservar la nube y preguntar antes de restaurar; conservar la nube y restaurar automáticamente; o borrar el diario en la nube de esta tienda (escriba DELETE CLOUD al borrar).
+cloud_wipe_pause	Conservar nube · preguntar
+cloud_wipe_auto	Conservar nube · restaurar
+cloud_wipe_delete	Borrar también la nube
+cloud_wipe_confirm_ph	Escriba DELETE CLOUD si borra la nube
+cloud_restore_btn	Restaurar desde la nube
+cloud_fresh_btn	Empezar tienda nueva
+cloud_wipe_policy_saved	Política de borrado de la nube guardada
 upi_amount_ph	Importe UPI
 void	Anular
 write_off_ap	Dar de baja AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Plantillas de artículos
 items_tmpl_help	Platos, categorías y fotos para tu menú. La configuración de la tienda y el personal se mantienen igual.
 public_tmpl_help	Menús iniciales que cualquiera puede descargar. Se necesita internet una vez.
 private_tmpl_help	Menús de cliente protegidos con un código de 12 dígitos de tu contacto de Khaynjo.
-print_head_dots	Ancho del cabezal de impresión (puntos)
-print_head_dots_help	Puntos a lo ancho del cabezal térmico: 384 en la mayoría de las impresoras de 58 mm, 576 en la mayoría de las de 80 mm, 832 en algunas de 104 mm (consulte su manual). Solo para ESC/POS. Un recibo más ancho se corta en el borde del cabezal en lugar de pasar a la línea siguiente. En blanco: se envía tal como se dibuja.
+settings_sec_sms	SMS del local
+sms_local_help	En el teléfono: abra SMS Gateway, permita una app nueva y escriba el código de 6 dígitos. La misma Wi-Fi. Sin teléfono, el SMS sigue en la cola y el mostrador no se detiene.
+sms_local_code_ph	Código de permiso de 6 dígitos
+sms_local_pair	Emparejar teléfono
+sms_local_forget	Olvidar teléfono
+sms_local_unpaired	Ningún teléfono emparejado — el SMS sigue en la cola
+sms_local_paired	Emparejado: {url}
+sms_local_server_only	Empareje el teléfono SMS en el dispositivo de la tienda
+sms_local_pairing	Buscando el teléfono en la Wi-Fi...
+sms_local_paired_ok	Teléfono emparejado. El SMS en cola se enviará.
+sms_local_forgotten	Teléfono SMS olvidado. Los mensajes siguen en la cola.
+sms_local_bad_code	Escriba el código de 6 dígitos de SMS Gateway
+sms_local_busy	Ya se busca el teléfono
+sms_local_not_allowed	No puede cambiar el emparejamiento SMS

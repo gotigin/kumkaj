@@ -207,6 +207,20 @@ shop_clear	Limpar
 shop_checkout_hint	Finalizar compra primeiro faz você entrar na Conta e depois inicia o pagamento.
 acct_billing_hint	Planos anuais — o gateway soma os impostos no pagamento. O uso local continua grátis para sempre. Personalizado é um orçamento (pode ficar abaixo do Steady ou acima do Priority).
 shop_cloud_plans	Planos na nuvem
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Login federado
 acct_err_invalid_email	Digite um e-mail válido.
 acct_err_weak_password	Use uma senha com pelo menos 6 caracteres.
@@ -235,6 +249,7 @@ acct_billing_off	A cobrança ainda não está ativada na API da nuvem.
 price_quote	Orçamento
 price_per_year	₹{amount}/ano sem impostos
 acct_pay_received	Pagamento recebido — atualizando seu plano…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	O pagamento foi recusado ou falhou
 acct_pay_failed_detail	{detail}. Seu plano não foi alterado.
 acct_checkout_closed	Pagamento fechado — nenhum pagamento concluído. Seu plano não mudou.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Os preços de autoatendimento ainda não foram publicado
 shop_cart_cleared	Carrinho limpo.
 plan_free_title	Grátis para sempre
 plan_free_blurb	O produto local completo nos seus aparelhos. Sem taxa de nuvem.
-plan_steady_blurb	Nuvem ativa · 10 GB · banda menor
-plan_swift_blurb	Nuvem ativa · 25 GB · banda média
-plan_priority_blurb	Nuvem ativa · 50 GB · maior banda padrão
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Personalizado
 plan_custom_blurb	Cota e banda combinadas. O orçamento pode ficar abaixo do Steady ou acima do Priority.
 lang_search_placeholder	Busque entre {n} idiomas…

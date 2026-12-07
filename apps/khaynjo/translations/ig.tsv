@@ -827,6 +827,8 @@ virtual_width_mm	Obosara nke echiche (mm)
 virtual_length_mm	Ogologo nke echiche (mm)
 reported_width_mm	Obosara a kọrọ (mm)
 reported_length_mm	Ogologo a kọrọ (mm)
+print_head_dots	Obosara isi mbipụta (ntụpọ)
+print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.
 reported_paper	A kọrọ: {paper}
 virtual_paper	Nke echiche: {paper}
 printer_paper_help	A kọrọ bụ akwụkwọ nke e debere draịva nke igwe mbipụta a na ya; ngwa a na-agụ ya naanị, “Adịghị” pụtakwara na enweghị draịva a ga-ajụ. Nke echiche bụ akwụkwọ ị na-ekwu na ọ dị n'ezie n'ime igwe mbipụta, na mm; ogologo tọgbọ chakoo bụ mpịakọta. Igwe mbipụta na-ebipụta n'akwụkwọ nke ya; akwụkwọ nke echiche na-agwa ngwa a ole n'ime ya bụ ezigbo akwụkwọ, maka nlele, ogologo ibe na ebe akwụkwọ nnata ga-anọ. Chọta igwe mbipụta na-emeju akwụkwọ nke echiche tọgbọ chakoo, ọ dịghịkwa agbanwe nke ị debere.
@@ -944,6 +946,26 @@ duress_on	PIN mmepe mberede gbanyere
 duress_off	PIN mmepe mberede gbanyụrụ
 duress_saved	Echekwara PIN mmepe mberede
 duress_cleared	Agbanyụrụ PIN mmepe mberede
+duress_cloud_heading	Mbanye mberede nke sava (naanị Onye nwe)
+duress_cloud_help	Mkpochapụ nke nzuzo dị ka PIN mberede, maka aha onye ọrụ na okwuntughe nke ígwé ojii / sava. Ọ bụrụ na e jiri mbanye a na Connect, a na-ehichapụ akwụkwọ azụmahịa na-ajụghị ajụjụ, mbanye ahụ na-adịkwa ka ọ gara nke ọma. Ọ ghaghị ịdị iche na imeelụ ígwé ojii gị nkịtị ma ọ bụ mbanye ndị ọrụ.
+duress_cloud_user_ph	Aha onye ọrụ ma ọ bụ imeelụ mberede
+duress_cloud_password_ph	Okwuntughe mberede (6+)
+duress_cloud_confirm_ph	Pịnye okwuntughe ọzọ
+save_duress_cloud	Chekwaa mbanye mberede nke sava
+clear_duress_cloud	Gbanyụọ mbanye mberede nke sava
+duress_cloud_on	Mbanye mberede nke sava gbanyere
+duress_cloud_off	Mbanye mberede nke sava gbanyụrụ
+duress_cloud_saved	Echekwara mbanye mberede nke sava
+duress_cloud_cleared	Agbanyụrụ mbanye mberede nke sava
+cloud_wipe_policy_heading	Ígwé ojii mgbe mkpochapụ nchekwa gasịrị
+cloud_wipe_policy_help	Naanị maka Hichapụ akụkọ / Ndekọ azụmahịa a mere n’ụzọ ezubere — ọ bụghị mmepe mberede. Debe ígwé ojii ma jụọ tupu iweghachi; debe ígwé ojii ma weghachi n’onwe ya; ma ọ bụ hichapụ akwụkwọ ígwé ojii ụlọ ahịa a (pịnye DELETE CLOUD mgbe ị na-ehichapụ).
+cloud_wipe_pause	Debe ígwé ojii · jụọ
+cloud_wipe_auto	Debe ígwé ojii · weghachi
+cloud_wipe_delete	Hichapụkwa ígwé ojii
+cloud_wipe_confirm_ph	Pịnye DELETE CLOUD ma ị na-ehichapụ ígwé ojii
+cloud_restore_btn	Weghachi site na ígwé ojii
+cloud_fresh_btn	Malite ụlọ ahịa ọhụrụ
+cloud_wipe_policy_saved	Echekwara iwu mkpochapụ ígwé ojii
 upi_amount_ph	Ego UPI
 void	Kagbuo
 write_off_ap	Kpochapụ AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Ndebiri ihe
 items_tmpl_help	Nri, ụdị na foto maka menu gị. Ntọala ụlọ ahịa na ndị ọrụ na-anọgide otú ha dị.
 public_tmpl_help	Menu mmalite onye ọ bụla nwere ike ibudata. Achọrọ ịntanetị otu ugboro.
 private_tmpl_help	Menu ndị ahịa ejiri koodu ọnụọgụ 12 sitere n'aka onye kọntaktị Khaynjo gị kpọchie.
-print_head_dots	Obosara isi mbipụta (ntụpọ)
-print_head_dots_help	Ntụpọ n'obosara isi ọkụ — 384 na ọtụtụ igwe mbipụta 58 mm, 576 na ọtụtụ 80 mm, 832 na ụfọdụ 104 mm (lee akwụkwọ ntuziaka ya). Maka ESC/POS naanị. A na-egbutu akwụkwọ ọkwụghachi sara mbara karịa n'ihu isi, ọ naghị aga n'ahịrị na-esote. Efu: a na-ezipụ ya dịka e sere ya.
+settings_sec_sms	SMS mpaghara
+sms_local_help	Na ekwentị: mepee SMS Gateway, kwe ka ngwa ọhụrụ, dee koodu ọnụọgụgụ 6. Otu Wi-Fi. Ọ bụrụ na ekwentị ejighị, SMS nọ n'ahịrị, kaụnta na-aga n'ihu.
+sms_local_code_ph	Koodu ikike ọnụọgụgụ 6
+sms_local_pair	Jikọta ekwentị
+sms_local_forget	Chefuo ekwentị
+sms_local_unpaired	Onweghị ekwentị ejikọtara — SMS nọ n'ahịrị
+sms_local_paired	Ejikọtara: {url}
+sms_local_server_only	Jikọta ekwentị SMS na ngwaọrụ ụlọ ahịa
+sms_local_pairing	Na-achọ ekwentị na Wi-Fi...
+sms_local_paired_ok	Ekwentị ejikọtara. SMS n'ahịrị ga-aga.
+sms_local_forgotten	Echefuola ekwentị SMS. Ozi nọ n'ahịrị.
+sms_local_bad_code	Dee koodu ọnụọgụgụ 6 sitere na SMS Gateway
+sms_local_busy	A na-achọ ekwentị ugbu a
+sms_local_not_allowed	I nweghị ikike ịgbanwe njikọ SMS

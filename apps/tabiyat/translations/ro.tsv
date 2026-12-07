@@ -935,3 +935,17 @@ bill_logo_solid	Plin
 bill_logo_shaded	Umbrit
 print_head_dots	Lățimea capului de imprimare (puncte)
 print_head_dots_help	Puncte pe lățimea capului termic — 384 la majoritatea imprimantelor de 58 mm, 576 la majoritatea celor de 80 mm, 832 la unele de 104 mm (vezi manualul). Doar pentru ESC/POS. O bonă mai lată este tăiată la marginea capului în loc să treacă pe rândul următor. Gol: se trimite așa cum a fost desenată.
+settings_sec_sms	SMS local
+sms_local_help	Pe telefon: deschideți SMS Gateway, permiteți o aplicație nouă și scrieți codul de 6 cifre. Același Wi-Fi. Fără telefon, SMS rămâne la coadă și tejgheaua merge mai departe.
+sms_local_code_ph	Cod de permisiune de 6 cifre
+sms_local_pair	Asociază telefonul
+sms_local_forget	Uită telefonul
+sms_local_unpaired	Niciun telefon asociat — SMS rămâne la coadă
+sms_local_paired	Asociat: {url}
+sms_local_server_only	Asociați telefonul SMS pe aparatul magazinului
+sms_local_pairing	Caut telefonul pe Wi-Fi...
+sms_local_paired_ok	Telefon asociat. SMS din coadă va pleca.
+sms_local_forgotten	Telefonul SMS a fost uitat. Mesajele rămân la coadă.
+sms_local_bad_code	Scrieți codul de 6 cifre din SMS Gateway
+sms_local_busy	Telefonul este deja căutat
+sms_local_not_allowed	Nu puteți schimba asocierea SMS

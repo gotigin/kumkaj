@@ -827,6 +827,8 @@ virtual_width_mm	Virtuális szélesség (mm)
 virtual_length_mm	Virtuális hossz (mm)
 reported_width_mm	Jelentett szélesség (mm)
 reported_length_mm	Jelentett hossz (mm)
+print_head_dots	Nyomtatófej szélessége (pont)
+print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.
 reported_paper	Jelentett: {paper}
 virtual_paper	Virtuális: {paper}
 printer_paper_help	A jelentett az a papír, amelyre ennek a nyomtatónak az illesztőprogramja be van állítva; az alkalmazás csak olvassa, a(z) N/A pedig azt jelenti, hogy nincs megkérdezhető illesztőprogram. A virtuális az a papír, amelyről Ön azt mondja, hogy valóban a nyomtatóban van, mm-ben; az üres hossz tekercset jelent. A nyomtató a saját papírjára nyomtat; a virtuális papír megmondja az alkalmazásnak, hogy ebből mennyi a valódi papír, az előnézethez, az oldalhosszhoz és a blokk helyéhez. A(z) Keressen nyomtatókat kitölti az üres virtuális papírt, és soha nem módosítja azt, amelyet Ön állított be.
@@ -944,6 +946,26 @@ duress_on	Vészfeloldás PIN be van kapcsolva
 duress_off	Vészfeloldás PIN ki van kapcsolva
 duress_saved	Vészfeloldás PIN mentve
 duress_cleared	Vészfeloldás PIN ki van kapcsolva
+duress_cloud_heading	Vész-szerverbelépés (csak a tulajdonos)
+duress_cloud_help	Ugyanaz a néma törlés, mint a vész PIN-nél, a felhő / szerver felhasználónevéhez és jelszavához. Ha ezt a belépést a Connecten használják, az üzleti könyvek kérdés nélkül törlődnek, a belépés pedig sikeresnek látszik. Nem egyezhet a szokásos felhős e-mail-címével vagy a személyzet belépéseivel.
+duress_cloud_user_ph	Vész felhasználónév vagy e-mail
+duress_cloud_password_ph	Vészjelszó (6+)
+duress_cloud_confirm_ph	Írja be újra a jelszót
+save_duress_cloud	Vész-szerverbelépés mentése
+clear_duress_cloud	Vész-szerverbelépés kikapcsolása
+duress_cloud_on	A vész-szerverbelépés be van kapcsolva
+duress_cloud_off	A vész-szerverbelépés ki van kapcsolva
+duress_cloud_saved	Vész-szerverbelépés mentve
+duress_cloud_cleared	Vész-szerverbelépés kikapcsolva
+cloud_wipe_policy_heading	Felhő a biztonsági mentés törlése után
+cloud_wipe_policy_help	Csak szándékos Előzmények törlése / Üzleti nyilvántartások esetén — nem vészfeloldásra. Felhő megtartása és rákérdezés visszaállítás előtt; felhő megtartása és automatikus visszaállítás; vagy a bolt felhőnaplójának törlése (törléskor írja be: DELETE CLOUD).
+cloud_wipe_pause	Felhő megtartása · rákérdez
+cloud_wipe_auto	Felhő megtartása · visszaállít
+cloud_wipe_delete	A felhő törlése is
+cloud_wipe_confirm_ph	Írja be: DELETE CLOUD, ha törli a felhőt
+cloud_restore_btn	Visszaállítás a felhőből
+cloud_fresh_btn	Új bolt indítása
+cloud_wipe_policy_saved	Felhőtörlési szabály mentve
 upi_amount_ph	UPI összeg
 void	Érvénytelen eladás
 write_off_ap	Írd le az AP-t
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Tételsablonok
 items_tmpl_help	Ételek, kategóriák és fotók az étlapjához. Az üzlet beállításai és a személyzet változatlanok maradnak.
 public_tmpl_help	Kezdő étlapok, amelyeket bárki letölthet. Egyszer kell hozzá internet.
 private_tmpl_help	Ügyfél-étlapok, amelyeket a Khaynjo-kapcsolattartójától kapott 12 jegyű kód nyit meg.
-print_head_dots	Nyomtatófej szélessége (pont)
-print_head_dots_help	Pontok a hőfej szélességében — a legtöbb 58 mm-es nyomtatón 384, a legtöbb 80 mm-esen 576, néhány 104 mm-esen 832 (lásd a kézikönyvet). Csak ESC/POS-hez. A szélesebb szelvényt a fej szélénél levágja, és nem töri a következő sorba. Üres: úgy küldi, ahogy rajzolták.
+settings_sec_sms	Helyi SMS
+sms_local_help	A telefonon: nyissa meg az SMS Gatewayt, engedélyezzen egy új appot, írja be a 6 számjegyű kódot. Ugyanaz a Wi-Fi. Telefon nélkül az SMS a sorban marad, a pult megy tovább.
+sms_local_code_ph	6 számjegyű engedélykód
+sms_local_pair	Telefon párosítása
+sms_local_forget	Telefon elfelejtése
+sms_local_unpaired	Nincs párosított telefon — az SMS a sorban marad
+sms_local_paired	Párosítva: {url}
+sms_local_server_only	Párosítsa az SMS telefont a bolt eszközén
+sms_local_pairing	A telefon keresése a Wi-Fi-n...
+sms_local_paired_ok	A telefon párosítva. A sorban álló SMS elmegy.
+sms_local_forgotten	Az SMS telefon el lett felejtve. Az üzenetek a sorban maradnak.
+sms_local_bad_code	Írja be a 6 számjegyű kódot az SMS Gatewayből
+sms_local_busy	A telefont már keresi
+sms_local_not_allowed	Az SMS párosítást nem szabad módosítani

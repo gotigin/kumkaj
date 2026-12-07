@@ -827,6 +827,8 @@ virtual_width_mm	Szerokość wirtualna (mm)
 virtual_length_mm	Długość wirtualna (mm)
 reported_width_mm	Szerokość zgłoszona (mm)
 reported_length_mm	Długość zgłoszona (mm)
+print_head_dots	Szerokość głowicy drukującej (punkty)
+print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.
 reported_paper	Zgłoszony: {paper}
 virtual_paper	Wirtualny: {paper}
 printer_paper_help	Zgłoszony to papier, na który ustawiony jest sterownik tej drukarki; aplikacja tylko go odczytuje, a „Nie dotyczy” oznacza, że nie ma sterownika, którego można zapytać. Wirtualny to papier, który według Ciebie naprawdę jest w drukarce, w mm; pusta długość to rolka. Drukarka drukuje na swoim własnym papierze; papier wirtualny mówi aplikacji, ile z niego jest prawdziwym papierem, na potrzeby podglądu, długości strony i położenia paragonu. Znajdź drukarki uzupełnia pusty papier wirtualny i nigdy nie zmienia tego, który ustawisz.
@@ -944,6 +946,26 @@ duress_on	Odblokowanie awaryjne PIN jest włączone
 duress_off	Odblokowanie awaryjne PIN jest wyłączone
 duress_saved	Odblokowanie awaryjne PIN zapisane
 duress_cleared	Odblokowanie awaryjne PIN wyłączone
+duress_cloud_heading	Awaryjne logowanie do serwera (tylko właściciel)
+duress_cloud_help	To samo ciche czyszczenie co przy awaryjnym PIN-ie, dla nazwy użytkownika i hasła chmury / serwera. Jeśli to logowanie zostanie użyte w Connect, księgi handlowe są czyszczone bez pytania, a logowanie wygląda na udane. Nie może się zgadzać z twoim zwykłym e-mailem chmury ani logowaniem personelu.
+duress_cloud_user_ph	Awaryjna nazwa użytkownika lub e-mail
+duress_cloud_password_ph	Awaryjne hasło (6+)
+duress_cloud_confirm_ph	Wpisz hasło ponownie
+save_duress_cloud	Zapisz awaryjne logowanie do serwera
+clear_duress_cloud	Wyłącz awaryjne logowanie do serwera
+duress_cloud_on	Awaryjne logowanie do serwera jest włączone
+duress_cloud_off	Awaryjne logowanie do serwera jest wyłączone
+duress_cloud_saved	Awaryjne logowanie do serwera zapisane
+duress_cloud_cleared	Awaryjne logowanie do serwera wyłączone
+cloud_wipe_policy_heading	Chmura po wyczyszczeniu kopii zapasowej
+cloud_wipe_policy_help	Tylko dla zamierzonego Wyczyść historię / Rekordy firmy — nie dla awaryjnego odblokowania. Zachowaj chmurę i pytaj przed przywróceniem; zachowaj chmurę i przywróć automatycznie; albo usuń chmurowy dziennik tego sklepu (wpisz DELETE CLOUD przy czyszczeniu).
+cloud_wipe_pause	Zachowaj chmurę · pytaj
+cloud_wipe_auto	Zachowaj chmurę · przywróć
+cloud_wipe_delete	Usuń też chmurę
+cloud_wipe_confirm_ph	Wpisz DELETE CLOUD, jeśli usuwasz chmurę
+cloud_restore_btn	Przywróć z chmury
+cloud_fresh_btn	Zacznij nowy sklep
+cloud_wipe_policy_saved	Zasada czyszczenia chmury zapisana
 upi_amount_ph	UPI ilość
 void	Anuluj
 write_off_ap	Odpisz AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Szablony pozycji
 items_tmpl_help	Dania, kategorie i zdjęcia do Twojego menu. Ustawienia sklepu i personel pozostają bez zmian.
 public_tmpl_help	Menu startowe, które każdy może pobrać. Internet potrzebny raz.
 private_tmpl_help	Menu klientów zablokowane 12-cyfrowym kodem od Twojego kontaktu w Khaynjo.
-print_head_dots	Szerokość głowicy drukującej (punkty)
-print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.
+settings_sec_sms	Lokalny SMS
+sms_local_help	W telefonie: otwórz SMS Gateway, zezwól nowej aplikacji i wpisz 6-cyfrowy kod. To samo Wi-Fi. Bez telefonu SMS zostaje w kolejce, a lada działa dalej.
+sms_local_code_ph	6-cyfrowy kod zezwolenia
+sms_local_pair	Sparuj telefon
+sms_local_forget	Zapomnij telefon
+sms_local_unpaired	Brak sparowanego telefonu — SMS zostaje w kolejce
+sms_local_paired	Sparowano: {url}
+sms_local_server_only	Sparuj telefon SMS na urządzeniu sklepu
+sms_local_pairing	Szukam telefonu w Wi-Fi...
+sms_local_paired_ok	Telefon sparowany. SMS z kolejki wyjdzie.
+sms_local_forgotten	Telefon SMS zapomniany. Wiadomości zostają w kolejce.
+sms_local_bad_code	Wpisz 6-cyfrowy kod z SMS Gateway
+sms_local_busy	Telefon jest już szukany
+sms_local_not_allowed	Nie wolno zmieniać parowania SMS

@@ -935,3 +935,17 @@ bill_logo_solid	Сплошной
 bill_logo_shaded	С растром
 print_head_dots	Ширина печатающей головки (точки)
 print_head_dots_help	Число точек по ширине термоголовки — 384 у большинства принтеров 58 мм, 576 у большинства 80 мм, 832 у некоторых 104 мм (см. инструкцию). Только для ESC/POS. Более широкий чек обрезается по краю головки, а не переносится на следующую строку. Пусто: отправляется как нарисован.
+settings_sec_sms	Местная SMS
+sms_local_help	На телефоне: откройте SMS Gateway, разрешите новое приложение, введите 6-значный код. Та же Wi-Fi. Без телефона SMS остаётся в очереди, касса работает дальше.
+sms_local_code_ph	6-значный код разрешения
+sms_local_pair	Подключить телефон
+sms_local_forget	Забыть телефон
+sms_local_unpaired	Телефон не подключён — SMS в очереди
+sms_local_paired	Подключено: {url}
+sms_local_server_only	Подключите SMS-телефон на устройстве магазина
+sms_local_pairing	Ищем телефон в Wi-Fi...
+sms_local_paired_ok	Телефон подключён. SMS из очереди уйдёт.
+sms_local_forgotten	SMS-телефон забыт. Сообщения остаются в очереди.
+sms_local_bad_code	Введите 6-значный код из SMS Gateway
+sms_local_busy	Телефон уже ищется
+sms_local_not_allowed	Менять подключение SMS нельзя

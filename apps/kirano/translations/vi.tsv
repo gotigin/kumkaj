@@ -923,3 +923,17 @@ bill_logo_solid	Đặc
 bill_logo_shaded	Bóng
 print_head_dots	Độ rộng đầu in (điểm)
 print_head_dots_help	Số điểm ngang đầu in nhiệt — 384 ở hầu hết máy in 58 mm, 576 ở hầu hết máy in 80 mm, 832 ở một số máy 104 mm (xem sách hướng dẫn). Chỉ dùng cho ESC/POS. Hóa đơn rộng hơn sẽ bị cắt ở mép đầu in thay vì xuống dòng kế tiếp. Để trống: gửi đúng như đã vẽ.
+settings_sec_sms	SMS tại quán
+sms_local_help	Trên điện thoại: mở SMS Gateway, cho phép ứng dụng mới, nhập mã 6 chữ số. Cùng Wi-Fi. Chưa ghép điện thoại thì SMS nằm trong hàng đợi và quầy vẫn bán.
+sms_local_code_ph	Mã cho phép 6 chữ số
+sms_local_pair	Ghép điện thoại
+sms_local_forget	Quên điện thoại
+sms_local_unpaired	Chưa ghép điện thoại — SMS nằm trong hàng đợi
+sms_local_paired	Đã ghép: {url}
+sms_local_server_only	Ghép điện thoại SMS trên máy của quán
+sms_local_pairing	Đang tìm điện thoại trên Wi-Fi...
+sms_local_paired_ok	Đã ghép điện thoại. SMS trong hàng sẽ được gửi.
+sms_local_forgotten	Đã quên điện thoại SMS. Tin vẫn nằm trong hàng.
+sms_local_bad_code	Nhập mã 6 chữ số từ SMS Gateway
+sms_local_busy	Điện thoại đang được tìm
+sms_local_not_allowed	Không được đổi ghép nối SMS

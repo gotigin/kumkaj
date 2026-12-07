@@ -827,6 +827,8 @@ virtual_width_mm	Lled rhithwir (mm)
 virtual_length_mm	Hyd rhithwir (mm)
 reported_width_mm	Lled a adroddwyd (mm)
 reported_length_mm	Hyd a adroddwyd (mm)
+print_head_dots	Lled y pen argraffu (dotiau)
+print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.
 reported_paper	Adroddwyd: {paper}
 virtual_paper	Rhithwir: {paper}
 printer_paper_help	Adroddwyd yw'r papur y mae gyrrwr yr argraffydd hwn wedi'i osod iddo; dim ond ei ddarllen y mae'r ap, ac mae “Amh.” yn golygu nad oes gyrrwr i'w holi. Rhithwir yw'r papur rydych chi'n dweud sydd yn yr argraffydd mewn gwirionedd, mewn mm; rholyn yw hyd gwag. Mae'r argraffydd yn argraffu ar ei bapur ei hun; mae'r papur rhithwir yn dweud wrth yr ap faint ohono sy'n bapur go iawn, ar gyfer y rhagolwg, hyd y dudalen a lle'r slip. Mae Dewch o hyd i argraffwyr yn llenwi papur rhithwir gwag a byth yn newid un rydych chi wedi'i osod.
@@ -944,6 +946,26 @@ duress_on	Mae PIN datgloi argyfwng ymlaen
 duress_off	Mae PIN datgloi argyfwng i ffwrdd
 duress_saved	PIN datgloi argyfwng wedi'i gadw
 duress_cleared	PIN datgloi argyfwng wedi'i ddiffodd
+duress_cloud_heading	Mewngofnodi argyfwng i'r gweinydd (Perchennog yn unig)
+duress_cloud_help	Yr un dileu tawel â'r PIN argyfwng, ar gyfer enw defnyddiwr a chyfrinair y cwmwl / gweinydd. Os defnyddir y mewngofnodi hwn ar Cysylltu, caiff y llyfrau masnachu eu dileu heb anogwr a bydd y mewngofnodi'n edrych yn llwyddiannus. Ni ddylai gyfateb i'ch e-bost cwmwl arferol na mewngofnodi staff.
+duress_cloud_user_ph	Enw defnyddiwr neu e-bost argyfwng
+duress_cloud_password_ph	Cyfrinair argyfwng (6+)
+duress_cloud_confirm_ph	Teipiwch y cyfrinair eto
+save_duress_cloud	Cadw mewngofnodi argyfwng y gweinydd
+clear_duress_cloud	Diffodd mewngofnodi argyfwng y gweinydd
+duress_cloud_on	Mae mewngofnodi argyfwng y gweinydd ymlaen
+duress_cloud_off	Mae mewngofnodi argyfwng y gweinydd i ffwrdd
+duress_cloud_saved	Mewngofnodi argyfwng y gweinydd wedi'i gadw
+duress_cloud_cleared	Mewngofnodi argyfwng y gweinydd wedi'i ddiffodd
+cloud_wipe_policy_heading	Y cwmwl ar ôl dileu'r copi wrth gefn
+cloud_wipe_policy_help	Ar gyfer Clirio hanes / Cofnodion busnes bwriadol yn unig — nid datgloi argyfwng. Cadw'r cwmwl a gofyn cyn adfer; cadw'r cwmwl ac adfer yn awtomatig; neu ddileu dyddiadur cwmwl y siop hon (teipiwch DELETE CLOUD wrth ddileu).
+cloud_wipe_pause	Cadw'r cwmwl · gofyn
+cloud_wipe_auto	Cadw'r cwmwl · adfer
+cloud_wipe_delete	Dileu'r cwmwl hefyd
+cloud_wipe_confirm_ph	Teipiwch DELETE CLOUD os ydych yn dileu'r cwmwl
+cloud_restore_btn	Adfer o'r cwmwl
+cloud_fresh_btn	Dechrau siop newydd
+cloud_wipe_policy_saved	Polisi dileu'r cwmwl wedi'i gadw
 upi_amount_ph	Swm UPI
 void	Diddymu
 write_off_ap	Diddymu AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Templedi eitemau
 items_tmpl_help	Prydau, categorïau a lluniau ar gyfer eich bwydlen. Mae gosodiadau'r siop a'r staff yn aros fel y maen nhw.
 public_tmpl_help	Bwydlenni cychwynnol y gall unrhyw un eu lawrlwytho. Angen y rhyngrwyd unwaith.
 private_tmpl_help	Bwydlenni cleientiaid wedi'u cloi â chod 12 digid gan eich cyswllt Khaynjo.
-print_head_dots	Lled y pen argraffu (dotiau)
-print_head_dots_help	Dotiau ar draws y pen thermol — 384 ar y rhan fwyaf o argraffwyr 58 mm, 576 ar y rhan fwyaf o rai 80 mm, 832 ar rai 104 mm (gweler y llawlyfr). ESC/POS yn unig. Caiff slip lletach ei dorri ar ymyl y pen yn hytrach na'i lapio i'r llinell nesaf. Gwag: anfonir fel y'i lluniwyd.
+settings_sec_sms	SMS lleol
+sms_local_help	Ar y ffôn: agorwch SMS Gateway, caniatewch ap newydd, teipiwch y cod 6 digid. Yr un Wi-Fi. Heb ffôn, erys SMS yn y ciw ac mae'r cownter yn parhau.
+sms_local_code_ph	Cod caniatâd 6 digid
+sms_local_pair	Paru'r ffôn
+sms_local_forget	Anghofio'r ffôn
+sms_local_unpaired	Dim ffôn wedi'i baru — erys SMS yn y ciw
+sms_local_paired	Wedi paru: {url}
+sms_local_server_only	Parwch y ffôn SMS ar ddyfais y siop
+sms_local_pairing	Yn chwilio am y ffôn ar Wi-Fi...
+sms_local_paired_ok	Ffôn wedi'i baru. Bydd SMS yn y ciw yn mynd.
+sms_local_forgotten	Ffôn SMS wedi'i anghofio. Erys negeseuon yn y ciw.
+sms_local_bad_code	Rhowch y cod 6 digid o SMS Gateway
+sms_local_busy	Mae'r ffôn eisoes yn cael ei chwilio
+sms_local_not_allowed	Ni chewch newid paru SMS

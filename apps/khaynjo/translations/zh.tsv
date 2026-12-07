@@ -827,6 +827,8 @@ virtual_width_mm	虚拟宽度 (mm)
 virtual_length_mm	虚拟长度 (mm)
 reported_width_mm	上报宽度 (mm)
 reported_length_mm	上报长度 (mm)
+print_head_dots	打印头宽度（点）
+print_head_dots_help	热敏打印头横向的点数：多数 58 mm 打印机为 384，多数 80 mm 为 576，部分 104 mm 为 832（请参阅说明书）。仅用于 ESC/POS。比此更宽的小票会在打印头边缘被裁掉，而不会折到下一行。留空：按绘制的原样发送。
 reported_paper	上报：{paper}
 virtual_paper	虚拟：{paper}
 printer_paper_help	“上报”是此打印机驱动程序所设置的纸张；应用只读取它，“无”表示没有可询问的驱动程序。“虚拟”是您指明打印机里实际放着的纸张，单位为 mm；长度留空即为卷纸。打印机在它自己的纸张上打印；虚拟纸张告诉应用其中有多少是真正的纸，用于预览、页面长度和单据的位置。“查找打印机”会填入空白的虚拟纸张，且绝不更改您已设置的纸张。
@@ -944,6 +946,26 @@ duress_on	紧急解锁PIN已开启
 duress_off	紧急解锁PIN已关闭
 duress_saved	已保存紧急解锁PIN
 duress_cleared	已关闭紧急解锁PIN
+duress_cloud_heading	紧急服务器登录（仅店主）
+duress_cloud_help	与紧急PIN相同的静默清除，用于云端 / 服务器的用户名和密码。若在连接（Connect）时使用此登录，营业账簿将不经提示被清除，且登录看起来成功。不得与您平常的云端邮箱或员工登录相同。
+duress_cloud_user_ph	紧急用户名或邮箱
+duress_cloud_password_ph	紧急密码（6位以上）
+duress_cloud_confirm_ph	再输入一次密码
+save_duress_cloud	保存紧急服务器登录
+clear_duress_cloud	关闭紧急服务器登录
+duress_cloud_on	紧急服务器登录已开启
+duress_cloud_off	紧急服务器登录已关闭
+duress_cloud_saved	已保存紧急服务器登录
+duress_cloud_cleared	已关闭紧急服务器登录
+cloud_wipe_policy_heading	备份清除后的云端
+cloud_wipe_policy_help	仅用于有意的清除历史 / 营业记录——不是紧急解锁。保留云端并在恢复前询问；保留云端并自动恢复；或删除本店的云端日记（清除时输入 DELETE CLOUD）。
+cloud_wipe_pause	保留云端 · 询问
+cloud_wipe_auto	保留云端 · 恢复
+cloud_wipe_delete	同时删除云端
+cloud_wipe_confirm_ph	若要删除云端，请输入 DELETE CLOUD
+cloud_restore_btn	从云端恢复
+cloud_fresh_btn	开始全新店铺
+cloud_wipe_policy_saved	已保存云端清除策略
 upi_amount_ph	UPI金额
 void	作废
 write_off_ap	核销AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	品项模板
 items_tmpl_help	菜单用的菜品、分类和照片。店铺设置和员工保持不变。
 public_tmpl_help	任何人都能下载的入门菜单。需要联网一次。
 private_tmpl_help	由您的 Khaynjo 联系人提供 12 位代码保护的客户菜单。
-print_head_dots	打印头宽度（点）
-print_head_dots_help	热敏打印头横向的点数：多数 58 mm 打印机为 384，多数 80 mm 为 576，部分 104 mm 为 832（请参阅说明书）。仅用于 ESC/POS。比此更宽的小票会在打印头边缘被裁掉，而不会折到下一行。留空：按绘制的原样发送。
+settings_sec_sms	本店短信
+sms_local_help	在手机上打开短信网关，允许新应用，输入 6 位代码。同一 Wi-Fi。没有配对手机时，短信留在队列，柜台照常营业。
+sms_local_code_ph	6 位允许代码
+sms_local_pair	配对手机
+sms_local_forget	忘记手机
+sms_local_unpaired	尚未配对手机 — 短信留在队列
+sms_local_paired	已配对: {url}
+sms_local_server_only	在店铺设备上配对短信手机
+sms_local_pairing	正在 Wi-Fi 上寻找手机...
+sms_local_paired_ok	手机已配对。队列中的短信会发出。
+sms_local_forgotten	已忘记短信手机。消息仍留在队列。
+sms_local_bad_code	输入短信网关的 6 位代码
+sms_local_busy	已经在寻找手机
+sms_local_not_allowed	不能更改短信配对

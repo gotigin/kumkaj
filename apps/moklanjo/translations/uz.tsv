@@ -941,3 +941,17 @@ sel_copied	Nusxalandi
 nav_loading	Yuklanmoqda…
 print_head_dots	Chop etish kallagining kengligi (nuqta)
 print_head_dots_help	Termokallak bo'ylab nuqtalar soni — 58 mm printerlarning ko'pida 384, 80 mm ning ko'pida 576, ba'zi 104 mm da 832 (qo'llanmaga qarang). Faqat ESC/POS uchun. Kengroq chek kallak chetida kesiladi, keyingi qatorga o'tmaydi. Bo'sh: chizilganidek yuboriladi.
+settings_sec_sms	Mahalliy SMS
+sms_local_help	Telefonda: SMS Gateway ni oching, yangi ilovaga ruxsat bering, 6 raqamli kodni yozing. Shu Wi-Fi. Telefon ulanmasa SMS navbatda qoladi, kassa ishlayveradi.
+sms_local_code_ph	6 raqamli ruxsat kodi
+sms_local_pair	Telefonni ulash
+sms_local_forget	Telefonni unutish
+sms_local_unpaired	Telefon ulanmagan — SMS navbatda
+sms_local_paired	Ulandi: {url}
+sms_local_server_only	SMS telefonini do'kon qurilmasida ulang
+sms_local_pairing	Telefon Wi-Fi da qidirilmoqda...
+sms_local_paired_ok	Telefon ulandi. Navbatdagi SMS ketadi.
+sms_local_forgotten	SMS telefoni unutildi. Xabarlar navbatda qoladi.
+sms_local_bad_code	SMS Gateway dagi 6 raqamli kodni yozing
+sms_local_busy	Telefon allaqachon qidirilmoqda
+sms_local_not_allowed	SMS ulanishini o'zgartirish mumkin emas

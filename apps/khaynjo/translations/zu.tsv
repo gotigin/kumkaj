@@ -827,6 +827,8 @@ virtual_width_mm	Ububanzi be-virtual (mm)
 virtual_length_mm	Ubude be-virtual (mm)
 reported_width_mm	Ububanzi obubikiwe (mm)
 reported_length_mm	Ubude obubikiwe (mm)
+print_head_dots	Ububanzi bekhanda lokuphrinta (amachashazi)
+print_head_dots_help	Amachashazi phezu kwekhanda lokushisa — 384 kuma-phrinta amaningi e-58 mm, 576 kwamaningi e-80 mm, 832 kwamanye e-104 mm (bheka incwadi yawo). Ye-ESC/POS kuphela. Isilipi esibanzi kakhulu sinqunywa onqenqemeni lekhanda, asigoqwa emgqeni olandelayo. Akunalutho: sithunyelwa njengoba sidwetshiwe.
 reported_paper	Okubikiwe: {paper}
 virtual_paper	I-virtual: {paper}
 printer_paper_help	Okubikiwe yiphepha umshayeli wale phrinta osethelwe kulo; uhlelo lokusebenza luyalifunda kuphela, futhi “Ayikho” isho ukuthi awukho umshayeli ongabuzwa. I-virtual yiphepha othi wena likhona ngempela kuphrinta, ku-mm; ubude obungenalutho ngumqulu. Iphrinta iphrinta ephepheni layo; iphepha le-virtual litshela uhlelo lokusebenza ukuthi lingakanani kulo eliyiphepha langempela, ukuze kusetshenziswe ekubukeni kuqala, ebudeni bekhasi nasendaweni yerisidi. Thola amaphrinta igcwalisa iphepha le-virtual elingenalutho futhi ayisoze yashintsha olisethile wena.
@@ -944,6 +946,26 @@ duress_on	Ukuvula isimo esiphuthumayo PIN kuvuliwe
 duress_off	Ukuvula izimo eziphuthumayo PIN kuvaliwe
 duress_saved	Ukuvula izimo eziphuthumayo PIN kulondoloziwe
 duress_cleared	Ukuvula izimo eziphuthumayo PIN kuvaliwe
+duress_cloud_heading	Ukungena kweseva okuphuthumayo (Umnikazi kuphela)
+duress_cloud_help	Ukusula okuthulile okufana ne-PIN eyisimo esiphuthumayo, egameni lomsebenzisi nephasiwedi ye-cloud / yeseva. Uma lokhu kungena kusetshenziswa ku-Connect, amabhuku ebhizinisi asulwa ngaphandle kokubuza futhi ukungena kubukeka kuphumelele. Akumele kufane ne-imeyili yakho evamile ye-cloud noma ukungena kwabasebenzi.
+duress_cloud_user_ph	Igama lomsebenzisi noma i-imeyili eyisimo esiphuthumayo
+duress_cloud_password_ph	Iphasiwedi eyisimo esiphuthumayo (6+)
+duress_cloud_confirm_ph	Thayipha iphasiwedi futhi
+save_duress_cloud	Gcina ukungena kweseva okuphuthumayo
+clear_duress_cloud	Vala ukungena kweseva okuphuthumayo
+duress_cloud_on	Ukungena kweseva okuphuthumayo kuvuliwe
+duress_cloud_off	Ukungena kweseva okuphuthumayo kuvaliwe
+duress_cloud_saved	Ukungena kweseva okuphuthumayo kugciniwe
+duress_cloud_cleared	Ukungena kweseva okuphuthumayo kuvaliwe
+cloud_wipe_policy_heading	I-cloud ngemva kokusula isipele
+cloud_wipe_policy_help	Kuphela ku-Sula umlando / Amarekhodi ebhizinisi enziwa ngamabomu — hhayi ukuvula okuphuthumayo. Gcina i-cloud futhi ubuze ngaphambi kokubuyisela; gcina i-cloud futhi ubuyisele ngokuzenzakalelayo; noma sula idayari ye-cloud yalesi sitolo (thayipha DELETE CLOUD uma usula).
+cloud_wipe_pause	Gcina i-cloud · buza
+cloud_wipe_auto	Gcina i-cloud · buyisela
+cloud_wipe_delete	Sula ne-cloud
+cloud_wipe_confirm_ph	Thayipha DELETE CLOUD uma usula i-cloud
+cloud_restore_btn	Buyisela kusuka ku-cloud
+cloud_fresh_btn	Qala isitolo esisha
+cloud_wipe_policy_saved	Inqubomgomo yokusula i-cloud igciniwe
 upi_amount_ph	UPI inani
 void	Khansela
 write_off_ap	Sula i-AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Izifanekiso zezinto
 items_tmpl_help	Izitsha, izigaba nezithombe zemenyu yakho. Izilungiselelo zesitolo nabasebenzi kuhlala kunjalo.
 public_tmpl_help	Amamenyu okuqala noma ubani angawalanda. Kudingeka i-inthanethi kanye.
 private_tmpl_help	Amamenyu amakhasimende akhiyiwe ngekhodi yezinombolo ezi-12 evela kuxhumana naye wakho we-Khaynjo.
-print_head_dots	Ububanzi bekhanda lokuphrinta (amachashazi)
-print_head_dots_help	Amachashazi phezu kwekhanda lokushisa — 384 kuma-phrinta amaningi e-58 mm, 576 kwamaningi e-80 mm, 832 kwamanye e-104 mm (bheka incwadi yawo). Ye-ESC/POS kuphela. Isilipi esibanzi kakhulu sinqunywa onqenqemeni lekhanda, asigoqwa emgqeni olandelayo. Akunalutho: sithunyelwa njengoba sidwetshiwe.
+settings_sec_sms	I-SMS yendawo
+sms_local_help	Efounini: vula i-SMS Gateway, vumela uhlelo olusha, bhala ikhodi yezinombolo ezi-6. I-Wi-Fi efanayo. Ngaphandle kwefoni i-SMS ihlala emugqeni, ikhawunta iqhubeka.
+sms_local_code_ph	Ikhodi yemvume yezinombolo ezi-6
+sms_local_pair	Xhumanisa ifoni
+sms_local_forget	Khohlwa ifoni
+sms_local_unpaired	Ayikho ifoni exhunyiwe — i-SMS isemugqeni
+sms_local_paired	Ixhunyiwe: {url}
+sms_local_server_only	Xhumanisa ifoni ye-SMS kudivayisi yesitolo
+sms_local_pairing	Kufunwa ifoni ku-Wi-Fi...
+sms_local_paired_ok	Ifoni ixhunyiwe. I-SMS esemugqeni izohamba.
+sms_local_forgotten	Ifoni ye-SMS ikhohliwe. Imilayezo ihlala emugqeni.
+sms_local_bad_code	Bhala ikhodi yezinombolo ezi-6 evela ku-SMS Gateway
+sms_local_busy	Ifoni isivele iyafunwa
+sms_local_not_allowed	Awuvunyelwe ukushintsha ukuxhuma kwe-SMS

@@ -923,3 +923,17 @@ bill_logo_solid	Buo
 bill_logo_shaded	May lilim
 print_head_dots	Lapad ng print head (tuldok)
 print_head_dots_help	Mga tuldok sa lapad ng thermal head — 384 sa karamihan ng 58 mm na printer, 576 sa karamihan ng 80 mm, 832 sa ilang 104 mm (tingnan ang manual). Para lang sa ESC/POS. Ang mas malapad na resibo ay pinuputol sa gilid ng head sa halip na ibalot sa susunod na linya. Blangko: ipapadala ayon sa guhit.
+settings_sec_sms	Lokal na SMS
+sms_local_help	Sa telepono: buksan ang SMS Gateway, payagan ang bagong app, ilagay ang 6 na digit na code. Parehong Wi-Fi. Kung walang telepono, nananatili ang SMS sa pila at tuloy ang counter.
+sms_local_code_ph	6 na digit na code ng pahintulot
+sms_local_pair	Ipares ang telepono
+sms_local_forget	Kalimutan ang telepono
+sms_local_unpaired	Walang nakapares na telepono — nananatili ang SMS sa pila
+sms_local_paired	Naka-pares: {url}
+sms_local_server_only	Ipares ang SMS telepono sa device ng tindahan
+sms_local_pairing	Hinahanap ang telepono sa Wi-Fi...
+sms_local_paired_ok	Naka-pares ang telepono. Papadala ang SMS sa pila.
+sms_local_forgotten	Nakalimutan ang SMS telepono. Mananatili ang mensahe sa pila.
+sms_local_bad_code	Ilagay ang 6 na digit na code mula sa SMS Gateway
+sms_local_busy	Hinahanap na ang telepono
+sms_local_not_allowed	Hindi puwedeng baguhin ang pagpares ng SMS

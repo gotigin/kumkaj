@@ -941,3 +941,17 @@ sel_copied	הועתק
 nav_loading	טוען…
 print_head_dots	רוחב ראש ההדפסה (נקודות)
 print_head_dots_help	מספר הנקודות לרוחב הראש התרמי — 384 ברוב המדפסות בנות 58 מ״מ, 576 ברוב בנות 80 מ״מ, 832 בחלק מבנות 104 מ״מ (ראו במדריך). ל-ESC/POS בלבד. קבלה רחבה יותר נחתכת בקצה הראש ואינה עוברת לשורה הבאה. ריק: נשלח כפי שצויר.
+settings_sec_sms	SMS מקומי
+sms_local_help	בטלפון: פתחו את SMS Gateway, אשרו אפליקציה חדשה והקלידו קוד בן 6 ספרות. אותו Wi-Fi. בלי טלפון משויך ה-SMS נשאר בתור והקופה ממשיכה.
+sms_local_code_ph	קוד אישור בן 6 ספרות
+sms_local_pair	שייך טלפון
+sms_local_forget	שכח טלפון
+sms_local_unpaired	אין טלפון משויך — ה-SMS נשאר בתור
+sms_local_paired	משויך: {url}
+sms_local_server_only	שייכו את טלפון ה-SMS במכשיר החנות
+sms_local_pairing	מחפש את הטלפון ב-Wi-Fi...
+sms_local_paired_ok	הטלפון שויך. SMS בתור יישלח.
+sms_local_forgotten	טלפון ה-SMS נשכח. ההודעות נשארות בתור.
+sms_local_bad_code	הקלידו את הקוד בן 6 הספרות מ-SMS Gateway
+sms_local_busy	הטלפון כבר בחיפוש
+sms_local_not_allowed	אין הרשאה לשנות שיוך SMS

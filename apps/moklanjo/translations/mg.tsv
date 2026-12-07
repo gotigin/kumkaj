@@ -941,3 +941,17 @@ sel_copied	Voadika
 nav_loading	Mampiditra…
 print_head_dots	Sakan'ny lohan'ny mpanonta (teboka)
 print_head_dots_help	Teboka manerana ny lohan'ny hafanana — 384 amin'ny ankamaroan'ny mpanonta 58 mm, 576 amin'ny 80 mm, 832 amin'ny 104 mm sasany (jereo ny boky torolalana). ESC/POS ihany. Ny taratasy mivelatra kokoa dia tapahina eo amin'ny sisin'ny loha fa tsy atsofoka amin'ny andalana manaraka. Banga: alefa araka ny nosoratana.
+settings_sec_sms	SMS eo an-toerana
+sms_local_help	Amin'ny finday: sokafy ny SMS Gateway, avelao ny app vaovao, soraty ny kaody 6 isa. Wi-Fi iray. Raha tsy misy finday, mijanona ao amin'ny filaharana ny SMS ary mandeha ny kaonty.
+sms_local_code_ph	Kaody fahazoan-dàlana 6 isa
+sms_local_pair	Ampifandraiso ny finday
+sms_local_forget	Adino ny finday
+sms_local_unpaired	Tsy misy finday mifandray — mijanona ao amin'ny filaharana ny SMS
+sms_local_paired	Mifandray: {url}
+sms_local_server_only	Ampifandraiso ny finday SMS amin'ny fitaovan'ny fivarotana
+sms_local_pairing	Mitady ny finday amin'ny Wi-Fi...
+sms_local_paired_ok	Mifandray ny finday. Handeha ny SMS ao amin'ny filaharana.
+sms_local_forgotten	Hadino ny finday SMS. Mijanona ao amin'ny filaharana ny hafatra.
+sms_local_bad_code	Soraty ny kaody 6 isa avy amin'ny SMS Gateway
+sms_local_busy	Efa tadiavina ny finday
+sms_local_not_allowed	Tsy azo ovaina ny fifandraisana SMS

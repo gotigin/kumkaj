@@ -827,6 +827,8 @@ virtual_width_mm	Virtuel bredde (mm)
 virtual_length_mm	Virtuel længde (mm)
 reported_width_mm	Rapporteret bredde (mm)
 reported_length_mm	Rapporteret længde (mm)
+print_head_dots	Printhovedets bredde (prikker)
+print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
 reported_paper	Rapporteret: {paper}
 virtual_paper	Virtuelt: {paper}
 printer_paper_help	Rapporteret er det papir, som denne printers driver er indstillet til; appen læser det kun, og “—” betyder, at der ikke er nogen driver at spørge. Virtuelt er det papir, du siger faktisk ligger i printeren, i mm; en tom længde er en rulle. Printeren udskriver på sit eget papir; det virtuelle papir fortæller appen, hvor meget af det der er rigtigt papir, til forhåndsvisningen, sidelængden og bonens placering. Find printere udfylder et tomt virtuelt papir og ændrer aldrig et, du har indstillet.
@@ -944,6 +946,26 @@ duress_on	Nødoplåsnings-PIN er til
 duress_off	Nødoplåsnings-PIN er fra
 duress_saved	Nødoplåsnings-PIN gemt
 duress_cleared	Nødoplåsnings-PIN slået fra
+duress_cloud_heading	Nødlogin til server (kun Ejer)
+duress_cloud_help	Samme lydløse sletning som nød-PIN, til sky-/serverbrugernavn og adgangskode. Hvis dette login bruges ved Forbind, slettes forretningsbøgerne uden advarsel, og login ser ud til at lykkes. Må ikke være det samme som din normale sky-e-mail eller personalets logins.
+duress_cloud_user_ph	Nødbrugernavn eller e-mail
+duress_cloud_password_ph	Nødadgangskode (6+)
+duress_cloud_confirm_ph	Skriv adgangskoden igen
+save_duress_cloud	Gem nødlogin til server
+clear_duress_cloud	Slå nødlogin til server fra
+duress_cloud_on	Nødlogin til server er til
+duress_cloud_off	Nødlogin til server er fra
+duress_cloud_saved	Nødlogin til server gemt
+duress_cloud_cleared	Nødlogin til server slået fra
+cloud_wipe_policy_heading	Sky efter sikkerhedskopi-sletning
+cloud_wipe_policy_help	Kun til tilsigtet Ryd historik / Forretningsposter — ikke nødoplåsning. Behold skyen og spørg før gendannelse; behold skyen og gendan automatisk; eller slet denne butiks skydagbog (skriv DELETE CLOUD ved sletning).
+cloud_wipe_pause	Behold sky · spørg
+cloud_wipe_auto	Behold sky · gendan
+cloud_wipe_delete	Slet også skyen
+cloud_wipe_confirm_ph	Skriv DELETE CLOUD hvis skyen slettes
+cloud_restore_btn	Gendan fra skyen
+cloud_fresh_btn	Start ny butik
+cloud_wipe_policy_saved	Politik for sky-sletning gemt
 upi_amount_ph	UPI-beløb
 void	Annuller
 write_off_ap	Afskriv AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Vareskabeloner
 items_tmpl_help	Retter, kategorier og billeder til dit menukort. Butiksindstillinger og personale forbliver som de er.
 public_tmpl_help	Startmenuer som alle kan hente. Kræver internet én gang.
 private_tmpl_help	Kundemenuer låst med en 12-cifret kode fra din Khaynjo-kontakt.
-print_head_dots	Printhovedets bredde (prikker)
-print_head_dots_help	Prikker på tværs af termohovedet — 384 på de fleste 58 mm-printere, 576 på de fleste 80 mm, 832 på nogle 104 mm (se manualen). Kun til ESC/POS. En bredere bon klippes ved hovedets kant og ombrydes ikke til næste linje. Tom: sendes som tegnet.
+settings_sec_sms	Lokal SMS
+sms_local_help	På telefonen: åbn SMS Gateway, tillad en ny app, skriv den 6-cifrede kode. Samme Wi-Fi. Uden telefon bliver SMS i køen, og disken kører videre.
+sms_local_code_ph	6-cifret tilladelseskode
+sms_local_pair	Par telefon
+sms_local_forget	Glem telefon
+sms_local_unpaired	Ingen telefon parret — SMS bliver i køen
+sms_local_paired	Parret: {url}
+sms_local_server_only	Par SMS-telefonen på butikkens enhed
+sms_local_pairing	Leder efter telefonen på Wi-Fi...
+sms_local_paired_ok	Telefon parret. SMS i køen sendes.
+sms_local_forgotten	SMS-telefon glemt. Beskeder bliver i køen.
+sms_local_bad_code	Skriv den 6-cifrede kode fra SMS Gateway
+sms_local_busy	Telefonen søges allerede
+sms_local_not_allowed	Du må ikke ændre SMS-parring

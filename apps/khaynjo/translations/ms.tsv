@@ -827,6 +827,8 @@ virtual_width_mm	Lebar maya (mm)
 virtual_length_mm	Panjang maya (mm)
 reported_width_mm	Lebar yang dilaporkan (mm)
 reported_length_mm	Panjang yang dilaporkan (mm)
+print_head_dots	Lebar kepala cetak (titik)
+print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.
 reported_paper	Dilaporkan: {paper}
 virtual_paper	Maya: {paper}
 printer_paper_help	Dilaporkan ialah kertas yang ditetapkan pada pemacu pencetak ini; apl hanya membacanya, dan T/A bermaksud tiada pemacu untuk ditanya. Maya ialah kertas yang anda katakan benar-benar ada dalam pencetak, dalam mm; panjang kosong bermaksud gulung. Pencetak mencetak pada kertasnya sendiri; kertas maya memberitahu apl berapa banyak daripadanya ialah kertas sebenar, untuk pratonton, panjang halaman dan kedudukan slip. Cari pencetak mengisi kertas maya yang kosong dan tidak sekali-kali mengubah yang telah anda tetapkan.
@@ -944,6 +946,26 @@ duress_on	Buka kunci kecemasan PIN dihidupkan
 duress_off	Buka kunci kecemasan PIN dimatikan
 duress_saved	Buka kunci kecemasan PIN disimpan
 duress_cleared	Buka kunci kecemasan PIN dimatikan
+duress_cloud_heading	Log masuk pelayan kecemasan (Pemilik sahaja)
+duress_cloud_help	Pemadaman senyap yang sama seperti PIN kecemasan, untuk nama pengguna dan kata laluan awan / pelayan. Jika log masuk ini digunakan pada Connect, buku dagangan dipadam tanpa sebarang gesaan dan log masuk kelihatan berjaya. Tidak boleh sama dengan e-mel awan biasa atau log masuk kakitangan anda.
+duress_cloud_user_ph	Nama pengguna atau e-mel kecemasan
+duress_cloud_password_ph	Kata laluan kecemasan (6+)
+duress_cloud_confirm_ph	Taip kata laluan sekali lagi
+save_duress_cloud	Simpan log masuk pelayan kecemasan
+clear_duress_cloud	Matikan log masuk pelayan kecemasan
+duress_cloud_on	Log masuk pelayan kecemasan dihidupkan
+duress_cloud_off	Log masuk pelayan kecemasan dimatikan
+duress_cloud_saved	Log masuk pelayan kecemasan disimpan
+duress_cloud_cleared	Log masuk pelayan kecemasan dimatikan
+cloud_wipe_policy_heading	Awan selepas pemadaman Sandaran
+cloud_wipe_policy_help	Hanya untuk Kosongkan sejarah / Rekod perniagaan yang disengajakan — bukan buka kunci kecemasan. Kekalkan awan dan tanya sebelum pulihkan; kekalkan awan dan pulihkan automatik; atau padam diari awan kedai ini (taip DELETE CLOUD semasa memadam).
+cloud_wipe_pause	Kekalkan awan · tanya
+cloud_wipe_auto	Kekalkan awan · pulihkan
+cloud_wipe_delete	Padam awan juga
+cloud_wipe_confirm_ph	Taip DELETE CLOUD jika memadam awan
+cloud_restore_btn	Pulihkan daripada awan
+cloud_fresh_btn	Mulakan kedai baharu
+cloud_wipe_policy_saved	Dasar pemadaman awan disimpan
 upi_amount_ph	UPI jumlah
 void	Batal
 write_off_ap	Hapus kira AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Templat item
 items_tmpl_help	Hidangan, kategori dan foto untuk menu anda. Tetapan kedai dan kakitangan kekal seperti biasa.
 public_tmpl_help	Menu permulaan yang boleh dimuat turun oleh sesiapa. Perlu internet sekali.
 private_tmpl_help	Menu pelanggan yang dikunci dengan kod 12 digit daripada kenalan Khaynjo anda.
-print_head_dots	Lebar kepala cetak (titik)
-print_head_dots_help	Titik merentasi kepala terma — 384 pada kebanyakan pencetak 58 mm, 576 pada kebanyakan 80 mm, 832 pada sesetengah 104 mm (lihat manualnya). Untuk ESC/POS sahaja. Resit yang lebih lebar dipotong di tepi kepala, bukan dilipat ke baris seterusnya. Kosong: dihantar seperti yang dilukis.
+settings_sec_sms	SMS tempatan
+sms_local_help	Pada telefon: buka SMS Gateway, benarkan apl baharu, taip kod 6 digit. Wi-Fi yang sama. Tanpa telefon, SMS kekal dalam barisan dan kaunter terus berjalan.
+sms_local_code_ph	Kod kebenaran 6 digit
+sms_local_pair	Pasangkan telefon
+sms_local_forget	Lupakan telefon
+sms_local_unpaired	Tiada telefon dipasangkan — SMS kekal dalam barisan
+sms_local_paired	Dipasangkan: {url}
+sms_local_server_only	Pasangkan telefon SMS pada peranti kedai
+sms_local_pairing	Mencari telefon pada Wi-Fi...
+sms_local_paired_ok	Telefon dipasangkan. SMS dalam barisan akan dihantar.
+sms_local_forgotten	Telefon SMS dilupakan. Mesej kekal dalam barisan.
+sms_local_bad_code	Taip kod 6 digit dari SMS Gateway
+sms_local_busy	Telefon sudah dicari
+sms_local_not_allowed	Tidak dibenarkan mengubah gandingan SMS

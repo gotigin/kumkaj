@@ -941,3 +941,17 @@ sel_copied	ನಕಲಿಸಲಾಗಿದೆ
 nav_loading	ಲೋಡ್ ಆಗುತ್ತಿದೆ…
 print_head_dots	ಮುದ್ರಣ ಹೆಡ್‌ನ ಅಗಲ (ಚುಕ್ಕೆಗಳು)
 print_head_dots_help	ಥರ್ಮಲ್ ಹೆಡ್‌ನ ಅಡ್ಡಕ್ಕೆ ಚುಕ್ಕೆಗಳು — ಹೆಚ್ಚಿನ 58 mm ಮುದ್ರಕಗಳಲ್ಲಿ 384, ಹೆಚ್ಚಿನ 80 mm ನಲ್ಲಿ 576, ಕೆಲವು 104 mm ನಲ್ಲಿ 832 (ಅದರ ಕೈಪಿಡಿ ನೋಡಿ). ESC/POS ಗೆ ಮಾತ್ರ. ಇದಕ್ಕಿಂತ ಅಗಲವಾದ ರಸೀದಿಯನ್ನು ಹೆಡ್‌ನ ಅಂಚಿನಲ್ಲಿ ಕತ್ತರಿಸಲಾಗುತ್ತದೆ, ಮುಂದಿನ ಸಾಲಿಗೆ ಸುತ್ತಲಾಗುವುದಿಲ್ಲ. ಖಾಲಿ: ಬರೆದಂತೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+settings_sec_sms	ಸ್ಥಳೀಯ SMS
+sms_local_help	ಫೋನಿನಲ್ಲಿ: SMS Gateway ತೆರೆಯಿರಿ, ಹೊಸ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ, 6 ಅಂಕೆಯ ಕೋಡ್ ಬರೆಯಿರಿ. ಅದೇ Wi-Fi. ಫೋನ್ ಜೋಡಿಸದಿದ್ದರೆ SMS ಸಾಲಿನಲ್ಲೇ ಇರುತ್ತದೆ, ಕೌಂಟರ್ ನಡೆಯುತ್ತದೆ.
+sms_local_code_ph	6 ಅಂಕೆಯ ಅನುಮತಿ ಕೋಡ್
+sms_local_pair	ಫೋನ್ ಜೋಡಿಸಿ
+sms_local_forget	ಫೋನ್ ಮರೆತಿರಿ
+sms_local_unpaired	ಯಾವ ಫೋನೂ ಜೋಡಿಸಿಲ್ಲ — SMS ಸಾಲಿನಲ್ಲಿದೆ
+sms_local_paired	ಜೋಡಿಸಲಾಗಿದೆ: {url}
+sms_local_server_only	ಅಂಗಡಿಯ ಸಾಧನದಲ್ಲಿ SMS ಫೋನ್ ಜೋಡಿಸಿ
+sms_local_pairing	Wi-Fi ನಲ್ಲಿ ಫೋನ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ...
+sms_local_paired_ok	ಫೋನ್ ಜೋಡಿಸಲಾಗಿದೆ. ಸಾಲಿನ SMS ಹೋಗುತ್ತದೆ.
+sms_local_forgotten	SMS ಫೋನ್ ಮರೆತುಹೋಯಿತು. ಸಂದೇಶಗಳು ಸಾಲಿನಲ್ಲೇ ಇರುತ್ತವೆ.
+sms_local_bad_code	SMS Gateway ನ 6 ಅಂಕೆಯ ಕೋಡ್ ಬರೆಯಿರಿ
+sms_local_busy	ಫೋನ್ ಈಗಾಗಲೇ ಹುಡುಕಲಾಗುತ್ತಿದೆ
+sms_local_not_allowed	SMS ಜೋಡಣೆ ಬದಲಿಸಲು ಅನುಮತಿ ಇಲ್ಲ

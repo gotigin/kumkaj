@@ -827,6 +827,8 @@ virtual_width_mm	仮想の幅 (mm)
 virtual_length_mm	仮想の長さ (mm)
 reported_width_mm	報告された幅 (mm)
 reported_length_mm	報告された長さ (mm)
+print_head_dots	印字ヘッドの幅（ドット）
+print_head_dots_help	サーマルヘッドの横方向のドット数。58 mm のプリンターの多くは 384、80 mm の多くは 576、104 mm の一部は 832（取扱説明書を参照）。ESC/POS のみ。これより幅の広い伝票は、次の行に折り返されず、ヘッドの端で切り落とされます。空欄：描いたとおりに送信します。
 reported_paper	報告: {paper}
 virtual_paper	仮想: {paper}
 printer_paper_help	「報告」は、このプリンターのドライバーに設定されている用紙です。アプリは読み取るだけで、「なし」は問い合わせるドライバーがないことを意味します。「仮想」は、プリンターに実際に入っているとあなたが指定する用紙で、単位は mm です。長さが空欄ならロール紙です。プリンターは自分の用紙に印刷します。仮想用紙は、そのうちどこまでが実際の紙かをアプリに伝え、プレビュー、ページの長さ、伝票の位置に使われます。「プリンターを探す」は空欄の仮想用紙を埋めますが、あなたが設定したものは決して変更しません。
@@ -944,6 +946,26 @@ duress_on	緊急ロック解除PINはオン
 duress_off	緊急ロック解除PINはオフ
 duress_saved	緊急ロック解除PINを保存しました
 duress_cleared	緊急ロック解除PINをオフにしました
+duress_cloud_heading	緊急サーバーログイン（オーナーのみ）
+duress_cloud_help	緊急PINと同じ無通知の消去を、クラウド / サーバーのユーザー名とパスワードで行います。このログインを Connect で使うと、確認なしで取引帳簿が消去され、ログインは成功したように見えます。通常のクラウドのメールアドレスやスタッフのログインと同じにはできません。
+duress_cloud_user_ph	緊急ユーザー名またはメールアドレス
+duress_cloud_password_ph	緊急パスワード（6文字以上）
+duress_cloud_confirm_ph	パスワードをもう一度入力
+save_duress_cloud	緊急サーバーログインを保存
+clear_duress_cloud	緊急サーバーログインをオフにする
+duress_cloud_on	緊急サーバーログインはオン
+duress_cloud_off	緊急サーバーログインはオフ
+duress_cloud_saved	緊急サーバーログインを保存しました
+duress_cloud_cleared	緊急サーバーログインをオフにしました
+cloud_wipe_policy_heading	バックアップ消去後のクラウド
+cloud_wipe_policy_help	意図して履歴をクリア / 取引記録を消去する場合のみ — 緊急ロック解除ではありません。クラウドを残して復元前に確認する、クラウドを残して自動で復元する、またはこの店のクラウド日記を削除する（消去時に DELETE CLOUD と入力）。
+cloud_wipe_pause	クラウドを残す · 確認
+cloud_wipe_auto	クラウドを残す · 復元
+cloud_wipe_delete	クラウドも削除
+cloud_wipe_confirm_ph	クラウドを削除する場合は DELETE CLOUD と入力
+cloud_restore_btn	クラウドから復元
+cloud_fresh_btn	新しい店として開始
+cloud_wipe_policy_saved	クラウド消去ポリシーを保存しました
 upi_amount_ph	UPI金額
 void	取消
 write_off_ap	APを償却
@@ -1464,5 +1486,17 @@ items_tmpl_heading	商品テンプレート
 items_tmpl_help	メニュー用の料理・カテゴリー・写真。店舗の設定とスタッフはそのままです。
 public_tmpl_help	誰でもダウンロードできるスターターメニュー。インターネットが一度必要です。
 private_tmpl_help	Khaynjo担当者から届く12桁のコードで保護された顧客用メニュー。
-print_head_dots	印字ヘッドの幅（ドット）
-print_head_dots_help	サーマルヘッドの横方向のドット数。58 mm のプリンターの多くは 384、80 mm の多くは 576、104 mm の一部は 832（取扱説明書を参照）。ESC/POS のみ。これより幅の広い伝票は、次の行に折り返されず、ヘッドの端で切り落とされます。空欄：描いたとおりに送信します。
+settings_sec_sms	店内SMS
+sms_local_help	電話で SMS Gateway を開き、新しいアプリを許可し、6桁のコードを入力します。同じ Wi-Fi。電話が未接続なら SMS は待ち行列のまま、レジは続きます。
+sms_local_code_ph	6桁の許可コード
+sms_local_pair	電話を接続
+sms_local_forget	電話を忘れる
+sms_local_unpaired	電話は未接続 — SMS は待ち行列のまま
+sms_local_paired	接続済み: {url}
+sms_local_server_only	店の機器で SMS の電話を接続
+sms_local_pairing	Wi-Fi で電話を探しています...
+sms_local_paired_ok	電話を接続しました。待ちの SMS を送ります。
+sms_local_forgotten	SMS の電話を忘れました。メッセージは待ち行列のままです。
+sms_local_bad_code	SMS Gateway の6桁コードを入力
+sms_local_busy	すでに電話を探しています
+sms_local_not_allowed	SMS の接続を変更できません

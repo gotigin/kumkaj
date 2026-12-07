@@ -941,3 +941,17 @@ sel_copied	Хуулагдлаа
 nav_loading	Ачаалж байна…
 print_head_dots	Хэвлэх толгойн өргөн (цэг)
 print_head_dots_help	Дулааны толгойн дагуух цэгийн тоо — ихэнх 58 мм принтерт 384, ихэнх 80 мм-д 576, зарим 104 мм-д 832 (гарын авлагыг үзнэ үү). Зөвхөн ESC/POS-д. Үүнээс өргөн баримт толгойн ирмэг дээр тасарч, дараагийн мөр рүү шилжихгүй. Хоосон: зурсан хэвээр нь илгээнэ.
+settings_sec_sms	Орон нутгийн SMS
+sms_local_help	Утсан дээр: SMS Gateway нээгээд шинэ аппад зөвшөөрөл өгч 6 оронтой код оруулна. Нэг Wi-Fi. Утас холбоогүй бол SMS дараалалд үлдэнэ, касс үргэлжилнэ.
+sms_local_code_ph	6 оронтой зөвшөөрлийн код
+sms_local_pair	Утас холбох
+sms_local_forget	Утсыг мартах
+sms_local_unpaired	Утас холбоогүй — SMS дараалалд
+sms_local_paired	Холбогдсон: {url}
+sms_local_server_only	Дэлгүүрийн төхөөрөмж дээр SMS утсыг холбоно
+sms_local_pairing	Wi-Fi дээр утас хайж байна...
+sms_local_paired_ok	Утас холбогдлоо. Дарааллын SMS явна.
+sms_local_forgotten	SMS утсыг мартлаа. Зурвас дараалалд үлдэнэ.
+sms_local_bad_code	SMS Gateway-ийн 6 оронтой кодыг оруулна
+sms_local_busy	Утсыг аль хэдийн хайж байна
+sms_local_not_allowed	SMS холболтыг өөрчлөх эрхгүй

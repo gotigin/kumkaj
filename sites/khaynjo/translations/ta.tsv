@@ -207,6 +207,20 @@ shop_clear	அழி
 shop_checkout_hint	செக்அவுட் உங்களைக் கணக்கில் உள்நுழையச் செய்து, பின் கட்டணத்தைத் தொடங்கும்.
 acct_billing_hint	ஆண்டுத் திட்டங்கள் — செக்அவுட்டில் கேட்வே வரியைச் சேர்க்கும். உள்ளூர்ப் பயன்பாடு என்றும் இலவசம். தனிப்பயனுக்கு மேற்கோள் (Steady-ஐ விடக் குறைவாகவோ Priority-ஐ விட அதிகமாகவோ இருக்கலாம்).
 shop_cloud_plans	கிளவுட் திட்டங்கள்
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	கூட்டமைப்பு உள்நுழைவு
 acct_err_invalid_email	சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.
 acct_err_weak_password	குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லைப் பயன்படுத்துங்கள்.
@@ -235,6 +249,7 @@ acct_billing_off	கிளவுட் API-இல் பில்லிங் �
 price_quote	மேற்கோள்
 price_per_year	₹{amount}/ஆண்டு, வரி தவிர்த்து
 acct_pay_received	கட்டணம் பெறப்பட்டது — உங்கள் திட்டம் புதுப்பிக்கப்படுகிறது…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	கட்டணம் மறுக்கப்பட்டது அல்லது தோல்வியடைந்தது
 acct_pay_failed_detail	{detail}. உங்கள் திட்டம் மாறவில்லை.
 acct_checkout_closed	செக்அவுட் மூடப்பட்டது — எந்தக் கட்டணமும் முடியவில்லை. உங்கள் திட்டம் மாறவில்லை.
@@ -274,9 +289,10 @@ shop_prices_unpublished	இந்தத் தயாரிப்புக்க�
 shop_cart_cleared	கூடை அழிக்கப்பட்டது.
 plan_free_title	என்றும் இலவசம்
 plan_free_blurb	உங்கள் சாதனங்களில் முழு உள்ளூர்த் தயாரிப்பு. கிளவுட் கட்டணம் இல்லை.
-plan_steady_blurb	நேரடி கிளவுட் · 10 GB · குறைந்த அலைவரிசை
-plan_swift_blurb	நேரடி கிளவுட் · 25 GB · நடுத்தர அலைவரிசை
-plan_priority_blurb	நேரடி கிளவுட் · 50 GB · அதிகபட்ச நிலையான அலைவரிசை
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	தனிப்பயன்
 plan_custom_blurb	ஒப்புக்கொண்ட ஒதுக்கீடு & அலைவரிசை. மேற்கோள் Steady-ஐ விடக் குறைவாகவோ Priority-ஐ விட அதிகமாகவோ இருக்கலாம்.
 lang_search_placeholder	{n} மொழிகளில் தேடுங்கள்…

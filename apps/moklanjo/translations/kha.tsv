@@ -941,3 +941,17 @@ sel_copied	La kopi
 nav_loading	Dang load…
 print_head_dots	Ka jingshai ka print head (dot)
 print_head_dots_help	Ki dot ha ka jingshai ka thermal head — 384 ha ki bun ki printer 58 mm, 576 ha ki bun ki 80 mm, 832 ha ki lai ki 104 mm (kynmaw ia ka manual). Ha ESC/POS bad. Ka slip ba jait shai ka la pait ha ka shyntur ka head, em ka pynsngew ha ka line ba kiew. Suda: la pynkhreh kum ba la pynshai.
+settings_sec_sms	SMS local
+sms_local_help	Ha ka phone: plie SMS Gateway, ai lad ka app bathymmai, thoh ia ka code 6 digit. Ka Wi-Fi iwei. Lada ym don phone, SMS sah ha ka line bad ka counter trei lut.
+sms_local_code_ph	Code ai lad 6 digit
+sms_local_pair	Don ka phone
+sms_local_forget	Klet ia ka phone
+sms_local_unpaired	Ym don phone ba la don — SMS sah ha ka line
+sms_local_paired	La don: {url}
+sms_local_server_only	Don ka phone SMS ha ka device jong ka dukan
+sms_local_pairing	Dang wad ka phone ha Wi-Fi...
+sms_local_paired_ok	Ka phone la don. SMS ha ka line yn leit.
+sms_local_forgotten	La klet ka phone SMS. Ki khubor sah ha ka line.
+sms_local_bad_code	Thoh ia ka code 6 digit na SMS Gateway
+sms_local_busy	La dang wad ka phone
+sms_local_not_allowed	Phim lah ban kylla ia ka don SMS

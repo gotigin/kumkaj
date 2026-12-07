@@ -493,6 +493,7 @@ impl MatchEvent for App {
                 s.can_manage_team() || s.can_change_own_credentials()
             });
         }
+        self.handle_sms_buttons(cx, actions);
         if self.ui.button(cx, ids!(snack_secs_save)).clicked(actions) {
             let typed = self.ui.text_input(cx, ids!(snack_secs_input)).text();
             let result = (|| -> Result<String, String> {
@@ -1039,14 +1040,14 @@ impl MatchEvent for App {
                 if item.button(cx, ids!(pick)).clicked(actions) {
                     if let Some(id) = id.clone() {
                         if let Err(e) = self.activate_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }
                 if item.button(cx, ids!(remove)).clicked(actions) {
                     if let Some(id) = id {
                         if let Err(e) = self.delete_existing_server(cx, &id) {
-                            self.set_status(cx, e);
+                            self.show_refusal(cx, e);
                         }
                     }
                 }
@@ -2069,13 +2070,19 @@ impl MatchEvent for App {
                         store::CrmSegment::InactiveDays(days) => ("inactive", days, 0),
                         store::CrmSegment::TopSpenders(n) => ("top", 0, n),
                     };
-                    st.books_op(BooksOp::CrmCampaign {
+                    let msg = st.books_op(BooksOp::CrmCampaign {
                         kind: kind.to_string(),
                         inactive_days,
                         top_n,
                         body,
                         channel: channel.to_string(),
-                    })
+                    })?;
+                    if channel == "sms"
+                        && let Some(path) = st.store.as_ref().map(|s| s.db_path().to_path_buf())
+                    {
+                        sms_gateway::poke(&path);
+                    }
+                    Ok(msg)
                 })();
                 match result {
                     Ok(msg) => self.set_status(cx, msg),
@@ -5934,8 +5941,19 @@ impl MatchEvent for App {
                             .map(|c| c.phone.clone())
                     })
                     .unwrap_or_default();
-                let sms = notify::queue_sms_bill(&phone, &text);
-                let _ = store.queue_notify(&sms);
+                // The bill also waits as an SMS for the shop's phone — on the
+                // shop device only (a Client's own books are never drained),
+                // only when the sale has a customer phone, as plain text
+                // (print marks are for the printer), and once: a second tap
+                // while it still waits adds nothing.
+                if st.device_role != DeviceRole::Client && !phone.trim().is_empty() {
+                    let plain = crate::print_share::strip_kot_style_marks(&text).replace('\t', "  ");
+                    let sms = notify::queue_sms_bill(&phone, plain.trim());
+                    if !store.sms_already_waiting(&sms.to_addr, &sms.payload_json) {
+                        let _ = store.queue_notify(&sms);
+                    }
+                    sms_gateway::poke(store.db_path());
+                }
                 Ok(url)
             })();
             match result {
@@ -7414,8 +7432,12 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(wipe_data_btn)).clicked(actions) {
             match self.apply_owner_local_wipe(cx) {
-                Ok(msg) => self.set_status(cx, msg),
-                Err(e) => self.set_status(cx, e),
+                Ok(msg) => {
+                    // A refusal shown a moment ago (wrong / missing PIN) is answered.
+                    self.clear_snack(cx);
+                    self.set_status(cx, msg);
+                }
+                Err(e) => self.show_refusal(cx, e),
             }
         }
     }

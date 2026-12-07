@@ -13,13 +13,13 @@ pub use makepad_widgets;
 use crate::{
     books_op, business_day, cloud_api, cloud_auth, diag, domain, entity_template, fiscal, locale, local_servers,
     lan_images, menu_images, menu_templates, net, notify, phone, os_paper, precise, print_share, receipt_raster, schemes,
-    snack, startup, store, suggest, thumbs, upi_qr,
+    sms_gateway, snack, startup, store, suggest, thumbs, upi_qr,
 };
 #[cfg(not(target_os = "android"))]
 use kumkaj_tabiyat::{
     books_op, business_day, cloud_api, cloud_auth, diag, domain, entity_template, fiscal, locale, local_servers,
     lan_images, menu_images, menu_templates, net, notify, phone, os_paper, precise, print_share, receipt_raster, schemes,
-    snack, startup, store, suggest, thumbs, uninstall_wipe, upi_qr,
+    sms_gateway, snack, startup, store, suggest, thumbs, uninstall_wipe, upi_qr,
 };
 use snack::SnackKind;
 
@@ -118,6 +118,7 @@ include!("app/impl_06.rs");
 include!("app/app_template.rs");
 include!("app/impl_07.rs");
 include!("app/impl_08.rs");
+include!("app/sms_panel.rs");
 include!("helpers_image.rs");
 include!("app/chevrons.rs");
 include!("app/match_event.rs");
@@ -130,3 +131,4 @@ include!("shell_tests/menu_window_tests.rs");
 include!("shell_tests/info_help_layout_tests.rs");
 include!("shell_tests/sheet_press_tests.rs");
 include!("shell_tests/popup_tests.rs");
+include!("shell_tests/lock_cloud_sign_in_tests.rs");

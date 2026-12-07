@@ -923,3 +923,17 @@ bill_logo_solid	Hatã
 bill_logo_shaded	Kuarahy'ãme
 print_head_dots	Impresión akã pe (punto)
 print_head_dots_help	Punto akã térmico pe — 384 hetave 58 mm impresora-pe, 576 hetave 80 mm-pe, 832 ambue 104 mm-pe (ehecha manual). ESC/POS rehegua añoite. Papel pe ipe'aguive oñekorta akã rembe'ýpe, ndojeruréi hendápe pe línea oúva rehe. Nandi: ojeheja ojejapo haguáicha.
+settings_sec_sms	SMS tetãme
+sms_local_help	Pumbyryrépe: embojuruja SMS Gateway, emoneĩ app pyahu, ehai código 6 papapy. Wi-Fi peteĩnte. Pumbyrỹre ndojuajúiramo SMS opyta tapykuépe ha mostrador oku'e.
+sms_local_code_ph	Código moneĩ 6 papapy
+sms_local_pair	Embojuaju pumbyry
+sms_local_forget	Tesarái pumbyrýgui
+sms_local_unpaired	Ndaipóri pumbyry juajúva — SMS opyta tapykuépe
+sms_local_paired	Ojuaju: {url}
+sms_local_server_only	Embojuaju pumbyry SMS tembipuru ñemuháme
+sms_local_pairing	Oheka pumbyry Wi-Fi-pe...
+sms_local_paired_ok	Pumbyry ojuaju. SMS tapykuépe ohóta.
+sms_local_forgotten	Pumbyry SMS tesaráipe. Marandu opyta tapykuépe.
+sms_local_bad_code	Ehai código 6 papapy SMS Gateway-gui
+sms_local_busy	Ohekáma pumbyry
+sms_local_not_allowed	Ndaikatúi emoambue juaju SMS

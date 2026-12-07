@@ -923,3 +923,17 @@ bill_logo_solid	Gaty
 bill_logo_shaded	Kölegeli
 print_head_dots	Çap kellesiniň ini (nokat)
 print_head_dots_help	Termo kellesiniň ini boýunça nokatlar — 58 mm printerleriň köpüsinde 384, 80 mm-iň köpüsinde 576, käbir 104 mm-de 832 (gollanmasyna serediň). Diňe ESC/POS üçin. Has giň çek kellesiniň gyrasynda kesilýär, indiki setire geçirilmeýär. Boş: çekilişi ýaly iberilýär.
+settings_sec_sms	Ýerli SMS
+sms_local_help	Telefonda: SMS Gateway açyň, täze programma rugsat beriň, 6 sanly kody ýazyň. Şol bir Wi-Fi. Telefon birikdirilmedik bolsa SMS nobatda galýar, kassa dowam edýär.
+sms_local_code_ph	6 sanly rugsat kody
+sms_local_pair	Telefony birikdir
+sms_local_forget	Telefony ýatdan çykar
+sms_local_unpaired	Telefon birikdirilmedi — SMS nobatda
+sms_local_paired	Birikdirildi: {url}
+sms_local_server_only	SMS telefonyny dükan enjamynda birikdiriň
+sms_local_pairing	Telefon Wi-Fi-de gözlenýär...
+sms_local_paired_ok	Telefon birikdirildi. Nobatdaky SMS gider.
+sms_local_forgotten	SMS telefony ýatdan çykaryldy. Habarlar nobatda galýar.
+sms_local_bad_code	SMS Gateway-den 6 sanly kody ýazyň
+sms_local_busy	Telefon eýýäm gözlenýär
+sms_local_not_allowed	SMS birikmesini üýtgetmäge rugsat ýok

@@ -827,6 +827,8 @@ virtual_width_mm	Virtuaalinen leveys (mm)
 virtual_length_mm	Virtuaalinen pituus (mm)
 reported_width_mm	Ilmoitettu leveys (mm)
 reported_length_mm	Ilmoitettu pituus (mm)
+print_head_dots	Tulostuspään leveys (pistettä)
+print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.
 reported_paper	Ilmoitettu: {paper}
 virtual_paper	Virtuaalinen: {paper}
 printer_paper_help	Ilmoitettu on paperi, jolle tämän tulostimen ajuri on asetettu; sovellus vain lukee sen, ja “Ei ole” tarkoittaa, ettei ole ajuria, jolta kysyä. Virtuaalinen on paperi, jonka sanot olevan oikeasti tulostimessa, millimetreinä; tyhjä pituus tarkoittaa rullaa. Tulostin tulostaa omalle paperilleen; virtuaalinen paperi kertoo sovellukselle, kuinka suuri osa siitä on oikeaa paperia – esikatselua, sivun pituutta ja kuitin paikkaa varten. Etsi tulostimet täyttää tyhjän virtuaalisen paperin eikä koskaan muuta itse asettamaasi.
@@ -944,6 +946,26 @@ duress_on	Hätäavauksen PIN on päällä
 duress_off	Hätäavauksen PIN on pois
 duress_saved	Hätäavauksen PIN tallennettu
 duress_cleared	Hätäavauksen PIN poistettu käytöstä
+duress_cloud_heading	Palvelimen hätäkirjautuminen (vain omistaja)
+duress_cloud_help	Sama hiljainen tyhjennys kuin hätä-PIN:ssä, pilven / palvelimen käyttäjätunnukselle ja salasanalle. Jos tätä kirjautumista käytetään Yhdistä-kohdassa, kauppakirjat tyhjennetään ilman kysymystä ja kirjautuminen näyttää onnistuneen. Ei saa olla sama kuin tavallinen pilvisähköpostisi tai henkilökunnan kirjautumiset.
+duress_cloud_user_ph	Hätäkäyttäjätunnus tai sähköposti
+duress_cloud_password_ph	Hätäsalasana (6+)
+duress_cloud_confirm_ph	Kirjoita salasana uudelleen
+save_duress_cloud	Tallenna palvelimen hätäkirjautuminen
+clear_duress_cloud	Poista palvelimen hätäkirjautuminen käytöstä
+duress_cloud_on	Palvelimen hätäkirjautuminen on päällä
+duress_cloud_off	Palvelimen hätäkirjautuminen on pois päältä
+duress_cloud_saved	Palvelimen hätäkirjautuminen tallennettu
+duress_cloud_cleared	Palvelimen hätäkirjautuminen poistettu käytöstä
+cloud_wipe_policy_heading	Pilvi varmuuskopion tyhjennyksen jälkeen
+cloud_wipe_policy_help	Vain tarkoituksellista Tyhjennä historia / Liiketiedot -toimintoa varten — ei hätäavaukseen. Säilytä pilvi ja kysy ennen palautusta; säilytä pilvi ja palauta automaattisesti; tai poista tämän kaupan pilvipäiväkirja (kirjoita DELETE CLOUD tyhjennettäessä).
+cloud_wipe_pause	Säilytä pilvi · kysy
+cloud_wipe_auto	Säilytä pilvi · palauta
+cloud_wipe_delete	Poista myös pilvi
+cloud_wipe_confirm_ph	Kirjoita DELETE CLOUD, jos poistat pilven
+cloud_restore_btn	Palauta pilvestä
+cloud_fresh_btn	Aloita uusi kauppa
+cloud_wipe_policy_saved	Pilven tyhjennyskäytäntö tallennettu
 upi_amount_ph	UPI-summa
 void	Mitätöi
 write_off_ap	Kirjaa AP pois
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Tuotemallit
 items_tmpl_help	Ruoat, kategoriat ja kuvat ruokalistallesi. Myymälän asetukset ja henkilökunta pysyvät ennallaan.
 public_tmpl_help	Aloitusruokalistat, jotka kuka tahansa voi ladata. Internet tarvitaan kerran.
 private_tmpl_help	Asiakasruokalistat, jotka avataan Khaynjo-yhteyshenkilösi 12-numeroisella koodilla.
-print_head_dots	Tulostuspään leveys (pistettä)
-print_head_dots_help	Pisteitä lämpöpään poikki — 384 useimmissa 58 mm:n tulostimissa, 576 useimmissa 80 mm:n, 832 joissakin 104 mm:n (katso käyttöohje). Vain ESC/POS:lle. Leveämpi kuitti leikataan pään reunasta eikä rivity seuraavalle riville. Tyhjä: lähetetään sellaisena kuin se on piirretty.
+settings_sec_sms	Paikallinen SMS
+sms_local_help	Puhelimessa: avaa SMS Gateway, salli uusi sovellus ja kirjoita 6-numeroinen koodi. Sama Wi-Fi. Ilman puhelinta SMS jää jonoon ja tiski jatkaa.
+sms_local_code_ph	6-numeroinen sallimiskoodi
+sms_local_pair	Parita puhelin
+sms_local_forget	Unohda puhelin
+sms_local_unpaired	Ei paritettua puhelinta — SMS jää jonoon
+sms_local_paired	Paritettu: {url}
+sms_local_server_only	Parita SMS-puhelin myymälän laitteessa
+sms_local_pairing	Etsitään puhelinta Wi-Fi-verkosta...
+sms_local_paired_ok	Puhelin paritettu. Jonossa oleva SMS lähtee.
+sms_local_forgotten	SMS-puhelin unohdettu. Viestit jäävät jonoon.
+sms_local_bad_code	Kirjoita 6-numeroinen koodi SMS Gatewaysta
+sms_local_busy	Puhelinta etsitään jo
+sms_local_not_allowed	SMS-paritusta ei saa muuttaa

@@ -207,6 +207,20 @@ shop_clear	ရှင်း​ရန်
 shop_checkout_hint	ငွေချေ​ခြင်း​သည် သင့်​ကို အ​ကော​င့်​တွင် ဝင်​ရောက်​စေ​ပြီး​နောက် ငွေ​ပေးချေ​မှု စတင်သည်။
 acct_billing_hint	နှစ်စဉ် အစီအစဉ်​များ — ငွေချေ​ချိန်​တွင် ငွေ​ပေးချေ​မှု​ဂိတ်​က အခွန်​ထည့်သည်။ စက်​ပေါ်​တွင် သုံး​ခြင်း​သည် အမြဲတမ်း အခမဲ့ ဖြစ်သည်။ စိတ်ကြိုက် အစီအစဉ်​သည် ဈေးနှုန်း​အဆိုပြု​ချက် ဖြစ်သည် (Steady ထက် နည်း​နိုင်​သလို Priority ထက်​လည်း များ​နိုင်သည်)။
 shop_cloud_plans	Cloud အစီအစဉ်​များ
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	ပူးပေါင်း ဝင်​ရောက်​မှု
 acct_err_invalid_email	မှန်ကန်​သော အီး​မေး​လ်​လိပ်စာ ထည့်​ပါ။
 acct_err_weak_password	အနည်းဆုံး စာလုံး 6 လုံး​ပါ​သော စကားဝှက် သုံး​ပါ။
@@ -235,6 +249,7 @@ acct_billing_off	Cloud API တွင် ငွေ​တောင်းခံ​�
 price_quote	ဈေးနှုန်း​အဆို
 price_per_year	₹{amount}/နှစ်၊ အခွန်​မ​ပါ
 acct_pay_received	ငွေ​လက်ခံ​ရရှိ​ပြီ — သင့်​အစီအစဉ်​ကို အပ်​ဒိတ်​လုပ်​နေသည်…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	ငွေ​ပေးချေ​မှု ငြင်းပယ်​ခံ​ရ​သည် သို့မဟုတ် မ​အောင်မြင်​ပါ
 acct_pay_failed_detail	{detail}။ သင့်​အစီအစဉ် မ​ပြောင်းလဲ​ပါ။
 acct_checkout_closed	ငွေချေ​ခြင်း ပိတ်​လိုက်​သည် — ငွေ​ပေးချေ​မှု မ​ပြီး​ပါ။ သင့်​အစီအစဉ် မ​ပြောင်းလဲ​ပါ။
@@ -274,9 +289,10 @@ shop_prices_unpublished	ဤ​ထုတ်ကုန်​အတွက် ကိ�
 shop_cart_cleared	ဈေး​ခြင်း ရှင်း​ပြီး။
 plan_free_title	အမြဲတမ်း အခမဲ့
 plan_free_blurb	သင့်​စက်​များ​ပေါ်​တွင် ထုတ်ကုန် အပြည့်အစုံ။ Cloud အခကြေးငွေ မ​ရှိ။
-plan_steady_blurb	တိုက်ရိုက် Cloud · 10 GB · bandwidth နိမ့်
-plan_swift_blurb	တိုက်ရိုက် Cloud · 25 GB · bandwidth အလယ်အလတ်
-plan_priority_blurb	တိုက်ရိုက် Cloud · 50 GB · အမြင့်​ဆုံး စံ bandwidth
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	စိတ်ကြိုက်
 plan_custom_blurb	သဘောတူ​ထား​သော ပမာဏ​နှင့် bandwidth။ ဈေးနှုန်း​အဆို​သည် Steady ထက် နည်း​နိုင်​သလို Priority ထက်​လည်း များ​နိုင်သည်။
 lang_search_placeholder	ဘာသာစကား {n} မျိုး​ထဲ​မှ ရှာ​ပါ…

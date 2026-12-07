@@ -827,6 +827,8 @@ virtual_width_mm	Sanal genişlik (mm)
 virtual_length_mm	Sanal uzunluk (mm)
 reported_width_mm	Bildirilen genişlik (mm)
 reported_length_mm	Bildirilen uzunluk (mm)
+print_head_dots	Yazdırma başlığı genişliği (nokta)
+print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.
 reported_paper	Bildirilen: {paper}
 virtual_paper	Sanal: {paper}
 printer_paper_help	Bildirilen, bu yazıcının sürücüsünün ayarlı olduğu kâğıttır; uygulama onu yalnızca okur ve “Yok”, sorulacak bir sürücü olmadığı anlamına gelir. Sanal, yazıcıda gerçekten bulunduğunu söylediğiniz kâğıttır, mm cinsinden; boş uzunluk rulodur. Yazıcı kendi kâğıdına basar; sanal kâğıt uygulamaya bunun ne kadarının gerçek kâğıt olduğunu söyler: önizleme, sayfa uzunluğu ve fişin yeri için. Yazıcıları bul, boş sanal kâğıdı doldurur ve sizin ayarladığınızı asla değiştirmez.
@@ -944,6 +946,26 @@ duress_on	Acil kilit açma PIN'i açık
 duress_off	Acil kilit açma PIN'i kapalı
 duress_saved	Acil kilit açma PIN'i kaydedildi
 duress_cleared	Acil kilit açma PIN'i kapatıldı
+duress_cloud_heading	Acil sunucu girişi (yalnızca sahip)
+duress_cloud_help	Acil PIN ile aynı sessiz silme; bulut / sunucu kullanıcı adı ve parolası için. Bu giriş Bağlan (Connect) sırasında kullanılırsa, ticari defterler sorulmadan silinir ve giriş başarılı görünür. Normal bulut e-postanızla veya personel girişleriyle aynı olmamalıdır.
+duress_cloud_user_ph	Acil kullanıcı adı veya e-posta
+duress_cloud_password_ph	Acil parola (6+)
+duress_cloud_confirm_ph	Parolayı yeniden yazın
+save_duress_cloud	Acil sunucu girişini kaydet
+clear_duress_cloud	Acil sunucu girişini kapat
+duress_cloud_on	Acil sunucu girişi açık
+duress_cloud_off	Acil sunucu girişi kapalı
+duress_cloud_saved	Acil sunucu girişi kaydedildi
+duress_cloud_cleared	Acil sunucu girişi kapatıldı
+cloud_wipe_policy_heading	Yedek silindikten sonra bulut
+cloud_wipe_policy_help	Yalnızca bilerek yapılan Geçmişi temizle / İş kayıtları için — acil kilit açma için değil. Bulutu koru ve geri yüklemeden önce sor; bulutu koru ve otomatik geri yükle; ya da bu dükkanın bulut günlüğünü sil (silerken DELETE CLOUD yazın).
+cloud_wipe_pause	Bulutu koru · sor
+cloud_wipe_auto	Bulutu koru · geri yükle
+cloud_wipe_delete	Bulutu da sil
+cloud_wipe_confirm_ph	Bulutu siliyorsanız DELETE CLOUD yazın
+cloud_restore_btn	Buluttan geri yükle
+cloud_fresh_btn	Yeni dükkanla başla
+cloud_wipe_policy_saved	Bulut silme ilkesi kaydedildi
 upi_amount_ph	UPI tutarı
 void	İptal et
 write_off_ap	AP zarara yaz
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Ürün şablonları
 items_tmpl_help	Menünüz için yemekler, kategoriler ve fotoğraflar. Mağaza ayarları ve personel olduğu gibi kalır.
 public_tmpl_help	Herkesin indirebileceği başlangıç menüleri. Bir kez internet gerekir.
 private_tmpl_help	Khaynjo bağlantınızdan gelen 12 haneli kodla korunan müşteri menüleri.
-print_head_dots	Yazdırma başlığı genişliği (nokta)
-print_head_dots_help	Termal başlık boyunca nokta sayısı — çoğu 58 mm yazıcıda 384, çoğu 80 mm'de 576, bazı 104 mm'lerde 832 (kılavuzuna bakın). Yalnızca ESC/POS için. Daha geniş bir fiş, sonraki satıra sarılmak yerine başlığın kenarında kesilir. Boş: çizildiği gibi gönderilir.
+settings_sec_sms	Yerel SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni uygulamaya izin verin, 6 haneli kodu yazın. Aynı Wi-Fi. Telefon eşlenmezse SMS kuyrukta kalır, kasa çalışmaya devam eder.
+sms_local_code_ph	6 haneli izin kodu
+sms_local_pair	Telefonu eşle
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Eşlenmiş telefon yok — SMS kuyrukta kalır
+sms_local_paired	Eşlendi: {url}
+sms_local_server_only	SMS telefonunu dükkan cihazında eşleyin
+sms_local_pairing	Telefon Wi-Fi'de aranıyor...
+sms_local_paired_ok	Telefon eşlendi. Kuyruktaki SMS gidecek.
+sms_local_forgotten	SMS telefonu unutuldu. İletiler kuyrukta kalır.
+sms_local_bad_code	SMS Gateway'deki 6 haneli kodu yazın
+sms_local_busy	Telefon zaten aranıyor
+sms_local_not_allowed	SMS eşlemesi değiştirilemez

@@ -935,3 +935,17 @@ bill_logo_solid	Pełne
 bill_logo_shaded	Cieniowane
 print_head_dots	Szerokość głowicy drukującej (punkty)
 print_head_dots_help	Punkty na szerokość głowicy termicznej — 384 w większości drukarek 58 mm, 576 w większości 80 mm, 832 w niektórych 104 mm (patrz instrukcja). Tylko dla ESC/POS. Szerszy paragon jest obcinany na krawędzi głowicy zamiast zawijać się do następnego wiersza. Puste: wysyłany tak, jak narysowany.
+settings_sec_sms	Lokalny SMS
+sms_local_help	W telefonie: otwórz SMS Gateway, zezwól nowej aplikacji i wpisz 6-cyfrowy kod. To samo Wi-Fi. Bez telefonu SMS zostaje w kolejce, a lada działa dalej.
+sms_local_code_ph	6-cyfrowy kod zezwolenia
+sms_local_pair	Sparuj telefon
+sms_local_forget	Zapomnij telefon
+sms_local_unpaired	Brak sparowanego telefonu — SMS zostaje w kolejce
+sms_local_paired	Sparowano: {url}
+sms_local_server_only	Sparuj telefon SMS na urządzeniu sklepu
+sms_local_pairing	Szukam telefonu w Wi-Fi...
+sms_local_paired_ok	Telefon sparowany. SMS z kolejki wyjdzie.
+sms_local_forgotten	Telefon SMS zapomniany. Wiadomości zostają w kolejce.
+sms_local_bad_code	Wpisz 6-cyfrowy kod z SMS Gateway
+sms_local_busy	Telefon jest już szukany
+sms_local_not_allowed	Nie wolno zmieniać parowania SMS

@@ -29,12 +29,15 @@ Support: [support@gotigin.com](mailto:support@gotigin.com)
 
 ## What the current paid cloud plan means
 
-Steady, Swift, Priority, Custom, and other paid Moklanjo cloud plans are
-**prepaid for the stated term**. Unless mandatory law requires otherwise,
-that purchase is not unwound mid-term by a self-serve cancel or automatic
-refund. You keep the cloud entitlement you paid for through that term
-(subject to the Moklanjo / Kumkaj terms and documented grace or end-of-term
-steps on the account / cloud docs).
+Paid Moklanjo cloud (configured live cloud with quota + speed + included
+dedicated support), support-only, Custom, and similar prepaid Moklanjo
+cloud purchases are **prepaid for the stated term**. Commercial shape:
+[`CLOUD.md`](CLOUD.md) / [`docs/CLOUD_PLANS.md`](../../../docs/CLOUD_PLANS.md).
+Unless mandatory law requires otherwise, that purchase is not unwound
+mid-term by a self-serve cancel or automatic refund. You keep the
+entitlement you paid for through that term (subject to the Moklanjo /
+Kumkaj terms and documented grace or end-of-term steps on the account /
+cloud docs).
 
 Checkout may use Paddle or another partner shown at payment; their
 receipt and any binding consumer rules for that checkout apply to that buy.

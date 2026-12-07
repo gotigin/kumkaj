@@ -35,14 +35,15 @@ impl MailConfig {
         Self {
             enabled,
             from: std::env::var("MAIL_FROM").unwrap_or_else(|_| "noreply@khaynjo.com".into()),
-            company_name: std::env::var("MAIL_COMPANY_NAME").unwrap_or_else(|_| {
-                "GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED".into()
-            }),
+            company_name: std::env::var("MAIL_COMPANY_NAME")
+                .unwrap_or_else(|_| "GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED".into()),
             brand_name: std::env::var("MAIL_BRAND_NAME").unwrap_or_else(|_| "Kumkaj".into()),
             product_name: std::env::var("MAIL_PRODUCT_NAME").unwrap_or_else(|_| "Khaynjo".into()),
             account_url: std::env::var("MAIL_ACCOUNT_URL")
                 .unwrap_or_else(|_| "https://khaynjo.com/account".into()),
-            smtp_url: std::env::var("MAIL_SMTP_URL").ok().filter(|s| !s.is_empty()),
+            smtp_url: std::env::var("MAIL_SMTP_URL")
+                .ok()
+                .filter(|s| !s.is_empty()),
         }
     }
 }
@@ -96,9 +97,7 @@ async fn send_smtp(
         .from
         .parse()
         .map_err(|e| format!("invalid MAIL_FROM: {e}"))?;
-    let to_mb: Mailbox = to
-        .parse()
-        .map_err(|e| format!("invalid recipient: {e}"))?;
+    let to_mb: Mailbox = to.parse().map_err(|e| format!("invalid recipient: {e}"))?;
     let email = Message::builder()
         .from(from)
         .to(to_mb)

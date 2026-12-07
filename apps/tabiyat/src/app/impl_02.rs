@@ -429,10 +429,37 @@ fn paint_submit_busy_chrome(&mut self, cx: &mut Cx) {
         self.sync_chrome(cx);
     }
 
+    /// The lock screen's cloud fields are one set for the whole install.
+    /// Another shop was opened: all three are emptied — what was typed for
+    /// the previous shop's sign-in does not stay on this shop's lock screen.
+    /// A sign-in ended (answered or cancelled), someone was let in or the
+    /// till locked: the password is emptied; the e-mail stays.
+    fn empty_stale_lock_cloud_fields(&mut self, cx: &mut Cx) {
+        let (all, password) = {
+            let mut st = app_state().lock().unwrap();
+            (
+                std::mem::take(&mut st.lock_cloud_fields_stale),
+                std::mem::take(&mut st.lock_cloud_password_stale),
+            )
+        };
+        if all {
+            for field in [
+                ids!(lock_cloud_name),
+                ids!(lock_cloud_email),
+                ids!(lock_cloud_password),
+            ] {
+                self.ui.text_input(cx, field).set_text(cx, "");
+            }
+        } else if password {
+            self.ui.text_input(cx, ids!(lock_cloud_password)).set_text(cx, "");
+        }
+    }
+
     /// Chrome for the current screen. After an unlock, the landing then
     /// runs as a tap on its nav item would (`unlocked_home_from`): Day
     /// close loads its figures, Books its overview, a Settings section opens.
     fn sync_chrome(&mut self, cx: &mut Cx) {
+        self.empty_stale_lock_cloud_fields(cx);
         self.sync_chrome_body(cx);
         let tab = {
             let mut st = app_state().lock().unwrap();

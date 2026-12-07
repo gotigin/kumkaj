@@ -941,3 +941,17 @@ sel_copied	Kopeeritud
 nav_loading	Laadimine…
 print_head_dots	Prindipea laius (punkti)
 print_head_dots_help	Punkte termopea laiuses — 384 enamikul 58 mm printeritest, 576 enamikul 80 mm printeritest, 832 mõnel 104 mm printeril (vt juhendit). Ainult ESC/POS jaoks. Laiem tšekk lõigatakse pea servas, mitte ei murta järgmisele reale. Tühi: saadetakse nii, nagu joonistatud.
+settings_sec_sms	Kohalik SMS
+sms_local_help	Telefonis: avage SMS Gateway, lubage uus rakendus, sisestage 6-kohaline kood. Sama Wi-Fi. Ilma telefonita jääb SMS järjekorda ja lett töötab edasi.
+sms_local_code_ph	6-kohaline lubakood
+sms_local_pair	Seo telefon
+sms_local_forget	Unusta telefon
+sms_local_unpaired	Telefoni pole seotud — SMS jääb järjekorda
+sms_local_paired	Seotud: {url}
+sms_local_server_only	Siduge SMS-telefon poe seadmes
+sms_local_pairing	Otsin telefoni Wi-Fi võrgust...
+sms_local_paired_ok	Telefon on seotud. Järjekorras olev SMS saadetakse.
+sms_local_forgotten	SMS-telefon on unustatud. Sõnumid jäävad järjekorda.
+sms_local_bad_code	Sisestage SMS Gateway 6-kohaline kood
+sms_local_busy	Telefoni juba otsitakse
+sms_local_not_allowed	SMS-i sidumist ei tohi muuta

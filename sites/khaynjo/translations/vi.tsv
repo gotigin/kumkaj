@@ -207,6 +207,20 @@ shop_clear	Xóa
 shop_checkout_hint	Thanh toán sẽ đăng nhập bạn vào Tài khoản, rồi bắt đầu trả tiền.
 acct_billing_hint	Gói theo năm — cổng thanh toán cộng thuế khi thanh toán. Dùng trên máy vẫn miễn phí mãi mãi. Gói tùy chỉnh là báo giá (có thể thấp hơn Steady hoặc cao hơn Priority).
 shop_cloud_plans	Gói đám mây
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Đăng nhập liên kết
 acct_err_invalid_email	Nhập địa chỉ email hợp lệ.
 acct_err_weak_password	Dùng mật khẩu có ít nhất 6 ký tự.
@@ -235,6 +249,7 @@ acct_billing_off	Tính phí chưa được bật trên API đám mây.
 price_quote	Báo giá
 price_per_year	₹{amount}/năm chưa thuế
 acct_pay_received	Đã nhận thanh toán — đang làm mới gói của bạn…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Thanh toán bị từ chối hoặc thất bại
 acct_pay_failed_detail	{detail}. Gói của bạn không thay đổi.
 acct_checkout_closed	Đã đóng thanh toán — chưa có khoản nào được trả. Gói của bạn giữ nguyên.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Sản phẩm này chưa công bố giá tự mua. Hãy y
 shop_cart_cleared	Đã xóa giỏ hàng.
 plan_free_title	Miễn phí mãi mãi
 plan_free_blurb	Sản phẩm đầy đủ chạy trên thiết bị của bạn. Không có phí đám mây.
-plan_steady_blurb	Đám mây trực tuyến · 10 GB · băng thông thấp
-plan_swift_blurb	Đám mây trực tuyến · 25 GB · băng thông trung bình
-plan_priority_blurb	Đám mây trực tuyến · 50 GB · băng thông tiêu chuẩn cao nhất
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Tùy chỉnh
 plan_custom_blurb	Dung lượng và băng thông theo thỏa thuận. Báo giá có thể thấp hơn Steady hoặc cao hơn Priority.
 lang_search_placeholder	Tìm trong {n} ngôn ngữ…

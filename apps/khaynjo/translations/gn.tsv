@@ -827,6 +827,8 @@ virtual_width_mm	Pe virtual (mm)
 virtual_length_mm	Puku virtual (mm)
 reported_width_mm	Pe oñemombe'úva (mm)
 reported_length_mm	Puku oñemombe'úva (mm)
+print_head_dots	Impresión akã pe (punto)
+print_head_dots_help	Punto akã térmico pe — 384 hetave 58 mm impresora-pe, 576 hetave 80 mm-pe, 832 ambue 104 mm-pe (ehecha manual). ESC/POS rehegua añoite. Papel pe ipe'aguive oñekorta akã rembe'ýpe, ndojeruréi hendápe pe línea oúva rehe. Nandi: ojeheja ojejapo haguáicha.
 reported_paper	Oñemombe'úva: {paper}
 virtual_paper	Papel virtual: {paper}
 printer_paper_help	Oñemombe'úva ha'e pe kuatia ko impresora driver oñemboguapyhápe; app omoñe'ẽnte upéva, ha N/A he'ise ndaipóri driver oñeporandu hag̃ua. Virtual ha'e pe kuatia nde eréva oĩha añetehápe impresora-pe, mm-pe; puku nandi ha'e jere. Impresora oimprimi ikuatia teépe; kuatia virtual omombe'u app-pe mboýpa upévagui kuatia añetegua, vista previa, togue pukukue ha comprobante renda rehehápe. Eheka umi impresora omyenyhẽ kuatia virtual nandi ha araka'eve nomoambuéi pe nde remboguapy va'ekue.
@@ -944,6 +946,26 @@ duress_on	Desbloqueo de emergencia PIN oĩma
 duress_off	Desbloqueo de emergencia PIN oñembogue
 duress_saved	Desbloqueo de emergencia PIN oñeñongatu
 duress_cleared	Desbloqueo de emergencia PIN oñembogue
+duress_cloud_heading	Servidor-pe emergencia eikehaguã (Ijára añoite)
+duress_cloud_help	Peteĩcha ñemboguejy kirirĩ emergencia PIN ndive, cloud / servidor réra ha ñe’ẽñemi rehegua. Ojeporu ramo ko eikehaguã Connect-pe, umi kuatia mba’e ñemuha oñembogue ndojeporandúi ha eikehaguã ojehecha ojejapo porãha. Ndoikói oĩ peteĩcha nde cloud email tavaguasu térã staff eikehaguã ndive.
+duress_cloud_user_ph	Emergencia réra térã email
+duress_cloud_password_ph	Emergencia ñe’ẽñemi (6+)
+duress_cloud_confirm_ph	Ehai jey ñe’ẽñemi
+save_duress_cloud	Eñongatu servidor emergencia eikehaguã
+clear_duress_cloud	Embogue servidor emergencia eikehaguã
+duress_cloud_on	Servidor emergencia eikehaguã oĩma
+duress_cloud_off	Servidor emergencia eikehaguã oñembogue
+duress_cloud_saved	Servidor emergencia eikehaguã oñeñongatu
+duress_cloud_cleared	Servidor emergencia eikehaguã oñembogue
+cloud_wipe_policy_heading	Cloud Jekopytyjoja ñemboguejy rire
+cloud_wipe_policy_help	Ojejapo hag̃ua añoite Emopotĩ tembiasakue / Umi registro empresarial — ndaha’éi emergencia desbloqueo. Eheja cloud ha eporandu emoĩjey mboyve; eheja cloud ha emoĩjey automático; térã emboguete ko tenda cloud rembiasakue (ehai DELETE CLOUD eipe’aséramo).
+cloud_wipe_pause	Eheja cloud · eporandu
+cloud_wipe_auto	Eheja cloud · emoĩjey
+cloud_wipe_delete	Emboguete cloud avei
+cloud_wipe_confirm_ph	Ehai DELETE CLOUD emboguete haguã cloud
+cloud_restore_btn	Emoĩjey cloud-gui
+cloud_fresh_btn	Eñepyrũ tenda pyahu
+cloud_wipe_policy_saved	Cloud ñemboguejy mba’e’apo oñeñongatu
 upi_amount_ph	UPI monto rehegua
 void	Anula
 write_off_ap	Ohai AP-gui
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Mba'e techaukaha
 items_tmpl_help	Tembi'u, mba'e jehaipy ha ta'anga ne menu-pe guarã. Tenda ñemboheko ha mba'apoharakuéra opyta ojeguáicha.
 public_tmpl_help	Menu ñepyrũrã oimeraẽva ikatúva omboguejy. Oikotevẽ internet peteĩ jey.
 private_tmpl_help	Cliente menu oñeñongatúva 12 papapy código rehe ne Khaynjo kuatiápe guive.
-print_head_dots	Impresión akã pe (punto)
-print_head_dots_help	Punto akã térmico pe — 384 hetave 58 mm impresora-pe, 576 hetave 80 mm-pe, 832 ambue 104 mm-pe (ehecha manual). ESC/POS rehegua añoite. Papel pe ipe'aguive oñekorta akã rembe'ýpe, ndojeruréi hendápe pe línea oúva rehe. Nandi: ojeheja ojejapo haguáicha.
+settings_sec_sms	SMS tetãme
+sms_local_help	Pumbyryrépe: embojuruja SMS Gateway, emoneĩ app pyahu, ehai código 6 papapy. Wi-Fi peteĩnte. Pumbyrỹre ndojuajúiramo SMS opyta tapykuépe ha mostrador oku'e.
+sms_local_code_ph	Código moneĩ 6 papapy
+sms_local_pair	Embojuaju pumbyry
+sms_local_forget	Tesarái pumbyrýgui
+sms_local_unpaired	Ndaipóri pumbyry juajúva — SMS opyta tapykuépe
+sms_local_paired	Ojuaju: {url}
+sms_local_server_only	Embojuaju pumbyry SMS tembipuru ñemuháme
+sms_local_pairing	Oheka pumbyry Wi-Fi-pe...
+sms_local_paired_ok	Pumbyry ojuaju. SMS tapykuépe ohóta.
+sms_local_forgotten	Pumbyry SMS tesaráipe. Marandu opyta tapykuépe.
+sms_local_bad_code	Ehai código 6 papapy SMS Gateway-gui
+sms_local_busy	Ohekáma pumbyry
+sms_local_not_allowed	Ndaikatúi emoambue juaju SMS

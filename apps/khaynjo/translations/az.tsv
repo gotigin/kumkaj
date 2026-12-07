@@ -827,6 +827,8 @@ virtual_width_mm	Virtual en (mm)
 virtual_length_mm	Virtual uzunluq (mm)
 reported_width_mm	Bildirilən en (mm)
 reported_length_mm	Bildirilən uzunluq (mm)
+print_head_dots	Çap başlığının eni (nöqtə)
+print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.
 reported_paper	Bildirilən: {paper}
 virtual_paper	Virtual kağız: {paper}
 printer_paper_help	Bildirilən bu printerin sürücüsünün qurulduğu kağızdır; tətbiq onu yalnız oxuyur, «Yoxdur» isə soruşulacaq sürücünün olmadığını bildirir. Virtual printerdə həqiqətən olduğunu dediyiniz kağızdır, mm ilə; boş uzunluq rulon deməkdir. Printer öz kağızına çap edir; virtual kağız tətbiqə onun nə qədərinin həqiqi kağız olduğunu bildirir: önizləmə, səhifə uzunluğu və çekin yeri üçün. Printerləri tap boş virtual kağızı doldurur və sizin təyin etdiyinizi heç vaxt dəyişmir.
@@ -944,6 +946,26 @@ duress_on	Fövqəladə kilid PIN-i açıqdır
 duress_off	Fövqəladə kilid PIN-i bağlıdır
 duress_saved	Fövqəladə kilid PIN-i saxlandı
 duress_cleared	Fövqəladə kilid PIN-i söndürüldü
+duress_cloud_heading	Fövqəladə server girişi (yalnız Sahib)
+duress_cloud_help	Fövqəladə PIN ilə eyni səssiz silmə, bulud / server istifadəçi adı və parolu üçün. Bu giriş Qoşulda istifadə olunarsa, ticarət kitabları heç bir sorğu olmadan silinir və giriş uğurlu görünür. Adi bulud e-poçtunuz və ya işçi girişlərinizlə eyni olmamalıdır.
+duress_cloud_user_ph	Fövqəladə istifadəçi adı və ya e-poçt
+duress_cloud_password_ph	Fövqəladə parol (6+)
+duress_cloud_confirm_ph	Parolu yenidən yazın
+save_duress_cloud	Fövqəladə server girişini saxla
+clear_duress_cloud	Fövqəladə server girişini söndür
+duress_cloud_on	Fövqəladə server girişi açıqdır
+duress_cloud_off	Fövqəladə server girişi bağlıdır
+duress_cloud_saved	Fövqəladə server girişi saxlandı
+duress_cloud_cleared	Fövqəladə server girişi söndürüldü
+cloud_wipe_policy_heading	Ehtiyat nüsxədən silmədən sonra bulud
+cloud_wipe_policy_help	Yalnız qəsdən edilən Tarixçəni təmizlə / Biznes qeydləri üçün — fövqəladə kilid açma üçün deyil. Buludu saxlayın və bərpadan əvvəl soruşun; buludu saxlayın və avtomatik bərpa edin; ya da bu mağazanın bulud gündəliyini silin (silərkən DELETE CLOUD yazın).
+cloud_wipe_pause	Buludu saxla · soruş
+cloud_wipe_auto	Buludu saxla · bərpa et
+cloud_wipe_delete	Buludu da sil
+cloud_wipe_confirm_ph	Buludu silirsinizsə DELETE CLOUD yazın
+cloud_restore_btn	Buluddan bərpa et
+cloud_fresh_btn	Yeni mağaza ilə başla
+cloud_wipe_policy_saved	Bulud silmə siyasəti saxlandı
 upi_amount_ph	UPI məbləği
 void	Etibarsız et
 write_off_ap	AP-ni hesabdan sil
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Məhsul şablonları
 items_tmpl_help	Menyunuz üçün yeməklər, kateqoriyalar və şəkillər. Mağaza ayarları və işçilər olduğu kimi qalır.
 public_tmpl_help	Hər kəsin endirə biləcəyi başlanğıc menyular. Bir dəfə internet lazımdır.
 private_tmpl_help	Khaynjo əlaqənizdən gələn 12 rəqəmli kodla qorunan müştəri menyuları.
-print_head_dots	Çap başlığının eni (nöqtə)
-print_head_dots_help	Termal başlıq boyunca nöqtələr — əksər 58 mm printerlərdə 384, əksər 80 mm-də 576, bəzi 104 mm-də 832 (təlimatına baxın). Yalnız ESC/POS üçün. Daha geniş çek başlığın kənarında kəsilir, növbəti sətrə keçirilmir. Boş: çəkildiyi kimi göndərilir.
+settings_sec_sms	Yerli SMS
+sms_local_help	Telefonda: SMS Gateway açın, yeni tətbiqə icazə verin, 6 rəqəmli kodu bura yazın. Eyni Wi-Fi. Telefon qoşulmayıbsa SMS növbədə qalır, kassa işləyir.
+sms_local_code_ph	6 rəqəmli icazə kodu
+sms_local_pair	Telefonu qoş
+sms_local_forget	Telefonu unut
+sms_local_unpaired	Telefon qoşulmayıb — SMS növbədə qalır
+sms_local_paired	Qoşulub: {url}
+sms_local_server_only	SMS telefonunu mağaza cihazında qoşun
+sms_local_pairing	Telefon Wi-Fi-də axtarılır...
+sms_local_paired_ok	Telefon qoşuldu. Növbədəki SMS gedəcək.
+sms_local_forgotten	SMS telefonu unuduldu. Mesajlar növbədə qalır.
+sms_local_bad_code	SMS Gateway-dən 6 rəqəmli kodu yazın
+sms_local_busy	Telefon artıq axtarılır
+sms_local_not_allowed	SMS qoşulmasını dəyişmək olmaz

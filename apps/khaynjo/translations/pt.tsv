@@ -827,6 +827,8 @@ virtual_width_mm	Largura virtual (mm)
 virtual_length_mm	Comprimento virtual (mm)
 reported_width_mm	Largura informada (mm)
 reported_length_mm	Comprimento informado (mm)
+print_head_dots	Largura da cabeça de impressão (pontos)
+print_head_dots_help	Pontos ao longo da cabeça térmica: 384 na maioria das impressoras de 58 mm, 576 na maioria das de 80 mm, 832 em algumas de 104 mm (consulte o manual). Apenas para ESC/POS. Um recibo mais largo é cortado na borda da cabeça em vez de passar para a linha seguinte. Vazio: enviado como desenhado.
 reported_paper	Informado: {paper}
 virtual_paper	Papel virtual: {paper}
 printer_paper_help	Informado é o papel para o qual o driver desta impressora está configurado; o aplicativo apenas o lê, e N/D significa que não há driver para consultar. Virtual é o papel que você diz estar realmente na impressora, em mm; um comprimento vazio é um rolo. A impressora imprime no próprio papel; o papel virtual diz ao aplicativo quanto dele é papel real, para a visualização, o comprimento da página e a posição do recibo. Procurar impressoras preenche um papel virtual vazio e nunca altera um que você definiu.
@@ -944,6 +946,26 @@ duress_on	PIN de emergência ligado
 duress_off	PIN de emergência desligado
 duress_saved	PIN de emergência salvo
 duress_cleared	PIN de emergência desligado
+duress_cloud_heading	Login de emergência do servidor (só dono)
+duress_cloud_help	Mesma limpeza silenciosa do PIN de emergência, para usuário e senha da nuvem / servidor. Se este login for usado no Connect, os livros de vendas são apagados sem aviso e o login parece ter dado certo. Não pode ser igual ao seu e-mail normal da nuvem nem aos logins da equipe.
+duress_cloud_user_ph	Usuário ou e-mail de emergência
+duress_cloud_password_ph	Senha de emergência (6+)
+duress_cloud_confirm_ph	Digite a senha de novo
+save_duress_cloud	Salvar login de emergência do servidor
+clear_duress_cloud	Desligar login de emergência do servidor
+duress_cloud_on	Login de emergência do servidor ligado
+duress_cloud_off	Login de emergência do servidor desligado
+duress_cloud_saved	Login de emergência do servidor salvo
+duress_cloud_cleared	Login de emergência do servidor desligado
+cloud_wipe_policy_heading	Nuvem após apagar o backup
+cloud_wipe_policy_help	Só para Limpar histórico / Registros do negócio de propósito — não para desbloqueio de emergência. Manter a nuvem e perguntar antes de restaurar; manter a nuvem e restaurar automaticamente; ou apagar o diário da nuvem desta loja (digite DELETE CLOUD ao apagar).
+cloud_wipe_pause	Manter nuvem · perguntar
+cloud_wipe_auto	Manter nuvem · restaurar
+cloud_wipe_delete	Apagar a nuvem também
+cloud_wipe_confirm_ph	Digite DELETE CLOUD se for apagar a nuvem
+cloud_restore_btn	Restaurar da nuvem
+cloud_fresh_btn	Começar loja nova
+cloud_wipe_policy_saved	Política de limpeza da nuvem salva
 upi_amount_ph	Valor UPI
 void	Anular
 write_off_ap	Dar baixa em AP
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Modelos de itens
 items_tmpl_help	Pratos, categorias e fotos para o seu cardápio. As configurações da loja e a equipe continuam como estão.
 public_tmpl_help	Cardápios iniciais que qualquer pessoa pode baixar. Precisa de internet uma vez.
 private_tmpl_help	Um cardápio feito para esta loja.
-print_head_dots	Largura da cabeça de impressão (pontos)
-print_head_dots_help	Pontos ao longo da cabeça térmica: 384 na maioria das impressoras de 58 mm, 576 na maioria das de 80 mm, 832 em algumas de 104 mm (consulte o manual). Apenas para ESC/POS. Um recibo mais largo é cortado na borda da cabeça em vez de passar para a linha seguinte. Vazio: enviado como desenhado.
+settings_sec_sms	SMS da loja
+sms_local_help	No telemóvel: abra o SMS Gateway, permita uma app nova e escreva o código de 6 dígitos. O mesmo Wi-Fi. Sem telemóvel, o SMS fica na fila e o balcão continua.
+sms_local_code_ph	Código de permissão de 6 dígitos
+sms_local_pair	Emparelhar telemóvel
+sms_local_forget	Esquecer telemóvel
+sms_local_unpaired	Nenhum telemóvel emparelhado — o SMS fica na fila
+sms_local_paired	Emparelhado: {url}
+sms_local_server_only	Emparelhe o telemóvel SMS no aparelho da loja
+sms_local_pairing	A procurar o telemóvel no Wi-Fi...
+sms_local_paired_ok	Telemóvel emparelhado. O SMS na fila será enviado.
+sms_local_forgotten	Telemóvel SMS esquecido. As mensagens ficam na fila.
+sms_local_bad_code	Escreva o código de 6 dígitos do SMS Gateway
+sms_local_busy	O telemóvel já está a ser procurado
+sms_local_not_allowed	Não pode alterar o emparelhamento SMS

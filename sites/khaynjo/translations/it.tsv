@@ -207,6 +207,20 @@ shop_clear	Svuota
 shop_checkout_hint	Il pagamento ti fa prima accedere all'Area personale, poi avvia il pagamento.
 acct_billing_hint	Piani annuali — le tasse le aggiunge il gateway al pagamento. L'uso locale resta gratis per sempre. Su misura è un preventivo (può essere sotto Steady o sopra Priority).
 shop_cloud_plans	Piani cloud
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Accesso federato
 acct_err_invalid_email	Inserisci un indirizzo e-mail valido.
 acct_err_weak_password	Usa una password di almeno 6 caratteri.
@@ -235,6 +249,7 @@ acct_billing_off	La fatturazione non è ancora attiva sull'API cloud.
 price_quote	Preventivo
 price_per_year	₹{amount}/anno tasse escluse
 acct_pay_received	Pagamento ricevuto — aggiornamento del piano…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Il pagamento è stato rifiutato o non è riuscito
 acct_pay_failed_detail	{detail}. Il tuo piano non è cambiato.
 acct_checkout_closed	Pagamento chiuso — nessun pagamento completato. Il tuo piano è invariato.
@@ -274,9 +289,10 @@ shop_prices_unpublished	I prezzi self-service per questo prodotto non sono ancor
 shop_cart_cleared	Carrello svuotato.
 plan_free_title	Gratis per sempre
 plan_free_blurb	Il prodotto locale completo sui tuoi dispositivi. Nessun costo cloud.
-plan_steady_blurb	Cloud attivo · 10 GB · banda più bassa
-plan_swift_blurb	Cloud attivo · 25 GB · banda media
-plan_priority_blurb	Cloud attivo · 50 GB · banda standard più alta
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	Su misura
 plan_custom_blurb	Quota e banda concordate. Il preventivo può essere sotto Steady o sopra Priority.
 lang_search_placeholder	Cerca tra {n} lingue…

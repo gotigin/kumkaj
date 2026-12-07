@@ -935,3 +935,17 @@ bill_logo_solid	Polno
 bill_logo_shaded	Senčeno
 print_head_dots	Širina tiskalne glave (pike)
 print_head_dots_help	Pike čez toplotno glavo — 384 pri večini tiskalnikov 58 mm, 576 pri večini 80 mm, 832 pri nekaterih 104 mm (glejte priročnik). Samo za ESC/POS. Širši račun se odreže na robu glave in se ne prelomi v naslednjo vrstico. Prazno: pošlje se, kot je narisan.
+settings_sec_sms	Lokalni SMS
+sms_local_help	Na telefonu: odprite SMS Gateway, dovolite novo aplikacijo in vpišite 6-mestno kodo. Isti Wi-Fi. Brez telefona SMS ostane v vrsti, pult pa dela naprej.
+sms_local_code_ph	6-mestna koda dovoljenja
+sms_local_pair	Seznani telefon
+sms_local_forget	Pozabi telefon
+sms_local_unpaired	Noben telefon ni seznanjen — SMS ostane v vrsti
+sms_local_paired	Seznanjeno: {url}
+sms_local_server_only	Seznanite SMS telefon na napravi trgovine
+sms_local_pairing	Iščem telefon v Wi-Fi...
+sms_local_paired_ok	Telefon je seznanjen. SMS iz vrste bo odšel.
+sms_local_forgotten	SMS telefon je pozabljen. Sporočila ostanejo v vrsti.
+sms_local_bad_code	Vpišite 6-mestno kodo iz SMS Gateway
+sms_local_busy	Telefon se že išče
+sms_local_not_allowed	SMS seznanitve ne smete spreminjati

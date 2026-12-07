@@ -935,3 +935,17 @@ bill_logo_solid	Adag
 bill_logo_shaded	Hadh leh
 print_head_dots	Ballaca madaxa daabacaadda (dhibco)
 print_head_dots_help	Dhibcaha ku yaal ballaca madaxa kulaylka — 384 inta badan daabacayaasha 58 mm, 576 kuwa 80 mm inta badan, 832 qaar ka mid ah 104 mm (eeg buuggiisa). ESC/POS oo keliya. Rasiidh ballaca weyn ayaa laga gooyaa gees madaxa, lagumana duubo safka xiga. Madhan: waxaa loo diraa sida loo sawiray.
+settings_sec_sms	SMS deegaanka
+sms_local_help	Telefoonka: fur SMS Gateway, oggolow app cusub, qor koodhka 6 lambar. Wi-Fi isku mid ah. Haddii aan telefoon la isku xirin, SMS safka ayuu ku sii jiraa, miiska ayaana socda.
+sms_local_code_ph	Koodhka oggolaanshaha 6 lambar
+sms_local_pair	Isku xir telefoonka
+sms_local_forget	Ilaawi telefoonka
+sms_local_unpaired	Telefoon lama xirin — SMS safka ayuu ku jiraa
+sms_local_paired	Waa la xiray: {url}
+sms_local_server_only	Ku xir telefoonka SMS qalabka dukaanka
+sms_local_pairing	Telefoonka ayaa laga raadinayaa Wi-Fi...
+sms_local_paired_ok	Telefoonka waa la xiray. SMS safka ku jira ayaa baxaysa.
+sms_local_forgotten	Telefoonka SMS waa la illaaway. Farriimuhu safka ayay ku sii jiraan.
+sms_local_bad_code	Qor koodhka 6 lambar ee SMS Gateway
+sms_local_busy	Telefoonka horay ayaa loo raadinayaa
+sms_local_not_allowed	Lama oggola in la beddelo isku xirka SMS

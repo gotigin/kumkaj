@@ -94,6 +94,57 @@ pub struct CloudBootstrap {
     pub created_auth: bool,
 }
 
+/// A refusal or failure from the cloud API. `code` is the server's stable
+/// code (`no_entitlement`, `retrieve_only`, `books_other_account`, …); it is
+/// empty when the server gave none (an older server answers plain text).
+/// Turns into the `String` most callers put on the status line.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CloudError {
+    /// HTTP status; 0 when the API was not reached at all.
+    pub http: u16,
+    pub code: String,
+    pub message: String,
+}
+
+impl From<CloudError> for String {
+    fn from(e: CloudError) -> Self {
+        e.message
+    }
+}
+
+impl std::fmt::Display for CloudError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+/// The error for an HTTP refusal: the server's JSON `{"error", "code"}` when
+/// it sends one, else the bare status (as before).
+pub fn cloud_error_from_status(http: u16, body: &str) -> CloudError {
+    let json = serde_json::from_str::<serde_json::Value>(body).ok();
+    let field = |key: &str| {
+        json.as_ref()
+            .and_then(|v| v.get(key))
+            .and_then(|x| x.as_str())
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+    };
+    CloudError {
+        http,
+        code: field("code").unwrap_or_default(),
+        message: field("error").unwrap_or_else(|| format!("Cloud HTTP {http}")),
+    }
+}
+
+fn bad_response(e: impl std::fmt::Display) -> CloudError {
+    CloudError {
+        http: 200,
+        code: "bad_response".into(),
+        message: format!("Cloud response: {e}"),
+    }
+}
+
 pub fn api_base() -> String {
     std::env::var("KHAYNJO_CLOUD_API_BASE")
         .ok()
@@ -102,7 +153,7 @@ pub fn api_base() -> String {
         .unwrap_or_else(|| DEFAULT_CLOUD_API_BASE.trim_end_matches('/').to_string())
 }
 
-fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, String> {
+fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
     let resp = ureq::get(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
@@ -110,14 +161,14 @@ fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Resul
         .call()
         .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
     resp.into_json::<T>()
-        .map_err(|e| format!("Cloud response: {e}"))
+        .map_err(bad_response)
 }
 
 fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
     path: &str,
     id_token: &str,
     body: &B,
-) -> Result<T, String> {
+) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
     let resp = ureq::post(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
@@ -126,10 +177,10 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
         .send_json(body)
         .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
     resp.into_json::<T>()
-        .map_err(|e| format!("Cloud response: {e}"))
+        .map_err(bad_response)
 }
 
-fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, String> {
+fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
     let url = format!("{}{path}", api_base());
     let resp = ureq::delete(&url)
         .set("Authorization", &format!("Bearer {id_token}"))
@@ -137,37 +188,35 @@ fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) 
         .call()
         .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
     resp.into_json::<T>()
-        .map_err(|e| format!("Cloud response: {e}"))
+        .map_err(bad_response)
 }
 
-fn map_ureq_err(e: ureq::Error, env_hint: &str) -> String {
+fn map_ureq_err(e: ureq::Error, env_hint: &str) -> CloudError {
     match e {
         ureq::Error::Status(code, r) => {
-            let text = r.into_string().unwrap_or_default();
-            if let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) {
-                if let Some(err) = v.get("error").and_then(|x| x.as_str()) {
-                    return err.to_string();
-                }
-            }
-            format!("Cloud HTTP {code}")
+            cloud_error_from_status(code, &r.into_string().unwrap_or_default())
         }
-        other => format!("Cloud API unreachable ({other}). Check {env_hint}."),
+        other => CloudError {
+            http: 0,
+            code: "unreachable".into(),
+            message: format!("Cloud API unreachable ({other}). Check {env_hint}."),
+        },
     }
 }
 
-pub fn fetch_me(id_token: &str) -> Result<MeResponse, String> {
+pub fn fetch_me(id_token: &str) -> Result<MeResponse, CloudError> {
     bearer_get("/v1/me", id_token)
 }
 
-pub fn fetch_plans(id_token: &str) -> Result<Vec<PlanResponse>, String> {
+pub fn fetch_plans(id_token: &str) -> Result<Vec<PlanResponse>, CloudError> {
     bearer_get("/v1/plans", id_token)
 }
 
-pub fn fetch_subscription(id_token: &str) -> Result<SubscriptionResponse, String> {
+pub fn fetch_subscription(id_token: &str) -> Result<SubscriptionResponse, CloudError> {
     bearer_get("/v1/me/subscription", id_token)
 }
 
-pub fn fetch_billing_config(id_token: &str) -> Result<BillingConfigResponse, String> {
+pub fn fetch_billing_config(id_token: &str) -> Result<BillingConfigResponse, CloudError> {
     bearer_get("/v1/billing/config", id_token)
 }
 
@@ -179,6 +228,9 @@ struct CheckoutBody<'a> {
     quota_gb: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     speed_mbps: Option<f64>,
+    /// Which shop this purchase is for (the server requires it for live cloud).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    books_id: Option<&'a str>,
 }
 
 #[derive(Serialize)]
@@ -191,8 +243,8 @@ pub fn start_checkout(
     id_token: &str,
     plan_id: &str,
     provider: &str,
-) -> Result<CheckoutResponse, String> {
-    start_checkout_configure(id_token, plan_id, provider, None, None)
+) -> Result<CheckoutResponse, CloudError> {
+    start_checkout_configure(id_token, plan_id, provider, None, None, None)
 }
 
 /// Configure live cloud (GB + Mbps) or support-only at the cloud API.
@@ -202,7 +254,8 @@ pub fn start_checkout_configure(
     provider: &str,
     quota_gb: Option<i32>,
     speed_mbps: Option<f64>,
-) -> Result<CheckoutResponse, String> {
+    books_id: Option<&str>,
+) -> Result<CheckoutResponse, CloudError> {
     bearer_post_json(
         "/v1/billing/checkout",
         id_token,
@@ -211,6 +264,7 @@ pub fn start_checkout_configure(
             provider,
             quota_gb,
             speed_mbps,
+            books_id,
         },
     )
 }
@@ -219,7 +273,7 @@ pub fn start_checkout_configure(
 pub fn sandbox_complete(
     id_token: &str,
     checkout_id: &str,
-) -> Result<SandboxCompleteResponse, String> {
+) -> Result<SandboxCompleteResponse, CloudError> {
     bearer_post_json(
         "/v1/billing/sandbox/complete",
         id_token,
@@ -233,7 +287,7 @@ pub fn purchase_plan(
     plan_id: &str,
     provider: &str,
 ) -> Result<SubscriptionResponse, String> {
-    purchase_plan_configure(id_token, plan_id, provider, None, None)
+    purchase_plan_configure(id_token, plan_id, provider, None, None, None)
 }
 
 pub fn purchase_plan_configure(
@@ -242,11 +296,12 @@ pub fn purchase_plan_configure(
     provider: &str,
     quota_gb: Option<i32>,
     speed_mbps: Option<f64>,
+    books_id: Option<&str>,
 ) -> Result<SubscriptionResponse, String> {
-    let co = start_checkout_configure(id_token, plan_id, provider, quota_gb, speed_mbps)?;
+    let co = start_checkout_configure(id_token, plan_id, provider, quota_gb, speed_mbps, books_id)?;
     if provider == "mock" {
         let _ = sandbox_complete(id_token, &co.checkout_id)?;
-        return fetch_subscription(id_token);
+        return Ok(fetch_subscription(id_token)?);
     }
     cloud_auth::open_url(&co.url)?;
     Err(
@@ -391,7 +446,7 @@ pub fn sync_ensure_book(
     id_token: &str,
     books_id: &str,
     display_name: Option<&str>,
-) -> Result<EnsureBookResponse, String> {
+) -> Result<EnsureBookResponse, CloudError> {
     bearer_post_json(
         "/v1/sync/books",
         id_token,
@@ -402,7 +457,7 @@ pub fn sync_ensure_book(
     )
 }
 
-pub fn sync_fingerprint(id_token: &str, books_id: &str) -> Result<CloudFingerprint, String> {
+pub fn sync_fingerprint(id_token: &str, books_id: &str) -> Result<CloudFingerprint, CloudError> {
     bearer_get(
         &format!("/v1/sync/books/{books_id}/fingerprint"),
         id_token,
@@ -414,7 +469,7 @@ pub fn sync_register_device(
     books_id: &str,
     device_id: &str,
     label: Option<&str>,
-) -> Result<serde_json::Value, String> {
+) -> Result<serde_json::Value, CloudError> {
     bearer_post_json(
         &format!("/v1/sync/books/{books_id}/devices"),
         id_token,
@@ -427,7 +482,7 @@ pub fn sync_acquire_lease(
     books_id: &str,
     device_id: &str,
     steal: bool,
-) -> Result<LeaseResponse, String> {
+) -> Result<LeaseResponse, CloudError> {
     bearer_post_json(
         &format!("/v1/sync/books/{books_id}/lease"),
         id_token,
@@ -440,7 +495,7 @@ pub fn sync_push_events(
     books_id: &str,
     device_id: &str,
     events: &[PushEventBody],
-) -> Result<PushResult, String> {
+) -> Result<PushResult, CloudError> {
     bearer_post_json(
         &format!("/v1/sync/books/{books_id}/push"),
         id_token,
@@ -453,7 +508,7 @@ pub fn sync_pull_events(
     books_id: &str,
     after_seq: i64,
     limit: i64,
-) -> Result<PullResponse, String> {
+) -> Result<PullResponse, CloudError> {
     bearer_get(
         &format!("/v1/sync/books/{books_id}/pull?after_seq={after_seq}&limit={limit}"),
         id_token,
@@ -461,7 +516,7 @@ pub fn sync_pull_events(
 }
 
 /// Intentional Backup policy 3 only — destroy this books_id diary on the hub.
-pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::Value, String> {
+pub fn sync_destroy_book(id_token: &str, books_id: &str) -> Result<serde_json::Value, CloudError> {
     bearer_delete_json(&format!("/v1/sync/books/{books_id}"), id_token)
 }
 

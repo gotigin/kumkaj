@@ -1764,7 +1764,7 @@ script_mod! {
                                         draw_bg +: {color: #xFBF4EE}
                                         Pill{label.body: "Kumkaj Cloud · optional"}
                                         H3{body: "Yearly cloud if you want it"}
-                                        Body{body: "Steady ₹6,000 · Swift ₹14,000 · Priority ₹28,000 / year ex-tax (tax at checkout). Custom is a quote — may be below Steady or above Priority. Local Khaynjo stays free forever either way."}
+                                        Body{body: "Live cloud from ₹9,000/yr ex-tax — configure quota (GB) and speed (Mbps); dedicated support included. Dedicated support only ₹3,000/yr (no live sync). Custom is a quote. Local Khaynjo stays free forever either way."}
                                         Small{body: "Shop plans at /shop · sign in at /account"}
                                         go_cloud_shop := PrimaryBtn{text: "Open cloud shop"}
                                     }
@@ -1802,7 +1802,7 @@ script_mod! {
                                         flow: Right
                                         spacing: 16
                                         faq_langs := FaqItem{q.body: "Can my staff use their own language?" a.body: "Yes. The screens come in 115+ languages, Arabic and Urdu right-to-left, and dish names can carry aliases in another script."}
-                                        FaqItem{q.body: "What does it cost?" a.body: "Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud is yearly Steady / Swift / Priority (or a Custom quote); open /shop to buy."}
+                                        FaqItem{q.body: "What does it cost?" a.body: "Nothing on your own devices — every feature, forever. Optional Kumkaj Cloud: live cloud (quota + speed, dedicated support included) from ₹9,000/yr ex-tax, or dedicated support only / Custom; open /shop to buy."}
                                     }
                                 }
                             }

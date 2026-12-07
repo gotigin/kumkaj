@@ -109,9 +109,11 @@ fn lan_once() -> &'static Mutex<Option<LanOnce>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
-/// Firebase Auth + cloud `/v1/me` off the UI thread.
+/// Firebase Auth + cloud `/v1/me` off the UI thread: the answers to the lock
+/// screen's own requests (`deliver_cloud_auth_answer`).
 enum CloudOnce {
-    Continue(Result<cloud_api::CloudBootstrap, String>),
+    /// A sign-in, with the ticket it was started with.
+    Continue(CloudSignInTicket, Result<cloud_api::CloudBootstrap, String>),
     Forgot(Result<(), String>),
 }
 
@@ -120,14 +122,39 @@ fn cloud_once() -> &'static Mutex<Option<CloudOnce>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
-fn cloud_auth_busy() -> &'static std::sync::atomic::AtomicBool {
-    static BUSY: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
-    BUSY.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+/// The lock screen's cloud request (a sign-in or a reset e-mail) the screen
+/// waits for: its number, or 0 when none — answered or cancelled. While it
+/// is not 0 the screen shows the request's progress and Cancel.
+fn cloud_auth_waiting() -> &'static std::sync::atomic::AtomicU64 {
+    static WAITING: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    &WAITING
 }
 
-fn cloud_auth_cancel() -> &'static std::sync::atomic::AtomicBool {
-    static CANCEL: OnceLock<std::sync::atomic::AtomicBool> = OnceLock::new();
-    CANCEL.get_or_init(|| std::sync::atomic::AtomicBool::new(false))
+fn cloud_auth_busy() -> bool {
+    cloud_auth_waiting().load(std::sync::atomic::Ordering::SeqCst) != 0
+}
+
+/// A new lock-screen cloud request: its number, from now on the one waited
+/// for.
+fn begin_cloud_auth_request() -> u64 {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    cloud_auth_waiting().store(n, std::sync::atomic::Ordering::SeqCst);
+    n
+}
+
+/// Request `n` was answered. The answer goes to the UI only while the
+/// screen still waits for `n` (it then waits no more): a cancelled or older
+/// request's answer stops here — it never takes the place of a newer one's,
+/// nor ends the newer one's wait.
+fn deliver_cloud_auth_answer(n: u64, answer: CloudOnce) {
+    let mut slot = cloud_once().lock().unwrap();
+    let ordering = std::sync::atomic::Ordering::SeqCst;
+    if cloud_auth_waiting().compare_exchange(n, 0, ordering, ordering).is_ok() {
+        *slot = Some(answer);
+        drop(slot);
+        makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
+    }
 }
 
 fn cloud_auth_progress() -> &'static Mutex<String> {
@@ -952,6 +979,8 @@ fn drop_store_before_delete(old: Option<Store>) {
 /// Point the automatic backup loop at the open books, or clear it so a
 /// removed shop is not reopened. No cloud sync loop on Moklanjo.
 fn retarget_auto_backups(db_path: Option<PathBuf>) {
+    // The SMS drain follows the open books too (never a removed desk's).
+    sms_gateway::watch(db_path.clone());
     match db_path {
         Some(path) => start_auto_backups(path),
         None => {
@@ -1124,6 +1153,7 @@ static BOOKS_CHANGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 static FACET_DIRTY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn start_auto_backups(db_path: PathBuf) {
+    sms_gateway::watch(Some(db_path.clone()));
     let mut slot = auto_backup_target().lock().unwrap();
     slot.0 = Some(db_path);
     if slot.1 {

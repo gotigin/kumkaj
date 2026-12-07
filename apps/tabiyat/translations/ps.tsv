@@ -935,3 +935,17 @@ bill_logo_solid	ټینګ
 bill_logo_shaded	سیوري لرونکی
 print_head_dots	د چاپ سر پلنوالی (ټکي)
 print_head_dots_help	د تودوخې سر په اوږدو کې ټکي — په ډېرو 58 mm چاپګرونو کې 384، په ډېرو 80 mm کې 576، په ځینو 104 mm کې 832 (لارښود وګورئ). یوازې د ESC/POS لپاره. له دې پلنه رسید د سر په څنډه پرې کېږي، بلې کرښې ته نه ټاپل کېږي. تش: لکه څنګه چې رسم شوی لېږل کېږي.
+settings_sec_sms	سيمه ييز SMS
+sms_local_help	په تلیفون کې: SMS Gateway پرانیزئ، نوې اپ ته اجازه ورکړئ، د ۶ عددي کوډ ولیکئ. هماغه Wi-Fi. که تلیفون نښلول شوی نه وي SMS په کتار کې پاتې کېږي او کاونټر روان وي.
+sms_local_code_ph	د ۶ عددونو د اجازې کوډ
+sms_local_pair	تلیفون ونښلوئ
+sms_local_forget	تلیفون هېر کړئ
+sms_local_unpaired	هیڅ تلیفون نښلول شوی نه دی — SMS په کتار کې دی
+sms_local_paired	ونښلول شو: {url}
+sms_local_server_only	د پلورنځي په وسیله کې د SMS تلیفون ونښلوئ
+sms_local_pairing	په Wi-Fi کې تلیفون لټول کېږي...
+sms_local_paired_ok	تلیفون ونښلول شو. د کتار SMS به ولاړ شي.
+sms_local_forgotten	د SMS تلیفون هېر شو. پیغامونه په کتار کې پاتې کېږي.
+sms_local_bad_code	د SMS Gateway ۶ عددي کوډ ولیکئ
+sms_local_busy	تلیفون له مخکې لټول کېږي
+sms_local_not_allowed	د SMS نښلونه بدلول اجازه نه لري

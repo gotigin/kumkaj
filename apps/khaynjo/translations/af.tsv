@@ -827,6 +827,8 @@ virtual_width_mm	Virtuele breedte (mm)
 virtual_length_mm	Virtuele lengte (mm)
 reported_width_mm	Gerapporteerde breedte (mm)
 reported_length_mm	Gerapporteerde lengte (mm)
+print_head_dots	Drukkop-breedte (kolletjies)
+print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.
 reported_paper	Gerapporteer: {paper}
 virtual_paper	Virtueel: {paper}
 printer_paper_help	Gerapporteer is die papier waarop hierdie drukker se drywer gestel is; die app lees dit net, en N/V beteken daar is geen drywer om te vra nie. Virtueel is die papier wat volgens jou werklik in die drukker is, in mm; 'n leë lengte is 'n rol. Die drukker druk op sy eie papier; die virtuele papier sê vir die app hoeveel daarvan werklike papier is, vir die voorskou, die bladsylengte en die plek van die strokie. Soek drukkers vul 'n leë virtuele papier in en verander nooit een wat jy gestel het nie.
@@ -944,6 +946,26 @@ duress_on	Noodontgrendelings-PIN is aan
 duress_off	Noodontgrendelings-PIN is uit
 duress_saved	Noodontgrendelings-PIN gestoor
 duress_cleared	Noodontgrendelings-PIN geskakel af
+duress_cloud_heading	Noodbediener-aanmelding (Eienaar alleen)
+duress_cloud_help	Dieselfde stil uitvee as die nood-PIN, vir wolk-/bediener-gebruikersnaam en -wagwoord. As hierdie aanmelding by Koppel gebruik word, word die handelsboeke sonder enige opdrag uitgevee en lyk die aanmelding suksesvol. Mag nie met jou gewone wolk-e-pos of personeelaanmeldings ooreenstem nie.
+duress_cloud_user_ph	Noodgebruikersnaam of e-pos
+duress_cloud_password_ph	Noodwagwoord (6+)
+duress_cloud_confirm_ph	Tik wagwoord weer
+save_duress_cloud	Stoor noodbediener-aanmelding
+clear_duress_cloud	Skakel noodbediener-aanmelding af
+duress_cloud_on	Noodbediener-aanmelding is aan
+duress_cloud_off	Noodbediener-aanmelding is af
+duress_cloud_saved	Noodbediener-aanmelding gestoor
+duress_cloud_cleared	Noodbediener-aanmelding afgeskakel
+cloud_wipe_policy_heading	Wolk ná Back-up-uitvee
+cloud_wipe_policy_help	Slegs vir doelbewuste Skoon geskiedenis / Bedryfsrekords — nie noodontgrendeling nie. Hou die wolk en vra voor herstel; hou die wolk en herstel outomaties; of vee hierdie winkel se wolkdagboek uit (tik DELETE CLOUD by die uitvee).
+cloud_wipe_pause	Hou wolk · vra
+cloud_wipe_auto	Hou wolk · herstel
+cloud_wipe_delete	Vee ook wolk uit
+cloud_wipe_confirm_ph	Tik DELETE CLOUD as wolk uitgevee word
+cloud_restore_btn	Herstel vanaf wolk
+cloud_fresh_btn	Begin nuwe winkel
+cloud_wipe_policy_saved	Wolk-uitveebeleid gestoor
 upi_amount_ph	UPI bedrag
 void	Kanselleer
 write_off_ap	Skryf AP af
@@ -1464,5 +1486,17 @@ items_tmpl_heading	Itemsjablone
 items_tmpl_help	Geregte, kategorieë en foto's vir jou spyskaart. Winkelinstellings en personeel bly soos hulle is.
 public_tmpl_help	Beginspyskaarte wat enigiemand kan aflaai. Benodig een keer internet.
 private_tmpl_help	Kliëntspyskaarte agter 'n 12-syferkode van jou Khaynjo-kontak.
-print_head_dots	Drukkop-breedte (kolletjies)
-print_head_dots_help	Kolletjies oor die termiese kop — 384 op die meeste 58 mm-drukkers, 576 op die meeste 80 mm, 832 op sommige 104 mm (sien sy handleiding). Net vir ESC/POS. 'n Wyer strokie word by die kop se rand afgesny en nie na die volgende reël omgevou nie. Leeg: soos geteken gestuur.
+settings_sec_sms	Plaaslike SMS
+sms_local_help	Op die foon: SMS Gateway, laat 'n nuwe app toe, tik die 6-syferkode hier. Dieselfde Wi-Fi. Sonder 'n foon bly SMS in die ry en die toonbank werk aan.
+sms_local_code_ph	6-syfer Toelaat-kode
+sms_local_pair	Koppel foon
+sms_local_forget	Vergeet foon
+sms_local_unpaired	Geen foon gekoppel nie — SMS bly in die ry
+sms_local_paired	Gekoppel: {url}
+sms_local_server_only	Koppel die SMS-foon op die winkeltoestel
+sms_local_pairing	Soek die foon op Wi-Fi...
+sms_local_paired_ok	Foon gekoppel. SMS in die ry sal uitgaan.
+sms_local_forgotten	SMS-foon vergeet. Boodskappe bly in die ry.
+sms_local_bad_code	Tik die 6-syferkode van SMS Gateway
+sms_local_busy	Die foon word reeds gesoek
+sms_local_not_allowed	Jy mag nie SMS-koppeling verander nie

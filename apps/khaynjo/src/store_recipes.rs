@@ -14,8 +14,9 @@
 //! [`DEFAULT_REORDER_AT`]); low items show on the Day book, Buy and
 //! Inventory.
 
+use super::stock_sync::{write_stock_move, StockMove};
 use super::Store;
-use crate::domain::{new_id, Product, StaffMember, QTY_MILLI_UNIT};
+use crate::domain::{Product, StaffMember, QTY_MILLI_UNIT};
 use rusqlite::{params, Connection, OptionalExtension};
 
 /// Low-stock line for items with no reorder level of their own.
@@ -229,16 +230,20 @@ pub(super) fn recipe_on(conn: &Connection, dish_id: &str) -> Result<Vec<RecipeLi
 
 /// Take what `portions` of each dish use off the shelf (`portions` < 0 puts
 /// it back). `dishes` is (dish id, portions); `reason` is the movement's
-/// reason ("recipe", "recipe_void", "recipe_amend").
+/// reason ("recipe", "recipe_return", "recipe_amend"); `who` the actor's id
+/// and name. Returns the movement rows written: they travel to the cloud
+/// (`store_stock_sync`), so a device without the recipe moves the same
+/// stock.
 pub(super) fn apply_recipe_usage(
     tx: &Connection,
     dishes: &[(String, i64)],
     reason: &str,
     ref_id: &str,
     branch_id: &str,
-    actor: &StaffMember,
+    who: (&str, &str),
     at: &str,
-) -> Result<(), String> {
+) -> Result<Vec<StockMove>, String> {
+    let mut written = Vec::new();
     // Total thousandths per item over every dish on the bill.
     let mut usage: Vec<(String, i64)> = Vec::new();
     for (dish_id, portions) in dishes {
@@ -298,22 +303,17 @@ pub(super) fn apply_recipe_usage(
         } else {
             String::new()
         };
-        tx.execute(
-            "INSERT INTO stock_movements(
-                id, branch_id, product_id, created_at, delta_qty,
-                reason, note, actor_id, actor_name, ref_id
-             ) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
-            params![new_id(), branch_id, item_id, at, after - on_hand, reason, note, actor.id, actor.name, ref_id],
-        )
-        .map_err(|e| e.to_string())?;
+        let mv = StockMove::here(&item_id, after - on_hand, reason, &note, who, ref_id, branch_id, at);
+        write_stock_move(tx, &mv, "")?;
+        written.push(mv);
     }
-    Ok(())
+    Ok(written)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::domain::{Cart, Money, PayMethod, Product};
+    use crate::domain::{new_id, Cart, Money, PayMethod, Product};
 
     fn kitchen() -> (Store, std::path::PathBuf, StaffMember, Product) {
         let path = crate::test_dirs::run_root().join(format!("khaynjo-recipe-{}.sqlite3", new_id()));

@@ -923,3 +923,17 @@ bill_logo_solid	Vol
 bill_logo_shaded	Gearceerd
 print_head_dots	Breedte van de printkop (punten)
 print_head_dots_help	Punten over de thermische kop — 384 bij de meeste printers van 58 mm, 576 bij de meeste van 80 mm, 832 bij sommige van 104 mm (zie de handleiding). Alleen voor ESC/POS. Een bredere bon wordt aan de rand van de kop afgeknipt in plaats van naar de volgende regel te breken. Leeg: verstuurd zoals getekend.
+settings_sec_sms	Lokale SMS
+sms_local_help	Op de telefoon: open SMS Gateway, sta een nieuwe app toe en typ de 6-cijferige code. Hetzelfde Wi-Fi. Zonder telefoon blijft de SMS in de wachtrij en de toonbank gaat door.
+sms_local_code_ph	6-cijferige toestemmingscode
+sms_local_pair	Telefoon koppelen
+sms_local_forget	Telefoon vergeten
+sms_local_unpaired	Geen telefoon gekoppeld — SMS blijft in de wachtrij
+sms_local_paired	Gekoppeld: {url}
+sms_local_server_only	Koppel de SMS-telefoon op het apparaat van de winkel
+sms_local_pairing	Telefoon zoeken op Wi-Fi...
+sms_local_paired_ok	Telefoon gekoppeld. SMS in de wachtrij gaat weg.
+sms_local_forgotten	SMS-telefoon vergeten. Berichten blijven in de wachtrij.
+sms_local_bad_code	Typ de 6-cijferige code uit SMS Gateway
+sms_local_busy	De telefoon wordt al gezocht
+sms_local_not_allowed	SMS-koppeling mag niet worden gewijzigd

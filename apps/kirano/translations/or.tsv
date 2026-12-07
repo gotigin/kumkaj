@@ -923,3 +923,17 @@ bill_logo_solid	ଘନ
 bill_logo_shaded	ଛାୟାଯୁକ୍ତ
 print_head_dots	ପ୍ରିଣ୍ଟ ହେଡର ପ୍ରସ୍ଥ (ଡଟ୍)
 print_head_dots_help	ଥର୍ମାଲ୍ ହେଡ୍‌ର ଆଡ଼କୁ ଡଟ୍ ସଂଖ୍ୟା — ଅଧିକାଂଶ 58 mm ପ୍ରିଣ୍ଟରରେ 384, ଅଧିକାଂଶ 80 mm ରେ 576, କିଛି 104 mm ରେ 832 (ମାନୁଆଲ୍ ଦେଖନ୍ତୁ)। କେବଳ ESC/POS ପାଇଁ। ଏହାଠାରୁ ଚଉଡା ରସିଦ ହେଡ୍‌ର ଧାରରେ କଟାଯାଏ, ପରବର୍ତ୍ତୀ ଧାଡ଼ିକୁ ଗୁଡ଼ାଯାଏ ନାହିଁ। ଖାଲି: ଅଙ୍କିତ ଭାବେ ପଠାଯାଏ।
+settings_sec_sms	ସ୍ଥାନୀୟ SMS
+sms_local_help	ଫୋନରେ: SMS Gateway ଖୋଲନ୍ତୁ, ନୂଆ ଆପକୁ ଅନୁମତି ଦିଅନ୍ତୁ, 6 ଅଙ୍କର କୋଡ ଲେଖନ୍ତୁ। ସେହି Wi-Fi। ଫୋନ ଯୋଡ଼ା ନଥିଲେ SMS ଧାଡ଼ିରେ ରହେ, କାଉଣ୍ଟର ଚାଲେ।
+sms_local_code_ph	6 ଅଙ୍କର ଅନୁମତି କୋଡ
+sms_local_pair	ଫୋନ ଯୋଡ଼ନ୍ତୁ
+sms_local_forget	ଫୋନ ଭୁଲନ୍ତୁ
+sms_local_unpaired	କୌଣସି ଫୋନ ଯୋଡ଼ା ନାହିଁ — SMS ଧାଡ଼ିରେ
+sms_local_paired	ଯୋଡ଼ାଗଲା: {url}
+sms_local_server_only	ଦୋକାନ ଡିଭାଇସରେ SMS ଫୋନ ଯୋଡ଼ନ୍ତୁ
+sms_local_pairing	Wi-Fiରେ ଫୋନ ଖୋଜାଯାଉଛି...
+sms_local_paired_ok	ଫୋନ ଯୋଡ଼ାଗଲା। ଧାଡ଼ିର SMS ଯିବ।
+sms_local_forgotten	SMS ଫୋନ ଭୁଲାଗଲା। ସନ୍ଦେଶ ଧାଡ଼ିରେ ରହିବ।
+sms_local_bad_code	SMS Gatewayର 6 ଅଙ୍କର କୋଡ ଲେଖନ୍ତୁ
+sms_local_busy	ଫୋନ ପୂର୍ବରୁ ଖୋଜାଯାଉଛି
+sms_local_not_allowed	SMS ଯୋଡ଼ି ବଦଳାଇବାକୁ ଅନୁମତି ନାହିଁ

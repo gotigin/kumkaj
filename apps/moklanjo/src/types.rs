@@ -55,6 +55,7 @@ enum NavTab {
     SetUnits,
     SetDevices,
     SetAlerts,
+    SetSms,
     SetBackup,
     SetDiag,
     SetPrivacy,
@@ -391,7 +392,7 @@ impl SuggestField {
 /// positions; which tab a slot shows comes from `AppState.nav_order`). The
 /// app's own default order is the names in dictionary order
 /// ([`default_nav_order`]); sections start hidden on the bars.
-const NAV_TABS: [NavTab; 29] = [
+const NAV_TABS: [NavTab; 30] = [
     NavTab::SetLanguage,
     NavTab::SetCountry,
     NavTab::SetBrand,
@@ -401,6 +402,7 @@ const NAV_TABS: [NavTab; 29] = [
     NavTab::SetUnits,
     NavTab::SetDevices,
     NavTab::SetAlerts,
+    NavTab::SetSms,
     NavTab::SetBackup,
     NavTab::SetDiag,
     NavTab::SetPrivacy,
@@ -435,6 +437,7 @@ fn nav_tab_settings_panel(tab: NavTab) -> Option<&'static str> {
         NavTab::SetUnits => "units",
         NavTab::SetDevices => "devices",
         NavTab::SetAlerts => "alerts",
+        NavTab::SetSms => "sms",
         NavTab::SetBackup => "backup",
         NavTab::SetDiag => "diag",
         NavTab::SetPrivacy => "privacy",
@@ -485,6 +488,7 @@ fn nav_tab_label(tab: NavTab, lang: &str) -> String {
         NavTab::SetUnits => "units_heading",
         NavTab::SetDevices => "settings_sec_devices",
         NavTab::SetAlerts => "settings_sec_alerts",
+        NavTab::SetSms => "settings_sec_sms",
         NavTab::SetBackup => "backup",
         NavTab::SetDiag => "settings_sec_diag",
         NavTab::SetPrivacy => "settings_sec_privacy",
@@ -520,6 +524,7 @@ fn nav_tab_key(tab: NavTab) -> &'static str {
         NavTab::SetUnits => "set_units",
         NavTab::SetDevices => "set_devices",
         NavTab::SetAlerts => "set_alerts",
+        NavTab::SetSms => "set_sms",
         NavTab::SetBackup => "set_backup",
         NavTab::SetDiag => "set_diag",
         NavTab::SetPrivacy => "set_privacy",
@@ -556,6 +561,7 @@ fn nav_tab_icon_bytes(tab: NavTab) -> &'static [u8] {
         NavTab::SetUnits => include_bytes!("../resources/settings/units.webp").as_slice(),
         NavTab::SetDevices => include_bytes!("../resources/settings/tills.webp").as_slice(),
         NavTab::SetAlerts => include_bytes!("../resources/settings/alerts.webp").as_slice(),
+        NavTab::SetSms => include_bytes!("../resources/settings/sms.webp").as_slice(),
         NavTab::SetBackup => include_bytes!("../resources/settings/backup.webp").as_slice(),
         NavTab::SetDiag => include_bytes!("../resources/settings/diag.webp").as_slice(),
         NavTab::SetPrivacy => include_bytes!("../resources/settings/privacy.webp").as_slice(),
@@ -783,6 +789,7 @@ fn nav_tab_permitted(tab: NavTab, caps: NavCaps) -> bool {
         | NavTab::SetUnits
         | NavTab::SetDevices
         | NavTab::SetAlerts
+        | NavTab::SetSms
         | NavTab::SetBackup
         | NavTab::SetDiag
         | NavTab::SetPrivacy => caps.shop_settings,

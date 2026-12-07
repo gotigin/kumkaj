@@ -207,6 +207,20 @@ shop_clear	Pastro
 shop_checkout_hint	Pagesa fillimisht të identifikon te Llogaria, pastaj nis pagesën.
 acct_billing_hint	Plane vjetore — taksat i shton portali i pagesave në pagesë. Përdorimi lokal mbetet falas përgjithmonë. Plani i personalizuar bëhet me ofertë (mund të jetë nën Steady ose mbi Priority).
 shop_cloud_plans	Planet cloud
+shop_quota_label	@@EN@@ Quota (GB)
+shop_speed_label	@@EN@@ Speed (Mbps)
+shop_books_id	@@EN@@ Books id
+shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
+shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
+acct_live_title	@@EN@@ Live cloud
+acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
+acct_support_only_title	@@EN@@ Dedicated support only
+acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
+acct_buy_support_only	@@EN@@ Buy support only
+acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
+acct_open_shop	@@EN@@ Open shop to configure
+shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
 acct_federated	Hyrje e federuar
 acct_err_invalid_email	Fut një adresë email të vlefshme.
 acct_err_weak_password	Përdor një fjalëkalim me të paktën 6 karaktere.
@@ -235,6 +249,7 @@ acct_billing_off	Faturimi nuk është aktivizuar ende në API-në cloud.
 price_quote	Ofertë
 price_per_year	₹{amount}/vit pa taksa
 acct_pay_received	Pagesa u mor — po rifreskojmë planin tënd…
+acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
 acct_pay_declined	Pagesa u refuzua ose dështoi
 acct_pay_failed_detail	{detail}. Plani yt nuk u ndryshua.
 acct_checkout_closed	Pagesa u mbyll — asnjë pagesë nuk u krye. Plani yt mbetet i pandryshuar.
@@ -274,9 +289,10 @@ shop_prices_unpublished	Çmimet e vetëshërbimit për këtë produkt nuk janë 
 shop_cart_cleared	Shporta u pastrua.
 plan_free_title	Falas përgjithmonë
 plan_free_blurb	Produkti i plotë lokal në pajisjet e tua. Pa tarifë cloud.
-plan_steady_blurb	Cloud aktiv · 10 GB · gjerësi brezi më e ulët
-plan_swift_blurb	Cloud aktiv · 25 GB · gjerësi brezi mesatare
-plan_priority_blurb	Cloud aktiv · 50 GB · gjerësia më e lartë standarde e brezit
+plan_live_cloud_title	@@EN@@ Live cloud
+plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
+plan_support_only_title	@@EN@@ Dedicated support only
+plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
 plan_custom_title	I personalizuar
 plan_custom_blurb	Kuota dhe gjerësi brezi të rëna dakord. Oferta mund të jetë nën Steady ose mbi Priority.
 lang_search_placeholder	Kërko në {n} gjuhë…
