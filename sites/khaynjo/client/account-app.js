@@ -49,6 +49,7 @@ import {
   parsePendingConfirms,
   parseStoredCart,
   pendingConfirmsFor,
+  pendingConfirmsToSend,
   releaseCheckoutMark,
   releaseTabCheckoutMarks,
   removePaidCartLine,
@@ -688,19 +689,20 @@ async function sendPendingConfirm(user, pending) {
   return done;
 }
 
-/** Accounts whose kept confirms this page load has sent: once per load. */
-const confirmsSentFor = new Set();
+/** Kept confirms (transaction ids) this page load has sent: once per load. */
+const confirmsSent = new Set();
 
-/** At an account's first render on this page load, send the payments it
- * made that the cloud has not confirmed (a confirm that failed or was cut
- * off: the money was taken and the line has left the cart). True when one
- * was confirmed. */
+/** When an account is rendered, send the payments it made that the cloud has
+ * not confirmed and this page load has not sent yet (a confirm that failed
+ * or was cut off, or one made while another account was signed in: the money
+ * was taken and the line has left the cart). True when one was confirmed. */
 async function sendKeptConfirms(user) {
   const uid = user?.uid;
-  if (!uid || confirmsSentFor.has(uid)) return false;
-  confirmsSentFor.add(uid);
+  if (!uid) return false;
   let confirmed = false;
-  for (const pending of pendingConfirmsFor(readPendingConfirms(), uid)) {
+  for (const pending of pendingConfirmsToSend(readPendingConfirms(), uid, confirmsSent)) {
+    if (confirmsSent.has(pending.transactionId)) continue;
+    confirmsSent.add(pending.transactionId);
     try {
       showOk(planUntilText(await sendPendingConfirm(user, pending)));
       confirmed = true;
@@ -851,6 +853,7 @@ function onPaddleCompleted(ev) {
   void (async () => {
     try {
       if (!pendingConfirmsFor([paid], user?.uid).length) return;
+      confirmsSent.add(paid.transactionId);
       showOk(planUntilText(await sendPendingConfirm(user, paid)));
       await syncCloudAccount(user);
     } catch (err) {

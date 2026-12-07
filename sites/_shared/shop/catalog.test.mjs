@@ -38,6 +38,7 @@ import {
   parseCheckoutMarks,
   parsePendingConfirms,
   pendingConfirmsFor,
+  pendingConfirmsToSend,
   pendingConfirmStorageKey,
   parseStoredCart,
   PRICING,
@@ -717,6 +718,13 @@ for (const status of [200, 201, 0, 401, 408, 429, 500, 502, 503, NaN, undefined]
     "a line that is not one is dropped, the payment kept"
   );
   assert.deepEqual(parsePendingConfirms(JSON.stringify([{ ...p1, extra: "<b>" }])), [p1]);
+  // N4: sent once per page load per payment, not per account — a payer who
+  // signs back in on the same page sends the payment kept meanwhile.
+  assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", new Set()), kept);
+  assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", new Set(["txn_01aaa"])), [p2], "sent on this load already");
+  assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", ["txn_02bbb", "txn_01aaa"]), []);
+  assert.deepEqual(pendingConfirmsToSend(kept, "uid-other", new Set()), [], "only the account that paid");
+  assert.deepEqual(pendingConfirmsToSend(kept, "uid-buyer", undefined), kept);
   // Whatever printable id the gateway gives is kept (and confirmed): never skipped for its spelling.
   for (const txn of ["txn_01hv8wptq8987qeep44fyrkf8d", "che_01H.ABC:9", "x".repeat(200)]) {
     assert.deepEqual(addPendingConfirm([], { transactionId: txn, uid: "u", line: null }).map((p) => p.transactionId), [txn]);

@@ -632,6 +632,17 @@ export function pendingConfirmsFor(list, uid) {
   return cleanPendingConfirms(list).filter((p) => p.uid === uid);
 }
 
+/**
+ * The kept confirms account `uid` sends now: its own (`pendingConfirmsFor`)
+ * that this page load has not sent yet (`sent`: transaction ids). Once per
+ * load per payment, not per account: a payer who was signed out when Paddle
+ * said "completed" and signs back in on the same page sends it then.
+ */
+export function pendingConfirmsToSend(list, uid, sent) {
+  const done = sent instanceof Set ? sent : new Set(Array.isArray(sent) ? sent : []);
+  return pendingConfirmsFor(list, uid).filter((p) => !done.has(p.transactionId));
+}
+
 /** The kept confirms once the cloud confirmed `transactionId` (2xx). */
 export function withoutPendingConfirm(list, transactionId) {
   return cleanPendingConfirms(list).filter((p) => p.transactionId !== transactionId);
