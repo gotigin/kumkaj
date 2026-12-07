@@ -488,13 +488,30 @@ copies the link.
   `target/ms-wave/review/`).
 
 - **Repairs of the second review** (items 21–41, without 23 and the
-  24-hour part of 24) — started 2026-12-06 as one workflow run: the cloud's
-  billing fixes (21, 22, the race of 24, 25–28, 31, 32), then its sync fixes
-  (29, 30, 33), and the site (34–41) at the same time; afterwards each track
-  is checked by an adversarial reviewer who runs everything again and tries
-  to break the fixes. Uncommitted changes under `services/khaynjo-cloud/` or
-  `sites/` are that run's — look at them and run the tests before keeping
-  them. Reports: `target/ms-wave/repair/`.
+  24-hour part of 24) — **landed 2026-12-07**, each track checked by an
+  adversarial reviewer, and the reviewers' findings fixed in turn:
+  - **Cloud** (`services/khaynjo-cloud`): `15e81c9c` (21–33 and migration
+    0011: each Paddle payment activates only its own checkout row, support
+    never replaces live cloud on a shop row, superseded payments recorded,
+    the support credit decided under the account lock, live cloud priced from
+    its configuration, a push renews only a lease it may take, a revoked
+    device stays revoked after destroy, one shop's pushes take turns);
+    `b6f81fbf` (review N1: a waiting push holds no pool connection and answers
+    503 `shop_busy` after 5 s, refusals come before the wait); `e2ccd147`
+    (review N2: an account-wide support payment after live cloud is
+    `superseded`, not `activated`); `c4cd9a4e` (review N3: the Postgres suite
+    passes run side by side). Verified: unit 30 ok; Postgres 41 ok
+    single-threaded on a fresh database and in parallel (8 runs); migration
+    0011 over a database at 0010; shop smoke 97/97 against an isolated API.
+    Report: `target/ms-wave/repair/cloud-final/REPORT.md`.
+  - **Site** (`sites/khaynjo`, `sites/_shared/shop`): `d9dc35f1` (34–41 and
+    the snapToStep minor; F1–F8 each re-checked in a headless browser on the
+    committed tree); `7b2aa0c5` (review N1: a tab that gives up a checkout no
+    longer holds that line for ten minutes). Reports:
+    `target/ms-wave/repair/site-verify.md`, `target/ms-wave/repair/site-final/`.
+  - **Still open (low, the reviewer's list):** see § Found, not yet fixed.
+    Owner's choices: item 23, the 24-hour part of 24, the credit-hold part,
+    and the implementer's decision on duplicated tabs (N5).
 - **Repairs of the app review** (items 42–52, without 51 and the relink
   meaning in 47) — started 2026-12-06 as a second workflow run: one agent
   per app at the same time (Khaynjo also 45–47), all four on the same fix
@@ -505,9 +522,12 @@ copies the link.
     2026-12-07.** Items 42, 43, 44, 48, 49, 50, 52 in all three. The
     verifier (`target/ms-wave/repair/apps-siblings-verify.md`) ran each app's
     full suite green, the lock-guard scan, and the translation check. Two
-    low findings, same in all four apps, not yet fixed: a Cancel tapped in the
-    instant after a cloud answer is ignored (N1), and the sent-lot query parses
-    JSON for every sent row (N2).
+    low findings, same in all four apps: a Cancel tapped in the instant after
+    a cloud answer was ignored (N1) — **fixed in all four apps, `507b25ce`,
+    each full suite re-run**; and the sent-lot query parses JSON for every
+    sent row (N2) — **open, low**: it costs more as sent SMS pile up (50,000
+    rows: 0.03 s vs 0.01 s), a later option is to limit that lot to the
+    report window.
   - **Khaynjo (42–50, 52, and 45–47) — verified and committed 2026-12-07.**
     Its full suite is green (lib 563, shell 92, integration 9; no-print check
     clean; lock-guard scan clean; translation check clean). The one red it had
@@ -939,24 +959,25 @@ against_a_local_cloud`); the real site pages against that API (passed,
 15 checks; scratch script target/ms-wave/site/smoke/real-api.mjs, run with
 `API=http://127.0.0.1:<port> node real-api.mjs`).
 
+Landed 2026-12-07 (all committed, pushed): the review repairs of the apps
+(items 42–50, 52 in all four; 45–47 in Khaynjo; N1 Cancel fix in all four),
+the review repairs of the cloud (21–33 and the verifier's N1–N3) and of the
+site (34–41 and N1). Each has its own verifier report under
+target/ms-wave/repair/. Khaynjo's full suite was green after its last
+change; the 20 duress-cloud texts are translated in all 110 packs.
+
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
-1. The repair run of the second review (tracker items 21–41, § In
-   progress). If `git status` shows uncommitted changes under
-   services/khaynjo-cloud/ or sites/, they are that run's: check them (cloud:
-   `cargo test`, the Postgres suite on a fresh database, shop-smoke; site:
-   catalog.test.mjs, check-shop-static.sh, bundles equal a fresh build, the
-   scratch smokes in target/ms-wave/site/smoke/) and commit each track. Its
-   reports: target/ms-wave/repair/.
-2. The app repair run (items 42–52, § In progress). If `git status` shows
-   uncommitted changes under `apps/`, they are that run's: check them with
-   `./scripts/check-tests-never-print.sh <app> -- --no-fail-fast` (no
-   KUMKAJ_PRINT_SINK in the environment), `apps/<app>/scripts/check-lock-guards.sh`
-   and `./scripts/check-ui-translations.sh --app <app>`, then commit per app
-   or for all four. Reports: target/ms-wave/repair/apps-*.md.
-3. Full suites of all four apps (the last full run is r12; the two
-   lock-screen commits after it were checked by their own tests and the
-   shell + integration targets only).
+1. If `git status` shows uncommitted changes, they belong to a run that did
+   not finish (the site's N2–N6 may have been in progress). Read them, run
+   their tests, and keep or drop them with a note in the tracker.
+2. Open low findings (the reviewers' lists, each recorded in § Found, not yet
+   fixed): site N2–N4 and N6 if not done; the sent-lot query cost (siblings
+   and Khaynjo N2); the cloud's remaining items that the owner must decide.
+3. A final full run of each app's suite on the final tree
+   (`env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh <app> -- --no-fail-fast`),
+   and the cloud's Postgres suite (single-threaded and parallel) on a fresh
+   database, if anything in apps/ or services/ changed after the last run.
 Report test verdicts verbatim and say what was not run. When everything an
 agent can do is done, stop and list what the owner must decide (tracker §
 Left — needs the owner, the choices the agents took in item 17 and in
