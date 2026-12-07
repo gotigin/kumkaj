@@ -735,7 +735,7 @@ price, no rule for local versus cloud).
 - Try the builds on Android and on Windows; rebuild the `dist/` packages.
 - Approve each deploy by name (AWS, Firebase Hosting, live billing) — none is
   made without it.
-- Merge this branch into `main`.
+- ~~Merge this branch into `main`.~~ Done 2026-12-07: PR #7 (merge commit 720d1203), at the owner's request. Self-approval is refused by GitHub, so it was merged without an independent review; the repo has no branch protection.
 
 ### The owner's test round (proposed 2026-12-06)
 
@@ -978,7 +978,7 @@ docs named above.
 ```text
 You are continuing the owner-approved "Multi-server + messaging wave" in
 /home/four/Gotigin/Kumkaj/kumkaj-workspace, on branch
-multi-server-messaging-wave (pushed; main is untouched — do not merge).
+multi-server-messaging-wave, merged into main by PR #7 (merge commit 720d1203, 2026-12-07). Work from main now; new work goes on a new branch and a PR.
 
 Read first, in this order:
 1. docs/MULTI_SERVER_MESSAGING_WAVE.md — the tracker: what is done, what was
