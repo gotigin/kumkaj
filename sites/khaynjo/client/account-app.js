@@ -693,19 +693,23 @@ const confirmsSentFor = new Set();
 
 /** At an account's first render on this page load, send the payments it
  * made that the cloud has not confirmed (a confirm that failed or was cut
- * off: the money was taken and the line has left the cart). */
+ * off: the money was taken and the line has left the cart). True when one
+ * was confirmed. */
 async function sendKeptConfirms(user) {
   const uid = user?.uid;
-  if (!uid || confirmsSentFor.has(uid)) return;
+  if (!uid || confirmsSentFor.has(uid)) return false;
   confirmsSentFor.add(uid);
+  let confirmed = false;
   for (const pending of pendingConfirmsFor(readPendingConfirms(), uid)) {
     try {
       showOk(planUntilText(await sendPendingConfirm(user, pending)));
+      confirmed = true;
     } catch (err) {
       console.warn("confirm payment:", err?.message || err);
       showError(confirmFailedText());
     }
   }
+  return confirmed;
 }
 
 /**
@@ -1154,9 +1158,14 @@ async function syncCloudAccount(user) {
     autoCheckoutTried = true;
     auto = judgeAutoCheckout(undefined);
   }
+  // Beside the account read, not before it: a slow or hanging confirm holds
+  // nothing up. Once one is confirmed, the plan is read again for that
+  // account if it is still the one signed in.
+  void sendKeptConfirms(user).then((confirmed) => {
+    if (confirmed && auth.currentUser?.uid === user.uid) void syncCloudAccount(user);
+  });
   try {
     const idToken = await user.getIdToken();
-    await sendKeptConfirms(user);
     const meRes = await fetch(`${CLOUD_API_BASE}/v1/me`, {
       headers: { Authorization: `Bearer ${idToken}` },
     });
