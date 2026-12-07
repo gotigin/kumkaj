@@ -507,8 +507,27 @@ copies the link.
   - **Site** (`sites/khaynjo`, `sites/_shared/shop`): `d9dc35f1` (34–41 and
     the snapToStep minor; F1–F8 each re-checked in a headless browser on the
     committed tree); `7b2aa0c5` (review N1: a tab that gives up a checkout no
-    longer holds that line for ten minutes). Reports:
+    longer holds that line for ten minutes, the mark is now a two-minute
+    lease renewed while the checkout is open); `90879e70` (N2: a cart kept
+    only in page memory can be paid again — a regression against HEAD);
+    `63894695` (N3: a kept confirm no longer holds up the account page);
+    `4d302e93` (N4: the payer who signs back in on the same page is confirmed
+    at once); `9e66455f` (N6: a kept confirm is dropped once the cloud refuses
+    it for good; a `payment_not_completed` stays kept). Final tree: every
+    site check passes (catalog unit tests, static check, bundles byte-equal
+    to a fresh build, the headless
+    smokes `run`/`repair`/`verify`/`final`: 124 / 59 / 52 checks, F3 probe
+    40/40). `cargo test -p khaynjo-site`: 27 pass, 3 fail — the known
+    locale failures of item 20, not new. **Not run:** `real-api.mjs` (no
+    isolated API started this round). **Owner decision:** N5 (a duplicated tab
+    is the same tab) is left as decided. Reports:
     `target/ms-wave/repair/site-verify.md`, `target/ms-wave/repair/site-final/`.
+  - **Test-harness notes for the next agent:** the N1 Cancel test in the four
+    apps tests the new helper `cloud_cancel_has_work` and `cancel_cloud_sign_in`,
+    not `abandon_cloud_auth` itself (that needs a UI context). The site's
+    `repair.mjs`, `verify.mjs` and `final.mjs` harnesses were adjusted for the
+    new lease, and the stand-in transaction id was made to follow the real
+    `txn_` rule; originals are kept beside them in `target/ms-wave/repair/site-final/`.
   - **Still open (low, the reviewer's list):** see § Found, not yet fixed.
     Owner's choices: item 23, the 24-hour part of 24, the credit-hold part,
     and the implementer's decision on duplicated tabs (N5).
@@ -692,6 +711,23 @@ price, no rule for local versus cloud).
     (worst in Moklanjo after a wrong wipe PIN).
 12. **The Local SMS and WhatsApp settings icons** are copies of the Alerts
     bell.
+13. **Review round 2, cloud (items 23 and 24):** item 23 and the 24-hour
+    window part of 24 are the owner's; so is the credit-hold part of 24, and
+    the review's point that a paid amount and currency are never compared
+    with the price (not yet compared on purpose).
+14. **Review round 2, app item 47 and 51:** what relinking a shop to another
+    account should mean (47), and item 51 (the owner's call, unchanged).
+15. **Review round 2, site N5:** a duplicated tab (the same browser session
+    opened twice) is treated as the same tab. Accept, or make each tab count?
+16. **Review round 2, site, a new visible message:** while the Paddle overlay
+    is really open, another tab's Checkout for the same line still does
+    nothing and shows no message. Showing one needs a new text — approve the
+    words first.
+17. **The 20 duress-cloud and cloud-wipe texts** were translated by agents
+    into all 110 packs. Have a native speaker read the weakest: brx, bo, dv,
+    doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese
+    "cloud" word (`ကလောက်`) in `my`. The cloud-wipe help text must keep the
+    literal `DELETE CLOUD`.
 
 ### Actions only the owner can take
 
@@ -740,6 +776,30 @@ AWS or live billing unless the step says so.
 5. **The decisions above** — most need a sentence or two.
 
 ## Test verdicts
+
+**2026-12-07, the repair round (latest; the lines below are verbatim from
+the runs).**
+- Khaynjo, full suite on the commit `a85bb903` tree: lib `563 passed; 0
+  failed; 6 ignored`, shell `92 passed`, integration `9 passed`; no-print
+  check clean; lock-guard scan clean; `check-ui-translations.sh --app khaynjo`
+  "UI translations complete for: khaynjo". After the Cancel fix (`507b25ce`),
+  the same full suite again: lib `563 passed; 0 failed; 6 ignored`, shell
+  `93 passed`.
+- Kirano, Tabiyat, Moklanjo: full suites green on `47d6211f`, and again after
+  the Cancel fix (`507b25ce`): Kirano lib 363 / bin 67 / integration 13,
+  Tabiyat lib 364 / bin 67 / integration 13, Moklanjo lib 353 / bin 52 /
+  integration 9, each `0 failed`.
+- Cloud (`services/khaynjo-cloud`): unit `30 ok`; Postgres `41 ok` on a fresh
+  database, single-threaded, and parallel (`--test-threads=8`, 8 runs); 0011
+  over a database at 0010 by psql; shop smoke `97 passed, 0 failed, 0 skipped`
+  against an isolated API. Logs: `target/ms-wave/repair/cloud-final/`.
+- Site: `catalog.test.mjs OK`; `check-shop-static OK`; bundles byte-identical
+  to a fresh build; headless smokes `run` (all pass), `repair` (124 checks),
+  `verify` (59), `final` (52), `f3-probe` 40/40 ok. `cargo test -p
+  khaynjo-site`: `27 passed; 3 failed` — the known locale failures (item 20).
+  `real-api.mjs` not run.
+- **Not run this round:** Android and Windows builds, `dist/` packages,
+  clippy, real SIM, real Firebase or Paddle, any cloud deploy.
 
 2026-12-06, before the fixes listed above. Each app through
 `./scripts/check-tests-never-print.sh <app> -- --no-fail-fast` (library, shell
@@ -969,11 +1029,12 @@ change; the 20 duress-cloud texts are translated in all 110 packs.
 Do next, in this order — check `git status` and `git log` first, a step may
 have landed since this was written:
 1. If `git status` shows uncommitted changes, they belong to a run that did
-   not finish (the site's N2–N6 may have been in progress). Read them, run
-   their tests, and keep or drop them with a note in the tracker.
-2. Open low findings (the reviewers' lists, each recorded in § Found, not yet
-   fixed): site N2–N4 and N6 if not done; the sent-lot query cost (siblings
-   and Khaynjo N2); the cloud's remaining items that the owner must decide.
+   not finish. Read them, run their tests, and keep or drop them with a note
+   in the tracker. (At the last update the tree was clean.)
+2. Open items: the sent-lot query cost (the apps' N2, low); site N5 and the
+   owner decisions listed in § Left — needs the owner (items 13–17 added
+   2026-12-07); the cloud's items 23 and the 24-hour part of 24 are the
+   owner's; `real-api.mjs` for the site was not run in the last round.
 3. A final full run of each app's suite on the final tree
    (`env -u KUMKAJ_PRINT_SINK ./scripts/check-tests-never-print.sh <app> -- --no-fail-fast`),
    and the cloud's Postgres suite (single-threaded and parallel) on a fresh
