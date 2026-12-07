@@ -42,7 +42,13 @@ is `multi-server-messaging-wave`; nothing of it is deployed anywhere.
 - **Tests never touch the owner's display, printers or data** (private
   display, `KUMKAJ_PRINT_SINK=off`, `./scripts/check-tests-never-print.sh`).
 
-## Where it stands (2026-12-06)
+## Where it stands (2026-12-07)
+
+The wave's code is on `main`. **For everything still pending to make all
+four apps, the clouds and the five websites production ready — with who does
+each item and the order of the gates — read
+[`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).** This tracker keeps the
+wave's detail (findings, fix shapes, test verdicts).
 
 | Phase | What | State |
 |---|---|---|
@@ -329,6 +335,16 @@ cloud code)**
 since `e9a364d8` (reports: `target/ms-wave/review/{cloud,site,apps}.md`, not
 in git). Severity as reported; "→ repair" items were handed to a repair run
 (each test first) — see § In progress.
+
+**Status 2026-12-07 — items 21–52.** All repaired and merged to `main`
+(PRs #7, #8), each with its own test, except these, which wait for the owner:
+**23** and the 24-hour / credit-hold part of **24**, the paid-amount and
+currency comparison in **21**, **47** (what relinking a shop to another
+account means), **51** (queued messages brought back by a restore), and site
+N5. **45** (Khaynjo stock moves) is repaired for what travels; undo / void /
+refund / amend still do not travel as money (see `KHAYNJO_SYNC_SPEC.md`
+§ Money). Everything that remains pending across all products is in
+[`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).
 
 *Cloud service*
 
@@ -659,9 +675,10 @@ In this order:
 5. ~~Khaynjo site (items 18–19)~~ — done without new texts 2026-12-06,
    checked headless against a stand-in API and against the isolated API
    (§ Test verdicts).
-6. Words, once they are final: translate the new app and site texts (and, if
-   the owner says so, the 20 older English cloud texts in Khaynjo) in all 110
-   packs.
+6. Words, once they are final: translate the new site texts (tracker item 20,
+   `cargo test -p khaynjo-site`) in all 110 packs. ~~The 20 older English cloud
+   texts in Khaynjo~~ — translated in all 110 packs 2026-12-07; a native
+   read is the owner's (decision 17).
 7. ~~Docs that still say "Steady+" for Cloud SMS~~ — `SMS_MESSAGING.md` and
    two stale status words in the vision corrected 2026-12-06 (the gate is
    "live cloud or Custom"). The plan file outside the repo still says
@@ -728,6 +745,14 @@ price, no rule for local versus cloud).
     doi, awa, bho, as, kha, gn, ks, mni, lus, qu, trp, sat, tcy, and the Burmese
     "cloud" word (`ကလောက်`) in `my`. The cloud-wipe help text must keep the
     literal `DELETE CLOUD`.
+18. **Does the Owner's own login (not only the Owner's PIN) link a held cloud
+    sign-in?** Today it does not: the fix shape names the Owner's PIN and
+    the owner-setup / PIN-reset paths only, so a login unlock drops a held
+    sign-in even when it is the Owner's. To let an Owner login link it, bring
+    back the `emergency` flag in `try_unlock_with_login`, pass
+    `st.unlock(member.clone(), !emergency)` and call `link_held_sign_in` after
+    the guard; the emergency PIN typed into the login field must still pass
+    `false`. Same in all four apps.
 
 ### Actions only the owner can take
 
@@ -981,6 +1006,11 @@ You are continuing the owner-approved "Multi-server + messaging wave" in
 multi-server-messaging-wave, merged into main by PR #7 (merge commit 720d1203, 2026-12-07). Work from main now; new work goes on a new branch and a PR.
 
 Read first, in this order:
+0. docs/PRODUCTION_READINESS.md — everything still pending across all four
+   apps, the clouds, the five websites, messaging and translations, with who
+   does each item and the order of the gates. Pick agent items from it
+   (Who = Agent, or Words once the owner settles them); leave Decide, Owner
+   and Ext items.
 1. docs/MULTI_SERVER_MESSAGING_WAVE.md — the tracker: what is done, what was
    found and is not fixed (numbered), what is in progress, the fix shapes
    already worked out, what needs the owner, how to test.

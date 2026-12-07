@@ -65,6 +65,16 @@ Unknown `schema_ver` → quarantine; do not skip the cursor past it.
 - Finalize is immutable.
 - Void / refund / adjust = **new** compensating events.
 - Stock on hand = sum of movements (never sync absolute qty as truth).
+- Every movement travels: a sale's rows inside its `sale.finalize`
+  (`stock_moves`), every other row (goods received, count, waste, transfer,
+  and a bill undone, voided, refunded or amended, with what its recipes put
+  back) as `stock.move`. A device that pulls them writes the same rows (same
+  ids) once; an item not counted there keeps no count; a count stops at 0.
+  Starting to count an item travels with its `product.upsert`.
+- **Not yet:** undo, void, refund and amend do not travel as money (new
+  compensating event types are needed; their import must not move stock, the
+  rows already travel); recipes, reorder levels and the part of a unit
+  already used (`stock_carry`) do not travel.
 
 ## Orientation matrix
 
