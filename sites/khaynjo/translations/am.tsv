@@ -207,20 +207,18 @@ shop_clear	አጽዳ
 shop_checkout_hint	ክፍያ በመለያ ውስጥ ያስገባዎታል፣ ከዚያም ክፍያውን ይጀምራል።
 acct_billing_hint	ዓመታዊ ዕቅዶች — ግብር በክፍያ ጊዜ በክፍያ መግቢያው ይታከላል። በመሣሪያዎ ላይ መጠቀም ለዘላለም ነፃ ሆኖ ይቆያል። ብጁ ዕቅድ የዋጋ ግምት ነው (ከSteady በታች ወይም ከPriority በላይ ሊሆን ይችላል)።
 shop_cloud_plans	የደመና ዕቅዶች
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	ኮታ (ጂቢ)
+shop_speed_label	ፍጥነት (ሜባበሰ)
+shop_books_id	የመጽሐፍት መታወቂያ
+shop_configure_hint	ወለል 1,500 + ₹ 300/ጂቢ + 600/Mbps + ድጋፍ ₹3,000 ተካቷል (የቀድሞ ታክስ)። ተመዝግበው ሲወጡ ግብር።
+shop_live_line	የቀጥታ ደመና · {gb} GB · {mbps} ሜባበሰ
+acct_configure_hint	የቀጥታ ደመና ልዩ ድጋፍን ያካትታል። በ/shop ላይ ያዋቅሩ (ከ9,000 ₹ 000 ብር/ የቀድሞ ታክስ)። የተወሰነ ድጋፍ ያለቀጥታ ማመሳሰል ብቻ ነው።
+acct_live_min	ከ {price} · ልዩ ድጋፍ ተካትቷል · በሱቅ ላይ ማዋቀር
+acct_support_only_detail	{price} · ለብቻው - ምንም የቀጥታ ማመሳሰል የለም (የቀጥታ ደመና ዕቅድ አይደለም)
+acct_buy_support_only	ድጋፍ ብቻ ይግዙ
+acct_remaining_after_support	ለቀጥታ ደመና ለመክፈል የቀረው፡ {amount} (ጥቅም ላይ ያልዋለ ልዩ ድጋፍ አስቀድሞ የተከፈለበት ነው)።
+acct_open_shop	ለማዋቀር ሱቅ ይክፈቱ
+shop_support_tied	የቀጥታ ደመና አስቀድሞ የተወሰነ ድጋፍን ያካትታል - እንደ የተለየ መስመር አልተጨመረም።
 acct_federated	በሌላ መለያ መግባት
 acct_err_invalid_email	ትክክለኛ የኢሜይል አድራሻ ያስገቡ።
 acct_err_weak_password	ቢያንስ 6 ቁምፊዎች ያሉት የይለፍ ቃል ይጠቀሙ።
@@ -249,7 +247,7 @@ acct_billing_off	ክፍያ በደመና API ላይ ገና አልነቃም።
 price_quote	የዋጋ ግምት
 price_per_year	₹{amount}/በዓመት ግብርን ሳይጨምር
 acct_pay_received	ክፍያ ተቀብለናል — ዕቅድዎ እየታደሰ ነው…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ክፍያ አልፏል፣ እቅዱን ማግበር ግን አልተሳካም። ከአፍታ በኋላ ያድሱ ወይም እንደገና ይሞክሩ።
 acct_pay_declined	ክፍያው ውድቅ ተደርጓል ወይም አልተሳካም
 acct_pay_failed_detail	{detail}። ዕቅድዎ አልተቀየረም።
 acct_checkout_closed	ክፍያው ተዘግቷል — ምንም ክፍያ አልተጠናቀቀም። ዕቅድዎ አልተቀየረም።
@@ -289,10 +287,10 @@ shop_prices_unpublished	ለዚህ ምርት በራስ የሚገዙበት ዋጋ 
 shop_cart_cleared	ጋሪው ጸድቷል።
 plan_free_title	ለዘላለም ነፃ
 plan_free_blurb	በመሣሪያዎችዎ ላይ ሙሉ ምርት። የደመና ክፍያ የለም።
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	የቀጥታ ደመና
+plan_live_cloud_blurb	የኮታ እና የማመሳሰል ፍጥነትን ያዋቅሩ። የተወሰነ ድጋፍ ተካትቷል።
+plan_support_only_title	የተሰጠ ድጋፍ ብቻ
+plan_support_only_blurb	ያለቀጥታ ማመሳሰል የመስመር ላይ ድጋፍ - ለቀጥታ ደመና ተጨማሪ አይደለም። በኋላ ላይ ደመና ካከሉ ጥቅም ላይ ያልዋለ የቀን ክሬዲት።
 plan_custom_title	ብጁ
 plan_custom_blurb	የተስማሙበት ኮታ እና የመተላለፊያ ፍጥነት። የዋጋ ግምቱ ከSteady በታች ወይም ከPriority በላይ ሊሆን ይችላል።
 lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…

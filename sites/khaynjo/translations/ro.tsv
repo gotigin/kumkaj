@@ -207,20 +207,18 @@ shop_clear	Golește
 shop_checkout_hint	La finalizare te autentifici în Cont, apoi pornește plata.
 acct_billing_hint	Abonamente anuale — taxele le adaugă procesatorul de plăți la finalizare. Utilizarea locală rămâne gratuită pentru totdeauna. Abonamentul personalizat e pe bază de ofertă (poate fi sub Steady sau peste Priority).
 shop_cloud_plans	Abonamente cloud
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Cotă (GB)
+shop_speed_label	Viteza (Mbps)
+shop_books_id	ID cărți
+shop_configure_hint	Etaj 1.500 INR + 300 INR/GB + 600 INR/Mbps + suport 3.000 INR inclus (fără taxe). Taxa la casă.
+shop_live_line	Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live cloud include suport dedicat. Configurați pe /shop (de la 9.000 INR/an fără taxe). Doar suportul dedicat este fără sincronizare live.
+acct_live_min	de la {price} · suport dedicat inclus · configurare pe Shop
+acct_support_only_detail	{price} · independent — fără sincronizare live (nu planul live cloud)
+acct_buy_support_only	Cumpărați doar asistență
+acct_remaining_after_support	Rămâne de plătit pentru live cloud: {amount} (suportul dedicat neutilizat deja plătit este luat în considerare).
+acct_open_shop	Deschide magazinul pentru a configura
+shop_support_tied	Live cloud include deja asistență dedicată – nu este adăugată ca o linie separată.
 acct_federated	Autentificare federată
 acct_err_invalid_email	Introdu o adresă de e-mail validă.
 acct_err_weak_password	Folosește o parolă de cel puțin 6 caractere.
@@ -249,7 +247,7 @@ acct_billing_off	Facturarea nu este încă activată în API-ul cloud.
 price_quote	Ofertă
 price_per_year	₹{amount}/an fără taxe
 acct_pay_received	Plată primită — îți actualizăm abonamentul…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Plata a fost finalizată, dar activarea planului a eșuat. Actualizează într-un moment sau încearcă din nou.
 acct_pay_declined	Plata a fost refuzată sau a eșuat
 acct_pay_failed_detail	{detail}. Abonamentul tău nu a fost modificat.
 acct_checkout_closed	Finalizarea a fost închisă — nicio plată efectuată. Abonamentul tău rămâne neschimbat.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Prețurile pentru cumpărare directă nu sunt încă pub
 shop_cart_cleared	Coșul a fost golit.
 plan_free_title	Gratuit pentru totdeauna
 plan_free_blurb	Produsul local complet pe dispozitivele tale. Fără taxă de cloud.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	nor live
+plan_live_cloud_blurb	Configurați cota și viteza de sincronizare. Suport dedicat inclus.
+plan_support_only_title	Doar suport dedicat
+plan_support_only_blurb	Asistență online fără sincronizare live - nu un supliment pentru cloud live. Credit pentru zile neutilizate dacă adăugați cloud mai târziu.
 plan_custom_title	Personalizat
 plan_custom_blurb	Cotă și lățime de bandă convenite. Oferta poate fi sub Steady sau peste Priority.
 lang_search_placeholder	Caută printre {n} limbi…

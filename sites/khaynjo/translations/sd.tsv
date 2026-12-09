@@ -207,20 +207,18 @@ shop_clear	صاف ڪريو
 shop_checkout_hint	چيڪ آئوٽ توهان کي کاتي ۾ سائن ان ڪرائي ٿو، پوءِ ادائگي شروع ڪري ٿو.
 acct_billing_hint	سالياني پلان — چيڪ آئوٽ تي گيٽ وي ٽيڪس شامل ڪري ٿو. مقامي استعمال هميشه مفت رهي ٿو. ڪسٽم هڪ ڪوٽيشن آهي (Steady کان گهٽ يا Priority کان وڌيڪ ٿي سگهي ٿي).
 shop_cloud_plans	ڪلائوڊ پلان
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	کوٹا (GB)
+shop_speed_label	رفتار (Mbps)
+shop_books_id	بکس آئی ڈی
+shop_configure_hint	کم از کم ₹1,500 + ₹300/GB + ₹600/Mbps + سپورٹ ₹3,000 شامل (ٹیکس کے بغیر)۔ چیک آؤٹ پر ٹیکس۔
+shop_live_line	لائیو کلاؤڈ · {gb} GB · {mbps} Mbps
+acct_configure_hint	لائیو کلاؤڈ میں مخصوص سپورٹ شامل ہے۔ /shop پر سیٹ کریں (₹9,000/سال سے، ٹیکس کے بغیر)۔ صرف مخصوص سپورٹ میں لائیو سنک نہیں۔
+acct_live_min	{price} سے · مخصوص سپورٹ شامل · Shop پر سیٹ کریں
+acct_support_only_detail	{price} · الگ — لائیو سنک نہیں (لائیو کلاؤڈ پلان نہیں)
+acct_buy_support_only	صرف سپورٹ خریدیں
+acct_remaining_after_support	لائیو کلاؤڈ کے لیے باقی ادائیگی: {amount} (پہلے ادا شدہ غیر استعمال شدہ مخصوص سپورٹ گنی جاتی ہے)۔
+acct_open_shop	سیٹ کرنے کے لیے Shop کھولیں
+shop_support_tied	لائیو کلاؤڈ میں مخصوص سپورٹ پہلے سے شامل ہے — الگ لائن نہیں جڑتی۔
 acct_federated	فيڊريٽڊ سائن ان
 acct_err_invalid_email	صحيح اي ميل پتو لکو.
 acct_err_weak_password	گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ استعمال ڪريو.
@@ -249,7 +247,7 @@ acct_billing_off	ڪلائوڊ API تي بلنگ اڃا فعال ناهي.
 price_quote	ڪوٽيشن
 price_per_year	₹{amount}/سال، ٽيڪس کان سواءِ
 acct_pay_received	ادائگي ملي وئي — توهان جو پلان تازو ٿي رهيو آهي…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ادائیگی ہو گئی، مگر پلان فعال نہیں ہوا۔ ذرا دیر بعد صفحہ تازہ کریں یا دوبارہ کوشش کریں۔
 acct_pay_declined	ادائگي رد يا ناڪام ٿي وئي
 acct_pay_failed_detail	{detail}. توهان جو پلان تبديل نه ٿيو.
 acct_checkout_closed	چيڪ آئوٽ بند ٿي ويو — ڪا ادائگي مڪمل نه ٿي. توهان جو پلان ساڳيو آهي.
@@ -289,10 +287,10 @@ shop_prices_unpublished	هن پراڊڪٽ لاءِ پاڻ خريد ڪرڻ وار
 shop_cart_cleared	ڪارٽ صاف ٿي وئي.
 plan_free_title	هميشه مفت
 plan_free_blurb	توهان جي ڊوائيس تي پوري مقامي پراڊڪٽ. ڪا ڪلائوڊ فيس ناهي.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	لائیو کلاؤڈ
+plan_live_cloud_blurb	کوٹا اور سنک رفتار سیٹ کریں۔ مخصوص سپورٹ شامل۔
+plan_support_only_title	صرف مخصوص سپورٹ
+plan_support_only_blurb	لائیو سنک کے بغیر آن لائن سپورٹ — لائیو کلاؤڈ کا ایڈ آن نہیں۔ بعد میں کلاؤڈ جوڑیں تو بچے دنوں کا کریڈٹ ملتا ہے۔
 plan_custom_title	ڪسٽم
 plan_custom_blurb	طئي ٿيل ڪوٽا ۽ بينڊوڊٿ. ڪوٽيشن Steady کان گهٽ يا Priority کان وڌيڪ ٿي سگهي ٿي.
 lang_search_placeholder	{n} ٻولين ۾ ڳوليو…

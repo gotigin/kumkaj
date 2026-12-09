@@ -207,20 +207,18 @@ shop_clear	Изчисти
 shop_checkout_hint	Плащането първо ви вписва в Профил, после стартира плащането.
 acct_billing_hint	Годишни планове — данъкът се добавя от платежния шлюз при плащане. Локалното ползване остава безплатно завинаги. Индивидуалният план е оферта (може да е под Steady или над Priority).
 shop_cloud_plans	Облачни планове
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Квота (GB)
+shop_speed_label	Скорост (Mbps)
+shop_books_id	Идент. № на книги
+shop_configure_hint	Минимум ₹1500 + ₹300/GB + ₹600/Mbps + включена поддръжка ₹3000 (без данък). Данък при плащане.
+shop_live_line	Жив облак · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live Cloud включва специална поддръжка. Конфигурирайте на /shop (от ₹9 000/година без данък). Само специалната поддръжка е без синхронизиране на живо.
+acct_live_min	от {price} · включена специална поддръжка · конфигурирайте в Shop
+acct_support_only_detail	{price} · самостоятелен — без синхронизиране на живо (не планът за облак на живо)
+acct_buy_support_only	Купете само поддръжка
+acct_remaining_after_support	Остава да платите за жив облак: {amount} (неизползваната специална поддръжка, която вече е платена, се отчита).
+acct_open_shop	Отворете магазина, за да конфигурирате
+shop_support_tied	Live Cloud вече включва специална поддръжка — не е добавена като отделен ред.
 acct_federated	Федеративен вход
 acct_err_invalid_email	Въведете валиден имейл адрес.
 acct_err_weak_password	Използвайте парола с поне 6 знака.
@@ -249,7 +247,7 @@ acct_billing_off	Плащанията още не са включени в об�
 price_quote	Оферта
 price_per_year	₹{amount}/год. без данъци
 acct_pay_received	Плащането е получено — обновяваме плана ви…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Плащането премина, но активирането на плана не бе успешно. Опреснете след малко или опитайте отново.
 acct_pay_declined	Плащането беше отказано или не успя
 acct_pay_failed_detail	{detail}. Планът ви не е променен.
 acct_checkout_closed	Плащането е затворено — няма завършено плащане. Планът ви е без промяна.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Цени за самостоятелна покупка 
 shop_cart_cleared	Количката е изчистена.
 plan_free_title	Безплатно завинаги
 plan_free_blurb	Целият локален продукт на вашите устройства. Без такса за облак.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Жив облак
+plan_live_cloud_blurb	Конфигурирайте квота и скорост на синхронизиране. Включена е специална поддръжка.
+plan_support_only_title	Само специализирана поддръжка
+plan_support_only_blurb	Онлайн поддръжка без синхронизиране на живо — не е добавка към жив облак. Кредит за неизползвани дни, ако добавите облак по-късно.
 plan_custom_title	Индивидуален
 plan_custom_blurb	Договорени квота и пропускателна способност. Офертата може да е под Steady или над Priority.
 lang_search_placeholder	Търсене сред {n} езика…

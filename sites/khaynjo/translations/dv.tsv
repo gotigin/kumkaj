@@ -207,20 +207,18 @@ shop_clear	ފޮހެލާ
 shop_checkout_hint	ޗެކްއައުޓް އިން ފުރަތަމަ އެކައުންޓުގައި ސައިން އިން ކުރުވައި، ދެން ފައިސާ ދެއްކުން ފަށައެވެ.
 acct_billing_hint	އަހަރީ ޕްލޭންތައް — ޓެކްސް އިތުރުކުރަނީ ޗެކްއައުޓްގައި ގޭޓްވޭއިން. ލޯކަލް ބޭނުން އަބަދުވެސް ހިލޭ. ކަސްޓަމް އަކީ އަގު ކިޔުމެއް (Steady އަށްވުރެ ދަށް ނުވަތަ Priority އަށްވުރެ މަތި ވެދާނެ).
 shop_cloud_plans	ކްލައުޑް ޕްލޭންތައް
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	(ީބީޖ) ާޓޯކ
+shop_speed_label	(ްސެއީޕީބްމެއ) ްޑީޕްސ
+shop_books_id	ީޑިއައ ްއަތްތޮފ
+shop_configure_hint	.ްސްކެޓ ުރިއާރުކ ްޓުއައްކެޗ .ެވެއ (ްސްކެޓ-ްސްކެއ) ޭނެމިހ 3,000₹ ްޓޯޕަސ + ްސެއީޕީބްމެއ/600₹ + ީބީޖ/300₹ + 1,500₹
+shop_live_line	ލައިވް ކްލައުޑް · {gb} GB · {mbps} Mbps
+acct_configure_hint	.ެވެކެޓޯޕަސ ޭބިލ ިތެނ ްކްނިސ ްވިއަލ ިނަކެއަމަހ ީކަޓޯޕަސ ްޑެޓޭކިޑެޑ .ެވެށާރުކ ްޓޭރްގިފްނޮކ ިއަގ (ްނެގިށެފ ްނިއ ްސްކެޓ-ްސްކެއ ₹9,000/
+acct_live_min	from {price} · ްނުރުކ ްޓޭރްގިފްނޮކ ިއަގްޕޮޝ · ޭނެމިހ ްޓޯޕަސ ްޑެޓޭކިޑެޑ
+acct_support_only_detail	{price} · (ްނޫނ ްނޭލްޕ ްޑުއަލްކ ްވިއަލ) ްތެނ ްއެއ ްކްނިސ ްވިއަލ — ްނޯލަޑްނެޓްސ
+acct_buy_support_only	ިނަކެއ ްނަންނަގ ްޓޯޕަސ
+acct_remaining_after_support	.ެވެއ (ެނޭވެލާނުގ ްޓޯޕަސ ްޑެޓޭކިޑެޑ ާރުކުނ ްނުނޭބ ާވިއަފާކްއަދ ާސިއަފ ްސެވުރާހިމ) {amount} :ީތޮއ ީކާބ ްނަކްއަދ ާސިއަފ ްށަޑުއަލ
+acct_open_shop	ެވެށާވުޅުހ ަރާހިފ ްނަރުކ ްޓޭރްގިފްނޮކ
+shop_support_tied	.ެވެއެވުނ ްއެއަފްށޮކުރުތިއ ިއަގުތޮގ ެގްއެނިއަލ ިކަވ — ެވެއެނެމިހ ްޓޯޕަސ ްޑެޓޭކިޑެޑ ްސެވުރާހިމ ިއަގްޑުއަލްކ ްވިއަލ
 acct_federated	ފެޑެރޭޓެޑް ސައިން އިން
 acct_err_invalid_email	ޞައްޙަ އީމެއިލް އެޑްރެހެއް ޖައްސަވާ.
 acct_err_weak_password	މަދުވެގެން 6 އަކުރުގެ ޕާސްވޯޑެއް ބޭނުންކުރައްވާ.
@@ -249,7 +247,7 @@ acct_billing_off	ކްލައުޑް API ގައި ބިލިން އަދި ހުޅުވ�
 price_quote	އަގު ކިޔުން
 price_per_year	₹{amount}/އަހަރު ޓެކްސް ނުހިމަނައި
 acct_pay_received	ފައިސާ ލިބިއްޖެ — ތިޔަބޭފުޅާގެ ޕްލޭން އަޕްޑޭޓްކުރަމުން…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	.ެވެށާރުކ ްތަކްއަސަމ ްސެވާކްއެނައ ަތަވުނ ެވާޒާތ ިއަގޭރެތ ެގްއެޅޮކުދނިހ .ެވެއ ިވުބާޔިމާކާނ ްނުރުކ ްޓޭވިޓްކެއ ްނޭލްޕ ްސެވަމަނ ަޔިދ ްށައިރުކ
 acct_pay_declined	ފައިސާ ދެއްކުން ރައްދުކުރެވުނު ނުވަތަ ނާކާމިޔާބުވި
 acct_pay_failed_detail	{detail}. ތިޔަބޭފުޅާގެ ޕްލޭން ބަދަލެއް ނުވި.
 acct_checkout_closed	ޗެކްއައުޓް ބަންދުވެއްޖެ — އެއްވެސް ފައިސާއެއް ނުދެއްކުނު. ތިޔަބޭފުޅާގެ ޕްލޭން ބަދަލެއް ނުވޭ.
@@ -289,10 +287,10 @@ shop_prices_unpublished	މި ޕްރޮޑަކްޓްގެ ސެލްފް-ސާވް އަ
 shop_cart_cleared	ކާޓް ފޮހެލެވިއްޖެ.
 plan_free_title	އަބަދުވެސް ހިލޭ
 plan_free_blurb	ތިޔަބޭފުޅާގެ ޑިވައިސްތަކުގައި ފުރިހަމަ ލޯކަލް ޕްރޮޑަކްޓް. ކްލައުޑް ފީއެއް ނެތް.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ްޑުއަލްކ ްވިއަލ
+plan_live_cloud_blurb	.ެވެއެނެމިހ ްޓޯޕަސ ްޑެޓޭކިޑެޑ .ްނުރުކ ްޓޭރްގިފްނޮކ ްޑީޕްސ ްކްނިސ ިދައ ާޓޯކ
+plan_support_only_title	ިނަކެއ ްއެޓޯޕަސ ަޞްއާޚ
+plan_support_only_blurb	.ަމަނިފްށޮކުރުތިއ ްޑުއަލްކ ްނުހަފ ްޓިޑެރްކ ެގުކަތްސަވުދ ާރުކުނ ްނުނޭބ .ެވެނޫނ ްއެއ ްނޮއްޑެއ ްށަޑުއަލްކ ްވިއަލ — ްޓޯޕަސ ްނިއަލްނޮއ ިތެނ ްކ
 plan_custom_title	ކަސްޓަމް
 plan_custom_blurb	އެއްބަސްވާ ކޯޓާއާއި ބޭންޑްވިޑްތް. އަގު ކިޔުން Steady އަށްވުރެ ދަށް ނުވަތަ Priority އަށްވުރެ މަތި ވެދާނެ.
 lang_search_placeholder	{n} ބަހުގެ ތެރެއިން ހޯއްދަވާ…

@@ -207,20 +207,18 @@ shop_clear	Kosongkan
 shop_checkout_hint	Pembayaran akan melog masuk anda di Akaun, kemudian memulakan bayaran.
 acct_billing_hint	Pelan tahunan — cukai ditambah semasa pembayaran oleh get laluan. Penggunaan setempat kekal percuma selamanya. Tersuai ialah sebut harga (mungkin lebih rendah daripada Steady atau lebih tinggi daripada Priority).
 shop_cloud_plans	Pelan awan
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kuota (GB)
+shop_speed_label	Kelajuan (Mbps)
+shop_books_id	id buku
+shop_configure_hint	Tingkat ₹1,500 + ₹300/GB + ₹600/Mbps + sokongan ₹3,000 disertakan (bekas cukai). Cukai semasa pembayaran.
+shop_live_line	Awan langsung · {gb} GB · {mbps} Mbps
+acct_configure_hint	Awan langsung termasuk sokongan khusus. Konfigurasikan pada /shop (daripada ₹9,000/thn ex-tax). Sokongan khusus sahaja tanpa penyegerakan langsung.
+acct_live_min	daripada {price} · sokongan khusus disertakan · konfigurasi pada Kedai
+acct_support_only_detail	{price} · kendiri — tiada penyegerakan langsung (bukan pelan awan langsung)
+acct_buy_support_only	Beli sokongan sahaja
+acct_remaining_after_support	Baki untuk membayar awan langsung: {amount} (sokongan khusus yang tidak digunakan sudah dibayar dikira dalam).
+acct_open_shop	Buka kedai untuk mengkonfigurasi
+shop_support_tied	Awan langsung sudah termasuk sokongan khusus — tidak ditambahkan sebagai barisan berasingan.
 acct_federated	Log masuk bersekutu
 acct_err_invalid_email	Masukkan alamat e-mel yang sah.
 acct_err_weak_password	Gunakan kata laluan sekurang-kurangnya 6 aksara.
@@ -249,7 +247,7 @@ acct_billing_off	Pengebilan belum didayakan pada API awan.
 price_quote	Sebut harga
 price_per_year	₹{amount}/thn tidak termasuk cukai
 acct_pay_received	Bayaran diterima — menyegarkan pelan anda…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Pembayaran telah dibuat, tetapi pengaktifan pelan gagal. Muat semula dalam seketika atau cuba lagi.
 acct_pay_declined	Bayaran ditolak atau gagal
 acct_pay_failed_detail	{detail}. Pelan anda tidak berubah.
 acct_checkout_closed	Pembayaran ditutup — tiada bayaran selesai. Pelan anda tidak berubah.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Harga layan diri belum diterbitkan untuk produk ini. Min
 shop_cart_cleared	Troli dikosongkan.
 plan_free_title	Percuma selamanya
 plan_free_blurb	Produk setempat penuh pada peranti anda. Tiada yuran awan.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Awan hidup
+plan_live_cloud_blurb	Konfigurasikan kuota dan kelajuan penyegerakan. Sokongan khusus disertakan.
+plan_support_only_title	Sokongan khusus sahaja
+plan_support_only_blurb	Sokongan dalam talian tanpa penyegerakan langsung — bukan alat tambah kepada awan langsung. Kredit hari yang tidak digunakan jika anda menambah awan kemudian.
 plan_custom_title	Tersuai
 plan_custom_blurb	Kuota & lebar jalur yang dipersetujui. Sebut harga mungkin lebih rendah daripada Steady atau lebih tinggi daripada Priority.
 lang_search_placeholder	Cari {n} bahasa…

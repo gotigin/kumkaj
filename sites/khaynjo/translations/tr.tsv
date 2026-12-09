@@ -207,20 +207,18 @@ shop_clear	Temizle
 shop_checkout_hint	Ödeme önce sizi Hesap'ta oturum açtırır, sonra ödemeyi başlatır.
 acct_billing_hint	Yıllık paketler — vergi ödemede ödeme altyapısı tarafından eklenir. Yerel kullanım sonsuza dek ücretsizdir. Özel paket bir fiyat teklifidir (Steady'nin altında ya da Priority'nin üstünde olabilir).
 shop_cloud_plans	Bulut paketleri
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kota (GB)
+shop_speed_label	Hız (Mbps)
+shop_books_id	Kitap kimliği
+shop_configure_hint	Taban ₹1.500 + ₹300/GB + ₹600/Mbps + destek ₹3.000 dahildir (vergi hariç). Ödeme sırasında vergi.
+shop_live_line	Canlı bulut · {gb} GB · {mbps} Mbps
+acct_configure_hint	Canlı bulut özel destek içerir. /shop'de yapılandırın (yılda vergi hariç 9.000₹'den başlayan fiyatlarla). Özel destek yalnızca canlı senkronizasyon olmadan sağlanır.
+acct_live_min	{price}'den · özel destek dahildir · Shop'ta yapılandırın
+acct_support_only_detail	{price} · bağımsız — canlı senkronizasyon yok (canlı bulut planı değil)
+acct_buy_support_only	Yalnızca destek satın alın
+acct_remaining_after_support	Canlı bulut için kalan ödeme: {amount} (halihazırda ödenmiş olan kullanılmayan özel destek sayılır).
+acct_open_shop	Yapılandırmak için mağazayı açın
+shop_support_tied	Canlı bulut zaten özel destek içerir; ayrı bir satır olarak eklenmez.
 acct_federated	Birleşik giriş
 acct_err_invalid_email	Geçerli bir e-posta adresi girin.
 acct_err_weak_password	En az 6 karakterli bir parola kullanın.
@@ -249,7 +247,7 @@ acct_billing_off	Bulut API'sinde faturalandırma henüz etkin değil.
 price_quote	Teklif
 price_per_year	₹{amount}/yıl, vergi hariç
 acct_pay_received	Ödeme alındı — paketiniz yenileniyor…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Ödeme gerçekleşti ancak planın etkinleştirilmesi başarısız oldu. Bir süre sonra yenileyin veya tekrar deneyin.
 acct_pay_declined	Ödeme reddedildi ya da başarısız oldu
 acct_pay_failed_detail	{detail}. Paketiniz değişmedi.
 acct_checkout_closed	Ödeme kapatıldı — tamamlanan ödeme yok. Paketiniz değişmedi.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Bu ürün için self servis fiyatları henüz yayınlanm
 shop_cart_cleared	Sepet temizlendi.
 plan_free_title	Sonsuza dek ücretsiz
 plan_free_blurb	Cihazlarınızda tam yerel ürün. Bulut ücreti yok.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Canlı bulut
+plan_live_cloud_blurb	Kotayı ve senkronizasyon hızını yapılandırın. Özel destek dahildir.
+plan_support_only_title	Yalnızca özel destek
+plan_support_only_blurb	Canlı senkronizasyon olmadan çevrimiçi destek; canlı buluta bir eklenti değildir. Bulutu daha sonra eklerseniz kullanılmayan gün kredisi.
 plan_custom_title	Özel
 plan_custom_blurb	Üzerinde anlaşılan kota ve bant genişliği. Teklif Steady'nin altında ya da Priority'nin üstünde olabilir.
 lang_search_placeholder	{n} dilde arayın…

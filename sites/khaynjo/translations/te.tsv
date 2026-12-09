@@ -207,20 +207,18 @@ shop_clear	తుడిచేయండి
 shop_checkout_hint	చెక్అవుట్ మిమ్మల్ని ఖాతాలో సైన్ ఇన్ చేయిస్తుంది, తర్వాత చెల్లింపు మొదలుపెడుతుంది.
 acct_billing_hint	వార్షిక ప్లాన్లు — చెక్అవుట్‌లో గేట్‌వే పన్ను కలుపుతుంది. లోకల్ వాడకం ఎప్పటికీ ఉచితం. కస్టమ్‌కు కొటేషన్ (Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు).
 shop_cloud_plans	క్లౌడ్ ప్లాన్లు
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	కోటా (GB)
+shop_speed_label	వేగం (Mbps)
+shop_books_id	పుస్తకాల ఐడి
+shop_configure_hint	ఫ్లోర్ ₹1,500 + ₹300/GB + ₹600/Mbps + మద్దతు ₹3,000 చేర్చబడింది (మాజీ-పన్ను). చెక్అవుట్ వద్ద పన్ను.
+shop_live_line	ప్రత్యక్ష ప్రసార క్లౌడ్ · {gb} GB · {mbps} Mbps
+acct_configure_hint	లైవ్ క్లౌడ్u200cలో ప్రత్యేక మద్దతు ఉంటుంది. /shopలో కాన్ఫిగర్ చేయండి (₹9,000/సంవత్సరం ఎక్స్-టాక్స్ నుండి). ప్రత్యక్ష సమకాలీకరణ లేకుండా అంకితమైన మద్దతు మాత్రమే.
+acct_live_min	{price} నుండి · అంకితమైన మద్దతు చేర్చబడింది · షాప్u200cలో కాన్ఫిగర్ చేయండి
+acct_support_only_detail	{price} · స్వతంత్ర — ప్రత్యక్ష సమకాలీకరణ లేదు (లైవ్ క్లౌడ్ ప్లాన్ కాదు)
+acct_buy_support_only	మద్దతు మాత్రమే కొనండి
+acct_remaining_after_support	ప్రత్యక్ష క్లౌడ్ కోసం చెల్లించడానికి మిగిలి ఉంది: {amount} (ఇప్పటికే చెల్లించిన ఉపయోగించని అంకితమైన మద్దతు లెక్కించబడుతుంది).
+acct_open_shop	కాన్ఫిగర్ చేయడానికి దుకాణాన్ని తెరవండి
+shop_support_tied	లైవ్ క్లౌడ్ ఇప్పటికే అంకితమైన మద్దతును కలిగి ఉంది - ప్రత్యేక లైన్u200cగా జోడించబడలేదు.
 acct_federated	ఫెడరేటెడ్ సైన్-ఇన్
 acct_err_invalid_email	సరైన ఇమెయిల్ చిరునామా ఇవ్వండి.
 acct_err_weak_password	కనీసం 6 అక్షరాల పాస్‌వర్డ్ వాడండి.
@@ -249,7 +247,7 @@ acct_billing_off	క్లౌడ్ APIలో బిల్లింగ్ ఇం
 price_quote	కొటేషన్
 price_per_year	₹{amount}/సంవత్సరం, పన్ను కాకుండా
 acct_pay_received	చెల్లింపు అందింది — మీ ప్లాన్ రిఫ్రెష్ అవుతోంది…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	చెల్లింపు పూర్తయింది, కానీ ప్లాన్u200cని యాక్టివేట్ చేయడం విఫలమైంది. ఒక క్షణంలో రిఫ్రెష్ చేయండి లేదా మళ్లీ ప్రయత్నించండి.
 acct_pay_declined	చెల్లింపు తిరస్కరించబడింది లేదా విఫలమైంది
 acct_pay_failed_detail	{detail}. మీ ప్లాన్ మారలేదు.
 acct_checkout_closed	చెక్అవుట్ మూసివేయబడింది — ఏ చెల్లింపూ పూర్తి కాలేదు. మీ ప్లాన్ మారలేదు.
@@ -289,10 +287,10 @@ shop_prices_unpublished	ఈ ప్రోడక్ట్‌కు సెల్ఫ
 shop_cart_cleared	కార్ట్ ఖాళీ చేయబడింది.
 plan_free_title	ఎప్పటికీ ఉచితం
 plan_free_blurb	మీ పరికరాల్లో పూర్తి లోకల్ ప్రోడక్ట్. క్లౌడ్ ఫీజు లేదు.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ప్రత్యక్ష క్లౌడ్
+plan_live_cloud_blurb	కోటా మరియు సమకాలీకరణ వేగాన్ని కాన్ఫిగర్ చేయండి. అంకితమైన మద్దతు చేర్చబడింది.
+plan_support_only_title	అంకితమైన మద్దతు మాత్రమే
+plan_support_only_blurb	ప్రత్యక్ష సమకాలీకరణ లేకుండా ఆన్u200cలైన్ మద్దతు — ప్రత్యక్ష క్లౌడ్u200cకి యాడ్-ఆన్ కాదు. మీరు తర్వాత క్లౌడ్u200cని జోడిస్తే ఉపయోగించని రోజుల క్రెడిట్.
 plan_custom_title	కస్టమ్
 plan_custom_blurb	అంగీకరించిన కోటా & బ్యాండ్‌విడ్త్. కొటేషన్ Steady కంటే తక్కువ లేదా Priority కంటే ఎక్కువ కావచ్చు.
 lang_search_placeholder	{n} భాషల్లో వెతకండి…

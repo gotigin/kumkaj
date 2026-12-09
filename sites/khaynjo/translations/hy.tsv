@@ -207,20 +207,18 @@ shop_clear	Մաքրել
 shop_checkout_hint	Վճարումը նախ մուտք է գործում «Հաշիվ»-ում, ապա սկսում վճարումը։
 acct_billing_hint	Տարեկան պլաններ՝ հարկն ավելացնում է վճարային համակարգը վճարման պահին։ Տեղային օգտագործումը մնում է ընդմիշտ անվճար։ Անհատական պլանը գնային առաջարկ է (կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր)։
 shop_cloud_plans	Ամպային պլաններ
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Քվոտա (ԳԲ)
+shop_speed_label	Արագություն (Մբիթ/վրկ)
+shop_books_id	Գրքերի id
+shop_configure_hint	Հարկ՝ 1500 ₹ + 300 ₹/ԳԲ + 600 ₹/Մբիթ/վրկ + 3000 ₹ աջակցություն (ներառյալ հարկերը): Հարկ վճարման ժամանակ.
+shop_live_line	Ուղիղ ամպ · {gb} ԳԲ · {mbps} Մբիթ/վրկ
+acct_configure_hint	Կենդանի ամպը ներառում է հատուկ աջակցություն: Կազմաձևեք /shop-ում (9000 ₹/տարեկան առանց հարկի): Միայն հատուկ աջակցությունն առանց ուղիղ համաժամացման է:
+acct_live_min	{price}-ից · ներառված է հատուկ աջակցություն · կարգավորել Խանութում
+acct_support_only_detail	{price} · ինքնուրույն — չկա ուղիղ համաժամացում (ոչ ուղիղ ամպի պլանը)
+acct_buy_support_only	Գնեք միայն աջակցություն
+acct_remaining_after_support	Մնացել է վճարել կենդանի ամպի համար. {amount} (չօգտագործված հատուկ աջակցությունն արդեն վճարված է հաշվառված):
+acct_open_shop	Բացեք խանութը՝ կարգավորելու համար
+shop_support_tied	Կենդանի ամպն արդեն ներառում է հատուկ աջակցություն, որը չի ավելացվել որպես առանձին տող:
 acct_federated	Մուտք այլ հաշվով
 acct_err_invalid_email	Մուտքագրեք վավեր էլ. փոստի հասցե։
 acct_err_weak_password	Օգտագործեք առնվազն 6 նիշից բաղկացած գաղտնաբառ։
@@ -249,7 +247,7 @@ acct_billing_off	Ամպային API-ում վճարումները դեռ միա�
 price_quote	Գնային առաջարկ
 price_per_year	₹{amount}/տարի առանց հարկի
 acct_pay_received	Վճարումը ստացվեց՝ ձեր պլանը թարմացվում է…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Վճարումն ավարտվեց, սակայն պլանի ակտիվացումը ձախողվեց: Թարմացրեք մի պահ կամ նորից փորձեք:
 acct_pay_declined	Վճարումը մերժվեց կամ ձախողվեց
 acct_pay_failed_detail	{detail}։ Ձեր պլանը չի փոխվել։
 acct_checkout_closed	Վճարումը փակվեց՝ ոչ մի վճարում չի ավարտվել։ Ձեր պլանը չի փոխվել։
@@ -289,10 +287,10 @@ shop_prices_unpublished	Այս ապրանքի ինքնասպասարկման գ�
 shop_cart_cleared	Զամբյուղը մաքրվեց։
 plan_free_title	Ընդմիշտ անվճար
 plan_free_blurb	Ամբողջական տեղային արտադրանք ձեր սարքերում։ Առանց ամպային վճարի։
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Կենդանի ամպ
+plan_live_cloud_blurb	Կարգավորեք քվոտան և համաժամացման արագությունը: Ներառված է նվիրված աջակցություն:
+plan_support_only_title	Միայն նվիրված աջակցություն
+plan_support_only_blurb	Առցանց աջակցություն առանց ուղիղ համաժամացման՝ ոչ կենդանի ամպի հավելում: Չօգտագործված օրերի վարկ, եթե ավելի ուշ ավելացնեք ամպը:
 plan_custom_title	Անհատական
 plan_custom_blurb	Համաձայնեցված քվոտա և թողունակություն։ Առաջարկը կարող է լինել Steady-ից ցածր կամ Priority-ից բարձր։
 lang_search_placeholder	Որոնել {n} լեզուների մեջ…

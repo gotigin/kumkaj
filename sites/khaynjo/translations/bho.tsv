@@ -207,20 +207,18 @@ shop_clear	मिटाईं
 shop_checkout_hint	चेकआउट रउआ के खाता में साइन इन करावेला, फेर भुगतान सुरू करेला।
 acct_billing_hint	सालाना प्लान — चेकआउट पर गेटवे टैक्स जोड़ेला। लोकल इस्तेमाल हमेशा मुफ्त रहेला। कस्टम एगो कोटेशन ह (Steady से कम भा Priority से बेसी हो सकेला)।
 shop_cloud_plans	क्लाउड प्लान
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	कोटा (GB)
+shop_speed_label	स्पीड (Mbps)
+shop_books_id	बुक्स आईडी
+shop_configure_hint	न्यूनतम ₹1,500 + ₹300/GB + ₹600/Mbps + सहायता ₹3,000 शामिल (टैक्स छोड़कर)। चेकआउट पर टैक्स।
+shop_live_line	लाइव क्लाउड · {gb} GB · {mbps} Mbps
+acct_configure_hint	लाइव क्लाउड में समर्पित सहायता शामिल है। /shop पर सेट करें (₹9,000/वर्ष से, टैक्स छोड़कर)। केवल समर्पित सहायता में लाइव सिंक नहीं होता।
+acct_live_min	{price} से · समर्पित सहायता शामिल · Shop पर सेट करें
+acct_support_only_detail	{price} · अलग — लाइव सिंक नहीं (लाइव क्लाउड प्लान नहीं)
+acct_buy_support_only	केवल सहायता खरीदें
+acct_remaining_after_support	लाइव क्लाउड के लिए बाकी भुगतान: {amount} (पहले चुकाई गई अनुपयोगी समर्पित सहायता गिनी जाती है)।
+acct_open_shop	सेट करने के लिए Shop खोलें
+shop_support_tied	लाइव क्लाउड में समर्पित सहायता पहले से शामिल है — अलग लाइन नहीं जुड़ती।
 acct_federated	फेडरेटेड साइन-इन
 acct_err_invalid_email	सही ईमेल पता लिखीं।
 acct_err_weak_password	कम से कम 6 अक्षर के पासवर्ड रखीं।
@@ -249,7 +247,7 @@ acct_billing_off	क्लाउड API पर बिलिंग अबही�
 price_quote	कोटेशन
 price_per_year	₹{amount}/साल, टैक्स छोड़ के
 acct_pay_received	भुगतान मिल गइल — राउर प्लान ताजा होत बा…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	भुगतान हो गया, पर प्लान चालू नहीं हुआ। थोड़ी देर में पेज ताज़ा करें या फिर कोशिश करें।
 acct_pay_declined	भुगतान ना मानल गइल भा फेल हो गइल
 acct_pay_failed_detail	{detail}। राउर प्लान ना बदलल।
 acct_checkout_closed	चेकआउट बंद हो गइल — कवनो भुगतान पूरा ना भइल। राउर प्लान जस के तस बा।
@@ -289,10 +287,10 @@ shop_prices_unpublished	एह प्रोडक्ट के खुद से 
 shop_cart_cleared	कार्ट खाली हो गइल।
 plan_free_title	हमेशा मुफ्त
 plan_free_blurb	राउर डिवाइस पर पूरा लोकल प्रोडक्ट। कवनो क्लाउड फीस नइखे।
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	लाइव क्लाउड
+plan_live_cloud_blurb	कोटा और सिंक स्पीड सेट करें। समर्पित सहायता शामिल।
+plan_support_only_title	केवल समर्पित सहायता
+plan_support_only_blurb	लाइव सिंक के बिना ऑनलाइन सहायता — लाइव क्लाउड का ऐड-ऑन नहीं। बाद में क्लाउड जोड़ें तो बचे दिनों का क्रेडिट मिलता है।
 plan_custom_title	कस्टम
 plan_custom_blurb	तय कोटा आ बैंडविड्थ। कोटेशन Steady से कम भा Priority से बेसी हो सकेला।
 lang_search_placeholder	{n} भाषा में खोजीं…

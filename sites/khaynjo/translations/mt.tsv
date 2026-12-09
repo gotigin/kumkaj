@@ -207,20 +207,18 @@ shop_clear	Battal
 shop_checkout_hint	Il-ħlas l-ewwel jdaħħlek fil-Kont, imbagħad jibda l-pagament.
 acct_billing_hint	Pjanijiet annwali — it-taxxa jżidha l-gateway mal-ħlas. L-użu lokali jibqa’ b’xejn għal dejjem. Il-pjan personalizzat huwa b’kwotazzjoni (jista’ jkun inqas minn Steady jew aktar minn Priority).
 shop_cloud_plans	Pjanijiet tal-cloud
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kwota (GB)
+shop_speed_label	Veloċità (Mbps)
+shop_books_id	Kotba id
+shop_configure_hint	Floor ₹ 1,500 + ₹ 300/GB + ₹ 600/Mbps + appoġġ ₹ 3,000 inkluż (ex-taxxa). Taxxa waqt iċ-checkout.
+shop_live_line	Sħab ħaj · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live cloud jinkludi appoġġ iddedikat. Ikkonfigura fuq /shop (minn ₹ 9,000/sena barra mit-taxxa). L-appoġġ iddedikat biss huwa mingħajr sinkronizzazzjoni diretta.
+acct_live_min	minn {price} · appoġġ dedikat inkluż · kkonfigurat fuq Shop
+acct_support_only_detail	{price} · waħdu — l-ebda sinkronizzazzjoni diretta (mhux il-pjan tas-sħab ħaj)
+acct_buy_support_only	Ixtri appoġġ biss
+acct_remaining_after_support	Fadal biex tħallas għal live cloud: {amount} (appoġġ iddedikat mhux użat diġà mħallas jingħadd).
+acct_open_shop	Iftaħ il-ħanut biex tikkonfigura
+shop_support_tied	Live cloud diġà jinkludi appoġġ iddedikat — mhux miżjud bħala linja separata.
 acct_federated	Dħul federat
 acct_err_invalid_email	Daħħal indirizz tal-imejl validu.
 acct_err_weak_password	Uża kelma tal-passaġġ ta’ mill-inqas 6 karattri.
@@ -249,7 +247,7 @@ acct_billing_off	Il-ħlas għadu mhux attivat fuq l-API tal-cloud.
 price_quote	Kwotazzjoni
 price_per_year	₹{amount}/sena mingħajr taxxa
 acct_pay_received	Il-ħlas wasal — qed naġġornaw il-pjan tiegħek…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Il-ħlas għadda, iżda l-attivazzjoni tal-pjan falliet. Aġġorna fi ftit mument jew erġa' pprova.
 acct_pay_declined	Il-ħlas ġie miċħud jew falla
 acct_pay_failed_detail	{detail}. Il-pjan tiegħek ma nbidilx.
 acct_checkout_closed	Il-ħlas ingħalaq — l-ebda pagament ma tlesta. Il-pjan tiegħek baqa’ l-istess.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Il-prezzijiet għax-xiri dirett għal dan il-prodott għ
 shop_cart_cleared	Il-karrettun ġie żvojtat.
 plan_free_title	B’xejn għal dejjem
 plan_free_blurb	Il-prodott lokali sħiħ fuq l-apparat tiegħek. L-ebda tariffa tal-cloud.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Sħab ħaj
+plan_live_cloud_blurb	Ikkonfigura l-kwota u l-veloċità tas-sinkronizzazzjoni. Appoġġ dedikat inkluż.
+plan_support_only_title	Appoġġ dedikat biss
+plan_support_only_blurb	Appoġġ onlajn mingħajr sinkronizzazzjoni diretta — mhux add-on għal live cloud. Kreditu għall-ġranet mhux użati jekk iżżid sħaba aktar tard.
 plan_custom_title	Personalizzat
 plan_custom_blurb	Kwota u wisa’ tal-banda miftiehma. Il-kwotazzjoni tista’ tkun inqas minn Steady jew aktar minn Priority.
 lang_search_placeholder	Fittex fost {n}-il lingwa…

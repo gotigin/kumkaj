@@ -207,20 +207,18 @@ shop_clear	Tozalash
 shop_checkout_hint	Toʻlov avval sizni Hisob boʻlimiga kiritadi, soʻng toʻlovni boshlaydi.
 acct_billing_hint	Yillik tariflar — soliqni toʻlovda toʻlov shlyuzi qoʻshadi. Mahalliy foydalanish abadiy bepul. Maxsus tarif — narx taklifi (Steady’dan past yoki Priority’dan yuqori boʻlishi mumkin).
 shop_cloud_plans	Bulut tariflari
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kvota (GB)
+shop_speed_label	Tezlik (Mbps)
+shop_books_id	Kitoblar id
+shop_configure_hint	Qavat 1500 ₹ + 300 ₹/GB + 600 ₹/Mbps + qo‘llab-quvvatlash ₹ 3 000 (soliqdan tashqari) kiritilgan. Hisob-kitob paytida soliq.
+shop_live_line	Jonli bulut · {gb} GB · {mbps} Mbps
+acct_configure_hint	Jonli bulut maxsus yordamni o'z ichiga oladi. /shop da sozlang (yiliga 9000 ₹dan boshlab soliqdan). Faqat maxsus yordam jonli sinxronizatsiyasiz.
+acct_live_min	{price} dan · bag'ishlangan qo'llab-quvvatlash kiritilgan · Do'konda sozlash
+acct_support_only_detail	{price} · mustaqil — jonli sinxronizatsiya yo'q (jonli bulut rejasi emas)
+acct_buy_support_only	Faqat qo'llab-quvvatlashni sotib oling
+acct_remaining_after_support	Jonli bulut uchun toʻlash uchun qolgan: {amount} (ishlatilmagan, allaqachon toʻlangan maxsus yordam hisobga olinadi).
+acct_open_shop	Sozlash uchun do'konni oching
+shop_support_tied	Jonli bulut allaqachon maxsus qo'llab-quvvatlashni o'z ichiga oladi - alohida qator sifatida qo'shilmagan.
 acct_federated	Birlashgan kirish
 acct_err_invalid_email	Toʻgʻri elektron pochta manzilini kiriting.
 acct_err_weak_password	Kamida 6 belgili parol ishlating.
@@ -249,7 +247,7 @@ acct_billing_off	Bulut API’da toʻlov tizimi hali yoqilmagan.
 price_quote	Narx taklifi
 price_per_year	₹{amount}/yil, soliqsiz
 acct_pay_received	Toʻlov qabul qilindi — tarifingiz yangilanmoqda…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Toʻlov amalga oshdi, lekin rejani faollashtirib boʻlmadi. Birozdan keyin yangilang yoki qaytadan urining.
 acct_pay_declined	Toʻlov rad etildi yoki amalga oshmadi
 acct_pay_failed_detail	{detail}. Tarifingiz oʻzgarmadi.
 acct_checkout_closed	Toʻlov oynasi yopildi — toʻlov yakunlanmadi. Tarifingiz oʻzgarmagan.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Bu mahsulot uchun oʻz-oʻziga xizmat narxlari hali eʼl
 shop_cart_cleared	Savat tozalandi.
 plan_free_title	Abadiy bepul
 plan_free_blurb	Qurilmalaringizda toʻliq mahalliy mahsulot. Bulut toʻlovi yoʻq.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Jonli bulut
+plan_live_cloud_blurb	Kvota va sinxronlash tezligini sozlang. Maxsus yordam kiritilgan.
+plan_support_only_title	Faqat maxsus yordam
+plan_support_only_blurb	Jonli sinxronlashsiz onlayn yordam - bu jonli bulutga qo'shimcha emas. Agar bulutni keyinroq qo'shsangiz, foydalanilmagan kunlar krediti.
 plan_custom_title	Maxsus
 plan_custom_blurb	Kelishilgan kvota va oʻtkazuvchanlik. Taklif Steady’dan past yoki Priority’dan yuqori boʻlishi mumkin.
 lang_search_placeholder	{n} til orasidan qidirish…

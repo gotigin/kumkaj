@@ -207,20 +207,18 @@ shop_clear	清除
 shop_checkout_hint	結帳會先在「帳戶」頁為您登入，然後開始付款。
 acct_billing_hint	年度方案——結帳時由金流閘道計稅。本機使用永久免費。客製方案需報價（可能低於 Steady，也可能高於 Priority）。
 shop_cloud_plans	雲端方案
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	配額（GB）
+shop_speed_label	速度（Mbps）
+shop_books_id	書籍編號
+shop_configure_hint	底價 1,500 盧比 + 300 盧比/GB + 600 盧比/Mbps + 支援 3,000 盧比（不含稅）。結帳時繳稅。
+shop_live_line	直播雲端·{gb} GB·{mbps} Mbps
+acct_configure_hint	實時雲端包括專門的支援。在 /shop 上配置（每年 9,000 盧比起，不含稅）。僅提供專用支持，不提供即時同步。
+acct_live_min	來自 {price} · 包括專門支援 · 在商店進行配置
+acct_support_only_detail	{price} · 獨立 — 無即時同步（不是即時雲端計畫）
+acct_buy_support_only	僅購買支持
+acct_remaining_after_support	剩餘的即時雲端費用：{amount}（已支付的未使用的專用支援也計算在內）。
+acct_open_shop	開店配置
+shop_support_tied	Live Cloud 已經包含了專門的支持，而不是作為單獨的產品線添加。
 acct_federated	聯合登入
 acct_err_invalid_email	請輸入有效的電子郵件地址。
 acct_err_weak_password	密碼至少需要 6 個字元。
@@ -249,7 +247,7 @@ acct_billing_off	雲端 API 尚未啟用計費。
 price_quote	報價
 price_per_year	₹{amount}/年（未稅）
 acct_pay_received	已收到付款——正在更新您的方案…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	付款已完成，但啟動計劃失敗。請稍後刷新或重試。
 acct_pay_declined	付款遭拒或失敗
 acct_pay_failed_detail	{detail}。您的方案沒有變更。
 acct_checkout_closed	結帳已關閉——沒有完成付款。您的方案維持不變。
@@ -289,10 +287,10 @@ shop_prices_unpublished	這項產品尚未公佈自助購買價格。請索取�
 shop_cart_cleared	購物車已清除。
 plan_free_title	永久免費
 plan_free_blurb	您裝置上的完整本機產品。沒有雲端費用。
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	直播雲
+plan_live_cloud_blurb	配置配額和同步速度。包括專門支援。
+plan_support_only_title	僅提供專用支援
+plan_support_only_blurb	無需即時同步的線上支援 - 不是即時雲端的附加元件。如果您稍後新增雲，則會獲得未使用的天數積分。
 plan_custom_title	客製
 plan_custom_blurb	依約定的配額和頻寬。報價可能低於 Steady，也可能高於 Priority。
 lang_search_placeholder	搜尋 {n} 種語言…

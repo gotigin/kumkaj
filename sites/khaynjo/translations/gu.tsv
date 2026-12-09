@@ -207,20 +207,18 @@ shop_clear	સાફ કરો
 shop_checkout_hint	ચેકઆઉટ તમને ખાતામાં સાઇન ઇન કરાવે છે, પછી ચુકવણી શરૂ કરે છે.
 acct_billing_hint	વાર્ષિક પ્લાન — ચેકઆઉટ વખતે ગેટવે કર ઉમેરે છે. લોકલ ઉપયોગ કાયમ મફત. કસ્ટમ માટે ભાવપત્રક (Steady કરતાં ઓછું કે Priority કરતાં વધુ હોઈ શકે).
 shop_cloud_plans	ક્લાઉડ પ્લાન
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	ક્વોટા (GB)
+shop_speed_label	ઝડપ (Mbps)
+shop_books_id	પુસ્તકો આઈડી
+shop_configure_hint	ફ્લોર ₹1,500 + ₹300/GB + ₹600/Mbps + સપોર્ટ ₹3,000 શામેલ છે (એક્સ-ટેક્સ). ચેકઆઉટ પર ટેક્સ.
+shop_live_line	લાઇવ ક્લાઉડ · {gb} GB · {mbps} Mbps
+acct_configure_hint	લાઇવ ક્લાઉડમાં સમર્પિત સપોર્ટનો સમાવેશ થાય છે. /shop પર ગોઠવો (₹9,000/year ભૂતપૂર્વ ટેક્સથી). સમર્પિત સપોર્ટ ફક્ત લાઇવ સિંક વિના છે.
+acct_live_min	{price} તરફથી · સમર્પિત સપોર્ટ શામેલ છે · દુકાન પર ગોઠવો
+acct_support_only_detail	{price} · એકલ - કોઈ લાઇવ સિંક નથી (લાઇવ ક્લાઉડ પ્લાન નથી)
+acct_buy_support_only	માત્ર આધાર ખરીદો
+acct_remaining_after_support	લાઇવ ક્લાઉડ માટે ચૂકવણી કરવાનું બાકી છે: {amount} (પહેલેથી ચૂકવેલ બિનઉપયોગી સમર્પિત સપોર્ટની ગણતરી કરવામાં આવે છે).
+acct_open_shop	રૂપરેખાંકિત કરવા માટે દુકાન ખોલો
+shop_support_tied	લાઇવ ક્લાઉડમાં પહેલેથી જ સમર્પિત સપોર્ટનો સમાવેશ થાય છે - અલગ લાઇન તરીકે ઉમેરાયેલ નથી.
 acct_federated	ફેડરેટેડ સાઇન-ઇન
 acct_err_invalid_email	માન્ય ઈમેલ સરનામું લખો.
 acct_err_weak_password	ઓછામાં ઓછા 6 અક્ષરનો પાસવર્ડ વાપરો.
@@ -249,7 +247,7 @@ acct_billing_off	ક્લાઉડ API પર બિલિંગ હજી ચ�
 price_quote	ભાવપત્રક
 price_per_year	₹{amount}/વર્ષ, કર સિવાય
 acct_pay_received	ચુકવણી મળી — તમારો પ્લાન તાજો થાય છે…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ચુકવણી થઈ ગઈ, પરંતુ પ્લાન સક્રિય કરવામાં નિષ્ફળ ગયો. થોડીવારમાં તાજું કરો અથવા ફરી પ્રયાસ કરો.
 acct_pay_declined	ચુકવણી નકારાઈ કે નિષ્ફળ ગઈ
 acct_pay_failed_detail	{detail}. તમારો પ્લાન બદલાયો નથી.
 acct_checkout_closed	ચેકઆઉટ બંધ થયું — કોઈ ચુકવણી પૂરી થઈ નથી. તમારો પ્લાન એ જ છે.
@@ -289,10 +287,10 @@ shop_prices_unpublished	આ પ્રોડક્ટના સ્વ-સેવ�
 shop_cart_cleared	કાર્ટ સાફ થયું.
 plan_free_title	કાયમ મફત
 plan_free_blurb	તમારાં ઉપકરણો પર આખી લોકલ પ્રોડક્ટ. ક્લાઉડની કોઈ ફી નહીં.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	જીવંત વાદળ
+plan_live_cloud_blurb	ક્વોટા અને સમન્વયન ગતિને ગોઠવો. સમર્પિત આધાર સમાવેશ થાય છે.
+plan_support_only_title	માત્ર સમર્પિત આધાર
+plan_support_only_blurb	લાઇવ સિંક વિના ઑનલાઇન સપોર્ટ — લાઇવ ક્લાઉડમાં ઍડ-ઑન નહીં. જો તમે પછીથી ક્લાઉડ ઉમેરશો તો નહિ વપરાયેલ દિવસોની ક્રેડિટ.
 plan_custom_title	કસ્ટમ
 plan_custom_blurb	નક્કી થયેલ ક્વોટા અને બૅન્ડવિડ્થ. ભાવપત્રક Steady કરતાં ઓછું કે Priority કરતાં વધુ હોઈ શકે.
 lang_search_placeholder	{n} ભાષાઓમાં શોધો…

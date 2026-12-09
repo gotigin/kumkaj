@@ -207,20 +207,18 @@ shop_clear	Цэвэрлэх
 shop_checkout_hint	Төлбөр төлөх нь эхлээд таныг Бүртгэлд нэвтрүүлж, дараа нь төлбөрийг эхлүүлнэ.
 acct_billing_hint	Жилийн багцууд — татварыг төлбөрийн шлюз төлбөр төлөхөд нэмнэ. Дотоод хэрэглээ үүрд үнэгүй хэвээр. Тусгай багц бол үнийн санал (Steady-ээс доогуур эсвэл Priority-оос дээгүүр байж болно).
 shop_cloud_plans	Үүлэн багцууд
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Квот (ГБ)
+shop_speed_label	Хурд (Mbps)
+shop_books_id	Номын дугаар
+shop_configure_hint	Шал ₹1,500 + ₹300/GB + ₹600/Mbps + дэмжлэг ₹3,000 багтсан (татвараас бусад). Тооцоо хийх үед татвар.
+shop_live_line	Амьд үүл · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live Cloud нь тусгай дэмжлэгийг агуулдаг. /shop дээр тохируулна уу (татварын өмнөх ₹9,000-аас). Зөвхөн тусгай дэмжлэг нь шууд синхрончлолгүй байна.
+acct_live_min	{price}-аас · Тусгай дэмжлэг багтсан · Дэлгүүр дээр тохируулах
+acct_support_only_detail	{price} · бие даасан — шууд синк хийхгүй (шууд үүлэн төлөвлөгөө биш)
+acct_buy_support_only	Зөвхөн дэмжлэг худалдаж аваарай
+acct_remaining_after_support	Шууд үүлэн төлбөрийг төлөхөд үлдэгдэл: {amount} (ашиглагдаагүй тусгай дэмжлэгийг аль хэдийн төлсөн нь тооцогдоно).
+acct_open_shop	Тохируулахын тулд дэлгүүрийг нээнэ үү
+shop_support_tied	Шууд клоуд нь тусгайлсан дэмжлэгийг аль хэдийн оруулсан бөгөөд тусдаа шугам болгон нэмээгүй.
 acct_federated	Нэгдсэн нэвтрэлт
 acct_err_invalid_email	Зөв и-мэйл хаяг оруулна уу.
 acct_err_weak_password	Хамгийн багадаа 6 тэмдэгттэй нууц үг ашиглана уу.
@@ -249,7 +247,7 @@ acct_billing_off	Үүлэн API дээр төлбөрийн систем одо�
 price_quote	Үнийн санал
 price_per_year	₹{amount}/жил, татваргүй
 acct_pay_received	Төлбөр хүлээн авлаа — таны багцыг шинэчилж байна…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Төлбөр хийгдсэн боловч төлөвлөгөөг идэвхжүүлж чадсангүй. Хэсэг хугацааны дараа сэргээх эсвэл дахин оролдоно уу.
 acct_pay_declined	Төлбөр татгалзагдсан эсвэл амжилтгүй
 acct_pay_failed_detail	{detail}. Таны багц өөрчлөгдөөгүй.
 acct_checkout_closed	Төлбөрийн цонх хаагдсан — төлбөр дуусаагүй. Таны багц өөрчлөгдөөгүй.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Энэ бүтээгдэхүүний өөрөө худа�
 shop_cart_cleared	Сагс цэвэрлэгдлээ.
 plan_free_title	Үүрд үнэгүй
 plan_free_blurb	Таны төхөөрөмж дээрх бүрэн дотоод бүтээгдэхүүн. Үүлний төлбөргүй.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Амьд үүл
+plan_live_cloud_blurb	Квот болон синк хийх хурдыг тохируулна уу. Тусгай дэмжлэг багтсан.
+plan_support_only_title	Зөвхөн тусгайлан зориулсан дэмжлэг
+plan_support_only_blurb	Шууд синхрончлолгүй онлайн дэмжлэг нь шууд үүлэнд зориулсан нэмэлт биш юм. Хэрэв та дараа нь үүл нэмбэл ашиглагдаагүй өдрүүдийн кредит.
 plan_custom_title	Тусгай
 plan_custom_blurb	Тохиролцсон квот ба зурвасын өргөн. Санал Steady-ээс доогуур эсвэл Priority-оос дээгүүр байж болно.
 lang_search_placeholder	{n} хэлнээс хайх…

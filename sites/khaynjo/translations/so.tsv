@@ -207,20 +207,18 @@ shop_clear	Nadiifi
 shop_checkout_hint	Lacag-bixintu marka hore waxay kugu gelinaysaa Akoonka, kadibna waxay bilaabaysaa bixinta.
 acct_billing_hint	Qorshayaal sannadle ah — canshuurta waxaa ku daraya albaabka lacag-bixinta. Isticmaalka maxalliga ahi wuxuu ahaanayaa bilaash weligiis. Qorshaha gaarka ahi waa qiimayn (wuxuu ka hoosayn karaa Steady ama ka sarayn karaa Priority).
 shop_cloud_plans	Qorshayaasha daruurta
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kootada (GB)
+shop_speed_label	Xawaaraha (Mbps)
+shop_books_id	Id buugaagta
+shop_configure_hint	Dabaqa ₹1,500 + ₹300/GB + 600/Mbps + taageerada ₹3,000 waxaa ku jira (canshuurta hore). Canshuurta marka la hubinayo.
+shop_live_line	Daruur toos ah · {gb} GB · {mbps} Mbps
+acct_configure_hint	Daruuraha tooska ah waxaa ku jira taageero gaar ah. Ku hagaaji /shop (laga bilaabo 9,000 Rs/canshuurtii hore). Taageerada la go'aamiyay kaliya waa iyada oo aan si toos ah loo wadaagin.
+acct_live_min	ka {price} · taageero u go'an oo ay ku jiraan · u habaynta dukaanka
+acct_support_only_detail	{price} · keligiis - ma jiro toos toos ah (ma aha qorshaha daruuraha tooska ah)
+acct_buy_support_only	Iibso taageerada kaliya
+acct_remaining_after_support	Hadhaaga in lagu bixiyo daruurta tooska ah: {amount} (taageerada heeganka ah ee aan la isticmaalin ee horay loo bixiyay ayaa lagu tiriyaa).
+acct_open_shop	Fur dukaanka si aad u habayso
+shop_support_tied	Daruuraha tooska ah waxay horeba ugu jirtay taageero go'an - laguma darin sidii khad gaar ah.
 acct_federated	Galitaan la isku xiray
 acct_err_invalid_email	Geli ciwaan iimayl oo sax ah.
 acct_err_weak_password	Isticmaal furaha sirta oo ugu yaraan 6 xaraf leh.
@@ -249,7 +247,7 @@ acct_billing_off	Biil-bixinta weli lagama shidin API-ga daruurta.
 price_quote	Qiimayn
 price_per_year	₹{amount}/sannadkii canshuur la’aan
 acct_pay_received	Lacagta waa la helay — qorshahaaga ayaa la cusboonaysiinayaa…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Lacag-bixintu way dhacday, laakiin hawlgelinta qorshaha waa ku guul-darraystay. Dib u cusboonaysii daqiiqad ka dib ama isku day mar kale.
 acct_pay_declined	Lacag-bixinta waa la diiday ama way fashilantay
 acct_pay_failed_detail	{detail}. Qorshahaaga lama beddelin.
 acct_checkout_closed	Lacag-bixinta waa la xiray — lacag lama bixin. Qorshahaagu isma beddelin.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Qiimaha is-adeegga ee alaabtan weli lama daabicin. Codso
 shop_cart_cleared	Dambiisha waa la nadiifiyay.
 plan_free_title	Bilaash weligiis
 plan_free_blurb	App-ka oo dhammaystiran oo ku shaqeeya qalabkaaga. Kharash daruur ma jiro.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Daruur nool
+plan_live_cloud_blurb	Habee kootada oo isku xidh xawaaraha Taageerada loo huray ayaa lagu daray.
+plan_support_only_title	Taageero go'an oo kaliya
+plan_support_only_blurb	Taageerada khadka tooska ah iyada oo aan lahayn iskuxir toos ah - maaha wax lagu daro daruur nool. credit days aan la isticmaalin haddii aad ku darto daruur hadhow.
 plan_custom_title	Gaar ah
 plan_custom_blurb	Kooto iyo xawaare la isku raacay. Qiimayntu waxay ka hoosayn kartaa Steady ama ka sarayn kartaa Priority.
 lang_search_placeholder	Ka raadi {n} luqadood…

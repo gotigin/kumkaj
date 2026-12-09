@@ -207,20 +207,18 @@ shop_clear	মুসুকদি
 shop_checkout_hint	চেকআউট নৗনো খাতাও সাইন ইন খলাইও, উলো রাং রৗমানি চেংও।
 acct_billing_hint	বছর বছর নি প্ল্যান — চেকআউটও গেটওয়ে ট্যাক্স যোগ খাইও। লোকাল মানমানি জত সময় দাম কৗরৗই তংও। কাস্টম কাইসা কোটেশন (Steady নি কম বা Priority নি বেশি অংনাই মানও)।
 shop_cloud_plans	ক্লাউড প্ল্যান রোক
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	কোটা (GB)
+shop_speed_label	গতি (Mbps)
+shop_books_id	বইয়ের আইডি
+shop_configure_hint	ফ্লোর ₹1,500 + ₹300/GB + ₹600/Mbps + সমর্থন ₹3,000 অন্তর্ভুক্ত (প্রাক্তন ট্যাক্স)। চেকআউট এ ট্যাক্স.
+shop_live_line	লাইভ ক্লাউড · {gb} GB · {mbps} Mbps
+acct_configure_hint	লাইভ ক্লাউড ডেডিকেটেড সমর্থন অন্তর্ভুক্ত. /shop-এ কনফিগার করুন (₹9,000/বছর এক্স-ট্যাক্স থেকে)। ডেডিকেটেড সমর্থন শুধুমাত্র লাইভ সিঙ্ক ছাড়া হয়.
+acct_live_min	{price} থেকে · উত্সর্গীকৃত সমর্থন অন্তর্ভুক্ত · দোকানে কনফিগার করুন৷
+acct_support_only_detail	{price} · স্বতন্ত্র — কোন লাইভ সিঙ্ক নেই (লাইভ ক্লাউড প্ল্যান নয়)
+acct_buy_support_only	শুধুমাত্র সমর্থন কিনুন
+acct_remaining_after_support	লাইভ ক্লাউডের জন্য অর্থ প্রদান করা বাকি: {amount} (অব্যবহৃত ডেডিকেটেড সমর্থন ইতিমধ্যেই দেওয়া হয়েছে)।
+acct_open_shop	কনফিগার করতে দোকান খুলুন
+shop_support_tied	লাইভ ক্লাউডে ইতিমধ্যেই ডেডিকেটেড সাপোর্ট রয়েছে — আলাদা লাইন হিসেবে যোগ করা হয়নি।
 acct_federated	ফেডারেটেড সাইন-ইন
 acct_err_invalid_email	ঠিক ইমেইল ঠিকানা সুইদি।
 acct_err_weak_password	6 আখর বা বেশি নি পাসওয়ার্ড মানদি।
@@ -249,7 +247,7 @@ acct_billing_off	ক্লাউড API ও বিলিং তাবুক স�
 price_quote	কোটেশন
 price_per_year	₹{amount}/বছর, ট্যাক্স যোগ অংয়াউই
 acct_pay_received	রাং মানখা — নৗনি প্ল্যান কৗতাল অংতংও…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	অর্থপ্রদান হয়েছে, কিন্তু প্ল্যান সক্রিয় করা ব্যর্থ হয়েছে৷ কিছুক্ষণের মধ্যে রিফ্রেশ করুন বা আবার চেষ্টা করুন।
 acct_pay_declined	রাং রৗমানি নারাজ অংখা বা মেচেনখা
 acct_pay_failed_detail	{detail}। নৗনি প্ল্যান বদল অংয়াখা।
 acct_checkout_closed	চেকআউট বন্ধ অংখা — রাং রৗমানি পুরা অংয়াখা। নৗনি প্ল্যান অ সে তংও।
@@ -289,10 +287,10 @@ shop_prices_unpublished	অ প্রোডাক্ট নি নিজে প�
 shop_cart_cleared	কার্ট মুসুকজাক।
 plan_free_title	জত সময় দাম কৗরৗই
 plan_free_blurb	নৗনি ডিভাইসও জত লোকাল প্রোডাক্ট। ক্লাউড নি দাম কৗরৗই।
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	লাইভ মেঘ
+plan_live_cloud_blurb	কোটা এবং সিঙ্ক গতি কনফিগার করুন। নিবেদিত সমর্থন অন্তর্ভুক্ত.
+plan_support_only_title	শুধুমাত্র নিবেদিত সমর্থন
+plan_support_only_blurb	লাইভ সিঙ্ক ছাড়াই অনলাইন সমর্থন — লাইভ ক্লাউডে অ্যাড-অন নয়। অব্যবহৃত দিনের ক্রেডিট যদি আপনি পরে ক্লাউড যোগ করেন।
 plan_custom_title	কাস্টম
 plan_custom_blurb	রাজি অংমানি কোটা আর ব্যান্ডউইথ। কোটেশন Steady নি কম বা Priority নি বেশি অংনাই মানও।
 lang_search_placeholder	{n} কক নাইসিদি…

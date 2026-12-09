@@ -1128,13 +1128,13 @@ async function paintBillingPlans(user, idToken, currentPlanId) {
       let title = plan.title;
       let detail = formatInrPaise(plan.price_inr_paise);
       if (plan.plan_id === "live_cloud") {
-        title = T("acct_live_title", "Live cloud");
+        title = T("plan_live_cloud_title", "Live cloud");
         detail = T(
           "acct_live_min",
           "from {price} · dedicated support included · configure on Shop"
         ).replace("{price}", formatInrPaise(plan.price_inr_paise));
       } else if (plan.plan_id === "support_only") {
-        title = T("acct_support_only_title", "Dedicated support only");
+        title = T("plan_support_only_title", "Dedicated support only");
         detail = T(
           "acct_support_only_detail",
           "{price} · standalone — no live sync (not the live cloud plan)"

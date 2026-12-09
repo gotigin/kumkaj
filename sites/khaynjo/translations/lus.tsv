@@ -207,20 +207,18 @@ shop_clear	Thai fai rawh
 shop_checkout_hint	Pawisa pekna chuan Akaunt-ah a luttir che a, chumi hnuah pawisa pek a ṭan.
 acct_billing_hint	Kum tin ruahmanna — pawisa pekna-ah gateway-in chhiah a belh. Local hmanna chu chatuanin a man lovin a awm. Duh ang chu man chhut a ni (Steady aiin a hniam emaw Priority aiin a sang thei).
 shop_cloud_plans	Cloud ruahmanna te
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Quota (GB) a ni.
+shop_speed_label	Speed (Mbps) a ni.
+shop_books_id	Lehkhabu id
+shop_configure_hint	Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 telin (ex-tax) a ni. Checkout-ah chhiah lak tur a ni.
+shop_live_line	Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live cloud ah hian dedicated support a awm bawk. /shop-ah configure rawh (₹9,000/yr ex-tax atanga tan). Dedicated support chauh hi live sync tel lo a ni.
+acct_live_min	{price} atang hian · dedicated support a tel · Shop ah configure rawh
+acct_support_only_detail	{price} · standalone — live sync a awm lo (live cloud plan a ni lo)
+acct_buy_support_only	Support lei tur chauh a ni
+acct_remaining_after_support	Live cloud man pek tur la awm: {amount} (unused dedicated support pek tawh chu chhiar tel a ni).
+acct_open_shop	Configuration tur chuan dawr hawng rawh
+shop_support_tied	Live cloud-ah hian dedicated support a awm tawh a — line hran anga dah a ni lo.
 acct_federated	Inzawm luhna
 acct_err_invalid_email	E-mail address dik ziak rawh.
 acct_err_weak_password	Hawrawp 6 tal awmna thuruk hmang rawh.
@@ -249,7 +247,7 @@ acct_billing_off	Cloud API-ah bil siamna a la ṭan lo.
 price_quote	Man chhut
 price_per_year	₹{amount}/kum, chhiah tel lovin
 acct_pay_received	Pawisa kan dawng — i ruahmanna kan siam thar mek…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Payment a kal tlang a, mahse plan activate chu a hlawhchham ta a ni. Thla khat chhungin refresh la, a nih loh leh han tum leh rawh.
 acct_pay_declined	Pawisa pek a hnawl emaw a hlawhchham
 acct_pay_failed_detail	{detail}. I ruahmanna thlak a ni lo.
 acct_checkout_closed	Pawisa pekna a khar — pawisa pek a zo lo. I ruahmanna a danglam lo.
@@ -289,10 +287,10 @@ shop_prices_unpublished	He thil siam atan hian mahni leina man a la tichhuak lo.
 shop_cart_cleared	Leina bawm thai fai a ni.
 plan_free_title	Chatuanin a man lovin
 plan_free_blurb	I hmanruaah local thil siam pum. Cloud man a awm lo.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Live cloud a ni
+plan_live_cloud_blurb	Quota leh sync speed configure rawh. Dedicated support pawh a tel.
+plan_support_only_title	Dedicated support chauh a ni
+plan_support_only_blurb	Live sync tel lo online support — live cloud-a add-on a ni lo. Unused days credit chu a hnuah cloud i add leh a nih chuan.
 plan_custom_title	Duh ang
 plan_custom_blurb	Remruat kota leh bandwidth. Man chhut chu Steady aiin a hniam emaw Priority aiin a sang thei.
 lang_search_placeholder	Ṭawng {n} zawng rawh…

@@ -378,6 +378,9 @@ pub struct App {
     /// widget shows which `locale::EN` key.
     #[rust]
     lang: SiteLang,
+    /// Signed-in initials from `#auth=XX` (firebase-init.js), or None.
+    #[rust]
+    auth_chip_label: Option<String>,
 }
 
 /// Font files that draw a script's copy (crate-relative) — the `Ui*`
@@ -520,6 +523,26 @@ impl App {
     }
 
     /// Top-bar language chip shows the language in use (`HI`, `UR`, `EN`).
+    /// Footer "Account" link → "Account · AB" while firebase-init.js keeps
+    /// `#auth=XX` in the hash (a visitor signed in with Firebase).
+    fn paint_account_link(&mut self, cx: &mut Cx) {
+        let next = read_auth_chip_label(cx);
+        let changed = next != self.auth_chip_label;
+        self.auth_chip_label = next.clone();
+        let word = self.tr("account");
+        let label = match next {
+            Some(chip) => format!("{word} · {chip}"),
+            None => word,
+        };
+        self.ui.button(cx, ids!(to_account)).set_text(cx, &label);
+        if changed {
+            // The footer link changed width: the footer measures again.
+            self.fit_frames = FIT_FRAMES;
+            let _ = cx.new_next_frame();
+            self.ui.redraw(cx);
+        }
+    }
+
     fn paint_lang_chip(&mut self, cx: &mut Cx) {
         let code = if self.lang.wanted.is_empty() {
             "en".to_string()
@@ -607,6 +630,7 @@ impl App {
         self.paint_toy(cx);
         self.paint_company(cx);
         self.paint_lang_chip(cx);
+        self.paint_account_link(cx);
         self.mirror_page(cx);
         self.fit_frames = FIT_FRAMES;
         let _ = cx.new_next_frame();
@@ -1567,10 +1591,17 @@ impl AppMain for App {
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         match event {
-            Event::Startup | Event::WindowGeomChange(_) => self.apply_responsive(cx),
+            Event::Startup => {
+                self.apply_responsive(cx);
+                self.paint_account_link(cx);
+            }
+            Event::WindowGeomChange(_) => self.apply_responsive(cx),
             Event::Scroll(_) => self.paint_scroll_chrome(cx),
             // hashchange (lang-nav.js writes `#l=<code>`) arrives as Signal on web.
-            Event::Signal => self.sync_lang(cx),
+            Event::Signal => {
+                self.sync_lang(cx);
+                self.paint_account_link(cx);
+            }
             Event::Draw(_) | Event::NextFrame(_) => {
                 if matches!(event, Event::NextFrame(_)) && self.redraw_next_frame {
                     self.redraw_next_frame = false;
@@ -1639,3 +1670,68 @@ mod tests {
         assert_eq!(Tier::Desk.type_scale(54.0), 1.0);
     }
 }
+
+/// Hash segments (`#l=hi`, `#auth=XX`, `#l=hi&auth=XX`). `auth=` is the
+/// signed-in bridge from firebase-init.js (Makepad cannot use web-sys).
+fn hash_segments(hash: &str) -> impl Iterator<Item = &str> {
+    hash.trim_start_matches('#')
+        .split('&')
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+}
+
+/// Initials / label from `#auth=XX` (set by firebase-init.js).
+fn auth_label_from_hash(hash: &str) -> Option<String> {
+    for part in hash_segments(hash) {
+        let Some(raw) = part
+            .strip_prefix("auth=")
+            .or_else(|| part.strip_prefix("AUTH="))
+        else {
+            continue;
+        };
+        let label = percent_decode(raw);
+        let label = label.trim().to_string();
+        if !label.is_empty() {
+            return Some(label);
+        }
+    }
+    None
+}
+
+fn percent_decode(input: &str) -> String {
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let h = |c: u8| -> Option<u8> {
+                match c {
+                    b'0'..=b'9' => Some(c - b'0'),
+                    b'a'..=b'f' => Some(c - b'a' + 10),
+                    b'A'..=b'F' => Some(c - b'A' + 10),
+                    _ => None,
+                }
+            };
+            if let (Some(a), Some(b)) = (h(bytes[i + 1]), h(bytes[i + 2])) {
+                out.push((a << 4) | b);
+                i += 3;
+                continue;
+            }
+        }
+        if bytes[i] == b'+' {
+            out.push(b' ');
+        } else {
+            out.push(bytes[i]);
+        }
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn read_auth_chip_label(cx: &Cx) -> Option<String> {
+    let OsType::Web(page) = cx.os_type() else {
+        return None;
+    };
+    auth_label_from_hash(&page.hash)
+}
+

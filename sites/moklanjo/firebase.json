@@ -271,8 +271,7 @@
         "oAuthBrandDisplayName": "Moklanjo",
         "supportEmail": "support@gotigin.com",
         "authorizedRedirectUris": [
-          "https://moklanjo.com/__/auth/handler",
-          "https://moklanjo-com.firebaseapp.com/__/auth/handler"
+          "https://moklanjo.com/__/auth/handler"
         ]
       }
     }

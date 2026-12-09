@@ -207,20 +207,18 @@ shop_clear	비우기
 shop_checkout_hint	결제를 누르면 먼저 계정에 로그인한 다음 결제를 시작합니다.
 acct_billing_hint	연간 요금제 — 세금은 결제 시 결제 대행사가 부과합니다. 로컬 사용은 평생 무료입니다. 맞춤형은 견적입니다 (Steady보다 낮을 수도, Priority보다 높을 수도 있습니다).
 shop_cloud_plans	클라우드 요금제
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	할당량(GB)
+shop_speed_label	속도(Mbps)
+shop_books_id	도서 ID
+shop_configure_hint	최저 ₹1,500 + ₹300/GB + ₹600/Mbps + 지원 ₹3,000 포함(세금 제외). 결제 시 세금.
+shop_live_line	라이브 클라우드 · {gb} GB · {mbps} Mbps
+acct_configure_hint	라이브 클라우드에는 전담 지원이 포함됩니다. /shop에서 구성하세요(세금 별도 ₹9,000/년). 전용 지원에는 실시간 동기화가 포함되지 않습니다.
+acct_live_min	{price} · 전담 지원 포함 · Shop에서 구성
+acct_support_only_detail	{price} · 독립형 — 라이브 동기화 없음(라이브 클라우드 계획 아님)
+acct_buy_support_only	지원만 구매
+acct_remaining_after_support	라이브 클라우드에 대한 남은 비용: {amount}(이미 지불된 사용되지 않은 전용 지원은 포함됩니다).
+acct_open_shop	구성할 상점 열기
+shop_support_tied	라이브 클라우드에는 이미 전용 지원이 포함되어 있으며 별도의 라인으로 추가되지 않습니다.
 acct_federated	통합 로그인
 acct_err_invalid_email	올바른 이메일 주소를 입력하세요.
 acct_err_weak_password	6자 이상의 비밀번호를 사용하세요.
@@ -249,7 +247,7 @@ acct_billing_off	클라우드 API에서 아직 결제가 활성화되지 않았�
 price_quote	견적
 price_per_year	₹{amount}/연 (세금 별도)
 acct_pay_received	결제가 확인되었습니다 — 요금제를 새로 고치는 중…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	결제가 완료되었지만 요금제 활성화에 실패했습니다. 잠시 후 새로고침하거나 다시 시도하세요.
 acct_pay_declined	결제가 거절되었거나 실패했습니다
 acct_pay_failed_detail	{detail}. 요금제는 변경되지 않았습니다.
 acct_checkout_closed	결제 창이 닫혔습니다 — 결제가 완료되지 않았습니다. 요금제는 그대로입니다.
@@ -289,10 +287,10 @@ shop_prices_unpublished	이 제품의 셀프 구매 가격은 아직 공개되�
 shop_cart_cleared	장바구니를 비웠습니다.
 plan_free_title	평생 무료
 plan_free_blurb	내 기기에서 쓰는 완전한 로컬 제품. 클라우드 요금 없음.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	라이브 클라우드
+plan_live_cloud_blurb	할당량 및 동기화 속도를 구성합니다. 전용 지원이 포함되어 있습니다.
+plan_support_only_title	전담 지원만 가능
+plan_support_only_blurb	라이브 동기화 없는 온라인 지원 - 라이브 클라우드에 대한 추가 기능이 아닙니다. 나중에 클라우드를 추가하면 사용하지 않은 일수 크레딧이 제공됩니다.
 plan_custom_title	맞춤형
 plan_custom_blurb	합의한 용량과 대역폭. 견적은 Steady보다 낮을 수도, Priority보다 높을 수도 있습니다.
 lang_search_placeholder	언어 {n}개 검색…

@@ -121,6 +121,7 @@ pub const EN: &[(&str, &str)] = &[
     ("cancellation", "Cancellation"),
     ("cloud_shop", "Cloud shop"),
     ("account", "Account"),
+    ("acct_sign_out", "Sign out"),
     ("chapter_built_for_your_trade", "Built for your trade"),
     ("chapter_your_books", "Your books"),
     ("chapter_try_it_offline", "Try it offline"),

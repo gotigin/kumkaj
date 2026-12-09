@@ -38,9 +38,10 @@ Per site under `sites/<product>/`:
 - Build: `npm run build` → `static/js/account.js` + `firebase-init.js`
 - Deploy: `./sites/<product>/scripts/deploy-firebase.sh`
 
-`authDomain` is the **custom domain** (not `*.firebaseapp.com` from the
-Console snippet) so popups/redirects use `https://<domain>/__/auth/handler`.
-Google redirect URIs list the custom handler first.
+`authDomain` is the **product domain** (not `*.firebaseapp.com` or `*.web.app`
+from the Console snippet) so popups return to `https://<domain>/__/auth/handler`.
+Google’s authorized redirect URI for each site is that product-domain handler
+only. Do not add the Firebase-provided `firebaseapp.com` / `web.app` callback.
 
 ### Auth UX covered (Firebase; Apple still postponed)
 
@@ -90,8 +91,8 @@ Do not invent a second auth system.
 ## Owner steps
 
 1. **OAuth callbacks** — on the Gotigin GitHub and Microsoft OAuth apps, add
-   each product’s `https://<domain>/__/auth/handler` (and the
-   `*.firebaseapp.com` fallback if needed). Prefer the custom domain.
+   each product’s `https://<domain>/__/auth/handler` only. Do not register
+   `*.firebaseapp.com` or `*.web.app` as the callback.
 2. **Kirano / Tabiyat Hosting** — attach `kirano.shop` / `tabiyat.shop` in
    Firebase Console → Hosting, then deploy.
 3. **Blaze** — Phone SMS requires Blaze on that Firebase project (same as Wadhu).

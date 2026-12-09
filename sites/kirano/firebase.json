@@ -262,8 +262,7 @@
         "oAuthBrandDisplayName": "Kirano",
         "supportEmail": "support@gotigin.com",
         "authorizedRedirectUris": [
-          "https://kirano.shop/__/auth/handler",
-          "https://kirano-shop.firebaseapp.com/__/auth/handler"
+          "https://kirano.shop/__/auth/handler"
         ]
       }
     }

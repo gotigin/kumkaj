@@ -207,20 +207,18 @@ shop_clear	クリア
 shop_checkout_hint	お支払いでは、まずアカウントにログインしてから決済を開始します。
 acct_billing_hint	年間プラン——税金はお支払い時に決済代行が加算します。ローカルでの利用はずっと無料。カスタムはお見積もりです（Steady より安い場合も、Priority より高い場合もあります）。
 shop_cloud_plans	クラウドプラン
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	クォータ (GB)
+shop_speed_label	速度(Mbps)
+shop_books_id	書籍ID
+shop_configure_hint	フロア ₹1,500 + ₹300/GB + ₹600/Mbps + サポート ₹3,000 込み (税抜)。チェックアウト時に税金がかかります。
+shop_live_line	ライブクラウド · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live Cloud には専用のサポートが含まれています。 /shop で構成します (税別 ₹9,000/年から)。専用サポートのみで、ライブ同期はありません。
+acct_live_min	{price} から · 専用サポートが付属 · ショップで設定
+acct_support_only_detail	{price} · スタンドアロン — ライブ同期なし (ライブ クラウド プランではありません)
+acct_buy_support_only	サポートのみを購入する
+acct_remaining_after_support	ライブ クラウドの残りの支払い額: {amount} (支払い済みの未使用の専用サポートもカウントされます)。
+acct_open_shop	ショップを開いて設定する
+shop_support_tied	Live Cloud にはすでに専用のサポートが含まれており、別のラインとして追加されるわけではありません。
 acct_federated	フェデレーションログイン
 acct_err_invalid_email	有効なメールアドレスを入力してください。
 acct_err_weak_password	6 文字以上のパスワードを使ってください。
@@ -249,7 +247,7 @@ acct_billing_off	クラウド API の課金はまだ有効になっていませ�
 price_quote	お見積もり
 price_per_year	₹{amount}/年（税別）
 acct_pay_received	お支払いを受け付けました——プランを更新しています…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	支払いは完了しましたが、プランのアクティブ化に失敗しました。しばらくして更新するか、もう一度試してください。
 acct_pay_declined	決済が拒否されたか、失敗しました
 acct_pay_failed_detail	{detail}。プランは変更されていません。
 acct_checkout_closed	お支払い画面が閉じられました——決済は完了していません。プランは変わりません。
@@ -289,10 +287,10 @@ shop_prices_unpublished	この製品のセルフサービス価格はまだ公�
 shop_cart_cleared	カートを空にしました。
 plan_free_title	ずっと無料
 plan_free_blurb	お手元の端末で使える完全なローカル製品。クラウド料金はかかりません。
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ライブクラウド
+plan_live_cloud_blurb	クォータと同期速度を構成します。専用サポートが付属。
+plan_support_only_title	専用サポートのみ
+plan_support_only_blurb	ライブ同期なしのオンライン サポート — ライブ クラウドへのアドオンではありません。後でクラウドを追加した場合の未使用日数のクレジット。
 plan_custom_title	カスタム
 plan_custom_blurb	取り決めた容量と帯域幅。見積もりは Steady より安くなることも、Priority より高くなることもあります。
 lang_search_placeholder	{n} 言語を検索…

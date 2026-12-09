@@ -207,20 +207,18 @@ shop_clear	ସଫା କରନ୍ତୁ
 shop_checkout_hint	ଚେକଆଉଟ ଆପଣଙ୍କୁ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରାଏ, ତା’ପରେ ଦେୟ ଆରମ୍ଭ କରେ।
 acct_billing_hint	ବାର୍ଷିକ ପ୍ଲାନ — ଚେକଆଉଟରେ ଗେଟୱେ ଟିକସ ଯୋଡ଼େ। ଲୋକାଲ ବ୍ୟବହାର ସବୁଦିନ ପାଇଁ ମାଗଣା। କଷ୍ଟମ ପାଇଁ କୋଟେସନ (Steady ଠାରୁ କମ୍ ବା Priority ଠାରୁ ଅଧିକ ହୋଇପାରେ)।
 shop_cloud_plans	କ୍ଲାଉଡ ପ୍ଲାନ
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	କୋଟା (GB)
+shop_speed_label	ଗତି (Mbps)
+shop_books_id	ପୁସ୍ତକ id
+shop_configure_hint	ଚଟାଣ ₹ 1,500 + ₹ 300 / GB + ₹ 600 / Mbps + ସମର୍ଥନ ₹ 3000 ଅନ୍ତର୍ଭୁକ୍ତ (ପୂର୍ବ ଟ୍ୟାକ୍ସ) | ଚେକଆଉଟ୍ ରେ ଟ୍ୟାକ୍ସ |
+shop_live_line	ଲାଇଭ୍ କ୍ଲାଉଡ୍ · {gb} GB · {mbps} Mbps |
+acct_configure_hint	ଲାଇଭ୍ କ୍ଲାଉଡ୍ ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ ଅନ୍ତର୍ଭୁକ୍ତ କରେ | /shop ରେ ବିନ୍ୟାସ କରନ୍ତୁ (₹ 9,000 / ବର୍ଷ ପୂର୍ବ ଟ୍ୟାକ୍ସରୁ) | ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ କେବଳ ଲାଇଭ୍ ସିଙ୍କ ବିନା |
+acct_live_min	{price} ରୁ · ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ ଅନ୍ତର୍ଭୁକ୍ତ · ଦୋକାନରେ ବିନ୍ୟାସ |
+acct_support_only_detail	{price} · ଷ୍ଟାଣ୍ଡାଲୋନ୍ - କ live ଣସି ଲାଇଭ୍ ସିଙ୍କ୍ ନାହିଁ (ଲାଇଭ୍ କ୍ଲାଉଡ୍ ଯୋଜନା ନୁହେଁ)
+acct_buy_support_only	କେବଳ ସମର୍ଥନ କିଣନ୍ତୁ |
+acct_remaining_after_support	ଲାଇଭ୍ କ୍ଲାଉଡ୍ ପାଇଁ ଦେୟ ବଳକା: {amount} (ଅବ୍ୟବହୃତ ଉତ୍ସର୍ଗୀକୃତ ସହାୟତା ପୂର୍ବରୁ ପ୍ରଦାନ କରାଯାଇଛି) |
+acct_open_shop	ବିନ୍ୟାସ କରିବାକୁ ଦୋକାନ ଖୋଲନ୍ତୁ |
+shop_support_tied	ଲାଇଭ୍ କ୍ଲାଉଡ୍ ପୂର୍ବରୁ ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ ଅନ୍ତର୍ଭୂକ୍ତ କରେ - ଏକ ପୃଥକ ରେଖା ଭାବରେ ଯୋଗ କରାଯାଇ ନାହିଁ |
 acct_federated	ଫେଡେରେଟେଡ ସାଇନ-ଇନ
 acct_err_invalid_email	ଠିକ୍ ଇମେଲ ଠିକଣା ଦିଅନ୍ତୁ।
 acct_err_weak_password	ଅତି କମରେ 6 ଅକ୍ଷରର ପାସୱାର୍ଡ ବ୍ୟବହାର କରନ୍ତୁ।
@@ -249,7 +247,7 @@ acct_billing_off	କ୍ଲାଉଡ API ରେ ବିଲିଂ ଏଯାଏଁ �
 price_quote	କୋଟେସନ
 price_per_year	₹{amount}/ବର୍ଷ, ଟିକସ ବ୍ୟତୀତ
 acct_pay_received	ଦେୟ ମିଳିଲା — ଆପଣଙ୍କ ପ୍ଲାନ ନବୀକରଣ ହେଉଛି…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ଦେୟ ଅତିକ୍ରମ କଲା, କିନ୍ତୁ ଯୋଜନା ସକ୍ରିୟ କରିବାରେ ବିଫଳ ହେଲା | ଏକ ମୁହୂର୍ତ୍ତରେ ସତେଜ ହୁଅନ୍ତୁ କିମ୍ବା ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |
 acct_pay_declined	ଦେୟ ପ୍ରତ୍ୟାଖ୍ୟାନ ବା ବିଫଳ ହେଲା
 acct_pay_failed_detail	{detail}। ଆପଣଙ୍କ ପ୍ଲାନ ବଦଳିନାହିଁ।
 acct_checkout_closed	ଚେକଆଉଟ ବନ୍ଦ ହେଲା — କୌଣସି ଦେୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନାହିଁ। ଆପଣଙ୍କ ପ୍ଲାନ ଅପରିବର୍ତ୍ତିତ।
@@ -289,10 +287,10 @@ shop_prices_unpublished	ଏହି ଉତ୍ପାଦର ସ୍ୱୟଂ-ସେ�
 shop_cart_cleared	କାର୍ଟ ସଫା ହେଲା।
 plan_free_title	ସବୁଦିନ ପାଇଁ ମାଗଣା
 plan_free_blurb	ଆପଣଙ୍କ ଡିଭାଇସରେ ପୂରା ଲୋକାଲ ଉତ୍ପାଦ। କ୍ଲାଉଡ ଶୁଳ୍କ ନାହିଁ।
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ଲାଇଭ୍ କ୍ଲାଉଡ୍ |
+plan_live_cloud_blurb	କୋଟା ଏବଂ ସିଙ୍କ୍ ଗତି ବିନ୍ୟାସ କରନ୍ତୁ | ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ ଅନ୍ତର୍ଭୁକ୍ତ |
+plan_support_only_title	କେବଳ ଉତ୍ସର୍ଗୀକୃତ ସମର୍ଥନ |
+plan_support_only_blurb	ଲାଇଭ୍ ସିଙ୍କ ବିନା ଅନଲାଇନ୍ ସମର୍ଥନ - ଲାଇଭ୍ କ୍ଲାଉଡ୍ ପାଇଁ ଏକ ଆଡ-ଅନ୍ ନୁହେଁ | ଅବ୍ୟବହୃତ ଦିନର କ୍ରେଡିଟ୍ ଯଦି ଆପଣ ପରେ କ୍ଲାଉଡ୍ ଯୋଗ କରନ୍ତି |
 plan_custom_title	କଷ୍ଟମ
 plan_custom_blurb	ସହମତ କୋଟା ଓ ବ୍ୟାଣ୍ଡୱିଡ୍ଥ। କୋଟେସନ Steady ଠାରୁ କମ୍ ବା Priority ଠାରୁ ଅଧିକ ହୋଇପାରେ।
 lang_search_placeholder	{n} ଭାଷାରେ ଖୋଜନ୍ତୁ…

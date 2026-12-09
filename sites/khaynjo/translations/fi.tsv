@@ -207,20 +207,18 @@ shop_clear	Tyhjennä
 shop_checkout_hint	Kassalla sinut kirjataan ensin sisään Tili-sivulla, minkä jälkeen maksu alkaa.
 acct_billing_hint	Vuosipaketit — maksunvälittäjä lisää verot maksun yhteydessä. Paikallinen käyttö pysyy ilmaisena ikuisesti. Räätälöity paketti tarjouksen mukaan (voi olla alle Steadyn tai yli Priorityn).
 shop_cloud_plans	Pilvipaketit
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kiintiö (GB)
+shop_speed_label	Nopeus (Mbps)
+shop_books_id	Kirjan tunnus
+shop_configure_hint	Kerros 1 500 ₹ + 300 ₹/GB + 600 ₹/Mbps + tuki 3 000 ₹ sisältyy hintaan (ilman veroja). Vero kassalla.
+shop_live_line	Live-pilvi · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live-pilvi sisältää erityisen tuen. Määritä /shop (alkaen 9 000 ₹/vuosi ilman veroja). Vain omistettu tuki on ilman live-synkronointia.
+acct_live_min	{price}:ltä · oma tuki mukana · konfiguroi Shopissa
+acct_support_only_detail	{price} · erillinen – ei live-synkronointia (ei live-pilvisuunnitelmaa)
+acct_buy_support_only	Osta vain tukea
+acct_remaining_after_support	Jäljellä oleva live-pilven maksaminen: {amount} (jo maksettu käyttämätön tuki lasketaan mukaan).
+acct_open_shop	Avaa kauppa määrittääksesi
+shop_support_tied	Live-pilvi sisältää jo erillisen tuen – ei lisätty erillisenä rivinä.
 acct_federated	Federoitu kirjautuminen
 acct_err_invalid_email	Anna kelvollinen sähköpostiosoite.
 acct_err_weak_password	Käytä vähintään 6 merkin salasanaa.
@@ -249,7 +247,7 @@ acct_billing_off	Laskutusta ei ole vielä otettu käyttöön pilvirajapinnassa.
 price_quote	Tarjous
 price_per_year	₹{amount}/vuosi ilman veroja
 acct_pay_received	Maksu vastaanotettu — päivitetään pakettiasi…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Maksu meni läpi, mutta suunnitelman aktivointi epäonnistui. Päivitä hetken kuluttua tai yritä uudelleen.
 acct_pay_declined	Maksu hylättiin tai epäonnistui
 acct_pay_failed_detail	{detail}. Pakettiasi ei muutettu.
 acct_checkout_closed	Kassa suljettiin — maksua ei tehty. Pakettisi on ennallaan.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Tämän tuotteen itsepalveluhintoja ei ole vielä julkai
 shop_cart_cleared	Ostoskori tyhjennetty.
 plan_free_title	Ilmainen ikuisesti
 plan_free_blurb	Koko paikallinen tuote omilla laitteillasi. Ei pilvimaksua.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Live pilvi
+plan_live_cloud_blurb	Määritä kiintiö ja synkronointinopeus. Mukana omistettu tuki.
+plan_support_only_title	Vain omistettu tuki
+plan_support_only_blurb	Online-tuki ilman live-synkronointia – ei lisäosa live-pilveen. Käyttämättömien päivien luotto, jos lisäät pilven myöhemmin.
 plan_custom_title	Räätälöity
 plan_custom_blurb	Sovittu kiintiö ja kaistanleveys. Tarjous voi olla alle Steadyn tai yli Priorityn.
 lang_search_placeholder	Hae {n} kielestä…

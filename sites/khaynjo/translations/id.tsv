@@ -207,20 +207,18 @@ shop_clear	Kosongkan
 shop_checkout_hint	Pembayaran akan memasukkan Anda ke Akun, lalu memulai pembayaran.
 acct_billing_hint	Paket tahunan — pajak ditambahkan saat checkout oleh gateway. Pemakaian lokal tetap gratis selamanya. Khusus berupa penawaran harga (bisa di bawah Steady atau di atas Priority).
 shop_cloud_plans	Paket cloud
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kuota (GB)
+shop_speed_label	Kecepatan (Mbps)
+shop_books_id	Identitas buku
+shop_configure_hint	Lantai ₹1.500 + ₹300/GB + ₹600/Mbps + dukungan ₹3.000 termasuk (belum termasuk pajak). Pajak saat checkout.
+shop_live_line	Cloud langsung · {gb} GB · {mbps} Mbps
+acct_configure_hint	Cloud langsung mencakup dukungan khusus. Konfigurasikan di /shop (mulai ₹9.000/tahun belum termasuk pajak). Hanya dukungan khusus tanpa sinkronisasi langsung.
+acct_live_min	dari {price} · dukungan khusus disertakan · konfigurasi di Toko
+acct_support_only_detail	{price} · mandiri — tidak ada sinkronisasi langsung (bukan paket cloud langsung)
+acct_buy_support_only	Beli dukungan saja
+acct_remaining_after_support	Sisa pembayaran untuk live cloud: {amount} (dukungan khusus yang belum terpakai dan sudah dibayar akan dihitung).
+acct_open_shop	Buka toko untuk mengonfigurasi
+shop_support_tied	Live cloud sudah menyertakan dukungan khusus — tidak ditambahkan sebagai jalur terpisah.
 acct_federated	Masuk terfederasi
 acct_err_invalid_email	Masukkan alamat email yang valid.
 acct_err_weak_password	Gunakan kata sandi minimal 6 karakter.
@@ -249,7 +247,7 @@ acct_billing_off	Penagihan belum diaktifkan di API cloud.
 price_quote	Penawaran harga
 price_per_year	₹{amount}/thn belum termasuk pajak
 acct_pay_received	Pembayaran diterima — memperbarui paket Anda…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Pembayaran berhasil, tetapi pengaktifan paket gagal. Segarkan sebentar lagi atau coba lagi.
 acct_pay_declined	Pembayaran ditolak atau gagal
 acct_pay_failed_detail	{detail}. Paket Anda tidak diubah.
 acct_checkout_closed	Checkout ditutup — tidak ada pembayaran yang selesai. Paket Anda tidak berubah.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Harga swalayan untuk produk ini belum diterbitkan. Minta
 shop_cart_cleared	Keranjang dikosongkan.
 plan_free_title	Gratis selamanya
 plan_free_blurb	Produk lokal lengkap di perangkat Anda. Tanpa biaya cloud.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Awan hidup
+plan_live_cloud_blurb	Konfigurasikan kuota dan kecepatan sinkronisasi. Termasuk dukungan khusus.
+plan_support_only_title	Hanya dukungan khusus
+plan_support_only_blurb	Dukungan online tanpa sinkronisasi langsung — bukan tambahan pada live cloud. Kredit hari yang tidak terpakai jika Anda menambahkan cloud nanti.
 plan_custom_title	Khusus
 plan_custom_blurb	Kuota & bandwidth sesuai kesepakatan. Penawaran bisa di bawah Steady atau di atas Priority.
 lang_search_placeholder	Cari {n} bahasa…

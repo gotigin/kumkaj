@@ -207,20 +207,18 @@ shop_clear	Ачысціць
 shop_checkout_hint	Афармленне спачатку выконвае ўваход ва ўліковы запіс, потым запускае аплату.
 acct_billing_hint	Гадавыя тарыфы — падатак дадае плацежны шлюз пры аплаце. Лакальнае выкарыстанне застаецца бясплатным назаўсёды. Індывідуальны тарыф — па запыце (можа быць ніжэй за Steady або вышэй за Priority).
 shop_cloud_plans	Воблачныя тарыфы
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Квота (ГБ)
+shop_speed_label	Хуткасць (Мбіт/с)
+shop_books_id	Ідэнтыфікатар кнігі
+shop_configure_hint	Мінімальны кошт 1500 рупій + 300 рупій/ГБ + 600 рупій/Мбіт/с + 3000 рупій уключаны ў падтрымку (без уліку падаткаў). Падатак на касе.
+shop_live_line	Жывое воблака · {gb} ГБ · {mbps} Мбіт/с
+acct_configure_hint	Live Cloud ўключае спецыяльную падтрымку. Наладзьце на /shop (ад ₹9000/год без уліку падаткаў). Толькі спецыяльная падтрымка без жывой сінхранізацыі.
+acct_live_min	ад {price} · спецыяльная падтрымка ўключана · канфігурацыя ў краме
+acct_support_only_detail	{price} · аўтаномны — без жывой сінхранізацыі (не жывы воблачны план)
+acct_buy_support_only	Купляйце толькі падтрымку
+acct_remaining_after_support	Засталося заплаціць за жывое воблака: {amount} (улічваецца нявыкарыстаная ўжо аплачаная спецыяльная падтрымка).
+acct_open_shop	Каб наладзіць, адкрыйце краму
+shop_support_tied	Жывое воблака ўжо ўключае спецыяльную падтрымку — не дадаецца асобным радком.
 acct_federated	Федэратыўны ўваход
 acct_err_invalid_email	Увядзіце правільны адрас электроннай пошты.
 acct_err_weak_password	Выкарыстоўвайце пароль не карацейшы за 6 сімвалаў.
@@ -249,7 +247,7 @@ acct_billing_off	Аплата ў воблачным API пакуль не ўкл
 price_quote	Прапанова
 price_per_year	₹{amount}/год без падаткаў
 acct_pay_received	Аплата атрымана — абнаўляем ваш тарыф…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Плацёж прайшоў, але актываваць план не ўдалося. Абнавіце праз імгненне або паўтарыце спробу.
 acct_pay_declined	Аплата адхілена або не прайшла
 acct_pay_failed_detail	{detail}. Ваш тарыф не зменены.
 acct_checkout_closed	Афармленне зачынена — аплата не завершана. Ваш тарыф не змяніўся.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Цэны для самастойнай пакупкі г
 shop_cart_cleared	Кошык ачышчаны.
 plan_free_title	Бясплатна назаўсёды
 plan_free_blurb	Поўны лакальны прадукт на вашых прыладах. Без платы за воблака.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Жывое воблака
+plan_live_cloud_blurb	Наладзьце квоту і хуткасць сінхранізацыі. Спецыяльная падтрымка ўключана.
+plan_support_only_title	Толькі спецыяльная падтрымка
+plan_support_only_blurb	Інтэрнэт-падтрымка без жывой сінхранізацыі — гэта не дадатак да жывога воблака. Крэдыт на нявыкарыстаныя дні, калі вы дадасце воблака пазней.
 plan_custom_title	Індывідуальны
 plan_custom_blurb	Узгоднены аб’ём і прапускная здольнасць. Прапанова можа быць ніжэй за Steady або вышэй за Priority.
 lang_search_placeholder	Пошук сярод {n} моў…

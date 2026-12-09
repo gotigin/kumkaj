@@ -207,20 +207,18 @@ shop_clear	ניקוי
 shop_checkout_hint	המעבר לקופה מכניס אתכם לחשבון ואז מתחיל את התשלום.
 acct_billing_hint	מסלולים שנתיים — שער התשלום מוסיף את המס בקופה. שימוש מקומי נשאר חינם לתמיד. מותאם אישית הוא הצעת מחיר (ייתכן שמתחת ל-Steady או מעל Priority).
 shop_cloud_plans	מסלולי ענן
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	(GB) הסכמ
+shop_speed_label	(Mbps) תוריהמ
+shop_books_id	םירפס ההזמ
+shop_configure_hint	.הפוקב סמ .(סמ אלל) לולכ ₹3,000 הכימת + GB + ₹600/Mbps/₹300 + ₹1,500 המוק
+shop_live_line	{gb} GB · {mbps} Mbps · יח ןנע
+acct_configure_hint	.יח ןורכנס אלל איה דבלב תידועיי הכימת .(סמ אלל הנשל ₹ 9,000-מ) /shop-ב רדגה
+acct_live_min	תונחב רידגהל · הלולכ תידועיי הכימת · {price}-מ
+acct_support_only_detail	{price} · (יחה ןנעה תינכות אל) יח ןורכנס אלל - יאמצע
+acct_buy_support_only	דבלב הכימת הנק
+acct_remaining_after_support	.(תרפסנ המלוש רבכש שומישב הניאש תידועיי הכימת) {amount} :יח ןנע רובע םלשל רת
+acct_open_shop	רידגהל ידכ תונחה תא חתפ
+shop_support_tied	.תדרפנ הרושכ ףסונ אל - תידועיי הכימת ללוכ רבכ יח ןנע
 acct_federated	כניסה מאוחדת
 acct_err_invalid_email	הזינו כתובת אימייל תקינה.
 acct_err_weak_password	השתמשו בסיסמה של 6 תווים לפחות.
@@ -249,7 +247,7 @@ acct_billing_off	החיוב עדיין לא הופעל ב-API של הענן.
 price_quote	הצעת מחיר
 price_per_year	₹{amount}/שנה לפני מס
 acct_pay_received	התשלום התקבל — המסלול שלכם מתעדכן…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	.בוש הסנ וא עגר דועב ןנער .הלשכנ תינכותה תלעפה ךא ,רבע םולשתה
 acct_pay_declined	התשלום נדחה או נכשל
 acct_pay_failed_detail	{detail}. המסלול שלכם לא השתנה.
 acct_checkout_closed	הקופה נסגרה — לא הושלם תשלום. המסלול שלכם ללא שינוי.
@@ -289,10 +287,10 @@ shop_prices_unpublished	מחירי השירות העצמי למוצר הזה ע�
 shop_cart_cleared	העגלה רוקנה.
 plan_free_title	חינם לתמיד
 plan_free_blurb	המוצר המקומי המלא על המכשירים שלכם. בלי דמי ענן.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	יח ןנע
+plan_live_cloud_blurb	.הלולכ תידועיי הכימת .ןורכנס תוריהמו הסכמ רדגה
+plan_support_only_title	דבלב תידועיי הכימת
+plan_support_only_blurb	.רתוי רחואמ ןנע ףיסות םא םילצונמ אל םימי טידרק .יח ןנעל תפסות אל - יח ןורכנס א
 plan_custom_title	מותאם אישית
 plan_custom_blurb	מכסה ורוחב פס מוסכמים. הצעת המחיר עשויה להיות מתחת ל-Steady או מעל Priority.
 lang_search_placeholder	חפשו בין {n} שפות…

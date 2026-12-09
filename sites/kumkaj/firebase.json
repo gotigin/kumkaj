@@ -224,5 +224,17 @@
         "destination": "/index.html"
       }
     ]
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Kumkaj",
+        "supportEmail": "support@gotigin.com",
+        "authorizedRedirectUris": [
+          "https://kumkaj.com/__/auth/handler"
+        ]
+      }
+    }
   }
 }
