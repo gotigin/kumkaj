@@ -224,6 +224,42 @@
   cursor: pointer;
   font: inherit;
 }
+
+/* Makepad home: avatar covers the canvas Login / initials chip (left of EN). */
+#site-auth-float,
+.site-auth-chrome--float {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 4.75rem;
+  z-index: 2147482990;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem;
+  border-radius: 0.45rem;
+  background: rgba(18, 16, 42, 0.92);
+  color: #f7f6fb;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+#site-auth-float[hidden],
+.site-auth-chrome--float[hidden] {
+  display: none !important;
+}
+#site-auth-float .site-auth-menu,
+.site-auth-chrome--float .site-auth-menu {
+  z-index: 2147483001;
+  top: calc(100% + 0.35rem);
+}
+@media (max-width: 720px) {
+  #site-auth-float,
+  .site-auth-chrome--float {
+    right: 3.75rem;
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+  }
+}
 .site-auth-menu {
   position: absolute;
   top: calc(100% + 0.35rem);

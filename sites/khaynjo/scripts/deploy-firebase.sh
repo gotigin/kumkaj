@@ -217,7 +217,7 @@ HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIE
 # Lang picker + signed-in Logout menu (Makepad chips; #lang / #authmenu).
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
-        <script src="./js/auth-session-menu.js?v='"$BUILD_ID"'" defer></script>
+        <script src="./js/auth-nav.js?v='"$BUILD_ID"'" defer></script>
         <noscript><p>Khaynjo — restaurant operating system. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="https://play.google.com/store/apps/details?id=com.khaynjo">Get it on Google Play</a></p></noscript>
     </body>'
 awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '

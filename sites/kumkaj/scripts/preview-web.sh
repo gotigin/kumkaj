@@ -150,6 +150,7 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
   HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIEW_URL|g" "$SITE/shell/head.html")"
   BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
+        <script src="./js/auth-nav.js?v='"$BUILD_ID"'" defer></script>
         <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
   awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '
