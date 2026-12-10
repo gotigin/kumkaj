@@ -16,7 +16,7 @@
 ./khaynjo-dev              # Paddle sandbox checkout (./khaynjo-dev fast = no wasm build)
 # Phone / other till: http://<LAN_IP>:8012
 ./khaynjo-dev stop
-# Rare hosted bring-up: ./khaynjo-dev aws-up
+# The live API stays running. Local dev does not start or stop it.
 ```
 
 ## Next — live flip (only after local/LAN green)
@@ -25,7 +25,7 @@
 2. Live catalog: floor + quota/speed configure + obligatory support — min ₹9k/yr ex-tax; see [`CLOUD_PLANS.md`](CLOUD_PLANS.md).
 3. Live API key + client token + live notification URL → `/v1/billing/webhooks/paddle`.
 4. Live `paddle_price_id`s on plans; SSM secrets; keep `BILLING_ALLOW_MOCK=0`.
-5. `./scripts/aws-dev-cost-start.sh` then one real card E2E on `khaynjo.com` / `api.khaynjo.com`.
+5. One real card E2E on `khaynjo.com` / `api.khaynjo.com` (the live API stays running).
 6. SES production sending for `noreply@khaynjo.com` (no `MAIL_SMTP_URL` on AWS).
 
 ## Blocked
