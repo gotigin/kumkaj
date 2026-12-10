@@ -225,21 +225,26 @@
   font: inherit;
 }
 
-/* Makepad home: avatar covers the canvas Login / initials chip (left of EN). */
+/* Makepad home: profile avatar only (Login chip is hidden while signed in).
+   Sits in the Login slot — left of GitHub mark + EN — aligned with the bar. */
 #site-auth-float,
 .site-auth-chrome--float {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
-  right: 4.75rem;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  /* EN (~44px) + gap + GitHub (44px) + gap ≈ left edge of former Login slot. */
+  right: calc(env(safe-area-inset-right, 0px) + 7.25rem);
   z-index: 2147482990;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.35rem;
-  border-radius: 0.45rem;
-  background: rgba(18, 16, 42, 0.92);
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: #f7f6fb;
   box-sizing: border-box;
   pointer-events: auto;
@@ -248,16 +253,32 @@
 .site-auth-chrome--float[hidden] {
   display: none !important;
 }
+#site-auth-float .site-auth-avatar,
+.site-auth-chrome--float .site-auth-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.22);
+}
+#site-auth-float .site-auth-avatar--photo img,
+.site-auth-chrome--float .site-auth-avatar--photo img {
+  width: 40px;
+  height: 40px;
+}
 #site-auth-float .site-auth-menu,
 .site-auth-chrome--float .site-auth-menu {
   z-index: 2147483001;
   top: calc(100% + 0.35rem);
 }
 @media (max-width: 720px) {
+  /* Narrow: Login/EN often in the overflow menu — keep avatar by EN only. */
   #site-auth-float,
   .site-auth-chrome--float {
-    right: 3.75rem;
-    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    right: calc(env(safe-area-inset-right, 0px) + 3.75rem);
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
   }
 }
 .site-auth-menu {

@@ -478,11 +478,8 @@ impl App {
         let next = read_auth_chip_label(cx);
         let changed = next != self.auth_chip_label;
         self.auth_chip_label = next.clone();
-        let word = self.tr("account");
-        let label = match next {
-            Some(chip) => format!("{word} · {chip}"),
-            None => word,
-        };
+        // Avatar (auth-nav) is the signed-in control — never "Account · MB".
+        let label = self.tr("account");
         self.ui.button(cx, ids!(to_account)).set_text(cx, &label);
         if changed {
             // The footer link changed width: the footer measures again.
