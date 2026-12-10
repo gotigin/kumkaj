@@ -6,7 +6,7 @@
 - Sites + apps use those HTTPS bases; Firebase Hosting redeployed.
 - **Stripe discarded** for Gotigin cloud billing: India is not a supported *business location* for Stripe Tax (`stripe_tax_inactive`). Code/routes/env no longer offer Stripe.
 - Billing: **Paddle sandbox** for local/LAN; unpaid **mock** only for API smoke (`./khaynjo-dev mock`).
-- **Khaynjo local/LAN first:** `./khaynjo-dev` boots the site + Auth Emulator + local API + your dev database (Docker compose) + Mailpit + **Paddle sandbox checkout** (pay / cancel / decline); Ctrl+C stops it all. Starting dev never touches AWS (since 2026-12-10 it no longer scales the hosted API to 0 — run `./khaynjo-dev aws-idle` yourself when you want that). Moklanjo, Kirano, Tabiyat: `./sites/<product>/scripts/preview-web.sh` (same stack).
+- **Khaynjo local/LAN first:** `./khaynjo-dev` boots the site + Auth Emulator + local API + your dev database (Docker compose) + Mailpit + **Paddle sandbox checkout** (pay / cancel / decline); Ctrl+C stops it all. Starting dev never touches AWS and must not pause the live API. Moklanjo, Kirano, Tabiyat: `./sites/<product>/scripts/preview-web.sh` (same stack).
 - Testing rules: [TESTING.md](TESTING.md). Sandbox guide: [services/khaynjo-cloud/docs/BILLING_SANDBOX.md](../services/khaynjo-cloud/docs/BILLING_SANDBOX.md).
 
 ## Prove on local/LAN (default)

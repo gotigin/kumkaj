@@ -24,8 +24,8 @@ Mailpit `http://127.0.0.1:8025`, and **Paddle sandbox** checkout
 (pay / cancel / decline). No ngrok. After overlay pay, the site confirms via `/v1/billing/confirm`.  
 `khaynjo.com` / `api.khaynjo.com` stay the hosted stack — you do not flip modes by hand.
 
-Starting or stopping dev never touches AWS. Hosted API on/off is explicit: `./khaynjo-dev aws-idle` /
-`./khaynjo-dev aws-up`.
+Starting or stopping dev never touches AWS, and it does not pause the live API.
+`./khaynjo-dev aws-up` only turns the live API back on if an older dev start had set it to 0.
 
 First-time only: copy `.env.example` → `.env.development` with sandbox Paddle keys.  
 If `sites/khaynjo/public/` is missing once: `./sites/khaynjo/scripts/preview-web.sh --no-serve`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Quiet helpers: keep Khaynjo AWS API idle during local/LAN development.
-# Sourced or called — never hard-fails the local stack if AWS is unavailable.
+# Turn the live Khaynjo API back on if an older dev start had set it to 0.
+# This file must not pause that API.
 # shellcheck shell=bash
 
 khaynjo_aws_pick_profile() {
@@ -16,27 +16,10 @@ khaynjo_aws_pick_profile() {
   return 1
 }
 
-# Scale Khaynjo ECS → 0. Soft: prints one line; does not exit non-zero for callers.
+# Pausing the live API is not allowed. Older ./khaynjo-dev used to call this on every start.
 khaynjo_aws_idle_stop() {
-  local root cluster service
-  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-  if [[ -f "$root/local/aws-gotigin/ap-south-1.env" ]]; then
-    # shellcheck disable=SC1090
-    set -a; source "$root/local/aws-gotigin/ap-south-1.env"; set +a
-  fi
-  cluster="${ECS_CLUSTER:-khaynjo-cloud}"
-  service="${ECS_SERVICE:-khaynjo-cloud}"
-  if ! khaynjo_aws_pick_profile; then
-    echo "AWS idle: skipped (not logged in). Local stack is fine. Later: aws login"
-    return 0
-  fi
-  if aws ecs update-service --cluster "$cluster" --service "$service" --desired-count 0 \
-    --query 'service.desiredCount' --output text >/tmp/khaynjo-aws-idle.out 2>/tmp/khaynjo-aws-idle.err; then
-    echo "AWS idle: Khaynjo API desiredCount=$(cat /tmp/khaynjo-aws-idle.out) — no Fargate while you develop locally"
-  else
-    echo "AWS idle: could not scale down ($(head -1 /tmp/khaynjo-aws-idle.err)). Local stack still OK."
-  fi
-  return 0
+  echo "Refusing: the live Khaynjo API is not paused from dev." >&2
+  return 1
 }
 
 khaynjo_aws_idle_start() {

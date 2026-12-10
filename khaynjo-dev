@@ -5,12 +5,11 @@
 #   ./khaynjo-dev fast         # same, re-serving the last built site (no wasm build)
 #   ./khaynjo-dev paddle       # opt-in Paddle sandbox (see WARNING below)
 #   ./khaynjo-dev stop         # stop a stack left running (Ctrl+C on the above already stops it)
-#   ./khaynjo-dev aws-up       # rare: turn hosted api.khaynjo.com back on   (production AWS)
-#   ./khaynjo-dev aws-idle     # scale hosted api.khaynjo.com to 0           (production AWS)
+#   ./khaynjo-dev aws-up       # only if an older ./khaynjo-dev already set the live API to 0
 #
 # Dev = complete local: Auth Emulator :9112, khaynjo-cloud API :18080, your dev database
 # (services/khaynjo-cloud docker compose, khaynjo-cloud-db) and Mailpit http://127.0.0.1:8025.
-# Starting or stopping dev never touches AWS; only the two aws-* commands do.
+# This command never pauses the live API. aws-up only turns it back on.
 # Billing default is mock (fully local). DEV_BILLING=paddle / ./khaynjo-dev paddle is an
 # explicit opt-in: Paddle sandbox shares the seller account with the deployed sandbox APIs,
 # so those checkouts can also write purchases into production RDS.
@@ -48,12 +47,11 @@ case "$cmd" in
     exec "$ROOT/scripts/dev-stack.sh" khaynjo status
     ;;
   aws-idle|idle)
-    # shellcheck disable=SC1091
-    source "$CLOUD/scripts/aws-idle.sh"
-    khaynjo_aws_idle_stop
+    echo "Refusing: ./khaynjo-dev does not pause the live Khaynjo API." >&2
+    exit 1
     ;;
   aws-up|hosted)
-    echo "== Bring hosted api.khaynjo.com back (rare) =="
+    echo "== Turn hosted api.khaynjo.com back on (only if an older dev start had set it to 0) =="
     # shellcheck disable=SC1091
     source "$CLOUD/scripts/aws-idle.sh"
     khaynjo_aws_idle_start
@@ -62,7 +60,7 @@ case "$cmd" in
     sed -n '2,18p' "$0"
     ;;
   *)
-    echo "Unknown: $cmd (try: up | fast | paddle | mock | stop | status | aws-up | aws-idle)" >&2
+    echo "Unknown: $cmd (try: up | fast | paddle | mock | stop | status | aws-up)" >&2
     exit 1
     ;;
 esac
