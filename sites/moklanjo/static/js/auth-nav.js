@@ -1,12 +1,17 @@
 /**
- * Auth chrome for HTML topnav and Makepad homes.
+ * Auth chrome. One control at a time, never both:
+ * - Signed out: the page's own Login / Account item.
+ * - Signed in: one profile control (photo → initials → placeholder icon) whose
+ *   click opens Account / Sign out.
  *
- * HTML pages: Login / Account are real <a data-nav="login|account"> items.
- * This script hides them when signed in and shows avatar + Account / Sign out.
+ * HTML pages (.topnav / .topbar): the Login / Account links are hidden while
+ * signed in and the avatar button sits in their place, in the document flow.
  *
- * Makepad homes (no .topnav): when signed in, a fixed float covers the Login
- * chip with the same avatar menu. `#authmenu` (wasm Login click while signed
- * in) opens that menu. Words use `account` / `acct_sign_out` via siteT or English.
+ * Makepad homes (canvas, no HTML nav): nothing is drawn over the canvas. The
+ * wasm chip itself reads Login / Account or the initials (`#auth=XX`, written
+ * by firebase-init.js); a click on the initials sets `#authmenu`, and this
+ * script opens a temporary Account / Sign out menu at that click. The menu
+ * closes on the next press outside it, Escape, scroll or resize.
  */
 (function () {
   "use strict";
@@ -15,9 +20,14 @@
     (typeof window !== "undefined" && window.__SITE_ACCOUNT_HREF__) || "/account";
   if (ACCOUNT === "#") ACCOUNT = "/account";
 
-  var FLOAT_ID = "site-auth-float";
+  var MENU_ONLY_ID = "site-auth-session-menu";
   var bound = false;
   var docCloserBound = false;
+  // Last press anywhere (capture phase): where the Makepad chip was clicked.
+  var lastPress = null;
+  // When a press outside the menu closed it. The same press on the chip then
+  // asks for the menu again (`#authmenu`); that ask is a "close", not a reopen.
+  var menuClosedAt = 0;
 
   function tr(key, english) {
     try {
@@ -47,15 +57,9 @@
   }
 
   function htmlNav() {
-    // Prefer .topnav: legal pages wrap it in <header class="topbar">, and
-    // querySelector(".topnav, .topbar") would return the outer header first —
-    // insertBefore(host, #site-lang-chrome) then throws NotFoundError because
-    // the lang slot is a child of .topnav, not of .topbar.
+    // Prefer .topnav: legal pages wrap it in <header class="topbar">, and the
+    // language slot (#site-lang-chrome) is a child of .topnav, not .topbar.
     return document.querySelector(".topnav") || document.querySelector(".topbar");
-  }
-
-  function isMakepadShell() {
-    return !htmlNav() && !!(document.querySelector("canvas") || document.querySelector(".cx_webgl_textinput"));
   }
 
   /** Every topnav entry that means "go sign in / open account" while signed out. */
@@ -75,11 +79,6 @@
     });
   }
 
-  function deadOverlay() {
-    var dead = document.getElementById("site-auth-chrome-overlay");
-    if (dead && dead.parentNode) dead.parentNode.removeChild(dead);
-  }
-
   function initialsFromName(name) {
     var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
     if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
@@ -87,9 +86,10 @@
     return "";
   }
 
-  function identity(user) {
+  /** photo → initials → placeholder. `noPhoto` skips a photo that failed to load. */
+  function identity(user, noPhoto) {
     if (!user) return null;
-    if (user.photoURL) {
+    if (user.photoURL && !noPhoto) {
       return {
         kind: "photo",
         url: user.photoURL,
@@ -135,24 +135,6 @@
     return host;
   }
 
-  function ensureFloatHost() {
-    var host = document.getElementById(FLOAT_ID);
-    if (!host) {
-      host = el("div", {
-        id: FLOAT_ID,
-        className: "site-auth-chrome site-auth-chrome--float",
-        hidden: true,
-      });
-      document.body.appendChild(host);
-    }
-    return host;
-  }
-
-  function removeFloatHost() {
-    var host = document.getElementById(FLOAT_ID);
-    if (host && host.parentNode) host.parentNode.removeChild(host);
-  }
-
   function setMenuOpen(host, open) {
     if (!host) return;
     var menu = host.querySelector(".site-auth-menu");
@@ -161,32 +143,14 @@
     if (who) who.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function openHostMenu() {
-    var host =
-      document.getElementById(FLOAT_ID) || document.getElementById("site-auth-chrome");
-    if (!host || !host.classList.contains("site-auth-chrome--menu")) return;
-    setMenuOpen(host, true);
-  }
-
-  function buildAvatarMenu(user, auth, host) {
-    host.textContent = "";
-    host.className =
-      host.id === FLOAT_ID
-        ? "site-auth-chrome site-auth-chrome--float site-auth-chrome--menu"
-        : "site-auth-chrome site-auth-chrome--menu";
-    if (host.id === FLOAT_ID) host.hidden = false;
-
-    var id = identity(user);
-    var who;
+  /** Fill the avatar button with exactly one face: photo, initials or icon. */
+  function fillAvatar(who, user, noPhoto) {
+    var id = identity(user, noPhoto);
+    who.textContent = "";
+    who.title = id.label;
+    who.setAttribute("aria-label", id.label);
     if (id.kind === "photo") {
-      who = el("button", {
-        type: "button",
-        className: "site-auth-avatar site-auth-avatar--photo",
-        title: id.label,
-        "aria-label": id.label,
-        "aria-haspopup": "menu",
-        "aria-expanded": "false",
-      });
+      who.className = "site-auth-avatar site-auth-avatar--photo";
       who.appendChild(
         el("img", {
           src: id.url,
@@ -194,74 +158,162 @@
           width: "28",
           height: "28",
           referrerpolicy: "no-referrer",
+          onError: function () {
+            // Photo blocked or gone: initials (or the icon) instead.
+            fillAvatar(who, user, true);
+          },
         })
       );
     } else if (id.kind === "anon") {
-      who = el("button", {
-        type: "button",
-        className: "site-auth-avatar site-auth-avatar--text site-auth-avatar--anon",
-        title: id.label,
-        "aria-label": id.label,
-        "aria-haspopup": "menu",
-        "aria-expanded": "false",
-      });
+      who.className = "site-auth-avatar site-auth-avatar--text site-auth-avatar--anon";
       who.appendChild(personIcon());
     } else {
-      who = el("button", {
-        type: "button",
-        className: "site-auth-avatar site-auth-avatar--text",
-        title: id.label,
-        "aria-label": id.label,
-        text: id.text,
-        "aria-haspopup": "menu",
-        "aria-expanded": "false",
-      });
+      who.className = "site-auth-avatar site-auth-avatar--text";
+      who.textContent = id.text;
     }
+  }
 
-    var menu = el("div", {
-      className: "site-auth-menu",
-      role: "menu",
-      hidden: true,
-    });
-    menu.appendChild(
+  function menuItems(onSignOut) {
+    return [
       el("a", {
         className: "site-auth-menu-item",
         href: ACCOUNT,
         role: "menuitem",
         text: tr("account", "Account"),
-      })
-    );
-    menu.appendChild(
+      }),
       el("button", {
         type: "button",
         className: "site-auth-menu-item site-auth-logout",
         role: "menuitem",
         text: tr("acct_sign_out", "Sign out"),
-        onClick: function () {
-          setMenuOpen(host, false);
-          if (auth && typeof auth.signOut === "function") auth.signOut().catch(function () {});
-        },
+        onClick: onSignOut,
+      }),
+    ];
+  }
+
+  function buildAvatarMenu(user, auth, host) {
+    host.textContent = "";
+    host.className = "site-auth-chrome site-auth-chrome--menu";
+
+    var who = el("button", {
+      type: "button",
+      "aria-haspopup": "menu",
+      "aria-expanded": "false",
+    });
+    fillAvatar(who, user, false);
+
+    var menu = el(
+      "div",
+      { className: "site-auth-menu", role: "menu", hidden: true },
+      menuItems(function () {
+        setMenuOpen(host, false);
+        if (auth && typeof auth.signOut === "function") auth.signOut().catch(function () {});
       })
     );
 
     who.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var open = menu.hidden;
-      setMenuOpen(host, open);
+      setMenuOpen(host, menu.hidden);
     });
 
     host.appendChild(who);
     host.appendChild(menu);
   }
 
+  // ---- Makepad home: a temporary menu at the chip's click ----
+
+  function closeMenuOnly() {
+    var host = document.getElementById(MENU_ONLY_ID);
+    if (host && host.parentNode) host.parentNode.removeChild(host);
+    document.removeEventListener("pointerdown", onMenuOnlyPress, true);
+    document.removeEventListener("keydown", onMenuOnlyKey, true);
+    window.removeEventListener("wheel", onMenuOnlyDismiss, true);
+    window.removeEventListener("resize", onMenuOnlyDismiss);
+  }
+
+  function onMenuOnlyPress(e) {
+    var host = document.getElementById(MENU_ONLY_ID);
+    if (!host || host.contains(e.target)) return;
+    menuClosedAt = Date.now();
+    closeMenuOnly();
+  }
+
+  function onMenuOnlyKey(e) {
+    if (e.key === "Escape") closeMenuOnly();
+  }
+
+  function onMenuOnlyDismiss() {
+    closeMenuOnly();
+  }
+
+  /** Under the click (above it near the bottom, e.g. a footer link), inside the window. */
+  function placeAtPress(host) {
+    var p = lastPress;
+    if (!p || Date.now() - p.t > 5000) return; // no click: CSS spot under the bar
+    var r = host.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var left = Math.min(Math.max(8, p.x - r.width / 2), Math.max(8, vw - r.width - 8));
+    var top = p.y + 24;
+    if (top + r.height > vh - 8) top = p.y - 24 - r.height;
+    top = Math.max(8, top);
+    host.style.left = Math.round(left) + "px";
+    host.style.top = Math.round(top) + "px";
+    host.style.right = "auto";
+  }
+
+  function showMakepadMenu(auth) {
+    closeMenuOnly();
+    var host = el(
+      "div",
+      { id: MENU_ONLY_ID, className: "site-auth-menu site-auth-menu--makepad", role: "menu" },
+      menuItems(function () {
+        closeMenuOnly();
+        if (typeof auth.signOut === "function") auth.signOut().catch(function () {});
+      })
+    );
+    document.body.appendChild(host);
+    placeAtPress(host);
+    setTimeout(function () {
+      if (!document.getElementById(MENU_ONLY_ID)) return;
+      document.addEventListener("pointerdown", onMenuOnlyPress, true);
+      document.addEventListener("keydown", onMenuOnlyKey, true);
+      window.addEventListener("wheel", onMenuOnlyDismiss, true);
+      window.addEventListener("resize", onMenuOnlyDismiss);
+    }, 0);
+  }
+
+  function openMakepadAuthMenu(auth) {
+    if (Date.now() - menuClosedAt < 700) return; // the chip was pressed to close it
+    if (document.getElementById(MENU_ONLY_ID)) {
+      closeMenuOnly();
+      return;
+    }
+    if (!auth) return;
+    if (auth.currentUser) {
+      showMakepadMenu(auth);
+      return;
+    }
+    // Initials from an earlier session (`#auth=` / the chip cache) while
+    // Firebase is still restoring — or the session is gone. Wait for Firebase:
+    // still signed in → the menu; signed out → the account page, as Login does.
+    var ready =
+      typeof auth.authStateReady === "function" ? auth.authStateReady() : Promise.resolve();
+    ready
+      .then(function () {
+        if (auth.currentUser) showMakepadMenu(auth);
+        else location.assign(ACCOUNT);
+      })
+      .catch(function () {
+        location.assign(ACCOUNT);
+      });
+  }
+
   function paint(user, auth) {
     try {
-      deadOverlay();
       var nav = htmlNav();
-
       if (nav) {
-        removeFloatHost();
         var host = ensureHtmlHost();
         if (!host) return;
         if (!user) {
@@ -274,19 +326,10 @@
         buildAvatarMenu(user, auth, host);
         return;
       }
-
-      // Makepad home (or other shell without HTML topnav).
-      if (!user) {
-        removeFloatHost();
-        return;
-      }
-      if (!isMakepadShell() && location.pathname !== "/" && location.pathname !== "") {
-        // Non-home page without topnav: still show float so session chrome exists.
-      }
-      buildAvatarMenu(user, auth, ensureFloatHost());
-    } catch (_) {
-      // Do not force signed-out chrome if painting the avatar failed.
-    }
+      // Makepad home: the wasm chip shows Login / initials; only the open
+      // menu belongs to this script, and a session change closes it.
+      closeMenuOnly();
+    } catch (_) {}
   }
 
   /** Drop `authmenu` from the hash; keep `l=` and `auth=`. */
@@ -315,13 +358,10 @@
       })
       .filter(Boolean);
     if (parts.indexOf("authmenu") === -1) return;
-    try {
-      if (window.__SITE_AUTH__ && window.__SITE_AUTH__.currentUser) {
-        paint(window.__SITE_AUTH__.currentUser, window.__SITE_AUTH__);
-        openHostMenu();
-      }
-    } catch (_) {}
     clearAuthMenuHash();
+    try {
+      if (window.__SITE_AUTH__) openMakepadAuthMenu(window.__SITE_AUTH__);
+    } catch (_) {}
   }
 
   function bind(auth) {
@@ -345,8 +385,7 @@
         document.addEventListener(
           "click",
           function (e) {
-            var host =
-              document.getElementById(FLOAT_ID) || document.getElementById("site-auth-chrome");
+            var host = document.getElementById("site-auth-chrome");
             if (!host || !host.classList.contains("site-auth-chrome--menu")) return;
             if (host.contains(e.target)) return;
             setMenuOpen(host, false);
@@ -370,10 +409,7 @@
       }
       window.__SITE_OPEN_AUTH_MENU__ = function () {
         try {
-          if (auth.currentUser) {
-            paint(auth.currentUser, auth);
-            openHostMenu();
-          }
+          openMakepadAuthMenu(auth);
         } catch (_) {}
       };
       onAuthMenuHash();
@@ -385,7 +421,13 @@
   }
 
   function start() {
-    deadOverlay();
+    document.addEventListener(
+      "pointerdown",
+      function (e) {
+        lastPress = { x: e.clientX, y: e.clientY, t: Date.now() };
+      },
+      true
+    );
     var n = 0;
     var t = setInterval(function () {
       n += 1;
@@ -402,7 +444,7 @@
       }
       if (n > 100) {
         clearInterval(t);
-        // No auth on this page — leave HTML Login visible; no makepad float.
+        // No auth on this page: leave the HTML Login visible.
         if (htmlNav()) {
           try {
             paint(null, null);

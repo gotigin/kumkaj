@@ -153,6 +153,12 @@ if [[ "$DO_BUILD" -eq 1 ]]; then
         <script src="./js/auth-nav.js?v='"$BUILD_ID"'" defer></script>
         <noscript><p>Kumkaj — business operating systems by Gotigin. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
+  # As deploy-firebase.sh does: the home loads Firebase Auth when the bundle is
+  # staged, so the signed-in chip (#auth= / #authmenu) can be checked here.
+  if [[ -f "$OUT/js/firebase-init.js" ]]; then
+    BODY_INJECT='        <script src="./js/firebase-init.js?v='"$BUILD_ID"'" defer></script>
+'"$BODY_INJECT"
+  fi
   awk -v head="$HEAD_INJECT" -v body="$BODY_INJECT" -v bid="$BUILD_ID" '
     BEGIN { done_title=0; done_body=0 }
     /<title>kumkaj-site<\/title>/ && !done_title {

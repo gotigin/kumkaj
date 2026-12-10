@@ -450,15 +450,15 @@ impl App {
         }
     }
 
-    /// Top-bar language chip shows the language in use (`HI`, `UR`, `EN`).
-    /// Footer "Account" link → "Account · AB" while firebase-init.js keeps
-    /// `#auth=XX` in the hash (a visitor signed in with Firebase).
+    /// Footer account link, one control either way: "Account" while signed
+    /// out; the visitor's initials while firebase-init.js keeps `#auth=XX` in
+    /// the hash (signed in) — a click then opens auth-nav.js's Account /
+    /// Sign out menu (`#authmenu`). Never the word and the initials together.
     fn paint_account_link(&mut self, cx: &mut Cx) {
         let next = read_auth_chip_label(cx);
         let changed = next != self.auth_chip_label;
         self.auth_chip_label = next.clone();
-        // Avatar (auth-nav) is the signed-in control — never "Account · MB".
-        let label = self.tr("account");
+        let label = next.unwrap_or_else(|| self.tr("account"));
         self.ui.button(cx, ids!(to_account)).set_text(cx, &label);
         if changed {
             // The footer link changed width: the footer measures again.
@@ -570,6 +570,31 @@ fn open_lang_picker(cx: &mut Cx) {
     {
         let _ = cx;
         log!("language picker is web-only");
+    }
+}
+
+/// Signed-in account link → `#authmenu`: auth-nav.js opens Account / Sign out
+/// at the click. `auth=` stays in the hash so the link keeps the initials.
+fn open_auth_menu(cx: &mut Cx) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let mut url = bridge_hash(cx, "authmenu");
+        if let Some(label) = read_auth_chip_label(cx) {
+            url.push_str("&auth=");
+            for b in label.bytes() {
+                if b.is_ascii_alphanumeric() {
+                    url.push(b as char);
+                } else {
+                    url.push_str(&format!("%{b:02X}"));
+                }
+            }
+        }
+        cx.open_url(&url, OpenUrlInPlace::Yes);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = cx;
+        log!("account menu is web-only");
     }
 }
 
@@ -1484,8 +1509,12 @@ impl MatchEvent for App {
             open_link(cx, &url);
         }
         if self.ui.button(cx, ids!(to_account)).clicked(actions) {
-            let url = self.site_url(cx, ACCOUNT_PATH);
-            open_link(cx, &url);
+            if self.auth_chip_label.is_some() {
+                open_auth_menu(cx);
+            } else {
+                let url = self.site_url(cx, ACCOUNT_PATH);
+                open_link(cx, &url);
+            }
         }
         if self.ui.button(cx, ids!(foot_gotigin)).clicked(actions) {
             open_link(cx, "https://gotigin.com/");
