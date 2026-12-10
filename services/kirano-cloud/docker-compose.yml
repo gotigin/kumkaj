@@ -1,4 +1,4 @@
-# Local DB only for Kirano cloud. API runs on the host (cargo run) or add an api service later.
+# Local DB + Mailpit for Kirano cloud. API runs on the host (scripts/dev-stack.sh kirano up, from the workspace root).
 services:
   db:
     image: postgres:16-alpine
@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: kirano_dev
       POSTGRES_DB: kirano_cloud
     ports:
-      - "5435:5432"
+      - "127.0.0.1:5435:5432"
     volumes:
       - kirano_cloud_pg:/var/lib/postgresql/data
     healthcheck:
@@ -16,6 +16,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: kirano-cloud-mailpit
+    ports:
+      # SMTP for the local API (MAIL_SMTP_URL=smtp://127.0.0.1:1027)
+      - "127.0.0.1:1027:1025"
+      # Web UI — open on LAN: http://<LAN_IP>:8027
+      - "127.0.0.1:8027:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
 volumes:
   kirano_cloud_pg:

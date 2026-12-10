@@ -1,11 +1,10 @@
 // Firebase web app for khaynjo.com — Analytics + Auth.
 // Bundled into static/js/firebase-init.js and reused by account.js.
 //
-// Modes (do not mix):
-//   Production Hosting (khaynjo.com) → real Auth, no emulator.
-//   Local / private LAN (127.0.0.1, localhost, 10/8, 172.16–31, 192.168)
-//     → Auth emulator on same hostname :9099 (phones use the host LAN IP, not 127.0.0.1).
-//   Override: window.__KUMKAJ_AUTH_EMULATOR__ = "http://<host>:9099" (or "" to force off).
+// Modes (never mixed — client/site-env.js, rule in sites/_shared/client/dev-mode.js):
+//   Production (khaynjo.com) → real Auth, Analytics, api.khaynjo.com.
+//   Local / private LAN page → Auth Emulator and local API on the same host, no Analytics.
+import { AUTH_EMULATOR, CLOUD_API_BASE, LOCAL_DEV } from "./site-env.js";
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import {
@@ -32,40 +31,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-function isPrivateOrLoopbackHost(host) {
-  const h = String(host || "").toLowerCase();
-  if (h === "localhost" || h === "127.0.0.1") return true;
-  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
-  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
-  const m = /^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(h);
-  if (m) {
-    const second = Number(m[1]);
-    return second >= 16 && second <= 31;
-  }
-  return false;
-}
-
-function resolveAuthEmulatorHost() {
-  if (typeof window === "undefined") return "";
-  if (typeof window.__KUMKAJ_AUTH_EMULATOR__ === "string") {
-    return window.__KUMKAJ_AUTH_EMULATOR__.trim();
-  }
-  const host = location.hostname || "";
-  if (isPrivateOrLoopbackHost(host)) {
-    return `http://${host}:9099`;
-  }
-  return "";
-}
-
-const emulatorHost = resolveAuthEmulatorHost();
-if (emulatorHost) {
-  connectAuthEmulator(auth, emulatorHost.replace(/\/$/, ""), {
-    disableWarnings: true,
-  });
+if (AUTH_EMULATOR) {
+  connectAuthEmulator(auth, AUTH_EMULATOR, { disableWarnings: true });
 }
 
 let analytics = null;
-if (!emulatorHost) {
+if (!LOCAL_DEV) {
   try {
     analytics = getAnalytics(app);
   } catch {
@@ -175,7 +146,7 @@ if (typeof window !== "undefined") {
   window.__SITE_APP__ = app;
   window.__SITE_PRODUCT_NAME__ = window.__SITE_PRODUCT_NAME__ || "Khaynjo";
   window.__SITE_ACCOUNT_HREF__ = window.__SITE_ACCOUNT_HREF__ || "/account";
-  window.__SITE_API_BASE__ = window.__SITE_API_BASE__ || "https://api.khaynjo.com";
+  window.__SITE_API_BASE__ = CLOUD_API_BASE;
   window.__SITE_SIGN_IN_GOOGLE__ = () =>
     signInWithPopup(auth, new GoogleAuthProvider());
   window.__SITE_SIGN_IN_EMAIL__ = (email, password) =>

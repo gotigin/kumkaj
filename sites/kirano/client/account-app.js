@@ -1,6 +1,8 @@
 // Unified register / sign-in / recovery / link for kirano.shop (Firebase Auth).
 // Providers: email, Google, Microsoft, GitHub, phone. Apple postponed.
 import { auth } from "./firebase-init.js";
+// Local page → this machine's kirano-cloud API; the real domain → production.
+import { CLOUD_API_BASE } from "./site-env.js";
 import {
   GoogleAuthProvider,
   GithubAuthProvider,
@@ -31,11 +33,6 @@ const $ = (id) => document.getElementById(id);
  * src/locale.rs EN (the locale tests compare every call here with EN);
  * English until the pack is here, and `site:i18n` repaints what was written. */
 const T = (key, english) => (window.siteT ? window.siteT(key, english) : english);
-
-/** Override via `window.__KUMKAJ_CLOUD_API__` (no trailing slash). */
-const CLOUD_API_BASE =
-  (typeof window !== "undefined" && window.__KUMKAJ_CLOUD_API__) ||
-  "https://api.kirano.shop";
 
 const els = {
   gate: $("auth-gate"),

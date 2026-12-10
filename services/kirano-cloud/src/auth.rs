@@ -31,6 +31,9 @@ struct IdTokenClaims {
     email_verified: bool,
     aud: String,
     iss: String,
+    /// Expiry (seconds since epoch). Emulator tokens must carry it; we reject missing/expired.
+    #[serde(default)]
+    exp: Option<i64>,
 }
 
 struct CachedCerts {
@@ -103,16 +106,43 @@ impl FirebaseVerifier {
     }
 
     fn verify_emulator_token(&self, token: &str) -> Result<FirebaseClaims, String> {
-        // Auth Emulator issues `alg: none` JWTs. jsonwebtoken rejects that header
-        // even with insecure_disable_signature_validation — decode payload by hand.
+        // Auth Emulator issues `alg: none` JWTs with no kid. Decode the header by hand
+        // (jsonwebtoken::decode_header rejects alg none) so a real RS256 production token
+        // cannot pass just because FIREBASE_AUTH_EMULATOR_HOST is set.
         let parts: Vec<&str> = token.split('.').collect();
         if parts.len() < 2 {
             return Err("emulator token malformed".into());
         }
-        let payload_json = b64url_decode(parts[1])
-            .map_err(|e| format!("emulator token payload b64: {e}"))?;
+        let header_json =
+            b64url_decode(parts[0]).map_err(|e| format!("emulator token header b64: {e}"))?;
+        let header: serde_json::Value = serde_json::from_slice(&header_json)
+            .map_err(|e| format!("emulator token header json: {e}"))?;
+        let alg = header
+            .get("alg")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if alg != "none" {
+            return Err(format!(
+                "emulator token must use alg none (got {alg}) — refusing production-shaped token"
+            ));
+        }
+        if header.get("kid").is_some() {
+            return Err("emulator token must not have kid — refusing production-shaped token".into());
+        }
+        let payload_json =
+            b64url_decode(parts[1]).map_err(|e| format!("emulator token payload b64: {e}"))?;
         let c: IdTokenClaims = serde_json::from_slice(&payload_json)
             .map_err(|e| format!("emulator token payload json: {e}"))?;
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as i64)
+            .unwrap_or(0);
+        match c.exp {
+            Some(exp) if exp >= now => {}
+            Some(_) => return Err("emulator token expired".into()),
+            None => return Err("emulator token missing exp".into()),
+        }
         if c.aud != self.project_id {
             return Err(format!(
                 "emulator token aud mismatch: got {}, want {}",

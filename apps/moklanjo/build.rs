@@ -3,6 +3,12 @@
 //! Selection:
 //! - `KUMKAJ_ENV=development|production` if set (scripts export this)
 //! - else Cargo `PROFILE=release` → production, otherwise development
+//!
+//! Development also sets `cfg(kumkaj_dev)` and bakes the local stack's host
+//! (`KUMKAJ_DEV_HOST` from the build environment: localhost, loopback, 10/8,
+//! 172.16/12 or 192.168/16 only; default 127.0.0.1) and ports
+//! (`KUMKAJ_DEV_*_PORT` in `env/development.env`) for `src/endpoints.rs`.
+//! Production bakes none of them and ignores `KUMKAJ_DEV_HOST`.
 
 use std::collections::HashMap;
 use std::env;
@@ -29,15 +35,21 @@ fn defaults(profile: &str) -> HashMap<&'static str, &'static str> {
 fn main() {
     // Tell rustc about custom cfgs set below (avoids unexpected_cfgs warnings).
     println!("cargo:rustc-check-cfg=cfg(kumkaj_hide_console)");
+    println!("cargo:rustc-check-cfg=cfg(kumkaj_dev)");
 
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
 
-    let kumkaj_env = env::var("KUMKAJ_ENV").unwrap_or_else(|_| {
-        match env::var("PROFILE").as_deref() {
+    let kumkaj_env = match env::var("KUMKAJ_ENV") {
+        Ok(name) if !name.trim().is_empty() => name.trim().to_string(),
+        _ => match env::var("PROFILE").as_deref() {
             Ok("release") => "production".into(),
             _ => "development".into(),
-        }
-    });
+        },
+    };
+    // Anything else would bake one side's ids with the other side's endpoints.
+    if kumkaj_env != "development" && kumkaj_env != "production" {
+        panic!("KUMKAJ_ENV={kumkaj_env}: use development or production");
+    }
 
     let env_path = manifest_dir.join("env").join(format!("{kumkaj_env}.env"));
     println!("cargo:rerun-if-changed={}", env_path.display());
@@ -74,6 +86,8 @@ fn main() {
     // Ensure ENV key matches the selected profile even if the file omits it.
     vars.insert("KUMKAJ_ENV".into(), kumkaj_env.clone());
 
+    bake_dev_endpoints(&kumkaj_env, &mut vars);
+
     // Production Windows PE: no console when the user double-clicks the exe.
     // Dev packages keep the console. Driven by KUMKAJ_ENV, not Cargo profile
     // (Windows Dev packages also use --release — Cargo debug PE is huge).
@@ -91,6 +105,58 @@ fn main() {
     }
 
     bake_translations(&manifest_dir);
+}
+
+/// Owner rule (2026-12-10): a development build talks only to the local stack
+/// (`scripts/dev-stack.sh`), a release build only to production. Development:
+/// `cfg(kumkaj_dev)` plus the stack's host and ports for `src/endpoints.rs`.
+/// Production: none of them — a production env file that names one fails the
+/// build, and `KUMKAJ_DEV_HOST` in the build environment is ignored.
+fn bake_dev_endpoints(kumkaj_env: &str, vars: &mut HashMap<String, String>) {
+    const PORTS: [&str; 3] = ["KUMKAJ_DEV_AUTH_PORT", "KUMKAJ_DEV_API_PORT", "KUMKAJ_DEV_SITE_PORT"];
+    if kumkaj_env != "development" {
+        let mut stray: Vec<&String> = vars.keys().filter(|k| k.starts_with("KUMKAJ_DEV_")).collect();
+        stray.sort();
+        if !stray.is_empty() {
+            panic!("env/{kumkaj_env}.env sets {stray:?}: a production build never holds a development host or port");
+        }
+        return;
+    }
+    println!("cargo:rustc-cfg=kumkaj_dev");
+    println!("cargo:rerun-if-env-changed=KUMKAJ_DEV_HOST");
+    let wanted = env::var("KUMKAJ_DEV_HOST").unwrap_or_default();
+    let wanted = match wanted.trim() {
+        "" => "127.0.0.1",
+        host => host,
+    };
+    let Some(host) = local_dev_host(wanted) else {
+        panic!(
+            "KUMKAJ_DEV_HOST={wanted}: a development build talks only to this machine or the LAN \
+             (localhost, 127.x, ::1, 10.x, 172.16-31.x, 192.168.x)"
+        );
+    };
+    vars.insert("KUMKAJ_DEV_HOST".into(), host);
+    for key in PORTS {
+        let port = vars.get(key).and_then(|v| v.parse::<u16>().ok()).filter(|p| *p != 0);
+        if port.is_none() {
+            panic!("env/development.env: {key} must be the local stack's port (as in scripts/dev-stack.sh)");
+        }
+    }
+}
+
+/// `host` as a URL host when it is this machine or the LAN — localhost,
+/// loopback, 10/8, 172.16/12, 192.168/16 (IPv6 loopback in brackets) — else
+/// `None`.
+fn local_dev_host(host: &str) -> Option<String> {
+    let bare = host.trim_start_matches('[').trim_end_matches(']');
+    if bare.eq_ignore_ascii_case("localhost") {
+        return Some("localhost".into());
+    }
+    match bare.parse::<std::net::IpAddr>().ok()? {
+        std::net::IpAddr::V4(ip) if ip.is_loopback() || ip.is_private() => Some(ip.to_string()),
+        std::net::IpAddr::V6(ip) if ip.is_loopback() => Some(format!("[{ip}]")),
+        _ => None,
+    }
 }
 
 /// UI translations: `translations/<code>.tsv` (one `key<TAB>text` line per

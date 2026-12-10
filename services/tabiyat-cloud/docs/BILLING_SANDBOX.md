@@ -21,7 +21,8 @@
 | Mode | Auth | Cloud API | Paddle | Webhook destination |
 | --- | --- | --- | --- | --- |
 | **Local mock** | `DEV_AUTH_BYPASS` (API smoke only) | local + `BILLING_ALLOW_MOCK=1` | none | n/a (`sandbox/complete`) |
-| **Local isolated E2E** | **Firebase Auth Emulator** | local + sandbox `PADDLE_*` | **sandbox** | **local tunnel** (`PADDLE_NTF_LOCAL_ID`) |
+| **Local mock (default)** | Firebase Auth Emulator | local + `DEV_BILLING=mock` | none | n/a |
+| **Local Paddle sandbox (opt-in)** | Firebase Auth Emulator | local + sandbox `PADDLE_*` (`DEV_BILLING=paddle`) | **sandbox — shared seller risk** | not used locally; prefer mock |
 | **Deployed sandbox** | **Real** Firebase (tabiyat.shop) | AWS `api.tabiyat.shop` + sandbox keys | **sandbox** | `https://api.tabiyat.shop/...` (`PADDLE_NTF_DEPLOYED_ID`) |
 | **Live** | Real Firebase | AWS + live keys | **live** | live notification URLs |
 
@@ -60,14 +61,23 @@ cp .env.example .env.development
 ## Local isolated E2E (site + Auth Emulator + Paddle sandbox)
 
 ```bash
-./scripts/local-paddle-e2e.sh
+# From the Kumkaj workspace root
+./sites/tabiyat/scripts/preview-web.sh
 ```
 
-Starts Auth Emulator (`:9099`), local API, local site with
-`__KUMKAJ_AUTH_EMULATOR__` + `__KUMKAJ_CLOUD_API__`, ngrok on the **local**
-notification destination only, and an HTTPS return URL for Paddle.
-Open `http://127.0.0.1:8012/account`, use **email/password** (emulator), buy with
-sandbox test cards below.
+Starts this product's whole local stack (`scripts/dev-stack.sh tabiyat up`): Auth Emulator `:9114`,
+this API (debug build: sandbox billing only, mail to Mailpit only, no AWS) on `:18083`, your dev
+database (`docker-compose.yml`; dumped to `sites/tabiyat/.dev/db-backups/` before any migration), Mailpit
+`http://127.0.0.1:8028`, and the site on `:8014`. Ctrl+C stops all of it. The page uses the emulator
+and the local API by itself (no injection). Open `http://127.0.0.1:8014/account`, sign in with
+email/password or the emulator's Google chooser, buy with the sandbox test cards below.
+
+This product has no `/v1/billing/confirm`. Local billing is **mock by default**
+(`DEV_BILLING=mock` / `BILLING_DEFAULT_PROVIDER=mock`) so checkouts stay fully on this machine and
+never reach Paddle. Do **not** open a public tunnel to the local API for Paddle notifications —
+that path shares the sandbox seller account with the deployed APIs and can write purchases into
+production RDS. For real Paddle sandbox E2E, use an owner-approved separate sandbox account or
+env-tagged events after an approved redeploy (see Internal handover §5.4 / §8).
 
 ## Sandbox test cards
 

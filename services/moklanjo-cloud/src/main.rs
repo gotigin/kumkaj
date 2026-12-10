@@ -60,7 +60,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mail = MailConfig::from_env();
     if mail.enabled {
-        tracing::info!(from = %mail.from, "MAIL_ENABLED — SES plan confirmations on");
+        if mail.smtp_url.is_some() {
+            tracing::info!(from = %mail.from, smtp = ?mail.smtp_url, "MAIL_ENABLED — SMTP plan confirmations on");
+        } else if cfg!(debug_assertions) {
+            tracing::info!(from = %mail.from, "MAIL_ENABLED — not sent (debug build without MAIL_SMTP_URL)");
+        } else {
+            tracing::info!(from = %mail.from, "MAIL_ENABLED — SES plan confirmations on");
+        }
+    }
+
+    #[cfg(debug_assertions)]
+    {
+        let emu = std::env::var("FIREBASE_AUTH_EMULATOR_HOST").is_ok();
+        let bypass = std::env::var("DEV_AUTH_BYPASS").ok().as_deref() == Some("1");
+        if !emu && !bypass {
+            return Err(
+                "debug build refuses to start without FIREBASE_AUTH_EMULATOR_HOST or DEV_AUTH_BYPASS=1"
+                    .into(),
+            );
+        }
     }
 
     let state = Arc::new(AppState {

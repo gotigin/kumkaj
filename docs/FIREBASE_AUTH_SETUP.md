@@ -82,8 +82,22 @@ as that product’s site. Lock screen:
 - **Google and other methods on the website** — opens
   `https://<domain>/account` in the system browser (no in-app OAuth popup).
 - Tokens in sidecar `cloud_auth.secret` next to the books DB (wiped with
-  uninstall); non-secret `cloud_*` meta in SQLite.
-- Override API host: `<PRODUCT>_CLOUD_API_BASE` (Fargate task IPs change).
+  uninstall); non-secret `cloud_*` meta in SQLite. The file records the Auth
+  the session came from (`origin`: `<env>|<identity base>`); a session from
+  another origin counts as signed out (never sent, refreshed or synced). One
+  without an origin (saved before 2026-12-10) counts as production's.
+- Override API host: `<PRODUCT>_CLOUD_API_BASE` (Fargate task IPs change) —
+  a release build follows it only for an `https` address on a public host
+  (never localhost, 127/8, 10/8, 172.16/12, 192.168/16, link-local or a
+  `.local`/`.lan`/`.internal` name); a development build only for an http(s)
+  address on this machine or the LAN. Anything else is ignored with one log
+  line (stderr and the local diagnostics). Khaynjo's `KHAYNJO_CATALOGUE_BASE`
+  follows the same rule.
+- **Development builds** (`cargo <app>-dev`, `android-dev.sh`, `windows-dev.sh`
+  dev) never reach this project: every address above is the local stack
+  instead — the product's Auth Emulator, its local cloud API and the site
+  preview (`apps/<app>/src/endpoints.rs`; [`DEV.md`](DEV.md) § Local services).
+  Release builds never reach a local one.
 - Local PIN + shop staff username unlock stay offline forever.
 
 Do not invent a second auth system.

@@ -37,6 +37,7 @@ mod cloud_client_tests {
                 id_token: "token".into(),
                 refresh_token: "refresh".into(),
                 expires_at: u64::MAX,
+                origin: String::new(),
             },
         )
         .unwrap();
@@ -77,7 +78,7 @@ mod cloud_client_tests {
     #[test]
     fn cloud_plans_on_a_client_names_no_shop() {
         let client = books("client", DeviceRole::Client);
-        assert_eq!(lock_cloud_shop_link(&client.st), cloud_auth::SHOP_WEB_URL);
+        assert_eq!(lock_cloud_shop_link(&client.st), kumkaj_khaynjo::endpoints::shop_url());
         let shop = books(&format!("servers/{}", new_id()), DeviceRole::Server);
         let books_id = shop.st.store.as_ref().unwrap().books_id().unwrap();
         assert_eq!(lock_cloud_shop_link(&shop.st), cloud_auth::shop_url_for_books(&books_id));

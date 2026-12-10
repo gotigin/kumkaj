@@ -12,6 +12,7 @@ pub mod business_day;
 pub mod cloud_api;
 pub mod cloud_auth;
 pub mod diag;
+pub mod endpoints;
 pub mod domain;
 pub mod entity_template;
 pub mod fiscal;

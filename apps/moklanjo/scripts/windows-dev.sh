@@ -22,6 +22,30 @@ source "$ROOT/scripts/stage-desktop-package.sh"
 
 export KUMKAJ_ROOT="$ROOT"
 load_kumkaj_env development
+# Development = complete local (src/endpoints.rs). A dev package runs on another
+# machine (a Windows PC or VM on this network), so it bakes this machine's LAN
+# address as the local stack's host: the same detection as scripts/dev-stack.sh
+# dev_host (DEV_HOST wins; a KUMKAJ_DEV_HOST already set wins over both). Start
+# the stack with ./sites/moklanjo/scripts/preview-web.sh. A production package never
+# carries a dev host (build.rs ignores KUMKAJ_DEV_HOST for production too).
+dev_lan_host() {
+  if [[ -n "${DEV_HOST:-}" ]]; then echo "$DEV_HOST"; return; fi
+  local ip=""
+  ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="src") {print $(i+1); exit}}' || true)"
+  case "$ip" in
+    10.*|172.1[6-9].*|172.2[0-9].*|172.3[0-1].*|192.168.*) echo "$ip" ;;
+    *) echo 127.0.0.1 ;;
+  esac
+}
+use_dev_stack_host() {
+  export KUMKAJ_DEV_HOST="${KUMKAJ_DEV_HOST:-$(dev_lan_host)}"
+  STACK_NOTE="Local stack: http://$KUMKAJ_DEV_HOST (Auth :$KUMKAJ_DEV_AUTH_PORT, API :$KUMKAJ_DEV_API_PORT, site :$KUMKAJ_DEV_SITE_PORT) — this dev package talks to nothing else."
+  echo "$STACK_NOTE"
+  if [[ "$KUMKAJ_DEV_HOST" == 127.* ]]; then
+    echo "  (no LAN address found: only a stack on the same Windows machine will answer)"
+  fi
+}
+use_dev_stack_host
 makepad_enable_package_dir
 
 OUT="$ROOT/dist/moklanjo-windows-dev"
@@ -73,6 +97,7 @@ Cargo: --release (optimized). "Dev" means debug app id / data dir, not a 400MB d
 Exe size: ${SIZE}
 Target: $TARGET
 Console: on (development.env) — prod hides it.
+${STACK_NOTE}
 
 Install:
   Double-click Setup.bat
@@ -88,4 +113,5 @@ MSI:  ./apps/moklanjo/scripts/msi.sh [prod|dev] → dist/Moklanjo[Dev]-<ver>.msi
 EOF
 
 echo "Windows Dev package: $OUT/  (exe ${SIZE})"
+echo "$STACK_NOTE"
 echo "Copy the whole folder to Windows (exe + kumkaj_moklanjo/resources + Setup.bat)."

@@ -1093,7 +1093,81 @@ Each concrete product uses **reverse-DNS under its own domain** (Moklanjo: `com.
 | Size badge (`KUMKAJ_SHOW_SIZE_BADGE`) | on (`1`) — `W×H` in caption | off (`0`) |
 | Windows console | yes (logs) | no (GUI subsystem) |
 
-`apps/moklanjo/build.rs` bakes the selected env file into the binary (`KUMKAJ_ENV` wins; otherwise debug Cargo profile → development, release → production). **Cargo profile ≠ app env:** `cargo moklanjo-windows-dev` uses the **debug** Cargo profile with `development.env`. `cargo moklanjo-android-dev` / `cargo khaynjo-android-dev` use workspace profile **`android-dev`** (release-speed native code, still `android:debuggable=true` and development app id) — plain Cargo `dev` on API 26 phones often never paints (black SurfaceView). Production package scripts use `--release` (`debuggable=false`).
+`apps/moklanjo/build.rs` bakes the selected env file into the binary (`KUMKAJ_ENV` wins; otherwise debug Cargo profile → development, release → production). **Cargo profile ≠ app env:** `cargo moklanjo-windows-dev` (and every `<app>/scripts/windows-dev.sh`) builds with **`--release`** — a debug PE with Makepad is ~400 MB — and still bakes `development.env`. `cargo moklanjo-android-dev` / `cargo khaynjo-android-dev` use workspace profile **`android-dev`** (release-speed native code, still `android:debuggable=true` and development app id) — plain Cargo `dev` on API 26 phones often never paints (black SurfaceView). Production package scripts use `--release` (`debuggable=false`).
+
+### Local services: development = complete local, release = complete production
+
+Owner decision (2026-12-10), for every site and app: what runs locally talks only to services on
+this machine (or the LAN); what is deployed or released talks only to production. Never mixed.
+
+- **Sites** — a page served from this machine or the LAN (localhost, 127/8, ::1, 10/8, 172.16/12,
+  192.168/16) uses only that product's Firebase Auth Emulator and cloud API on the page's own host,
+  and no Analytics; the real domain uses only production and ignores any override. One rule:
+  `sites/_shared/client/dev-mode.js` (test: `node sites/_shared/client/dev-mode.test.mjs`); ports per
+  site: `sites/<site>/client/site-env.js`.
+- **One command per site** — `./sites/<site>/scripts/preview-web.sh` (and khaynjo's `run-web.sh`,
+  whose page loads Firebase too) starts the site's local stack, serves, and stops the stack on
+  Ctrl+C. `DEV_STACK=0` serves the files alone. `./khaynjo-dev` = Khaynjo's preview.
+- **The stack** — `scripts/dev-stack.sh <site> up|down|status`:
+
+  | site | page | Auth Emulator | cloud API | dev database (compose) | Mailpit SMTP / UI |
+  |---|---|---|---|---|---|
+  | kumkaj | 8010 | 9110 | — | — | — |
+  | moklanjo | 8011 | 9111 | 18081 | `moklanjo-cloud-db` :5434 | 1026 / 8026 |
+  | khaynjo | 8012 | 9112 | 18080 | `khaynjo-cloud-db` :5433 | 1025 / 8025 |
+  | kirano | 8013 | 9113 | 18082 | `kirano-cloud-db` :5435 | 1027 / 8027 |
+  | tabiyat | 8014 | 9114 | 18083 | `tabiyat-cloud-db` :5436 | 1028 / 8028 |
+
+  Emulator accounts persist in `sites/<site>/.dev/` (git-ignored). The database is your existing dev
+  database (`services/<product>-cloud/docker-compose.yml`); before any start that would apply a
+  migration it has not seen, it is dumped to `sites/<site>/.dev/db-backups/`. `down` stops only what
+  `up` started; a failed or interrupted `up` stops what it had started. The API runs as a debug build
+  with `.env.development` (read as plain KEY=VALUE text), sandbox billing only (live keys are
+  refused), mail to Mailpit only, no AWS credentials, and a local `DATABASE_URL` only.
+- **Cloud APIs** — only debug builds accept emulator sign-ins (`FIREBASE_AUTH_EMULATOR_HOST`) or
+  `DEV_AUTH_BYPASS`, and a debug build never sends mail through SES. The AWS images are release
+  builds.
+- **Apps** (khaynjo, moklanjo, kirano, tabiyat) — every address an app uses is in its
+  `src/endpoints.rs` (one copy per app, the same file but for the product), picked when it is
+  built by `cfg(kumkaj_dev)`. `build.rs` sets that cfg only when it bakes `env/development.env`
+  (`KUMKAJ_ENV=development`, or a debug build without it) — never `cfg!(debug_assertions)` and never
+  the run-time environment: Android dev (profile `android-dev`) and Windows dev (`--release`) are
+  optimised, and Android has no environment.
+  - A **development build** talks only to the local stack: Firebase Auth REST to the Auth Emulator
+    (`http://<host>:<auth>/identitytoolkit.googleapis.com/v1`; it accepts the public API key), the
+    cloud API `http://<host>:<api>`, `/account` and `/shop` (Khaynjo also `/v1/catalogue`) on the
+    site preview `http://<host>:<site>`. Khaynjo's WhatsApp Cloud goes to a dead end
+    (`http://<host>:9`): Test / Send fail as a network error and never reach Meta. Ports:
+    `KUMKAJ_DEV_AUTH_PORT` / `_API_PORT` / `_SITE_PORT` in `apps/<app>/env/development.env` (= the
+    table above). Host: `KUMKAJ_DEV_HOST` from the build environment — localhost, loopback, 10/8,
+    172.16/12 or 192.168/16, else the build fails; default 127.0.0.1.
+  - **How each dev build gets its host** — `dev.sh` (`cargo <app>-dev`): 127.0.0.1, and it prints
+    `scripts/dev-stack.sh <app> status` and how to start it. `android-dev.sh`: 127.0.0.1 plus
+    `adb [-s $ANDROID_SERIAL] reverse tcp:P tcp:P` for the three ports when adb finds the device
+    (USB; never fails the build — no adb or no device only prints why); a phone on Wi-Fi:
+    `KUMKAJ_DEV_HOST=<this machine's LAN IP> ./apps/<app>/scripts/android-dev.sh`. `windows-dev.sh`
+    (dev): this machine's LAN IP (the same detection as `dev-stack.sh`; `DEV_HOST` or
+    `KUMKAJ_DEV_HOST` win), printed and written to the package's README. `adb reverse` lasts while
+    the phone stays connected; re-run the script after a reconnect.
+  - A **release build** (`KUMKAJ_ENV=production`: every package script, `windows-dev.sh prod`)
+    talks only to production and holds no dev host or port: `production.env` naming a
+    `KUMKAJ_DEV_*` key fails the build, and `KUMKAJ_DEV_HOST` is ignored.
+  - **Overrides** — `<APP>_CLOUD_API_BASE` (and `KHAYNJO_CATALOGUE_BASE`): a development build
+    follows only http(s) on this machine or the LAN, a release build only https on a public host;
+    anything else is ignored with one log line. `KHAYNJO_CATALOGUE_DIR` (a file mirror) is as before.
+  - **Sessions** — a saved sign-in (`cloud_auth.secret`) carries the Auth it came from
+    (`<env>|<identity base>`); one from another origin counts as signed out — never sent, refreshed
+    or synced. A file from before 2026-12-10 (no origin) counts as production's: release users stay
+    signed in after updating, and a dev build ignores it (dev builds then talked to production).
+  - Start the stack before signing in: `./sites/<app>/scripts/preview-web.sh` (or
+    `scripts/dev-stack.sh <app> up`); with it down, a sign-in fails as unreachable.
+- **Guard** — `scripts/check-dev-prod-split.sh` (no network): the rule's test, ports in step,
+  firebase-init uses the switch, Analytics never on a local page, no production endpoint outside
+  `site-env.js`, bundles built from `client/`, every local server that loads Firebase starts the
+  stack, the cloud APIs' debug-only paths, no kill-by-name in dev scripts, no AWS on `./khaynjo-dev`;
+  for the apps: no production or Meta address in `src/` outside `endpoints.rs`, no
+  `debug_assertions` switch in it, dev ports = `dev-stack.sh`, no `KUMKAJ_DEV_*` key in
+  `production.env`, no package script setting a dev host, the four `endpoints.rs` copies in step.
 
 ### Platform naming (dev vs prod)
 

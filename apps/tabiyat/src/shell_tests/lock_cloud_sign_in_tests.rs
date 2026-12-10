@@ -63,6 +63,7 @@ mod lock_cloud_sign_in_tests {
                 id_token: String::new(),
                 refresh_token: String::new(),
                 expires_at: 0,
+                origin: String::new(),
             },
             me: cloud_api::MeResponse {
                 account_id: String::new(),

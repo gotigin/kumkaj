@@ -23,7 +23,7 @@
 
 | Mode | Auth | Cloud API | Paddle | How plan activates |
 | --- | --- | --- | --- | --- |
-| **Local/LAN (default `./khaynjo-dev`)** | Auth Emulator `0.0.0.0:9099` | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox overlay** | `POST /v1/billing/confirm` after pay (no ngrok) |
+| **Local/LAN (default `./khaynjo-dev`)** | Auth Emulator `0.0.0.0:9112` | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox overlay** | `POST /v1/billing/confirm` after pay (no ngrok) |
 | **Local mock** (`./khaynjo-dev mock`) | `DEV_AUTH_BYPASS` / emulator | local + `BILLING_ALLOW_MOCK=1` | none | `sandbox/complete` unpaid |
 | **Deployed sandbox** | Real Firebase | AWS `api.khaynjo.com` | sandbox | webhook → `api.khaynjo.com/...` |
 | **Live** | Real Firebase | AWS + live keys | live | live webhooks |
@@ -52,7 +52,7 @@ On private LAN / loopback, the site automatically uses Auth Emulator +
 `http://<same-host>:18080` — phones must open the **host LAN IP**, not `127.0.0.1`
 (that would be the phone itself).
 
-Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9099` (Auth Emulator), `8025` (Mailpit UI).
+Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9112` (Auth Emulator), `8025` (Mailpit UI).
 
 `dev-up.sh` **refuses** `BILLING_MODE=live` and live-looking Paddle keys.
 

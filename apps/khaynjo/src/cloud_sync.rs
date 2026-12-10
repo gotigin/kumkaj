@@ -534,14 +534,17 @@ mod not_entitled_tests {
 
     #[test]
     fn the_shop_link_names_the_shop() {
-        use crate::cloud_auth::{shop_url_for_books, SHOP_WEB_URL};
+        use crate::cloud_auth::shop_url_for_books;
+        // This build's shop page: production, or the local site.
+        let shop = crate::endpoints::shop_url();
+        assert!(shop.ends_with("/shop"), "{shop}");
         assert_eq!(
             shop_url_for_books(" 3f2c9a10-1111-4222-8333-abcdefabcdef "),
-            format!("{SHOP_WEB_URL}?books=3f2c9a10-1111-4222-8333-abcdefabcdef")
+            format!("{shop}?books=3f2c9a10-1111-4222-8333-abcdefabcdef")
         );
-        assert_eq!(shop_url_for_books(""), SHOP_WEB_URL);
+        assert_eq!(shop_url_for_books(""), shop);
         // Nothing but an id's own letters reaches the link.
-        assert_eq!(shop_url_for_books("abc&x=1#frag"), format!("{SHOP_WEB_URL}?books=abc1fa"));
+        assert_eq!(shop_url_for_books("abc&x=1#frag"), format!("{shop}?books=abc1fa"));
     }
 }
 
@@ -553,16 +556,20 @@ mod not_entitled_tests {
 /// `DEV_AUTH_BYPASS=1`) and its address in `KHAYNJO_CLOUD_API_BASE`, for
 /// example `KHAYNJO_CLOUD_API_BASE=http://127.0.0.1:18180 cargo test -p
 /// kumkaj-khaynjo --lib -- --ignored against_a_local_cloud`. It refuses any
-/// address that is not on this machine.
+/// address that is not on this machine, and runs only when the address is
+/// given: a development build's own default is the dev stack's API, whose
+/// database is the owner's dev database — never this test's.
 #[cfg(test)]
 mod local_cloud_tests {
     use super::*;
     use crate::domain::{Money, Product};
 
     fn local_api() -> String {
+        let given = std::env::var(crate::endpoints::CLOUD_API_BASE_ENV).unwrap_or_default();
         let base = cloud_api::api_base();
         assert!(
-            base.starts_with("http://127.0.0.1:") || base.starts_with("http://localhost:"),
+            !given.trim().is_empty()
+                && (base.starts_with("http://127.0.0.1:") || base.starts_with("http://localhost:")),
             "set KHAYNJO_CLOUD_API_BASE to an isolated API on this machine (got {base})"
         );
         base

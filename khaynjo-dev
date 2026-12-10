@@ -1,52 +1,68 @@
 #!/usr/bin/env bash
 # One command for Khaynjo development. You should not need anything else day-to-day.
 #
-#   ./khaynjo-dev              # local/LAN + Paddle sandbox (pay / cancel / decline)
-#   ./khaynjo-dev mock         # unpaid mock only (no payment overlay; API smoke)
-#   ./khaynjo-dev stop         # stop local stack
-#   ./khaynjo-dev aws-up       # rare: turn hosted api.khaynjo.com back on
-#   ./khaynjo-dev aws-idle     # only scale AWS to 0 (no local start)
+#   ./khaynjo-dev              # build + serve the site with its whole local stack (mock billing)
+#   ./khaynjo-dev fast         # same, re-serving the last built site (no wasm build)
+#   ./khaynjo-dev paddle       # opt-in Paddle sandbox (see WARNING below)
+#   ./khaynjo-dev stop         # stop a stack left running (Ctrl+C on the above already stops it)
+#   ./khaynjo-dev aws-up       # rare: turn hosted api.khaynjo.com back on   (production AWS)
+#   ./khaynjo-dev aws-idle     # scale hosted api.khaynjo.com to 0           (production AWS)
 #
-# Open http://127.0.0.1:8012 or http://<LAN-IP>:8012 — never remember env toggles.
+# Dev = complete local: Auth Emulator :9112, khaynjo-cloud API :18080, your dev database
+# (services/khaynjo-cloud docker compose, khaynjo-cloud-db) and Mailpit http://127.0.0.1:8025.
+# Starting or stopping dev never touches AWS; only the two aws-* commands do.
+# Billing default is mock (fully local). DEV_BILLING=paddle / ./khaynjo-dev paddle is an
+# explicit opt-in: Paddle sandbox shares the seller account with the deployed sandbox APIs,
+# so those checkouts can also write purchases into production RDS.
+# Open http://127.0.0.1:8012 or http://<LAN-IP>:8012 (the page picks the local stack by itself).
+# Details: scripts/dev-stack.sh, sites/khaynjo/scripts/preview-web.sh.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 CLOUD="$ROOT/services/khaynjo-cloud"
-# shellcheck disable=SC1091
-source "$CLOUD/scripts/aws-idle.sh"
+PREVIEW="$ROOT/sites/khaynjo/scripts/preview-web.sh"
 
 cmd="${1:-up}"
 case "$cmd" in
   up|"")
-    echo "== Khaynjo dev (Paddle sandbox) =="
-    khaynjo_aws_idle_stop
-    exec "$CLOUD/scripts/dev-up.sh"
+    echo "== Khaynjo dev (local stack, mock billing) =="
+    DEV_BILLING=mock exec "$PREVIEW"
+    ;;
+  fast|--no-build)
+    echo "== Khaynjo dev (local stack, mock billing, last built site) =="
+    DEV_BILLING=mock exec "$PREVIEW" --no-build
     ;;
   paddle|--paddle)
-    # Obsolete alias — default already is Paddle sandbox.
-    echo "== Khaynjo dev (Paddle sandbox) =="
-    khaynjo_aws_idle_stop
-    exec "$CLOUD/scripts/dev-up.sh"
+    echo "== Khaynjo dev (local stack, Paddle sandbox — OPT-IN) =="
+    echo "WARNING: Paddle sandbox shares the seller account with deployed APIs; purchases may land in production RDS. Prefer ./khaynjo-dev (mock)." >&2
+    DEV_BILLING=paddle exec "$PREVIEW"
     ;;
   mock|--mock)
-    echo "== Khaynjo dev (mock / unpaid) =="
-    khaynjo_aws_idle_stop
-    exec "$CLOUD/scripts/dev-up.sh" --mock
+    # Kept as an alias; mock is already the default.
+    echo "== Khaynjo dev (local stack, mock / unpaid) =="
+    DEV_BILLING=mock exec "$PREVIEW"
     ;;
   stop|down)
-    exec "$CLOUD/scripts/dev-down.sh"
+    exec "$ROOT/scripts/dev-stack.sh" khaynjo down
+    ;;
+  status)
+    exec "$ROOT/scripts/dev-stack.sh" khaynjo status
     ;;
   aws-idle|idle)
+    # shellcheck disable=SC1091
+    source "$CLOUD/scripts/aws-idle.sh"
     khaynjo_aws_idle_stop
     ;;
   aws-up|hosted)
     echo "== Bring hosted api.khaynjo.com back (rare) =="
+    # shellcheck disable=SC1091
+    source "$CLOUD/scripts/aws-idle.sh"
     khaynjo_aws_idle_start
     ;;
   -h|--help|help)
-    sed -n '2,14p' "$0"
+    sed -n '2,18p' "$0"
     ;;
   *)
-    echo "Unknown: $cmd (try: up | mock | stop | aws-up | aws-idle)" >&2
+    echo "Unknown: $cmd (try: up | fast | paddle | mock | stop | status | aws-up | aws-idle)" >&2
     exit 1
     ;;
 esac

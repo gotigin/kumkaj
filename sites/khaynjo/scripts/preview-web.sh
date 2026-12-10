@@ -45,6 +45,13 @@ for arg in "$@"; do
   esac
 done
 
+# A port already in use (another preview or run-web of this site, or any other program) is
+# refused, never taken — checked before any build.
+if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
+  echo "error: port $PORT is already in use (another preview of this site?) — stop that first" >&2
+  exit 1
+fi
+
 if [[ "$DO_BUILD" -eq 1 ]]; then
   echo "1/3 Build Makepad wasm (khaynjo-site, release, --no-threads)"
   (
@@ -187,6 +194,8 @@ else
     echo "error: $OUT missing — run without --no-build first" >&2
     exit 1
   fi
+  # Keep JS bundles in step with client/ even when skipping a wasm rebuild.
+  rsync -a "$SITE/static/js/" "$OUT/js/"
 fi
 
 if [[ "$DO_SERVE" -eq 0 ]]; then
@@ -200,4 +209,21 @@ echo "    http://127.0.0.1:${PORT}/"
 [[ -n "${LAN:-}" ]] && echo "    http://${LAN}:${PORT}/  ← LAN (phone / other till)"
 echo "    Open in a private window if an old tab still looks cached."
 # On private LAN / loopback, account.js + firebase-init.js auto-use Auth Emulator + local API.
-exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 0.0.0.0 --port "$PORT"
+# Dev = complete local: this site's Firebase Auth Emulator (and product API/DB/Mailpit)
+# via scripts/dev-stack.sh runs while this server does; pages served here sign in only there
+# and load no Analytics. When this script stops (Ctrl+C, or a TERM to it), it stops only what
+# its own start started — an emulator that was already running keeps running.
+# DEV_STACK=0 serves the files alone (then nothing can sign in).
+if [[ "${DEV_STACK:-1}" != "0" ]]; then
+  mkdir -p "$SITE/.dev"
+  STACK_RECORD="$SITE/.dev/started-by-$$"
+  : > "$STACK_RECORD"
+  trap '"$ROOT/scripts/dev-stack.sh" khaynjo stop-recorded "$STACK_RECORD"; rm -f "$STACK_RECORD"' EXIT
+  trap 'exit 130' INT TERM
+  DEV_STACK_RECORD="$STACK_RECORD" "$ROOT/scripts/dev-stack.sh" khaynjo up
+fi
+# The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it and the stack.
+cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 0.0.0.0 --port "$PORT" &
+SERVER=$!
+trap 'kill -TERM "$SERVER" 2>/dev/null || true; exit 130' INT TERM
+wait "$SERVER"

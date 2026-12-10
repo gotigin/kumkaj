@@ -1,5 +1,9 @@
 // Firebase web app for kumkaj.com — Auth for site chrome.
 // Bundled into static/js/firebase-init.js.
+// Modes (never mixed — client/site-env.js, rule in sites/_shared/client/dev-mode.js):
+//   Production (the real domain) → real Auth.
+//   Local / private LAN page → Auth Emulator on the same host.
+import { AUTH_EMULATOR } from "./site-env.js";
 import { initializeApp } from "firebase/app";
 import {
   connectAuthEmulator,
@@ -23,14 +27,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const emulatorHost =
-  typeof window !== "undefined" &&
-  typeof window.__KUMKAJ_AUTH_EMULATOR__ === "string" &&
-  window.__KUMKAJ_AUTH_EMULATOR__.trim();
-if (emulatorHost) {
-  connectAuthEmulator(auth, emulatorHost.replace(/\/$/, ""), {
-    disableWarnings: true,
-  });
+if (AUTH_EMULATOR) {
+  connectAuthEmulator(auth, AUTH_EMULATOR, { disableWarnings: true });
 }
 
 function chipLabel(user) {

@@ -1,16 +1,14 @@
 //! Khaynjo Cloud API client — account, plans, sandbox billing checkout.
 //!
-//! Base URL defaults to the current Fargate task; override with
-//! `KHAYNJO_CLOUD_API_BASE` (default `https://api.khaynjo.com`).
-//! Paid upgrades: same Paddle/mock flow as https://khaynjo.com/account.
+//! Base URL: production, or the local API in a development build
+//! (`crate::endpoints::cloud_api_base`); `KHAYNJO_CLOUD_API_BASE` may point it
+//! elsewhere on the same side. Paid upgrades: same Paddle/mock flow as the
+//! site's /account page.
 
 use serde::Deserialize;
 use serde::Serialize;
 
 use crate::cloud_auth::{self, AuthSession};
-
-/// Stable HTTPS API (ALB). Override with `KHAYNJO_CLOUD_API_BASE` if needed.
-pub const DEFAULT_CLOUD_API_BASE: &str = "https://api.khaynjo.com";
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct MeResponse {
@@ -145,12 +143,9 @@ fn bad_response(e: impl std::fmt::Display) -> CloudError {
     }
 }
 
+/// The cloud API base, no trailing `/` (`crate::endpoints`).
 pub fn api_base() -> String {
-    std::env::var("KHAYNJO_CLOUD_API_BASE")
-        .ok()
-        .map(|s| s.trim().trim_end_matches('/').to_string())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| DEFAULT_CLOUD_API_BASE.trim_end_matches('/').to_string())
+    crate::endpoints::cloud_api_base()
 }
 
 fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Result<T, CloudError> {
@@ -159,7 +154,7 @@ fn bearer_get<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) -> Resul
         .set("Authorization", &format!("Bearer {id_token}"))
         .set("Accept", "application/json")
         .call()
-        .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
 }
@@ -175,7 +170,7 @@ fn bearer_post_json<T: for<'de> Deserialize<'de>, B: Serialize>(
         .set("Accept", "application/json")
         .set("Content-Type", "application/json")
         .send_json(body)
-        .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
 }
@@ -186,7 +181,7 @@ fn bearer_delete_json<T: for<'de> Deserialize<'de>>(path: &str, id_token: &str) 
         .set("Authorization", &format!("Bearer {id_token}"))
         .set("Accept", "application/json")
         .call()
-        .map_err(|e| map_ureq_err(e, "KHAYNJO_CLOUD_API_BASE"))?;
+        .map_err(|e| map_ureq_err(e, crate::endpoints::CLOUD_API_BASE_ENV))?;
     resp.into_json::<T>()
         .map_err(bad_response)
 }
