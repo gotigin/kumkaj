@@ -1122,8 +1122,10 @@ this machine (or the LAN); what is deployed or released talks only to production
   database (`services/<product>-cloud/docker-compose.yml`); before any start that would apply a
   migration it has not seen, it is dumped to `sites/<site>/.dev/db-backups/`. `down` stops only what
   `up` started; a failed or interrupted `up` stops what it had started. The API runs as a debug build
-  with `.env.development` (read as plain KEY=VALUE text), sandbox billing only (live keys are
-  refused), mail to Mailpit only, no AWS credentials, and a local `DATABASE_URL` only.
+  with `.env.development` (read as plain KEY=VALUE text). Billing defaults to mock (fully
+  local). `DEV_BILLING=paddle` or `./khaynjo-dev paddle` is an explicit opt-in to Paddle sandbox;
+  live keys are refused. Mail goes to Mailpit only. No AWS credentials. `DATABASE_URL` must be
+  this product's compose database on this machine.
 - **Cloud APIs** — only debug builds accept emulator sign-ins (`FIREBASE_AUTH_EMULATOR_HOST`) or
   `DEV_AUTH_BYPASS`, and a debug build never sends mail through SES. The AWS images are release
   builds.
