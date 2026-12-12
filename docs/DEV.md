@@ -1163,7 +1163,7 @@ this machine (or the LAN); what is deployed or released talks only to production
     signed in after updating, and a dev build ignores it (dev builds then talked to production).
   - Start the stack before signing in: `./sites/<app>/scripts/preview-web.sh` (or
     `scripts/dev-stack.sh <app> up`); with it down, a sign-in fails as unreachable.
-- **Guard** — `scripts/check-dev-prod-split.sh` (no network): the rule's test, ports in step,
+- **Guard** — `scripts/check-dev-prod-split.sh` (no network; every site's `deploy-firebase.sh` runs it first): the rule's test, ports in step,
   firebase-init uses the switch, Analytics never on a local page, no production endpoint outside
   `site-env.js`, bundles built from `client/`, every local server that loads Firebase starts the
   stack, the cloud APIs' debug-only paths, no kill-by-name in dev scripts, no AWS on `./khaynjo-dev`;

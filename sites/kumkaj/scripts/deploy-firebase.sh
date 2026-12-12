@@ -47,6 +47,10 @@ for arg in "$@"; do
   esac
 done
 
+# Dev = complete local, deploy = complete production: refuse to deploy if the local/production
+# switch is broken (scripts/check-dev-prod-split.sh — static, no network; also run on --dry-run).
+"$ROOT/scripts/check-dev-prod-split.sh"
+
 
 # Firebase Hosting uploads burn quota — require owner approval (docs/WEBSITES.md).
 # shellcheck source=../../../scripts/require-firebase-deploy-approval.sh
