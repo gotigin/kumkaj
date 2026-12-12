@@ -860,10 +860,12 @@ impl App {
         if let Some(key) = self.cta_note_key.clone() {
             self.show_cta_note(cx, &key);
         }
+        // Login while signed out; initials while signed in (click → #authmenu).
         let label = self
             .auth_chip_label
             .clone()
             .unwrap_or_else(|| self.tr("login"));
+        self.ui.button(cx, ids!(go_login)).set_visible(cx, true);
         self.ui.button(cx, ids!(go_login)).set_text(cx, &label);
         self.paint_lang_chip(cx);
         self.fit_top_bar(cx);
@@ -1522,12 +1524,13 @@ impl App {
         self.ui.redraw(cx);
     }
 
-    /// Login → initials when firebase-init writes `#auth=XX` into the URL hash.
+    /// Login → initials when firebase-init writes `#auth=XX` (click → menu).
     fn sync_auth_chip(&mut self, cx: &mut Cx) {
         let next = read_auth_chip_label(cx);
         if next != self.auth_chip_label {
             self.auth_chip_label = next.clone();
             let text = next.clone().unwrap_or_else(|| self.tr("login"));
+            self.ui.button(cx, ids!(go_login)).set_visible(cx, true);
             self.ui.button(cx, ids!(go_login)).set_text(cx, &text);
             self.fit_top_bar(cx);
             self.ui.redraw(cx);

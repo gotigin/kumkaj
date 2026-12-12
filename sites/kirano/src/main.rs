@@ -306,6 +306,9 @@ pub struct App {
     /// CTA note currently shown under the buttons (repainted on a language change).
     #[rust]
     cta_note_key: Option<String>,
+    /// Signed-in initials from `#auth=XX` (firebase-init.js), or None.
+    #[rust]
+    auth_chip_label: Option<String>,
 }
 
 /// Font files that draw a script's copy (crate-relative) — the `Ui*`
@@ -447,7 +450,24 @@ impl App {
         }
     }
 
-    /// Top-bar language chip shows the language in use (`HI`, `UR`, `EN`).
+    /// Footer account link, one control either way: "Account" while signed
+    /// out; the visitor's initials while firebase-init.js keeps `#auth=XX` in
+    /// the hash (signed in) — a click then opens auth-nav.js's Account /
+    /// Sign out menu (`#authmenu`). Never the word and the initials together.
+    fn paint_account_link(&mut self, cx: &mut Cx) {
+        let next = read_auth_chip_label(cx);
+        let changed = next != self.auth_chip_label;
+        self.auth_chip_label = next.clone();
+        let label = next.unwrap_or_else(|| self.tr("account"));
+        self.ui.button(cx, ids!(to_account)).set_text(cx, &label);
+        if changed {
+            // The footer link changed width: the footer measures again.
+            self.fit_frames = FIT_FRAMES;
+            let _ = cx.new_next_frame();
+            self.ui.redraw(cx);
+        }
+    }
+
     fn paint_lang_chip(&mut self, cx: &mut Cx) {
         let code = if self.lang.wanted.is_empty() {
             "en".to_string()
@@ -553,6 +573,31 @@ fn open_lang_picker(cx: &mut Cx) {
     }
 }
 
+/// Signed-in account link → `#authmenu`: auth-nav.js opens Account / Sign out
+/// at the click. `auth=` stays in the hash so the link keeps the initials.
+fn open_auth_menu(cx: &mut Cx) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let mut url = bridge_hash(cx, "authmenu");
+        if let Some(label) = read_auth_chip_label(cx) {
+            url.push_str("&auth=");
+            for b in label.bytes() {
+                if b.is_ascii_alphanumeric() {
+                    url.push(b as char);
+                } else {
+                    url.push_str(&format!("%{b:02X}"));
+                }
+            }
+        }
+        cx.open_url(&url, OpenUrlInPlace::Yes);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = cx;
+        log!("account menu is web-only");
+    }
+}
+
 /// Labels the page paints from code (their words come from `App::tr`); they
 /// take the script font / RTL alignment of the shown language too. So do
 /// the footer's company and address lines (names, never translated), so
@@ -590,6 +635,7 @@ impl App {
             self.show_cta_note(cx, &key);
         }
         self.paint_lang_chip(cx);
+        self.paint_account_link(cx);
         self.fit_frames = FIT_FRAMES;
         self.fit_fresh = false;
         let _ = cx.new_next_frame();
@@ -1463,8 +1509,12 @@ impl MatchEvent for App {
             open_link(cx, &url);
         }
         if self.ui.button(cx, ids!(to_account)).clicked(actions) {
-            let url = self.site_url(cx, ACCOUNT_PATH);
-            open_link(cx, &url);
+            if self.auth_chip_label.is_some() {
+                open_auth_menu(cx);
+            } else {
+                let url = self.site_url(cx, ACCOUNT_PATH);
+                open_link(cx, &url);
+            }
         }
         if self.ui.button(cx, ids!(foot_gotigin)).clicked(actions) {
             open_link(cx, "https://gotigin.com/");
@@ -1496,10 +1546,17 @@ impl AppMain for App {
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         match event {
-            Event::Startup | Event::WindowGeomChange(_) => self.apply_responsive(cx),
+            Event::Startup => {
+                self.apply_responsive(cx);
+                self.paint_account_link(cx);
+            }
+            Event::WindowGeomChange(_) => self.apply_responsive(cx),
             Event::Scroll(_) => self.paint_scroll_chrome(cx),
             // hashchange (lang-nav.js writes `#l=<code>`) arrives as Signal on web.
-            Event::Signal => self.sync_lang(cx),
+            Event::Signal => {
+                self.sync_lang(cx);
+                self.paint_account_link(cx);
+            }
             Event::Draw(_) | Event::NextFrame(_) => {
                 if matches!(event, Event::Draw(_)) {
                     // Drawn just now (ui.handle_event above): widths are
@@ -1582,3 +1639,68 @@ mod tests {
         assert_eq!(Tier::from_size(MIN_WIDTH, 800.0), Tier::Phone);
     }
 }
+
+/// Hash segments (`#l=hi`, `#auth=XX`, `#l=hi&auth=XX`). `auth=` is the
+/// signed-in bridge from firebase-init.js (Makepad cannot use web-sys).
+fn hash_segments(hash: &str) -> impl Iterator<Item = &str> {
+    hash.trim_start_matches('#')
+        .split('&')
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+}
+
+/// Initials / label from `#auth=XX` (set by firebase-init.js).
+fn auth_label_from_hash(hash: &str) -> Option<String> {
+    for part in hash_segments(hash) {
+        let Some(raw) = part
+            .strip_prefix("auth=")
+            .or_else(|| part.strip_prefix("AUTH="))
+        else {
+            continue;
+        };
+        let label = percent_decode(raw);
+        let label = label.trim().to_string();
+        if !label.is_empty() {
+            return Some(label);
+        }
+    }
+    None
+}
+
+fn percent_decode(input: &str) -> String {
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let h = |c: u8| -> Option<u8> {
+                match c {
+                    b'0'..=b'9' => Some(c - b'0'),
+                    b'a'..=b'f' => Some(c - b'a' + 10),
+                    b'A'..=b'F' => Some(c - b'A' + 10),
+                    _ => None,
+                }
+            };
+            if let (Some(a), Some(b)) = (h(bytes[i + 1]), h(bytes[i + 2])) {
+                out.push((a << 4) | b);
+                i += 3;
+                continue;
+            }
+        }
+        if bytes[i] == b'+' {
+            out.push(b' ');
+        } else {
+            out.push(bytes[i]);
+        }
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn read_auth_chip_label(cx: &Cx) -> Option<String> {
+    let OsType::Web(page) = cx.os_type() else {
+        return None;
+    };
+    auth_label_from_hash(&page.hash)
+}
+

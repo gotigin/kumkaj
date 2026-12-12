@@ -207,20 +207,18 @@ shop_clear	Cima
 shop_checkout_hint	Ukuhlawula kukungenisa kwiphepha le-akhawunti, emva koko kuqalise intlawulo.
 acct_billing_hint	Izicwangciso zonyaka — isango lokuhlawula longeza irhafu xa uhlawula. Ukusebenzisa kwisixhobo sakho kuhlala kusimahla ngonaphakade. Okwenziwe ngokwezifiso luqikelelo lwexabiso (lunokuba ngaphantsi kwe-Steady okanye ngaphezu kwe-Priority).
 shop_cloud_plans	Izicwangciso zelifu
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Isabelo (GB)
+shop_speed_label	Isantya (Mbps)
+shop_books_id	Incwadi id
+shop_configure_hint	Umgangatho ₹1,500 + ₹300/GB + ₹600/Mbps + inkxaso ₹3,000 ibandakanyiwe (ex-tax). Irhafu ekuphumeni.
+shop_live_line	Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	Ilifu eliphilayo libandakanya inkxaso ezinikeleyo. Cwangcisa kwi-/shop (ukusuka ku- ₹9,000/irhafu yangaphambili yonyaka). Inkxaso ezinikeleyo kuphela ngaphandle kokuvumelanisa okuphilayo.
+acct_live_min	ukusuka {price} · inkxaso ezinikeleyo ibandakanyiwe · qwalasela kwiShop
+acct_support_only_detail	{price} · ezimele — akukho ngqamaniso ephilayo (hayi isicwangciso selifu eliphilayo)
+acct_buy_support_only	Thenga inkxaso kuphela
+acct_remaining_after_support	Okuseleyo ukuhlawulela ilifu eliphilayo: {amount} (inkxaso engasetyenziswanga ezinikeleyo esele ihlawulwe ibalwa kuyo).
+acct_open_shop	Vula ivenkile ukuze uqwalasele
+shop_support_tied	Ilifu eliphilayo sele libandakanya inkxaso ezinikeleyo - ayidityaniswanga njengomgca owahlukileyo.
 acct_federated	Ukungena ngenye i-akhawunti
 acct_err_invalid_email	Faka idilesi ye-imeyile esebenzayo.
 acct_err_weak_password	Sebenzisa igama lokugqitha elinoonobumba aba-6 ubuncinane.
@@ -249,7 +247,7 @@ acct_billing_off	Ukuhlawula akukavulwa kwi-API yelifu okwangoku.
 price_quote	Uqikelelo lwexabiso
 price_per_year	₹{amount}/ngonyaka ngaphandle kwerhafu
 acct_pay_received	Intlawulo ifunyenwe — kuhlaziywa isicwangciso sakho…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Intlawulo yenziwe, kodwa ukuvula isicwangciso akuphumelelanga. Hlaziya ngomzuzwana okanye uzame kwakhona.
 acct_pay_declined	Intlawulo yaliwe okanye ayiphumelelanga
 acct_pay_failed_detail	{detail}. Isicwangciso sakho asitshintshwanga.
 acct_checkout_closed	Ukuhlawula kuvaliwe — akukho ntlawulo igqityiweyo. Isicwangciso sakho asitshintshanga.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Amaxabiso okuzithengela akakapapashwa kule mveliso. Cela
 shop_cart_cleared	Inqwelo icinyiwe.
 plan_free_title	Simahla ngonaphakade
 plan_free_blurb	Imveliso epheleleyo kwizixhobo zakho. Akukho mali yelifu.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Ilifu eliphilayo
+plan_live_cloud_blurb	Qwalasela umlinganiselo kunye nesantya songqamaniso. Inkxaso yokuzinikela ibandakanyiwe.
+plan_support_only_title	Inkxaso ezinikeleyo kuphela
+plan_support_only_blurb	Inkxaso ye-Intanethi ngaphandle kongqamaniso oluphilayo - hayi isongezo kwilifu eliphilayo. Ityala leentsuku ezingasetyenziswanga ukuba wongeza ilifu kamva.
 plan_custom_title	Okwenziwe ngokwezifiso
 plan_custom_blurb	Isabelo nesantya sokudlulisa ekuvunyelwene ngaso. Uqikelelo lwexabiso lunokuba ngaphantsi kwe-Steady okanye ngaphezu kwe-Priority.
 lang_search_placeholder	Khangela iilwimi ezili-{n}…

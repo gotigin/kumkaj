@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: khaynjo_dev
       POSTGRES_DB: khaynjo_cloud
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - khaynjo_cloud_pg:/var/lib/postgresql/data
     healthcheck:
@@ -23,7 +23,7 @@ services:
     container_name: khaynjo-cloud-mailpit
     ports:
       # SMTP for local API (MAIL_SMTP_URL=smtp://127.0.0.1:1025)
-      - "1025:1025"
+      - "127.0.0.1:1025:1025"
       # Web UI — open on LAN: http://<LAN_IP>:8025
       - "8025:8025"
     environment:

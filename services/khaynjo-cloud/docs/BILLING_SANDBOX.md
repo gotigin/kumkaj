@@ -17,13 +17,13 @@
 | `/account` checkout | Done — shop deep-link `?checkout=live_cloud&gb=&mbps=` or support_only; Paddle overlay / mock |
 | Paddle sandbox | Live cloud is **always** an ad-hoc yearly INR amount for its configuration against `PADDLE_PRODUCT_ID` (a `paddle_price_id` on the `live_cloud` row is ignored); support only may use a fixed Price id |
 | Live mode | Only after owner approval |
-| Day-to-day AWS | **Off** — `./scripts/aws-dev-cost-stop.sh` (scale ECS to 0). Do not burn Fargate for local tests. |
+| Day-to-day AWS | **Left running.** Local dev does not start, stop, or pause the live API. |
 
 ## Modes — do not mix
 
 | Mode | Auth | Cloud API | Paddle | How plan activates |
 | --- | --- | --- | --- | --- |
-| **Local/LAN (default `./khaynjo-dev`)** | Auth Emulator `0.0.0.0:9099` | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox overlay** | `POST /v1/billing/confirm` after pay (no ngrok) |
+| **Local/LAN (default `./khaynjo-dev`)** | Auth Emulator `0.0.0.0:9112` | local `0.0.0.0` + sandbox `PADDLE_*` | **sandbox overlay** | `POST /v1/billing/confirm` after pay (no ngrok) |
 | **Local mock** (`./khaynjo-dev mock`) | `DEV_AUTH_BYPASS` / emulator | local + `BILLING_ALLOW_MOCK=1` | none | `sandbox/complete` unpaid |
 | **Deployed sandbox** | Real Firebase | AWS `api.khaynjo.com` | sandbox | webhook → `api.khaynjo.com/...` |
 | **Live** | Real Firebase | AWS + live keys | live | live webhooks |
@@ -52,7 +52,7 @@ On private LAN / loopback, the site automatically uses Auth Emulator +
 `http://<same-host>:18080` — phones must open the **host LAN IP**, not `127.0.0.1`
 (that would be the phone itself).
 
-Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9099` (Auth Emulator), `8025` (Mailpit UI).
+Firewall: allow LAN inbound on `8012` (site), `18080` (API), `9112` (Auth Emulator), `8025` (Mailpit UI).
 
 `dev-up.sh` **refuses** `BILLING_MODE=live` and live-looking Paddle keys.
 
@@ -190,7 +190,7 @@ SecureString params under `/{product}-cloud/…`. Task role
 
 Sandbox Price ids ship in migration. Live Price ids only after owner approval for live mode.
 
-Keep ECS at desired count **0** while proving locally (`aws-dev-cost-stop.sh`). Bring up only for go-live (`aws-dev-cost-start.sh`).
+The live API stays running. Local proof does not scale it to 0.
 
 ## Failure / cancel checks (overlay)
 

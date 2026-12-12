@@ -207,20 +207,18 @@ shop_clear	Burahin
 shop_checkout_hint	Ipapasok ka muna ng pagbabayad sa Akawnt, saka sisimulan ang bayad.
 acct_billing_hint	Mga taunang plano — idinadagdag ng gateway ang buwis sa pagbabayad. Libre habambuhay ang lokal na paggamit. Ang Pasadya ay isang kuwotasyon (maaaring mas mababa sa Steady o mas mataas sa Priority).
 shop_cloud_plans	Mga plano sa cloud
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Quota (GB)
+shop_speed_label	Bilis (Mbps)
+shop_books_id	Books id
+shop_configure_hint	Floor ₹1,500 + ₹300/GB + ₹600/Mbps + suportang ₹3,000 kasama (ex-tax). Buwis sa pag-checkout.
+shop_live_line	Live na ulap · {gb} GB · {mbps} Mbps
+acct_configure_hint	Kasama sa live cloud ang dedikadong suporta. I-configure sa /shop (mula sa ₹9,000/yr ex-tax). Ang nakalaang suporta lamang ay walang live na pag-sync.
+acct_live_min	mula sa {price} · kasama ang nakatuong suporta · i-configure sa Shop
+acct_support_only_detail	{price} · standalone — walang live na pag-sync (hindi ang live na cloud plan)
+acct_buy_support_only	Bumili lang ng suporta
+acct_remaining_after_support	Natitirang magbayad para sa live na cloud: {amount} (binibilang sa hindi nagamit na nakatuong suporta na binayaran na).
+acct_open_shop	Buksan ang shop para i-configure
+shop_support_tied	Kasama na sa live cloud ang nakalaang suporta — hindi idinagdag bilang hiwalay na linya.
 acct_federated	Pinagsanib na pag-sign in
 acct_err_invalid_email	Maglagay ng wastong e-mail address.
 acct_err_weak_password	Gumamit ng kontrasenyas na may hindi bababa sa 6 na karakter.
@@ -249,7 +247,7 @@ acct_billing_off	Hindi pa naka-enable ang paniningil sa cloud API.
 price_quote	Kuwotasyon
 price_per_year	₹{amount}/taon, hindi kasama ang buwis
 acct_pay_received	Natanggap ang bayad — nire-refresh ang plano mo…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Natapos ang pagbabayad, ngunit nabigo ang pag-activate sa plano. I-refresh sa ilang sandali o subukang muli.
 acct_pay_declined	Tinanggihan o pumalya ang bayad
 acct_pay_failed_detail	{detail}. Hindi nabago ang plano mo.
 acct_checkout_closed	Isinara ang pagbabayad — walang natapos na bayad. Hindi nagbago ang plano mo.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Hindi pa nailalathala ang presyong pang-self-serve para 
 shop_cart_cleared	Nabura ang laman ng kariton.
 plan_free_title	Libre habambuhay
 plan_free_blurb	Buong lokal na produkto sa mga device mo. Walang bayad sa cloud.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Live na ulap
+plan_live_cloud_blurb	I-configure ang quota at bilis ng pag-sync. Kasama ang dedikadong suporta.
+plan_support_only_title	Nakatuon na suporta lamang
+plan_support_only_blurb	Online na suporta na walang live na pag-sync — hindi isang add-on sa live na cloud. Hindi nagamit na araw na credit kung magdaragdag ka ng cloud sa ibang pagkakataon.
 plan_custom_title	Pasadya
 plan_custom_blurb	Napagkasunduang quota at bandwidth. Maaaring mas mababa sa Steady o mas mataas sa Priority ang kuwotasyon.
 lang_search_placeholder	Maghanap sa {n} wika…

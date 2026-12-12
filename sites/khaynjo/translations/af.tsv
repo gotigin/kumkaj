@@ -207,20 +207,18 @@ shop_clear	Maak skoon
 shop_checkout_hint	Betaling meld jou eers by Rekening aan en begin dan die betaling.
 acct_billing_hint	Jaarlikse pakkette — belasting word by betaling deur die betaalpoort bygevoeg. Plaaslike gebruik bly vir altyd gratis. ’n Pasgemaakte pakket is op kwotasie (kan onder Steady of bo Priority wees).
 shop_cloud_plans	Wolkpakkette
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kwota (GB)
+shop_speed_label	Spoed (Mbps)
+shop_books_id	Boeke id
+shop_configure_hint	Vloer ₹1 500 + ₹300/GB + ₹600/Mbps + ondersteuning ₹3 000 ingesluit (ex-belasting). Belasting by betaalpunt.
+shop_live_line	Regstreekse wolk · {gb} GB · {mbps} Mbps
+acct_configure_hint	Regstreekse wolk sluit toegewyde ondersteuning in. Konfigureer op /shop (vanaf ₹9 000/jr ex-belasting). Slegs toegewyde ondersteuning is sonder regstreekse sinkronisering.
+acct_live_min	van {price} · toegewyde ondersteuning ingesluit · konfigureer op Winkel
+acct_support_only_detail	{price} · selfstandig - geen regstreekse sinchronisasie (nie die regstreekse wolkplan nie)
+acct_buy_support_only	Koop slegs ondersteuning
+acct_remaining_after_support	Oorblywende betaling vir regstreekse wolk: {amount} (ongebruikte toegewyde ondersteuning wat reeds betaal is, word ingetel).
+acct_open_shop	Maak winkel oop om te konfigureer
+shop_support_tied	Regstreekse wolk bevat reeds toegewyde ondersteuning – nie bygevoeg as 'n aparte lyn nie.
 acct_federated	Gefedereerde aanmelding
 acct_err_invalid_email	Voer ’n geldige e-posadres in.
 acct_err_weak_password	Gebruik ’n wagwoord met minstens 6 karakters.
@@ -249,7 +247,7 @@ acct_billing_off	Fakturering is nog nie op die wolk-API geaktiveer nie.
 price_quote	Kwotasie
 price_per_year	₹{amount}/jaar sonder belasting
 acct_pay_received	Betaling ontvang — jou pakket word opgedateer…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Betaling het deurgegaan, maar die aktivering van die plan het misluk. Herlaai oor 'n oomblik of probeer weer.
 acct_pay_declined	Betaling is geweier of het misluk
 acct_pay_failed_detail	{detail}. Jou pakket is nie verander nie.
 acct_checkout_closed	Betaalblad gesluit — geen betaling voltooi nie. Jou pakket is onveranderd.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Selfdienspryse vir hierdie produk is nog nie gepubliseer
 shop_cart_cleared	Mandjie skoongemaak.
 plan_free_title	Vir altyd gratis
 plan_free_blurb	Volledige plaaslike produk op jou toestelle. Geen wolkfooi nie.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Regstreekse wolk
+plan_live_cloud_blurb	Stel kwota en sinkroniseringspoed op. Toegewyde ondersteuning ingesluit.
+plan_support_only_title	Slegs toegewyde ondersteuning
+plan_support_only_blurb	Aanlynondersteuning sonder regstreekse sinchronisasie - nie 'n byvoeging tot lewendige wolk nie. Ongebruikte dae krediet as jy wolk later byvoeg.
 plan_custom_title	Pasgemaak
 plan_custom_blurb	Ooreengekome kwota en bandwydte. Die kwotasie kan onder Steady of bo Priority wees.
 lang_search_placeholder	Deursoek {n} tale…

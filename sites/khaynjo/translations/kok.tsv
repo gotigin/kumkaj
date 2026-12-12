@@ -207,20 +207,18 @@ shop_clear	काडात
 shop_checkout_hint	चेकआउट तुमकां खात्यांत साइन इन करता, मागीर फारीक करप सुरू करता।
 acct_billing_hint	वर्सुकी प्लान — चेकआउटाक गेटवे कर जोडटा। स्थानीक वापर सदांच फुकट उरता। कस्टम म्हळ्यार कोटेशन (Steady परस उणें वा Priority परस चड जावंक शकता)।
 shop_cloud_plans	क्लावड प्लान
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	कोटा (GB)
+shop_speed_label	स्पीड (Mbps)
+shop_books_id	बुक्स आईडी
+shop_configure_hint	न्यूनतम ₹1,500 + ₹300/GB + ₹600/Mbps + सहायता ₹3,000 शामिल (टैक्स छोड़कर)। चेकआउट पर टैक्स।
+shop_live_line	लाइव क्लाउड · {gb} GB · {mbps} Mbps
+acct_configure_hint	लाइव क्लाउड में समर्पित सहायता शामिल है। /shop पर सेट करें (₹9,000/वर्ष से, टैक्स छोड़कर)। केवल समर्पित सहायता में लाइव सिंक नहीं होता।
+acct_live_min	{price} से · समर्पित सहायता शामिल · Shop पर सेट करें
+acct_support_only_detail	{price} · अलग — लाइव सिंक नहीं (लाइव क्लाउड प्लान नहीं)
+acct_buy_support_only	केवल सहायता खरीदें
+acct_remaining_after_support	लाइव क्लाउड के लिए बाकी भुगतान: {amount} (पहले चुकाई गई अनुपयोगी समर्पित सहायता गिनी जाती है)।
+acct_open_shop	सेट करने के लिए Shop खोलें
+shop_support_tied	लाइव क्लाउड में समर्पित सहायता पहले से शामिल है — अलग लाइन नहीं जुड़ती।
 acct_federated	फेडरेटेड साइन-इन
 acct_err_invalid_email	योग्य ईमेल पत्तो बरयात।
 acct_err_weak_password	उणांत उणें 6 अक्षरांचो पासवर्ड वापरात।
@@ -249,7 +247,7 @@ acct_billing_off	क्लावड API चेर बिलिंग अजू�
 price_quote	कोटेशन
 price_per_year	₹{amount}/वर्स, कर सोडून
 acct_pay_received	फारीक मेळ्ळें — तुमचो प्लान ताजो जाता…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	भुगतान हो गया, पर प्लान चालू नहीं हुआ। थोड़ी देर में पेज ताज़ा करें या फिर कोशिश करें।
 acct_pay_declined	फारीक नाकारलें वा अपेशी जालें
 acct_pay_failed_detail	{detail}। तुमचो प्लान बदललो ना।
 acct_checkout_closed	चेकआउट बंद जालें — कसलेंच फारीक पुराय जालें ना। तुमचो प्लान तसोच आसा।
@@ -289,10 +287,10 @@ shop_prices_unpublished	ह्या उत्पादना खातीर �
 shop_cart_cleared	कार्ट रिकामी केली।
 plan_free_title	सदांच फुकट
 plan_free_blurb	तुमच्या उपकरणांचेर पुराय स्थानीक उत्पादन। क्लावड शुल्क ना।
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	लाइव क्लाउड
+plan_live_cloud_blurb	कोटा और सिंक स्पीड सेट करें। समर्पित सहायता शामिल।
+plan_support_only_title	केवल समर्पित सहायता
+plan_support_only_blurb	लाइव सिंक के बिना ऑनलाइन सहायता — लाइव क्लाउड का ऐड-ऑन नहीं। बाद में क्लाउड जोड़ें तो बचे दिनों का क्रेडिट मिलता है।
 plan_custom_title	कस्टम
 plan_custom_blurb	मान्य कोटा आनी बँडविड्थ। कोटेशन Steady परस उणें वा Priority परस चड जावंक शकता।
 lang_search_placeholder	{n} भासो सोदात…

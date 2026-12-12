@@ -207,20 +207,18 @@ shop_clear	សម្អាត
 shop_checkout_hint	ការ​ទូទាត់​នឹង​ឲ្យ​អ្នក​ចូល​នៅ​គណនី រួច​ចាប់ផ្ដើម​ការ​បង់ប្រាក់។
 acct_billing_hint	គម្រោង​ប្រចាំឆ្នាំ — ច្រក​ទូទាត់​បន្ថែម​ពន្ធ​ពេល​ទូទាត់។ ការប្រើ​លើ​ម៉ាស៊ីន​នៅតែ​ឥតគិតថ្លៃ​ជា​រៀង​រហូត។ តាម​តម្រូវការ​គឺជា​សម្រង់​តម្លៃ (អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority)។
 shop_cloud_plans	គម្រោងក្លោដ
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	កូតា (GB)
+shop_speed_label	ល្បឿន (Mbps)
+shop_books_id	លេខ​សម្គាល់​សៀវភៅ
+shop_configure_hint	ជាន់ ₹1,500 + ₹300/GB + ₹600/Mbps + ជំនួយ ₹3,000 រួមបញ្ចូល (អតីត​ពន្ធ)។ បង់ពន្ធ​នៅពេល​ចេញ។
+shop_live_line	ពពក​ផ្ទាល់ · {gb} GB · {mbps} Mbps
+acct_configure_hint	ពពក​បន្ត​ផ្ទាល់​រួមបញ្ចូល​ការ​គាំទ្រ​យ៉ាង​យកចិត្ត​ទុកដាក់។ កំណត់​រចនាសម្ព័ន្ធ​នៅ​លើ /shop (ពី ₹9,000/ឆ្នាំ អតីត​ពន្ធ) ។ ការ​គាំទ្រ​ដែល​ឧទ្ទិស​តែប៉ុណ្ណោះ​គឺ​មិន​មាន​សម​កាល​កម្ម​បន្ត​ផ្ទាល់។
+acct_live_min	ពី {price} · រួមបញ្ចូល​ការ​គាំទ្រ​ដោយ​យកចិត្ត​ទុកដាក់ · កំណត់​រចនាសម្ព័ន្ធ​នៅ​លើ​ហាង
+acct_support_only_detail	{price} · ឯករាជ្យ — គ្មាន​ការ​ធ្វើស​មកា​លក​ម្ម​បន្ត​ផ្ទាល់ (មិនមែន​ជា​គម្រោង​ពពក​បន្ត​ផ្ទាល់)
+acct_buy_support_only	ទិញ​តែ​ការ​គាំទ្រ​ប៉ុណ្ណោះ។
+acct_remaining_after_support	នៅសល់​ដើម្បី​បង់ប្រាក់​សម្រាប់​ពពក​បន្ត​ផ្ទាល់៖ {amount} (ជំនួយ​ដែល​មិនបាន​ប្រើ​ដែល​បាន​បង់​រួចហើយ​ត្រូវ​បាន​រាប់បញ្ចូល​ក្នុង)។
+acct_open_shop	បើកហាង​ដើម្បី​កំណត់​រចនាសម្ព័ន្ធ
+shop_support_tied	Live cloud រួមបញ្ចូល​ការ​គាំទ្រ​ដោយ​យកចិត្ត​ទុកដាក់​រួចហើយ — មិន​ត្រូវ​បាន​បន្ថែម​ជា​បន្ទាត់​ដាច់ដោយឡែក​ទេ។
 acct_federated	ការ​ចូល​តាម​អ្នកផ្ដល់​សេវា​ខាងក្រៅ
 acct_err_invalid_email	បញ្ចូល​អាសយដ្ឋាន​អ៊ីមែល​ត្រឹមត្រូវ។
 acct_err_weak_password	ប្រើពាក្យ​សម្ងាត់​យ៉ាងតិច 6 តួអក្សរ។
@@ -249,7 +247,7 @@ acct_billing_off	ការ​ចេញ​វិក្កយបត្រ​មិ
 price_quote	សម្រង់​តម្លៃ
 price_per_year	₹{amount}/ឆ្នាំ មិន​រួម​ពន្ធ
 acct_pay_received	បាន​ទទួលការ​បង់ប្រាក់ — កំពុង​ធ្វើ​បច្ចុប្បន្នភាព​គម្រោង​របស់​អ្នក…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ការ​ទូទាត់​បាន​ឆ្លងកាត់ ប៉ុន្តែ​ការ​ធ្វើ​ឱ្យ​គម្រោង​នេះ​ដំណើរការ​មិនបាន​ជោគជ័យ។ ផ្ទុក​ឡើងវិញ​ក្នុង​ពេល​បន្តិចទៀត ឬ​ព្យាយាម​ម្តង​ទៀត។
 acct_pay_declined	ការ​បង់ប្រាក់​ត្រូវ​បាន​បដិសេធ ឬ​បរាជ័យ
 acct_pay_failed_detail	{detail}។ គម្រោង​របស់​អ្នក​មិនបាន​ផ្លាស់ប្ដូរ​ទេ។
 acct_checkout_closed	ការ​ទូទាត់​បាន​បិទ — គ្មាន​ការ​បង់ប្រាក់​បាន​បញ្ចប់​ទេ។ គម្រោង​របស់​អ្នក​នៅ​ដដែល។
@@ -289,10 +287,10 @@ shop_prices_unpublished	តម្លៃ​ទិញ​ដោយខ្លួន�
 shop_cart_cleared	បាន​សម្អាត​រទេះ។
 plan_free_title	ឥតគិតថ្លៃ​ជា​រៀង​រហូត
 plan_free_blurb	ផលិតផល​លើ​ម៉ាស៊ីន​ពេញលេញ​នៅ​លើ​ឧបករណ៍​របស់​អ្នក។ គ្មាន​ថ្លៃ​ក្លោដ។
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ពពក​ផ្ទាល់
+plan_live_cloud_blurb	កំណត់​រចនាសម្ព័ន្ធ​កូតា និង​ល្បឿន​ធ្វើស​មកា​លក​ម្ម។ រួមបញ្ចូល​ការ​គាំទ្រ​ពិសេស។
+plan_support_only_title	មានតែ​ការ​គាំទ្រ​ពិសេស​ប៉ុណ្ណោះ។
+plan_support_only_blurb	ការ​គាំទ្រ​តាម​អ៊ីនធឺណិត​ដោយ​គ្មាន​ការ​ធ្វើស​មកា​លក​ម្ម​ផ្ទាល់ — មិនមែន​ជា​កម្មវិធី​បន្ថែម​ទៅលើ​ពពក​ផ្ទាល់​ទេ។ ឥណទាន​ថ្ងៃ​ដែល​មិន​ប្រើ ប្រសិនបើ​អ្នក​បន្ថែម​ពពក​នៅពេល​ក្រោយ។
 plan_custom_title	តាម​តម្រូវការ
 plan_custom_blurb	ទំហំ​ផ្ទុក និង​កម្រិត​បញ្ជូន​តាម​ការព្រមព្រៀង។ សម្រង់​តម្លៃ​អាច​ទាប​ជាង Steady ឬ​ខ្ពស់​ជាង Priority។
 lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…

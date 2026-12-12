@@ -17,6 +17,7 @@ pub mod cod;
 pub mod consignments;
 pub mod courier_ops_view;
 pub mod diag;
+pub mod endpoints;
 pub mod domain;
 pub mod entity_template;
 pub mod fiscal;

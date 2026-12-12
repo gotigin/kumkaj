@@ -4,10 +4,12 @@
 //! [`CatalogueVisibility::Private`] and 12-digit codes stay here for a later
 //! paid gate; the app does not offer them.
 //!
-//! Docs: `apps/khaynjo/docs/CATALOGUE_URLS.md`. Fetches use HTTPS (`ureq`) or a
-//! local tree via `KHAYNJO_CATALOGUE_DIR` (same layout as the CDN). Windows,
-//! Linux and Android all take this same path — no platform reads APK-bundled
-//! menu assets while `assets/CATALOGUE_REMOTE` is set.
+//! Docs: `apps/khaynjo/docs/CATALOGUE_URLS.md`. Fetches use HTTP(S) (`ureq`) at
+//! `crate::endpoints::catalogue_base` (production, or the local site in a
+//! development build) or a local tree via `KHAYNJO_CATALOGUE_DIR` (same layout
+//! as the CDN). Windows, Linux and Android all take this same path — no
+//! platform reads APK-bundled menu assets while `assets/CATALOGUE_REMOTE` is
+//! set.
 //!
 //! ## Resumable downloads
 //!
@@ -38,7 +40,6 @@ use sha2::{Digest, Sha256};
 use crate::menu_images::SHELF_KEY_PREFIX;
 use crate::menu_templates::{self, MenuTemplate};
 
-pub const DEFAULT_CATALOGUE_BASE: &str = "https://khaynjo.com/v1/catalogue";
 /// Public full items shelf (`kind: shelf`) — DeviceSetup chip + Menu → Import
 /// complete template. Id stays `khaynjo-items` on the CDN.
 pub const PUBLIC_ITEMS_TEMPLATE_ID: &str = "khaynjo-items";
@@ -153,13 +154,11 @@ fn default_template_file() -> String {
     "template.json".into()
 }
 
-/// Default `https://khaynjo.com/v1/catalogue` — override with `KHAYNJO_CATALOGUE_BASE`.
+/// The catalogue base, no trailing `/`: production, or the local site in a
+/// development build; `KHAYNJO_CATALOGUE_BASE` may point it elsewhere on the
+/// same side (`crate::endpoints::catalogue_base`).
 pub fn catalogue_base_url() -> String {
-    std::env::var("KHAYNJO_CATALOGUE_BASE")
-        .ok()
-        .map(|s| s.trim().trim_end_matches('/').to_string())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| DEFAULT_CATALOGUE_BASE.to_string())
+    crate::endpoints::catalogue_base()
 }
 
 #[cfg(test)]
@@ -347,7 +346,7 @@ impl CatalogueSource for FsSource {
 }
 
 /// The source every platform uses: `KHAYNJO_CATALOGUE_DIR` when set, else
-/// HTTPS at `catalogue_base_url()`.
+/// HTTP(S) at `catalogue_base_url()`.
 pub fn default_source() -> Box<dyn CatalogueSource> {
     match catalogue_fs_root() {
         Some(root) => Box::new(FsSource::new(root).with_env_delay()),
@@ -1273,14 +1272,14 @@ mod tests {
 
     #[test]
     fn url_helpers_default_paths() {
-        assert_eq!(
-            join_url(DEFAULT_CATALOGUE_BASE, "public/index.json"),
-            format!("{DEFAULT_CATALOGUE_BASE}/public/index.json")
-        );
-        assert!(join_url(DEFAULT_CATALOGUE_BASE, "/public/templates/rajdhani")
+        let base = "https://cdn.example.test/v1/catalogue";
+        assert_eq!(join_url(base, "public/index.json"), format!("{base}/public/index.json"));
+        assert!(join_url(base, "/public/templates/rajdhani")
             .ends_with("/v1/catalogue/public/templates/rajdhani"));
-        assert!(join_url(&format!("{DEFAULT_CATALOGUE_BASE}/"), "private/123456789012")
+        assert!(join_url(&format!("{base}/"), "private/123456789012")
             .ends_with("/v1/catalogue/private/123456789012"));
+        // This build's own base (production, or the local site) holds the index.
+        assert_eq!(public_index_url(), format!("{}/public/index.json", catalogue_base_url()));
     }
 
     #[test]

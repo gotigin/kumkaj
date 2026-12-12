@@ -207,20 +207,18 @@ shop_clear	Arassala
 shop_checkout_hint	Tölemek ilki sizi Akkaunta girizýär, soňra tölegi başlaýar.
 acct_billing_hint	Ýyllyk tarifler — salgydy tölegde töleg şlýuzy goşýar. Ýerli ulanyş hemişe mugt galýar. Ýörite tarif — baha teklibi (Steady-den pes ýa-da Priority-den ýokary bolup biler).
 shop_cloud_plans	Bulut tarifleri
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kwota (GB)
+shop_speed_label	Tizlik (Mbit / s)
+shop_books_id	Kitaplar id
+shop_configure_hint	Gat ₹ 1500 + ₹ 300 / GB + ₹ 600 / Mbps + goldaw ₹ 3000 (öňki salgyt). Çykyş wagtynda salgyt.
+shop_live_line	Janly bulut · {gb} GB · {mbps} Mbit / s
+acct_configure_hint	Janly bulut aýratyn goldawy öz içine alýar. /shop-da sazlaň (, 000 9,000 / öňki salgytdan). Bagyşlanan goldaw diňe göni sinhronsyz.
+acct_live_min	{price}-den · bagyşlanan goldaw · Dükanda düzmek
+acct_support_only_detail	{price} · özbaşdak - janly sinhron ýok (janly bulut meýilnamasy däl)
+acct_buy_support_only	Diňe goldaw satyn alyň
+acct_remaining_after_support	Janly bulut üçin tölemeli: {amount} (eýýäm tölenen ulanylmadyk aýratyn goldaw hasaplanýar).
+acct_open_shop	Sazlamak üçin dükan açyň
+shop_support_tied	Janly bulut eýýäm aýratyn goldawy öz içine alýar - aýratyn setir hökmünde goşulmaýar.
 acct_federated	Bilelikdäki giriş
 acct_err_invalid_email	Dogry e-poçta salgysyny giriziň.
 acct_err_weak_password	Azyndan 6 nyşanly parol ulanyň.
@@ -249,7 +247,7 @@ acct_billing_off	Bulut API-sinde töleg ulgamy entek açylmadyk.
 price_quote	Baha teklibi
 price_per_year	₹{amount}/ýyl, salgytsyz
 acct_pay_received	Töleg alyndy — tarifiňiz täzelenýär…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Töleg geçdi, ýöne meýilnamany işjeňleşdirmek başa barmady. Bir salymdan täzeläň ýa-da gaýtadan synanyşyň.
 acct_pay_declined	Töleg ret edildi ýa-da şowsuz boldy
 acct_pay_failed_detail	{detail}. Tarifiňiz üýtgemedi.
 acct_checkout_closed	Töleg penjiresi ýapyldy — töleg tamamlanmady. Tarifiňiz üýtgemedi.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Bu önüm üçin özbaşdak satyn alyş bahalary entek �
 shop_cart_cleared	Sebet arassalandy.
 plan_free_title	Hemişe mugt
 plan_free_blurb	Enjamlaryňyzdaky doly ýerli önüm. Bulut tölegi ýok.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Janly bulut
+plan_live_cloud_blurb	Kwotany we sinhron tizligini sazlaň. Bagyşlanan goldaw öz içine alýar.
+plan_support_only_title	Diňe bagyşlanan goldaw
+plan_support_only_blurb	Göni sinhronsyz onlaýn goldaw - janly bulut üçin goşmaça däl. Bulut goşsaňyz, ulanylmadyk günler karzy.
 plan_custom_title	Ýörite
 plan_custom_blurb	Ylalaşylan kwota we geçirijilik. Teklip Steady-den pes ýa-da Priority-den ýokary bolup biler.
 lang_search_placeholder	{n} dilden gözläň…

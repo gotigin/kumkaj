@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# Local smoke — Docker Postgres only. Do not point at AWS RDS.
+# Local smoke — a throwaway Postgres only: never your dev database, never AWS RDS.
 # Never set DEV_AUTH_BYPASS=1 on AWS.
 # Billing: mock sandbox path (no Paddle keys required).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export DATABASE_URL='postgres://tabiyat:tabiyat_dev@127.0.0.1:5436/tabiyat_cloud'
+# A throwaway Postgres (scripts/throwaway-services.sh), never your dev database: the API's
+# migrations and the smoke's rows go into an empty database that vanishes when this script ends.
+WS="$(cd ../.. && pwd)"
+SMOKE_DB="tabiyat-smoke-$$"
+trap '"$WS/scripts/throwaway-services.sh" stop "$SMOKE_DB"' EXIT
+DATABASE_URL="$("$WS/scripts/throwaway-services.sh" postgres "$SMOKE_DB" tabiyat tabiyat_cloud)"
+export DATABASE_URL
 export FIREBASE_PROJECT_ID='tabiyat-shop'
 export HOST=127.0.0.1
 # Avoid clashing with whatever else may already own :8080 on a busy host.
@@ -20,11 +26,11 @@ export PUBLIC_API_BASE="http://127.0.0.1:${PORT}"
 export RUST_LOG=info
 
 cargo build -q
-pkill -f 'target/debug/tabiyat-cloud' 2>/dev/null || true
+if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then echo "port $PORT is in use (a running dev stack? scripts/dev-stack.sh tabiyat down) — or set PORT=<free port>" >&2; exit 1; fi
 sleep 0.3
 ./target/debug/tabiyat-cloud > /tmp/tabiyat-cloud-smoke.log 2>&1 &
 PID=$!
-trap 'kill $PID 2>/dev/null || true' EXIT
+trap 'kill $PID 2>/dev/null || true; "$WS/scripts/throwaway-services.sh" stop "$SMOKE_DB"' EXIT
 ready=0
 for _ in $(seq 1 40); do
   if ! kill -0 "$PID" 2>/dev/null; then

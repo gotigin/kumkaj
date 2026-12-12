@@ -207,20 +207,18 @@ shop_clear	හිස් කරන්න
 shop_checkout_hint	ගෙවීම ඔබව ගිණුමට පිවිසවා, පසුව ගෙවීම ආරම්භ කරයි.
 acct_billing_hint	වාර්ෂික සැලසුම් — ගෙවීමේදී ගෙවීම් දොරටුව මඟින් බදු එකතු කෙරේ. දේශීය භාවිතය සදහටම නොමිලේ. අභිරුචි සැලසුම සඳහා වෙනම මිල ගණනක් ලබා දෙනු ලැබේ (Steady ට වඩා අඩු හෝ Priority ට වඩා වැඩි විය හැක).
 shop_cloud_plans	වලාකුළු සැලසුම්
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	පංගුව (GB)
+shop_speed_label	වේගය (Mbps)
+shop_books_id	පොත් හැඳුනුම්පත
+shop_configure_hint	මහල ₹1,500 + ₹300/GB + ₹600/Mbps + සහය ₹3,000 ඇතුළත් (හිටපු බදු). පිටවීමේදී බදු.
+shop_live_line	සජීවී වලාකුළු · {gb} GB · {mbps} Mbps
+acct_configure_hint	සජීවී වලාකුළට කැපවූ සහාය ඇතුළත් වේ. /shop මත වින්u200dයාස කරන්න (වසරකට රුපියල් 9,000 සිට). සජීවී සමමුහුර්තකරණයකින් තොරව කැපවූ සහාය පමණි.
+acct_live_min	{price} වෙතින් · කැපවූ සහාය ඇතුළත් වේ · සාප්පුවේ වින්u200dයාස කරන්න
+acct_support_only_detail	{price} · ස්වාධීන - සජීවී සමමුහුර්ත කිරීමක් නැත (සජීවී වලාකුළු සැලැස්ම නොවේ)
+acct_buy_support_only	සහාය පමණක් මිලදී ගන්න
+acct_remaining_after_support	සජීවී වලාකුළ සඳහා ගෙවීමට ඉතිරිව ඇත: {amount} (භාවිතා නොකළ කැපවූ සහාය දැනටමත් ගෙවා ඇත).
+acct_open_shop	වින්u200dයාස කිරීමට සාප්පුව විවෘත කරන්න
+shop_support_tied	සජීවී වලාකුළ දැනටමත් කැපවූ සහාය ඇතුළත් වේ - වෙනම පේළියක් ලෙස එකතු කර නැත.
 acct_federated	ඒකාබද්ධ පිවිසුම
 acct_err_invalid_email	වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න.
 acct_err_weak_password	අවම වශයෙන් අක්ෂර 6ක මුරපදයක් භාවිත කරන්න.
@@ -249,7 +247,7 @@ acct_billing_off	වලාකුළු API මත බිල්කරණය ත�
 price_quote	මිල ගණන
 price_per_year	₹{amount}/වසරට බදු රහිතව
 acct_pay_received	ගෙවීම ලැබුණි — ඔබේ සැලසුම යාවත්කාලීන කරමින්…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ගෙවීම සිදු වූ නමුත් සැලසුම සක්u200dරිය කිරීම අසාර්ථක විය. මොහොතකින් නැවුම් කරන්න හෝ නැවත උත්සාහ කරන්න.
 acct_pay_declined	ගෙවීම ප්‍රතික්ෂේප විය හෝ අසාර්ථක විය
 acct_pay_failed_detail	{detail}. ඔබේ සැලසුම වෙනස් නොවීය.
 acct_checkout_closed	ගෙවීම වසා දමන ලදී — ගෙවීමක් සම්පූර්ණ නොවීය. ඔබේ සැලසුම නොවෙනස්ව පවතී.
@@ -289,10 +287,10 @@ shop_prices_unpublished	මෙම නිෂ්පාදනය සඳහා ස�
 shop_cart_cleared	කූඩය හිස් කරන ලදී.
 plan_free_title	සදහටම නොමිලේ
 plan_free_blurb	ඔබේ උපාංගවල සම්පූර්ණ දේශීය නිෂ්පාදනය. වලාකුළු ගාස්තුවක් නැත.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	සජීවී වලාකුළ
+plan_live_cloud_blurb	කෝටාව සහ සමමුහුර්ත වේගය වින්u200dයාස කරන්න. කැපවූ සහාය ඇතුළත් වේ.
+plan_support_only_title	කැපවූ සහයෝගය පමණි
+plan_support_only_blurb	සජීවී සමමුහුර්තකරණයකින් තොරව සබැඳි සහාය — සජීවී වලාකුළට ඇඩෝනයක් නොවේ. ඔබ පසුව ක්ලවුඩ් එකතු කළහොත් භාවිත නොකළ දින ණය.
 plan_custom_title	අභිරුචි
 plan_custom_blurb	එකඟ වූ කොටස සහ කලාප පළල. මිල ගණන Steady ට වඩා අඩු හෝ Priority ට වඩා වැඩි විය හැක.
 lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…

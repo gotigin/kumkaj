@@ -38,9 +38,10 @@ Per site under `sites/<product>/`:
 - Build: `npm run build` → `static/js/account.js` + `firebase-init.js`
 - Deploy: `./sites/<product>/scripts/deploy-firebase.sh`
 
-`authDomain` is the **custom domain** (not `*.firebaseapp.com` from the
-Console snippet) so popups/redirects use `https://<domain>/__/auth/handler`.
-Google redirect URIs list the custom handler first.
+`authDomain` is the **product domain** (not `*.firebaseapp.com` or `*.web.app`
+from the Console snippet) so popups return to `https://<domain>/__/auth/handler`.
+Google’s authorized redirect URI for each site is that product-domain handler
+only. Do not add the Firebase-provided `firebaseapp.com` / `web.app` callback.
 
 ### Auth UX covered (Firebase; Apple still postponed)
 
@@ -85,8 +86,22 @@ as that product’s site. Lock screen:
 - **Google and other methods on the website** — opens
   `https://<domain>/account` in the system browser (no in-app OAuth popup).
 - Tokens in sidecar `cloud_auth.secret` next to the books DB (wiped with
-  uninstall); non-secret `cloud_*` meta in SQLite.
-- Override API host: `<PRODUCT>_CLOUD_API_BASE` (Fargate task IPs change).
+  uninstall); non-secret `cloud_*` meta in SQLite. The file records the Auth
+  the session came from (`origin`: `<env>|<identity base>`); a session from
+  another origin counts as signed out (never sent, refreshed or synced). One
+  without an origin (saved before 2026-12-10) counts as production's.
+- Override API host: `<PRODUCT>_CLOUD_API_BASE` (Fargate task IPs change) —
+  a release build follows it only for an `https` address on a public host
+  (never localhost, 127/8, 10/8, 172.16/12, 192.168/16, link-local or a
+  `.local`/`.lan`/`.internal` name); a development build only for an http(s)
+  address on this machine or the LAN. Anything else is ignored with one log
+  line (stderr and the local diagnostics). Khaynjo's `KHAYNJO_CATALOGUE_BASE`
+  follows the same rule.
+- **Development builds** (`cargo <app>-dev`, `android-dev.sh`, `windows-dev.sh`
+  dev) never reach this project: every address above is the local stack
+  instead — the product's Auth Emulator, its local cloud API and the site
+  preview (`apps/<app>/src/endpoints.rs`; [`DEV.md`](DEV.md) § Local services).
+  Release builds never reach a local one.
 - Local PIN + shop staff username unlock stay offline forever.
 
 Do not invent a second auth system.
@@ -94,8 +109,8 @@ Do not invent a second auth system.
 ## Owner steps
 
 1. **OAuth callbacks** — on the Gotigin GitHub and Microsoft OAuth apps, add
-   each product’s `https://<domain>/__/auth/handler` (and the
-   `*.firebaseapp.com` fallback if needed). Prefer the custom domain.
+   each product’s `https://<domain>/__/auth/handler` only. Do not register
+   `*.firebaseapp.com` or `*.web.app` as the callback.
 2. **Kirano / Tabiyat Hosting** — attach `kirano.shop` / `tabiyat.shop` in
    Firebase Console → Hosting, then deploy.
 3. **Blaze** — Phone SMS requires Blaze on that Firebase project (same as Wadhu).

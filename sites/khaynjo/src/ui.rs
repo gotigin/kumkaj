@@ -1765,7 +1765,7 @@ script_mod! {
                                         Pill{label.body: "Kumkaj Cloud · optional"}
                                         H3{body: "Yearly cloud if you want it"}
                                         Body{body: "Live cloud from ₹9,000/yr ex-tax — configure quota (GB) and speed (Mbps); dedicated support included. Dedicated support only ₹3,000/yr (no live sync). Custom is a quote. Local Khaynjo stays free forever either way."}
-                                        Small{body: "Shop plans at /shop · sign in at /account"}
+                                        Small{body: "Configure cloud at /shop · sign in at /account"}
                                         go_cloud_shop := PrimaryBtn{text: "Open cloud shop"}
                                     }
                                 }

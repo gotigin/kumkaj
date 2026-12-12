@@ -207,20 +207,18 @@ shop_clear	پاک کردن
 shop_checkout_hint	پرداخت ابتدا شما را در حساب وارد می‌کند، سپس پرداخت را آغاز می‌کند.
 acct_billing_hint	طرح‌های سالانه — مالیات هنگام پرداخت توسط درگاه افزوده می‌شود. استفاده محلی برای همیشه رایگان می‌ماند. سفارشی یعنی پیش‌فاکتور (ممکن است کمتر از Steady یا بیشتر از Priority باشد).
 shop_cloud_plans	طرح‌های ابری
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	(ﺖﯾﺎﺑﺎﮕﯿﮔ) ﻪﯿﻤﻬﺳ
+shop_speed_label	(Mbps) ﺖﻋﺮﺳ
+shop_books_id	ﺎﻫ ﺏﺎﺘﮐ ﻪﺳﺎﻨﺷ
+shop_configure_hint	ﺖﺧﺍﺩﺮﭘ ﻡﺎﮕﻨﻫ ﺕﺎﯿﻟﺎﻣ .(ﺕﺎﯿﻟﺎﻣ ﻥﻭﺪﺑ) ﻪﯿﭘﻭﺭ 3000 ﯽﻧﺎﺒﯿﺘﺸﭘ + ﻪﯿﻧﺎﺛ ﺭﺩ ﺖﯿﺑﺎﮕﻣ/ﻪﯿﭘﻭﺭ
+shop_live_line	ابر زنده · {gb} GB · {mbps} Mbps
+acct_configure_hint	.ﺖﺳﺍ ﻩﺪﻧﺯ ﯼﺯﺎﺳ ﻡﺎﮕﻤﻫ ﻥﻭﺪﺑ ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ ﻂﻘﻓ .(ﺕﺎﯿﻟﺎﻣ ﻥﻭﺪﺑ ﻝﺎﺳ ﺭﺩ ﻪﯿﭘﻭﺭ 9000
+acct_live_min	ﻩﺎﮕﺷﻭﺮﻓ ﺭﺩ ﯼﺪﻨﺑﺮﮑﯿﭘ · ﺖﺳﺍ ﻩﺪﺷ ﻩﺪﻧﺎﺠﻨﮔ ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ · {price} ﺯﺍ
+acct_support_only_detail	{price} · (ﻩﺪﻧﺯ ﺮﺑﺍ ﺡﺮﻃ ﻪﻧ) ﻩﺪﻧﺯ ﯼﺯﺎﺳ ﻡﺎﮕﻤﻫ ﻥﻭﺪﺑ — ﻞﻘﺘﺴﻣ
+acct_buy_support_only	ﯽﻧﺎﺒﯿﺘﺸﭘ ﻂﻘﻓ ﺪﯾﺮﺧ
+acct_remaining_after_support	.(ﺩﻮﺷ ﯽﻣ ﻪﺒﺳﺎﺤﻣ ﻩﺪﺷ ﺖﺧﺍﺩﺮﭘ ﻞﺒﻗ ﺯﺍ ﻩﺪﺸﻧ ﻩﺩﺎﻔﺘﺳﺍ ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ) {amount} :ﻩ
+acct_open_shop	ﺪﯿﻨﮐ ﺯﺎﺑ ﺍﺭ ﻩﺎﮕﺷﻭﺮﻓ ،ﯼﺪﻨﺑﺮﮑﯿﭘ ﯼﺍﺮﺑ
+shop_support_tied	.ﺖﺳﺍ ﻩﺪﺸﻧ ﻪﻓﺎﺿﺍ ﻪﻧﺎﮔﺍﺪﺟ ﻂﺧ ﮏﯾ ﻥﺍﻮﻨﻋ ﻪﺑ - ﺖﺳﺍ ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ ﻞﻣﺎﺷ ﻞﺒﻗ ﺯﺍ ﻩﺪﻧﺯ
 acct_federated	ورود فدرال
 acct_err_invalid_email	یک نشانی ایمیل معتبر وارد کنید.
 acct_err_weak_password	گذرواژه‌ای با دست‌کم 6 نویسه به کار ببرید.
@@ -249,7 +247,7 @@ acct_billing_off	صورتحساب‌دهی هنوز روی API ابری فعال
 price_quote	پیش‌فاکتور
 price_per_year	₹{amount}/سال بدون مالیات
 acct_pay_received	پرداخت دریافت شد — در حال به‌روزرسانی طرح شما…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	.ﺪﯿﻨﮐ ﻥﺎﺤﺘﻣﺍ ﻩﺭﺎﺑﻭﺩ ﺎﯾ ﺪﯿﻨﮐ ﯽﻧﺍﻮﺧﺯﺎﺑ ﻪﻈﺤﻟ ﮏﯾ ﺭﺩ .ﺩﻮﺑ ﻖﻓﻮﻣﺎﻧ ﺡﺮﻃ ﻥﺩﺮﮐ ﻝﺎﻌﻓ ﺎﻣﺍ
 acct_pay_declined	پرداخت رد شد یا ناموفق بود
 acct_pay_failed_detail	{detail}. طرح شما تغییر نکرد.
 acct_checkout_closed	صفحه پرداخت بسته شد — هیچ پرداختی انجام نشد. طرح شما بدون تغییر است.
@@ -289,10 +287,10 @@ shop_prices_unpublished	قیمت‌های خرید مستقیم این محصو�
 shop_cart_cleared	سبد خرید پاک شد.
 plan_free_title	رایگان برای همیشه
 plan_free_blurb	محصول کامل محلی روی دستگاه‌های شما. بدون هزینه ابری.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ﻩﺪﻧﺯ ﺮﺑﺍ
+plan_live_cloud_blurb	.ﺖﺳﺍ ﻩﺪﺷ ﻩﺪﻧﺎﺠﻨﮔ ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ .ﺪﯿﻨﮐ ﯼﺪﻨﺑﺮﮑﯿﭘ ﺍﺭ ﯼﺯﺎﺳ ﻡﺎﮕﻤﻫ ﺖﻋﺮﺳ ﻭ ﻪﯿﻤﻬﺳ
+plan_support_only_title	ﯽﺻﺎﺼﺘﺧﺍ ﯽﻧﺎﺒﯿﺘﺸﭘ ﻂﻘﻓ
+plan_support_only_blurb	.ﺪﯿﻨﮐ ﻪﻓﺎﺿﺍ ﺮﺑﺍ ًﺍﺪﻌﺑ ﺮﮔﺍ ﻩﺪﺸﻧ ﻩﺩﺎﻔﺘﺳﺍ ﯼﺎﻫﺯﻭﺭ ﺭﺎﺒﺘﻋﺍ .ﻩﺪﻧﺯ ﺮﺑﺍ ﯼﺍﺮﺑ ﻪﻧﻭﺰﻓﺍ ﮏﯾ ﻪ
 plan_custom_title	سفارشی
 plan_custom_blurb	سهمیه و پهنای باند توافقی. پیش‌فاکتور ممکن است کمتر از Steady یا بیشتر از Priority باشد.
 lang_search_placeholder	جستجو در {n} زبان…

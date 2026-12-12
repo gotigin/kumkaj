@@ -4,7 +4,8 @@
 //!
 //! Transport:
 //!   MAIL_SMTP_URL set (local/LAN) → SMTP (Mailpit)
-//!   otherwise → Amazon SES (AWS)
+//!   otherwise, release build (production image) → Amazon SES (AWS)
+//!   otherwise, development build → nothing is sent (dev never reaches production mail)
 
 use aws_config::BehaviorVersion;
 use aws_sdk_sesv2::types::{Body, Content, Destination, EmailContent, Message as SesMessage};
@@ -178,6 +179,12 @@ pub async fn send_plan_activated(
     let (subject, text) = plan_body(cfg, plan_title, ends_at_iso);
     if let Some(smtp) = cfg.smtp_url.as_deref() {
         return send_smtp(cfg, smtp, to, &subject, &text).await;
+    }
+    // Dev = complete local: a development (debug) build never sends real mail through SES.
+    // Production images are release builds (Dockerfile: cargo build --release).
+    if cfg!(debug_assertions) {
+        tracing::warn!(%to, "development build without MAIL_SMTP_URL — not sending through SES (the dev stack starts Mailpit)");
+        return Ok(());
     }
     send_ses(cfg, to, &subject, &text).await
 }

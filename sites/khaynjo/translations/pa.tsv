@@ -207,20 +207,18 @@ shop_clear	ਸਾਫ਼ ਕਰੋ
 shop_checkout_hint	ਚੈੱਕਆਊਟ ਤੁਹਾਨੂੰ ਖਾਤੇ ਉੱਤੇ ਸਾਈਨ ਇਨ ਕਰਾਉਂਦਾ ਹੈ, ਫਿਰ ਭੁਗਤਾਨ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।
 acct_billing_hint	ਸਾਲਾਨਾ ਪਲਾਨ — ਚੈੱਕਆਊਟ ਵੇਲੇ ਗੇਟਵੇ ਟੈਕਸ ਜੋੜਦਾ ਹੈ। ਲੋਕਲ ਵਰਤੋਂ ਸਦਾ ਲਈ ਮੁਫ਼ਤ। ਕਸਟਮ ਦਾ ਕੋਟੇਸ਼ਨ ਮਿਲਦਾ ਹੈ (Steady ਤੋਂ ਘੱਟ ਜਾਂ Priority ਤੋਂ ਵੱਧ ਹੋ ਸਕਦਾ ਹੈ)।
 shop_cloud_plans	ਕਲਾਊਡ ਪਲਾਨ
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	ਕੋਟਾ (GB)
+shop_speed_label	ਸਪੀਡ (Mbps)
+shop_books_id	ਕਿਤਾਬਾਂ ਦੀ ਆਈ.ਡੀ
+shop_configure_hint	ਮੰਜ਼ਿਲ ₹1,500 + ₹300/GB + ₹600/Mbps + ਸਮਰਥਨ ₹3,000 ਸ਼ਾਮਲ (ਐਕਸ-ਟੈਕਸ)। ਚੈੱਕਆਊਟ 'ਤੇ ਟੈਕਸ।
+shop_live_line	ਲਾਈਵ ਕਲਾਊਡ · {gb} GB · {mbps} Mbps
+acct_configure_hint	ਲਾਈਵ ਕਲਾਉਡ ਵਿੱਚ ਸਮਰਪਿਤ ਸਹਾਇਤਾ ਸ਼ਾਮਲ ਹੈ। /shop 'ਤੇ ਕੌਂਫਿਗਰ ਕਰੋ (₹9,000/ਸਾਲ ਐਕਸ-ਟੈਕਸ ਤੋਂ)। ਸਮਰਪਿਤ ਸਹਾਇਤਾ ਸਿਰਫ਼ ਲਾਈਵ ਸਿੰਕ ਤੋਂ ਬਿਨਾਂ ਹੈ।
+acct_live_min	{price} ਤੋਂ · ਸਮਰਪਿਤ ਸਹਾਇਤਾ ਸ਼ਾਮਲ ਹੈ · ਦੁਕਾਨ 'ਤੇ ਕੌਂਫਿਗਰ ਕਰੋ
+acct_support_only_detail	{price} · ਸਟੈਂਡਅਲੋਨ — ਕੋਈ ਲਾਈਵ ਸਿੰਕ ਨਹੀਂ (ਲਾਈਵ ਕਲਾਉਡ ਪਲਾਨ ਨਹੀਂ)
+acct_buy_support_only	ਸਿਰਫ਼ ਸਹਾਇਤਾ ਖਰੀਦੋ
+acct_remaining_after_support	ਲਾਈਵ ਕਲਾਉਡ ਲਈ ਭੁਗਤਾਨ ਕਰਨ ਲਈ ਬਾਕੀ: {amount} (ਪਹਿਲਾਂ ਹੀ ਭੁਗਤਾਨ ਕੀਤੇ ਅਣਵਰਤੇ ਸਮਰਪਿਤ ਸਮਰਥਨ ਵਿੱਚ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ)।
+acct_open_shop	ਕੌਂਫਿਗਰ ਕਰਨ ਲਈ ਦੁਕਾਨ ਖੋਲ੍ਹੋ
+shop_support_tied	ਲਾਈਵ ਕਲਾਉਡ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਸਮਰਪਿਤ ਸਹਾਇਤਾ ਸ਼ਾਮਲ ਹੈ - ਇੱਕ ਵੱਖਰੀ ਲਾਈਨ ਵਜੋਂ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ ਗਈ।
 acct_federated	ਫ਼ੈਡਰੇਟਿਡ ਸਾਈਨ-ਇਨ
 acct_err_invalid_email	ਸਹੀ ਈਮੇਲ ਪਤਾ ਪਾਓ।
 acct_err_weak_password	ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਵਾਲਾ ਪਾਸਵਰਡ ਵਰਤੋ।
@@ -249,7 +247,7 @@ acct_billing_off	ਕਲਾਊਡ API ਉੱਤੇ ਬਿਲਿੰਗ ਅਜੇ �
 price_quote	ਕੋਟੇਸ਼ਨ
 price_per_year	₹{amount}/ਸਾਲ, ਟੈਕਸ ਤੋਂ ਬਿਨਾਂ
 acct_pay_received	ਭੁਗਤਾਨ ਮਿਲ ਗਿਆ — ਤੁਹਾਡਾ ਪਲਾਨ ਤਾਜ਼ਾ ਹੋ ਰਿਹਾ ਹੈ…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ਭੁਗਤਾਨ ਹੋ ਗਿਆ, ਪਰ ਯੋਜਨਾ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ। ਇੱਕ ਪਲ ਵਿੱਚ ਤਾਜ਼ਾ ਕਰੋ ਜਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 acct_pay_declined	ਭੁਗਤਾਨ ਨਾਮਨਜ਼ੂਰ ਹੋਇਆ ਜਾਂ ਅਸਫਲ ਰਿਹਾ
 acct_pay_failed_detail	{detail}। ਤੁਹਾਡਾ ਪਲਾਨ ਨਹੀਂ ਬਦਲਿਆ।
 acct_checkout_closed	ਚੈੱਕਆਊਟ ਬੰਦ ਹੋਇਆ — ਕੋਈ ਭੁਗਤਾਨ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ। ਤੁਹਾਡਾ ਪਲਾਨ ਉਹੀ ਹੈ।
@@ -289,10 +287,10 @@ shop_prices_unpublished	ਇਸ ਉਤਪਾਦ ਦੀਆਂ ਸੈਲਫ਼-ਸ�
 shop_cart_cleared	ਕਾਰਟ ਸਾਫ਼ ਹੋ ਗਿਆ।
 plan_free_title	ਸਦਾ ਲਈ ਮੁਫ਼ਤ
 plan_free_blurb	ਤੁਹਾਡੇ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਪੂਰਾ ਲੋਕਲ ਉਤਪਾਦ। ਕਲਾਊਡ ਦੀ ਕੋਈ ਫ਼ੀਸ ਨਹੀਂ।
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ਲਾਈਵ ਬੱਦਲ
+plan_live_cloud_blurb	ਕੋਟਾ ਅਤੇ ਸਿੰਕ ਸਪੀਡ ਕੌਂਫਿਗਰ ਕਰੋ। ਸਮਰਪਿਤ ਸਹਾਇਤਾ ਸ਼ਾਮਲ ਹੈ।
+plan_support_only_title	ਸਿਰਫ਼ ਸਮਰਪਿਤ ਸਹਾਇਤਾ
+plan_support_only_blurb	ਲਾਈਵ ਸਿੰਕ ਤੋਂ ਬਿਨਾਂ ਔਨਲਾਈਨ ਸਹਾਇਤਾ — ਲਾਈਵ ਕਲਾਉਡ ਲਈ ਐਡ-ਆਨ ਨਹੀਂ। ਜੇਕਰ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਕਲਾਊਡ ਜੋੜਦੇ ਹੋ ਤਾਂ ਅਣਵਰਤੇ ਦਿਨਾਂ ਦਾ ਕ੍ਰੈਡਿਟ।
 plan_custom_title	ਕਸਟਮ
 plan_custom_blurb	ਤੈਅ ਕੋਟਾ ਅਤੇ ਬੈਂਡਵਿਡਥ। ਕੋਟੇਸ਼ਨ Steady ਤੋਂ ਘੱਟ ਜਾਂ Priority ਤੋਂ ਵੱਧ ਹੋ ਸਕਦਾ ਹੈ।
 lang_search_placeholder	{n} ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜੋ…

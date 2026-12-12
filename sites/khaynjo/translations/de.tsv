@@ -207,20 +207,18 @@ shop_clear	Leeren
 shop_checkout_hint	„Zur Kasse“ meldet Sie zuerst im Konto an und startet dann die Zahlung.
 acct_billing_hint	Jährliche Tarife — die Steuer fügt der Zahlungsdienst an der Kasse hinzu. Die lokale Nutzung bleibt für immer kostenlos. Individuell ist ein Angebot (kann unter Steady oder über Priority liegen).
 shop_cloud_plans	Cloud-Tarife
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kontingent (GB)
+shop_speed_label	Geschwindigkeit (Mbps)
+shop_books_id	Buch-ID
+shop_configure_hint	Etage 1.500 ₹ + 300 ₹/GB + 600 ₹/Mbps + Support 3.000 ₹ inklusive (ohne Steuern). Mehrwertsteuer an der Kasse.
+shop_live_line	Live-Cloud · {gb} GB · {mbps} Mbit/s
+acct_configure_hint	Die Live-Cloud umfasst dedizierten Support. Konfigurieren Sie auf /shop (ab 9.000 ₹/Jahr ohne Steuern). Nur dedizierter Support ohne Live-Synchronisierung.
+acct_live_min	von {price} · Dedizierter Support inklusive · Im Shop konfigurieren
+acct_support_only_detail	{price} · eigenständig – keine Live-Synchronisierung (nicht der Live-Cloud-Plan)
+acct_buy_support_only	Nur Support kaufen
+acct_remaining_after_support	Verbleibende Kosten für die Live-Cloud: {amount} (nicht genutzter dedizierter Support, der bereits bezahlt wurde, wird eingerechnet).
+acct_open_shop	Shop zum Konfigurieren öffnen
+shop_support_tied	Live-Cloud beinhaltet bereits dedizierten Support – nicht als separate Zeile hinzugefügt.
 acct_federated	Föderierte Anmeldung
 acct_err_invalid_email	Geben Sie eine gültige E-Mail-Adresse ein.
 acct_err_weak_password	Verwenden Sie ein Passwort mit mindestens 6 Zeichen.
@@ -249,7 +247,7 @@ acct_billing_off	Die Abrechnung ist in der Cloud-API noch nicht aktiviert.
 price_quote	Angebot
 price_per_year	₹{amount}/Jahr zzgl. Steuern
 acct_pay_received	Zahlung erhalten — Ihr Tarif wird aktualisiert…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Die Zahlung wurde durchgeführt, aber die Aktivierung des Plans ist fehlgeschlagen. Aktualisieren Sie es gleich oder versuchen Sie es erneut.
 acct_pay_declined	Zahlung abgelehnt oder fehlgeschlagen
 acct_pay_failed_detail	{detail}. Ihr Tarif wurde nicht geändert.
 acct_checkout_closed	Kasse geschlossen — keine Zahlung abgeschlossen. Ihr Tarif ist unverändert.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Für dieses Produkt sind noch keine Self-Service-Preise 
 shop_cart_cleared	Warenkorb geleert.
 plan_free_title	Für immer kostenlos
 plan_free_blurb	Das komplette lokale Produkt auf Ihren Geräten. Keine Cloud-Gebühr.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Live-Cloud
+plan_live_cloud_blurb	Kontingent und Synchronisierungsgeschwindigkeit konfigurieren. Dedizierter Support inklusive.
+plan_support_only_title	Nur dedizierter Support
+plan_support_only_blurb	Online-Support ohne Live-Synchronisierung – kein Add-on zur Live-Cloud. Gutschrift für ungenutzte Tage, wenn Sie die Cloud später hinzufügen.
 plan_custom_title	Individuell
 plan_custom_blurb	Vereinbartes Kontingent und Bandbreite. Das Angebot kann unter Steady oder über Priority liegen.
 lang_search_placeholder	{n} Sprachen durchsuchen…

@@ -1,4 +1,4 @@
-# Local DB only for Tabiyat cloud. API runs on the host (cargo run) or add an api service later.
+# Local DB + Mailpit for Tabiyat cloud. API runs on the host (scripts/dev-stack.sh tabiyat up, from the workspace root).
 services:
   db:
     image: postgres:16-alpine
@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: tabiyat_dev
       POSTGRES_DB: tabiyat_cloud
     ports:
-      - "5436:5432"
+      - "127.0.0.1:5436:5432"
     volumes:
       - tabiyat_cloud_pg:/var/lib/postgresql/data
     healthcheck:
@@ -16,6 +16,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: tabiyat-cloud-mailpit
+    ports:
+      # SMTP for the local API (MAIL_SMTP_URL=smtp://127.0.0.1:1028)
+      - "127.0.0.1:1028:1025"
+      # Web UI — open on LAN: http://<LAN_IP>:8028
+      - "127.0.0.1:8028:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
 volumes:
   tabiyat_cloud_pg:

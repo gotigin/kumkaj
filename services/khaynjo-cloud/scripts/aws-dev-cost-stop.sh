@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Prefer: ../../khaynjo-dev   (auto-idles AWS when you develop)
-# This script remains as a thin alias.
+# Pausing the live API is refused. This used to scale it to 0.
 set -euo pipefail
 cd "$(dirname "$0")"
 # shellcheck disable=SC1091

@@ -36,6 +36,11 @@
     .legal-nav { margin-top: 2rem; font-size: 0.9rem; }
     .legal-foot { margin-top: 0.75rem; font-size: 0.85rem; color: #6b4a3f; }
   </style>
+  <link rel="stylesheet" href="/css/auth-nav.css" />
+  <script src="/js/firebase-init.js" defer></script>
+  <script src="/js/auth-nav.js" defer></script>
+  <script src="/js/lang-nav.js" defer></script>
+  <script src="/js/site-i18n.js" defer></script>
 </head>
 <body>
   <p class="back"><a href="/">← Khaynjo</a></p>
@@ -46,7 +51,8 @@
     <li><a href="/v1/catalogue/public/templates/rajdhani/SOURCES.md">Rajdhani template photos — SOURCES.md</a></li>
   </ul>
   <p class="lede">World-parade dish photos used on this site ship with their own record beside the assets in the site build (<code>resources/dishes/world/SOURCES.md</code>).</p>
-  <p class="legal-nav"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a></p>
+  <p class="legal-nav topnav"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a> · <a href="/photo-credits">Photo credits</a> · <a href="/account" data-nav="login" data-i18n="account">Account</a></p>
   <p class="legal-foot">GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · CIN U62011GJ2026PTC179660 · <span style="white-space:nowrap">Udyam UDYAM-GJ-20-0301312&nbsp;·</span> <a href="mailto:support@gotigin.com">support@gotigin.com</a></p>
+  <script src="/js/local-links.js" defer></script>
 </body>
 </html>

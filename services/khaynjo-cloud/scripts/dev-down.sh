@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# Stop Khaynjo local/LAN cloud stack started by dev-up.sh (leaves Docker volumes).
+# Stop a Khaynjo local stack left running (same as ./khaynjo-dev stop). Stops only what the
+# stack started; Docker volumes (your dev data) are kept.
 set -euo pipefail
-cd "$(dirname "$0")/.."
-# shellcheck disable=SC1091
-source ./scripts/dev-lib.sh
-khaynjo_stop_pids
-# Keep Postgres + Mailpit data; stop containers so ports free.
-(cd "$KHAYNJO_CLOUD_ROOT" && docker compose stop) || true
-echo "Khaynjo local stack stopped (compose containers stopped; volumes kept)."
-echo "To remove containers: docker compose down"
+WS="$(cd "$(dirname "$0")/../../.." && pwd)"
+exec "$WS/scripts/dev-stack.sh" khaynjo down

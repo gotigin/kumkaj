@@ -207,20 +207,18 @@ shop_clear	Ürítés
 shop_checkout_hint	A fizetés előbb bejelentkezteti a Fiók oldalon, majd elindítja a fizetést.
 acct_billing_hint	Éves csomagok — az adót fizetéskor a fizetési szolgáltató számítja fel. A helyi használat örökre ingyenes marad. Az egyedi csomag árajánlat alapján (lehet a Steady alatt vagy a Priority felett).
 shop_cloud_plans	Felhőcsomagok
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kvóta (GB)
+shop_speed_label	Sebesség (Mbps)
+shop_books_id	Könyvek id
+shop_configure_hint	Szint: 1500 ₹ + 300 ₹/GB + 600 ₹/Mbps + 3000 ₹ támogatás (adó nélkül). Adó a pénztárnál.
+shop_live_line	Élő felhő · {gb} GB · {mbps} Mbps
+acct_configure_hint	Az élő felhő dedikált támogatást tartalmaz. Konfigurálás a /shop-n (évente 9000 ₹ adó nélkül). Csak a dedikált támogatás érhető el élő szinkronizálás nélkül.
+acct_live_min	a {price}-től · dedikált támogatás tartalmazza · konfigurálás a Shopban
+acct_support_only_detail	{price} · önálló – nincs élő szinkronizálás (nem az élő felhőcsomag)
+acct_buy_support_only	Csak támogatást vásároljon
+acct_remaining_after_support	Az élő felhőért fizetendő összeg: {amount} (a már kifizetett, fel nem használt dedikált támogatás beleszámít).
+acct_open_shop	Nyissa meg a boltot a konfiguráláshoz
+shop_support_tied	Az élő felhő már tartalmaz dedikált támogatást – nincs külön sorként hozzáadva.
 acct_federated	Összevont bejelentkezés
 acct_err_invalid_email	Adjon meg érvényes e-mail-címet.
 acct_err_weak_password	Legalább 6 karakteres jelszót használjon.
@@ -249,7 +247,7 @@ acct_billing_off	A számlázás még nincs bekapcsolva a felhő API-ban.
 price_quote	Árajánlat
 price_per_year	₹{amount}/év adó nélkül
 acct_pay_received	A fizetés beérkezett — frissítjük az előfizetését…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	A fizetés megtörtént, de a terv aktiválása nem sikerült. Frissítsen egy pillanat alatt, vagy próbálja újra.
 acct_pay_declined	A fizetést elutasították, vagy sikertelen volt
 acct_pay_failed_detail	{detail}. Az előfizetése nem változott.
 acct_checkout_closed	A fizetés bezárult — nem történt fizetés. Az előfizetése változatlan.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Ehhez a termékhez még nincsenek közzétéve az önkis
 shop_cart_cleared	A kosár kiürítve.
 plan_free_title	Örökre ingyenes
 plan_free_blurb	A teljes helyi termék az Ön eszközein. Felhődíj nélkül.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Élő felhő
+plan_live_cloud_blurb	Konfigurálja a kvótát és a szinkronizálási sebességet. Dedikált támogatást tartalmaz.
+plan_support_only_title	Csak dedikált támogatás
+plan_support_only_blurb	Online támogatás élő szinkronizálás nélkül – nem kiegészítő az élő felhőhöz. Fel nem használt napok jóváírása, ha később hozzáadja a felhőt.
 plan_custom_title	Egyedi
 plan_custom_blurb	Egyeztetett kvóta és sávszélesség. Az ajánlat lehet a Steady alatt vagy a Priority felett.
 lang_search_placeholder	Keresés {n} nyelv között…

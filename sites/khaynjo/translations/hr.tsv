@@ -207,20 +207,18 @@ shop_clear	Isprazni
 shop_checkout_hint	Blagajna vas najprije prijavi na račun, a zatim pokreće plaćanje.
 acct_billing_hint	Godišnji paketi — porez dodaje platni pristupnik pri plaćanju. Lokalna upotreba ostaje zauvijek besplatna. Po mjeri je ponuda (može biti ispod Steadyja ili iznad Priorityja).
 shop_cloud_plans	Paketi u oblaku
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kvota (GB)
+shop_speed_label	Brzina (Mbps)
+shop_books_id	ID knjige
+shop_configure_hint	Minimalno ₹1.500 + ₹300/GB + ₹600/Mbps + podrška ₹3.000 uključeno (bez poreza). Porez pri naplati.
+shop_live_line	Uživo oblak · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live cloud uključuje namjensku podršku. Konfigurirajte na /shop (od 9.000 ₹/god bez poreza). Samo namjenska podrška je bez live sinkronizacije.
+acct_live_min	od {price} · uključena posvećena podrška · konfiguriraj u Trgovini
+acct_support_only_detail	{price} · samostalno — bez sinkronizacije uživo (nije plan za uživo u oblaku)
+acct_buy_support_only	Kupite samo podršku
+acct_remaining_after_support	Preostalo za plaćanje za live cloud: {amount} (neiskorištena namjenska podrška koja je već plaćena je uračunata).
+acct_open_shop	Otvorite trgovinu za konfiguraciju
+shop_support_tied	Live cloud već uključuje posvećenu podršku — nije dodana kao zasebna stavka.
 acct_federated	Federirana prijava
 acct_err_invalid_email	Unesite valjanu adresu e-pošte.
 acct_err_weak_password	Upotrijebite lozinku od najmanje 6 znakova.
@@ -249,7 +247,7 @@ acct_billing_off	Naplata još nije uključena u API-ju oblaka.
 price_quote	Ponuda
 price_per_year	₹{amount}/god. bez poreza
 acct_pay_received	Plaćanje primljeno — osvježavamo vaš paket…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Plaćanje je prošlo, ali aktivacija plana nije uspjela. Osvježite za trenutak ili pokušajte ponovno.
 acct_pay_declined	Plaćanje je odbijeno ili nije uspjelo
 acct_pay_failed_detail	{detail}. Vaš paket nije promijenjen.
 acct_checkout_closed	Blagajna zatvorena — plaćanje nije dovršeno. Vaš paket je nepromijenjen.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Cijene za samostalnu kupnju ovog proizvoda još nisu obj
 shop_cart_cleared	Košarica je ispražnjena.
 plan_free_title	Zauvijek besplatno
 plan_free_blurb	Cijeli lokalni proizvod na vašim uređajima. Bez naknade za oblak.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Živi oblak
+plan_live_cloud_blurb	Konfigurirajte kvotu i brzinu sinkronizacije. Uključena je posvećena podrška.
+plan_support_only_title	Isključivo posvećena podrška
+plan_support_only_blurb	Online podrška bez sinkronizacije uživo — nije dodatak za live cloud. Kredit za neiskorištene dane ako kasnije dodate cloud.
 plan_custom_title	Po mjeri
 plan_custom_blurb	Dogovorena kvota i propusnost. Ponuda može biti ispod Steadyja ili iznad Priorityja.
 lang_search_placeholder	Pretražite {n} jezika…

@@ -280,8 +280,7 @@
         "oAuthBrandDisplayName": "Tabiyat",
         "supportEmail": "support@gotigin.com",
         "authorizedRedirectUris": [
-          "https://tabiyat.shop/__/auth/handler",
-          "https://tabiyat-shop.firebaseapp.com/__/auth/handler"
+          "https://tabiyat.shop/__/auth/handler"
         ]
       }
     }

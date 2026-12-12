@@ -207,20 +207,18 @@ shop_clear	Hreinsa
 shop_checkout_hint	Við frágang kaupa skráirðu þig fyrst inn á Aðgangur og svo hefst greiðslan.
 acct_billing_hint	Árlegar áskriftir — greiðslugáttin bætir skattinum við við greiðslu. Staðbundin notkun er ókeypis að eilífu. Sérsniðin áskrift er eftir tilboði (getur verið undir Steady eða yfir Priority).
 shop_cloud_plans	Skýjaáskriftir
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kvóti (GB)
+shop_speed_label	Hraði (Mbps)
+shop_books_id	Bækur auðkenni
+shop_configure_hint	Hæð ₹1.500 + ₹300/GB + ₹600/Mbps + stuðningur ₹3.000 innifalinn (fyrir utan skatta). Skattur við kassa.
+shop_live_line	Lifandi ský · {gb} GB · {mbps} Mbps
+acct_configure_hint	Lifandi ský inniheldur sérstakan stuðning. Stilla á /shop (frá 9.000 INR/ári án skatts). Einungis sérstakur stuðningur er án samstillingar í beinni.
+acct_live_min	frá {price} · hollur stuðningur innifalinn · stilla á Shop
+acct_support_only_detail	{price} · sjálfstætt – engin samstilling í beinni (ekki skýjaáætlun í beinni)
+acct_buy_support_only	Kaupa aðeins stuðning
+acct_remaining_after_support	Eftir að borga fyrir lifandi ský: {amount} (ónotaður hollur stuðningur sem þegar hefur verið greiddur er talinn með).
+acct_open_shop	Opnaðu búð til að stilla
+shop_support_tied	Lifandi ský inniheldur nú þegar sérstakan stuðning - ekki bætt við sem sérstaka línu.
 acct_federated	Sambandsinnskráning
 acct_err_invalid_email	Sláðu inn gilt netfang.
 acct_err_weak_password	Notaðu lykilorð með minnst 6 stöfum.
@@ -249,7 +247,7 @@ acct_billing_off	Greiðslur eru ekki enn virkar í skýja-API-inu.
 price_quote	Tilboð
 price_per_year	₹{amount}/ár án skatta
 acct_pay_received	Greiðsla móttekin — uppfærum áskriftina þína…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Greiðsla gekk í gegn en ekki tókst að virkja áætlunina. Endurnýjaðu eftir augnablik eða reyndu aftur.
 acct_pay_declined	Greiðslu var hafnað eða hún mistókst
 acct_pay_failed_detail	{detail}. Áskriftinni þinni var ekki breytt.
 acct_checkout_closed	Greiðslusíðu lokað — engin greiðsla kláruð. Áskriftin þín er óbreytt.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Sjálfsafgreiðsluverð hafa ekki verið birt fyrir þes
 shop_cart_cleared	Karfan tæmd.
 plan_free_title	Ókeypis að eilífu
 plan_free_blurb	Öll staðbundna varan á tækjunum þínum. Ekkert skýjagjald.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Lifandi ský
+plan_live_cloud_blurb	Stilltu kvóta og samstillingarhraða. Sérstakur stuðningur innifalinn.
+plan_support_only_title	Eingöngu sérstakur stuðningur
+plan_support_only_blurb	Stuðningur á netinu án samstillingar í beinni - ekki viðbót við lifandi ský. Ónotuð daga inneign ef þú bætir við skýi síðar.
 plan_custom_title	Sérsniðið
 plan_custom_blurb	Umsaminn kvóti og bandbreidd. Tilboðið getur verið undir Steady eða yfir Priority.
 lang_search_placeholder	Leita í {n} tungumálum…

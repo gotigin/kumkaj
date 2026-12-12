@@ -25,6 +25,12 @@ lan_ip() {
   esac
 }
 
+# A port already in use is refused before any build.
+if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
+  echo "error: port $PORT is already in use (another preview of this site?) — stop that first" >&2
+  exit 1
+fi
+
 cd "$ROOT"
 cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
   wasm --no-threads build -p khaynjo-site "$@"
@@ -45,4 +51,21 @@ echo "    http://127.0.0.1:${PORT}/"
 [[ -n "${LAN:-}" ]] && echo "    http://${LAN}:${PORT}/  ← LAN"
 echo "    Hard-refresh if an old tab still looks cached."
 echo "    Edit → re-run this script (no live wasm hot-reload on this path)."
-exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 0.0.0.0 --port "$PORT"
+# Dev = complete local: this site's Firebase Auth Emulator (and product API/DB/Mailpit)
+# via scripts/dev-stack.sh runs while this server does; pages served here sign in only there
+# and load no Analytics. When this script stops (Ctrl+C, or a TERM to it), it stops only what
+# its own start started — an emulator that was already running keeps running.
+# DEV_STACK=0 serves the files alone (then nothing can sign in).
+if [[ "${DEV_STACK:-1}" != "0" ]]; then
+  mkdir -p "$SITE/.dev"
+  STACK_RECORD="$SITE/.dev/started-by-$$"
+  : > "$STACK_RECORD"
+  trap '"$ROOT/scripts/dev-stack.sh" khaynjo stop-recorded "$STACK_RECORD"; rm -f "$STACK_RECORD"' EXIT
+  trap 'exit 130' INT TERM
+  DEV_STACK_RECORD="$STACK_RECORD" "$ROOT/scripts/dev-stack.sh" khaynjo up
+fi
+# The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it and the stack.
+cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 0.0.0.0 --port "$PORT" &
+SERVER=$!
+trap 'kill -TERM "$SERVER" 2>/dev/null || true; exit 130' INT TERM
+wait "$SERVER"

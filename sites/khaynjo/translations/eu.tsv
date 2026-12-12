@@ -207,20 +207,18 @@ shop_clear	Hustu
 shop_checkout_hint	Ordaintzean, lehenik Kontua atalean hasten duzu saioa, eta gero ordainketa hasten da.
 acct_billing_hint	Urteko planak — ordainbideak gehitzen ditu zergak ordaintzean. Tokiko erabilera doan geratzen da betiko. Plan pertsonalizatua aurrekontu bidez (Steady baino merkeagoa edo Priority baino garestiagoa izan daiteke).
 shop_cloud_plans	Hodeiko planak
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kuota (GB)
+shop_speed_label	Abiadura (Mbps)
+shop_books_id	Liburuen id
+shop_configure_hint	Solairua 1.500 ₹ + 300 ₹/GB + 600 ₹/Mbps + laguntza 3.000 ₹ barne (zergetatik kanpo). Zerga ordainketan.
+shop_live_line	Zuzeneko hodeia · {gb} GB · {mbps} Mbps
+acct_configure_hint	Zuzeneko hodeiak laguntza dedikatua dauka. Konfiguratu /shop-n (9.000 ₹/urteko zergak kanpo). Laguntza dedikatua soilik zuzeneko sinkronizaziorik gabe dago.
+acct_live_min	{price}-tik · laguntza dedikatua barne · konfiguratu dendan
+acct_support_only_detail	{price} · autonomoa — zuzeneko sinkronizaziorik ez (ez da zuzeneko hodeiko plana)
+acct_buy_support_only	Erosi laguntza soilik
+acct_remaining_after_support	Zuzeneko hodeian ordaintzeko falta dena: {amount} (erabiltzen ez den laguntza dedikatua dagoeneko ordainduta dago).
+acct_open_shop	Ireki denda konfiguratzeko
+shop_support_tied	Zuzeneko hodeiak laguntza dedikatua dauka dagoeneko, ez da lerro bereizi gisa gehitu.
 acct_federated	Saio-hasiera federatua
 acct_err_invalid_email	Idatzi baliozko helbide elektroniko bat.
 acct_err_weak_password	Erabili gutxienez 6 karaktereko pasahitz bat.
@@ -249,7 +247,7 @@ acct_billing_off	Fakturazioa ez dago oraindik gaituta hodeiko APIan.
 price_quote	Aurrekontua
 price_per_year	₹{amount}/urtean zergarik gabe
 acct_pay_received	Ordainketa jaso da — zure plana eguneratzen…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Ordainketa egin zen, baina huts egin zuen plana aktibatu. Freskatu une batean edo saiatu berriro.
 acct_pay_declined	Ordainketa ukatu egin da edo huts egin du
 acct_pay_failed_detail	{detail}. Zure plana ez da aldatu.
 acct_checkout_closed	Erosketa itxi da — ez da ordainketarik egin. Zure plana ez da aldatu.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Produktu honen autozerbitzuko prezioak ez dira argitarat
 shop_cart_cleared	Saskia hustu da.
 plan_free_title	Doan betiko
 plan_free_blurb	Tokiko produktu osoa zure gailuetan. Hodei-kuotarik ez.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Zuzeneko hodeia
+plan_live_cloud_blurb	Konfiguratu kuota eta sinkronizazio abiadura. Laguntza dedikatua barne.
+plan_support_only_title	Laguntza dedikatua soilik
+plan_support_only_blurb	Lineako laguntza zuzeneko sinkronizaziorik gabe, ez zuzeneko hodeirako gehigarri bat. Erabili gabeko eguneko saldoa geroago hodeia gehitzen baduzu.
 plan_custom_title	Pertsonalizatua
 plan_custom_blurb	Adostutako kuota eta banda-zabalera. Aurrekontua Steady baino txikiagoa edo Priority baino handiagoa izan daiteke.
 lang_search_placeholder	Bilatu {n} hizkuntzen artean…

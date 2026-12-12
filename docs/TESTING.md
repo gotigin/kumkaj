@@ -47,9 +47,10 @@ These are OK **only** when clearly scoped and never mistaken for full product pr
 | --- | --- | --- |
 | Mock billing / `BILLING_ALLOW_MOCK=1` | Local Docker smoke | Stay off AWS / public Hosting; output must say **mock-only** |
 | `DEV_AUTH_BYPASS` | Debug builds + API-only local smoke | Never on AWS / release; **not** for account-UI product paths |
-| Firebase **Auth Emulator** | Local isolated site+API E2E | Inject `__KUMKAJ_AUTH_EMULATOR__`; never mix with production Auth / Hosting |
+| Firebase **Auth Emulator** | Every local page and local cloud API (dev = complete local) | Started by the site's `preview-web.sh` (`scripts/dev-stack.sh <site> up`; one per product: kumkaj 9110, moklanjo 9111, khaynjo 9112, kirano 9113, tabiyat 9114). A page served from this machine or the LAN picks it by its own address (`sites/_shared/client/dev-mode.js`) — no injection; the real domain never uses it. `scripts/check-dev-prod-split.sh` guards this |
+| App **development builds** (`cfg(kumkaj_dev)`) | Every local app run and test: `dev.sh` / `cargo <app>-dev`, `android-dev.sh`, `windows-dev.sh` (dev), `cargo test` | Talk only to the local stack (`apps/<app>/src/endpoints.rs`): the product's Auth Emulator, local cloud API and site preview on `KUMKAJ_DEV_HOST` (loopback or LAN only); Khaynjo's WhatsApp dead-ends locally; a saved production session counts as signed out. Release packages never point at a local address. Start the stack first (`./sites/<app>/scripts/preview-web.sh`). `scripts/check-dev-prod-split.sh` guards it; the endpoint and session-origin tests run in both builds: `cargo test -p kumkaj-<app> --lib -- endpoints session_origin`, again with `KUMKAJ_ENV=production` |
 | Paddle **sandbox** overlay | Local/LAN pay/cancel/decline (`./khaynjo-dev`) | Activation via `/v1/billing/confirm` (no ngrok); leave `api.*` webhooks alone; do not keep ECS warm for this |
-| Mailpit (`MAIL_SMTP_URL`) | Local plan-confirmation mail | Not SES; UI `:8025` |
+| Mailpit (`MAIL_SMTP_URL`) | Local plan-confirmation mail | Not SES (a debug build never sends through SES); UI khaynjo `:8025`, moklanjo `:8026`, kirano `:8027`, tabiyat `:8028` |
 | UI smoke on Xvfb | Automated desk flows | Fail on real stalls / wrong UI; no “pid alive = pass” |
 | Product cert tiers | Ship gates | See `product-cert.sh` / DEV.md — do not skip store tiers casually |
 

@@ -1,23 +1,21 @@
 //! Firebase Auth for the Kirano app via Identity Toolkit REST.
 //!
-//! Same project as https://kirano.shop/account (`sites/kirano/client/firebase-init.js`).
+//! Same project as the site's /account page (`sites/kirano/client/firebase-init.js`).
 //! Email register / sign-in / forgot / refresh. Federated providers open the
-//! website (no in-app OAuth popup in Makepad).
+//! website (no in-app OAuth popup in Makepad). Where it all goes — production,
+//! or the local Auth Emulator in a development build — is `crate::endpoints`.
 
+use crate::endpoints;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Public web API key (Firebase Console → Project settings). Not a secret.
+/// The Auth Emulator a development build talks to accepts any key.
 pub const FIREBASE_API_KEY: &str = "AIzaSyD7Bn0dxBBjuUge8MX3JEXjAW8Dx5T0vyQ";
 pub const FIREBASE_PROJECT_ID: &str = "kirano-shop";
 pub const FIREBASE_AUTH_DOMAIN: &str = "kirano.shop";
-pub const ACCOUNT_WEB_URL: &str = "https://kirano.shop/account";
-pub const SHOP_WEB_URL: &str = "https://kirano.shop/shop";
-
-const IDENTITY_BASE: &str = "https://identitytoolkit.googleapis.com/v1";
-const SECURE_TOKEN_BASE: &str = "https://securetoken.googleapis.com/v1";
 
 const SECRET_FILE: &str = "cloud_auth.secret";
 
@@ -30,6 +28,13 @@ pub struct AuthSession {
     pub refresh_token: String,
     /// Unix seconds when `id_token` is expected to expire.
     pub expires_at: u64,
+    /// The Auth this session came from (`endpoints::session_origin`:
+    /// `<env>|<identity base>`), written whenever it is saved. A saved session
+    /// from another origin counts as signed out — never sent, refreshed or
+    /// synced. Empty in files from before 2026-12-10, when every build talked
+    /// to production: those count as production's.
+    #[serde(default)]
+    pub origin: String,
 }
 
 #[derive(Deserialize)]
@@ -89,6 +94,7 @@ fn session_from_sign_in(r: SignInResponse) -> AuthSession {
         id_token: r.id_token,
         refresh_token: r.refresh_token,
         expires_at: expires_at_from_in(&r.expires_in),
+        origin: endpoints::session_origin(),
     }
 }
 
@@ -156,7 +162,7 @@ pub fn sign_up_email(email: &str, password: &str) -> Result<AuthSession, String>
     if password.len() < 6 {
         return Err("Use a password with at least 6 characters.".into());
     }
-    let url = format!("{IDENTITY_BASE}/accounts:signUp?key={FIREBASE_API_KEY}");
+    let url = format!("{}/accounts:signUp?key={FIREBASE_API_KEY}", endpoints::identity_base());
     let body = serde_json::json!({
         "email": email,
         "password": password,
@@ -174,7 +180,10 @@ pub fn sign_in_email(email: &str, password: &str) -> Result<AuthSession, String>
     if password.is_empty() {
         return Err("Enter your password.".into());
     }
-    let url = format!("{IDENTITY_BASE}/accounts:signInWithPassword?key={FIREBASE_API_KEY}");
+    let url = format!(
+        "{}/accounts:signInWithPassword?key={FIREBASE_API_KEY}",
+        endpoints::identity_base()
+    );
     let body = serde_json::json!({
         "email": email,
         "password": password,
@@ -216,7 +225,7 @@ pub fn continue_email(
 }
 
 pub fn update_display_name(id_token: &str, display_name: &str) -> Result<AuthSession, String> {
-    let url = format!("{IDENTITY_BASE}/accounts:update?key={FIREBASE_API_KEY}");
+    let url = format!("{}/accounts:update?key={FIREBASE_API_KEY}", endpoints::identity_base());
     let body = serde_json::json!({
         "idToken": id_token,
         "displayName": display_name,
@@ -227,7 +236,7 @@ pub fn update_display_name(id_token: &str, display_name: &str) -> Result<AuthSes
 }
 
 pub fn send_email_verification(id_token: &str) -> Result<(), String> {
-    let url = format!("{IDENTITY_BASE}/accounts:sendOobCode?key={FIREBASE_API_KEY}");
+    let url = format!("{}/accounts:sendOobCode?key={FIREBASE_API_KEY}", endpoints::identity_base());
     let body = serde_json::json!({
         "requestType": "VERIFY_EMAIL",
         "idToken": id_token,
@@ -242,7 +251,7 @@ pub fn send_password_reset(email: &str) -> Result<(), String> {
     if email.is_empty() {
         return Err("Enter an email address.".into());
     }
-    let url = format!("{IDENTITY_BASE}/accounts:sendOobCode?key={FIREBASE_API_KEY}");
+    let url = format!("{}/accounts:sendOobCode?key={FIREBASE_API_KEY}", endpoints::identity_base());
     let body = serde_json::json!({
         "requestType": "PASSWORD_RESET",
         "email": email,
@@ -261,7 +270,7 @@ pub fn send_password_reset(email: &str) -> Result<(), String> {
 }
 
 pub fn refresh_id_token(refresh_token: &str) -> Result<AuthSession, String> {
-    let url = format!("{SECURE_TOKEN_BASE}/token?key={FIREBASE_API_KEY}");
+    let url = format!("{}/token?key={FIREBASE_API_KEY}", endpoints::secure_token_base());
     let form = format!(
         "grant_type=refresh_token&refresh_token={}",
         urlencoding_minimal(refresh_token)
@@ -285,6 +294,7 @@ pub fn refresh_id_token(refresh_token: &str) -> Result<AuthSession, String> {
         id_token: r.id_token,
         refresh_token: r.refresh_token,
         expires_at: expires_at_from_in(&r.expires_in),
+        origin: endpoints::session_origin(),
     })
 }
 
@@ -323,10 +333,27 @@ pub fn secret_path(db_path: &Path) -> PathBuf {
         .join(SECRET_FILE)
 }
 
+/// The session saved beside the books — `None` (signed out) when there is
+/// none, or when it came from another Auth than this build's
+/// ([`origin_accepts`]): a development build never sends, refreshes or syncs
+/// a production session, nor a release build a local one.
 pub fn load_session(db_path: &Path) -> Option<AuthSession> {
     let path = secret_path(db_path);
     let raw = fs::read_to_string(&path).ok()?;
-    serde_json::from_str(&raw).ok()
+    let session: AuthSession = serde_json::from_str(&raw).ok()?;
+    origin_accepts(&session.origin, &endpoints::session_origin()).then_some(session)
+}
+
+/// May a session saved with `saved` (its origin) be used by a build whose
+/// origin is `current`? Only the same one. A session saved before origins
+/// were kept (empty) counts as production's: every build until 2026-12-10
+/// talked to production, so a release build keeps its users signed in and a
+/// development build leaves those sessions alone.
+pub fn origin_accepts(saved: &str, current: &str) -> bool {
+    match saved.trim() {
+        "" => current.starts_with("production|"),
+        saved => saved == current,
+    }
 }
 
 pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String> {
@@ -334,7 +361,12 @@ pub fn save_session(db_path: &Path, session: &AuthSession) -> Result<(), String>
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    let raw = serde_json::to_string_pretty(session).map_err(|e| e.to_string())?;
+    // Always this build's origin: the session was made against this build's Auth.
+    let stamped = AuthSession {
+        origin: endpoints::session_origin(),
+        ..session.clone()
+    };
+    let raw = serde_json::to_string_pretty(&stamped).map_err(|e| e.to_string())?;
     let tmp = path.with_extension("secret.tmp");
     fs::write(&tmp, raw).map_err(|e| e.to_string())?;
     fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
@@ -347,12 +379,12 @@ pub fn clear_session(db_path: &Path) {
 
 /// Open the product `/account` page for Google / Microsoft / GitHub / phone.
 pub fn open_account_in_browser() -> Result<(), String> {
-    open_url(ACCOUNT_WEB_URL)
+    open_url(endpoints::account_url())
 }
 
 /// Cloud plan shop (cart + checkout via /account).
 pub fn open_shop_in_browser() -> Result<(), String> {
-    open_url(SHOP_WEB_URL)
+    open_url(endpoints::shop_url())
 }
 
 pub fn open_url(url: &str) -> Result<(), String> {
@@ -383,7 +415,10 @@ pub fn open_url(url: &str) -> Result<(), String> {
     #[cfg(target_os = "android")]
     {
         let _ = url;
-        return Err("Open https://kirano.shop/account in a browser for Google and other methods.".into());
+        return Err(format!(
+            "Open {} in a browser for Google and other methods.",
+            endpoints::account_url()
+        ));
     }
     #[allow(unreachable_code)]
     Err("Cannot open a browser on this device.".into())
@@ -461,6 +496,7 @@ mod tests {
             id_token: "id".into(),
             refresh_token: "ref".into(),
             expires_at: 99,
+            origin: String::new(),
         };
         save_session(&db, &session).unwrap();
         let loaded = load_session(&db).unwrap();
@@ -502,5 +538,131 @@ mod lock_sign_in_tests {
         for (linked, owner) in [("", false), ("owner-uid", false), ("owner-uid", true)] {
             assert_eq!(lock_sign_in(true, linked, "owner-uid", owner), LockSignIn::AccountOnly);
         }
+    }
+}
+#[cfg(test)]
+mod session_origin_tests {
+    //! A saved session is only used by a build that talks to the Auth it came
+    //! from (owner rule 2026-12-10: development = complete local, release =
+    //! complete production). Holds in both kinds of build:
+    //! `cargo test -p kumkaj-kirano --lib session_origin`, and the same with
+    //! `KUMKAJ_ENV=production`.
+    use super::*;
+    use crate::endpoints::{Build, BUILD};
+
+    const LOCAL: &str = "development|http://127.0.0.1:9/identitytoolkit";
+    const OTHER_LAN_HOST: &str = "development|http://192.168.1.5:9/identitytoolkit";
+    const PRODUCTION: &str = "production|https://auth.example/v1";
+
+    fn books() -> (PathBuf, PathBuf) {
+        let dir = crate::test_dirs::run_root()
+            .join(format!("cloud_auth_origin_{}", crate::domain::new_id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("books.sqlite3");
+        std::fs::write(&db, b"").unwrap();
+        (dir, db)
+    }
+
+    fn signed_in() -> AuthSession {
+        AuthSession {
+            local_id: "uid-1".into(),
+            email: None,
+            display_name: None,
+            id_token: "id".into(),
+            refresh_token: "refresh".into(),
+            expires_at: 99,
+            origin: String::new(),
+        }
+    }
+
+    /// The file as some build wrote it; `None`: as builds before 2026-12-10 did.
+    fn saved_by(origin: Option<&str>) -> String {
+        let mut file = serde_json::json!({
+            "local_id": "uid-1",
+            "email": null,
+            "display_name": null,
+            "id_token": "id",
+            "refresh_token": "refresh",
+            "expires_at": 99u64,
+        });
+        if let Some(origin) = origin {
+            file["origin"] = origin.into();
+        }
+        file.to_string()
+    }
+
+    /// An origin that is not this build's.
+    fn another_builds() -> &'static str {
+        match BUILD {
+            Build::Development => PRODUCTION,
+            Build::Production => LOCAL,
+        }
+    }
+
+    #[test]
+    fn session_origin_only_the_same_auth_is_accepted() {
+        let here = endpoints::session_origin();
+        assert!(origin_accepts(&here, &here));
+        assert!(origin_accepts(&format!(" {here} "), &here));
+        assert!(!origin_accepts(another_builds(), &here));
+        assert!(!origin_accepts(PRODUCTION, LOCAL));
+        assert!(!origin_accepts(LOCAL, PRODUCTION));
+        // Another dev machine's emulator is another Auth.
+        assert!(!origin_accepts(LOCAL, OTHER_LAN_HOST));
+        // From before origins were kept: production's.
+        assert!(origin_accepts("", PRODUCTION));
+        assert!(!origin_accepts("", LOCAL));
+        assert!(!origin_accepts("  ", LOCAL));
+    }
+
+    #[test]
+    fn session_origin_is_written_with_every_save() {
+        let (dir, db) = books();
+        // Whatever the value in hand says: it was made against this build's Auth.
+        let made = AuthSession {
+            origin: another_builds().into(),
+            ..signed_in()
+        };
+        save_session(&db, &made).unwrap();
+        let file: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(secret_path(&db)).unwrap()).unwrap();
+        assert_eq!(file["origin"], endpoints::session_origin());
+        assert_eq!(load_session(&db).map(|s| s.origin), Some(endpoints::session_origin()));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn session_origin_of_another_auth_counts_as_signed_out() {
+        let (dir, db) = books();
+        for origin in [another_builds(), OTHER_LAN_HOST, PRODUCTION, LOCAL] {
+            let file = saved_by(Some(origin));
+            std::fs::write(secret_path(&db), &file).unwrap();
+            if origin == endpoints::session_origin() {
+                continue;
+            }
+            assert!(
+                load_session(&db).is_none(),
+                "a {} build used a session from {origin}",
+                BUILD.name()
+            );
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn session_origin_missing_counts_as_production() {
+        let (dir, db) = books();
+        std::fs::write(secret_path(&db), saved_by(None)).unwrap();
+        let loaded = load_session(&db);
+        match BUILD {
+            Build::Development => {
+                assert!(loaded.is_none(), "a development build used a session made against production")
+            }
+            Build::Production => {
+                let session = loaded.expect("a release build signed its users out on update");
+                assert_eq!(session.local_id, "uid-1");
+            }
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

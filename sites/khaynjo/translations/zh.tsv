@@ -207,20 +207,18 @@ shop_clear	清空
 shop_checkout_hint	结账会先在“账户”页为您登录，然后开始付款。
 acct_billing_hint	年度套餐——结账时由支付网关计税。本地使用永久免费。定制方案需报价（可能低于 Steady，也可能高于 Priority）。
 shop_cloud_plans	云套餐
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	配额（GB）
+shop_speed_label	速度（Mbps）
+shop_books_id	书籍编号
+shop_configure_hint	底价 1,500 卢比 + 300 卢比/GB + 600 卢比/Mbps + 支持 3,000 卢比（不含税）。结账时缴税。
+shop_live_line	直播云·{gb} GB·{mbps} Mbps
+acct_configure_hint	实时云包括专门的支持。在 /shop 上配置（每年 9,000 卢比起，不含税）。仅提供专用支持，不提供实时同步。
+acct_live_min	来自 {price} · 包括专门支持 · 在商店进行配置
+acct_support_only_detail	{price} · 独立 — 无实时同步（不是实时云计划）
+acct_buy_support_only	仅购买支持
+acct_remaining_after_support	剩余的实时云费用：{amount}（已支付的未使用的专用支持也计算在内）。
+acct_open_shop	开店配置
+shop_support_tied	Live Cloud 已经包含了专门的支持，而不是作为单独的产品线添加。
 acct_federated	联合登录
 acct_err_invalid_email	请输入有效的邮箱地址。
 acct_err_weak_password	密码至少需要 6 个字符。
@@ -249,7 +247,7 @@ acct_billing_off	云 API 尚未启用计费。
 price_quote	报价
 price_per_year	₹{amount}/年（不含税）
 acct_pay_received	已收到付款——正在刷新您的套餐…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	付款已完成，但激活计划失败。请稍后刷新或重试。
 acct_pay_declined	付款被拒或失败
 acct_pay_failed_detail	{detail}。您的套餐未变更。
 acct_checkout_closed	结账已关闭——未完成付款。您的套餐保持不变。
@@ -289,10 +287,10 @@ shop_prices_unpublished	该产品尚未公布自助购买价格。请索取定�
 shop_cart_cleared	购物车已清空。
 plan_free_title	永久免费
 plan_free_blurb	您设备上的完整本地产品。无云服务费。
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	直播云
+plan_live_cloud_blurb	配置配额和同步速度。包括专门支持。
+plan_support_only_title	仅提供专用支持
+plan_support_only_blurb	无需实时同步的在线支持 - 不是实时云的附加组件。如果您稍后添加云，则会获得未使用的天数积分。
 plan_custom_title	定制
 plan_custom_blurb	按约定的配额和带宽。报价可能低于 Steady，也可能高于 Priority。
 lang_search_placeholder	搜索 {n} 种语言…

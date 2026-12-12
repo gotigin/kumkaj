@@ -352,8 +352,7 @@
         "oAuthBrandDisplayName": "Khaynjo",
         "supportEmail": "support@gotigin.com",
         "authorizedRedirectUris": [
-          "https://khaynjo.com/__/auth/handler",
-          "https://khaynjo-2b2a2.firebaseapp.com/__/auth/handler"
+          "https://khaynjo.com/__/auth/handler"
         ]
       }
     }

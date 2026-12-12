@@ -47,6 +47,10 @@ for arg in "$@"; do
   esac
 done
 
+# Dev = complete local, deploy = complete production: refuse to deploy if the local/production
+# switch is broken (scripts/check-dev-prod-split.sh — static, no network; also run on --dry-run).
+"$ROOT/scripts/check-dev-prod-split.sh"
+
 
 # Firebase Hosting uploads burn quota — require owner approval (docs/WEBSITES.md).
 # shellcheck source=../../../scripts/require-firebase-deploy-approval.sh
@@ -209,6 +213,7 @@ TMP="$OUT/index.html.tmp"
 HEAD_INJECT="$(sed -e "s|__BUILD_ID__|$BUILD_ID|g" -e "s|__PREVIEW_URL__|$PREVIEW_URL|g" "$SITE/shell/head.html")"
 BODY_INJECT='        <link rel="stylesheet" href="./css/auth-nav.css?v='"$BUILD_ID"'">
         <script src="./js/lang-nav.js?v='"$BUILD_ID"'" defer></script>
+        <script src="./js/auth-nav.js?v='"$BUILD_ID"'" defer></script>
         <noscript><p>Tabiyat — pharmacy counter OS. Cloud plans (ex-tax/yr): Free forever ₹0 · Steady ₹6,000 · Swift ₹14,000 · Priority ₹28,000 · Custom quote — <a href="/shop">/shop</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cancellation">Cancellation</a></p></noscript>
     </body>'
 BODY_INJECT='        <script src="./js/firebase-init.js?v='"$BUILD_ID"'" defer></script>

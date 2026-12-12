@@ -207,20 +207,18 @@ shop_clear	ᱥᱟᱯᱷᱟ ᱢᱮ
 shop_checkout_hint	ᱪᱮᱠᱟᱣᱴ ᱟᱢ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱫᱟᱢᱟ, ᱛᱟᱭᱚᱢ ᱛᱮ ᱴᱟᱠᱟ ᱮᱢ ᱮᱦᱚᱵᱟ᱾
 acct_billing_hint	ᱥᱮᱨᱢᱟ ᱥᱮᱨᱢᱟ ᱯᱞᱟᱱ — ᱪᱮᱠᱟᱣᱴ ᱨᱮ ᱜᱮᱴᱣᱮ ᱴᱮᱠᱥ ᱥᱮᱞᱮᱫᱟ᱾ ᱞᱚᱠᱟᱞ ᱵᱮᱵᱷᱟᱨ ᱡᱚᱛᱚ ᱚᱠᱛᱚ ᱜᱚᱱᱚᱝ ᱵᱮᱜᱚᱨ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱠᱟᱥᱴᱚᱢ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱠᱳᱴᱮᱥᱚᱱ (Steady ᱠᱷᱚᱱ ᱠᱚᱢ ᱥᱮ Priority ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ)᱾
 shop_cloud_plans	ᱠᱞᱟᱣᱩᱰ ᱯᱞᱟᱱ ᱠᱚ
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	ᱠᱳᱴᱟ (ᱡᱤᱵᱤ)
+shop_speed_label	ᱥᱯᱤᱰ (ᱮᱢᱵᱤᱯᱤᱮᱥ)
+shop_books_id	ᱯᱚᱛᱚᱵ ᱟᱭᱤ ᱰᱤ
+shop_configure_hint	ᱯᱷᱞᱳᱨ ₹᱑,᱕᱐᱐ + ₹᱓᱐᱐/ᱡᱤᱵᱤ + ₹᱖᱐᱐/ᱮᱢᱵᱤᱯᱤᱮᱥ + ᱥᱟᱯᱚᱨᱴ ₹᱓,᱐᱐᱐ ᱥᱮᱞᱮᱫ (ᱢᱟᱲᱟᱝ-ᱴᱮᱠᱥ)᱾ ᱪᱮᱠᱟᱣᱩᱴ ᱨᱮ ᱴᱮᱠᱥ᱾
+shop_live_line	ᱛᱟᱦᱮᱱ ᱨᱟᱦᱞᱟ · {gb} GB · {mbps} Mbps
+acct_configure_hint	ᱞᱟᱭᱤᱵᱽ ᱠᱞᱟᱣᱰ ᱨᱮ ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ ᱥᱮᱞᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ᱾ /shop ᱨᱮ ᱠᱚᱱᱯᱷᱤᱜᱟᱨ ᱢᱮ (᱙,᱐᱐᱐/ᱥᱮᱨᱢᱟ ᱢᱟᱨᱮ ᱴᱮᱠᱥ ᱠᱷᱚᱱ)᱾ ᱥᱩᱢᱩᱝ ᱞᱟᱭᱤᱵᱽ ᱥᱤᱱᱠ ᱵᱮᱜᱚᱨ ᱥᱩᱢᱩᱝ ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ ᱢᱮᱱᱟᱜᱼᱟ ᱾
+acct_live_min	{price} ᱠᱷᱚᱱ · ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ ᱥᱮᱞᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ · ᱫᱚᱠᱟᱱ ᱨᱮ ᱠᱚᱱᱯᱷᱤᱜᱟᱨ ᱢᱮ
+acct_support_only_detail	{price} · ᱥᱴᱮᱱᱰᱟᱞᱚᱱ — ᱞᱟᱭᱤᱵᱽ ᱥᱤᱱᱠ ᱵᱟᱹᱱᱩᱜᱼᱟ (ᱞᱟᱭᱤᱵᱽ ᱠᱞᱟᱣᱰ ᱯᱞᱟᱱ ᱵᱟᱝ)
+acct_buy_support_only	ᱥᱩᱢᱩᱝ ᱜᱚᱲᱚ ᱠᱤᱨᱤᱧ ᱢᱮ
+acct_remaining_after_support	ᱛᱟᱦᱮᱱ ᱨᱟᱦᱞᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱹᱠᱤ ᱯᱮᱢᱮᱱᱴ: {amount} (ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱯᱮᱢᱮᱱᱴ ᱟᱠᱟᱱ ᱵᱟᱝ ᱵᱮᱵᱷᱟᱨ ᱥᱟᱹᱯᱚᱨᱴ ᱦᱚᱸ ᱞᱮᱠᱷᱟᱜᱼᱟ)᱾
+acct_open_shop	ᱠᱚᱱᱯᱷᱤᱜᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱫᱚᱠᱟᱱ ᱡᱷᱤᱡᱽ ᱢᱮ
+shop_support_tied	ᱞᱟᱭᱤᱵᱽ ᱠᱞᱟᱣᱰ ᱨᱮ ᱞᱟᱦᱟ ᱠᱷᱚᱱ ᱜᱮ ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ ᱥᱮᱞᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ — ᱡᱚᱲᱟᱣ ᱞᱟᱭᱤᱱ ᱞᱮᱠᱟᱛᱮ ᱵᱟᱝ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ ᱾
 acct_federated	ᱯᱷᱮᱰᱟᱨᱮᱴᱮᱰ ᱥᱟᱭᱤᱱ ᱤᱱ
 acct_err_invalid_email	ᱴᱷᱤᱠ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟᱹ ᱚᱞ ᱢᱮ᱾
 acct_err_weak_password	ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ ᱨᱮᱭᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾
@@ -249,7 +247,7 @@ acct_billing_off	ᱠᱞᱟᱣᱩᱰ API ᱨᱮ ᱵᱤᱞᱤᱝ ᱱᱤᱛᱚᱜ �
 price_quote	ᱠᱳᱴᱮᱥᱚᱱ
 price_per_year	₹{amount}/ᱥᱮᱨᱢᱟ, ᱴᱮᱠᱥ ᱵᱮᱜᱚᱨ
 acct_pay_received	ᱴᱟᱠᱟ ᱧᱟᱢ ᱮᱱᱟ — ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱱᱟᱶᱟ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	ᱯᱮᱢᱮᱱᱴ ᱯᱟᱨᱚᱢ ᱮᱱᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱯᱞᱟᱱ ᱮᱠᱴᱤᱵᱷᱮᱴ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ ᱾ ᱢᱤᱫ ᱜᱷᱟᱹᱲᱤ ᱨᱮ ᱨᱤᱯᱷᱨᱮᱥ ᱢᱮ ᱟᱨᱵᱟᱝ ᱫᱚᱦᱲᱟ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ ᱾
 acct_pay_declined	ᱴᱟᱠᱟ ᱮᱢ ᱵᱟᱝ ᱢᱟᱱᱟᱣ ᱮᱱᱟ ᱥᱮ ᱵᱤᱯᱷᱚᱞ ᱮᱱᱟ
 acct_pay_failed_detail	{detail}᱾ ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱵᱟᱝ ᱵᱚᱫᱚᱞ ᱮᱱᱟ᱾
 acct_checkout_closed	ᱪᱮᱠᱟᱣᱴ ᱵᱚᱸᱫᱚ ᱮᱱᱟ — ᱡᱟᱦᱟᱱ ᱴᱟᱠᱟ ᱮᱢ ᱵᱟᱝ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ᱾ ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱚᱱᱟ ᱜᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾
@@ -289,10 +287,10 @@ shop_prices_unpublished	ᱱᱚᱣᱟ ᱯᱨᱚᱰᱟᱠᱴ ᱨᱮᱭᱟᱜ ᱟ�
 shop_cart_cleared	ᱠᱟᱨᱴ ᱥᱟᱯᱷᱟ ᱮᱱᱟ᱾
 plan_free_title	ᱡᱚᱛᱚ ᱚᱠᱛᱚ ᱜᱚᱱᱚᱝ ᱵᱮᱜᱚᱨ
 plan_free_blurb	ᱟᱢᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ ᱯᱩᱨᱟᱹ ᱞᱚᱠᱟᱞ ᱯᱨᱚᱰᱟᱠᱴ᱾ ᱠᱞᱟᱣᱩᱰ ᱯᱷᱤᱥ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	ᱛᱟᱦᱮᱱ ᱨᱟᱦᱞᱟ
+plan_live_cloud_blurb	ᱠᱳᱴᱟ ᱟᱨ ᱥᱤᱱᱠ ᱥᱯᱤᱰ ᱠᱚᱱᱯᱷᱤᱜᱟᱨ ᱢᱮ ᱾ ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ ᱥᱮᱞᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ ᱾
+plan_support_only_title	ᱥᱩᱢᱩᱝ ᱥᱩᱯᱨᱩᱛ ᱜᱚᱲᱚ
+plan_support_only_blurb	ᱞᱟᱭᱤᱵᱽ ᱥᱤᱱᱠ ᱵᱮᱜᱚᱨ ᱚᱱᱞᱟᱭᱤᱱ ᱥᱟᱯᱚᱨᱴ — ᱞᱟᱭᱤᱵᱽ ᱠᱞᱟᱣᱰ ᱨᱮ ᱮᱰ-ᱚᱱ ᱫᱚ ᱵᱟᱝ ᱾ ᱵᱤᱱ ᱵᱮᱵᱷᱟᱨ ᱫᱤᱱ ᱠᱨᱮᱰᱤᱴ ᱡᱩᱫᱤ ᱟᱢ ᱛᱟᱭᱚᱢ ᱛᱮ ᱨᱟᱦᱞᱟ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾
 plan_custom_title	ᱠᱟᱥᱴᱚᱢ
 plan_custom_blurb	ᱢᱟᱱᱟᱣ ᱟᱠᱟᱱ ᱠᱳᱴᱟ ᱟᱨ ᱵᱮᱱᱰᱣᱤᱰᱛᱷ᱾ ᱠᱳᱴᱮᱥᱚᱱ Steady ᱠᱷᱚᱱ ᱠᱚᱢ ᱥᱮ Priority ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
 lang_search_placeholder	{n} ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ…

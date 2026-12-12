@@ -207,20 +207,18 @@ shop_clear	Ryd
 shop_checkout_hint	Kassen logger dig først ind på din konto og starter derefter betalingen.
 acct_billing_hint	Årlige abonnementer — skatten lægges til af betalingstjenesten ved betaling. Lokal brug forbliver gratis for altid. Tilpasset er et tilbud (kan ligge under Steady eller over Priority).
 shop_cloud_plans	Cloudabonnementer
-shop_quota_label	@@EN@@ Quota (GB)
-shop_speed_label	@@EN@@ Speed (Mbps)
-shop_books_id	@@EN@@ Books id
-shop_configure_hint	@@EN@@ Floor ₹1,500 + ₹300/GB + ₹600/Mbps + support ₹3,000 included (ex-tax). Tax at checkout.
-shop_live_line	@@EN@@ Live cloud · {gb} GB · {mbps} Mbps
-acct_configure_hint	@@EN@@ Live cloud includes dedicated support. Configure on /shop (from ₹9,000/yr ex-tax). Dedicated support only is without live sync.
-acct_live_title	@@EN@@ Live cloud
-acct_live_min	@@EN@@ from {price} · dedicated support included · configure on Shop
-acct_support_only_title	@@EN@@ Dedicated support only
-acct_support_only_detail	@@EN@@ {price} · standalone — no live sync (not the live cloud plan)
-acct_buy_support_only	@@EN@@ Buy support only
-acct_remaining_after_support	@@EN@@ Remaining to pay for live cloud: {amount} (unused dedicated support already paid is counted in).
-acct_open_shop	@@EN@@ Open shop to configure
-shop_support_tied	@@EN@@ Live cloud already includes dedicated support — not added as a separate line.
+shop_quota_label	Kvote (GB)
+shop_speed_label	Hastighed (Mbps)
+shop_books_id	Bøger id
+shop_configure_hint	Etage 1.500 INR + 300 INR/GB + 600 INR/Mbps + support 3.000 INR inkluderet (ekskl. skat). Skat ved kassen.
+shop_live_line	Live cloud · {gb} GB · {mbps} Mbps
+acct_configure_hint	Live cloud inkluderer dedikeret support. Konfigurer på /shop (fra 9.000 INR/år eksklusiv skat). Kun dedikeret support er uden live synkronisering.
+acct_live_min	fra {price} · dedikeret support inkluderet · konfigurer på Shop
+acct_support_only_detail	{price} · standalone — ingen live synkronisering (ikke live cloud-planen)
+acct_buy_support_only	Køb kun support
+acct_remaining_after_support	Tilbage til at betale for live cloud: {amount} (ubrugt dedikeret support, der allerede er betalt, tælles med).
+acct_open_shop	Åbn butik for at konfigurere
+shop_support_tied	Live cloud inkluderer allerede dedikeret support - ikke tilføjet som en separat linje.
 acct_federated	Fødereret login
 acct_err_invalid_email	Indtast en gyldig e-mailadresse.
 acct_err_weak_password	Brug en adgangskode på mindst 6 tegn.
@@ -249,7 +247,7 @@ acct_billing_off	Fakturering er ikke slået til i cloud-API'et endnu.
 price_quote	Tilbud
 price_per_year	₹{amount}/år ekskl. skat
 acct_pay_received	Betaling modtaget — dit abonnement opdateres…
-acct_pay_confirm_failed	@@EN@@ Payment went through, but activating the plan failed. Refresh in a moment or try again.
+acct_pay_confirm_failed	Betalingen gik igennem, men aktiveringen af planen mislykkedes. Opdater om et øjeblik, eller prøv igen.
 acct_pay_declined	Betalingen blev afvist eller mislykkedes
 acct_pay_failed_detail	{detail}. Dit abonnement blev ikke ændret.
 acct_checkout_closed	Kassen blev lukket — ingen betaling gennemført. Dit abonnement er uændret.
@@ -289,10 +287,10 @@ shop_prices_unpublished	Selvbetjeningspriser for dette produkt er ikke offentlig
 shop_cart_cleared	Kurven er tømt.
 plan_free_title	Gratis for altid
 plan_free_blurb	Hele det lokale produkt på dine enheder. Intet cloudgebyr.
-plan_live_cloud_title	@@EN@@ Live cloud
-plan_live_cloud_blurb	@@EN@@ Configure quota and sync speed. Dedicated support included.
-plan_support_only_title	@@EN@@ Dedicated support only
-plan_support_only_blurb	@@EN@@ Online support without live sync — not an add-on to live cloud. Unused days credit if you add cloud later.
+plan_live_cloud_title	Live sky
+plan_live_cloud_blurb	Konfigurer kvote og synkroniseringshastighed. Dedikeret support inkluderet.
+plan_support_only_title	Kun dedikeret support
+plan_support_only_blurb	Online support uden live synkronisering - ikke en tilføjelse til live cloud. Ubrugte dages kredit, hvis du tilføjer cloud senere.
 plan_custom_title	Tilpasset
 plan_custom_blurb	Aftalt kvote og båndbredde. Tilbuddet kan ligge under Steady eller over Priority.
 lang_search_placeholder	Søg i {n} sprog…

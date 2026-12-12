@@ -11,17 +11,20 @@ From the Kumkaj workspace root:
 
 ```bash
 ./khaynjo-dev              # local/LAN + Paddle sandbox checkout (pay / cancel / decline)
+./khaynjo-dev fast         # same, re-serving the last built site (no wasm build)
 ./khaynjo-dev mock         # unpaid mock only (no payment overlay)
-./khaynjo-dev stop         # stop local
+./khaynjo-dev stop         # stop a stack left running (Ctrl+C already stops it)
 ```
 
 Then open **`http://127.0.0.1:8012`** or **`http://<your-LAN-IP>:8012`** on a phone/tablet.
 
-Local automatically uses Auth Emulator, Docker DB, Mailpit, and **Paddle sandbox** checkout
+Local uses only this machine: Auth Emulator `:9112`, this API `:18080` (debug build), your dev database
+(docker compose `khaynjo-cloud-db`, dumped to `sites/khaynjo/.dev/db-backups/` before any migration),
+Mailpit `http://127.0.0.1:8025`, and **Paddle sandbox** checkout
 (pay / cancel / decline). No ngrok. After overlay pay, the site confirms via `/v1/billing/confirm`.  
 `khaynjo.com` / `api.khaynjo.com` stay the hosted stack — you do not flip modes by hand.
 
-Rare: turn hosted API back on → `./khaynjo-dev aws-up`
+Starting or stopping dev never touches AWS. The live API stays running.
 
 First-time only: copy `.env.example` → `.env.development` with sandbox Paddle keys.  
 If `sites/khaynjo/public/` is missing once: `./sites/khaynjo/scripts/preview-web.sh --no-serve`.

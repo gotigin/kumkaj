@@ -9,9 +9,11 @@ rules: [`docs/WEBSITES.md`](../../docs/WEBSITES.md).
 
 ```bash
 ./sites/khaynjo/scripts/run-desktop.sh   # native window
-./sites/khaynjo/scripts/run-web.sh       # wasm → 0.0.0.0:8012 (LAN-reachable)
-# Cloud billing local/LAN stack (Auth Emulator + API + Mailpit):
-#   ../services/khaynjo-cloud/scripts/dev-up.sh
+./sites/khaynjo/scripts/run-web.sh       # debug wasm → 0.0.0.0:8012 (LAN-reachable) + local stack
+./sites/khaynjo/scripts/preview-web.sh   # release tree as deployed → :8012 + local stack
+# Both start the local stack first (Auth Emulator :9112, khaynjo-cloud API :18080, your dev
+# database, Mailpit :8025) and stop it on Ctrl+C; a page served here signs in only through the
+# emulator. ./khaynjo-dev = preview-web.sh. DEV_STACK=0 serves the files alone.
 ```
 
 ## Deploy (khaynjo.com — Firebase)

@@ -62,6 +62,8 @@ import {
   withoutPendingConfirm,
 } from "../../_shared/shop/catalog.js";
 import { cartKey, checkoutMarksKey, pendingConfirmsKey } from "./shop-catalog.js";
+// Local page → this machine's khaynjo-cloud API; the real domain → production.
+import { CLOUD_API_BASE } from "./site-env.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -69,33 +71,6 @@ const $ = (id) => document.getElementById(id);
  * src/locale.rs EN (the locale tests compare every call here with EN);
  * English until the pack is here, and `site:i18n` repaints what was written. */
 const T = (key, english) => (window.siteT ? window.siteT(key, english) : english);
-
-/** Private LAN / loopback → local API on same hostname (phones must not use 127.0.0.1). */
-function isPrivateOrLoopbackHost(host) {
-  const h = String(host || "").toLowerCase();
-  if (h === "localhost" || h === "127.0.0.1") return true;
-  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
-  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
-  const m = /^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(h);
-  if (m) {
-    const second = Number(m[1]);
-    return second >= 16 && second <= 31;
-  }
-  return false;
-}
-
-function resolveCloudApiBase() {
-  if (typeof window !== "undefined" && window.__KUMKAJ_CLOUD_API__) {
-    return String(window.__KUMKAJ_CLOUD_API__).replace(/\/$/, "");
-  }
-  if (typeof window !== "undefined" && isPrivateOrLoopbackHost(location.hostname)) {
-    return `http://${location.hostname}:18080`;
-  }
-  return "https://api.khaynjo.com";
-}
-
-/** Override via `window.__KUMKAJ_CLOUD_API__` (no trailing slash). */
-const CLOUD_API_BASE = resolveCloudApiBase();
 
 const els = {
   gate: $("auth-gate"),
@@ -1128,13 +1103,13 @@ async function paintBillingPlans(user, idToken, currentPlanId) {
       let title = plan.title;
       let detail = formatInrPaise(plan.price_inr_paise);
       if (plan.plan_id === "live_cloud") {
-        title = T("acct_live_title", "Live cloud");
+        title = T("plan_live_cloud_title", "Live cloud");
         detail = T(
           "acct_live_min",
           "from {price} · dedicated support included · configure on Shop"
         ).replace("{price}", formatInrPaise(plan.price_inr_paise));
       } else if (plan.plan_id === "support_only") {
-        title = T("acct_support_only_title", "Dedicated support only");
+        title = T("plan_support_only_title", "Dedicated support only");
         detail = T(
           "acct_support_only_detail",
           "{price} · standalone — no live sync (not the live cloud plan)"

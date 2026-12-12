@@ -982,10 +982,16 @@ docs named above.
   `target/ms-wave/` (not in git): a private Xvfb display per app, the apps'
   `--remote` port, and a lab copy of the SMS Gateway service with no SIM.
   `target/ms-wave/HANDOVER.md` holds the detailed running notes.
-- **The owner's dev database** (the Docker volume of `./khaynjo-dev`) has not
-  been touched by the Claude sessions. The API applies pending migrations at
-  every start, so whichever of 0007–0009 that volume has not seen yet runs at
-  the next `./khaynjo-dev`. Because a database remembers a checksum of each
+- **The owner's dev database** (the Docker volume of `./khaynjo-dev`): on
+  2026-12-10 07:57 UTC a Claude session building the local dev stack started
+  this branch's API against it **without the pg_dump first**, so migrations
+  0009–0011 are now applied there (no rows were lost: 0010 rekeyed tables that
+  were empty; 0009/0011 add a table, columns and a check). A dump taken right
+  after is in `Internal/db-backups/` (outside git). `main` has the same
+  0001–0011, so this is the layout any current build would have given it;
+  nothing needs bringing back. The API applies pending migrations at every
+  start; `scripts/dev-stack.sh` now dumps the database to
+  `sites/<site>/.dev/db-backups/` before any start that would apply one. Because a database remembers a checksum of each
   migration it applied, **never edit 0007–0010** — a schema fix is a new
   migration (0011 and up).
 - **An isolated stack for tests** (no AWS call, no provider call, nothing of

@@ -1,7 +1,9 @@
 //! Meta WhatsApp Cloud API — shop-owned credentials, direct Graph calls.
 //!
-//! No Kumkaj backend. The shop Server device holds the token and calls
-//! `graph.facebook.com`. See plan: Phone Number ID + Access Token.
+//! No Kumkaj backend. The shop Server device holds the token and calls Meta's
+//! Graph API (`crate::endpoints::graph_host`) — production builds only: a
+//! development build points it at a local dead end, so Test / Send fail as a
+//! network error and never reach Meta. See plan: Phone Number ID + Access Token.
 
 use std::time::Duration;
 
@@ -18,7 +20,6 @@ pub const STATUS_ACCEPTED: &str = "Accepted";
 pub const STATUS_FAILED: &str = "Failed";
 pub const STATUS_UNKNOWN: &str = "Unknown";
 
-const GRAPH_HOST: &str = "https://graph.facebook.com";
 const HTTP_TIMEOUT: Duration = Duration::from_secs(45);
 
 /// Public settings the UI may show (never includes the raw access token).
@@ -175,7 +176,8 @@ pub fn test_connection(phone_number_id: &str, access_token: &str) -> Result<Stri
         ));
     }
     let url = format!(
-        "{GRAPH_HOST}/{GRAPH_API_VERSION}/{id}?fields=display_phone_number,verified_name,quality_rating"
+        "{}/{GRAPH_API_VERSION}/{id}?fields=display_phone_number,verified_name,quality_rating",
+        crate::endpoints::graph_host()
     );
     let resp = agent()
         .get(&url)
@@ -222,7 +224,7 @@ pub fn upload_document_pdf(
             "Phone Number ID and Access Token are required".into(),
         ));
     }
-    let url = format!("{GRAPH_HOST}/{GRAPH_API_VERSION}/{id}/media");
+    let url = format!("{}/{GRAPH_API_VERSION}/{id}/media", crate::endpoints::graph_host());
     let file_name = if filename.trim().is_empty() {
         "bill.pdf"
     } else {
@@ -395,7 +397,7 @@ fn post_messages(
 ) -> Result<String, GraphError> {
     let id = phone_number_id.trim();
     let token = access_token.trim();
-    let url = format!("{GRAPH_HOST}/{GRAPH_API_VERSION}/{id}/messages");
+    let url = format!("{}/{GRAPH_API_VERSION}/{id}/messages", crate::endpoints::graph_host());
     let resp = agent()
         .post(&url)
         .set("Authorization", &auth_header(token))
