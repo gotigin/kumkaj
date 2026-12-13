@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Regenerate kumkaj.com §06 WordChips from apps/khaynjo LANGUAGES.
-# Run after changing the catalogue. check-language-parity.sh enforces app equality.
+# Regenerate kumkaj.com §06 WordChips from the catalogue (sites/_shared/i18n/languages.rs).
+# Run after changing the catalogue; check-language-parity.sh checks the chip count.
 # Bash + awk + sed only.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LOCALE="$ROOT/apps/khaynjo/src/locale.rs"
+LOCALE="$ROOT/sites/_shared/i18n/languages.rs"
 UI="$ROOT/sites/kumkaj/src/ui.rs"
 INDENT='                                '
 

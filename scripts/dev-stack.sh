@@ -8,7 +8,7 @@
 #   scripts/dev-stack.sh <site> stop-recorded <file>
 #                                         stop only what an `up` run with DEV_STACK_RECORD=<file>
 #                                         started (the preview scripts use this)
-#   <site>: kumkaj | khaynjo | moklanjo | kirano | tabiyat
+#   <site>: kumkaj
 #
 # What runs, all on this machine:
 #   every site     Firebase Auth Emulator for the site's own project. Accounts made in it are kept
@@ -17,26 +17,26 @@
 #                  CI=1 (no message-of-the-day download), no update check and no Google
 #                  metadata-server probe, so it makes no outside connection at all.
 #   product sites  + the product's own dev database and Mailpit: services/<product>-cloud/
-#                    docker-compose.yml (containers <product>-cloud-db / -mailpit), the same data
-#                    ./khaynjo-dev uses. The API brings the database to its migrations at start;
+#                    docker-compose.yml (containers <product>-cloud-db / -mailpit).
+#                    The API brings the database to its migrations at start;
 #                    when that would change it, the database is dumped first to
 #                    sites/<site>/.dev/db-backups/.
 #                  + the product's cloud API, debug build: accepts the emulator's sign-ins,
 #                    billing in Paddle sandbox only, mail to Mailpit only, no AWS credentials.
 #                  Only containers this script started are stopped again.
-#   Listening: the emulator and the API listen on 127.0.0.1 only, except for khaynjo, whose site
-#   is served to the LAN (phones, other tills) — there they listen on 0.0.0.0. DEV_LAN=1 / 0
-#   overrides that for any site.
+#   Listening: the emulator listens on 127.0.0.1 only. DEV_LAN=1 makes it listen on 0.0.0.0
+#   (phones on the LAN).
+#   The "product sites" part above is not used here: kumkaj.com has no cloud API of its own.
 #
 # Pages pick local or production by their own address (sites/_shared/client/dev-mode.js); the
 # ports below must match sites/<site>/client/site-env.js. sites/<site>/scripts/preview-web.sh
-# (and khaynjo's run-web.sh) start this stack before serving and stop what they started when
-# they stop. Only what this script started is ever stopped: a port another program holds is
+# starts this stack before serving and stops what it started when
+# it stops. Only what this script started is ever stopped: a port another program holds is
 # refused, never freed, and a PID is signalled only while it is still the process started here.
 #
 # Env: DEV_HOST      address phones/browsers use for return links (default: this machine's LAN IP
 #                    when listening on the LAN, else 127.0.0.1)
-#      DEV_LAN       1 = listen on 0.0.0.0, 0 = 127.0.0.1 (default: 1 for khaynjo, 0 otherwise)
+#      DEV_LAN       1 = listen on 0.0.0.0, 0 = 127.0.0.1 (default: 0)
 #      FIREBASE_BIN  firebase CLI (default: `firebase` on PATH; install: npm i -g firebase-tools)
 #      DEV_BILLING   mock (default: unpaid, fully local) | paddle (opt-in Paddle sandbox —
 #                    WARNING: sandbox shares the seller account with deployed APIs, so Paddle
@@ -54,11 +54,6 @@ note() { echo "dev-stack ($SITE): $*" 2>/dev/null || true; }
 PRODUCT=""
 case "$SITE" in
   kumkaj)   PROJECT=kumkaj-b32abc;  AUTH_PORT=9110; SITE_PORT=8010 ;;
-  # SMTP/MAIL_UI ports: as published in services/<product>-cloud/docker-compose.yml.
-  moklanjo) PROJECT=moklanjo-com;   AUTH_PORT=9111; SITE_PORT=8011; PRODUCT=moklanjo; API_PORT=18081; DB_PORT=5434; SMTP_PORT=1026; MAIL_UI_PORT=8026 ;;
-  khaynjo)  PROJECT=khaynjo-2b2a2;  AUTH_PORT=9112; SITE_PORT=8012; PRODUCT=khaynjo;  API_PORT=18080; DB_PORT=5433; SMTP_PORT=1025; MAIL_UI_PORT=8025 ;;
-  kirano)   PROJECT=kirano-shop;    AUTH_PORT=9113; SITE_PORT=8013; PRODUCT=kirano;   API_PORT=18082; DB_PORT=5435; SMTP_PORT=1027; MAIL_UI_PORT=8027 ;;
-  tabiyat)  PROJECT=tabiyat-shop;   AUTH_PORT=9114; SITE_PORT=8014; PRODUCT=tabiyat;  API_PORT=18083; DB_PORT=5436; SMTP_PORT=1028; MAIL_UI_PORT=8028 ;;
   *) sed -n '5,11p' "$0" >&2; exit 2 ;;
 esac
 HUB_PORT=$((AUTH_PORT - 4700))   # 9110 → 4410 …: each emulator needs its own hub/logging ports
@@ -70,7 +65,7 @@ API_PID="$DEV/api.pid"
 API_BIN="$SVC/target/debug/$PRODUCT-cloud"
 
 LAN="${DEV_LAN:-}"
-[[ -n "$LAN" ]] || { [[ "$SITE" == khaynjo ]] && LAN=1 || LAN=0; }
+[[ -n "$LAN" ]] || LAN=0
 if [[ "$LAN" == 1 ]]; then BIND=0.0.0.0; else BIND=127.0.0.1; fi
 
 listening() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }

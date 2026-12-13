@@ -3,11 +3,8 @@
 # Names no product: pass the site directory.
 #
 #   KUMKAJ_SITE_DIR=web/kumkaj ./scripts/build-site.sh
-#   KUMKAJ_SITE_DIR=apps/moklanjo/web ./scripts/build-site.sh
-#   KUMKAJ_SITE_DIR=apps/khaynjo/web ./scripts/build-site.sh
 #
-# Output: dist/web/<site-name>/  (site-name = basename of KUMKAJ_SITE_DIR,
-# except apps/*/web → moklanjo | khaynjo)
+# Output: dist/web/<site-name>/  (site-name = basename of KUMKAJ_SITE_DIR)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,14 +28,7 @@ if [[ ! -f "$ABS_SITE/config.toml" ]]; then
 fi
 
 BASE="$(basename "$ABS_SITE")"
-PARENT="$(basename "$(dirname "$ABS_SITE")")"
-if [[ "$BASE" == "web" && ( "$PARENT" == "moklanjo" || "$PARENT" == "khaynjo" ) ]]; then
-  SITE_NAME="$PARENT"
-elif [[ "$BASE" == "kumkaj" ]]; then
-  SITE_NAME="kumkaj"
-else
-  SITE_NAME="$BASE"
-fi
+SITE_NAME="$BASE"
 
 OUT="$ROOT/dist/web/$SITE_NAME"
 export PATH="${HOME}/.local/bin:${PATH}"

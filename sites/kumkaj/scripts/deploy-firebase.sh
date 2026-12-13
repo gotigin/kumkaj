@@ -110,9 +110,9 @@ rsync -a "$SITE/static/" "$OUT/"
 mkdir -p "$OUT/i18n"
 cp "$SITE"/translations/*.tsv "$OUT/i18n/"
 "$SITE/scripts/patch-web-shell.sh" "$OUT/index.html"
-# §06 WordChips cover the full app catalogue — WorldFonts script faces required.
+# §06 WordChips cover the full language catalogue — WorldFonts script faces required.
 if ! bash "$ROOT/scripts/check-language-parity.sh"; then
-  echo "error: language parity failed — fix apps before deploying kumkaj.com" >&2
+  echo "error: language check failed — fix the catalogue, chips or tables before deploying kumkaj.com" >&2
   exit 1
 fi
 for noto in \
@@ -145,7 +145,7 @@ for noto in \
 do
   if [[ ! -f "$SITE/resources/fonts/$noto" ]]; then
     echo "error: missing $SITE/resources/fonts/$noto (catalogue WordChips need WorldFont)" >&2
-    echo "copy from apps/khaynjo/resources/fonts/ — do not strip while chips remain" >&2
+    echo "copy it from a product repository (apps/<app>/resources/fonts/) — do not strip while chips remain" >&2
     exit 1
   fi
 done

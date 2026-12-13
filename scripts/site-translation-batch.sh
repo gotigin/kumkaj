@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Fill the website language packs one language at a time.
-# Many site texts repeat across the five sites (account / shop pages, plans,
-# footer), so each distinct English text is translated once per language and
-# written into every site that uses it.
+# A text the site shows in several places (account / shop pages, plans,
+# footer) is translated once per language and written into every row that
+# uses it.
 #
 #   ./scripts/site-translation-batch.sh export <code> [--all] > hi.todo.tsv
 #       One line per distinct English text whose <code> row still holds the
@@ -18,9 +18,9 @@
 #       {placeholders} differ from the English, that is empty, holds a tab or
 #       the stand-in marker; reports unknown IDs and texts still waiting.
 #   ./scripts/site-translation-batch.sh glossary <code>
-#       The apps' own words for <code>: ENGLISH<TAB>TRANSLATION<TAB>app:key for
-#       every apps/<app> en() key that pack translates — write the sites with
-#       the terms the apps already show (Day book, Counter, KOT, khata …).
+#       Not available here: it reads the apps' own packs, and the apps are in
+#       the product repositories. Run it there for the terms the apps already
+#       show (Day book, Counter, KOT, khata …).
 #   ./scripts/site-translation-batch.sh status
 #       Stand-in rows left per language (all sites).
 #
@@ -32,8 +32,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SITES=(khaynjo moklanjo kirano tabiyat kumkaj)
-APPS=(khaynjo moklanjo kirano tabiyat)
+SITES=(kumkaj)
 MARK='@@EN@@ '
 
 usage() { sed -n '2,33p' "$0"; exit 2; }
@@ -176,30 +175,11 @@ case "$cmd" in
     done
     ;;
   glossary)
-    code="${2:?usage: glossary <code>}"
-    check_code "$code"
-    for app in "${APPS[@]}"; do
-      loc="$ROOT/apps/$app/src/locale.rs"
-      pack="$ROOT/apps/$app/translations/$code.tsv"
-      [[ -f "$loc" && -f "$pack" ]] || continue
-      gawk -v app="$app" -v pack="$pack" '
-        BEGIN {
-          while ((getline line < pack) > 0) {
-            if (line == "" || substr(line, 1, 1) == "#") continue
-            i = index(line, "\t"); if (i) tr[substr(line, 1, i - 1)] = substr(line, i + 1)
-          }
-        }
-        /fn en\(key: &str\) -> String \{/ { on = 1; next }
-        on && /_ => key,/ { exit }
-        on && match($0, /^[[:space:]]*"([^"]+)"[[:space:]]*=>[[:space:]]*"((\\.|[^"\\])*)"/, m) {
-          k = m[1]; e = m[2]; gsub(/\\"/, "\"", e)
-          if ((k in tr) && tr[k] != "" && tr[k] != e) print e "\t" tr[k] "\t" app ":" k
-        }
-      ' "$loc"
-    done | gawk -F'\t' '!seen[$1 "\t" $2]++'
+    echo "glossary: it reads the apps' own packs — the apps are in the product repositories, not here" >&2
+    exit 1
     ;;
   status)
-    for f in "$ROOT"/sites/khaynjo/translations/*.tsv; do
+    for f in "$ROOT"/sites/kumkaj/translations/*.tsv; do
       code="$(basename "$f" .tsv)"
       n=0
       for site in "${SITES[@]}"; do

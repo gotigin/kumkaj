@@ -2,10 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Kumkaj: live (--hot --remote)",
+      "label": "kumkaj.com: run in the browser (run-web.sh)",
       "type": "shell",
-      "command": "cargo",
-      "args": ["moklanjo-dev"],
+      "command": "./sites/kumkaj/scripts/run-web.sh",
+      "args": [],
       "options": {
         "cwd": "${workspaceFolder}"
       },
