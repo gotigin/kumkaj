@@ -1,0 +1,128 @@
+# Ukrainian — Українська (uk). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	Обіцянка
+kumkaj_business_operating_systems	KUMKAJ · ОПЕРАЦІЙНІ СИСТЕМИ ДЛЯ БІЗНЕСУ
+the_internet_went_down_the	Інтернет зник.\nСтійка — ні.
+kumkaj_is_the_brand_for	Kumkaj — бренд конкретних застосунків-операційних систем для бізнесу: повноцінні програми керування бізнесом, що працюють на ваших власних пристроях. Кожен продукт створено для однієї галузі: кур’єрська служба, ресторан, продуктова крамниця, аптека.
+choose_your_trade	Виберіть свою галузь  ↓
+watch_it_keep_working	Подивіться, як усе працює далі
+this_counter_right_now	ЦЯ СТІЙКА, ПРОСТО ЗАРАЗ
+internet	Інтернет
+down	Немає
+taking_orders	Приймання замовлень
+yes	Так
+bills_and_dockets	Рахунки й накладні
+saving	Зберігається
+day_book	Книга дня
+adding_up	Підрахунок
+nothing_on_this_counter_waits	На цій стійці ніщо не чекає на хмару.
+scroll_or_use_the_dots	Прокручуйте або використовуйте крапки, щоб переходити між розділами.
+n_02_built_for_your_trade	02 · СТВОРЕНО ДЛЯ ВАШОЇ ГАЛУЗІ
+a_desk_for_each_trade	Своя стійка для кожної галузі.\nНе один застосунок із перемикачем.
+not_one_app_with_a	Не один застосунок із перемикачем галузей. Кожен продукт спроєктовано навколо одного типу стійки — мовою цієї галузі.
+courier_offices_franchise_counters_own	КУР’ЄРСЬКІ ОФІСИ · ФРАНШИЗНІ СТІЙКИ · ВЛАСНІ КУР’ЄРИ
+book_label_hand_over_track	Приймання → етикетка → передача → відстеження → розрахунок.
+next_booking_in_one_tap	Наступне приймання одним дотиком
+actual_or_volumetric_weight_rounded	Фактична чи об’ємна вага, заокруглена за вашим правилом
+rider_cash_on_delivery_expected	Готівка кур’єрів при доставці: очікується проти здано
+visit_moklanjo_com	Перейти на moklanjo.com  →
+restaurants_caf_s_quick_service	РЕСТОРАНИ · КАВ’ЯРНІ · ШВИДКЕ ХАРЧУВАННЯ · ПЕКАРНІ
+table_kitchen_bill_day_close	Стіл → кухня → рахунок → закриття дня.
+every_table_s_minutes_and	Хвилини й рахунок кожного столу з одного погляду
+one_kot_per_kitchen_station	Один кухонний талон на цех — ніколи з цінами
+cash_upi_part_payment_due	Готівка, UPI, часткова оплата, борг і чайові
+visit_khaynjo_com	Перейти на khaynjo.com  →
+kirana_grocery_neighbourhood_shops	КРАМНИЦІ БІЛЯ ДОМУ · ПРОДУКТИ · ЛАВКИ
+sell_khata_stock_day_book	Продаж → борговий зошит → склад → книга дня.
+fast_counter_sell_with_short	Швидкі продажі на касі за короткими кодами
+customer_credit_and_supplier_dues	Кредит клієнтів і борги постачальникам
+buy_into_stock_offline_forever	Закупівля на склад — офлайн назавжди
+visit_kirano_shop	Перейти на kirano.shop  →
+chemists_pharmacy_counters	ФАРМАЦЕВТИ · АПТЕЧНІ КАСИ
+medicine_batch_bill_day_close	Ліки → партія → рахунок → закриття дня.
+barcode_and_salt_composition_search	Пошук за штрихкодом і діючою речовиною / складом
+batch_and_expiry_alerts_on	Сповіщення про партії й терміни придатності під час закупівель
+owner_schedule_h_rx_notes	Нотатки власника щодо Schedule H / рецептів — не фіктивна відповідність
+visit_tabiyat_shop	Перейти на tabiyat.shop  →
+n_03_your_books_stay_with	03 · ВАШІ КНИГИ ЗАЛИШАЮТЬСЯ З ВАМИ
+your_books_live_in_your	Ваші книги живуть у вашій крамниці.
+sales_parties_and_the_day	Продажі, сторони й книга дня записуються на пристрій біля вашої стійки — не на орендований сервер.
+on_your_device	На вашому пристрої
+every_sale_payment_and_docket	Кожен продаж, платіж і накладна зберігаються на вашому власному комп’ютері чи планшеті.
+no_account_with_us	Без облікового запису в нас
+install_it_and_start_no	Встановіть і почніть. Без реєстрації, без прив’язаної картки.
+copies_you_keep	Копії у вас
+save_a_backup_copy_whenever	Зберігайте резервну копію коли завгодно. Це файл, і він ваш.
+extra_counters_and_tablets_join	Додаткові стійки й планшети під’єднуються через ваш власний Wi-Fi — без інтернету посередині.
+n_04_try_it	04 · СПРОБУЙТЕ
+pull_the_plug_on_the	Висмикніть інтернет із розетки.
+kumkaj_apps_don_t_phone	Застосункам Kumkaj не потрібно зв’язуватися із сервером, щоб працювати. Вимкніть інтернет і подивіться, що зміниться на стійці.
+cut_the_internet	Вимкнути інтернет
+internet_on	Інтернет: увімкнено
+book_a_parcel_or_take	Прийняти посилку чи замовлення
+save_the_bill_or_docket	Зберегти рахунок або накладну
+day_book_totals	Підсумки книги дня
+find_an_old_sale	Знайти старий продаж
+working	Працює
+the_internet_is_on_and	Інтернет увімкнено — але стійка ним не користується.
+things_that_leave_the_shop	Те, що виходить із крамниці, як-от чек у WhatsApp, однаково потребує інтернету, щоб дійти.
+n_05_price	05 · ЦІНА
+free_forever_on_your_devices	Безкоштовно назавжди на ваших пристроях.
+no_charge_per_seat_user	Без плати за місце, користувача, стіл, кур’єра, посилку чи локальний пристрій. Це не пробна версія.
+on_your_own_devices	На ваших власних пристроях
+n_0_forever	₹0, назавжди
+pay_only_for_what_you	Платіть лише за те, чим користуєтеся, — однакові тарифи для всіх.
+planned	У планах
+cloud_is_planned_and_optional	Хмара — у планах і за бажанням. Стійка працює без неї.
+n_06_languages	06 · МОВИ
+speaks_your_staff_s_language	Говорить мовою вашого персоналу.
+the_same_115_language_catalogue	Той самий каталог зі 115 мов, що й у кожному застосунку Kumkaj, — арабська й урду справа наліво. Нижче — самоназви; приклади «Страва готова» гінді, гуджараті, тамільською, бенгальською, урду й англійською:
+same_shaping_engine_as_the	Той самий рушій відтворення тексту, що й у застосунках, тому сполучені літери й рядки справа наліво виглядають правильно.
+n_07_who_makes_it	07 · ХТО РОБИТЬ
+made_under_gotigin	Зроблено під Gotigin.
+trademark	ТОРГОВЕЛЬНА МАРКА
+memon_for_find_it_pronounced	Мовою мемоні «знайди це» · вимовляється go-tee-geen
+gotigin_slogan	Там, де технологія зустрічається з відкриттям.
+company	КОМПАНІЯ
+director	Директор
+brand	БРЕНД
+concrete_business_operating_system_apps	Конкретні застосунки — операційні системи для бізнесу
+products	ПРОДУКТИ
+courier_restaurant_grocery_pharmacy	Кур’єрська служба · ресторан · продуктова крамниця · аптека
+courier_desk_book_label_hand	Кур’єрська стійка — приймання, етикетка, передача, розрахунок.
+restaurant_system_table_kitchen_bill	Ресторанна система — стіл, кухня, рахунок, закриття дня.
+grocery_counter_sell_khata_stock	Каса продуктової крамниці — продаж, борговий зошит, склад, книга дня.
+pharmacy_counter_batch_expiry_bill	Каса аптеки — партія, термін придатності, рахунок, закриття дня.
+privacy	Конфіденційність
+terms	Умови
+cancellation	Скасування
+cloud_shop	Хмарна крамниця
+account	Обліковий запис
+acct_sign_out	Вийти
+chapter_built_for_your_trade	Створено для вашої галузі
+chapter_your_books	Ваші книги
+chapter_try_it_offline	Спробуйте офлайн
+chapter_price	Ціна
+chapter_languages	Мови
+chapter_who_makes_it	Хто робить
+toy_bring_back	Повернути інтернет
+toy_internet_off	Інтернет: вимкнено
+toy_verdict_off	Інтернет вимкнено — а на стійці нічого не змінилося.
+acct_page_title	Обліковий запис — Kumkaj
+acct_lede	У кожного продукту Kumkaj свій обліковий запис (і своя хмара). Виберіть свою галузь — вхід і оплата залишаються на сайті цього продукту.
+acct_product_accounts	Облікові записи продуктів
+acct_moklanjo_blurb	Обліковий запис кур’єрської системи
+acct_khaynjo_blurb	Обліковий запис ресторанної системи
+acct_kirano_blurb	Обліковий запис каси продуктової крамниці
+acct_tabiyat_blurb	Обліковий запис каси аптеки
+acct_open_account	Відкрити обліковий запис
+shop_page_title	Крамниця — Kumkaj
+shop_lede	Річні хмарні тарифи — ті самі п’ять варіантів для кожної галузі (Безкоштовно назавжди, Steady ₹6 000, Swift ₹14 000, Priority ₹28 000 / рік без податків або індивідуальна пропозиція). Податок додається під час оплати. У кожного продукту своя крамниця й свій обліковий запис.
+shop_product_shops	Хмарні крамниці продуктів
+shop_moklanjo_blurb	Хмара кур’єрської стійки для moklanjo.com
+shop_khaynjo_blurb	Хмара ресторану для khaynjo.com
+shop_kirano_blurb	Хмара каси продуктової крамниці для kirano.shop
+shop_tabiyat_blurb	Хмара каси аптеки для tabiyat.shop
+shop_open_shop	Відкрити крамницю
+lang_search_placeholder	Пошук серед {n} мов…
+lang_search_label	Пошук мови
+lang_no_match	Немає збігів

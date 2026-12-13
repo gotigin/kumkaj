@@ -1,0 +1,128 @@
+# Croatian — Hrvatski (hr). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	Obećanje
+kumkaj_business_operating_systems	KUMKAJ · OPERACIJSKI SUSTAVI ZA POSLOVANJE
+the_internet_went_down_the	Internet je pao.\nŠank nije.
+kumkaj_is_the_brand_for	Kumkaj je marka konkretnih aplikacija — operacijskih sustava za poslovanje: cjeloviti softver za upravljanje poslovanjem koji radi na vašim vlastitim uređajima. Svaki je proizvod napravljen za jednu djelatnost: kurirska služba, restoran, mješovita roba, ljekarna.
+choose_your_trade	Odaberite svoju djelatnost  ↓
+watch_it_keep_working	Pogledajte kako nastavlja raditi
+this_counter_right_now	OVAJ PULT, UPRAVO SADA
+internet	Internetska veza
+down	Nema
+taking_orders	Primanje narudžbi
+yes	Da
+bills_and_dockets	Računi i tovarni listovi
+saving	Spremanje
+day_book	Dnevnik
+adding_up	Zbrajanje
+nothing_on_this_counter_waits	Ništa na ovom pultu ne čeka oblak.
+scroll_or_use_the_dots	Pomičite se ili koristite točkice za skok između odjeljaka.
+n_02_built_for_your_trade	02 · NAPRAVLJENO ZA VAŠU DJELATNOST
+a_desk_for_each_trade	Vlastiti pult za svaku djelatnost.\nNe jedna aplikacija s prekidačem.
+not_one_app_with_a	Ne jedna aplikacija s prekidačem djelatnosti. Svaki je proizvod osmišljen oko jedne vrste pulta, riječima te djelatnosti.
+courier_offices_franchise_counters_own	KURIRSKI URED · FRANŠIZNI ŠALTERI · VLASTITI DOSTAVLJAČI
+book_label_hand_over_track	Zaprimanje → naljepnica → predaja → praćenje → obračun.
+next_booking_in_one_tap	Sljedeće zaprimanje jednim dodirom
+actual_or_volumetric_weight_rounded	Stvarna ili volumna masa, zaokružena po vašem
+rider_cash_on_delivery_expected	Pouzeće dostavljača: očekivano naspram predanog
+visit_moklanjo_com	Posjetite moklanjo.com  →
+restaurants_caf_s_quick_service	RESTORANI · KAFIĆI · BRZA HRANA · PEKARNICE
+table_kitchen_bill_day_close	Stol → kuhinja → račun → zaključenje dana.
+every_table_s_minutes_and	Minute i račun svakog stola na prvi pogled
+one_kot_per_kitchen_station	Jedan kuhinjski bon po stanici — nikad cijene
+cash_upi_part_payment_due	Gotovina, UPI, djelomično plaćanje, dug i napojnica
+visit_khaynjo_com	Posjetite khaynjo.com  →
+kirana_grocery_neighbourhood_shops	DUĆANI · MJEŠOVITA ROBA · KVARTOVSKE TRGOVINE
+sell_khata_stock_day_book	Prodaja → knjiga dužnika → zaliha → dnevnik.
+fast_counter_sell_with_short	Brza prodaja na blagajni s kratkim kodovima
+customer_credit_and_supplier_dues	Kredit kupaca i dugovi prema dobavljačima
+buy_into_stock_offline_forever	Nabava na zalihu — zauvijek bez interneta
+visit_kirano_shop	Posjetite kirano.shop  →
+chemists_pharmacy_counters	LJEKARNICI · LJEKARNIČKE BLAGAJNE
+medicine_batch_bill_day_close	Lijek → serija → račun → zaključenje dana.
+barcode_and_salt_composition_search	Pretraga po crtičnom kodu i djelatnoj tvari / sastavu
+batch_and_expiry_alerts_on	Upozorenja o seriji i roku trajanja pri nabavi
+owner_schedule_h_rx_notes	Bilješke vlasnika o Schedule H / receptima — nije lažna usklađenost
+visit_tabiyat_shop	Posjetite tabiyat.shop  →
+n_03_your_books_stay_with	03 · VAŠE KNJIGE OSTAJU KOD VAS
+your_books_live_in_your	Vaše knjige žive u vašoj trgovini.
+sales_parties_and_the_day	Prodaje, stranke i dnevnik zapisuju se na uređaj na vašem pultu — ne na iznajmljeni poslužitelj.
+on_your_device	Na vašem uređaju
+every_sale_payment_and_docket	Svaka prodaja, plaćanje i tovarni list spremaju se na računalo ili tablet koji posjedujete.
+no_account_with_us	Bez računa kod nas
+install_it_and_start_no	Instalirajte i počnite. Bez registracije, bez spremljene kartice.
+copies_you_keep	Kopije koje sami čuvate
+save_a_backup_copy_whenever	Spremite sigurnosnu kopiju kad god želite. To je datoteka i vaša je.
+extra_counters_and_tablets_join	Dodatni pultovi i tableti povezuju se preko vašeg vlastitog Wi-Fija — bez interneta između.
+n_04_try_it	04 · ISPROBAJTE
+pull_the_plug_on_the	Izvucite internetu utikač.
+kumkaj_apps_don_t_phone	Aplikacije Kumkaj ne moraju se javljati poslužitelju da bi radile. Isključite internet i pogledajte što se mijenja na pultu.
+cut_the_internet	Isključi internet
+internet_on	Internet: uključen
+book_a_parcel_or_take	Zaprimite pošiljku ili primite narudžbu
+save_the_bill_or_docket	Spremite račun ili tovarni list
+day_book_totals	Zbrojevi dnevnika
+find_an_old_sale	Pronađite staru prodaju
+working	Radi
+the_internet_is_on_and	Internet je uključen — a pult ga ne koristi.
+things_that_leave_the_shop	Ono što napušta trgovinu, poput računa preko WhatsAppa, i dalje treba internet da stigne.
+n_05_price	05 · CIJENA
+free_forever_on_your_devices	Zauvijek besplatno na vašim uređajima.
+no_charge_per_seat_user	Bez naknade po mjestu, korisniku, stolu, dostavljaču, pošiljci ili lokalnom uređaju. Nije probna verzija.
+on_your_own_devices	Na vašim vlastitim uređajima
+n_0_forever	₹0, zauvijek
+pay_only_for_what_you	Plaćajte samo ono što koristite — iste cijene za sve.
+planned	Planirano
+cloud_is_planned_and_optional	Oblak je planiran i neobavezan. Pult radi i bez njega.
+n_06_languages	06 · JEZICI
+speaks_your_staff_s_language	Govori jezikom vašeg osoblja.
+the_same_115_language_catalogue	Isti katalog od 115 jezika kao u svakoj Kumkaj aplikaciji — arapski i urdu zdesna nalijevo. Ispod su izvorni nazivi; primjeri „Jelo spremno“ na hindskom, gudžaratskom, tamilskom, bengalskom, urdu i engleskom:
+same_shaping_engine_as_the	Isti mehanizam za oblikovanje teksta kao u aplikacijama, pa spojena slova i retci zdesna nalijevo izlaze ispravno.
+n_07_who_makes_it	07 · TKO TO RADI
+made_under_gotigin	Izrađeno pod markom Gotigin.
+trademark	ZAŠTITNI ZNAK
+memon_for_find_it_pronounced	Na jeziku memon „pronađi to“ · izgovara se go-tee-geen
+gotigin_slogan	Gdje se tehnologija susreće s otkrićem.
+company	TVRTKA
+director	Direktor
+brand	MARKA
+concrete_business_operating_system_apps	Konkretne aplikacije — operacijski sustavi za poslovanje
+products	PROIZVODI
+courier_restaurant_grocery_pharmacy	Kurirska služba · restoran · mješovita roba · ljekarna
+courier_desk_book_label_hand	Kurirski šalter — zaprimanje, naljepnica, predaja, obračun.
+restaurant_system_table_kitchen_bill	Restoranski sustav — stol, kuhinja, račun, zaključenje dana.
+grocery_counter_sell_khata_stock	Blagajna mješovite robe — prodaja, knjiga dužnika, zaliha, dnevnik.
+pharmacy_counter_batch_expiry_bill	Ljekarnička blagajna — serija, rok trajanja, račun, zaključenje dana.
+privacy	Privatnost
+terms	Uvjeti
+cancellation	Otkazivanje
+cloud_shop	Trgovina u oblaku
+account	Moj račun
+acct_sign_out	Odjava
+chapter_built_for_your_trade	Napravljeno za vašu djelatnost
+chapter_your_books	Vaše knjige
+chapter_try_it_offline	Isprobajte bez interneta
+chapter_price	Cijena
+chapter_languages	Jezici
+chapter_who_makes_it	Tko to radi
+toy_bring_back	Vrati internet
+toy_internet_off	Internet: isključen
+toy_verdict_off	Internet isključen — a na pultu se ništa nije promijenilo.
+acct_page_title	Račun — Kumkaj
+acct_lede	Svaki proizvod Kumkaj ima vlastiti račun (i vlastiti oblak). Odaberite djelatnost kojom se bavite — prijava i plaćanje ostaju na stranici tog proizvoda.
+acct_product_accounts	Računi proizvoda
+acct_moklanjo_blurb	Račun kurirskog sustava
+acct_khaynjo_blurb	Račun restoranskog sustava
+acct_kirano_blurb	Račun blagajne mješovite robe
+acct_tabiyat_blurb	Račun ljekarničke blagajne
+acct_open_account	Otvori račun
+shop_page_title	Trgovina — Kumkaj
+shop_lede	Godišnji paketi u oblaku — istih pet oblika za svaku djelatnost (Zauvijek besplatno, Steady ₹6.000, Swift ₹14.000, Priority ₹28.000 / god. bez poreza ili ponuda po mjeri). Porez se dodaje pri plaćanju. Svaki proizvod ima vlastitu trgovinu i vlastiti račun.
+shop_product_shops	Trgovine u oblaku za proizvode
+shop_moklanjo_blurb	Oblak kurirskog šaltera za moklanjo.com
+shop_khaynjo_blurb	Oblak restorana za khaynjo.com
+shop_kirano_blurb	Oblak blagajne mješovite robe za kirano.shop
+shop_tabiyat_blurb	Oblak ljekarničke blagajne za tabiyat.shop
+shop_open_shop	Otvori trgovinu
+lang_search_placeholder	Pretražite {n} jezika…
+lang_search_label	Pretraga jezika
+lang_no_match	Nijedan jezik ne odgovara

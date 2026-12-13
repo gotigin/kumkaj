@@ -1,0 +1,128 @@
+# Catalan — Català (ca). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	La promesa
+kumkaj_business_operating_systems	KUMKAJ · SISTEMES OPERATIUS PER A EMPRESES
+the_internet_went_down_the	Internet ha caigut.\nEl mostrador, no.
+kumkaj_is_the_brand_for	Kumkaj és la marca d’aplicacions concretes de sistema operatiu per a empreses — programari complet de gestió que funciona als teus propis dispositius. Cada producte està fet per a un sector: missatgeria, restaurant, alimentació, farmàcia.
+choose_your_trade	Tria el teu sector  ↓
+watch_it_keep_working	Mira com continua funcionant
+this_counter_right_now	AQUEST MOSTRADOR, ARA MATEIX
+internet	Connexió a internet
+down	Caiguda
+taking_orders	Prenent comandes
+yes	Sí
+bills_and_dockets	Comptes i albarans
+saving	Es desen
+day_book	Llibre del dia
+adding_up	Quadren
+nothing_on_this_counter_waits	Res d’aquest mostrador no espera el núvol.
+scroll_or_use_the_dots	Desplaça’t o fes servir els punts per saltar entre seccions.
+n_02_built_for_your_trade	02 · FET PER AL TEU SECTOR
+a_desk_for_each_trade	Un mostrador per a cada sector.\nNo una aplicació amb un interruptor.
+not_one_app_with_a	No una aplicació amb un interruptor de sector. Cada producte està dissenyat al voltant d’un tipus de mostrador, amb les paraules del seu sector.
+courier_offices_franchise_counters_own	OFICINES DE MISSATGERIA · MOSTRADORS DE FRANQUÍCIA · REPARTIDORS PROPIS
+book_label_hand_over_track	Registre → etiqueta → traspàs → seguiment → liquidació.
+next_booking_in_one_tap	Següent enviament amb un toc
+actual_or_volumetric_weight_rounded	Pes real o volumètric, arrodonit com tu vulguis
+rider_cash_on_delivery_expected	Reemborsaments del repartidor: previst davant d’ingressat
+visit_moklanjo_com	Visita moklanjo.com  →
+restaurants_caf_s_quick_service	RESTAURANTS · CAFETERIES · MENJAR RÀPID · FORNS
+table_kitchen_bill_day_close	Taula → cuina → compte → tancament del dia.
+every_table_s_minutes_and	Els minuts i el compte de cada taula d’un cop d’ull
+one_kot_per_kitchen_station	Un tiquet de cuina per estació — mai preus
+cash_upi_part_payment_due	Efectiu, UPI, pagament parcial, a deure i propina
+visit_khaynjo_com	Visita khaynjo.com  →
+kirana_grocery_neighbourhood_shops	KIRANA · ALIMENTACIÓ · BOTIGUES DE BARRI
+sell_khata_stock_day_book	Venda → llibreta de deutes → estoc → llibre del dia.
+fast_counter_sell_with_short	Venda ràpida a la caixa amb codis curts
+customer_credit_and_supplier_dues	Crèdit de clients i deutes amb proveïdors
+buy_into_stock_offline_forever	Compra a l’estoc — sense connexió per sempre
+visit_kirano_shop	Visita kirano.shop  →
+chemists_pharmacy_counters	FARMÀCIES · TAULELLS DE FARMÀCIA
+medicine_batch_bill_day_close	Medicament → lot → compte → tancament del dia.
+barcode_and_salt_composition_search	Cerca per codi de barres i principi actiu / composició
+batch_and_expiry_alerts_on	Avisos de lot i caducitat a les compres
+owner_schedule_h_rx_notes	Notes del propietari sobre Schedule H / receptes — no un fals compliment
+visit_tabiyat_shop	Visita tabiyat.shop  →
+n_03_your_books_stay_with	03 · ELS TEUS LLIBRES ES QUEDEN AMB TU
+your_books_live_in_your	Els teus llibres viuen a la teva botiga.
+sales_parties_and_the_day	Les vendes, les parts i el llibre del dia s’escriuen al dispositiu del teu mostrador — no en un servidor llogat.
+on_your_device	Al teu dispositiu
+every_sale_payment_and_docket	Cada venda, pagament i albarà es desa a l’ordinador o la tauleta que són teus.
+no_account_with_us	Sense compte amb nosaltres
+install_it_and_start_no	Instal·la’l i comença. Sense registre, sense targeta desada.
+copies_you_keep	Còpies que conserves
+save_a_backup_copy_whenever	Desa una còpia de seguretat quan vulguis. És un fitxer, i és teu.
+extra_counters_and_tablets_join	Els mostradors i les tauletes addicionals s’hi connecten per la teva pròpia wifi — sense internet pel mig.
+n_04_try_it	04 · PROVA-HO
+pull_the_plug_on_the	Desendolla internet.
+kumkaj_apps_don_t_phone	Les aplicacions Kumkaj no necessiten connectar-se a cap servidor per funcionar. Talla internet i mira què canvia al mostrador.
+cut_the_internet	Talla internet
+internet_on	Internet: actiu
+book_a_parcel_or_take	Registra un paquet o pren una comanda
+save_the_bill_or_docket	Desa el compte o l’albarà
+day_book_totals	Totals del llibre del dia
+find_an_old_sale	Troba una venda antiga
+working	Funciona
+the_internet_is_on_and	Internet és actiu — i el mostrador no el fa servir.
+things_that_leave_the_shop	El que surt de la botiga, com un rebut per WhatsApp, encara necessita internet per arribar.
+n_05_price	05 · PREU
+free_forever_on_your_devices	Gratis per sempre als teus dispositius.
+no_charge_per_seat_user	Sense cost per seient, usuari, taula, repartidor, paquet o dispositiu local. No és una prova.
+on_your_own_devices	Als teus propis dispositius
+n_0_forever	₹0, per sempre
+pay_only_for_what_you	Paga només pel que facis servir — les mateixes tarifes per a tothom.
+planned	Previst
+cloud_is_planned_and_optional	El núvol és previst i opcional. El mostrador funciona sense.
+n_06_languages	06 · LLENGÜES
+speaks_your_staff_s_language	Parla la llengua del teu personal.
+the_same_115_language_catalogue	El mateix catàleg de 115 llengües que totes les aplicacions Kumkaj — l’àrab i l’urdú de dreta a esquerra. A sota, els noms en cada llengua; exemples de «Menjar llest» en hindi, gujarati, tàmil, bengalí, urdú i anglès:
+same_shaping_engine_as_the	El mateix motor de composició de text que les aplicacions, perquè les lletres enllaçades i les línies de dreta a esquerra surtin bé.
+n_07_who_makes_it	07 · QUI HO FA
+made_under_gotigin	Fet sota Gotigin.
+trademark	MARCA REGISTRADA
+memon_for_find_it_pronounced	En memon vol dir «troba-ho» · es pronuncia go-tee-geen
+gotigin_slogan	On la tecnologia es troba amb el descobriment.
+company	EMPRESA
+director	Director
+brand	MARCA
+concrete_business_operating_system_apps	Aplicacions concretes de sistema operatiu per a empreses
+products	PRODUCTES
+courier_restaurant_grocery_pharmacy	Missatgeria · restaurant · alimentació · farmàcia
+courier_desk_book_label_hand	Mostrador de missatgeria — registre, etiqueta, traspàs, liquidació.
+restaurant_system_table_kitchen_bill	Sistema per a restaurants — taula, cuina, compte, tancament del dia.
+grocery_counter_sell_khata_stock	Caixa d’alimentació — venda, llibreta de deutes, estoc, llibre del dia.
+pharmacy_counter_batch_expiry_bill	Taulell de farmàcia — lot, caducitat, compte, tancament del dia.
+privacy	Privadesa
+terms	Condicions
+cancellation	Cancel·lació
+cloud_shop	Botiga del núvol
+account	Compte
+acct_sign_out	Tanca la sessió
+chapter_built_for_your_trade	Fet per al teu sector
+chapter_your_books	Els teus llibres
+chapter_try_it_offline	Prova-ho sense connexió
+chapter_price	Preu
+chapter_languages	Llengües
+chapter_who_makes_it	Qui ho fa
+toy_bring_back	Torna a connectar internet
+toy_internet_off	Internet: inactiu
+toy_verdict_off	Internet inactiu — i res no ha canviat al mostrador.
+acct_page_title	Compte — Kumkaj
+acct_lede	Cada producte Kumkaj té el seu propi compte (i el seu propi núvol). Tria el sector en què treballes — l’inici de sessió i la compra es fan al web d’aquell producte.
+acct_product_accounts	Comptes dels productes
+acct_moklanjo_blurb	Compte del sistema de missatgeria
+acct_khaynjo_blurb	Compte del sistema per a restaurants
+acct_kirano_blurb	Compte de la caixa d’alimentació
+acct_tabiyat_blurb	Compte del taulell de farmàcia
+acct_open_account	Obre el compte
+shop_page_title	Botiga — Kumkaj
+shop_lede	Plans anuals al núvol — les mateixes cinc opcions per a cada sector (Gratis per sempre, Steady ₹6.000, Swift ₹14.000, Priority ₹28.000 / any sense impostos, o pressupost personalitzat). Els impostos s’afegeixen en pagar. Cada producte té la seva botiga i el seu compte.
+shop_product_shops	Botigues del núvol dels productes
+shop_moklanjo_blurb	Núvol del mostrador de missatgeria per a moklanjo.com
+shop_khaynjo_blurb	Núvol de restaurant per a khaynjo.com
+shop_kirano_blurb	Núvol de la caixa d’alimentació per a kirano.shop
+shop_tabiyat_blurb	Núvol del taulell de farmàcia per a tabiyat.shop
+shop_open_shop	Obre la botiga
+lang_search_placeholder	Cerca entre {n} llengües…
+lang_search_label	Cerca llengües
+lang_no_match	Cap coincidència

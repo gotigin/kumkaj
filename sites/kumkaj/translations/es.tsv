@@ -1,0 +1,128 @@
+# Spanish — Español (es). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	La promesa
+kumkaj_business_operating_systems	KUMKAJ · SISTEMAS OPERATIVOS PARA NEGOCIOS
+the_internet_went_down_the	Se cayó el internet.\nEl mostrador no.
+kumkaj_is_the_brand_for	Kumkaj es la marca de apps concretas de sistema operativo para negocios — software completo de gestión que funciona en tus propios dispositivos. Cada producto está hecho para un giro: mensajería, restaurante, abarrotes, farmacia.
+choose_your_trade	Elige tu giro  ↓
+watch_it_keep_working	Mira cómo sigue funcionando
+this_counter_right_now	ESTE MOSTRADOR, AHORA MISMO
+internet	Conexión a internet
+down	Caído
+taking_orders	Tomando pedidos
+yes	Sí
+bills_and_dockets	Cuentas y guías
+saving	Guardando
+day_book	Libro del día
+adding_up	Sumando
+nothing_on_this_counter_waits	Nada en este mostrador espera a la nube.
+scroll_or_use_the_dots	Desplázate o usa los puntos para saltar entre secciones.
+n_02_built_for_your_trade	02 · HECHO PARA TU GIRO
+a_desk_for_each_trade	Un mostrador para cada giro.\nNo una app con un interruptor.
+not_one_app_with_a	No es una sola app con un interruptor de giro. Cada producto está diseñado alrededor de un tipo de mostrador, con las palabras propias de ese giro.
+courier_offices_franchise_counters_own	OFICINAS DE MENSAJERÍA · MOSTRADORES DE FRANQUICIA · REPARTIDORES PROPIOS
+book_label_hand_over_track	Registrar → etiquetar → entregar → rastrear → liquidar.
+next_booking_in_one_tap	El siguiente registro en un toque
+actual_or_volumetric_weight_rounded	Peso real o volumétrico, redondeado a tu manera
+rider_cash_on_delivery_expected	Contra entrega del repartidor: esperado contra rendido
+visit_moklanjo_com	Visita moklanjo.com  →
+restaurants_caf_s_quick_service	RESTAURANTES · CAFETERÍAS · COMIDA RÁPIDA · PANADERÍAS
+table_kitchen_bill_day_close	Mesa → cocina → cuenta → cierre del día.
+every_table_s_minutes_and	Los minutos y la cuenta de cada mesa de un vistazo
+one_kot_per_kitchen_station	Una comanda por estación de cocina — nunca precios
+cash_upi_part_payment_due	Efectivo, UPI, pago parcial, fiado y propina
+visit_khaynjo_com	Visita khaynjo.com  →
+kirana_grocery_neighbourhood_shops	ABARROTES · TIENDITAS · NEGOCIOS DE BARRIO
+sell_khata_stock_day_book	Venta → fiado → inventario → libro del día.
+fast_counter_sell_with_short	Venta rápida en caja con códigos cortos
+customer_credit_and_supplier_dues	Crédito de clientes y adeudos a proveedores
+buy_into_stock_offline_forever	Compra al inventario — sin conexión para siempre
+visit_kirano_shop	Visita kirano.shop  →
+chemists_pharmacy_counters	FARMACÉUTICOS · CAJAS DE FARMACIA
+medicine_batch_bill_day_close	Medicamento → lote → cuenta → cierre del día.
+barcode_and_salt_composition_search	Búsqueda por código de barras y principio activo / composición
+batch_and_expiry_alerts_on	Alertas de lote y caducidad en las compras
+owner_schedule_h_rx_notes	Notas del dueño sobre Schedule H / recetas — no un cumplimiento falso
+visit_tabiyat_shop	Visita tabiyat.shop  →
+n_03_your_books_stay_with	03 · TUS LIBROS SE QUEDAN CONTIGO
+your_books_live_in_your	Tus libros viven en tu tienda.
+sales_parties_and_the_day	Las ventas, los contactos y el libro del día se escriben en el dispositivo de tu mostrador — no en un servidor que rentas.
+on_your_device	En tu dispositivo
+every_sale_payment_and_docket	Cada venta, pago y guía se guarda en la computadora o tableta que es tuya.
+no_account_with_us	Sin cuenta con nosotros
+install_it_and_start_no	Instálalo y empieza. Sin registro, sin tarjeta guardada.
+copies_you_keep	Copias que tú guardas
+save_a_backup_copy_whenever	Guarda una copia de seguridad cuando quieras. Es un archivo, y es tuyo.
+extra_counters_and_tablets_join	Los mostradores y tabletas extra se conectan por tu propio Wi-Fi — sin internet de por medio.
+n_04_try_it	04 · PRUÉBALO
+pull_the_plug_on_the	Desconecta el internet.
+kumkaj_apps_don_t_phone	Las apps de Kumkaj no necesitan llamar a casa para funcionar. Corta el internet y mira qué cambia en el mostrador.
+cut_the_internet	Cortar el internet
+internet_on	Internet: encendido
+book_a_parcel_or_take	Registra un paquete o toma un pedido
+save_the_bill_or_docket	Guarda la cuenta o la guía
+day_book_totals	Totales del libro del día
+find_an_old_sale	Encuentra una venta anterior
+working	Funciona
+the_internet_is_on_and	El internet está encendido — y el mostrador no lo usa.
+things_that_leave_the_shop	Lo que sale de la tienda, como un recibo por WhatsApp, todavía necesita internet para llegar.
+n_05_price	05 · PRECIO
+free_forever_on_your_devices	Gratis para siempre en tus dispositivos.
+no_charge_per_seat_user	Sin cargo por puesto, usuario, mesa, repartidor, paquete o dispositivo local. No es una prueba.
+on_your_own_devices	En tus propios dispositivos
+n_0_forever	₹0, para siempre
+pay_only_for_what_you	Paga solo lo que usas — las mismas tarifas para todos.
+planned	Planeado
+cloud_is_planned_and_optional	La nube está planeada y es opcional. El mostrador funciona sin ella.
+n_06_languages	06 · IDIOMAS
+speaks_your_staff_s_language	Habla el idioma de tu equipo.
+the_same_115_language_catalogue	El mismo catálogo de 115 idiomas que cada app de Kumkaj — árabe y urdu de derecha a izquierda. Abajo, los nombres nativos; ejemplos de “Comida lista” en hindi, guyaratí, tamil, bengalí, urdu e inglés:
+same_shaping_engine_as_the	El mismo motor de trazado de texto que las apps, para que las letras unidas y las líneas de derecha a izquierda salgan bien.
+n_07_who_makes_it	07 · QUIÉN LO HACE
+made_under_gotigin	Hecho bajo Gotigin.
+trademark	MARCA REGISTRADA
+memon_for_find_it_pronounced	“Encuéntralo” en memon · se pronuncia go-tee-geen
+gotigin_slogan	Donde la tecnología se encuentra con el descubrimiento.
+company	EMPRESA
+director	Director
+brand	MARCA
+concrete_business_operating_system_apps	Apps concretas de sistema operativo para negocios
+products	PRODUCTOS
+courier_restaurant_grocery_pharmacy	Mensajería · restaurante · abarrotes · farmacia
+courier_desk_book_label_hand	Mostrador de mensajería — registrar, etiquetar, entregar, liquidar.
+restaurant_system_table_kitchen_bill	Sistema de restaurante — mesa, cocina, cuenta, cierre del día.
+grocery_counter_sell_khata_stock	Caja de abarrotes — venta, fiado, inventario, libro del día.
+pharmacy_counter_batch_expiry_bill	Caja de farmacia — lote, caducidad, cuenta, cierre del día.
+privacy	Privacidad
+terms	Términos
+cancellation	Cancelación
+cloud_shop	Tienda en la nube
+account	Mi cuenta
+acct_sign_out	Cerrar sesión
+chapter_built_for_your_trade	Hecho para tu giro
+chapter_your_books	Tus libros
+chapter_try_it_offline	Pruébalo sin conexión
+chapter_price	Precio
+chapter_languages	Idiomas
+chapter_who_makes_it	Quién lo hace
+toy_bring_back	Recuperar el internet
+toy_internet_off	Internet: apagado
+toy_verdict_off	Internet apagado — y nada cambió en el mostrador.
+acct_page_title	Cuenta — Kumkaj
+acct_lede	Cada producto de Kumkaj tiene su propia cuenta (y su propia nube). Elige el giro que manejas — el inicio de sesión y el pago se quedan en el sitio de ese producto.
+acct_product_accounts	Cuentas de producto
+acct_moklanjo_blurb	Cuenta del sistema de mensajería
+acct_khaynjo_blurb	Cuenta del sistema de restaurante
+acct_kirano_blurb	Cuenta de la caja de abarrotes
+acct_tabiyat_blurb	Cuenta de la caja de farmacia
+acct_open_account	Abrir cuenta
+shop_page_title	Tienda — Kumkaj
+shop_lede	Planes anuales en la nube — las mismas cinco formas para cada giro (Gratis para siempre, Steady ₹6,000, Swift ₹14,000, Priority ₹28,000 / año sin impuestos, o cotización personalizada). Los impuestos se suman al pagar. Cada producto tiene su propia tienda y su propia cuenta.
+shop_product_shops	Tiendas en la nube de los productos
+shop_moklanjo_blurb	Nube del mostrador de mensajería para moklanjo.com
+shop_khaynjo_blurb	Nube de restaurante para khaynjo.com
+shop_kirano_blurb	Nube de la caja de abarrotes para kirano.shop
+shop_tabiyat_blurb	Nube de la caja de farmacia para tabiyat.shop
+shop_open_shop	Abrir tienda
+lang_search_placeholder	Busca entre {n} idiomas…
+lang_search_label	Buscar idiomas
+lang_no_match	Ningún idioma coincide

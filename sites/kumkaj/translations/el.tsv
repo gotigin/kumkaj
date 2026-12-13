@@ -1,0 +1,128 @@
+# Greek — Ελληνικά (el). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	Η υπόσχεση
+kumkaj_business_operating_systems	KUMKAJ · ΛΕΙΤΟΥΡΓΙΚΑ ΣΥΣΤΗΜΑΤΑ ΓΙΑ ΕΠΙΧΕΙΡΗΣΕΙΣ
+the_internet_went_down_the	Το ίντερνετ έπεσε.\nΤο ταμείο όχι.
+kumkaj_is_the_brand_for	Το Kumkaj είναι η μάρκα για συγκεκριμένες εφαρμογές λειτουργικών συστημάτων επιχειρήσεων — πλήρες λογισμικό διαχείρισης επιχείρησης που τρέχει στις δικές σας συσκευές. Κάθε προϊόν είναι φτιαγμένο για έναν κλάδο: κούριερ, εστιατόριο, παντοπωλείο, φαρμακείο.
+choose_your_trade	Επιλέξτε τον κλάδο σας  ↓
+watch_it_keep_working	Δείτε το να συνεχίζει να δουλεύει
+this_counter_right_now	ΑΥΤΟ ΤΟ ΤΑΜΕΙΟ, ΤΩΡΑ
+internet	Σύνδεση στο ίντερνετ
+down	Εκτός
+taking_orders	Λήψη παραγγελιών
+yes	Ναι
+bills_and_dockets	Λογαριασμοί και δελτία αποστολής
+saving	Αποθηκεύονται
+day_book	Ημερολόγιο ημέρας
+adding_up	Συμφωνούν
+nothing_on_this_counter_waits	Τίποτα σε αυτό το ταμείο δεν περιμένει το cloud.
+scroll_or_use_the_dots	Κυλήστε ή χρησιμοποιήστε τις τελείες για να μεταβείτε στις ενότητες.
+n_02_built_for_your_trade	02 · ΦΤΙΑΓΜΕΝΟ ΓΙΑ ΤΟΝ ΚΛΑΔΟ ΣΑΣ
+a_desk_for_each_trade	Ένα γκισέ για κάθε κλάδο.\nΌχι μία εφαρμογή με διακόπτη.
+not_one_app_with_a	Όχι μία εφαρμογή με διακόπτη κλάδου. Κάθε προϊόν σχεδιάστηκε γύρω από ένα είδος πάγκου, με τις λέξεις του δικού του κλάδου.
+courier_offices_franchise_counters_own	ΓΡΑΦΕΙΑ ΚΟΥΡΙΕΡ · ΓΚΙΣΕ ΔΙΚΑΙΟΧΡΗΣΗΣ · ΔΙΚΟΙ ΣΑΣ ΔΙΑΝΟΜΕΙΣ
+book_label_hand_over_track	Καταχώριση → ετικέτα → παράδοση → παρακολούθηση → εκκαθάριση.
+next_booking_in_one_tap	Επόμενη καταχώριση με ένα πάτημα
+actual_or_volumetric_weight_rounded	Πραγματικό ή ογκομετρικό βάρος, με στρογγυλοποίηση όπως ορίζετε
+rider_cash_on_delivery_expected	Αντικαταβολές διανομέα: αναμενόμενα απέναντι σε παραδομένα
+visit_moklanjo_com	Επισκεφθείτε το moklanjo.com  →
+restaurants_caf_s_quick_service	ΕΣΤΙΑΤΟΡΙΑ · ΚΑΦΕ · ΓΡΗΓΟΡΟ ΦΑΓΗΤΟ · ΑΡΤΟΠΟΙΕΙΑ
+table_kitchen_bill_day_close	Τραπέζι → κουζίνα → λογαριασμός → κλείσιμο ημέρας.
+every_table_s_minutes_and	Τα λεπτά και ο λογαριασμός κάθε τραπεζιού με μια ματιά
+one_kot_per_kitchen_station	Ένα δελτίο κουζίνας ανά πόστο — ποτέ τιμές
+cash_upi_part_payment_due	Μετρητά, UPI, μερική πληρωμή, βερεσέ και φιλοδώρημα
+visit_khaynjo_com	Επισκεφθείτε το khaynjo.com  →
+kirana_grocery_neighbourhood_shops	KIRANA · ΠΑΝΤΟΠΩΛΕΙΑ · ΜΑΓΑΖΙΑ ΓΕΙΤΟΝΙΑΣ
+sell_khata_stock_day_book	Πώληση → τεφτέρι → απόθεμα → ημερολόγιο ημέρας.
+fast_counter_sell_with_short	Γρήγορη πώληση στο ταμείο με σύντομους κωδικούς
+customer_credit_and_supplier_dues	Πίστωση πελατών και οφειλές σε προμηθευτές
+buy_into_stock_offline_forever	Αγορά σε απόθεμα — χωρίς σύνδεση για πάντα
+visit_kirano_shop	Επισκεφθείτε το kirano.shop  →
+chemists_pharmacy_counters	ΦΑΡΜΑΚΕΙΑ · ΠΑΓΚΟΙ ΦΑΡΜΑΚΕΙΩΝ
+medicine_batch_bill_day_close	Φάρμακο → παρτίδα → λογαριασμός → κλείσιμο ημέρας.
+barcode_and_salt_composition_search	Αναζήτηση με γραμμωτό κώδικα και δραστική ουσία / σύνθεση
+batch_and_expiry_alerts_on	Ειδοποιήσεις παρτίδας και λήξης στις αγορές
+owner_schedule_h_rx_notes	Σημειώσεις ιδιοκτήτη για Schedule H / συνταγές — όχι ψεύτικη συμμόρφωση
+visit_tabiyat_shop	Επισκεφθείτε το tabiyat.shop  →
+n_03_your_books_stay_with	03 · ΤΑ ΒΙΒΛΙΑ ΣΑΣ ΜΕΝΟΥΝ ΣΕ ΕΣΑΣ
+your_books_live_in_your	Τα βιβλία σας ζουν στο κατάστημά σας.
+sales_parties_and_the_day	Οι πωλήσεις, οι συναλλασσόμενοι και το ημερολόγιο ημέρας γράφονται στη συσκευή του ταμείου σας — όχι σε έναν διακομιστή που νοικιάζετε.
+on_your_device	Στη συσκευή σας
+every_sale_payment_and_docket	Κάθε πώληση, πληρωμή και δελτίο αποστολής αποθηκεύεται στον υπολογιστή ή στο τάμπλετ που σας ανήκει.
+no_account_with_us	Χωρίς λογαριασμό σε εμάς
+install_it_and_start_no	Εγκαταστήστε και ξεκινήστε. Χωρίς εγγραφή, χωρίς αποθηκευμένη κάρτα.
+copies_you_keep	Αντίγραφα που κρατάτε
+save_a_backup_copy_whenever	Αποθηκεύστε αντίγραφο ασφαλείας όποτε θέλετε. Είναι ένα αρχείο, και είναι δικό σας.
+extra_counters_and_tablets_join	Επιπλέον ταμεία και τάμπλετ συνδέονται μέσω του δικού σας Wi-Fi — χωρίς ίντερνετ στη μέση.
+n_04_try_it	04 · ΔΟΚΙΜΑΣΤΕ ΤΟ
+pull_the_plug_on_the	Κόψτε το ίντερνετ από την πρίζα.
+kumkaj_apps_don_t_phone	Οι εφαρμογές Kumkaj δεν χρειάζεται να επικοινωνούν με διακομιστή για να λειτουργούν. Κόψτε το ίντερνετ και δείτε τι αλλάζει στο ταμείο.
+cut_the_internet	Κόψτε το ίντερνετ
+internet_on	Ίντερνετ: ενεργό
+book_a_parcel_or_take	Καταχωρίστε ένα δέμα ή πάρτε μια παραγγελία
+save_the_bill_or_docket	Αποθηκεύστε τον λογαριασμό ή το δελτίο αποστολής
+day_book_totals	Σύνολα ημερολογίου ημέρας
+find_an_old_sale	Βρείτε μια παλιά πώληση
+working	Λειτουργεί
+the_internet_is_on_and	Το ίντερνετ είναι ενεργό — και το ταμείο δεν το χρησιμοποιεί.
+things_that_leave_the_shop	Ό,τι φεύγει από το κατάστημα, όπως μια απόδειξη στο WhatsApp, χρειάζεται ακόμη το ίντερνετ για να φτάσει.
+n_05_price	05 · ΤΙΜΗ
+free_forever_on_your_devices	Δωρεάν για πάντα στις συσκευές σας.
+no_charge_per_seat_user	Χωρίς χρέωση ανά θέση, χρήστη, τραπέζι, διανομέα, δέμα ή τοπική συσκευή. Δεν είναι δοκιμαστική έκδοση.
+on_your_own_devices	Στις δικές σας συσκευές
+n_0_forever	₹0, για πάντα
+pay_only_for_what_you	Πληρώνετε μόνο ό,τι χρησιμοποιείτε — οι ίδιες τιμές για όλους.
+planned	Προγραμματισμένο
+cloud_is_planned_and_optional	Το cloud είναι προγραμματισμένο και προαιρετικό. Το ταμείο λειτουργεί χωρίς αυτό.
+n_06_languages	06 · ΓΛΩΣΣΕΣ
+speaks_your_staff_s_language	Μιλά τη γλώσσα του προσωπικού σας.
+the_same_115_language_catalogue	Ο ίδιος κατάλογος 115 γλωσσών με κάθε εφαρμογή Kumkaj — αραβικά και ούρντου από δεξιά προς αριστερά. Παρακάτω τα ονόματα στις δικές τους γλώσσες — δείγματα «Το φαγητό είναι έτοιμο» στα χίντι, γκουτζαράτι, ταμίλ, μπενγκάλι, ούρντου και αγγλικά:
+same_shaping_engine_as_the	Η ίδια μηχανή μορφοποίησης κειμένου με τις εφαρμογές, ώστε τα ενωμένα γράμματα και οι γραμμές από δεξιά προς αριστερά να εμφανίζονται σωστά.
+n_07_who_makes_it	07 · ΠΟΙΟΣ ΤΟ ΦΤΙΑΧΝΕΙ
+made_under_gotigin	Φτιαγμένο υπό την Gotigin.
+trademark	ΕΜΠΟΡΙΚΟ ΣΗΜΑ
+memon_for_find_it_pronounced	Στα μέμον σημαίνει «βρες το» · προφέρεται go-tee-geen
+gotigin_slogan	Εκεί όπου η τεχνολογία συναντά την ανακάλυψη.
+company	ΕΤΑΙΡΕΙΑ
+director	Διευθυντής
+brand	ΜΑΡΚΑ
+concrete_business_operating_system_apps	Συγκεκριμένες εφαρμογές — λειτουργικά συστήματα για επιχειρήσεις
+products	ΠΡΟΪΟΝΤΑ
+courier_restaurant_grocery_pharmacy	Κούριερ · εστιατόριο · παντοπωλείο · φαρμακείο
+courier_desk_book_label_hand	Γκισέ κούριερ — καταχώριση, ετικέτα, παράδοση, εκκαθάριση.
+restaurant_system_table_kitchen_bill	Σύστημα εστιατορίου — τραπέζι, κουζίνα, λογαριασμός, κλείσιμο ημέρας.
+grocery_counter_sell_khata_stock	Ταμείο παντοπωλείου — πώληση, τεφτέρι, απόθεμα, ημερολόγιο ημέρας.
+pharmacy_counter_batch_expiry_bill	Πάγκος φαρμακείου — παρτίδα, λήξη, λογαριασμός, κλείσιμο ημέρας.
+privacy	Απόρρητο
+terms	Όροι
+cancellation	Ακύρωση
+cloud_shop	Κατάστημα cloud
+account	Λογαριασμός
+acct_sign_out	Αποσύνδεση
+chapter_built_for_your_trade	Για τον κλάδο σας
+chapter_your_books	Τα βιβλία σας
+chapter_try_it_offline	Δοκιμάστε το χωρίς σύνδεση
+chapter_price	Τιμή
+chapter_languages	Γλώσσες
+chapter_who_makes_it	Ποιος το φτιάχνει
+toy_bring_back	Επαναφέρετε το ίντερνετ
+toy_internet_off	Ίντερνετ: ανενεργό
+toy_verdict_off	Ίντερνετ ανενεργό — και τίποτα δεν άλλαξε στο ταμείο.
+acct_page_title	Λογαριασμός — Kumkaj
+acct_lede	Κάθε προϊόν Kumkaj έχει τον δικό του λογαριασμό (και το δικό του cloud). Επιλέξτε τον κλάδο σας — η σύνδεση και η αγορά γίνονται στον ιστότοπο του συγκεκριμένου προϊόντος.
+acct_product_accounts	Λογαριασμοί προϊόντων
+acct_moklanjo_blurb	Λογαριασμός συστήματος κούριερ
+acct_khaynjo_blurb	Λογαριασμός συστήματος εστιατορίου
+acct_kirano_blurb	Λογαριασμός ταμείου παντοπωλείου
+acct_tabiyat_blurb	Λογαριασμός πάγκου φαρμακείου
+acct_open_account	Άνοιγμα λογαριασμού
+shop_page_title	Κατάστημα — Kumkaj
+shop_lede	Ετήσια πακέτα cloud — οι ίδιες πέντε μορφές για κάθε κλάδο (Δωρεάν για πάντα, Steady ₹6.000, Swift ₹14.000, Priority ₹28.000 / έτος χωρίς φόρους ή εξατομικευμένη προσφορά). Οι φόροι προστίθενται στην πληρωμή. Κάθε προϊόν έχει το δικό του κατάστημα και λογαριασμό.
+shop_product_shops	Καταστήματα cloud προϊόντων
+shop_moklanjo_blurb	Cloud γκισέ κούριερ για το moklanjo.com
+shop_khaynjo_blurb	Cloud εστιατορίου για το khaynjo.com
+shop_kirano_blurb	Cloud ταμείου παντοπωλείου για το kirano.shop
+shop_tabiyat_blurb	Cloud πάγκου φαρμακείου για το tabiyat.shop
+shop_open_shop	Άνοιγμα καταστήματος
+lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
+lang_search_label	Αναζήτηση γλωσσών
+lang_no_match	Καμία γλώσσα δεν ταιριάζει

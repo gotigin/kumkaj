@@ -1,0 +1,128 @@
+# Russian — Русский (ru). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	Обещание
+kumkaj_business_operating_systems	KUMKAJ · ОПЕРАЦИОННЫЕ СИСТЕМЫ ДЛЯ БИЗНЕСА
+the_internet_went_down_the	Интернет пропал.\nСтойка — нет.
+kumkaj_is_the_brand_for	Kumkaj — бренд конкретных приложений-операционных систем для бизнеса: полноценные программы управления бизнесом, которые работают на ваших собственных устройствах. Каждый продукт сделан для одной отрасли: курьерская служба, ресторан, продуктовый магазин, аптека.
+choose_your_trade	Выберите свою отрасль  ↓
+watch_it_keep_working	Смотрите, как всё продолжает работать
+this_counter_right_now	ЭТА СТОЙКА, ПРЯМО СЕЙЧАС
+internet	Интернет
+down	Нет
+taking_orders	Приём заказов
+yes	Да
+bills_and_dockets	Счета и накладные
+saving	Сохраняется
+day_book	Дневная книга
+adding_up	Подсчёт
+nothing_on_this_counter_waits	На этой стойке ничто не ждёт облака.
+scroll_or_use_the_dots	Прокручивайте или используйте точки, чтобы переходить между разделами.
+n_02_built_for_your_trade	02 · СОЗДАНО ДЛЯ ВАШЕЙ ОТРАСЛИ
+a_desk_for_each_trade	Своя стойка для каждой отрасли.\nНе одно приложение с переключателем.
+not_one_app_with_a	Не одно приложение с переключателем отраслей. Каждый продукт спроектирован вокруг одного типа стойки — на языке этой отрасли.
+courier_offices_franchise_counters_own	КУРЬЕРСКИЕ ОФИСЫ · ФРАНШИЗНЫЕ СТОЙКИ · СОБСТВЕННЫЕ КУРЬЕРЫ
+book_label_hand_over_track	Приём → этикетка → передача → отслеживание → расчёт.
+next_booking_in_one_tap	Следующий приём одним касанием
+actual_or_volumetric_weight_rounded	Фактический или объёмный вес, округлённый по вашему правилу
+rider_cash_on_delivery_expected	Наличные курьеров при доставке: ожидается против сдано
+visit_moklanjo_com	Перейти на moklanjo.com  →
+restaurants_caf_s_quick_service	РЕСТОРАНЫ · КАФЕ · БЫСТРОЕ ПИТАНИЕ · ПЕКАРНИ
+table_kitchen_bill_day_close	Стол → кухня → счёт → закрытие дня.
+every_table_s_minutes_and	Минуты и счёт каждого стола с одного взгляда
+one_kot_per_kitchen_station	Один кухонный талон на цех — никогда с ценами
+cash_upi_part_payment_due	Наличные, UPI, частичная оплата, долг и чаевые
+visit_khaynjo_com	Перейти на khaynjo.com  →
+kirana_grocery_neighbourhood_shops	МАГАЗИНЫ У ДОМА · ПРОДУКТЫ · ЛАВКИ
+sell_khata_stock_day_book	Продажа → долговая тетрадь → склад → дневная книга.
+fast_counter_sell_with_short	Быстрые продажи на кассе по коротким кодам
+customer_credit_and_supplier_dues	Кредит клиентов и долги поставщикам
+buy_into_stock_offline_forever	Закупка на склад — офлайн навсегда
+visit_kirano_shop	Перейти на kirano.shop  →
+chemists_pharmacy_counters	ФАРМАЦЕВТЫ · АПТЕЧНЫЕ КАССЫ
+medicine_batch_bill_day_close	Лекарство → партия → счёт → закрытие дня.
+barcode_and_salt_composition_search	Поиск по штрихкоду и действующему веществу / составу
+batch_and_expiry_alerts_on	Уведомления о партиях и сроках годности при закупках
+owner_schedule_h_rx_notes	Заметки владельца по Schedule H / рецептам — не фиктивное соответствие
+visit_tabiyat_shop	Перейти на tabiyat.shop  →
+n_03_your_books_stay_with	03 · ВАШИ КНИГИ ОСТАЮТСЯ С ВАМИ
+your_books_live_in_your	Ваши книги живут в вашем магазине.
+sales_parties_and_the_day	Продажи, стороны и дневная книга записываются на устройство у вашей стойки — не на арендованный сервер.
+on_your_device	На вашем устройстве
+every_sale_payment_and_docket	Каждая продажа, платёж и накладная сохраняются на вашем собственном компьютере или планшете.
+no_account_with_us	Без аккаунта у нас
+install_it_and_start_no	Установите и начните. Без регистрации, без привязанной карты.
+copies_you_keep	Копии у вас
+save_a_backup_copy_whenever	Сохраняйте резервную копию когда угодно. Это файл, и он ваш.
+extra_counters_and_tablets_join	Дополнительные стойки и планшеты подключаются через ваш собственный Wi-Fi — без интернета посередине.
+n_04_try_it	04 · ПОПРОБУЙТЕ
+pull_the_plug_on_the	Выдерните интернет из розетки.
+kumkaj_apps_don_t_phone	Приложениям Kumkaj не нужно связываться с сервером, чтобы работать. Отключите интернет и посмотрите, что изменится на стойке.
+cut_the_internet	Отключить интернет
+internet_on	Интернет: включён
+book_a_parcel_or_take	Принять посылку или заказ
+save_the_bill_or_docket	Сохранить счёт или накладную
+day_book_totals	Итоги дневной книги
+find_an_old_sale	Найти старую продажу
+working	Работает
+the_internet_is_on_and	Интернет включён — но стойка им не пользуется.
+things_that_leave_the_shop	То, что уходит из магазина, например чек в WhatsApp, всё равно требует интернета, чтобы дойти.
+n_05_price	05 · ЦЕНА
+free_forever_on_your_devices	Бесплатно навсегда на ваших устройствах.
+no_charge_per_seat_user	Без платы за место, пользователя, стол, курьера, посылку или локальное устройство. Это не пробная версия.
+on_your_own_devices	На ваших собственных устройствах
+n_0_forever	₹0, навсегда
+pay_only_for_what_you	Платите только за то, чем пользуетесь, — одинаковые тарифы для всех.
+planned	В планах
+cloud_is_planned_and_optional	Облако — в планах и по желанию. Стойка работает без него.
+n_06_languages	06 · ЯЗЫКИ
+speaks_your_staff_s_language	Говорит на языке вашего персонала.
+the_same_115_language_catalogue	Тот же каталог из 115 языков, что и в каждом приложении Kumkaj, — арабский и урду справа налево. Ниже — самоназвания; примеры «Блюдо готово» на хинди, гуджарати, тамильском, бенгальском, урду и английском:
+same_shaping_engine_as_the	Тот же движок отрисовки текста, что и в приложениях, поэтому связанные буквы и строки справа налево выглядят правильно.
+n_07_who_makes_it	07 · КТО ДЕЛАЕТ
+made_under_gotigin	Сделано под Gotigin.
+trademark	ТОВАРНЫЙ ЗНАК
+memon_for_find_it_pronounced	На мемони «найди это» · произносится go-tee-geen
+gotigin_slogan	Там, где технология встречается с открытием.
+company	КОМПАНИЯ
+director	Директор
+brand	БРЕНД
+concrete_business_operating_system_apps	Конкретные приложения — операционные системы для бизнеса
+products	ПРОДУКТЫ
+courier_restaurant_grocery_pharmacy	Курьерская служба · ресторан · продуктовый магазин · аптека
+courier_desk_book_label_hand	Курьерская стойка — приём, этикетка, передача, расчёт.
+restaurant_system_table_kitchen_bill	Ресторанная система — стол, кухня, счёт, закрытие дня.
+grocery_counter_sell_khata_stock	Касса продуктового магазина — продажа, долговая тетрадь, склад, дневная книга.
+pharmacy_counter_batch_expiry_bill	Касса аптеки — партия, срок годности, счёт, закрытие дня.
+privacy	Конфиденциальность
+terms	Условия
+cancellation	Отмена подписки
+cloud_shop	Облачный магазин
+account	Аккаунт
+acct_sign_out	Выйти
+chapter_built_for_your_trade	Создано для вашей отрасли
+chapter_your_books	Ваши книги
+chapter_try_it_offline	Попробуйте офлайн
+chapter_price	Цена
+chapter_languages	Языки
+chapter_who_makes_it	Кто делает
+toy_bring_back	Вернуть интернет
+toy_internet_off	Интернет: выключен
+toy_verdict_off	Интернет выключен — а на стойке ничего не изменилось.
+acct_page_title	Аккаунт — Kumkaj
+acct_lede	У каждого продукта Kumkaj свой аккаунт (и своё облако). Выберите свою отрасль — вход и оплата остаются на сайте этого продукта.
+acct_product_accounts	Аккаунты продуктов
+acct_moklanjo_blurb	Аккаунт курьерской системы
+acct_khaynjo_blurb	Аккаунт ресторанной системы
+acct_kirano_blurb	Аккаунт кассы продуктового магазина
+acct_tabiyat_blurb	Аккаунт кассы аптеки
+acct_open_account	Открыть аккаунт
+shop_page_title	Магазин — Kumkaj
+shop_lede	Годовые облачные тарифы — одни и те же пять вариантов для каждой отрасли (Бесплатно навсегда, Steady ₹6 000, Swift ₹14 000, Priority ₹28 000 / год без налогов или индивидуальное предложение). Налог добавляется при оплате. У каждого продукта свой магазин и свой аккаунт.
+shop_product_shops	Облачные магазины продуктов
+shop_moklanjo_blurb	Облако курьерской стойки для moklanjo.com
+shop_khaynjo_blurb	Облако ресторана для khaynjo.com
+shop_kirano_blurb	Облако кассы продуктового магазина для kirano.shop
+shop_tabiyat_blurb	Облако кассы аптеки для tabiyat.shop
+shop_open_shop	Открыть магазин
+lang_search_placeholder	Поиск среди {n} языков…
+lang_search_label	Поиск языка
+lang_no_match	Совпадений нет

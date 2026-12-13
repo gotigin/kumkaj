@@ -1,0 +1,19 @@
+# Kumkaj brand workspace — website only (no product apps).
+# Product OS apps live in gotigin/khaynjo, gotigin/moklanjo, gotigin/kirano,
+# gotigin/tabiyat.
+[workspace]
+members = [
+    "sites/kumkaj",
+    "tools/serve-dir",
+    "tools/font-tools",
+]
+default-members = [
+    "sites/kumkaj",
+]
+exclude = [
+    "vendor/makepad",
+]
+resolver = "2"
+
+[profile.dev.package."*"]
+opt-level = 2

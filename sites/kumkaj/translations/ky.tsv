@@ -1,0 +1,128 @@
+# Kyrgyz — Кыргызча (ky). key<TAB>text in locale.rs EN order; keep {placeholders}; \n = line break.
+the_promise	Убада
+kumkaj_business_operating_systems	KUMKAJ · БИЗНЕС ОПЕРАЦИЯЛЫК СИСТЕМАЛАРЫ
+the_internet_went_down_the	Интернет өчтү.\nКасса токтогон жок.
+kumkaj_is_the_brand_for	Kumkaj — конкреттүү бизнес операциялык система тиркемелеринин бренди — өз түзмөктөрүңүздө иштеген толук бизнести башкаруу программасы. Ар бир продукт бир тармак үчүн жасалган: курьер, ресторан, азык-түлүк, дарыкана.
+choose_your_trade	Тармагыңызды тандаңыз  ↓
+watch_it_keep_working	Иштөөнү улантып жатканын көрүңүз
+this_counter_right_now	БУЛ КАССА, ДАЛ АЗЫР
+internet	Интернет байланышы
+down	Жок
+taking_orders	Заказ кабыл алуу
+yes	Ооба
+bills_and_dockets	Эсептер жана жүк кагаздары
+saving	Сакталууда
+day_book	Күн китеби
+adding_up	Эсептелүүдө
+nothing_on_this_counter_waits	Бул кассада эч нерсе булутту күтпөйт.
+scroll_or_use_the_dots	Бөлүмдөрдүн ортосунда өтүү үчүн сыдырыңыз же чекиттерди колдонуңуз.
+n_02_built_for_your_trade	02 · ТАРМАГЫҢЫЗ ҮЧҮН ЖАСАЛГАН
+a_desk_for_each_trade	Ар бир тармак үчүн бир стол.\nКоторгучу бар бир тиркеме эмес.
+not_one_app_with_a	Тармак которгучу бар бир тиркеме эмес. Ар бир продукт бир түрдөгү кассанын айланасында, ошол тармактын өз сөздөрү менен жасалган.
+courier_offices_franchise_counters_own	КУРЬЕРДИК КЕҢСЕЛЕР · ФРАНШИЗА КАССАЛАРЫ · ӨЗ КУРЬЕРЛЕРИҢИЗ
+book_label_hand_over_track	Кабыл алуу → энбелги → тапшыруу → көзөмөл → эсептешүү.
+next_booking_in_one_tap	Бир басуу менен кийинки жөнөтүү
+actual_or_volumetric_weight_rounded	Чыныгы же көлөмдүк салмак, сиздин ыкмаңыз менен тегеректелет
+rider_cash_on_delivery_expected	Курьердин накталай төлөмү: күтүлгөн менен тапшырылган
+visit_moklanjo_com	moklanjo.com сайтына өтүңүз  →
+restaurants_caf_s_quick_service	РЕСТОРАНДАР · КАФЕЛЕР · ТЕЗ КЫЗМАТ · НАНКАНАЛАР
+table_kitchen_bill_day_close	Стол → ашкана → эсеп → күндү жабуу.
+every_table_s_minutes_and	Ар бир столдун мүнөттөрү жана эсеби бир караганда
+one_kot_per_kitchen_station	Ар бир ашкана бекетине бир талон — эч качан баа жок
+cash_upi_part_payment_due	Накталай, UPI, жарым-жартылай төлөм, карыз жана чайпул
+visit_khaynjo_com	khaynjo.com сайтына өтүңүз  →
+kirana_grocery_neighbourhood_shops	ДҮКӨНЧӨЛӨР · АЗЫК-ТҮЛҮК · КОҢШУ ДҮКӨНДӨР
+sell_khata_stock_day_book	Сатуу → карыз дептери → кор → күн китеби.
+fast_counter_sell_with_short	Кыска коддор менен тез касса сатуусу
+customer_credit_and_supplier_dues	Кардардын насыясы жана жабдуучунун карызы
+buy_into_stock_offline_forever	Корго сатып алуу — түбөлүк офлайн
+visit_kirano_shop	kirano.shop сайтына өтүңүз  →
+chemists_pharmacy_counters	ФАРМАЦЕВТТЕР · ДАРЫКАНА КАССАЛАРЫ
+medicine_batch_bill_day_close	Дары → партия → эсеп → күндү жабуу.
+barcode_and_salt_composition_search	Штрих-код жана таасир этүүчү зат / курамы боюнча издөө
+batch_and_expiry_alerts_on	Сатып алууларда партия жана мөөнөт эскертүүлөрү
+owner_schedule_h_rx_notes	Ээсинин Schedule H / рецепт жазуулары — жалган шайкештик эмес
+visit_tabiyat_shop	tabiyat.shop сайтына өтүңүз  →
+n_03_your_books_stay_with	03 · КИТЕПТЕРИҢИЗ ӨЗҮҢҮЗДӨ КАЛАТ
+your_books_live_in_your	Китептериңиз дүкөнүңүздө жашайт.
+sales_parties_and_the_day	Сатуулар, тараптар жана күн китеби кассаңыздагы түзмөккө жазылат — ижарага алган серверге эмес.
+on_your_device	Түзмөгүңүздө
+every_sale_payment_and_docket	Ар бир сатуу, төлөм жана жүк кагазы өзүңүзгө таандык компьютерде же планшетте сакталат.
+no_account_with_us	Бизде аккаунт керек эмес
+install_it_and_start_no	Орнотуп, баштаңыз. Катталуу жок, сакталган карта жок.
+copies_you_keep	Сиз сактаган көчүрмөлөр
+save_a_backup_copy_whenever	Каалаган убакта камдык көчүрмө сактаңыз. Бул — файл, жана ал сиздики.
+extra_counters_and_tablets_join	Кошумча кассалар жана планшеттер өз Wi-Fi тармагыңыз аркылуу туташат — ортодо интернетсиз.
+n_04_try_it	04 · СЫНАП КӨРҮҢҮЗ
+pull_the_plug_on_the	Интернетти ажыратыңыз.
+kumkaj_apps_don_t_phone	Kumkaj тиркемелери иштөө үчүн серверге чалбайт. Интернетти ажыратып, кассада эмне өзгөрөрүн көрүңүз.
+cut_the_internet	Интернетти ажыратуу
+internet_on	Интернет: күйүк
+book_a_parcel_or_take	Посылка кабыл алыңыз же заказ алыңыз
+save_the_bill_or_docket	Эсепти же жүк кагазын сактаңыз
+day_book_totals	Күн китебинин жыйынтыктары
+find_an_old_sale	Эски сатууну табыңыз
+working	Иштеп жатат
+the_internet_is_on_and	Интернет күйүк — бирок касса аны колдонбойт.
+things_that_leave_the_shop	Дүкөндөн чыккан нерселерге, мисалы WhatsApp дүмүрчөгүнө, жетүү үчүн баары бир интернет керек.
+n_05_price	05 · БАА
+free_forever_on_your_devices	Түзмөктөрүңүздө түбөлүк акысыз.
+no_charge_per_seat_user	Орун, колдонуучу, стол, курьер, посылка же жергиликтүү түзмөк үчүн акы жок. Сыноо версиясы эмес.
+on_your_own_devices	Өз түзмөктөрүңүздө
+n_0_forever	₹0, түбөлүк
+pay_only_for_what_you	Колдонгонуңуз үчүн гана төлөңүз — баарына бирдей баалар.
+planned	Пландалган
+cloud_is_planned_and_optional	Булут пландалган жана милдеттүү эмес. Касса ансыз иштейт.
+n_06_languages	06 · ТИЛДЕР
+speaks_your_staff_s_language	Кызматкерлериңиздин тилинде сүйлөйт.
+the_same_115_language_catalogue	Ар бир Kumkaj тиркемесиндеги ошол эле 115 тилдүү каталог — араб жана урду оңдон солго. Төмөндө төл аттар; хинди, гужарати, тамил, бенгал, урду жана англис тилдеринде «Тамак даяр» мисалдары:
+same_shaping_engine_as_the	Тиркемелердегидей ариптерди калыптандыруу кыймылдаткычы, ошондуктан туташ тамгалар жана оңдон солго саптар туура чыгат.
+n_07_who_makes_it	07 · КИМ ЖАСАЙТ
+made_under_gotigin	Gotigin алдында жасалган.
+trademark	СООДА БЕЛГИСИ
+memon_for_find_it_pronounced	Memon тилинде «тап аны» · айтылышы go-tee-geen
+gotigin_slogan	Технология ачылыш менен жолуккан жер.
+company	КОМПАНИЯ
+director	Директор
+brand	БРЕНД
+concrete_business_operating_system_apps	Конкреттүү бизнес операциялык система тиркемелери
+products	ПРОДУКТТАР
+courier_restaurant_grocery_pharmacy	Курьер · ресторан · азык-түлүк · дарыкана
+courier_desk_book_label_hand	Курьер кассасы — кабыл алуу, энбелги, тапшыруу, эсептешүү.
+restaurant_system_table_kitchen_bill	Ресторан системасы — стол, ашкана, эсеп, күндү жабуу.
+grocery_counter_sell_khata_stock	Азык-түлүк кассасы — сатуу, карыз дептери, кор, күн китеби.
+pharmacy_counter_batch_expiry_bill	Дарыкана кассасы — партия, мөөнөт, эсеп, күндү жабуу.
+privacy	Купуялык
+terms	Шарттар
+cancellation	Жокко чыгаруу
+cloud_shop	Булут дүкөнү
+account	Аккаунт
+acct_sign_out	Чыгуу
+chapter_built_for_your_trade	Тармагыңыз үчүн жасалган
+chapter_your_books	Китептериңиз
+chapter_try_it_offline	Офлайн сынап көрүңүз
+chapter_price	Баалоо
+chapter_languages	Тилдер
+chapter_who_makes_it	Ким жасайт
+toy_bring_back	Интернетти кайтаруу
+toy_internet_off	Интернет: өчүк
+toy_verdict_off	Интернет өчүк — ал эми кассада эч нерсе өзгөргөн жок.
+acct_page_title	Аккаунт — Kumkaj
+acct_lede	Ар бир Kumkaj продуктунун өз аккаунту (жана өз булуту) бар. Өзүңүз жүргүзгөн тармакты тандаңыз — кирүү жана төлөө ошол продуктунун сайтында калат.
+acct_product_accounts	Продукт аккаунттары
+acct_moklanjo_blurb	Курьердик система аккаунту
+acct_khaynjo_blurb	Ресторан системасы аккаунту
+acct_kirano_blurb	Азык-түлүк кассасы аккаунту
+acct_tabiyat_blurb	Дарыкана кассасы аккаунту
+acct_open_account	Аккаунтту ачуу
+shop_page_title	Дүкөн — Kumkaj
+shop_lede	Жылдык булут тарифтери — ар бир тармак үчүн бирдей беш форма (Түбөлүк акысыз, Steady ₹6,000, Swift ₹14,000, Priority ₹28,000 / жыл салыксыз же жеке сунуш). Салык төлөөдө кошулат. Ар бир продуктунун өз дүкөнү жана аккаунту бар.
+shop_product_shops	Продукттардын булут дүкөндөрү
+shop_moklanjo_blurb	moklanjo.com үчүн курьер кассасынын булуту
+shop_khaynjo_blurb	khaynjo.com үчүн ресторан булуту
+shop_kirano_blurb	kirano.shop үчүн азык-түлүк кассасынын булуту
+shop_tabiyat_blurb	tabiyat.shop үчүн дарыкана кассасынын булуту
+shop_open_shop	Дүкөндү ачуу
+lang_search_placeholder	{n} тилден издөө…
+lang_search_label	Тилдерди издөө
+lang_no_match	Туура келген натыйжа жок
